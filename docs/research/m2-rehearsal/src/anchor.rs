@@ -6,7 +6,7 @@ use std::{
     fs::{self, OpenOptions},
     io::{Read, Write},
     os::unix::fs::OpenOptionsExt,
-    path::Path,
+    path::{Component, Path, PathBuf},
     process::{Command, Stdio},
     time::{SystemTime, UNIX_EPOCH},
 };
@@ -27,6 +27,20 @@ pub struct VerifiedAnchor {
     pub(crate) handoff_digest: [u8; 32],
     pub(crate) valid_from: u64,
     pub(crate) expires_at: u64,
+    pub(crate) journals: Option<JournalPaths>,
+}
+
+#[derive(Clone, Copy)]
+pub enum JournalRole {
+    Origin,
+    Receiver,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct JournalPaths {
+    origin: PathBuf,
+    receiver: PathBuf,
 }
 
 impl VerifiedAnchor {
@@ -44,6 +58,13 @@ impl VerifiedAnchor {
 
     pub fn expires_at(&self) -> u64 {
         self.expires_at
+    }
+
+    pub fn journal_for(&self, role: JournalRole) -> Option<&Path> {
+        self.journals.as_ref().map(|journals| match role {
+            JournalRole::Origin => journals.origin.as_path(),
+            JournalRole::Receiver => journals.receiver.as_path(),
+        })
     }
 }
 
@@ -67,6 +88,7 @@ struct Anchor {
     origin_conversation: String,
     actors: Actors,
     handoff_excerpt_sha256: String,
+    journals: Option<JournalPaths>,
 }
 
 #[derive(Deserialize)]
@@ -87,6 +109,21 @@ fn valid_digest(value: &str) -> bool {
         && value
             .bytes()
             .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+}
+
+fn valid_journal_path(path: &Path, checkout: &Path) -> bool {
+    path.is_absolute()
+        && path.file_name().is_some()
+        && path
+            .components()
+            .all(|part| matches!(part, Component::RootDir | Component::Normal(_)))
+        && path.components().collect::<PathBuf>().as_os_str() == path.as_os_str()
+        && !path.starts_with(checkout)
+        && !path
+            .as_os_str()
+            .as_encoded_bytes()
+            .iter()
+            .any(|byte| byte.is_ascii_control())
 }
 
 fn validate_anchor(anchor: &Anchor, now: Option<u64>) -> Result<()> {
@@ -125,6 +162,17 @@ fn validate_anchor(anchor: &Anchor, now: Option<u64>) -> Result<()> {
         || !valid_digest(&anchor.handoff_excerpt_sha256)
     {
         return Err("anchor requires distinct actor IDs, an origin and a handoff digest".into());
+    }
+    let checkout = Path::new(&anchor.canonical_worktree);
+    if let Some(journals) = &anchor.journals
+        && (journals.origin == journals.receiver
+            || !valid_journal_path(&journals.origin, checkout)
+            || !valid_journal_path(&journals.receiver, checkout))
+    {
+        return Err(
+            "anchor requires distinct absolute canonical journal paths outside the target checkout"
+                .into(),
+        );
     }
     Ok(())
 }
@@ -250,6 +298,7 @@ fn verify_bundle(
         handoff_digest: parse_digest(&anchor.handoff_excerpt_sha256)?,
         valid_from: anchor.valid_from,
         expires_at: anchor.expires_at,
+        journals: anchor.journals,
     })
 }
 

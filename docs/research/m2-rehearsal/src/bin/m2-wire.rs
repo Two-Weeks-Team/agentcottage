@@ -1,3 +1,4 @@
+use agentcottage_m2_rehearsal::anchor::JournalRole;
 use agentcottage_m2_rehearsal::{
     Application, AuthorityState, Origin, Receiver, VerifiedAnchor, anchor, wire,
 };
@@ -70,27 +71,38 @@ fn check_checkout(approval: &VerifiedAnchor, state: WorktreeState) -> Result<()>
     Ok(())
 }
 
-fn journal_path(approval: &VerifiedAnchor, path: &Path, allow_create: bool) -> Result<PathBuf> {
-    let checkout = approval
-        .intent()
-        .target
-        .parent()
-        .ok_or("no pilot checkout")?;
+fn journal_path(
+    approval: &VerifiedAnchor,
+    role: JournalRole,
+    path: &Path,
+    allow_create: bool,
+) -> Result<PathBuf> {
+    let authorized = approval
+        .journal_for(role)
+        .ok_or("anchor has no signed journal pair")?;
+    if path.as_os_str() != authorized.as_os_str() {
+        return Err("journal differs from the signed role path".into());
+    }
     let parent = path
         .parent()
         .ok_or("no journal directory")?
         .canonicalize()?;
     let filename = path.file_name().ok_or("no journal filename")?;
-    if !path.is_absolute() || parent.starts_with(checkout) {
-        return Err("use a private absolute journal path outside the pilot checkout".into());
-    }
     let path = parent.join(filename);
+    if path.as_os_str() != authorized.as_os_str() {
+        return Err("signed journal path is not canonical on this host".into());
+    }
     match fs::symlink_metadata(&path) {
         Ok(metadata) if metadata.is_file() => {}
         Err(error) if allow_create && error.kind() == std::io::ErrorKind::NotFound => {}
         _ => return Err("journal must be a regular file at the authorized path".into()),
     }
     Ok(path)
+}
+
+fn open_origin(approval: &VerifiedAnchor, path: &std::ffi::OsStr, create: bool) -> Result<Origin> {
+    let path = journal_path(approval, JournalRole::Origin, Path::new(path), create)?;
+    Ok(Origin::open(&path)?)
 }
 
 fn execute(arguments: &[std::ffi::OsString]) -> Result<()> {
@@ -112,9 +124,10 @@ fn execute(arguments: &[std::ffi::OsString]) -> Result<()> {
     match (operation, input) {
         ("prepare", [database, executor_key]) => {
             let approval = verify(false)?;
+            let path = journal_path(&approval, JournalRole::Receiver, Path::new(database), true)?;
             check_checkout(&approval, WorktreeState::Baseline)?;
             let envelope = wire::prepare(
-                &mut Receiver::open(&journal_path(&approval, Path::new(database), true)?)?,
+                &mut Receiver::open(&path)?,
                 &approval,
                 Path::new(executor_key),
             )?;
@@ -132,7 +145,7 @@ fn execute(arguments: &[std::ffi::OsString]) -> Result<()> {
             let prepared = wire::read_envelope(Path::new(prepared))?;
             let baseline = wire::read_envelope(Path::new(baseline))?;
             wire::reserve(
-                &mut Origin::open(&journal_path(&approval, Path::new(database), true)?)?,
+                &mut open_origin(&approval, database, true)?,
                 &approval,
                 &prepared,
                 &baseline,
@@ -143,11 +156,7 @@ fn execute(arguments: &[std::ffi::OsString]) -> Result<()> {
             let approval = verify(false)?;
             let prepared = wire::read_envelope(Path::new(prepared))?;
             let bytes = wire::issue(
-                Some(&mut Origin::open(&journal_path(
-                    &approval,
-                    Path::new(database),
-                    false,
-                )?)?),
+                Some(&mut open_origin(&approval, database, false)?),
                 &approval,
                 &prepared,
                 Path::new(owner_key),
@@ -157,7 +166,7 @@ fn execute(arguments: &[std::ffi::OsString]) -> Result<()> {
         ("recover-start", [database, prepared]) => {
             let approval = verify(true)?;
             let prepared = wire::read_envelope(Path::new(prepared))?;
-            let origin = Origin::open(&journal_path(&approval, Path::new(database), false)?)?;
+            let origin = open_origin(&approval, database, false)?;
             let bytes = wire::recover_start(&origin, &approval, &prepared)?;
             io::stdout().lock().write_all(&bytes)?;
         }
@@ -172,7 +181,7 @@ fn execute(arguments: &[std::ffi::OsString]) -> Result<()> {
             let approval = verify(true)?;
             let prepared = wire::read_envelope(Path::new(prepared))?;
             let epoch = wire::revoke(
-                &mut Origin::open(&journal_path(&approval, Path::new(database), false)?)?,
+                &mut open_origin(&approval, database, false)?,
                 &approval,
                 &prepared,
             )?;
@@ -180,13 +189,10 @@ fn execute(arguments: &[std::ffi::OsString]) -> Result<()> {
         }
         ("apply", [database, start]) => {
             let approval = verify(true)?;
+            let path = journal_path(&approval, JournalRole::Receiver, Path::new(database), false)?;
             check_checkout(&approval, WorktreeState::BaselineOrApplied)?;
             let start = wire::read_envelope(Path::new(start))?;
-            let effect = wire::apply(
-                &mut Receiver::open(&journal_path(&approval, Path::new(database), false)?)?,
-                &approval,
-                &start,
-            )?;
+            let effect = wire::apply(&mut Receiver::open(&path)?, &approval, &start)?;
             let kind = match effect {
                 Application::Applied => "applied",
                 Application::Replay => "replay",
@@ -205,7 +211,7 @@ fn execute(arguments: &[std::ffi::OsString]) -> Result<()> {
             let start = wire::read_envelope(Path::new(start))?;
             let observed = wire::read_envelope(Path::new(observed))?;
             wire::settle(
-                &mut Origin::open(&journal_path(&approval, Path::new(database), false)?)?,
+                &mut open_origin(&approval, database, false)?,
                 &approval,
                 &start,
                 &observed,
@@ -216,7 +222,7 @@ fn execute(arguments: &[std::ffi::OsString]) -> Result<()> {
             let approval = verify(true)?;
             let prepared = wire::read_envelope(Path::new(prepared))?;
             let state = wire::state(
-                &Origin::open(&journal_path(&approval, Path::new(database), false)?)?,
+                &open_origin(&approval, database, false)?,
                 &approval,
                 &prepared,
             )?;
@@ -231,7 +237,7 @@ fn execute(arguments: &[std::ffi::OsString]) -> Result<()> {
             let approval = verify(false)?;
             let observed = wire::read_envelope(Path::new(observed))?;
             let transfer = wire::export_handoff(
-                &Origin::open(&journal_path(&approval, Path::new(database), false)?)?,
+                &open_origin(&approval, database, false)?,
                 &approval,
                 &observed,
                 Path::new(excerpt),
@@ -255,7 +261,7 @@ fn execute(arguments: &[std::ffi::OsString]) -> Result<()> {
             let transfer = wire::read_handoff(Path::new(transfer))?;
             let accepted = wire::read_envelope(Path::new(accepted))?;
             wire::record_handoff(
-                &mut Origin::open(&journal_path(&approval, Path::new(database), false)?)?,
+                &mut open_origin(&approval, database, false)?,
                 &approval,
                 &transfer.handoff,
                 &accepted,

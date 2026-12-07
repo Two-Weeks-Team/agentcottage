@@ -57,6 +57,109 @@ fn sign(directory: &Path, anchor: &Value) {
     }
 }
 
+fn assert_wire_denied(
+    directory: &Path,
+    pin: &str,
+    operation: &str,
+    database: &Path,
+    inputs: &[&Path],
+    reason: &str,
+) {
+    let result = Command::new(env!("CARGO_BIN_EXE_m2-wire"))
+        .arg(operation)
+        .arg(directory)
+        .arg(pin)
+        .arg(database)
+        .args(inputs)
+        .output()
+        .unwrap();
+    let stderr = String::from_utf8_lossy(&result.stderr);
+    assert_eq!(result.status.code(), Some(2), "{stderr}");
+    assert!(
+        stderr.contains(reason),
+        "expected {reason:?}, received {stderr}"
+    );
+    assert!(result.stdout.is_empty());
+}
+
+fn check_signed_journal_pair(root: &Path, pin: &str, legacy: &Value) {
+    let root = root.canonicalize().unwrap();
+    let origin = root.join("origin.sqlite");
+    let receiver = root.join("receiver.sqlite");
+    let alternate = root.join("alternate.sqlite");
+    let envelope = root.join("dummy-envelope.json");
+    fs::write(&envelope, br#"{"payload":"","signature":""}"#).unwrap();
+    assert_wire_denied(
+        &root,
+        pin,
+        "reserve",
+        &origin,
+        &[&envelope, &envelope],
+        "no signed journal pair",
+    );
+    assert!(!origin.exists());
+
+    let mut bound = legacy.clone();
+    bound["journals"] = json!({"origin": origin, "receiver": receiver});
+    sign(&root, &bound);
+    assert!(verify(&root, pin).status.success());
+    for wrong in [&alternate, &receiver] {
+        assert_wire_denied(
+            &root,
+            pin,
+            "reserve",
+            wrong,
+            &[&envelope, &envelope],
+            "differs from the signed role path",
+        );
+        assert!(!wrong.exists());
+    }
+    assert_wire_denied(
+        &root,
+        pin,
+        "apply",
+        &origin,
+        &[&envelope],
+        "differs from the signed role path",
+    );
+    assert!(!origin.exists());
+
+    let elsewhere = root.join("elsewhere");
+    fs::create_dir(&elsewhere).unwrap();
+    let alias = root.join("alias");
+    std::os::unix::fs::symlink(&elsewhere, &alias).unwrap();
+    bound["journals"]["origin"] = json!(alias.join("origin.sqlite"));
+    sign(&root, &bound);
+    assert_wire_denied(
+        &root,
+        pin,
+        "reserve",
+        &alias.join("origin.sqlite"),
+        &[&envelope, &envelope],
+        "signed journal path is not canonical on this host",
+    );
+    assert!(!elsewhere.join("origin.sqlite").exists());
+
+    for invalid in [
+        json!("relative.sqlite"),
+        json!(root.join("../origin.sqlite")),
+        json!(receiver),
+        json!(format!(
+            "{}/origin.sqlite",
+            legacy["canonical_worktree"].as_str().unwrap()
+        )),
+    ] {
+        bound["journals"]["origin"] = invalid;
+        sign(&root, &bound);
+        assert_denied(
+            &root,
+            pin,
+            "distinct absolute canonical journal paths outside the target checkout",
+        );
+    }
+    sign(&root, legacy);
+}
+
 #[test]
 fn verifies_pinned_role_signatures_and_rejects_unauthorized_anchors() {
     let directory = tempfile::tempdir().unwrap();
@@ -117,6 +220,7 @@ fn verifies_pinned_role_signatures_and_rejects_unauthorized_anchors() {
     );
     assert_eq!(receipt["signers_sha256"], pin);
     assert_denied(root, &"00".repeat(32), "external digest pin");
+    check_signed_journal_pair(root, &pin, &anchor);
 
     let mut bytes = fs::read(root.join("anchor.json")).unwrap();
     bytes.push(b'\n');
