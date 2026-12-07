@@ -8,7 +8,7 @@ use crate::{
     run::registry_claim_is_current,
     signed::digest_hex,
     signed_broker::{self, Request},
-    stream::{captured_pinned_case, replay_pinned_candidate},
+    stream::{captured_pinned_case, captured_pinned_case_with_trust, replay_pinned_candidate},
 };
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, io::Cursor};
@@ -67,6 +67,44 @@ pub(super) struct Process {
 }
 
 impl Process {
+    // The caller has already authenticated and admitted the underlying source row.
+    pub(super) fn cold_start(
+        &self,
+        assignment: &Assignment,
+        trust_pin: &str,
+    ) -> super::cold_start::Boundary {
+        use super::cold_start::Boundary;
+        let preload_interface = self.terminal_json.as_deref().is_some_and(|terminal| {
+            serde_json::from_str::<serde_json::Value>(terminal)
+                .is_ok_and(|frame| frame.get("preloaded_checks").is_some())
+        });
+        if preload_interface {
+            return Boundary::PreloadInterface;
+        }
+        match (assignment.arm, self.interface) {
+            (Arm::Candidate | Arm::ScheduleBroadcast, Interface::ModernStream) => {
+                let matches = self.startup_json.as_deref().is_some_and(|raw| {
+                    captured_pinned_case_with_trust(
+                        raw,
+                        &assignment.directory_sha256,
+                        &assignment.root,
+                        Some(trust_pin),
+                    )
+                    .is_some()
+                });
+                if matches {
+                    Boundary::ObservedPinned
+                } else {
+                    Boundary::PinnedStartupDisagrees
+                }
+            }
+            (Arm::ScheduleBroadcast | Arm::FrozenR21, Interface::FrozenR21) => {
+                Boundary::ObservedFrozen
+            }
+            _ => Boundary::OpaqueStartup,
+        }
+    }
+
     pub(super) fn common_origin(&self, launches: &[&Launch]) -> Option<(&str, Vec<String>)> {
         if self.interface != Interface::CommonAdapter || self.reads.len() != launches.len() {
             return None;

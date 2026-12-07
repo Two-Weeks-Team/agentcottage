@@ -38,6 +38,10 @@ pub(crate) enum PlanInput<'a> {
         plan: ProofBoundPlan,
         inventory_pin: &'a str,
     },
+    ColdStartBound {
+        plan: ProofBoundPlan,
+        inventory_pin: &'a str,
+    },
     DeliveryBound {
         plan: DeliveryBoundPlan,
         inventory_pin: &'a str,
@@ -82,7 +86,15 @@ pub(crate) struct ProofBoundPlan {
 
 impl ProofBoundPlan {
     pub(crate) fn witness_pin(&self) -> Result<&str, String> {
-        if self.schema != "agentcottage.h1h2.crossed-proof-replay-development-plan.v1"
+        self.verify_witness_pin("agentcottage.h1h2.crossed-proof-replay-development-plan.v1")
+    }
+
+    pub(crate) fn cold_start_witness_pin(&self) -> Result<&str, String> {
+        self.verify_witness_pin("agentcottage.h1h2.crossed-cold-start-development-plan.v1")
+    }
+
+    fn verify_witness_pin(&self, schema: &str) -> Result<&str, String> {
+        if self.schema != schema
             || crate::signed::decode_hex::<32>(&self.witness_trust_sha256).is_none()
         {
             return Err("invalid proof-bound joint plan or witness trust pin".into());
@@ -188,6 +200,13 @@ pub(crate) fn admit(input: Input<'_>, inquiry: Inquiry<'_>) -> Result<Report, St
         } => (
             plan.conditioned.verify_inventory(inventory_pin)?,
             "agentcottage.h1h2.crossed-proof-replay-capture-signature.v1",
+        ),
+        PlanInput::ColdStartBound {
+            plan,
+            inventory_pin,
+        } => (
+            plan.conditioned.verify_inventory(inventory_pin)?,
+            "agentcottage.h1h2.crossed-cold-start-capture-signature.v1",
         ),
         PlanInput::DeliveryBound {
             plan,

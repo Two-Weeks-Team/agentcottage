@@ -219,9 +219,10 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 || (command == "score-h1-crossed-condition-admitted-development" && transport.len() == 12)
                 || (command == "score-h1-h2-crossed-joint-development" && transport.len() == 16)
                 || (command == "score-h1-h2-crossed-batch-delivery-development" && transport.len() == 24)
-                || (matches!(command.as_str(), "score-h1-h2-crossed-composed-development" | "score-h1-h2-crossed-proof-replay-development") && transport.len() == 18) =>
+                || (matches!(command.as_str(), "score-h1-h2-crossed-composed-development" | "score-h1-h2-crossed-proof-replay-development" | "score-h1-h2-crossed-cold-start-development") && transport.len() == 18) =>
         {
             let require_proof_replay = command == "score-h1-h2-crossed-proof-replay-development";
+            let require_cold_start = command == "score-h1-h2-crossed-cold-start-development";
             let require_batch_delivery = command == "score-h1-h2-crossed-batch-delivery-development";
             let plan = read_pinned_private(plan, plan_pin, "H1 crossed plan")?;
             let oracle = read_pinned_private(oracle, oracle_pin, "H1 crossed oracle")?;
@@ -258,6 +259,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 let mut condition_report = None;
                 let mut joint_report = None;
                 let mut proof_report = None;
+                let mut cold_start_report = None;
                 let mut delivery_report = None;
                 if coverage.permits_score()
                     && let [source_scope, source_scope_pin, broker, broker_pin, source, source_pin, ..] = source_inputs
@@ -301,6 +303,18 @@ fn execute(args: &[String]) -> Result<u8, String> {
                         crossed::validate_authenticated(&plan, plan_pin, &oracle, &runs)?;
                         use h1_cost_capture::joint::PlanInput;
                         let joint_plan = match inventory_input {
+                            Some((_, inventory_pin)) if require_cold_start => {
+                                let frozen: h1_cost_capture::joint::ProofBoundPlan =
+                                    read_pinned_private(joint_plan, joint_plan_pin, "cold-start joint plan")?;
+                                let trust_pin = frozen.cold_start_witness_pin()?;
+                                cold_start_report = Some(h1_cost_capture::cold_start::reconcile(
+                                    &capture, &source, trust_pin,
+                                ));
+                                proof_report = Some(h1_cost_capture::proof::reconcile(
+                                    trust_pin, &capture, &runs, &source,
+                                ));
+                                PlanInput::ColdStartBound { plan: frozen, inventory_pin }
+                            }
                             Some((_, inventory_pin)) if require_batch_delivery => {
                                 let frozen: h1_cost_capture::joint::DeliveryBoundPlan =
                                     read_pinned_private(joint_plan, joint_plan_pin, "delivery-bound joint plan")?;
@@ -356,6 +370,11 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 let (report, integrity_error) = if coverage.permits_score() && source_verified {
                     let scored = if let Some(condition) = condition_report.as_ref() {
                         let mut withheld = condition.withheld_profiles();
+                        if let Some(cold_start) = cold_start_report.as_ref() {
+                            for profile in cold_start.withheld_profiles() {
+                                withheld.entry(profile).or_insert("proof-free startup is unverified for an assigned arm");
+                            }
+                        }
                         if let Some(proof) = proof_report.as_ref() {
                             for profile in proof.withheld_profiles() {
                                 withheld.entry(profile).or_insert("candidate proof replay disagrees or is unavailable");
@@ -429,6 +448,12 @@ fn execute(args: &[String]) -> Result<u8, String> {
                         if require_proof_replay {
                             output["schema"] = serde_json::json!("agentcottage.h1h2.crossed-proof-replay-development.v1");
                             output["scope"] = serde_json::json!("synthetic_shared_proof_replay_and_effect_capture");
+                            output["proof"] = serde_json::json!(proof_report);
+                        }
+                        if require_cold_start {
+                            output["schema"] = serde_json::json!("agentcottage.h1h2.crossed-cold-start-development.v1");
+                            output["scope"] = serde_json::json!("synthetic_observed_cold_start_and_effect_capture");
+                            output["cold_start"] = serde_json::json!(cold_start_report);
                             output["proof"] = serde_json::json!(proof_report);
                         }
                         if require_batch_delivery {

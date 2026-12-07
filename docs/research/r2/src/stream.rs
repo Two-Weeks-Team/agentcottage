@@ -205,6 +205,15 @@ fn pinned_directory(directory_bytes: &[u8], directory_pin: &str) -> Result<Direc
 }
 
 pub(crate) fn captured_pinned_case(raw: &str, directory_pin: &str, case: &str) -> Option<Case> {
+    captured_pinned_case_with_trust(raw, directory_pin, case, None)
+}
+
+pub(crate) fn captured_pinned_case_with_trust(
+    raw: &str,
+    directory_pin: &str,
+    case: &str,
+    trust_pin: Option<&str>,
+) -> Option<Case> {
     let mut input = std::io::Cursor::new(raw.as_bytes());
     let start = read_frame::<PinnedStart>(&mut input, "pinned start").ok()?;
     let initialized_case = pinned_directory(start.directory_json.as_bytes(), directory_pin)
@@ -214,7 +223,11 @@ pub(crate) fn captured_pinned_case(raw: &str, directory_pin: &str, case: &str) -
     (start.schema == PINNED_SCHEMA
         && input.position() == raw.len() as u64
         && initialized_case.id == case
-        && Trust::from_pinned_bytes(trust_bytes, &crate::signed::digest_hex(trust_bytes)).is_ok())
+        && Trust::from_pinned_bytes(
+            trust_bytes,
+            trust_pin.unwrap_or(&crate::signed::digest_hex(trust_bytes)),
+        )
+        .is_ok())
     .then_some(initialized_case)
 }
 
