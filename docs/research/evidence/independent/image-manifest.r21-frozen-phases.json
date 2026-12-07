@@ -63,6 +63,15 @@
       "head": "10de50f60a72a117a5f05e20d77da475397b4a7c",
       "sha256": "55067cde366b4554e473d7d8df2ed2d222487d035137b0c879ba65b77dbe5001",
       "provenance": "Two panels show counts for one three-route synthetic root."
+    },
+    {
+      "id": "r21-phase-figure-review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/r21-frozen-phase-replay/FIGURE-REVIEW-RESPONSE.json",
+      "head": "9018202ad48c982aef1a3112dca47a13a8a11037",
+      "sha256": "43a502de241fd32c111ed39dd55dc21d1b2b1768cb4f7b69bfad632567b650aa",
+      "provenance": "The existing project reviewer opened the exact PNG and reconciled count panels and supplement additions to pinned source rows."
     }
   ],
   "commands": [
@@ -103,7 +112,7 @@
     {
       "scope": "development_fixture_observation",
       "scope_label": "Signed frozen R2.1, one three-route public development root",
-      "status": "asset_recorded",
+      "status": "verified",
       "run_id": "Independent frozen R2.1 child input phase replay",
       "exact_head": "4a54d16c42006f2ffdcbcfb36e419efa0b325f38",
       "source_refs": [
@@ -118,7 +127,7 @@
         "r21-phase-replay",
         "r21-phase-render"
       ],
-      "limits": "The contacts are generated development deliveries. The exact child outputs are local frozen subprocess observations. The figure collects counts for one root in each condition. Separate figure review is pending.",
+      "limits": "The contacts are generated development deliveries. The exact child outputs are local frozen subprocess observations. The figure collects counts for one root in each condition.",
       "asset": {
         "kind": "rendered",
         "original_ref": "r21-phase-figure-image",
@@ -130,12 +139,22 @@
       "entry_id": "frozen-r21-addressed-contacts",
       "claim_id": "H1-DEV-R21-ADDRESSED-CONTACTS",
       "statement": "On the one-root fixture, the selective arm addresses 1, 4 and 1 contacts under current coverage, stale coverage and an unrecorded reply. The schedule broadcast arm addresses three in all three conditions.",
-      "data_selector": "Left panel, sidecar /rows/*/contacts."
+      "data_selector": "Left panel, sidecar /rows/*/contacts.",
+      "verification": {
+        "reviewer_ref": "Existing AgentCottage research-kickoff review session",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T18:48:29Z",
+        "outcome": "passed",
+        "checks": "Opened the exact pinned PNG and reconciled left and right panel counts, the twelve matched child receipts, the unrecorded condition and the supplemental figure paragraph. Also checked the joint-assignment and coordinator gate paragraphs.",
+        "attestation_refs": [
+          "r21-phase-figure-review"
+        ]
+      }
     },
     {
       "scope": "development_fixture_observation",
       "scope_label": "Signed frozen R2.1, one three-route public development root",
-      "status": "asset_recorded",
+      "status": "verified",
       "run_id": "Independent frozen R2.1 child input phase replay",
       "exact_head": "4a54d16c42006f2ffdcbcfb36e419efa0b325f38",
       "source_refs": [
@@ -150,7 +169,7 @@
         "r21-phase-replay",
         "r21-phase-render"
       ],
-      "limits": "The contacts are generated development deliveries. The exact child outputs are local frozen subprocess observations. The figure collects counts for one root in each condition. Separate figure review is pending.",
+      "limits": "The contacts are generated development deliveries. The exact child outputs are local frozen subprocess observations. The figure collects counts for one root in each condition.",
       "asset": {
         "kind": "rendered",
         "original_ref": "r21-phase-figure-image",
@@ -162,7 +181,17 @@
       "entry_id": "frozen-r21-child-phases",
       "claim_id": "H1-DEV-R21-CHILD-PHASES",
       "statement": "All twelve frozen child outputs replay byte for byte. In the unrecorded registry condition the selective arm ends after one child phase and leaves its source unresolved.",
-      "data_selector": "Right panel and footnote, sidecar /rows/*/child_phases, /rows/*/terminal_source and /raw_phases_replayed."
+      "data_selector": "Right panel and footnote, sidecar /rows/*/child_phases, /rows/*/terminal_source and /raw_phases_replayed.",
+      "verification": {
+        "reviewer_ref": "Existing AgentCottage research-kickoff review session",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T18:48:29Z",
+        "outcome": "passed",
+        "checks": "Opened the exact pinned PNG and reconciled left and right panel counts, the twelve matched child receipts, the unrecorded condition and the supplemental figure paragraph. Also checked the joint-assignment and coordinator gate paragraphs.",
+        "attestation_refs": [
+          "r21-phase-figure-review"
+        ]
+      }
     }
   ]
 }
