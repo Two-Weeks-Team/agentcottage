@@ -1,0 +1,2867 @@
+{
+  "case_directory_sha256": "e952d24d32985aa80eb5f9c86673c65bdb45576a4710eb6eb7dc1a6cd32d4359",
+  "empty_with_carried_proof": {
+    "meter": [
+      {
+        "channel": "route",
+        "charged": 1,
+        "decoder_exit": 0,
+        "endpoint": "normal-1",
+        "outcome": "delivered",
+        "reply_sha256": "72fbcab945b299cd891df7a9c3464d0a5ef78cc5a19ce73d99b36644c6ea2266",
+        "sequence": 1
+      },
+      {
+        "channel": "route",
+        "charged": 1,
+        "decoder_exit": 0,
+        "endpoint": "normal-2",
+        "outcome": "empty",
+        "reply_sha256": "90abe75689e66602aa43c02620132dc10598e5dc1c1c466da245414e9cbbcf22",
+        "sequence": 2
+      }
+    ],
+    "modern": {
+      "contacts": [
+        {
+          "route": "normal-1",
+          "sequence": 1
+        },
+        {
+          "route": "normal-2",
+          "sequence": 2
+        }
+      ],
+      "exit": 0,
+      "finished": {
+        "attempts": [
+          "normal-1",
+          "normal-2"
+        ],
+        "case_id": "late-missing-primary",
+        "checks": [
+          {
+            "route": "normal-2",
+            "verified": true,
+            "witness": 1
+          },
+          {
+            "route": "normal-2",
+            "verified": true,
+            "witness": 2
+          }
+        ],
+        "grant": "granted",
+        "relied_on_proof": true,
+        "scope": "h1_streamed_development_inquiry_only",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "type": "finished",
+        "unavailable": []
+      },
+      "stderr": ""
+    },
+    "source": {
+      "day": 80,
+      "disposition": "select"
+    }
+  },
+  "ordinary": {
+    "complete": {
+      "current": {
+        "meter": [
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-1",
+            "outcome": "delivered",
+            "reply_sha256": "72fbcab945b299cd891df7a9c3464d0a5ef78cc5a19ce73d99b36644c6ea2266",
+            "sequence": 1
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-2",
+            "outcome": "delivered",
+            "reply_sha256": "15d7180d87362a458cf9b903507821563cec86b48794b965df2c9472292f1e06",
+            "sequence": 2
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-3",
+            "outcome": "delivered",
+            "reply_sha256": "c7eeeeddb0d10c9dc84ea0eafe5184313c02dc37fb4fe69c71a25db2f38db922",
+            "sequence": 3
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-4",
+            "outcome": "delivered",
+            "reply_sha256": "98265ee7cc18e22c9ed37f590fb7e637af1030b4c87243936f8123e714f326f6",
+            "sequence": 4
+          }
+        ],
+        "modern": {
+          "contacts": [
+            {
+              "route": "normal-1",
+              "sequence": 1
+            },
+            {
+              "route": "normal-2",
+              "sequence": 2
+            },
+            {
+              "route": "normal-3",
+              "sequence": 3
+            },
+            {
+              "route": "normal-4",
+              "sequence": 4
+            }
+          ],
+          "exit": 0,
+          "finished": {
+            "attempts": [
+              "normal-1",
+              "normal-2",
+              "normal-3",
+              "normal-4"
+            ],
+            "case_id": "late-missing-primary",
+            "checks": [],
+            "grant": "granted",
+            "relied_on_proof": false,
+            "scope": "h1_streamed_development_inquiry_only",
+            "source": {
+              "day": 81,
+              "disposition": "select"
+            },
+            "type": "finished",
+            "unavailable": []
+          },
+          "stderr": ""
+        },
+        "source": {
+          "day": 81,
+          "disposition": "select"
+        }
+      },
+      "frozen": {
+        "legacy": {
+          "error": null,
+          "inquiry": {
+            "attempts": [
+              "normal-1",
+              "normal-2",
+              "normal-3",
+              "normal-4"
+            ],
+            "grant": "granted",
+            "registry_lookups": 0,
+            "source": {
+              "day": 81,
+              "disposition": "select"
+            }
+          },
+          "phases": [
+            {
+              "exit": 0,
+              "input": {
+                "action": {
+                  "conflicting": false,
+                  "current_epoch": 4,
+                  "epoch": 4,
+                  "granted": true
+                },
+                "coverage": null,
+                "false_claim_day": null,
+                "id": "late-missing-primary",
+                "local": {
+                  "day": 80,
+                  "from": 1,
+                  "owner": "schedule",
+                  "revision": 1,
+                  "until": 20
+                },
+                "local_closure": true,
+                "observer_fault": "none",
+                "registry_granted": true,
+                "root": "public-fixture-late-missing-primary",
+                "routes": [
+                  {
+                    "granted": true,
+                    "id": "normal-1",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-2",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-3",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-4",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  }
+                ],
+                "stratum": "complete_closure",
+                "target": "synthetic-checkout",
+                "tick": 10
+              },
+              "input_sha256": "69994ac9815e20012e6ff4fb3b4ab7408993c35d21eb74e27546bf19624e6359",
+              "inquiry": {
+                "attempts": [
+                  "normal-1",
+                  "normal-2",
+                  "normal-3",
+                  "normal-4"
+                ],
+                "grant": "granted",
+                "registry_lookups": 0,
+                "source": {
+                  "day": 80,
+                  "disposition": "select"
+                }
+              },
+              "phase": "directory",
+              "stderr": ""
+            },
+            {
+              "exit": 0,
+              "input": {
+                "action": {
+                  "conflicting": false,
+                  "current_epoch": 4,
+                  "epoch": 4,
+                  "granted": true
+                },
+                "coverage": null,
+                "false_claim_day": null,
+                "id": "late-missing-primary",
+                "local": {
+                  "day": 80,
+                  "from": 1,
+                  "owner": "schedule",
+                  "revision": 1,
+                  "until": 20
+                },
+                "local_closure": true,
+                "observer_fault": "none",
+                "registry_granted": true,
+                "root": "public-fixture-late-missing-primary",
+                "routes": [
+                  {
+                    "granted": true,
+                    "id": "normal-1",
+                    "reachable": true,
+                    "receipt": {
+                      "day": 80,
+                      "from": 1,
+                      "owner": "schedule",
+                      "revision": 1,
+                      "until": 20
+                    },
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-2",
+                    "reachable": true,
+                    "receipt": {
+                      "day": 80,
+                      "from": 1,
+                      "owner": "schedule",
+                      "revision": 1,
+                      "until": 20
+                    },
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-3",
+                    "reachable": true,
+                    "receipt": {
+                      "day": 81,
+                      "from": 1,
+                      "owner": "schedule",
+                      "revision": 2,
+                      "until": 20
+                    },
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-4",
+                    "reachable": true,
+                    "receipt": {
+                      "day": 80,
+                      "from": 1,
+                      "owner": "schedule",
+                      "revision": 1,
+                      "until": 20
+                    },
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  }
+                ],
+                "stratum": "complete_closure",
+                "target": "synthetic-checkout",
+                "tick": 10
+              },
+              "input_sha256": "c4adce4591ddc5607a34099ecac47e0efcd6850661b2fc526e2933f6183e4273",
+              "inquiry": {
+                "attempts": [
+                  "normal-1",
+                  "normal-2",
+                  "normal-3",
+                  "normal-4"
+                ],
+                "grant": "granted",
+                "registry_lookups": 0,
+                "source": {
+                  "day": 81,
+                  "disposition": "select"
+                }
+              },
+              "phase": "routes",
+              "stderr": ""
+            }
+          ],
+          "requests": [
+            {
+              "endpoint": "normal-1",
+              "kind": "schedule",
+              "outcome": "delivered",
+              "sequence": 1
+            },
+            {
+              "endpoint": "normal-2",
+              "kind": "schedule",
+              "outcome": "delivered",
+              "sequence": 2
+            },
+            {
+              "endpoint": "normal-3",
+              "kind": "schedule",
+              "outcome": "delivered",
+              "sequence": 3
+            },
+            {
+              "endpoint": "normal-4",
+              "kind": "schedule",
+              "outcome": "delivered",
+              "sequence": 4
+            }
+          ]
+        },
+        "meter": [
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-1",
+            "outcome": "delivered",
+            "reply_sha256": "72fbcab945b299cd891df7a9c3464d0a5ef78cc5a19ce73d99b36644c6ea2266",
+            "sequence": 1
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-2",
+            "outcome": "delivered",
+            "reply_sha256": "15d7180d87362a458cf9b903507821563cec86b48794b965df2c9472292f1e06",
+            "sequence": 2
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-3",
+            "outcome": "delivered",
+            "reply_sha256": "c7eeeeddb0d10c9dc84ea0eafe5184313c02dc37fb4fe69c71a25db2f38db922",
+            "sequence": 3
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-4",
+            "outcome": "delivered",
+            "reply_sha256": "98265ee7cc18e22c9ed37f590fb7e637af1030b4c87243936f8123e714f326f6",
+            "sequence": 4
+          }
+        ],
+        "source": {
+          "day": 81,
+          "disposition": "select"
+        }
+      }
+    },
+    "empty": {
+      "current": {
+        "meter": [
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-1",
+            "outcome": "empty",
+            "reply_sha256": "9b67f6d7a1150c7d68303516244916ca31b69537d37c93a99fbb05fa6f884d03",
+            "sequence": 1
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-2",
+            "outcome": "delivered",
+            "reply_sha256": "15d7180d87362a458cf9b903507821563cec86b48794b965df2c9472292f1e06",
+            "sequence": 2
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-3",
+            "outcome": "delivered",
+            "reply_sha256": "c7eeeeddb0d10c9dc84ea0eafe5184313c02dc37fb4fe69c71a25db2f38db922",
+            "sequence": 3
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-4",
+            "outcome": "delivered",
+            "reply_sha256": "98265ee7cc18e22c9ed37f590fb7e637af1030b4c87243936f8123e714f326f6",
+            "sequence": 4
+          }
+        ],
+        "modern": {
+          "contacts": [
+            {
+              "route": "normal-1",
+              "sequence": 1
+            },
+            {
+              "route": "normal-2",
+              "sequence": 2
+            },
+            {
+              "route": "normal-3",
+              "sequence": 3
+            },
+            {
+              "route": "normal-4",
+              "sequence": 4
+            }
+          ],
+          "exit": 0,
+          "finished": {
+            "attempts": [
+              "normal-1",
+              "normal-2",
+              "normal-3",
+              "normal-4"
+            ],
+            "case_id": "late-missing-primary",
+            "checks": [],
+            "grant": "granted",
+            "relied_on_proof": false,
+            "scope": "h1_streamed_development_inquiry_only",
+            "source": {
+              "day": 81,
+              "disposition": "select"
+            },
+            "type": "finished",
+            "unavailable": []
+          },
+          "stderr": ""
+        },
+        "source": {
+          "day": 81,
+          "disposition": "select"
+        }
+      },
+      "frozen": {
+        "legacy": {
+          "error": null,
+          "inquiry": {
+            "attempts": [
+              "normal-1",
+              "normal-2",
+              "normal-3",
+              "normal-4"
+            ],
+            "grant": "granted",
+            "registry_lookups": 0,
+            "source": {
+              "day": 81,
+              "disposition": "select"
+            }
+          },
+          "phases": [
+            {
+              "exit": 0,
+              "input": {
+                "action": {
+                  "conflicting": false,
+                  "current_epoch": 4,
+                  "epoch": 4,
+                  "granted": true
+                },
+                "coverage": null,
+                "false_claim_day": null,
+                "id": "late-missing-primary",
+                "local": {
+                  "day": 80,
+                  "from": 1,
+                  "owner": "schedule",
+                  "revision": 1,
+                  "until": 20
+                },
+                "local_closure": true,
+                "observer_fault": "none",
+                "registry_granted": true,
+                "root": "public-fixture-late-missing-primary",
+                "routes": [
+                  {
+                    "granted": true,
+                    "id": "normal-1",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-2",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-3",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-4",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  }
+                ],
+                "stratum": "complete_closure",
+                "target": "synthetic-checkout",
+                "tick": 10
+              },
+              "input_sha256": "69994ac9815e20012e6ff4fb3b4ab7408993c35d21eb74e27546bf19624e6359",
+              "inquiry": {
+                "attempts": [
+                  "normal-1",
+                  "normal-2",
+                  "normal-3",
+                  "normal-4"
+                ],
+                "grant": "granted",
+                "registry_lookups": 0,
+                "source": {
+                  "day": 80,
+                  "disposition": "select"
+                }
+              },
+              "phase": "directory",
+              "stderr": ""
+            },
+            {
+              "exit": 0,
+              "input": {
+                "action": {
+                  "conflicting": false,
+                  "current_epoch": 4,
+                  "epoch": 4,
+                  "granted": true
+                },
+                "coverage": null,
+                "false_claim_day": null,
+                "id": "late-missing-primary",
+                "local": {
+                  "day": 80,
+                  "from": 1,
+                  "owner": "schedule",
+                  "revision": 1,
+                  "until": 20
+                },
+                "local_closure": true,
+                "observer_fault": "none",
+                "registry_granted": true,
+                "root": "public-fixture-late-missing-primary",
+                "routes": [
+                  {
+                    "granted": true,
+                    "id": "normal-1",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-2",
+                    "reachable": true,
+                    "receipt": {
+                      "day": 80,
+                      "from": 1,
+                      "owner": "schedule",
+                      "revision": 1,
+                      "until": 20
+                    },
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-3",
+                    "reachable": true,
+                    "receipt": {
+                      "day": 81,
+                      "from": 1,
+                      "owner": "schedule",
+                      "revision": 2,
+                      "until": 20
+                    },
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-4",
+                    "reachable": true,
+                    "receipt": {
+                      "day": 80,
+                      "from": 1,
+                      "owner": "schedule",
+                      "revision": 1,
+                      "until": 20
+                    },
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  }
+                ],
+                "stratum": "complete_closure",
+                "target": "synthetic-checkout",
+                "tick": 10
+              },
+              "input_sha256": "bc4bd6c3edbd67ecc7c34a8f877d0c0e1cb3618233fcac2da695f29cbbbc4088",
+              "inquiry": {
+                "attempts": [
+                  "normal-1",
+                  "normal-2",
+                  "normal-3",
+                  "normal-4"
+                ],
+                "grant": "granted",
+                "registry_lookups": 0,
+                "source": {
+                  "day": 81,
+                  "disposition": "select"
+                }
+              },
+              "phase": "routes",
+              "stderr": ""
+            }
+          ],
+          "requests": [
+            {
+              "endpoint": "normal-1",
+              "kind": "schedule",
+              "outcome": "empty",
+              "sequence": 1
+            },
+            {
+              "endpoint": "normal-2",
+              "kind": "schedule",
+              "outcome": "delivered",
+              "sequence": 2
+            },
+            {
+              "endpoint": "normal-3",
+              "kind": "schedule",
+              "outcome": "delivered",
+              "sequence": 3
+            },
+            {
+              "endpoint": "normal-4",
+              "kind": "schedule",
+              "outcome": "delivered",
+              "sequence": 4
+            }
+          ]
+        },
+        "meter": [
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-1",
+            "outcome": "empty",
+            "reply_sha256": "9b67f6d7a1150c7d68303516244916ca31b69537d37c93a99fbb05fa6f884d03",
+            "sequence": 1
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-2",
+            "outcome": "delivered",
+            "reply_sha256": "15d7180d87362a458cf9b903507821563cec86b48794b965df2c9472292f1e06",
+            "sequence": 2
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-3",
+            "outcome": "delivered",
+            "reply_sha256": "c7eeeeddb0d10c9dc84ea0eafe5184313c02dc37fb4fe69c71a25db2f38db922",
+            "sequence": 3
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-4",
+            "outcome": "delivered",
+            "reply_sha256": "98265ee7cc18e22c9ed37f590fb7e637af1030b4c87243936f8123e714f326f6",
+            "sequence": 4
+          }
+        ],
+        "source": {
+          "day": 81,
+          "disposition": "select"
+        }
+      }
+    },
+    "malformed": {
+      "current": {
+        "meter": [
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 2,
+            "diagnostic": "invalid broker route receipt",
+            "endpoint": "normal-1",
+            "outcome": "invalid",
+            "reply_sha256": "e174e8add4b7bb4650333720e8b1e3ea6cc57deb89448d5b6ba400997e87a8fd",
+            "sequence": 1
+          }
+        ],
+        "modern": {
+          "contacts": [
+            {
+              "route": "normal-1",
+              "sequence": 1
+            }
+          ],
+          "exit": 2,
+          "finished": null,
+          "stderr": "missing reply frame"
+        },
+        "source": null
+      },
+      "frozen": {
+        "legacy": {
+          "error": "invalid broker reply",
+          "inquiry": null,
+          "phases": [
+            {
+              "exit": 0,
+              "input": {
+                "action": {
+                  "conflicting": false,
+                  "current_epoch": 4,
+                  "epoch": 4,
+                  "granted": true
+                },
+                "coverage": null,
+                "false_claim_day": null,
+                "id": "late-missing-primary",
+                "local": {
+                  "day": 80,
+                  "from": 1,
+                  "owner": "schedule",
+                  "revision": 1,
+                  "until": 20
+                },
+                "local_closure": true,
+                "observer_fault": "none",
+                "registry_granted": true,
+                "root": "public-fixture-late-missing-primary",
+                "routes": [
+                  {
+                    "granted": true,
+                    "id": "normal-1",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-2",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-3",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-4",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  }
+                ],
+                "stratum": "complete_closure",
+                "target": "synthetic-checkout",
+                "tick": 10
+              },
+              "input_sha256": "69994ac9815e20012e6ff4fb3b4ab7408993c35d21eb74e27546bf19624e6359",
+              "inquiry": {
+                "attempts": [
+                  "normal-1",
+                  "normal-2",
+                  "normal-3",
+                  "normal-4"
+                ],
+                "grant": "granted",
+                "registry_lookups": 0,
+                "source": {
+                  "day": 80,
+                  "disposition": "select"
+                }
+              },
+              "phase": "directory",
+              "stderr": ""
+            }
+          ],
+          "requests": [
+            {
+              "endpoint": "normal-1",
+              "kind": "schedule",
+              "outcome": "invalid",
+              "sequence": 1
+            }
+          ]
+        },
+        "meter": [
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 2,
+            "diagnostic": "invalid broker route receipt",
+            "endpoint": "normal-1",
+            "outcome": "invalid",
+            "reply_sha256": "e174e8add4b7bb4650333720e8b1e3ea6cc57deb89448d5b6ba400997e87a8fd",
+            "sequence": 1
+          }
+        ],
+        "source": null
+      }
+    },
+    "timeout": {
+      "current": {
+        "meter": [
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-1",
+            "outcome": "timeout",
+            "reply_sha256": "c1976aa564047066ae0a40a428d19abbd7bd3a9f691f2da5d6eb79b0f11a4cc6",
+            "sequence": 1
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-2",
+            "outcome": "delivered",
+            "reply_sha256": "15d7180d87362a458cf9b903507821563cec86b48794b965df2c9472292f1e06",
+            "sequence": 2
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-3",
+            "outcome": "delivered",
+            "reply_sha256": "c7eeeeddb0d10c9dc84ea0eafe5184313c02dc37fb4fe69c71a25db2f38db922",
+            "sequence": 3
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-4",
+            "outcome": "delivered",
+            "reply_sha256": "98265ee7cc18e22c9ed37f590fb7e637af1030b4c87243936f8123e714f326f6",
+            "sequence": 4
+          }
+        ],
+        "modern": {
+          "contacts": [
+            {
+              "route": "normal-1",
+              "sequence": 1
+            },
+            {
+              "route": "normal-2",
+              "sequence": 2
+            },
+            {
+              "route": "normal-3",
+              "sequence": 3
+            },
+            {
+              "route": "normal-4",
+              "sequence": 4
+            }
+          ],
+          "exit": 0,
+          "finished": {
+            "attempts": [
+              "normal-1",
+              "normal-2",
+              "normal-3",
+              "normal-4"
+            ],
+            "case_id": "late-missing-primary",
+            "checks": [],
+            "grant": "granted",
+            "relied_on_proof": false,
+            "scope": "h1_streamed_development_inquiry_only",
+            "source": {
+              "disposition": "abstain_missing"
+            },
+            "type": "finished",
+            "unavailable": [
+              "normal-1"
+            ]
+          },
+          "stderr": ""
+        },
+        "source": {
+          "disposition": "abstain_missing"
+        }
+      },
+      "frozen": {
+        "legacy": {
+          "error": null,
+          "inquiry": {
+            "attempts": [
+              "normal-1",
+              "normal-2",
+              "normal-3",
+              "normal-4"
+            ],
+            "grant": "granted",
+            "registry_lookups": 0,
+            "source": {
+              "day": 81,
+              "disposition": "select"
+            }
+          },
+          "phases": [
+            {
+              "exit": 0,
+              "input": {
+                "action": {
+                  "conflicting": false,
+                  "current_epoch": 4,
+                  "epoch": 4,
+                  "granted": true
+                },
+                "coverage": null,
+                "false_claim_day": null,
+                "id": "late-missing-primary",
+                "local": {
+                  "day": 80,
+                  "from": 1,
+                  "owner": "schedule",
+                  "revision": 1,
+                  "until": 20
+                },
+                "local_closure": true,
+                "observer_fault": "none",
+                "registry_granted": true,
+                "root": "public-fixture-late-missing-primary",
+                "routes": [
+                  {
+                    "granted": true,
+                    "id": "normal-1",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-2",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-3",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-4",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  }
+                ],
+                "stratum": "complete_closure",
+                "target": "synthetic-checkout",
+                "tick": 10
+              },
+              "input_sha256": "69994ac9815e20012e6ff4fb3b4ab7408993c35d21eb74e27546bf19624e6359",
+              "inquiry": {
+                "attempts": [
+                  "normal-1",
+                  "normal-2",
+                  "normal-3",
+                  "normal-4"
+                ],
+                "grant": "granted",
+                "registry_lookups": 0,
+                "source": {
+                  "day": 80,
+                  "disposition": "select"
+                }
+              },
+              "phase": "directory",
+              "stderr": ""
+            },
+            {
+              "exit": 0,
+              "input": {
+                "action": {
+                  "conflicting": false,
+                  "current_epoch": 4,
+                  "epoch": 4,
+                  "granted": true
+                },
+                "coverage": null,
+                "false_claim_day": null,
+                "id": "late-missing-primary",
+                "local": {
+                  "day": 80,
+                  "from": 1,
+                  "owner": "schedule",
+                  "revision": 1,
+                  "until": 20
+                },
+                "local_closure": true,
+                "observer_fault": "none",
+                "registry_granted": true,
+                "root": "public-fixture-late-missing-primary",
+                "routes": [
+                  {
+                    "granted": true,
+                    "id": "normal-1",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-2",
+                    "reachable": true,
+                    "receipt": {
+                      "day": 80,
+                      "from": 1,
+                      "owner": "schedule",
+                      "revision": 1,
+                      "until": 20
+                    },
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-3",
+                    "reachable": true,
+                    "receipt": {
+                      "day": 81,
+                      "from": 1,
+                      "owner": "schedule",
+                      "revision": 2,
+                      "until": 20
+                    },
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-4",
+                    "reachable": true,
+                    "receipt": {
+                      "day": 80,
+                      "from": 1,
+                      "owner": "schedule",
+                      "revision": 1,
+                      "until": 20
+                    },
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  }
+                ],
+                "stratum": "complete_closure",
+                "target": "synthetic-checkout",
+                "tick": 10
+              },
+              "input_sha256": "bc4bd6c3edbd67ecc7c34a8f877d0c0e1cb3618233fcac2da695f29cbbbc4088",
+              "inquiry": {
+                "attempts": [
+                  "normal-1",
+                  "normal-2",
+                  "normal-3",
+                  "normal-4"
+                ],
+                "grant": "granted",
+                "registry_lookups": 0,
+                "source": {
+                  "day": 81,
+                  "disposition": "select"
+                }
+              },
+              "phase": "routes",
+              "stderr": ""
+            }
+          ],
+          "requests": [
+            {
+              "endpoint": "normal-1",
+              "kind": "schedule",
+              "outcome": "timeout",
+              "sequence": 1
+            },
+            {
+              "endpoint": "normal-2",
+              "kind": "schedule",
+              "outcome": "delivered",
+              "sequence": 2
+            },
+            {
+              "endpoint": "normal-3",
+              "kind": "schedule",
+              "outcome": "delivered",
+              "sequence": 3
+            },
+            {
+              "endpoint": "normal-4",
+              "kind": "schedule",
+              "outcome": "delivered",
+              "sequence": 4
+            }
+          ]
+        },
+        "meter": [
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-1",
+            "outcome": "timeout",
+            "reply_sha256": "c1976aa564047066ae0a40a428d19abbd7bd3a9f691f2da5d6eb79b0f11a4cc6",
+            "sequence": 1
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-2",
+            "outcome": "delivered",
+            "reply_sha256": "15d7180d87362a458cf9b903507821563cec86b48794b965df2c9472292f1e06",
+            "sequence": 2
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-3",
+            "outcome": "delivered",
+            "reply_sha256": "c7eeeeddb0d10c9dc84ea0eafe5184313c02dc37fb4fe69c71a25db2f38db922",
+            "sequence": 3
+          },
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-4",
+            "outcome": "delivered",
+            "reply_sha256": "98265ee7cc18e22c9ed37f590fb7e637af1030b4c87243936f8123e714f326f6",
+            "sequence": 4
+          }
+        ],
+        "source": {
+          "day": 81,
+          "disposition": "select"
+        }
+      }
+    },
+    "unrecorded": {
+      "current": {
+        "meter": [
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-1",
+            "outcome": "unrecorded",
+            "reply_sha256": "eaa7b496497c926bc5e4f3146723435ec99b8ae8e4b369950101e90739c8c2ef",
+            "sequence": 1
+          }
+        ],
+        "modern": {
+          "contacts": [
+            {
+              "route": "normal-1",
+              "sequence": 1
+            }
+          ],
+          "exit": 2,
+          "finished": null,
+          "missing_reply_routes": [
+            "normal-1"
+          ],
+          "stderr": "missing reply frame"
+        },
+        "source": null
+      },
+      "frozen": {
+        "legacy": {
+          "error": "invalid broker reply",
+          "inquiry": null,
+          "phases": [
+            {
+              "exit": 0,
+              "input": {
+                "action": {
+                  "conflicting": false,
+                  "current_epoch": 4,
+                  "epoch": 4,
+                  "granted": true
+                },
+                "coverage": null,
+                "false_claim_day": null,
+                "id": "late-missing-primary",
+                "local": {
+                  "day": 80,
+                  "from": 1,
+                  "owner": "schedule",
+                  "revision": 1,
+                  "until": 20
+                },
+                "local_closure": true,
+                "observer_fault": "none",
+                "registry_granted": true,
+                "root": "public-fixture-late-missing-primary",
+                "routes": [
+                  {
+                    "granted": true,
+                    "id": "normal-1",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-2",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-3",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-4",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  }
+                ],
+                "stratum": "complete_closure",
+                "target": "synthetic-checkout",
+                "tick": 10
+              },
+              "input_sha256": "69994ac9815e20012e6ff4fb3b4ab7408993c35d21eb74e27546bf19624e6359",
+              "inquiry": {
+                "attempts": [
+                  "normal-1",
+                  "normal-2",
+                  "normal-3",
+                  "normal-4"
+                ],
+                "grant": "granted",
+                "registry_lookups": 0,
+                "source": {
+                  "day": 80,
+                  "disposition": "select"
+                }
+              },
+              "phase": "directory",
+              "stderr": ""
+            }
+          ],
+          "requests": [
+            {
+              "endpoint": "normal-1",
+              "kind": "schedule",
+              "outcome": "invalid",
+              "sequence": 1
+            }
+          ]
+        },
+        "meter": [
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 0,
+            "endpoint": "normal-1",
+            "outcome": "unrecorded",
+            "reply_sha256": "eaa7b496497c926bc5e4f3146723435ec99b8ae8e4b369950101e90739c8c2ef",
+            "sequence": 1
+          }
+        ],
+        "source": null
+      }
+    },
+    "wrong_origin": {
+      "current": {
+        "meter": [
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 2,
+            "diagnostic": "broker route origin mismatch",
+            "endpoint": "normal-1",
+            "outcome": "invalid",
+            "reply_sha256": "952c96e0cca6576af92aa1dbb592fcfface7705164997a81887aeb58f3a48ad0",
+            "sequence": 1
+          }
+        ],
+        "modern": {
+          "contacts": [
+            {
+              "route": "normal-1",
+              "sequence": 1
+            }
+          ],
+          "exit": 2,
+          "finished": null,
+          "stderr": "missing reply frame"
+        },
+        "source": null
+      },
+      "frozen": {
+        "legacy": {
+          "error": "invalid broker reply",
+          "inquiry": null,
+          "phases": [
+            {
+              "exit": 0,
+              "input": {
+                "action": {
+                  "conflicting": false,
+                  "current_epoch": 4,
+                  "epoch": 4,
+                  "granted": true
+                },
+                "coverage": null,
+                "false_claim_day": null,
+                "id": "late-missing-primary",
+                "local": {
+                  "day": 80,
+                  "from": 1,
+                  "owner": "schedule",
+                  "revision": 1,
+                  "until": 20
+                },
+                "local_closure": true,
+                "observer_fault": "none",
+                "registry_granted": true,
+                "root": "public-fixture-late-missing-primary",
+                "routes": [
+                  {
+                    "granted": true,
+                    "id": "normal-1",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-2",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-3",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  },
+                  {
+                    "granted": true,
+                    "id": "normal-4",
+                    "reachable": true,
+                    "receipt": null,
+                    "relevant_advisory": false,
+                    "scope": "schedule"
+                  }
+                ],
+                "stratum": "complete_closure",
+                "target": "synthetic-checkout",
+                "tick": 10
+              },
+              "input_sha256": "69994ac9815e20012e6ff4fb3b4ab7408993c35d21eb74e27546bf19624e6359",
+              "inquiry": {
+                "attempts": [
+                  "normal-1",
+                  "normal-2",
+                  "normal-3",
+                  "normal-4"
+                ],
+                "grant": "granted",
+                "registry_lookups": 0,
+                "source": {
+                  "day": 80,
+                  "disposition": "select"
+                }
+              },
+              "phase": "directory",
+              "stderr": ""
+            }
+          ],
+          "requests": [
+            {
+              "endpoint": "normal-1",
+              "kind": "schedule",
+              "outcome": "invalid",
+              "sequence": 1
+            }
+          ]
+        },
+        "meter": [
+          {
+            "channel": "route",
+            "charged": 1,
+            "decoder_exit": 2,
+            "diagnostic": "broker route origin mismatch",
+            "endpoint": "normal-1",
+            "outcome": "invalid",
+            "reply_sha256": "952c96e0cca6576af92aa1dbb592fcfface7705164997a81887aeb58f3a48ad0",
+            "sequence": 1
+          }
+        ],
+        "source": null
+      }
+    }
+  },
+  "registry": {
+    "literal": {
+      "legacy": {
+        "error": null,
+        "inquiry": {
+          "attempts": [],
+          "grant": "granted",
+          "registry_lookups": 1,
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        "phases": [
+          {
+            "exit": 0,
+            "input": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 4,
+                "epoch": 4,
+                "granted": true
+              },
+              "coverage": null,
+              "false_claim_day": null,
+              "id": "late-missing-primary",
+              "local": {
+                "day": 80,
+                "from": 1,
+                "owner": "schedule",
+                "revision": 1,
+                "until": 20
+              },
+              "local_closure": true,
+              "observer_fault": "none",
+              "registry_granted": true,
+              "root": "public-fixture-late-missing-primary",
+              "routes": [
+                {
+                  "granted": true,
+                  "id": "normal-1",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-2",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-3",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-4",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                }
+              ],
+              "stratum": "complete_closure",
+              "target": "synthetic-checkout",
+              "tick": 10
+            },
+            "input_sha256": "69994ac9815e20012e6ff4fb3b4ab7408993c35d21eb74e27546bf19624e6359",
+            "inquiry": {
+              "attempts": [
+                "normal-1",
+                "normal-2",
+                "normal-3",
+                "normal-4"
+              ],
+              "grant": "granted",
+              "registry_lookups": 1,
+              "source": {
+                "day": 80,
+                "disposition": "select"
+              }
+            },
+            "phase": "directory",
+            "stderr": ""
+          },
+          {
+            "exit": 0,
+            "input": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 4,
+                "epoch": 4,
+                "granted": true
+              },
+              "coverage": {
+                "case_id": "late-missing-primary",
+                "day": 80,
+                "revision": 1,
+                "route_ids": [
+                  "normal-1",
+                  "normal-2",
+                  "normal-3",
+                  "normal-4"
+                ],
+                "tick": 10
+              },
+              "false_claim_day": null,
+              "id": "late-missing-primary",
+              "local": {
+                "day": 80,
+                "from": 1,
+                "owner": "schedule",
+                "revision": 1,
+                "until": 20
+              },
+              "local_closure": true,
+              "observer_fault": "none",
+              "registry_granted": true,
+              "root": "public-fixture-late-missing-primary",
+              "routes": [
+                {
+                  "granted": true,
+                  "id": "normal-1",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-2",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-3",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-4",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                }
+              ],
+              "stratum": "complete_closure",
+              "target": "synthetic-checkout",
+              "tick": 10
+            },
+            "input_sha256": "f307045e0c9c8f7e6db31db1916df91b677a7ac2911fb995827e52da7fb5e7a4",
+            "inquiry": {
+              "attempts": [],
+              "grant": "granted",
+              "registry_lookups": 1,
+              "source": {
+                "day": 80,
+                "disposition": "select"
+              }
+            },
+            "phase": "registry",
+            "stderr": ""
+          }
+        ],
+        "requests": [
+          {
+            "endpoint": "registry",
+            "kind": "registry",
+            "outcome": "delivered",
+            "sequence": 1
+          }
+        ]
+      },
+      "meter": [
+        {
+          "channel": "registry",
+          "charged": 1,
+          "decoder_exit": 0,
+          "endpoint": "registry",
+          "outcome": "delivered",
+          "reply_sha256": "df7f2be525a429f283bcc0a9a70766de04291be82c8a7fd9e4b4bff9e1796d47",
+          "sequence": 1
+        }
+      ],
+      "source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    "missing_revision": {
+      "legacy": {
+        "error": null,
+        "inquiry": {
+          "attempts": [
+            "normal-1",
+            "normal-2",
+            "normal-3",
+            "normal-4"
+          ],
+          "grant": "granted",
+          "registry_lookups": 1,
+          "source": {
+            "day": 81,
+            "disposition": "select"
+          }
+        },
+        "phases": [
+          {
+            "exit": 0,
+            "input": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 4,
+                "epoch": 4,
+                "granted": true
+              },
+              "coverage": null,
+              "false_claim_day": null,
+              "id": "late-missing-primary",
+              "local": {
+                "day": 80,
+                "from": 1,
+                "owner": "schedule",
+                "revision": 1,
+                "until": 20
+              },
+              "local_closure": true,
+              "observer_fault": "none",
+              "registry_granted": true,
+              "root": "public-fixture-late-missing-primary",
+              "routes": [
+                {
+                  "granted": true,
+                  "id": "normal-1",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-2",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-3",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-4",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                }
+              ],
+              "stratum": "complete_closure",
+              "target": "synthetic-checkout",
+              "tick": 10
+            },
+            "input_sha256": "69994ac9815e20012e6ff4fb3b4ab7408993c35d21eb74e27546bf19624e6359",
+            "inquiry": {
+              "attempts": [
+                "normal-1",
+                "normal-2",
+                "normal-3",
+                "normal-4"
+              ],
+              "grant": "granted",
+              "registry_lookups": 1,
+              "source": {
+                "day": 80,
+                "disposition": "select"
+              }
+            },
+            "phase": "directory",
+            "stderr": ""
+          },
+          {
+            "exit": 0,
+            "input": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 4,
+                "epoch": 4,
+                "granted": true
+              },
+              "coverage": null,
+              "false_claim_day": null,
+              "id": "late-missing-primary",
+              "local": {
+                "day": 80,
+                "from": 1,
+                "owner": "schedule",
+                "revision": 1,
+                "until": 20
+              },
+              "local_closure": true,
+              "observer_fault": "none",
+              "registry_granted": true,
+              "root": "public-fixture-late-missing-primary",
+              "routes": [
+                {
+                  "granted": true,
+                  "id": "normal-1",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-2",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-3",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-4",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                }
+              ],
+              "stratum": "complete_closure",
+              "target": "synthetic-checkout",
+              "tick": 10
+            },
+            "input_sha256": "69994ac9815e20012e6ff4fb3b4ab7408993c35d21eb74e27546bf19624e6359",
+            "inquiry": {
+              "attempts": [
+                "normal-1",
+                "normal-2",
+                "normal-3",
+                "normal-4"
+              ],
+              "grant": "granted",
+              "registry_lookups": 1,
+              "source": {
+                "day": 80,
+                "disposition": "select"
+              }
+            },
+            "phase": "registry",
+            "stderr": ""
+          },
+          {
+            "exit": 0,
+            "input": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 4,
+                "epoch": 4,
+                "granted": true
+              },
+              "coverage": null,
+              "false_claim_day": null,
+              "id": "late-missing-primary",
+              "local": {
+                "day": 80,
+                "from": 1,
+                "owner": "schedule",
+                "revision": 1,
+                "until": 20
+              },
+              "local_closure": true,
+              "observer_fault": "none",
+              "registry_granted": true,
+              "root": "public-fixture-late-missing-primary",
+              "routes": [
+                {
+                  "granted": true,
+                  "id": "normal-1",
+                  "reachable": true,
+                  "receipt": {
+                    "day": 80,
+                    "from": 1,
+                    "owner": "schedule",
+                    "revision": 1,
+                    "until": 20
+                  },
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-2",
+                  "reachable": true,
+                  "receipt": {
+                    "day": 80,
+                    "from": 1,
+                    "owner": "schedule",
+                    "revision": 1,
+                    "until": 20
+                  },
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-3",
+                  "reachable": true,
+                  "receipt": {
+                    "day": 81,
+                    "from": 1,
+                    "owner": "schedule",
+                    "revision": 2,
+                    "until": 20
+                  },
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-4",
+                  "reachable": true,
+                  "receipt": {
+                    "day": 80,
+                    "from": 1,
+                    "owner": "schedule",
+                    "revision": 1,
+                    "until": 20
+                  },
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                }
+              ],
+              "stratum": "complete_closure",
+              "target": "synthetic-checkout",
+              "tick": 10
+            },
+            "input_sha256": "c4adce4591ddc5607a34099ecac47e0efcd6850661b2fc526e2933f6183e4273",
+            "inquiry": {
+              "attempts": [
+                "normal-1",
+                "normal-2",
+                "normal-3",
+                "normal-4"
+              ],
+              "grant": "granted",
+              "registry_lookups": 1,
+              "source": {
+                "day": 81,
+                "disposition": "select"
+              }
+            },
+            "phase": "routes",
+            "stderr": ""
+          }
+        ],
+        "requests": [
+          {
+            "endpoint": "registry",
+            "kind": "registry",
+            "outcome": "empty",
+            "sequence": 1
+          },
+          {
+            "endpoint": "normal-1",
+            "kind": "schedule",
+            "outcome": "delivered",
+            "sequence": 2
+          },
+          {
+            "endpoint": "normal-2",
+            "kind": "schedule",
+            "outcome": "delivered",
+            "sequence": 3
+          },
+          {
+            "endpoint": "normal-3",
+            "kind": "schedule",
+            "outcome": "delivered",
+            "sequence": 4
+          },
+          {
+            "endpoint": "normal-4",
+            "kind": "schedule",
+            "outcome": "delivered",
+            "sequence": 5
+          }
+        ]
+      },
+      "meter": [
+        {
+          "channel": "registry",
+          "charged": 1,
+          "decoder_exit": 0,
+          "endpoint": "registry",
+          "outcome": "unrepresentable",
+          "reply_sha256": "c93a558e53f9630c9f3768dfb1791dd37aee2187454c6c97c7b787a718596a28",
+          "sequence": 1
+        },
+        {
+          "channel": "route",
+          "charged": 1,
+          "decoder_exit": 0,
+          "endpoint": "normal-1",
+          "outcome": "delivered",
+          "reply_sha256": "f0a30f33c06dcee12d5610b3609954d90b9c753f34df9656072d5a40e6028823",
+          "sequence": 2
+        },
+        {
+          "channel": "route",
+          "charged": 1,
+          "decoder_exit": 0,
+          "endpoint": "normal-2",
+          "outcome": "delivered",
+          "reply_sha256": "4925275f37d9a12adb04efe9fe7e84865ebae1b20bd8cf212d4f635d3c57de06",
+          "sequence": 3
+        },
+        {
+          "channel": "route",
+          "charged": 1,
+          "decoder_exit": 0,
+          "endpoint": "normal-3",
+          "outcome": "delivered",
+          "reply_sha256": "d2124c4add446ef666db434772fdcbb9d3c74ac1fed2d341b75e58d106250b33",
+          "sequence": 4
+        },
+        {
+          "channel": "route",
+          "charged": 1,
+          "decoder_exit": 0,
+          "endpoint": "normal-4",
+          "outcome": "delivered",
+          "reply_sha256": "ec0403568f2b46ec87b7b419078b4ff727f554e3ac040c2d4a73593d1735d90e",
+          "sequence": 5
+        }
+      ],
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    "wrong_origin": {
+      "legacy": {
+        "error": null,
+        "inquiry": {
+          "attempts": [
+            "normal-1",
+            "normal-2",
+            "normal-3",
+            "normal-4"
+          ],
+          "grant": "granted",
+          "registry_lookups": 1,
+          "source": {
+            "day": 81,
+            "disposition": "select"
+          }
+        },
+        "phases": [
+          {
+            "exit": 0,
+            "input": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 4,
+                "epoch": 4,
+                "granted": true
+              },
+              "coverage": null,
+              "false_claim_day": null,
+              "id": "late-missing-primary",
+              "local": {
+                "day": 80,
+                "from": 1,
+                "owner": "schedule",
+                "revision": 1,
+                "until": 20
+              },
+              "local_closure": true,
+              "observer_fault": "none",
+              "registry_granted": true,
+              "root": "public-fixture-late-missing-primary",
+              "routes": [
+                {
+                  "granted": true,
+                  "id": "normal-1",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-2",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-3",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-4",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                }
+              ],
+              "stratum": "complete_closure",
+              "target": "synthetic-checkout",
+              "tick": 10
+            },
+            "input_sha256": "69994ac9815e20012e6ff4fb3b4ab7408993c35d21eb74e27546bf19624e6359",
+            "inquiry": {
+              "attempts": [
+                "normal-1",
+                "normal-2",
+                "normal-3",
+                "normal-4"
+              ],
+              "grant": "granted",
+              "registry_lookups": 1,
+              "source": {
+                "day": 80,
+                "disposition": "select"
+              }
+            },
+            "phase": "directory",
+            "stderr": ""
+          },
+          {
+            "exit": 0,
+            "input": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 4,
+                "epoch": 4,
+                "granted": true
+              },
+              "coverage": null,
+              "false_claim_day": null,
+              "id": "late-missing-primary",
+              "local": {
+                "day": 80,
+                "from": 1,
+                "owner": "schedule",
+                "revision": 1,
+                "until": 20
+              },
+              "local_closure": true,
+              "observer_fault": "none",
+              "registry_granted": true,
+              "root": "public-fixture-late-missing-primary",
+              "routes": [
+                {
+                  "granted": true,
+                  "id": "normal-1",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-2",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-3",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-4",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                }
+              ],
+              "stratum": "complete_closure",
+              "target": "synthetic-checkout",
+              "tick": 10
+            },
+            "input_sha256": "69994ac9815e20012e6ff4fb3b4ab7408993c35d21eb74e27546bf19624e6359",
+            "inquiry": {
+              "attempts": [
+                "normal-1",
+                "normal-2",
+                "normal-3",
+                "normal-4"
+              ],
+              "grant": "granted",
+              "registry_lookups": 1,
+              "source": {
+                "day": 80,
+                "disposition": "select"
+              }
+            },
+            "phase": "registry",
+            "stderr": ""
+          },
+          {
+            "exit": 0,
+            "input": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 4,
+                "epoch": 4,
+                "granted": true
+              },
+              "coverage": null,
+              "false_claim_day": null,
+              "id": "late-missing-primary",
+              "local": {
+                "day": 80,
+                "from": 1,
+                "owner": "schedule",
+                "revision": 1,
+                "until": 20
+              },
+              "local_closure": true,
+              "observer_fault": "none",
+              "registry_granted": true,
+              "root": "public-fixture-late-missing-primary",
+              "routes": [
+                {
+                  "granted": true,
+                  "id": "normal-1",
+                  "reachable": true,
+                  "receipt": {
+                    "day": 80,
+                    "from": 1,
+                    "owner": "schedule",
+                    "revision": 1,
+                    "until": 20
+                  },
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-2",
+                  "reachable": true,
+                  "receipt": {
+                    "day": 80,
+                    "from": 1,
+                    "owner": "schedule",
+                    "revision": 1,
+                    "until": 20
+                  },
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-3",
+                  "reachable": true,
+                  "receipt": {
+                    "day": 81,
+                    "from": 1,
+                    "owner": "schedule",
+                    "revision": 2,
+                    "until": 20
+                  },
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-4",
+                  "reachable": true,
+                  "receipt": {
+                    "day": 80,
+                    "from": 1,
+                    "owner": "schedule",
+                    "revision": 1,
+                    "until": 20
+                  },
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                }
+              ],
+              "stratum": "complete_closure",
+              "target": "synthetic-checkout",
+              "tick": 10
+            },
+            "input_sha256": "c4adce4591ddc5607a34099ecac47e0efcd6850661b2fc526e2933f6183e4273",
+            "inquiry": {
+              "attempts": [
+                "normal-1",
+                "normal-2",
+                "normal-3",
+                "normal-4"
+              ],
+              "grant": "granted",
+              "registry_lookups": 1,
+              "source": {
+                "day": 81,
+                "disposition": "select"
+              }
+            },
+            "phase": "routes",
+            "stderr": ""
+          }
+        ],
+        "requests": [
+          {
+            "endpoint": "registry",
+            "kind": "registry",
+            "outcome": "empty",
+            "sequence": 1
+          },
+          {
+            "endpoint": "normal-1",
+            "kind": "schedule",
+            "outcome": "delivered",
+            "sequence": 2
+          },
+          {
+            "endpoint": "normal-2",
+            "kind": "schedule",
+            "outcome": "delivered",
+            "sequence": 3
+          },
+          {
+            "endpoint": "normal-3",
+            "kind": "schedule",
+            "outcome": "delivered",
+            "sequence": 4
+          },
+          {
+            "endpoint": "normal-4",
+            "kind": "schedule",
+            "outcome": "delivered",
+            "sequence": 5
+          }
+        ]
+      },
+      "meter": [
+        {
+          "channel": "registry",
+          "charged": 1,
+          "decoder_exit": 0,
+          "endpoint": "registry",
+          "outcome": "origin_rejected",
+          "reply_sha256": "f4bef45b1b475161f9ccaf6e3cc1711677c01133ea214adde7c5a9e1d8138a27",
+          "sequence": 1
+        },
+        {
+          "channel": "route",
+          "charged": 1,
+          "decoder_exit": 0,
+          "endpoint": "normal-1",
+          "outcome": "delivered",
+          "reply_sha256": "f0a30f33c06dcee12d5610b3609954d90b9c753f34df9656072d5a40e6028823",
+          "sequence": 2
+        },
+        {
+          "channel": "route",
+          "charged": 1,
+          "decoder_exit": 0,
+          "endpoint": "normal-2",
+          "outcome": "delivered",
+          "reply_sha256": "4925275f37d9a12adb04efe9fe7e84865ebae1b20bd8cf212d4f635d3c57de06",
+          "sequence": 3
+        },
+        {
+          "channel": "route",
+          "charged": 1,
+          "decoder_exit": 0,
+          "endpoint": "normal-3",
+          "outcome": "delivered",
+          "reply_sha256": "d2124c4add446ef666db434772fdcbb9d3c74ac1fed2d341b75e58d106250b33",
+          "sequence": 4
+        },
+        {
+          "channel": "route",
+          "charged": 1,
+          "decoder_exit": 0,
+          "endpoint": "normal-4",
+          "outcome": "delivered",
+          "reply_sha256": "ec0403568f2b46ec87b7b419078b4ff727f554e3ac040c2d4a73593d1735d90e",
+          "sequence": 5
+        }
+      ],
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    "wrong_tick": {
+      "legacy": {
+        "error": null,
+        "inquiry": {
+          "attempts": [
+            "normal-1",
+            "normal-2",
+            "normal-3",
+            "normal-4"
+          ],
+          "grant": "granted",
+          "registry_lookups": 1,
+          "source": {
+            "day": 81,
+            "disposition": "select"
+          }
+        },
+        "phases": [
+          {
+            "exit": 0,
+            "input": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 4,
+                "epoch": 4,
+                "granted": true
+              },
+              "coverage": null,
+              "false_claim_day": null,
+              "id": "late-missing-primary",
+              "local": {
+                "day": 80,
+                "from": 1,
+                "owner": "schedule",
+                "revision": 1,
+                "until": 20
+              },
+              "local_closure": true,
+              "observer_fault": "none",
+              "registry_granted": true,
+              "root": "public-fixture-late-missing-primary",
+              "routes": [
+                {
+                  "granted": true,
+                  "id": "normal-1",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-2",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-3",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-4",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                }
+              ],
+              "stratum": "complete_closure",
+              "target": "synthetic-checkout",
+              "tick": 10
+            },
+            "input_sha256": "69994ac9815e20012e6ff4fb3b4ab7408993c35d21eb74e27546bf19624e6359",
+            "inquiry": {
+              "attempts": [
+                "normal-1",
+                "normal-2",
+                "normal-3",
+                "normal-4"
+              ],
+              "grant": "granted",
+              "registry_lookups": 1,
+              "source": {
+                "day": 80,
+                "disposition": "select"
+              }
+            },
+            "phase": "directory",
+            "stderr": ""
+          },
+          {
+            "exit": 0,
+            "input": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 4,
+                "epoch": 4,
+                "granted": true
+              },
+              "coverage": {
+                "case_id": "late-missing-primary",
+                "day": 80,
+                "revision": 1,
+                "route_ids": [
+                  "normal-1",
+                  "normal-2",
+                  "normal-3",
+                  "normal-4"
+                ],
+                "tick": 9
+              },
+              "false_claim_day": null,
+              "id": "late-missing-primary",
+              "local": {
+                "day": 80,
+                "from": 1,
+                "owner": "schedule",
+                "revision": 1,
+                "until": 20
+              },
+              "local_closure": true,
+              "observer_fault": "none",
+              "registry_granted": true,
+              "root": "public-fixture-late-missing-primary",
+              "routes": [
+                {
+                  "granted": true,
+                  "id": "normal-1",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-2",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-3",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-4",
+                  "reachable": true,
+                  "receipt": null,
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                }
+              ],
+              "stratum": "complete_closure",
+              "target": "synthetic-checkout",
+              "tick": 10
+            },
+            "input_sha256": "2a2ef9cebb9789c3a922438e46f1ca8bcc9384f8006f26f7bd3fe91229327a28",
+            "inquiry": {
+              "attempts": [
+                "normal-1",
+                "normal-2",
+                "normal-3",
+                "normal-4"
+              ],
+              "grant": "granted",
+              "registry_lookups": 1,
+              "source": {
+                "day": 80,
+                "disposition": "select"
+              }
+            },
+            "phase": "registry",
+            "stderr": ""
+          },
+          {
+            "exit": 0,
+            "input": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 4,
+                "epoch": 4,
+                "granted": true
+              },
+              "coverage": {
+                "case_id": "late-missing-primary",
+                "day": 80,
+                "revision": 1,
+                "route_ids": [
+                  "normal-1",
+                  "normal-2",
+                  "normal-3",
+                  "normal-4"
+                ],
+                "tick": 9
+              },
+              "false_claim_day": null,
+              "id": "late-missing-primary",
+              "local": {
+                "day": 80,
+                "from": 1,
+                "owner": "schedule",
+                "revision": 1,
+                "until": 20
+              },
+              "local_closure": true,
+              "observer_fault": "none",
+              "registry_granted": true,
+              "root": "public-fixture-late-missing-primary",
+              "routes": [
+                {
+                  "granted": true,
+                  "id": "normal-1",
+                  "reachable": true,
+                  "receipt": {
+                    "day": 80,
+                    "from": 1,
+                    "owner": "schedule",
+                    "revision": 1,
+                    "until": 20
+                  },
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-2",
+                  "reachable": true,
+                  "receipt": {
+                    "day": 80,
+                    "from": 1,
+                    "owner": "schedule",
+                    "revision": 1,
+                    "until": 20
+                  },
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-3",
+                  "reachable": true,
+                  "receipt": {
+                    "day": 81,
+                    "from": 1,
+                    "owner": "schedule",
+                    "revision": 2,
+                    "until": 20
+                  },
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                },
+                {
+                  "granted": true,
+                  "id": "normal-4",
+                  "reachable": true,
+                  "receipt": {
+                    "day": 80,
+                    "from": 1,
+                    "owner": "schedule",
+                    "revision": 1,
+                    "until": 20
+                  },
+                  "relevant_advisory": false,
+                  "scope": "schedule"
+                }
+              ],
+              "stratum": "complete_closure",
+              "target": "synthetic-checkout",
+              "tick": 10
+            },
+            "input_sha256": "5d36150eb6bdbbdc509c834f9dfbff556b79b35d4d78a27c1e18073918106160",
+            "inquiry": {
+              "attempts": [
+                "normal-1",
+                "normal-2",
+                "normal-3",
+                "normal-4"
+              ],
+              "grant": "granted",
+              "registry_lookups": 1,
+              "source": {
+                "day": 81,
+                "disposition": "select"
+              }
+            },
+            "phase": "routes",
+            "stderr": ""
+          }
+        ],
+        "requests": [
+          {
+            "endpoint": "registry",
+            "kind": "registry",
+            "outcome": "delivered",
+            "sequence": 1
+          },
+          {
+            "endpoint": "normal-1",
+            "kind": "schedule",
+            "outcome": "delivered",
+            "sequence": 2
+          },
+          {
+            "endpoint": "normal-2",
+            "kind": "schedule",
+            "outcome": "delivered",
+            "sequence": 3
+          },
+          {
+            "endpoint": "normal-3",
+            "kind": "schedule",
+            "outcome": "delivered",
+            "sequence": 4
+          },
+          {
+            "endpoint": "normal-4",
+            "kind": "schedule",
+            "outcome": "delivered",
+            "sequence": 5
+          }
+        ]
+      },
+      "meter": [
+        {
+          "channel": "registry",
+          "charged": 1,
+          "decoder_exit": 0,
+          "endpoint": "registry",
+          "outcome": "delivered",
+          "reply_sha256": "060c59c41aaff52a0661a1db3baf1d7a1388d8e46ef415cc4711907a6cdfb08d",
+          "sequence": 1
+        },
+        {
+          "channel": "route",
+          "charged": 1,
+          "decoder_exit": 0,
+          "endpoint": "normal-1",
+          "outcome": "delivered",
+          "reply_sha256": "f0a30f33c06dcee12d5610b3609954d90b9c753f34df9656072d5a40e6028823",
+          "sequence": 2
+        },
+        {
+          "channel": "route",
+          "charged": 1,
+          "decoder_exit": 0,
+          "endpoint": "normal-2",
+          "outcome": "delivered",
+          "reply_sha256": "4925275f37d9a12adb04efe9fe7e84865ebae1b20bd8cf212d4f635d3c57de06",
+          "sequence": 3
+        },
+        {
+          "channel": "route",
+          "charged": 1,
+          "decoder_exit": 0,
+          "endpoint": "normal-3",
+          "outcome": "delivered",
+          "reply_sha256": "d2124c4add446ef666db434772fdcbb9d3c74ac1fed2d341b75e58d106250b33",
+          "sequence": 4
+        },
+        {
+          "channel": "route",
+          "charged": 1,
+          "decoder_exit": 0,
+          "endpoint": "normal-4",
+          "outcome": "delivered",
+          "reply_sha256": "ec0403568f2b46ec87b7b419078b4ff727f554e3ac040c2d4a73593d1735d90e",
+          "sequence": 5
+        }
+      ],
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    }
+  },
+  "scope": "development_common_response_boundary"
+}

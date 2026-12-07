@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.13 · 2026-12-07
+Execution record v1.14 · 2026-12-07
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
@@ -58,6 +58,18 @@ explicitly empty and unavailable replies separately even though the
 old binary projects them to the same input. Keep that difference in
 stress cells. Full comparison still needs an independently operated
 policy, equivalent cost capture, methods review and a fresh private seal.
+
+The [common response boundary](development/common-reply-boundary/README.md)
+exercises the same typed decoder before release to the current pinned
+schedule arm and frozen R2.1. Both kept one charged attempt and stopped
+on first-response corruption, a wrong origin reference or an unrecorded
+reply. Empty and timed-out replies retained separate meter outcomes.
+Literal legacy coverage mapping and fallback replayed. Independent
+endpoint authentication and methods acceptance remain open.
+The separate crossed-intake review also identified a missing check
+between a cell's declared registry state and its independent raw
+observation. Preserve that provenance requirement before using the
+crossed scorer on a sealed run.
 
 The [metered pinned-stream benchmark](development/h1-stream-ledger/README.md)
 ran 51 paired public cells and 204 cost profiles. Both arms resolved
@@ -118,7 +130,8 @@ exposes insufficient nominal-t coverage before any empirical calibration.
 | R2.1 prospective correction | New protocol and executable anchors, prospective budget and robustness criteria, corrected H2 confirmation gate and a fresh sealed set. | Valid first score and byte-identical replay. H1 combined gate failed (19/26 units, 26.9% reduction). False-closure fallback passed 4/4. H2 fixture support (28/32 vs 18/32 source exact, 0 vs 4 confirmation errors). [First R2.1 result](2026-12-07-R21-FIRST-RESULT.md) |
 | H1 pinned session development | Fixed launch arm, prebound roster and trust, close on mismatch, preserve eligible unavailable contact. | Six synthetic process probes replayed. Independent pin ownership, paired ledger capture and untouched holdout remain open. [Pinned session record](development/h1-pinned-session/README.md) |
 | H1 metered development budget | Paired process dispatches, exact sources, attributed costs and preserved budget failures. | 51 paired cells and 204 cost profiles replayed with two arms. The no-proof arm used all 26 contacts before upstream cost. Authentic transport capture and a fresh sealed full comparison remain open. [Metered benchmark](development/h1-stream-ledger/README.md) |
-| H1 crossed development intake | Reconcile the measured arms and preserve the full comparison denominator. | 144 profiles retained the three available arm totals. All 99 primary comparisons were inconclusive. The independent policy operator, common response boundary and fresh seal remain open. [Crossed intake](development/h1-crossed-integration/README.md) |
+| H1 crossed development intake | Reconcile the measured arms and preserve the full comparison denominator. | 144 profiles retained the three available arm totals. All 99 primary comparisons were inconclusive. The independent policy operator, authenticated broker capture and fresh seal remain open. [Crossed intake](development/h1-crossed-integration/README.md) |
+| Common broker admission | Enforce shared response and stop rules before releasing data to the current or frozen runner. Preserve spent attempts, delivery outcomes and literal registry mapping. | First-error contact accounting and prior compatibility bytes reproduced locally. Independent endpoint authentication, final methods approval and real custody remain open. [Common boundary](development/common-reply-boundary/README.md) |
 | H2 pinned inquiry and effect development | Map actual fixture dispatches and captured grant and source to independently read target effects. | Five query sessions and thirteen fixture trials reconciled. Both wrong-day effects retained, thirteen grant decisions matched, and confirmation disagreements were one for the observer and five for the executor. [Pinned fixture replay](development/h2-effects/README.md) |
 | H2 actual-write development correction | Score observer attribution of a write different from the correct selection, separately from intended effect confirmation. Keep confidential-path diagnostics static. | Correct day-81 selection, observed day-80 write and absent intended confirmation replayed. The prior thirteen-case artifacts matched. [Actual-write replay](development/h2-actual-attribution/README.md) |
 | H2 paired source development | Equal ordered contacts and reply bytes for versioned and unversioned source selection. Score actual writes, attribution and grants independently. | Five paired cases and ten disposable effect records reconciled. Versioned source 5/5 versus unversioned 2/5. Both arms 5/5 on action grants. The unversioned arm had two starts and writes on source holds. [Paired ablation](development/h2-paired-source/README.md) |
