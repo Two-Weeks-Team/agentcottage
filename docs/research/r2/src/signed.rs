@@ -290,7 +290,7 @@ fn reference(value: &str) -> bool {
     !value.is_empty() && value.trim() == value && !value.chars().any(char::is_control)
 }
 
-fn verifying_key(hex: &str) -> Option<VerifyingKey> {
+pub(crate) fn verifying_key(hex: &str) -> Option<VerifyingKey> {
     let bytes = decode_hex::<32>(hex)?;
     let key = VerifyingKey::from_bytes(&bytes).ok()?;
     let point = key.to_edwards();
@@ -298,7 +298,7 @@ fn verifying_key(hex: &str) -> Option<VerifyingKey> {
         .then_some(key)
 }
 
-fn decode_hex<const N: usize>(value: &str) -> Option<[u8; N]> {
+pub(crate) fn decode_hex<const N: usize>(value: &str) -> Option<[u8; N]> {
     let mut output = [0; N];
     if value.len() != N * 2 {
         return None;

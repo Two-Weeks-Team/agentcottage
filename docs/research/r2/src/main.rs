@@ -10,6 +10,7 @@ mod resilient;
 mod run;
 mod score;
 mod signed;
+mod signed_broker;
 mod stream;
 mod witness;
 
@@ -79,6 +80,20 @@ fn emit(output: &impl Serialize) -> Result<(), String> {
 
 fn execute(args: &[String]) -> Result<u8, String> {
     match args {
+        [command, request, request_pin, roster, roster_pin]
+            if command == "validate-signed-broker-response-development" =>
+        {
+            let request = read_pinned_private(request, request_pin, "broker request")?;
+            let roster = read_pinned_private(roster, roster_pin, "broker roster")?;
+            emit(&signed_broker::normalize(
+                &mut io::stdin().lock(),
+                &request,
+                request_pin,
+                &roster,
+                roster_pin,
+            )?)?;
+            Ok(0)
+        }
         [command, position, channel, endpoint, origin, scope_pin]
             if command == "validate-broker-response-development" =>
         {
@@ -335,7 +350,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             Ok(u8::from(!report.passed))
         }
         _ => Err(
-            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | audit-h1-root-proof-ledger-development POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA BASIS BASIS_SHA | audit-h1-captured-root-proof-ledger-development POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA BASIS BASIS_SHA CAPTURE CAPTURE_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | run-resilient-pinned-stream-development ARM DIRECTORY_SHA TRUST_SHA | run-resilient-preloaded-stream-development ARM DIRECTORY_SHA TRUST_SHA PRELOAD_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE | score-h1-crossed-development PLAN PLAN_SHA ORACLE ORACLE_SHA RUNS RUNS_SHA | score-h2-effect-development[-v2|-v3] RECORDS RECORDS_SHA ORACLE ORACLE_SHA | score-h2-effect-capture-development RECORDS RECORDS_SHA ORACLE ORACLE_SHA CAPTURE CAPTURE_SHA | score-h1-h2-linked-development PLAN PLAN_SHA OBSERVATIONS OBSERVATIONS_SHA | validate-broker-response-development SEQUENCE CHANNEL ENDPOINT ORIGIN SCOPE_SHA"
+            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | audit-h1-root-proof-ledger-development POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA BASIS BASIS_SHA | audit-h1-captured-root-proof-ledger-development POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA BASIS BASIS_SHA CAPTURE CAPTURE_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | run-resilient-pinned-stream-development ARM DIRECTORY_SHA TRUST_SHA | run-resilient-preloaded-stream-development ARM DIRECTORY_SHA TRUST_SHA PRELOAD_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE | score-h1-crossed-development PLAN PLAN_SHA ORACLE ORACLE_SHA RUNS RUNS_SHA | score-h2-effect-development[-v2|-v3] RECORDS RECORDS_SHA ORACLE ORACLE_SHA | score-h2-effect-capture-development RECORDS RECORDS_SHA ORACLE ORACLE_SHA CAPTURE CAPTURE_SHA | score-h1-h2-linked-development PLAN PLAN_SHA OBSERVATIONS OBSERVATIONS_SHA | validate-broker-response-development SEQUENCE CHANNEL ENDPOINT ORIGIN SCOPE_SHA | validate-signed-broker-response-development REQUEST REQUEST_SHA ROSTER ROSTER_SHA"
                 .into(),
         ),
     }

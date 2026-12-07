@@ -10,7 +10,7 @@ const SCHEMA: &str = "agentcottage.broker-response-development.v1";
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Frame {
+pub(crate) struct Frame {
     schema: String,
     scope_sha256: String,
     sequence: usize,
@@ -39,8 +39,9 @@ enum Incoming {
     Unrecorded,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum Channel {
+#[derive(Clone, Copy, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum Channel {
     Route,
     Registry,
 }
@@ -76,6 +77,15 @@ pub(crate) fn normalize(
     {
         return Err("invalid broker request scope".into());
     }
+    read_scoped(input, position, endpoint, scope_pin)?.project(channel, origin)
+}
+
+pub(crate) fn read_scoped(
+    input: &mut impl BufRead,
+    position: usize,
+    endpoint: &str,
+    scope_pin: &str,
+) -> Result<Frame, String> {
     let frame: Frame = read_frame(input, "broker response")?;
     if !input
         .fill_buf()
@@ -91,74 +101,104 @@ pub(crate) fn normalize(
     {
         return Err("broker reply does not match its dispatch".into());
     }
-    let mut result = Normalized {
-        outcome: "delivered",
-        stop: false,
-        route_reply: None,
-        registry_coverage: None,
-    };
-    match frame.reply {
-        Incoming::DeliveredRoute {
-            origin_ref,
-            receipt,
-            attachments,
-        } if channel == Channel::Route => {
-            if origin_ref != origin {
-                return Err("broker route origin mismatch".into());
-            }
-            if !valid_receipt(&receipt) {
-                return Err("invalid broker route receipt".into());
-            }
-            result.route_reply = Some(ReplyBody::Delivered {
-                receipt: Some(receipt),
-                attachments,
-            });
-        }
-        Incoming::DeliveredRegistry {
-            origin_ref,
-            claim_json,
-        } if channel == Channel::Registry => {
-            if origin_ref != origin {
-                result.outcome = "origin_rejected";
-            } else if let Ok(coverage) = serde_json::from_str(&claim_json) {
-                result.registry_coverage = Some(coverage);
-            } else {
-                result.outcome = "unrepresentable";
-            }
-        }
-        Incoming::Empty {
-            origin_ref,
-            attachments,
-        } => {
-            if channel == Channel::Registry && !attachments.is_empty() {
-                return Err("broker registry empty reply has route attachments".into());
-            }
-            if origin_ref != origin {
-                if channel == Channel::Route {
-                    return Err("broker empty origin mismatch".into());
-                }
-                result.outcome = "origin_rejected";
-                return Ok(result);
-            }
-            result.outcome = "empty";
-            result.route_reply = (channel == Channel::Route).then_some(ReplyBody::Delivered {
-                receipt: None,
-                attachments,
-            });
-        }
-        Incoming::Timeout => {
-            result.outcome = "timeout";
-            result.route_reply = (channel == Channel::Route).then_some(ReplyBody::Unavailable);
-        }
-        Incoming::Unrecorded => {
-            result.outcome = "unrecorded";
-            result.stop = true;
-        }
-        _ => return Err("broker reply channel mismatch".into()),
-    }
-    Ok(result)
+    Ok(frame)
 }
 
-fn reference(value: &str) -> bool {
+impl Frame {
+    pub(crate) fn is_observer_disposition(&self) -> bool {
+        matches!(self.reply, Incoming::Timeout | Incoming::Unrecorded)
+    }
+
+    pub(crate) fn can_withhold_registry_origin(&self, channel: Channel) -> bool {
+        channel == Channel::Registry
+            && match &self.reply {
+                Incoming::DeliveredRegistry { .. } => true,
+                Incoming::Empty { attachments, .. } => attachments.is_empty(),
+                _ => false,
+            }
+    }
+
+    pub(crate) fn project(self, channel: Channel, origin: &str) -> Result<Normalized, String> {
+        let mut result = Normalized {
+            outcome: "delivered",
+            stop: false,
+            route_reply: None,
+            registry_coverage: None,
+        };
+        match self.reply {
+            Incoming::DeliveredRoute {
+                origin_ref,
+                receipt,
+                attachments,
+            } if channel == Channel::Route => {
+                if origin_ref != origin {
+                    return Err("broker route origin mismatch".into());
+                }
+                if !valid_receipt(&receipt) {
+                    return Err("invalid broker route receipt".into());
+                }
+                result.route_reply = Some(ReplyBody::Delivered {
+                    receipt: Some(receipt),
+                    attachments,
+                });
+            }
+            Incoming::DeliveredRegistry {
+                origin_ref,
+                claim_json,
+            } if channel == Channel::Registry => {
+                if origin_ref != origin {
+                    result.outcome = "origin_rejected";
+                } else if let Ok(coverage) = serde_json::from_str(&claim_json) {
+                    result.registry_coverage = Some(coverage);
+                } else {
+                    result.outcome = "unrepresentable";
+                }
+            }
+            Incoming::Empty {
+                origin_ref,
+                attachments,
+            } => {
+                if channel == Channel::Registry && !attachments.is_empty() {
+                    return Err("broker registry empty reply has route attachments".into());
+                }
+                if origin_ref != origin {
+                    if channel == Channel::Route {
+                        return Err("broker empty origin mismatch".into());
+                    }
+                    result.outcome = "origin_rejected";
+                    return Ok(result);
+                }
+                result.outcome = "empty";
+                result.route_reply = (channel == Channel::Route).then_some(ReplyBody::Delivered {
+                    receipt: None,
+                    attachments,
+                });
+            }
+            Incoming::Timeout => {
+                result.outcome = "timeout";
+                result.route_reply = (channel == Channel::Route).then_some(ReplyBody::Unavailable);
+            }
+            Incoming::Unrecorded => {
+                result.outcome = "unrecorded";
+                result.stop = true;
+            }
+            _ => return Err("broker reply channel mismatch".into()),
+        }
+        Ok(result)
+    }
+}
+
+pub(crate) fn reference(value: &str) -> bool {
     !value.is_empty() && value.trim() == value && !value.chars().any(char::is_control)
+}
+
+impl Normalized {
+    pub(crate) fn rejected_registry_origin() -> Self {
+        Self {
+            outcome: "origin_rejected",
+            stop: false,
+            route_reply: None,
+            registry_coverage: None,
+        }
+    }
 }
