@@ -19,15 +19,24 @@ require_pin() {
   fi
 }
 
-require_pin "$auditor" 359a6ace9ddc7278cf3da2d52eb8618d0b0a76517cb21440d42bb793e767059c
-require_pin "$reference/plan.json" 1f6a146c7501f3b7c838f20966ae4de73213bc139889d753bdbb7bf7ba554664
-require_pin "$reference/oracle.json" 90973077d449e9e26dcb2876a3104fbcee849afe451d421313ebbe4c038a2126
-require_pin "$reference/frozen.json" 6f87024ebde86204e6c446ddc4711740bce4bc59e4c72b34f6b4657bbf74213a
-require_pin "$archive" b8e9c71976330654187290cf75ce21f9dbdfcc0eefa014ce1bb6ffdd12f22a64
-
 mkdir -p "$out"
-timeout 30 python3 -I -B "$auditor" --validate "$reference" "$archive" "$runs" > "$out/audit.json"
-exec timeout 30 "$scorer" score-h1-crossed-development \
-  "$reference/plan.json" "$(sha "$reference/plan.json")" \
-  "$reference/oracle.json" "$(sha "$reference/oracle.json")" \
-  "$runs" "$(sha "$runs")"
+snapshot=$(mktemp -d "$out/.review-input.XXXXXXXX")
+trap 'rm -rf "$snapshot"' 0
+cp "$auditor" "$snapshot/audit.py"
+cp "$reference/plan.json" "$reference/oracle.json" "$reference/frozen.json" "$snapshot/"
+cp "$archive" "$snapshot/first.tar.gz"
+cp "$runs" "$snapshot/runs.json"
+require_pin "$snapshot/audit.py" 359a6ace9ddc7278cf3da2d52eb8618d0b0a76517cb21440d42bb793e767059c
+require_pin "$snapshot/plan.json" 1f6a146c7501f3b7c838f20966ae4de73213bc139889d753bdbb7bf7ba554664
+require_pin "$snapshot/oracle.json" 90973077d449e9e26dcb2876a3104fbcee849afe451d421313ebbe4c038a2126
+require_pin "$snapshot/frozen.json" 6f87024ebde86204e6c446ddc4711740bce4bc59e4c72b34f6b4657bbf74213a
+require_pin "$snapshot/first.tar.gz" b8e9c71976330654187290cf75ce21f9dbdfcc0eefa014ce1bb6ffdd12f22a64
+
+runs_pin=$(sha "$snapshot/runs.json")
+timeout 30 python3 -I -B "$snapshot/audit.py" --validate "$snapshot" \
+  "$snapshot/first.tar.gz" "$snapshot/runs.json" > "$out/audit.json"
+require_pin "$snapshot/runs.json" "$runs_pin"
+timeout 30 "$scorer" score-h1-crossed-development \
+  "$snapshot/plan.json" "$(sha "$snapshot/plan.json")" \
+  "$snapshot/oracle.json" "$(sha "$snapshot/oracle.json")" \
+  "$snapshot/runs.json" "$runs_pin"
