@@ -174,6 +174,8 @@ The [H3 blinded evaluation exchange review](evidence/independent/h3-blinded-eval
 
 The [H3 allocation freeze review](evidence/independent/h3-allocation-freeze/README.md) verified all 36 operator-order permutations on the locked feasibility binary from `aee851c`, including the rejection-sampling branch. A five-block plan and separately recomputed block or seed changes passed the structural CLI with their own valid file pins. Comparison to the original synthetic preallocation roster and seed commitments detected those changes. The real six-triple gate still needs the independently approved roster and seed chronology, actual roles and consent, and the final pre-outcome assignment commitment.
 
+The [H3 covariance review](evidence/independent/h3-pilot-covariance-rank/README.md) exercised the existing moment calculation at `aee851c`. Six complete synthetic triples gave covariance rank five for both the nine per-case endpoints and the six prespecified contrasts, with all six marginal variances positive. One incomplete cost row lowered the ranks to four while retaining 120 assigned cases per arm in the fixture. The six-triple feasibility floor stays in force. The actual pilot and a prospectively justified joint dependence and uncertainty analysis still govern coverage, power and confirmation.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |
