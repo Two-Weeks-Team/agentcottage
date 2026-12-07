@@ -1,0 +1,10 @@
+{
+  "scope": "development_fixture_observation",
+  "claim": "h3-conditional-staffing-thresholds",
+  "source": "docs/research/development/synthetic-audit/profile.tsv",
+  "source_sha256": "99bf81da62f46e2a34896d317d856320c366142a992b061032ff633d4b24aa48",
+  "image": "AgentCottage-H3-Synthetic.png",
+  "image_sha256": "c728bbf0a069017544e0498f3cf4d3214b74385f5b20e0d32e3a3c81b4ccfe57",
+  "renderer": "docs/research/development/synthetic-audit/render_h3.py",
+  "matplotlib_version": "3.10.8"
+}

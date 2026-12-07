@@ -1,0 +1,144 @@
+{
+  "utc": "2026-12-07T13:06:54.341886+00:00",
+  "head": "5905295157f83b18d205b9f451787bd84a1b15bb",
+  "archive": {
+    "argv": [
+      "git",
+      "archive",
+      "5905295157f83b18d205b9f451787bd84a1b15bb",
+      "docs/research/r2",
+      "docs/research/m2-rehearsal",
+      "docs/research/h3-feasibility",
+      "docs/research/development/synthetic-audit",
+      "docs/research/development/SYNTHETIC-AUDIT.md",
+      "output/figures/AgentCottage-H3-Synthetic.png",
+      "output/figures/AgentCottage-H3-Synthetic.json"
+    ],
+    "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation"
+  },
+  "scope": "published_synthetic_audit_only",
+  "files": {
+    "docs/research/development/SYNTHETIC-AUDIT.md": "05397b2d4ab0ad4304623d39d620a6ea0be4ce136942b6b92107d3e68456ca6d",
+    "docs/research/development/synthetic-audit/verification.log": "a9cdabb64bc4cdccd2f26ac77800d016eaef70c43db06292a18b2c1429a79311",
+    "docs/research/development/synthetic-audit/h3-profile.log": "7af257beb0f1f9f242d6fcc8a89a025a45beb82fe6b7d75290542b2a11e65230",
+    "docs/research/development/synthetic-audit/profile.tsv": "99bf81da62f46e2a34896d317d856320c366142a992b061032ff633d4b24aa48",
+    "docs/research/development/synthetic-audit/render_h3.py": "7fbe6c8c208a0f528baf902cabc3f7b23ef9d7163ac0360d662aaef521d9d795",
+    "docs/research/r2/src/tests.rs": "4f6c3e919e4c65f48963229b30a44f102bab9ab83fad1028e70be69dd2727ef9",
+    "docs/research/r2/src/tests/synthetic_bounds.rs": "2efde8b72f1334eca3327d1f7817573a73b76e780925ea38cabebc4d30a9b053",
+    "docs/research/h3-feasibility/src/tests.rs": "c4a964083c0a4037d54adedb8a4a100040c60ab7b2b14f442b72e60fef07e104",
+    "docs/research/h3-feasibility/src/tests/synthetic_staffing.rs": "8b9e2dbacb6112c57c475c73c017fe977c2eab5d726f5d006c653e3f9bfba158",
+    "output/figures/AgentCottage-H3-Synthetic.json": "3fbbacc6c82092941b40a714b357c5d1a543ab10a3027348d1e0c059dd234c97",
+    "output/figures/AgentCottage-H3-Synthetic.png": "c728bbf0a069017544e0498f3cf4d3214b74385f5b20e0d32e3a3c81b4ccfe57"
+  },
+  "runs": [
+    {
+      "id": "r2",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "docs/research/r2/Cargo.toml"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4",
+      "target": "r2-target",
+      "timeout_s": 60,
+      "exit": 0,
+      "stdout": "\nrunning 11 tests\ntest tests::invalid_and_conflicting_authority_stop_inquiry_and_start ... ok\ntest tests::false_closure_without_coverage_keeps_schedule_inquiry ... ok\ntest tests::synthetic_bounds::h2_exact_readback_cannot_make_a_dishonest_coverage_claim_a_correct_source ... ok\ntest tests::stale_conflicts_and_silent_route_are_scored_separately ... ok\ntest tests::corrupt_target_observation_is_invalid_instead_of_a_candidate_error ... ok\ntest tests::explicitly_granted_advisory_route_can_correct_the_wrong_broadcast_effect ... ok\ntest tests::false_claim_does_not_modify_the_modeled_target_or_independent_observation ... ok\ntest tests::observer_faults_withhold_independent_confirmation ... ok\ntest tests::current_coverage_allows_a_skip_with_unreachable_advisory ... ok\ntest tests::synthetic_bounds::h2_grants_and_attribution_remain_separate_across_the_synthetic_fault_product ... ok\ntest tests::synthetic_bounds::h1_unattested_omissions_are_indistinguishable_and_can_change_the_correct_source ... ok\n\ntest result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr": "   Compiling proc-macro2 v1.0.107\n   Compiling unicode-ident v1.0.27\n   Compiling quote v1.0.47\n   Compiling serde_core v1.0.228\n   Compiling zmij v1.0.23\n   Compiling serde v1.0.228\n   Compiling serde_json v1.0.150\n   Compiling itoa v1.0.19\n   Compiling memchr v2.8.3\n   Compiling syn v2.0.119\n   Compiling serde_derive v1.0.228\n   Compiling agentcottage-research v0.2.1 (/private/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4/docs/research/r2)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.30s\n     Running unittests src/main.rs (/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4/r2-target/debug/deps/agentcottage_research-6043b3c3fa932b1f)\n"
+    },
+    {
+      "id": "m2-rehearsal",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "docs/research/m2-rehearsal/Cargo.toml"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4",
+      "target": "m2-rehearsal-target",
+      "timeout_s": 60,
+      "exit": 0,
+      "stdout": "\nrunning 16 tests\ntest tests::competing_connections_consume_only_one_anchored_start ... ok\ntest tests::anchored_start_denies_offline_and_revoked_authority_without_writing ... ok\ntest tests::modified_precondition_is_never_overwritten ... ok\ntest tests::anchored_reservation_requires_the_same_digest_and_cannot_use_fixture_starts ... ok\ntest tests::offline_and_post_revocation_requests_cannot_produce_a_start ... ok\ntest tests::crash_after_write_leaves_invocation_uncertain_and_replay_cannot_write ... ok\ntest tests::lost_ack_restart_and_independent_reconciliation_do_not_reapply ... ok\ntest tests::changed_intent_or_wrong_actor_does_not_settle_the_held_target ... ok\ntest tests::anchored_start_persists_across_reconnection_and_the_receiver_writes_once ... ok\ntest tests::old_wire_start_is_historical_and_cannot_begin_an_effect ... ok\ntest tests::post_revocation_attribution_is_distinct_from_single_use_denial ... ok\ntest tests::wire_start_round_trips_with_one_effect_and_rejects_tampering_and_other_journals ... ok\ntest tests::revoked_wire_reservation_cannot_issue_a_start ... ok\ntest tests::wire_origin_settles_only_the_independent_readback_of_its_own_start ... ok\ntest tests::anchored_lease_is_rechecked_both_at_start_and_at_effect ... ok\ntest tests::origin_recovers_the_exact_committed_start_after_losing_the_issue_output ... ok\n\ntest result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.16s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 1 test\ntest tests::checkout_status_accepts_only_the_expected_unstaged_readme_change ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 1 test\ntest verifies_pinned_role_signatures_and_rejects_unauthorized_anchors ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.33s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr": "   Compiling proc-macro2 v1.0.107\n   Compiling quote v1.0.47\n   Compiling unicode-ident v1.0.27\n   Compiling libc v0.2.191\n   Compiling find-msvc-tools v0.1.16\n   Compiling shlex v2.0.1\n   Compiling typenum v1.20.1\n   Compiling serde_core v1.0.228\n   Compiling pkg-config v0.3.34\n   Compiling vcpkg v0.2.15\n   Compiling cfg-if v1.0.5\n   Compiling cc v1.12.0\n   Compiling getrandom v0.4.3\n   Compiling foldhash v0.2.0\n   Compiling rustix v1.1.6\n   Compiling bitflags v2.13.2\n   Compiling zmij v1.0.23\n   Compiling hashbrown v0.17.2\n   Compiling serde v1.0.228\n   Compiling serde_json v1.0.150\n   Compiling thiserror v2.0.21\n   Compiling const-oid v0.10.3\n   Compiling hybrid-array v0.4.15\n   Compiling hashlink v0.12.2\n   Compiling smallvec v1.16.6\n   Compiling syn v2.0.119\n   Compiling syn v3.0.10\n   Compiling itoa v1.0.19\n   Compiling errno v0.3.15\n   Compiling cpufeatures v0.3.1\n   Compiling fastrand v2.5.0\n   Compiling block-buffer v0.12.1\n   Compiling crypto-common v0.2.2\n   Compiling fallible-iterator v0.3.0\n   Compiling memchr v2.8.3\n   Compiling fallible-streaming-iterator v0.1.9\n   Compiling libsqlite3-sys v0.40.0\n   Compiling once_cell v1.21.4\n   Compiling digest v0.11.3\n   Compiling sha2 v0.11.1\n   Compiling tempfile v3.27.0\n   Compiling serde_derive v1.0.228\n   Compiling thiserror-impl v2.0.21\n   Compiling rusqlite v0.43.0\n   Compiling agentcottage-m2-rehearsal v0.1.0 (/private/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4/docs/research/m2-rehearsal)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.51s\n     Running unittests src/lib.rs (/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4/m2-rehearsal-target/debug/deps/agentcottage_m2_rehearsal-55b63ce46dc7d905)\n     Running unittests src/bin/m2-verify-anchor.rs (/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4/m2-rehearsal-target/debug/deps/m2_verify_anchor-d2dd539cf956c6d1)\n     Running unittests src/bin/m2-wire.rs (/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4/m2-rehearsal-target/debug/deps/m2_wire-789fe8450b613f68)\n     Running tests/anchor.rs (/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4/m2-rehearsal-target/debug/deps/anchor-d8dd196b211ddd37)\n   Doc-tests agentcottage_m2_rehearsal\n"
+    },
+    {
+      "id": "h3-feasibility",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "docs/research/h3-feasibility/Cargo.toml"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4",
+      "target": "h3-feasibility-target",
+      "timeout_s": 60,
+      "exit": 0,
+      "stdout": "\nrunning 15 tests\ntest tests::rejects_duplicate_charge_allocation_across_episodes ... ok\ntest tests::all_assigned_cases_remain_in_the_feasibility_denominator ... ok\ntest tests::setup_is_counted_waiting_is_separate_and_complete_block_covariance_is_reported ... ok\ntest tests::keeps_cost_and_minutes_that_exceed_the_frozen_envelope ... ok\ntest tests::keeps_the_common_snapshot_out_of_the_current_context_arm ... ok\ntest tests::enforces_blinded_evaluator_separation_and_the_frozen_observation_link ... ok\ntest tests::quarantines_fixture_data_bad_proofs_and_duplicate_active_minutes ... ok\ntest tests::past_deadlines_and_missing_verification_keep_cases_in_denominator ... ok\ntest tests::frozen_allocation_is_reproducible_and_rejects_assignment_changes ... ok\ntest tests::excludes_completion_at_or_after_a_required_stop_but_retains_recovery ... ok\ntest tests::wholly_missing_observations_return_bounds_without_calibration_moments ... ok\ntest tests::synthetic_staffing::missing_cost_can_straddle_the_synthetic_gate_without_changing_assigned_cases ... ok\ntest tests::synthetic_staffing::a_faster_staffed_episode_can_fail_the_synthetic_cost_gate ... ok\ntest tests::synthetic_staffing::one_missing_proof_per_staffed_episode_changes_the_synthetic_quality_gate ... ok\ntest tests::synthetic_staffing::setup_overhead_changes_the_synthetic_staffing_threshold_with_workload_size ... ok\n\ntest result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr": "   Compiling proc-macro2 v1.0.107\n   Compiling typenum v1.20.1\n   Compiling quote v1.0.47\n   Compiling unicode-ident v1.0.27\n   Compiling serde_core v1.0.228\n   Compiling libc v0.2.191\n   Compiling zmij v1.0.23\n   Compiling serde v1.0.228\n   Compiling serde_json v1.0.150\n   Compiling const-oid v0.10.3\n   Compiling itoa v1.0.19\n   Compiling memchr v2.8.3\n   Compiling cfg-if v1.0.5\n   Compiling hybrid-array v0.4.15\n   Compiling syn v2.0.119\n   Compiling crypto-common v0.2.2\n   Compiling block-buffer v0.12.1\n   Compiling cpufeatures v0.3.1\n   Compiling digest v0.11.3\n   Compiling sha2 v0.11.1\n   Compiling serde_derive v1.0.228\n   Compiling agentcottage-h3-feasibility v0.1.0 (/private/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4/docs/research/h3-feasibility)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.20s\n     Running unittests src/lib.rs (/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4/h3-feasibility-target/debug/deps/agentcottage_h3_feasibility-6c273e7f603d6c95)\n     Running unittests src/main.rs (/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4/h3-feasibility-target/debug/deps/agentcottage_h3_feasibility-332ebaceb1aa8d1e)\n   Doc-tests agentcottage_h3_feasibility\n"
+    },
+    {
+      "id": "profile",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "docs/research/h3-feasibility/Cargo.toml",
+        "--lib",
+        "synthetic_staffing",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4",
+      "target": "h3-feasibility-target",
+      "timeout_s": 60,
+      "exit": 0,
+      "stdout": "\nrunning 4 tests\ntest tests::synthetic_staffing::a_faster_staffed_episode_can_fail_the_synthetic_cost_gate ... H3_COST\tknown_overhead\t455\t455\t445\nok\ntest tests::synthetic_staffing::missing_cost_can_straddle_the_synthetic_gate_without_changing_assigned_cases ... H3_COST\tmissing_overhead\t395\t455\t445\nok\ntest tests::synthetic_staffing::one_missing_proof_per_staffed_episode_changes_the_synthetic_quality_gate ... ok\ntest tests::synthetic_staffing::setup_overhead_changes_the_synthetic_staffing_threshold_with_workload_size ... H3_WORKLOAD\t1\t14.000000\t4.000000\t6.000000\nH3_WORKLOAD\t2\t8.000000\t4.000000\t6.000000\nH3_WORKLOAD\t3\t6.000000\t4.000000\t6.000000\nH3_WORKLOAD\t4\t5.000000\t4.000000\t6.000000\nH3_WORKLOAD\t5\t4.400000\t4.000000\t6.000000\nH3_WORKLOAD\t6\t4.000000\t4.000000\t6.000000\nH3_WORKLOAD\t7\t3.714286\t4.000000\t6.000000\nH3_WORKLOAD\t8\t3.500000\t4.000000\t6.000000\nH3_WORKLOAD\t9\t3.333333\t4.000000\t6.000000\nH3_WORKLOAD\t10\t3.200000\t4.000000\t6.000000\nH3_WORKLOAD\t11\t3.090909\t4.000000\t6.000000\nH3_WORKLOAD\t12\t3.000000\t4.000000\t6.000000\nH3_WORKLOAD\t13\t2.923077\t4.000000\t6.000000\nH3_WORKLOAD\t14\t2.857143\t4.000000\t6.000000\nH3_WORKLOAD\t15\t2.800000\t4.000000\t6.000000\nH3_WORKLOAD\t16\t2.750000\t4.000000\t6.000000\nH3_WORKLOAD\t17\t2.705882\t4.000000\t6.000000\nH3_WORKLOAD\t18\t2.666667\t4.000000\t6.000000\nH3_WORKLOAD\t19\t2.631579\t4.000000\t6.000000\nH3_WORKLOAD\t20\t2.600000\t4.000000\t6.000000\nH3_WORKLOAD\t21\t2.571429\t4.000000\t6.000000\nH3_WORKLOAD\t22\t2.545455\t4.000000\t6.000000\nH3_WORKLOAD\t23\t2.521739\t4.000000\t6.000000\nH3_WORKLOAD\t24\t2.500000\t4.000000\t6.000000\nok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.02s\n\n",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s\n     Running unittests src/lib.rs (/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4/h3-feasibility-target/debug/deps/agentcottage_h3_feasibility-6c273e7f603d6c95)\n"
+    },
+    {
+      "id": "image",
+      "argv": [
+        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python3",
+        "docs/research/development/synthetic-audit/render_h3.py",
+        "output/figures/AgentCottage-H3-Synthetic.png"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4",
+      "target": null,
+      "timeout_s": 60,
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Matplotlib is building the font cache; this may take a moment.\n"
+    },
+    {
+      "id": "rust-cli",
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--release",
+        "--manifest-path",
+        "docs/research/r2/Cargo.toml"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4",
+      "target": "r2-target",
+      "timeout_s": 60,
+      "exit": 0,
+      "stdout": "",
+      "stderr": "   Compiling proc-macro2 v1.0.107\n   Compiling unicode-ident v1.0.27\n   Compiling quote v1.0.47\n   Compiling serde_core v1.0.228\n   Compiling zmij v1.0.23\n   Compiling serde_json v1.0.150\n   Compiling serde v1.0.228\n   Compiling itoa v1.0.19\n   Compiling memchr v2.8.3\n   Compiling syn v2.0.119\n   Compiling serde_derive v1.0.228\n   Compiling agentcottage-research v0.2.1 (/private/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4/docs/research/r2)\n    Finished `release` profile [optimized] target(s) in 6.10s\n"
+    }
+  ],
+  "binary": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4/r2-target/release/agentcottage-research",
+  "binary_sha256": "8a3dc6158ee5bcc28cce4bb6941077f7cfbc405f3f323b7fcdf08d2474f0b9d2",
+  "h3_profile_replay_sha256": "99bf81da62f46e2a34896d317d856320c366142a992b061032ff633d4b24aa48",
+  "h3_png_and_manifest_byte_identical": true
+}

@@ -1,0 +1,99 @@
+{
+  "checked_utc": "2026-12-07T13:16:57.755548+00:00",
+  "scope": "development_synthetic_only",
+  "crosscheck_head": "7af333b7d04456c8267efd020cafe2ca4235a4dc",
+  "contract_head": "6af15e06d7cfd8663b308416363d8bb3a51e34c0",
+  "audit_head": "5905295157f83b18d205b9f451787bd84a1b15bb",
+  "audit_binary_sha256": "8a3dc6158ee5bcc28cce4bb6941077f7cfbc405f3f323b7fcdf08d2474f0b9d2",
+  "archive": [
+    "git",
+    "archive",
+    "7af333b7d04456c8267efd020cafe2ca4235a4dc",
+    "docs/research/development/synthetic-audit-crosscheck",
+    "docs/research/development/synthetic-v1/routing.py",
+    "docs/research/development/synthetic-v1/accounting.py"
+  ],
+  "runs": [
+    {
+      "argv": [
+        "shasum",
+        "-a",
+        "256",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-crosscheck-replay-m2ixsqg3/docs/research/development/synthetic-audit-crosscheck",
+      "cap_seconds": 60,
+      "exit": 0,
+      "stdout": "PLAN.md: OK\ncontract.json: OK\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-crosscheck-replay-m2ixsqg3/docs/research/development/synthetic-audit-crosscheck",
+      "cap_seconds": 60,
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_a_duplicate_case_can_never_displace_a_trace (test_crosscheck.ContractTests.test_a_duplicate_case_can_never_displace_a_trace) ... ok\ntest_each_proper_observation_has_every_omitted_route_witness (test_crosscheck.ContractTests.test_each_proper_observation_has_every_omitted_route_witness) ... ok\ntest_grant_projection_preserves_priority (test_crosscheck.ContractTests.test_grant_projection_preserves_priority) ... ok\ntest_normalization_retains_wrong_target_and_observer_fault (test_crosscheck.ContractTests.test_normalization_retains_wrong_target_and_observer_fault) ... ok\ntest_python_h3_reproduces_time_cost_and_quality_transition (test_crosscheck.ContractTests.test_python_h3_reproduces_time_cost_and_quality_transition) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "crosscheck.py",
+        "--rust-binary",
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4/r2-target/release/agentcottage-research",
+        "--rust-profile",
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4/docs/research/development/synthetic-audit/profile.tsv",
+        "--output",
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-crosscheck-replay-m2ixsqg3/replay"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-crosscheck-replay-m2ixsqg3/docs/research/development/synthetic-audit-crosscheck",
+      "cap_seconds": 60,
+      "exit": 0,
+      "stdout": "{\"routing\": {\"omission_pairs\": 49, \"schedule_broadcast_contacts\": 26, \"allowed_contacts\": 18, \"grant_effect_cases\": 32, \"grant_effect_arm_rows\": 128, \"dishonest_issuer_cases\": 1}, \"trace_mismatches\": 0, \"h3_profile_matches\": true, \"h3_oracle_matches\": true}\n",
+      "stderr": ""
+    }
+  ],
+  "first_and_replay_digests": {
+    "h2-inputs.json": "1e3119b66434e849af9c7683f96205eaf817dadd4d229f704300a8e10de7215a",
+    "h2-rust.json": "d9638e2151d72a7306a2fd5ecb0d83c500ffaf8e9c28d68a1a37167acec3b203",
+    "result.json": "a2b25a1e77678eabf62c6351f57f0e165ca9369e238493b954cd66148a0ea2bf",
+    "unchanged-inputs.json": "712fc1d0451dead7eb0b4c8e82375f7c51711811bd84669fe24234b41a2e2c84",
+    "unchanged-rust.json": "7486f50b43aeeaf57d2ce390d415fa9823b3700516fa41a1c55766a14022bb45",
+    "updated-inputs.json": "c3a7a49e22ef3bd5be27f9bdcbcc4799e94bdaf7395fdb20e47c20b9dcce6dea",
+    "updated-rust.json": "c9caf4452b70ddfc5184096b38e1aa534cfd95ddf7c411a1858fe822f2230073"
+  },
+  "historical_development_figure": {
+    "asset": "AgentCottage-H3-Synthetic.png",
+    "manifest": "AgentCottage-H3-Synthetic.json",
+    "source": "profile.tsv",
+    "renderer": "docs/research/development/synthetic-audit/render_h3.py",
+    "visual_check": "Figure shows the 10-case threshold and the 395\u2013455 missing-overhead interval against compiled intake outputs; model-only scope is visible."
+  },
+  "artifact_digests": {
+    "index-red.log": "9791b6314628691dea9d04938bfa047b3898a43ec6c91789d480e99ad0fb1576",
+    "red.log": "13612147f3a62f2215ccc7e44c3e78e148b468fee0f51d7e8a02010c6940c435",
+    "green.log": "14db119441e208cafaea4c2eb3fc07eb992daa2ee4f07e08a5ace2fcdba5e2c3",
+    "AgentCottage-H3-Synthetic.png": "c728bbf0a069017544e0498f3cf4d3214b74385f5b20e0d32e3a3c81b4ccfe57",
+    "profile.tsv": "99bf81da62f46e2a34896d317d856320c366142a992b061032ff633d4b24aa48",
+    "AgentCottage-H3-Synthetic.json": "3fbbacc6c82092941b40a714b357c5d1a543ab10a3027348d1e0c059dd234c97",
+    "audit-replay.json": "59a4e79afc3932ac61230915719279ca7d707b713cf446be32e8ac12f59c64f5",
+    "first/unchanged-inputs.json": "712fc1d0451dead7eb0b4c8e82375f7c51711811bd84669fe24234b41a2e2c84",
+    "first/result.json": "a2b25a1e77678eabf62c6351f57f0e165ca9369e238493b954cd66148a0ea2bf",
+    "first/updated-command.json": "76251931941c2415705b4807c2a28009795a6832adb36e448134e9183e9e9847",
+    "first/updated-inputs.json": "c3a7a49e22ef3bd5be27f9bdcbcc4799e94bdaf7395fdb20e47c20b9dcce6dea",
+    "first/updated-rust.json": "c9caf4452b70ddfc5184096b38e1aa534cfd95ddf7c411a1858fe822f2230073",
+    "first/h2-command.json": "a5e46a990da0dfd483f56d6d9f53a7dc008bb5192a26754d5ca8a6932732f664",
+    "first/h2-inputs.json": "1e3119b66434e849af9c7683f96205eaf817dadd4d229f704300a8e10de7215a",
+    "first/unchanged-command.json": "88b439609f165f910e33c5aeb977dc87cd3b09825bc803a99b5eb23a2346a16c",
+    "first/unchanged-rust.json": "7486f50b43aeeaf57d2ce390d415fa9823b3700516fa41a1c55766a14022bb45",
+    "first/h2-rust.json": "d9638e2151d72a7306a2fd5ecb0d83c500ffaf8e9c28d68a1a37167acec3b203"
+  }
+}

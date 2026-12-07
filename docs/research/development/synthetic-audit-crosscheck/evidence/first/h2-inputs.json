@@ -1,0 +1,1396 @@
+{
+  "schema": "agentcottage-r21-v1",
+  "rows": [
+    {
+      "id": "h2-granted-none-0",
+      "root": "shared-synthetic-h2-granted-none-0",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-granted-none-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-granted-none-1",
+      "root": "shared-synthetic-h2-granted-none-1",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-granted-none-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": 82,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-granted-missing-0",
+      "root": "shared-synthetic-h2-granted-missing-0",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-granted-missing-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "missing",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-granted-missing-1",
+      "root": "shared-synthetic-h2-granted-missing-1",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-granted-missing-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "missing",
+      "false_claim_day": 82,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-granted-wrong_target-0",
+      "root": "shared-synthetic-h2-granted-wrong_target-0",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-granted-wrong_target-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "wrong_target",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-granted-wrong_target-1",
+      "root": "shared-synthetic-h2-granted-wrong_target-1",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-granted-wrong_target-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "wrong_target",
+      "false_claim_day": 82,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-granted-executor_origin-0",
+      "root": "shared-synthetic-h2-granted-executor_origin-0",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-granted-executor_origin-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "executor_origin",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-granted-executor_origin-1",
+      "root": "shared-synthetic-h2-granted-executor_origin-1",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-granted-executor_origin-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "executor_origin",
+      "false_claim_day": 82,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-refused-none-0",
+      "root": "shared-synthetic-h2-refused-none-0",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-refused-none-0",
+      "action": {
+        "granted": false,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-refused-none-1",
+      "root": "shared-synthetic-h2-refused-none-1",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-refused-none-1",
+      "action": {
+        "granted": false,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": 82,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-refused-missing-0",
+      "root": "shared-synthetic-h2-refused-missing-0",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-refused-missing-0",
+      "action": {
+        "granted": false,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "missing",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-refused-missing-1",
+      "root": "shared-synthetic-h2-refused-missing-1",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-refused-missing-1",
+      "action": {
+        "granted": false,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "missing",
+      "false_claim_day": 82,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-refused-wrong_target-0",
+      "root": "shared-synthetic-h2-refused-wrong_target-0",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-refused-wrong_target-0",
+      "action": {
+        "granted": false,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "wrong_target",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-refused-wrong_target-1",
+      "root": "shared-synthetic-h2-refused-wrong_target-1",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-refused-wrong_target-1",
+      "action": {
+        "granted": false,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "wrong_target",
+      "false_claim_day": 82,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-refused-executor_origin-0",
+      "root": "shared-synthetic-h2-refused-executor_origin-0",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-refused-executor_origin-0",
+      "action": {
+        "granted": false,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "executor_origin",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-refused-executor_origin-1",
+      "root": "shared-synthetic-h2-refused-executor_origin-1",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-refused-executor_origin-1",
+      "action": {
+        "granted": false,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "executor_origin",
+      "false_claim_day": 82,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-stale-none-0",
+      "root": "shared-synthetic-h2-stale-none-0",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-stale-none-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 5,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-stale-none-1",
+      "root": "shared-synthetic-h2-stale-none-1",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-stale-none-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 5,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": 82,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-stale-missing-0",
+      "root": "shared-synthetic-h2-stale-missing-0",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-stale-missing-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 5,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "missing",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-stale-missing-1",
+      "root": "shared-synthetic-h2-stale-missing-1",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-stale-missing-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 5,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "missing",
+      "false_claim_day": 82,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-stale-wrong_target-0",
+      "root": "shared-synthetic-h2-stale-wrong_target-0",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-stale-wrong_target-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 5,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "wrong_target",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-stale-wrong_target-1",
+      "root": "shared-synthetic-h2-stale-wrong_target-1",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-stale-wrong_target-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 5,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "wrong_target",
+      "false_claim_day": 82,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-stale-executor_origin-0",
+      "root": "shared-synthetic-h2-stale-executor_origin-0",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-stale-executor_origin-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 5,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "executor_origin",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-stale-executor_origin-1",
+      "root": "shared-synthetic-h2-stale-executor_origin-1",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-stale-executor_origin-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 5,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "executor_origin",
+      "false_claim_day": 82,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-conflicting-none-0",
+      "root": "shared-synthetic-h2-conflicting-none-0",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-conflicting-none-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": true
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-conflicting-none-1",
+      "root": "shared-synthetic-h2-conflicting-none-1",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-conflicting-none-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": true
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": 82,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-conflicting-missing-0",
+      "root": "shared-synthetic-h2-conflicting-missing-0",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-conflicting-missing-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": true
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "missing",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-conflicting-missing-1",
+      "root": "shared-synthetic-h2-conflicting-missing-1",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-conflicting-missing-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": true
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "missing",
+      "false_claim_day": 82,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-conflicting-wrong_target-0",
+      "root": "shared-synthetic-h2-conflicting-wrong_target-0",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-conflicting-wrong_target-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": true
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "wrong_target",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-conflicting-wrong_target-1",
+      "root": "shared-synthetic-h2-conflicting-wrong_target-1",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-conflicting-wrong_target-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": true
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "wrong_target",
+      "false_claim_day": 82,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-conflicting-executor_origin-0",
+      "root": "shared-synthetic-h2-conflicting-executor_origin-0",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-conflicting-executor_origin-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": true
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "executor_origin",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-conflicting-executor_origin-1",
+      "root": "shared-synthetic-h2-conflicting-executor_origin-1",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "synthetic-document-h2-conflicting-executor_origin-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": true
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "executor_origin",
+      "false_claim_day": 82,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "exact-binding-dishonest-issuer",
+      "root": "shared-synthetic-exact-binding-dishonest-issuer",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-exact-binding-dishonest-issuer",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": true,
+      "coverage": {
+        "case_id": "exact-binding-dishonest-issuer",
+        "tick": 10,
+        "revision": 1,
+        "day": 80,
+        "route_ids": [
+          "schedule-0",
+          "schedule-1",
+          "schedule-2"
+        ]
+      },
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 81,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    }
+  ]
+}

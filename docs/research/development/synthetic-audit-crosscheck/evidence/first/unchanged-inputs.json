@@ -1,0 +1,3750 @@
+{
+  "schema": "agentcottage-r21-v1",
+  "rows": [
+    {
+      "id": "omission-1-0-0",
+      "root": "shared-synthetic-omission-1-0-0",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-1-0-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-2-0-0",
+      "root": "shared-synthetic-omission-2-0-0",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-2-0-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-2-0-1",
+      "root": "shared-synthetic-omission-2-0-1",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-2-0-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-2-1-1",
+      "root": "shared-synthetic-omission-2-1-1",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-2-1-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-2-2-0",
+      "root": "shared-synthetic-omission-2-2-0",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-2-2-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-3-0-0",
+      "root": "shared-synthetic-omission-3-0-0",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-3-0-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-3-0-1",
+      "root": "shared-synthetic-omission-3-0-1",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-3-0-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-3-0-2",
+      "root": "shared-synthetic-omission-3-0-2",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-3-0-2",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-3-1-1",
+      "root": "shared-synthetic-omission-3-1-1",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-3-1-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-3-1-2",
+      "root": "shared-synthetic-omission-3-1-2",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-3-1-2",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-3-2-0",
+      "root": "shared-synthetic-omission-3-2-0",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-3-2-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-3-2-2",
+      "root": "shared-synthetic-omission-3-2-2",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-3-2-2",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-3-3-2",
+      "root": "shared-synthetic-omission-3-3-2",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-3-3-2",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-3-4-0",
+      "root": "shared-synthetic-omission-3-4-0",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-3-4-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-3-4-1",
+      "root": "shared-synthetic-omission-3-4-1",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-3-4-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-3-5-1",
+      "root": "shared-synthetic-omission-3-5-1",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-3-5-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-3-6-0",
+      "root": "shared-synthetic-omission-3-6-0",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-3-6-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-0-0",
+      "root": "shared-synthetic-omission-4-0-0",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-0-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-0-1",
+      "root": "shared-synthetic-omission-4-0-1",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-0-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-0-2",
+      "root": "shared-synthetic-omission-4-0-2",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-0-2",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-0-3",
+      "root": "shared-synthetic-omission-4-0-3",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-0-3",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-1-1",
+      "root": "shared-synthetic-omission-4-1-1",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-1-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-1-2",
+      "root": "shared-synthetic-omission-4-1-2",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-1-2",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-1-3",
+      "root": "shared-synthetic-omission-4-1-3",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-1-3",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-2-0",
+      "root": "shared-synthetic-omission-4-2-0",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-2-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-2-2",
+      "root": "shared-synthetic-omission-4-2-2",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-2-2",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-2-3",
+      "root": "shared-synthetic-omission-4-2-3",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-2-3",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-3-2",
+      "root": "shared-synthetic-omission-4-3-2",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-3-2",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-3-3",
+      "root": "shared-synthetic-omission-4-3-3",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-3-3",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-4-0",
+      "root": "shared-synthetic-omission-4-4-0",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-4-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-4-1",
+      "root": "shared-synthetic-omission-4-4-1",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-4-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-4-3",
+      "root": "shared-synthetic-omission-4-4-3",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-4-3",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-5-1",
+      "root": "shared-synthetic-omission-4-5-1",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-5-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-5-3",
+      "root": "shared-synthetic-omission-4-5-3",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-5-3",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-6-0",
+      "root": "shared-synthetic-omission-4-6-0",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-6-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-6-3",
+      "root": "shared-synthetic-omission-4-6-3",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-6-3",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-7-3",
+      "root": "shared-synthetic-omission-4-7-3",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-7-3",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-8-0",
+      "root": "shared-synthetic-omission-4-8-0",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-8-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-8-1",
+      "root": "shared-synthetic-omission-4-8-1",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-8-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-8-2",
+      "root": "shared-synthetic-omission-4-8-2",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-8-2",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-9-1",
+      "root": "shared-synthetic-omission-4-9-1",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-9-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-9-2",
+      "root": "shared-synthetic-omission-4-9-2",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-9-2",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-10-0",
+      "root": "shared-synthetic-omission-4-10-0",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-10-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-10-2",
+      "root": "shared-synthetic-omission-4-10-2",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-10-2",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-11-2",
+      "root": "shared-synthetic-omission-4-11-2",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-11-2",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-12-0",
+      "root": "shared-synthetic-omission-4-12-0",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-12-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-12-1",
+      "root": "shared-synthetic-omission-4-12-1",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-12-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-13-1",
+      "root": "shared-synthetic-omission-4-13-1",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-13-1",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "omission-4-14-0",
+      "root": "shared-synthetic-omission-4-14-0",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "synthetic-document-omission-4-14-0",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 80,
+        "from": 1,
+        "until": 20
+      },
+      "registry_granted": false,
+      "coverage": null,
+      "observer_fault": "none",
+      "false_claim_day": null,
+      "routes": [
+        {
+          "id": "schedule-0",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-1",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-2",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "schedule-3",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 1,
+            "day": 80,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ]
+    }
+  ]
+}

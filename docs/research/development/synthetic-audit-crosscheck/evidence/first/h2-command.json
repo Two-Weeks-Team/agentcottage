@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/private/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-audit-5905295-lb2juzr4/r2-target/release/agentcottage-research",
+    "run",
+    "evidence/first/h2-inputs.json"
+  ],
+  "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-audit-crosscheck",
+  "cap_seconds": 60,
+  "exit": 0,
+  "stderr": ""
+}

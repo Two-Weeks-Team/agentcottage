@@ -1,0 +1,18 @@
+test_a_duplicate_case_can_never_displace_a_trace (test_crosscheck.ContractTests.test_a_duplicate_case_can_never_displace_a_trace) ... FAIL
+test_each_proper_observation_has_every_omitted_route_witness (test_crosscheck.ContractTests.test_each_proper_observation_has_every_omitted_route_witness) ... ok
+test_grant_projection_preserves_priority (test_crosscheck.ContractTests.test_grant_projection_preserves_priority) ... ok
+test_normalization_retains_wrong_target_and_observer_fault (test_crosscheck.ContractTests.test_normalization_retains_wrong_target_and_observer_fault) ... ok
+test_python_h3_reproduces_time_cost_and_quality_transition (test_crosscheck.ContractTests.test_python_h3_reproduces_time_cost_and_quality_transition) ... ok
+
+======================================================================
+FAIL: test_a_duplicate_case_can_never_displace_a_trace (test_crosscheck.ContractTests.test_a_duplicate_case_can_never_displace_a_trace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-audit-crosscheck/test_crosscheck.py", line 40, in test_a_duplicate_case_can_never_displace_a_trace
+    with self.assertRaisesRegex(ValueError, "case IDs"):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.006s
+
+FAILED (failures=1)

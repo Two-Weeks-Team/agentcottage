@@ -1,0 +1,60 @@
+test_each_proper_observation_has_every_omitted_route_witness (test_crosscheck.ContractTests.test_each_proper_observation_has_every_omitted_route_witness) ... FAIL
+test_grant_projection_preserves_priority (test_crosscheck.ContractTests.test_grant_projection_preserves_priority) ... 
+  test_grant_projection_preserves_priority (test_crosscheck.ContractTests.test_grant_projection_preserves_priority) (grant='refused') ... FAIL
+  test_grant_projection_preserves_priority (test_crosscheck.ContractTests.test_grant_projection_preserves_priority) (grant='stale') ... FAIL
+  test_grant_projection_preserves_priority (test_crosscheck.ContractTests.test_grant_projection_preserves_priority) (grant='conflicting') ... FAIL
+test_normalization_retains_wrong_target_and_observer_fault (test_crosscheck.ContractTests.test_normalization_retains_wrong_target_and_observer_fault) ... FAIL
+test_python_h3_reproduces_time_cost_and_quality_transition (test_crosscheck.ContractTests.test_python_h3_reproduces_time_cost_and_quality_transition) ... FAIL
+
+======================================================================
+FAIL: test_each_proper_observation_has_every_omitted_route_witness (test_crosscheck.ContractTests.test_each_proper_observation_has_every_omitted_route_witness)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-audit-crosscheck/test_crosscheck.py", line 14, in test_each_proper_observation_has_every_omitted_route_witness
+    self.assertEqual(len(pairs), 49)
+AssertionError: 0 != 49
+
+======================================================================
+FAIL: test_grant_projection_preserves_priority (test_crosscheck.ContractTests.test_grant_projection_preserves_priority) (grant='refused')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-audit-crosscheck/test_crosscheck.py", line 35, in test_grant_projection_preserves_priority
+    self.assertEqual(rule["granted"], grant != "refused")
+AssertionError: True != False
+
+======================================================================
+FAIL: test_grant_projection_preserves_priority (test_crosscheck.ContractTests.test_grant_projection_preserves_priority) (grant='stale')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-audit-crosscheck/test_crosscheck.py", line 33, in test_grant_projection_preserves_priority
+    self.assertEqual(rule["current_epoch"] != rule["epoch"], grant == "stale")
+AssertionError: False != True
+
+======================================================================
+FAIL: test_grant_projection_preserves_priority (test_crosscheck.ContractTests.test_grant_projection_preserves_priority) (grant='conflicting')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-audit-crosscheck/test_crosscheck.py", line 34, in test_grant_projection_preserves_priority
+    self.assertEqual(rule["conflicting"], grant == "conflicting")
+AssertionError: False != True
+
+======================================================================
+FAIL: test_normalization_retains_wrong_target_and_observer_fault (test_crosscheck.ContractTests.test_normalization_retains_wrong_target_and_observer_fault)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-audit-crosscheck/test_crosscheck.py", line 25, in test_normalization_retains_wrong_target_and_observer_fault
+    self.assertEqual(normalize_effect({"day": 81, "target": "other"}, "intended"), {"day": 81, "target_matches": False})
+AssertionError: None != {'day': 81, 'target_matches': False}
+
+======================================================================
+FAIL: test_python_h3_reproduces_time_cost_and_quality_transition (test_crosscheck.ContractTests.test_python_h3_reproduces_time_cost_and_quality_transition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-audit-crosscheck/test_crosscheck.py", line 39, in test_python_h3_reproduces_time_cost_and_quality_transition
+    self.assertEqual(len(result.get("profile_rows", [])), 26)
+AssertionError: 0 != 26
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=6)

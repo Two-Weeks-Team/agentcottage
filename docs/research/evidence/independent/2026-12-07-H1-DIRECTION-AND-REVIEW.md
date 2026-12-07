@@ -36,3 +36,5 @@ No Critical finding was reported within the frozen synthetic envelope. The assig
 Formal review, fully attributed costs, native trust verification, untouched confirmation, and M2/H3 stay open.
 
 The [request accounting preparation](2026-12-07-H1-LEDGER-PREPARATION.md) records separately tested successor `96c020b`, its frozen contract and red-test parent, and its development-only reconciliation. The independent capture and snapshot trust gates remain open.
+
+The separate [signed coverage preparation](2026-12-07-H1-SIGNED-COVERAGE-PREPARATION.md) records `fdc97a4` and its synthetic signature and ledger replay. Actual witness enrollment and snapshot agreement remain open.
