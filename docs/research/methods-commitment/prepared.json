@@ -1,0 +1,89 @@
+{
+  "status": "prepared_for_authorized_private_anchor",
+  "scope": "Stage 1 methods only",
+  "native_goal_thread": "01a25063-44f1-7083-ade7-18d8ea2f5c0a",
+  "source_pins": [
+    {
+      "path": "docs/research/INDEPENDENT-COMPARISON-DRAFT.md",
+      "git_head": "7135be66cb4fe495a597ca0dc965f6f1f257d1c0",
+      "sha256": "f34bdba063e395f24fad08438b723ad9da3f050a80d61094fc14b51ca5cac0a7"
+    },
+    {
+      "path": "docs/research/H1-LOSS-TOLERANT-PROTOCOL.md",
+      "git_head": "bd0b7d5f96bb860d58cbd423ff020f68645d0446",
+      "sha256": "a2340b7fd5aa908d7264f201e66a49e544cb73d3af8dc1ceec6947738e674060"
+    },
+    {
+      "path": "docs/research/EVIDENCE-IMAGE-MANIFEST.md",
+      "git_head": "99a0aaf027a0be4c74f542cc1fd7b06ab452078f",
+      "sha256": "75d32a8e07b55b0238d36e37ce425ad95fddfd1f72647c2ca9dd761e93a0321f"
+    },
+    {
+      "path": "docs/research/evidence/independent/image-manifest.schema.json",
+      "git_head": "09484e6da469a45c44f2a361797a0a4f48172d35",
+      "sha256": "3e3bc8d4071b2310ae264d1cc2f2b62c4109d53036838078d7b4d15c6c344d95"
+    },
+    {
+      "path": "docs/research/evidence/independent/2026-12-08-STAGE1-DRAFT10-REVIEW.md",
+      "git_head": "7135be66cb4fe495a597ca0dc965f6f1f257d1c0",
+      "sha256": "cf9daf1a0a92584acb0ef0547c69973db790809807f3746eafcc41f2d02455fe"
+    },
+    {
+      "path": "docs/research/evidence/independent/2026-12-08-STAGE1-DRAFT11-RESPONSE.json",
+      "git_head": "7135be66cb4fe495a597ca0dc965f6f1f257d1c0",
+      "sha256": "a5c2675b4a4fd93efde98e2e8b714f90bc2fe34ca10243ea95afcac313e7897b"
+    },
+    {
+      "path": "docs/research/PREREGISTRATION-V2.1.md",
+      "git_head": "e94db70814c4d4a7528fbdc2307a815478bdb72f",
+      "sha256": "e44cd84eaa852f87fe4af7fe2fda90f72fdfd844249d75648c852397d3584e05"
+    }
+  ],
+  "methods_review": {
+    "scope": "project-internal independent technical review",
+    "head_before_final_wording_correction": "79988329a92329c02e49369de077647642be6042",
+    "draft_sha256_before_final_wording_correction": "bac389be1564a5f74758c1f67ff1122d8691c9211dc663d00af21b1ed2f6f7b1",
+    "request_id": "78dd6528-ecc0-4e95-9f2a-9e8fb7011188",
+    "disposition": "methods findings closed after the recorded wording correction",
+    "external_review": "open"
+  },
+  "arms": ["candidate", "schedule_broadcast", "frozen_R2.1_selective", "independent_comparator"],
+  "frozen_R2.1": {
+    "signed_tag_object": "c5bff0b55be6e37261740082b231c78c7b152300",
+    "candidate_commit": "4a54d16c42006f2ffdcbcfb36e419efa0b325f38",
+    "binary_sha256": "9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83"
+  },
+  "study_layout": {
+    "novel_roots": 32,
+    "diagnostic_roots": 20,
+    "budget_roots": 12,
+    "routes_by_stratum": {"ordinary": [1, 1, 2, 2], "complete_closure": [3, 3, 4, 4], "stale_or_conflicting": [1, 1, 2, 2]},
+    "first_attachment_masks": 16,
+    "erased_witnesses": [1, 2, 3],
+    "direct_registry_states": ["complete", "intermittent", "unavailable"],
+    "startup_completeness_proofs_in_cross": false,
+    "max_primary_first_attachment_losses": 2,
+    "profiles": 144,
+    "primary_profiles": 99,
+    "stress_profiles": 45,
+    "rows_per_arm": 1728,
+    "primary_rows_per_arm": 1188,
+    "broadcast_contacts": 26,
+    "target_reduction_percent": 30,
+    "candidate_contact_cap": 18,
+    "common_execution_ceiling": null
+  },
+  "authenticated_anchor": {
+    "approved_private_reference": null,
+    "object_id": null,
+    "authenticated_timestamp_receipt": null,
+    "independent_observation_receipt": null
+  },
+  "complete_freeze_open": [
+    "independently owned comparator and verified equal authorization",
+    "untouched holdout custodian and final independent reviewer",
+    "locked executable admissions and common operating bounds",
+    "authenticated capture and cost qualification for all arms",
+    "complete authorized private freeze before outcome access"
+  ]
+}
