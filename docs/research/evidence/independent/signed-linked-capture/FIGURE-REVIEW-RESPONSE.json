@@ -1,0 +1,16 @@
+{
+  "review_scope": "project-internal independent visual review",
+  "reviewed_head": "221eff4ab1817c7659f16eec2717b6fbfec746d1",
+  "outcome": {
+    "requestId": "beb1986b-b746-4caf-84c6-3667305b949d",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "reply": {
+    "kind": "message",
+    "role": "assistant",
+    "text": "**통과.** AgentCottage 커밋 `221eff4ab1817c7659f16eec2717b6fbfec746d1`의 PNG를 직접 열어 확인했습니다. 검토 시각은 `2026-12-07T17:08:40Z`이며, 그림·JSON·원본·신규 H2 문단 사이에 불일치가 없었습니다.\n\n- **왼쪽 패널**은 출처 판정 **24/24**, 실행 권한 판정 **24/24**, 효과 판정 **23/24**와 읽기 확인 미해결 **1건**을 정확히 표시합니다.\n- **오른쪽 패널**은 실제 기록이 **day 80**으로 귀속됐고, 실행자의 **day 81** 주장은 근거가 없어 독립 확인이 보류됐음을 정확히 표시합니다. 효과 미해결 1건은 이 사례와 별도 실행입니다. [원본 first.json](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/signed-linked-capture/first.json:25)\n- 그림과 신규 H2 문단은 모두 **프로젝트 내부의 서명된 2개 실험군 개발 픽스처** 범위를 유지합니다. 본문 검토는 신규 문단의 범위와 그림 일치에 한정했습니다. [신규 H2 문단](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/manuscript/INDEPENDENT-EVIDENCE-UPDATE.md:23)\n\n| 대상 | SHA-256 |\n|---|---|\n| PNG | `0b08ba5eaf4ae6d83d3c3f36af9f7f22694ebaa7d1cbea35e57163b373a08ec5` |\n| 원본 `first.json` | `b3f4a6117d97c81ab5a8804db6b747f37d1b37bf6ace13c0812a7f91eac544fc` |\n\nPNG, 원본, JSON 사이드카의 해시가 모두 [이미지 매니페스트](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/image-manifest.h2-signed-coverage.json)의 고정값과 일치했습니다."
+  }
+}
