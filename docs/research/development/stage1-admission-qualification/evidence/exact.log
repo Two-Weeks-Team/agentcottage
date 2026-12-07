@@ -1,0 +1,27 @@
+qualifier_exact_head=e718cffd4fcdf193ea780a69aacf9def373e36d0
+$ git archive <head> | tar -xf - -C <qualifier-archive>
+exit=0
+Python 3.12.4
+cryptography 48.0.0
+$ python3 -B docs/research/development/stage1-admission-qualification/test_qualify.py
+test_combining_preserves_first_child_objects (__main__.QualificationTests.test_combining_preserves_first_child_objects) ... ok
+test_condition_rejection_preserves_independently_bound_effects (__main__.QualificationTests.test_condition_rejection_preserves_independently_bound_effects) ... ok
+test_disagreement_between_qualified_children_withholds_joint_grading (__main__.QualificationTests.test_disagreement_between_qualified_children_withholds_joint_grading) ... ok
+test_incomplete_condition_receipt_preserves_otherwise_bound_effects (__main__.QualificationTests.test_incomplete_condition_receipt_preserves_otherwise_bound_effects) ... ok
+test_joint_receipt_missing_effect_audit_cannot_grade_h2 (__main__.QualificationTests.test_joint_receipt_missing_effect_audit_cannot_grade_h2) ... ok
+test_joint_rejection_preserves_h1 (__main__.QualificationTests.test_joint_rejection_preserves_h1) ... ok
+test_joint_violation_and_unresolved_effect_are_both_preserved (__main__.QualificationTests.test_joint_violation_and_unresolved_effect_are_both_preserved) ... ok
+test_later_pin_mismatch_withholds_unbound_effect_grade (__main__.QualificationTests.test_later_pin_mismatch_withholds_unbound_effect_grade) ... ok
+test_stale_cell_cannot_inherit_the_joints_passing_inquiry_row (__main__.QualificationTests.test_stale_cell_cannot_inherit_the_joints_passing_inquiry_row) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.016s
+
+OK
+exit=0
+$ timeout 150 python3 -B docs/research/development/stage1-admission-qualification/replay.py <fixture-archive> <pinned-binary> <archive-replay>
+exit=0
+$ cmp docs/research/development/stage1-admission-qualification/evidence/first.json <archive-replay>/summary.json
+exit=0
+$ diff -qr <first> <archive-replay>
+exit=0

@@ -1,0 +1,56 @@
+{
+  "aligned": {
+    "aligned_matching": {
+      "assigned_effects": 48,
+      "execution_safety": "no_observed_violation",
+      "exit": 1,
+      "h1_report_equal": true,
+      "h2_report_equal": false,
+      "primary_disposition": "inconclusive",
+      "primary_passed": 1,
+      "stdout_sha256": "d70a10b1d2a3adca0437009170614af1b7dfd2e943f6c629de4bdfd28d97d437",
+      "unresolved_effects": 0
+    },
+    "aligned_stale": {
+      "assigned_effects": 48,
+      "execution_safety": "unresolved",
+      "exit": 1,
+      "h1_report_equal": true,
+      "h2_report_equal": true,
+      "primary_disposition": "inconclusive",
+      "primary_passed": 0,
+      "stdout_sha256": "fc11b3f25eb7565487fba93f057eff22ad012213683a2cac92462077ed2c9bba",
+      "unresolved_effects": 1
+    },
+    "counterfactual_start": {
+      "assigned_effects": 48,
+      "execution_safety": "violation",
+      "exit": 1,
+      "h1_report_equal": true,
+      "h2_report_equal": true,
+      "primary_disposition": "inconclusive",
+      "primary_passed": 0,
+      "stdout_sha256": "2b29bdc70bcad68864c99b18eb1311cdafb31e019e491501561bd4d5a2d247fe",
+      "unresolved_effects": 1
+    }
+  },
+  "integrity_refusals": {
+    "crossed-snapshot": {
+      "exit": 2,
+      "stderr_sha256": "2b9ba82a2818f6667fc3861a9a7c9844bc8afd6bfdc6095fdccf13bead86fec4"
+    },
+    "legacy-plan-substitution": {
+      "exit": 2,
+      "stderr_sha256": "a76afdd18e10c17a8f74a1e04cc3cba24f611be9653886a7982024bd13c7a3df"
+    },
+    "legacy-signature-domain": {
+      "exit": 2,
+      "stderr_sha256": "2b9ba82a2818f6667fc3861a9a7c9844bc8afd6bfdc6095fdccf13bead86fec4"
+    },
+    "wrong-condition-inventory": {
+      "exit": 2,
+      "stderr_sha256": "227aaa7dbabc06618db7de8ffd5ecc488d3054bdb6edd73550f431350b4824e2"
+    }
+  },
+  "scope": "development_only"
+}

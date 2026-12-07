@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-admission-qualification/check_native_reference.py", line 63, in <module>
+    main()
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-admission-qualification/check_native_reference.py", line 32, in main
+    assert exit_code == (0 if case == "aligned_matching" else 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+exit=1
