@@ -1,0 +1,23 @@
+$ AGENTCOTTAGE_R21_ARCHIVE=<frozen> timeout 30 python3 -B -m unittest -v
+test_registry_coverage_is_obtained_before_schedule_skip (test_projection.ProjectionTest.test_registry_coverage_is_obtained_before_schedule_skip) ... FAIL
+
+======================================================================
+FAIL: test_registry_coverage_is_obtained_before_schedule_skip (test_projection.ProjectionTest.test_registry_coverage_is_obtained_before_schedule_skip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/research/development/r21-projection/test_projection.py", line 86, in test_registry_coverage_is_obtained_before_schedule_skip
+    self.assertEqual([item["endpoint"] for item in result["requests"]], expected["requests"])
+AssertionError: Lists differ: [] != ['registry']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'registry'
+
+- []
++ ['registry']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+exit=1
