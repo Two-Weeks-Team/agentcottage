@@ -1,0 +1,106 @@
+{
+  "all_observed_cell_ranges": {
+    "candidate": {
+      "max": 20,
+      "min": 16
+    },
+    "frozen_r21": {
+      "max": 30,
+      "min": 16
+    },
+    "schedule_broadcast": {
+      "max": 26,
+      "min": 26
+    }
+  },
+  "archive_sha256": "2640a33f6965cd879e978f50cdd6d63aa4e40685e38c1c7a832c63aabb608ce3",
+  "cells": 144,
+  "final_common_execution_ceiling": null,
+  "frozen_r21_unavailable_components": {
+    "registry": 4,
+    "schedule": 26
+  },
+  "hypothetical_caps": {
+    "18": {
+      "primary_profiles_with_any_arm_over_cap": 99,
+      "primary_traces_over_cap_by_arm": {
+        "candidate": 0,
+        "frozen_r21": 66,
+        "schedule_broadcast": 99
+      }
+    },
+    "26": {
+      "primary_profiles_with_any_arm_over_cap": 33,
+      "primary_traces_over_cap_by_arm": {
+        "candidate": 0,
+        "frozen_r21": 33,
+        "schedule_broadcast": 0
+      }
+    },
+    "29": {
+      "primary_profiles_with_any_arm_over_cap": 33,
+      "primary_traces_over_cap_by_arm": {
+        "candidate": 0,
+        "frozen_r21": 33,
+        "schedule_broadcast": 0
+      }
+    },
+    "30": {
+      "primary_profiles_with_any_arm_over_cap": 0,
+      "primary_traces_over_cap_by_arm": {
+        "candidate": 0,
+        "frozen_r21": 0,
+        "schedule_broadcast": 0
+      }
+    }
+  },
+  "minimum_cap_for_retained_primary_traces": 30,
+  "primary_cells": 99,
+  "primary_ranges_by_registry_state": {
+    "complete": {
+      "candidate": {
+        "max": 18,
+        "min": 16
+      },
+      "frozen_r21": {
+        "max": 16,
+        "min": 16
+      },
+      "schedule_broadcast": {
+        "max": 26,
+        "min": 26
+      }
+    },
+    "intermittent": {
+      "candidate": {
+        "max": 18,
+        "min": 16
+      },
+      "frozen_r21": {
+        "max": 23,
+        "min": 23
+      },
+      "schedule_broadcast": {
+        "max": 26,
+        "min": 26
+      }
+    },
+    "unavailable": {
+      "candidate": {
+        "max": 18,
+        "min": 16
+      },
+      "frozen_r21": {
+        "max": 30,
+        "min": 30
+      },
+      "schedule_broadcast": {
+        "max": 26,
+        "min": 26
+      }
+    }
+  },
+  "recounted_before_episode_requests_across_all_cells": 0,
+  "scope": "finite arithmetic on a retained three-arm public development grid",
+  "source_head": "6616ab38299370fffebc54593db11694a288a920"
+}
