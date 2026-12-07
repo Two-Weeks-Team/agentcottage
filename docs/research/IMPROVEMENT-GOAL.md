@@ -156,7 +156,7 @@ The [M2 deadline review](evidence/independent/m2-expiring-request/README.md) ver
 
 The [M2 request-path follow-up](evidence/independent/m2-request-path-gate/README.md) verified `5a2a4e7` with 22 exact-archive tests and four separate local controls. The required-request anchor denies non-wire issuance and application. The signed path retains a single append, observer settlement, accepted successor handoff and original-receipt recovery. The request-to-refusal and live gates retain their earlier scope.
 
-The independent [H3 blinding qualification plan](evidence/independent/h3-blinded-evaluation/PLAN.md) pins a synthetic oracle across all six hidden treatment permutations, checks missing or substituted proofs and retains the full assigned denominator. It is a pre-outcome development plan. The fixed candidate review, real independent evaluator, actual unblind, field measurements and pilot remain open.
+The [H3 blinded evaluation exchange review](evidence/independent/h3-blinded-evaluation/README.md) verified `3fda4fc` with 31 locked tests, byte-identical replay and the independent synthetic oracle pinned before candidate review. All six hidden permutations retain the same normalized evaluator content with six different opaque-ID sets. Duplicate and foreign returns are refused, and a missing return retains all 36 assignments. Authenticated evaluator custody and rubric, artifact redaction, proof verification, durable close and unblind, linkage to measured inputs and the real pilot remain open.
 
 ## Execution loop and gates
 

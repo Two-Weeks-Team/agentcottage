@@ -1,0 +1,117 @@
+{
+  "artifact_redaction_is_external": true,
+  "different_plan_exit": 2,
+  "different_plan_stderr": "assessment does not bind the queue or a distinct evaluator",
+  "duplicate_exit": 2,
+  "duplicate_stderr": "duplicate review, changed artifact or missing assessment evidence",
+  "literal_queue_byte_variants": 6,
+  "missing_return": {
+    "assigned": 36,
+    "pending": 1
+  },
+  "normalized_visible_content_variants": 1,
+  "permutations": [
+    {
+      "arms": [
+        "on_demand_history_matched",
+        "on_demand_current_context",
+        "staffed"
+      ],
+      "assigned_total": 36,
+      "joined": 3,
+      "queue_sha256": "dfc435645aed5153350b50c569b515de71912dfbdf00d1d01a197b13259c9d0c",
+      "returns_meeting_fixture_oracle_by_arm": {
+        "on_demand_current_context": 1,
+        "on_demand_history_matched": 1,
+        "staffed": 0
+      },
+      "seed_integer": 0
+    },
+    {
+      "arms": [
+        "on_demand_history_matched",
+        "staffed",
+        "on_demand_current_context"
+      ],
+      "assigned_total": 36,
+      "joined": 3,
+      "queue_sha256": "bc8be18122b1d1c5e9dbfc4b980edfa36d474e1f408fd132ff3c8261249017d6",
+      "returns_meeting_fixture_oracle_by_arm": {
+        "on_demand_current_context": 0,
+        "on_demand_history_matched": 1,
+        "staffed": 1
+      },
+      "seed_integer": 1
+    },
+    {
+      "arms": [
+        "staffed",
+        "on_demand_current_context",
+        "on_demand_history_matched"
+      ],
+      "assigned_total": 36,
+      "joined": 3,
+      "queue_sha256": "885c56e7060f29189f83c6412449b0c3602a76b81e05036a8d0238821ae9a128",
+      "returns_meeting_fixture_oracle_by_arm": {
+        "on_demand_current_context": 1,
+        "on_demand_history_matched": 0,
+        "staffed": 1
+      },
+      "seed_integer": 2
+    },
+    {
+      "arms": [
+        "staffed",
+        "on_demand_history_matched",
+        "on_demand_current_context"
+      ],
+      "assigned_total": 36,
+      "joined": 3,
+      "queue_sha256": "66dc51beccded3aefc04b6d05c98e2e078bae4d4ec9997872fbd09389326b35c",
+      "returns_meeting_fixture_oracle_by_arm": {
+        "on_demand_current_context": 0,
+        "on_demand_history_matched": 1,
+        "staffed": 1
+      },
+      "seed_integer": 4
+    },
+    {
+      "arms": [
+        "on_demand_current_context",
+        "staffed",
+        "on_demand_history_matched"
+      ],
+      "assigned_total": 36,
+      "joined": 3,
+      "queue_sha256": "e16497a16bfa23e5208930746c3393e8633c96ae3eb6998b1546c0af400d9b7e",
+      "returns_meeting_fixture_oracle_by_arm": {
+        "on_demand_current_context": 1,
+        "on_demand_history_matched": 0,
+        "staffed": 1
+      },
+      "seed_integer": 6
+    },
+    {
+      "arms": [
+        "on_demand_current_context",
+        "on_demand_history_matched",
+        "staffed"
+      ],
+      "assigned_total": 36,
+      "joined": 3,
+      "queue_sha256": "d5ca1b0ffd96a167aca32ca6bc1c3d84794b2e71741ee520cb1b8ff74b9f6321",
+      "returns_meeting_fixture_oracle_by_arm": {
+        "on_demand_current_context": 1,
+        "on_demand_history_matched": 1,
+        "staffed": 0
+      },
+      "seed_integer": 7
+    }
+  ],
+  "prior_return_after_artifact_change_exit": 2,
+  "prior_return_after_metadata_change_exit": 2,
+  "repeated_reconciliation_returns_same_report": true,
+  "repinned_changed_outcome_accepted": true,
+  "same_pin_changed_outcome_exit": 2,
+  "scope": "disclosed synthetic exact queue exchange, no grade or real role proof"
+}
