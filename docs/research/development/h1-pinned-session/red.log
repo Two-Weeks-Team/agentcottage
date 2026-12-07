@@ -1,0 +1,25 @@
+   Compiling agentcottage-research v0.2.1 (<workspace>/docs/research/r2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.39s
+     Running unittests src/main.rs (docs/research/r2/target/debug/deps/agentcottage_research-d228dc56f0bb3140)
+
+running 1 test
+test tests::stream_boundary::external_pins_bind_arm_directory_and_trust_before_any_dispatch ... FAILED
+
+failures:
+
+---- tests::stream_boundary::external_pins_bind_arm_directory_and_trust_before_any_dispatch stdout ----
+
+thread 'tests::stream_boundary::external_pins_bind_arm_directory_and_trust_before_any_dispatch' (<pid>) panicked at src/tests/stream_boundary.rs:218:5:
+assertion `left == right` failed
+  left: Err("pinned stream startup is not implemented")
+ right: Err("public directory does not match the launcher pin")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::stream_boundary::external_pins_bind_arm_directory_and_trust_before_any_dispatch
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 36 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `--bin agentcottage-research`
+exit 101
