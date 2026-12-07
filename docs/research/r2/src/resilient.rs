@@ -78,36 +78,102 @@ pub(crate) fn evaluate_with<E>(
     case: &Case,
     mut collect: impl FnMut(&str, &Receipt, &[&str], &mut BTreeSet<u8>) -> Result<(), E>,
 ) -> Result<Trace, E> {
-    let grant = case.action.disposition();
-    let mut trace = run::empty_trace(grant);
-    if grant != Grant::Granted {
-        return Ok(trace);
-    }
-
-    let eligible = eligible_routes(case);
-    let closure = closure_receipt(case, &eligible);
-    let eligible_ids: Vec<_> = eligible.iter().map(|route| route.id.as_str()).collect();
-    let mut receipts: Vec<_> = case.local.iter().collect();
-    let mut witnesses = BTreeSet::new();
-
-    for route in eligible {
-        trace.attempts.push(route.id.clone());
-        receipts.extend(route.receipt.iter());
-
-        if let Some(local) = closure {
-            collect(&route.id, local, &eligible_ids, &mut witnesses)?;
-            if witnesses.len() >= 2
-                && !receipts
-                    .iter()
-                    .any(|receipt| contradicts_local(receipt, local, case.tick))
-            {
-                break;
+    let inquiry = inquire(
+        case,
+        Policy::Candidate,
+        |route, local, eligible, witnesses| {
+            if let Some(local) = local {
+                collect(&route.id, local, eligible, witnesses)?;
             }
-        }
-    }
-    trace.source = run::versioned(&receipts, case.tick);
+            Ok(Response::Delivered(route.receipt.clone()))
+        },
+    )?;
+    let mut trace = run::empty_trace(inquiry.grant);
+    trace.source = inquiry.source;
+    trace.attempts = inquiry.attempts;
     run::record_effect(case, Arm::Selective, &mut trace);
     Ok(trace)
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Policy {
+    Candidate,
+    ScheduleBroadcast,
+}
+
+pub(crate) enum Response {
+    Delivered(Option<Receipt>),
+    Unavailable,
+}
+
+#[derive(Serialize)]
+pub(crate) struct Inquiry {
+    pub grant: Grant,
+    pub source: model::Source,
+    pub attempts: Vec<String>,
+    pub unavailable: Vec<String>,
+    pub relied_on_proof: bool,
+}
+
+pub(crate) fn inquire<E>(
+    case: &Case,
+    policy: Policy,
+    mut dispatch: impl FnMut(
+        &Route,
+        Option<&Receipt>,
+        &[&str],
+        &mut BTreeSet<u8>,
+    ) -> Result<Response, E>,
+) -> Result<Inquiry, E> {
+    let mut result = Inquiry {
+        grant: case.action.disposition(),
+        source: model::Source::NotEvaluated,
+        attempts: Vec::new(),
+        unavailable: Vec::new(),
+        relied_on_proof: false,
+    };
+    if result.grant != Grant::Granted {
+        return Ok(result);
+    }
+
+    let eligible: Vec<_> = eligible_routes(case)
+        .into_iter()
+        .filter(|route| policy == Policy::Candidate || route.scope == Scope::Schedule)
+        .collect();
+    let closure = if policy == Policy::Candidate {
+        closure_receipt(case, &eligible)
+    } else {
+        None
+    };
+    let eligible_ids: Vec<_> = eligible.iter().map(|route| route.id.as_str()).collect();
+    let mut receipts: Vec<_> = case.local.iter().cloned().collect();
+    let mut witnesses = BTreeSet::new();
+    let mut complete = false;
+
+    for route in &eligible {
+        result.attempts.push(route.id.clone());
+        match dispatch(route, closure, &eligible_ids, &mut witnesses)? {
+            Response::Delivered(receipt) => receipts.extend(receipt),
+            Response::Unavailable => result.unavailable.push(route.id.clone()),
+        }
+        if let Some(local) = closure
+            && witnesses.len() >= 2
+            && !receipts
+                .iter()
+                .any(|receipt| contradicts_local(receipt, local, case.tick))
+        {
+            complete = true;
+            break;
+        }
+    }
+    result.relied_on_proof =
+        complete && (!result.unavailable.is_empty() || result.attempts.len() < eligible.len());
+    result.source = if !complete && !result.unavailable.is_empty() {
+        model::Source::AbstainMissing
+    } else {
+        run::versioned(&receipts.iter().collect::<Vec<_>>(), case.tick)
+    };
+    Ok(result)
 }
 
 pub(crate) fn eligible_routes(case: &Case) -> Vec<&Route> {

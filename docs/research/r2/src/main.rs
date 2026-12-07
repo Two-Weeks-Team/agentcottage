@@ -59,6 +59,10 @@ fn emit(output: &impl Serialize) -> Result<(), String> {
 
 fn execute(args: &[String]) -> Result<u8, String> {
     match args {
+        [command] if command == "run-resilient-stream-development" => {
+            stream::serve(&mut io::stdin().lock(), &mut io::stdout().lock())?;
+            Ok(0)
+        }
         [command, cases] if command == "run" => {
             let cases: Vec<Case> = read(cases, SCHEMA)?;
             model::validate_cases(&cases)?;
@@ -77,7 +81,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             if command == "run-resilient-signed-development" =>
         {
             let fixtures = read_pinned(fixtures, fixtures_digest)?;
-            let trust_bytes = fs::read(trust).map_err(|error| format!("{trust}: {error}"))?;
+            let trust_bytes = private_input(trust, "coverage trust manifest")?;
             let profile = signed::Trust::from_pinned_bytes(&trust_bytes, trust_digest)?;
             emit(&profile.run(fixtures, fixtures_digest)?)?;
             Ok(0)
@@ -130,7 +134,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             Ok(u8::from(!report.passed))
         }
         _ => Err(
-            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE"
+            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE"
                 .into(),
         ),
     }

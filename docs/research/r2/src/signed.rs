@@ -215,14 +215,7 @@ impl Trust {
                 .get_or_insert_with(|| self.coverage_statement(case, snapshot, local, eligible));
             let message = message.as_deref().map_err(Clone::clone)?;
             for attachment in attachments {
-                let verified = self
-                    .witnesses
-                    .get(&attachment.witness)
-                    .zip(decode_hex::<64>(&attachment.signature_hex))
-                    .is_some_and(|(key, signature)| {
-                        key.verify_strict(message, &Signature::from_bytes(&signature))
-                            .is_ok()
-                    });
+                let verified = self.verify_attachment(message, attachment);
                 if verified {
                     witnesses.insert(attachment.witness);
                 }
@@ -242,6 +235,16 @@ impl Trust {
             schedule_broadcast,
             checks,
         })
+    }
+
+    pub(crate) fn verify_attachment(&self, message: &[u8], attachment: &Attachment) -> bool {
+        self.witnesses
+            .get(&attachment.witness)
+            .zip(decode_hex::<64>(&attachment.signature_hex))
+            .is_some_and(|(key, signature)| {
+                key.verify_strict(message, &Signature::from_bytes(&signature))
+                    .is_ok()
+            })
     }
 
     pub(crate) fn current_snapshot(&self, case: &Case) -> Option<&Snapshot> {
