@@ -1,8 +1,8 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.4 · 2026-12-07
+Execution record v1.5 · 2026-12-07
 
-The native Codex Goal is active in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference.
+The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
 `git fetch origin main` exited 0. Both the clean follow-on branch `ComBba/hypothesis-validation` and fetched `origin/main` pointed to kickoff PR #1 merge `1460755873575c1ef73734065f27cad6402078ad`. The kickoff branch, [protocol](PROTOCOL.md), original cases and oracle, [results](RESULTS.md), and [evidence checksums](evidence/SHA256SUMS) are preserved. R0’s locked Rust fixture may support the same fixture claim at the same digest. R1’s policies and revealed outcomes are development evidence.
 
@@ -13,7 +13,7 @@ The native Codex Goal is active in the dedicated Orca `hypothesis-validation` wo
 3. The custodian runs the primary sealed H1/H2 evaluation with the frozen candidate and scorer. Retain the first outputs, including failures, then attest reveal and disclose the authorized evidence or sanitized digests. The candidate author does not run or see the primary inputs before that first score.
 4. Verify native route, actor identities, exact allowlisted documentation target, and observer readiness. Run the two-Mac pilot only with those prerequisites and the frozen target manifest, using the prescribed one-effect cap and recovery sequence. Independent read-back and the successor's receipt are distinct acceptance evidence.
 5. Verify H3 access to consented, already authorized episodes, qualified independent operators, workloads and measurement. Run only a separate feasibility cohort until the confirmatory method, simulated coverage and power, and numerical roster and enrollment floor are frozen externally. Run a bounded confirmatory cohort only after its gates pass.
-6. Maintain the verdict matrix at each frozen head. Record commands, exit codes, versions, denominators, raw or sanitized logs and digests, omissions and independent review links. Keep the native Goal active while a required study is open. Each milestone PR needs review and checks at its pinned head. Further merges require authorization.
+6. Maintain the verdict matrix at each frozen head. Record commands, exit codes, versions, denominators, raw or sanitized logs and digests, omissions and independent review links. Completion requires evidence from all required studies. Each milestone PR needs review and checks at its pinned head. Further merges require authorization.
 
 ## Acceptance and verdict matrix
 
@@ -33,4 +33,4 @@ Record each blocker with the exact command, exit code, reference and evidence wi
 
 H3 work preserves the company-wide, project, episode, and agent memory scopes. The authorized common history commitment may reference company and project knowledge within the experiment's scope. Work notes and feedback remain in the originating episode. Agent-local memory and Soul stay isolated across operators, with matched configuration for the comparisons that hold them constant. A role instruction edit does not alter case authority.
 
-The persisted native Goal remains active. Live typed M2 and measured H3 gates cannot be closed by fixture evidence.
+Execution of live M2 and H3 is blocked by actor and study enrollment. Their acceptance gates remain open. [Verified prerequisites for resumption](2026-12-07-LIVE-GATE-CHECKPOINT.md)
