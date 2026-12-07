@@ -1,0 +1,161 @@
+{
+  "heads": {
+    "base": "1f70bdf387e8cecd0b3d52c191750a3c7ad69ff2",
+    "evidence": "dd5f82e028a369d8374ffcb0aab15e492ba923f5",
+    "frozen_controls": "a15860bf7841210b92b74a4725d062785e2e3142",
+    "implementation": "137fe8700295c20bf3e1a634105e3d772423725d",
+    "independent_fixture_contract": "61d528be7a3f1933c81691ac8e51b65a8ba7de18",
+    "plan": "ada8afc16fc4edb8d858c51375d9fc1bd5163438"
+  },
+  "independent_replay_comparison_exit": 0,
+  "independent_replay_exits": [
+    0,
+    0
+  ],
+  "independent_result_sha256": "fdceb0fb9ab75f754a23b23882683b88d1b48ddccbdd46f15de41649ee85cd64",
+  "locked_test_counts": {
+    "h3-feasibility": 28,
+    "m2-rehearsal": 19,
+    "r2": 69
+  },
+  "manifest_files": 16,
+  "published_archive_diff_exits": [
+    0,
+    0
+  ],
+  "published_controls": {
+    "closed_empty_registry_attempts": 94,
+    "covered_candidate_charges": 18,
+    "jointly_omitted_charges": 2,
+    "known_attempts": 96,
+    "original_candidate_charges": 16,
+    "refusals": {
+      "foreign-signature": {
+        "diagnostic": "transport observer signature failed",
+        "exit": 2
+      },
+      "missing-stream": {
+        "diagnostic": "one closed stream for each authorized channel",
+        "exit": 2
+      },
+      "reused-nonce": {
+        "diagnostic": "reused transport nonce",
+        "exit": 2
+      },
+      "sequence-gap": {
+        "diagnostic": "stream entry sequence",
+        "exit": 2
+      },
+      "shared-actor": {
+        "diagnostic": "distinct actor identities and keys",
+        "exit": 2
+      },
+      "shared-key": {
+        "diagnostic": "distinct actor identities and keys",
+        "exit": 2
+      },
+      "shared-role": {
+        "diagnostic": "distinct actor identities and keys",
+        "exit": 2
+      },
+      "wrong-window": {
+        "diagnostic": "stream entry window",
+        "exit": 2
+      }
+    },
+    "separately_observed": {
+      "foreign": 97,
+      "mismatch": 96,
+      "missing": 95,
+      "pending": 96
+    }
+  },
+  "replay_digests": [
+    "dcc04c97fd39e6d1675edf83cc111fe93901fde269afc0020e08db491b59dd0b  /private/tmp/agentcottage-h1-transport-coverage-review.TYCqbQ/first/summary.json",
+    "f1c1a35542e1aae96ecd1a6418fa6d334e5174a6a925991669b7dadb2555d0f8  /private/tmp/agentcottage-h1-transport-coverage-review.TYCqbQ/previous/summary.json"
+  ],
+  "replay_steps": {
+    "build": {
+      "command": "timeout 60 cargo build --locked --offline --manifest-path docs/research/r2/Cargo.toml",
+      "exit": 0
+    },
+    "byte-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-h1-transport-coverage-review.TYCqbQ/first /private/tmp/agentcottage-h1-transport-coverage-review.TYCqbQ/replay",
+      "exit": 0
+    },
+    "diff-check": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --check 1f70bdf387e8cecd0b3d52c191750a3c7ad69ff2 137fe8700295c20bf3e1a634105e3d772423725d",
+      "exit": 0
+    },
+    "digests": {
+      "command": "shasum -a 256 /private/tmp/agentcottage-h1-transport-coverage-review.TYCqbQ/first/summary.json /private/tmp/agentcottage-h1-transport-coverage-review.TYCqbQ/previous/summary.json",
+      "exit": 0
+    },
+    "first-current": {
+      "command": "timeout 60 python3 -B docs/research/development/h1-transport-coverage/replay.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h1-transport-coverage-review.TYCqbQ/first",
+      "exit": 0
+    },
+    "h3-feasibility-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "h3-feasibility-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "h3-feasibility-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml",
+      "exit": 0
+    },
+    "m2-rehearsal-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "m2-rehearsal-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "m2-rehearsal-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml",
+      "exit": 0
+    },
+    "plan-only": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code 1f70bdf387e8cecd0b3d52c191750a3c7ad69ff2 ada8afc16fc4edb8d858c51375d9fc1bd5163438 -- docs/research/r2 docs/research/m2-rehearsal docs/research/h3-feasibility",
+      "exit": 0
+    },
+    "previous-byte-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-h1-transport-coverage-review.TYCqbQ/previous-reference /private/tmp/agentcottage-h1-transport-coverage-review.TYCqbQ/previous",
+      "exit": 0
+    },
+    "previous-extract": {
+      "command": "tar -xzf docs/research/development/h1-cost-run-binding/first.tar.gz -C /private/tmp/agentcottage-h1-transport-coverage-review.TYCqbQ/previous-reference",
+      "exit": 0
+    },
+    "previous-replay": {
+      "command": "timeout 60 python3 -B docs/research/development/h1-cost-run-binding/replay.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h1-transport-coverage-review.TYCqbQ/previous",
+      "exit": 0
+    },
+    "r2-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "r2-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "r2-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/r2/Cargo.toml",
+      "exit": 0
+    },
+    "replay-current": {
+      "command": "timeout 60 python3 -B docs/research/development/h1-transport-coverage/replay.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h1-transport-coverage-review.TYCqbQ/replay",
+      "exit": 0
+    }
+  },
+  "scope": "project-internal public transport coverage fixtures",
+  "source_digests": [
+    "8490ebcc77726ac548d3fd443d8ce1c5031be368f24ecdca4ea56cf13dbcde36  docs/research/development/h1-transport-coverage/SHA256SUMS",
+    "ae74e7b453438fd6d1dbfefc54d90e2a9ebb109c3f9fcf4d13526794c7995297  docs/research/development/h1-transport-coverage/first.tar.gz",
+    "dcc04c97fd39e6d1675edf83cc111fe93901fde269afc0020e08db491b59dd0b  docs/research/development/h1-transport-coverage/summary.json"
+  ]
+}

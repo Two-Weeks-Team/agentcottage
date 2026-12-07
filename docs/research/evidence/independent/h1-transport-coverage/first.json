@@ -1,0 +1,32 @@
+{
+  "cancelled": 1,
+  "closed_empty_observer_entries": {
+    "registry": 0,
+    "route": 94
+  },
+  "confirmed_attempts": 96,
+  "different_signed_observations_sha256": "6034d93c2fc1fa3f975ec80c0aadf401d1a366209fb5426e2da431dc583dc9ad",
+  "observer_stream_entries": {
+    "registry": 3,
+    "route": 94
+  },
+  "omission_report_emitted_score": false,
+  "omitted_attempts": {
+    "0000000000000000000000000000000000000000000000000000000000000007": {
+      "channel": "registry",
+      "outcome": "timeout",
+      "request_sha256": "a62df8ce55818406691fbd667d8a4c7603f6367e1741b6b1c66910e2fe7fe071",
+      "run": "relay-0000-erased-1-complete.candidate.public-closure-0",
+      "state": "attempted"
+    },
+    "0000000000000000000000000000000000000000000000000000000000000008": {
+      "channel": "registry",
+      "outcome": "delivered",
+      "request_sha256": "acb961209ae87c6999532582ada6c2f932bca62aa4b5ef76bf99236640801f09",
+      "run": "relay-0000-erased-1-complete.candidate.public-closure-0",
+      "state": "attempted"
+    }
+  },
+  "same_signed_observations_sha256": "65c4ce553620422f028d754a0b6440f432d65ddf6bbdc2968efc3da0f79c19cd",
+  "scope": "public H1 development observer fixture"
+}
