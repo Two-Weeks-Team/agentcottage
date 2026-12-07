@@ -1,0 +1,39 @@
+Stage 1 candidate-side binary preflight · 2026-12-08 KST
+macOS 27.2 arm64, SDK 27.2, Rust/Cargo 1.95.0, Python 3.12.4, cryptography 48.0.0.
+
+Candidate source 53b760f3e5d7f51d81c54115fe381cb285f4baa3.
+Rust tree 57bd49ca8b31cee00f67a0054cf00c3916925ce8.
+Two separate git archive exports and locked offline release builds with
+RUSTFLAGS=--remap-path-prefix=<physical export>=/source/agentcottage exited 0.
+cmp, shasum, file and codesign --verify exited 0.
+Matching size 3886752; Mach-O arm64.
+sha256 ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b.
+Locked offline release suite exited 0, 80 tests. The same hashes matched afterward.
+
+Frozen R2.1 source 4a54d16c42006f2ffdcbcfb36e419efa0b325f38.
+Signed tag object c5bff0b55be6e37261740082b231c78c7b152300.
+git verify-tag against the project allowed-signers file and the historical
+R21-SHA256SUMS check exited 0. The remapped locked offline release
+build exited 0 and matched signed SHA-256
+9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83.
+
+Public replay roots and exit codes. Each command used the exact current
+R2 release binary and the evidence files exported from the named commit.
+
+Independent comparator declarations: 53b760f3e5d7f51d81c54115fe381cb285f4baa3.
+The stage SHA256SUMS, replay.py, diff -qr and summary cmp all exited 0.
+12 synthetic attested rows, 14 supported startups, 98 attempts, 48 effect
+assignments. All 99 primary profiles remained inconclusive.
+
+H1 proof in reached reply: 0bab6d0c6469164be4f4bfe096b54a0222084138.
+The stage SHA256SUMS, all three role replays and archive diff -qr exited 0.
+The retained 50 profiles include 48 crossed and two controls.
+
+Canonical H2 and confirmation isolation: eaa7202f89d381ca0f2e414d16bfeb9585927939.
+The isolation SHA256SUMS, both probe.py runs and both archive diff checks exited 0.
+192 assigned rows per scored cohort; attribution, unresolved and grant
+counterfactual replays preserve the previously reviewed dispositions.
+
+No new holdout cases or private labels were opened. No new operating actor
+or comparator was hired, enrolled or run. The archived commands replay
+public synthetic controls only.
