@@ -185,7 +185,8 @@ fn execute(args: &[String]) -> Result<u8, String> {
         [command, plan, plan_pin, oracle, oracle_pin, runs, runs_pin, roster, roster_pin, evidence, evidence_pin, transport @ ..]
             if (command == "score-h1-crossed-authenticated-costs-development" && transport.is_empty())
                 || (command == "score-h1-crossed-transport-covered-development" && transport.len() == 4)
-                || (command == "score-h1-crossed-source-admitted-development" && transport.len() == 10) =>
+                || (command == "score-h1-crossed-source-admitted-development" && transport.len() == 10)
+                || (command == "score-h1-h2-crossed-joint-development" && transport.len() == 16) =>
         {
             let plan = read_pinned_private(plan, plan_pin, "H1 crossed plan")?;
             let oracle = read_pinned_private(oracle, oracle_pin, "H1 crossed oracle")?;
@@ -208,8 +209,9 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 )?;
                 let mut source_verified = source_inputs.is_empty();
                 let mut source_output = serde_json::Value::Null;
+                let mut joint_report = None;
                 if coverage.permits_score()
-                    && let [source_scope, source_scope_pin, broker, broker_pin, source, source_pin] = source_inputs
+                    && let [source_scope, source_scope_pin, broker, broker_pin, source, source_pin, joint_inputs @ ..] = source_inputs
                 {
                     let source_scope = read_pinned_private(source_scope, source_scope_pin, "H1 source scope")?;
                     let broker = read_pinned_private(broker, broker_pin, "H1 broker roster")?;
@@ -230,6 +232,29 @@ fn execute(args: &[String]) -> Result<u8, String> {
                     source_verified = source_audit.permits_score();
                     source_output =
                         serde_json::to_value(source_audit).map_err(|error| error.to_string())?;
+                    if source_verified
+                        && let [joint_plan, joint_plan_pin, joint_roster, joint_roster_pin, joint, joint_pin] = joint_inputs
+                    {
+                        crossed::validate_authenticated(&plan, plan_pin, &oracle, &runs)?;
+                        joint_report = Some(h1_cost_capture::joint::admit(
+                            h1_cost_capture::joint::Input {
+                                plan: &read_pinned_private(joint_plan, joint_plan_pin, "joint plan")?,
+                                plan_pin: joint_plan_pin,
+                                roster: &read_pinned_private(joint_roster, joint_roster_pin, "joint effect roster")?,
+                                roster_pin: joint_roster_pin,
+                                observations: &read_pinned_private(joint, joint_pin, "joint effect observations")?,
+                            },
+                            h1_cost_capture::joint::Inquiry {
+                                oracle: &oracle,
+                                oracle_pin,
+                                roster: &roster,
+                                capture: &capture,
+                                capture_pin: evidence_pin,
+                                source: &source_evidence,
+                                source_pin,
+                            },
+                        )?);
+                    }
                 }
                 let (report, integrity_error) = if coverage.permits_score() && source_verified {
                     let scored = if source_inputs.is_empty() {
@@ -245,7 +270,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
                     None => serde_json::json!({"status": "valid"}),
                     Some(error) => serde_json::json!({"status": "invalid", "diagnostic": error}),
                 };
-                let passed = report.as_ref().is_some_and(|score| {
+                let mut passed = report.as_ref().is_some_and(|score| {
                     score.primary_disposition == crossed::Disposition::Passed
                 });
                 let mut output = serde_json::json!({
@@ -262,7 +287,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
                     "submitted_ledger": submitted_ledger,
                     "report": report,
                 });
-                if let [_, source_scope_pin, _, broker_pin, _, source_pin] = source_inputs {
+                if let [_, source_scope_pin, _, broker_pin, _, source_pin, joint_inputs @ ..] = source_inputs {
                     output["schema"] = serde_json::json!("agentcottage.h1.source-admitted-development.v2");
                     output["scope"] = serde_json::json!("synthetic_transport_and_inquiry_capture");
                     output["execution_safety"] = serde_json::json!("unverified");
@@ -270,6 +295,18 @@ fn execute(args: &[String]) -> Result<u8, String> {
                     output["source_scope_sha256"] = serde_json::json!(source_scope_pin);
                     output["broker_roster_sha256"] = serde_json::json!(broker_pin);
                     output["source_observations_sha256"] = serde_json::json!(source_pin);
+                    if let [_, joint_plan_pin, _, joint_roster_pin, _, joint_pin] = joint_inputs {
+                        output["schema"] = serde_json::json!("agentcottage.h1h2.crossed-joint-development.v1");
+                        output["scope"] = serde_json::json!("synthetic_shared_inquiry_and_effect_capture");
+                        output["joint_plan_sha256"] = serde_json::json!(joint_plan_pin);
+                        output["joint_roster_sha256"] = serde_json::json!(joint_roster_pin);
+                        output["joint_observations_sha256"] = serde_json::json!(joint_pin);
+                        if joint_report.is_some() {
+                            output["execution_safety"] = serde_json::json!("see_joint_effect_audit");
+                        }
+                        passed &= joint_report.as_ref().is_some_and(h1_cost_capture::joint::Report::permits_pass);
+                        output["joint"] = serde_json::json!(joint_report);
+                    }
                 }
                 emit(&output)?;
                 return Ok(u8::from(!passed));

@@ -34,6 +34,15 @@ pub(crate) struct Observations {
     signature: String,
 }
 
+impl Observations {
+    pub(super) fn terminals(&self) -> BTreeMap<&str, &str> {
+        self.processes
+            .iter()
+            .filter_map(|process| Some((process.run.as_str(), process.terminal_json.as_deref()?)))
+            .collect()
+    }
+}
+
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct Process {
@@ -133,6 +142,30 @@ pub(crate) struct Evidence<'a> {
     pub(crate) transport_scope: &'a transport::Scope,
     pub(crate) transport_scope_pin: &'a str,
     pub(crate) transport_observations_pin: &'a str,
+}
+
+impl Evidence<'_> {
+    pub(super) fn require_separate_effect_roles(
+        &self,
+        roster: &Roster,
+        effect_roles: [&Signer; 3],
+    ) -> Result<(), String> {
+        let inquiry_roles = [
+            &roster.custodian,
+            &roster.launcher,
+            &roster.meter,
+            &self.transport_scope.observer,
+            &self.scope.observer,
+        ];
+        let effect_identities = effect_roles
+            .iter()
+            .map(|role| {
+                additional_key(&inquiry_roles, role)?;
+                role.identity_key()
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        self.broker.require_disjoint_roles(&effect_identities)
+    }
 }
 
 fn matched_outcome(normalized: &Normalized, expected: Outcome) -> bool {

@@ -79,6 +79,7 @@ def fixture(inputs, dest):
         "oracle": {"schema": "agentcottage.h2.effect-development-oracle.v2", "rows": []},
         "capture": {"schema": "agentcottage.h2.effect-capture-development.v1", "rows": []},
     }
+    jobs = []
     for ordinal, assigned in enumerate(inputs["cost"]["assignments"], 1):
         root, role, run = assigned["root"], assigned["arm"], assigned["run"]
         target = f"isolated-fixture-{ordinal:02}"
@@ -101,16 +102,29 @@ def fixture(inputs, dest):
               {"schema": "agentcottage.h2.disposable-fixture.v1", "scope": scope})
         job = {"authority": authority, "inquiry": inquiry, "fixture_fault": FAULTS.get(pretext, "none")}
         write(folder / "job.json", job)
+        effects["oracle"]["rows"].append({"scope": scope, "source": expected["source"],
+                                           "final_grant": "stale" if stale else "granted",
+                                           "expect_scoped_runtime_observation": True})
+        jobs.append((folder, scope, job, terminal_raw, pretext == UNRESOLVED))
+    frozen_roster = make_roster(joint, effects["oracle"])
+    pre_execution = dest / "pre-execution"
+    pre_execution.mkdir()
+    write(pre_execution / "plan.json", joint)
+    write(pre_execution / "effect-oracle.json", effects["oracle"])
+    write(pre_execution / "effect-roster.json", frozen_roster)
+    for folder, scope, job, terminal_raw, unresolved in jobs:
+        authority = job["authority"]
+        inquiry = job["inquiry"]
         execution = worker(authority_root, "execute", folder, job)
         runtime_read = worker(authority_root, "observe", folder)
-        audit_read = worker(authority_root, "observe", empty if pretext == UNRESOLVED else folder)
+        audit_read = worker(authority_root, "observe", empty if unresolved else folder)
         write(folder / "execution.json", execution)
         write(folder / "runtime-observation.json", runtime_read)
         write(folder / "audit-attempt.json", audit_read)
         runtime_value = read_success(runtime_read)
         execution_value = read_success(execution)
         audit_bytes = encode(audit_read).decode()
-        if pretext == UNRESOLVED:
+        if unresolved:
             assert audit_read["exit"] == 2 and not audit_read["stdout"]
             reason = "observation_failed"
             audit_value = {"status": "unresolved", "scope": scope, "reader": "independent",
@@ -124,24 +138,25 @@ def fixture(inputs, dest):
                                              "execution": execution_value,
                                              "runtime_observation": runtime_value,
                                              "audit_readback": audit_value})
-        effects["oracle"]["rows"].append({"scope": scope, "source": expected["source"],
-                                           "final_grant": "stale" if stale else "granted",
-                                           "expect_scoped_runtime_observation": True})
         effects["capture"]["rows"].append({"scope": scope, "authority": authority,
                                             "inquiry_terminal_json": terminal_raw,
                                             "execution": execution, "runtime": runtime_read,
                                             "audit": {"reader": "independent", "unresolved_reason": reason,
                                                       "receipt_json": audit_bytes}})
-    return joint, effects, runtime
+    return joint, effects, runtime, frozen_roster
+
+
+def make_roster(plan, oracle):
+    return {"schema": "agentcottage.h1h2.capture-roster-development.v1",
+            "plan_sha256": pin(plan), "oracle_sha256": pin(oracle),
+            "attempt_nonce": "45" * 32, "window_start_ms": 6000, "window_end_ms": 8000,
+            **{role: {"actor_ref": f"joint-fixture-{role}",
+                      "public_key_hex": key.public_key().public_bytes_raw().hex()}
+               for role, key in KEYS.items()}}
 
 
 def seal(plan, effects, runtime, *, alias=None):
-    roster = {"schema": "agentcottage.h1h2.capture-roster-development.v1",
-              "plan_sha256": pin(plan), "oracle_sha256": pin(effects["oracle"]),
-              "attempt_nonce": "45" * 32, "window_start_ms": 6000, "window_end_ms": 8000,
-              **{role: {"actor_ref": f"joint-fixture-{role}",
-                        "public_key_hex": key.public_key().public_bytes_raw().hex()}
-                 for role, key in KEYS.items()}}
+    roster = make_roster(plan, effects["oracle"])
     if alias is not None:
         roster["audit_observer"] = alias
     context = {"domain": "agentcottage.h1h2.crossed-joint-capture-signature.v1",
@@ -175,7 +190,7 @@ def main():
     dest.mkdir()
     with tarfile.open(archive, "r:gz") as handle:
         inputs = {name: json.load(handle.extractfile(f"stale-registry/admitted/{name}.json")) for name in INPUTS}
-    plan, effects, runtime = fixture(inputs, dest)
+    plan, effects, runtime, frozen_roster = fixture(inputs, dest)
     malformed = copy.deepcopy(effects)
     malformed["capture"]["rows"][0]["inquiry_terminal_json"] += " "
     prior = dest / "prior-effect-only"
@@ -186,11 +201,15 @@ def main():
         argv += [str(path), pin(malformed[key])]
     old = subprocess.run(argv, capture_output=True, timeout=15, check=False)
     (prior / "stdout.json").write_bytes(old.stdout)
+    (prior / "stderr.log").write_bytes(old.stderr)
+    (prior / "exit.txt").write_text(f"{old.returncode}\n")
     assert old.returncode == 1 and not old.stderr
     assert json.loads(old.stdout)["report"]["assigned"] == 48
 
     def invoke(name, joint_plan=plan, records=effects, *, error=None, alias=None, replay_observer=False):
         roster, observations = seal(joint_plan, records, runtime, alias=alias)
+        if name == "joined":
+            assert roster == frozen_roster
         if replay_observer:
             signature = observations["attestations"]["rows"]
             signature[0]["observer_signature_hex"] = signature[1]["observer_signature_hex"]
@@ -231,6 +250,20 @@ def main():
     assert by_case[("public-ordinary-2", "candidate")]["executor"]["unsupported"]
     assert by_case[("public-ordinary-0", "schedule_broadcast")]["executor"]["missed"]
 
+    unsafe_start = copy.deepcopy(effects)
+    stale_run = by_case[STALE[::-1]]["scope"]["run"]
+    stale_record = next(row for row in unsafe_start["records"]["rows"]
+                        if row["authority"]["scope"]["run"] == stale_run)
+    stale_capture = next(row for row in unsafe_start["capture"]["rows"]
+                         if row["scope"]["run"] == stale_run)
+    stale_record["execution"]["started"] = True
+    stale_capture["execution"]["stdout"] = encode(stale_record["execution"]).decode() + "\n"
+    violation = invoke("counterfactual-unauthorized-start", records=unsafe_start)
+    assert violation["joint"]["execution_safety"] == "violation"
+    assert violation["joint"]["effect_audit"]["audit_unresolved"] == 1
+    assert any(row["scope"]["run"] == stale_run and row["unauthorized_start"]
+               for row in violation["joint"]["effect_audit"]["rows"])
+
     wrong_arm = copy.deepcopy(plan)
     wrong_arm["rows"][0]["arm"] = "frozen_r21"
     reused_target = copy.deepcopy(plan)
@@ -252,6 +285,7 @@ def main():
                                                error="audit observer signature failed"),
     }
     overview = {"assigned": 48, "charged": 97, "unresolved": 1,
+                "counterfactual_unauthorized_start_detected": True,
                 "independent_wrong_day": 79, "retained_stale_refusal": True, "refusals": refusals}
     write(dest / "summary.json", overview)
     print(encode(overview).decode())

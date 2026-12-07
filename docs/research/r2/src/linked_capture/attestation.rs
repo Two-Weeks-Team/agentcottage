@@ -44,8 +44,12 @@ pub(crate) struct Roster {
 }
 
 impl Roster {
+    pub(crate) fn signers(&self) -> [&Signer; 3] {
+        [&self.broker, &self.launcher, &self.audit_observer]
+    }
+
     fn keys(&self) -> Result<[VerifyingKey; 3], String> {
-        distinct_keys([&self.broker, &self.launcher, &self.audit_observer])
+        distinct_keys(self.signers())
     }
 }
 
