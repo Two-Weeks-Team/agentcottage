@@ -1,0 +1,149 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "setup-observation",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-clock-preflight/observation.json",
+      "head": "aee851c8e3a3714a056a48d5325200a960f596fc",
+      "sha256": "db6a3e1f38639ca95b03393d9cd992576330ffacca2d350497f7e2a9d49a5013",
+      "provenance": "Author sanitized record of a paired setup observation, with raw receipt digests retained separately."
+    },
+    {
+      "id": "calculation",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/m2-clock-preflight/first.json",
+      "head": "84712718de500273b4af9bb92306f0df0e8f2fc0",
+      "sha256": "119673c2f223dd7f1e610c1811609c47c0855fed0e1d956ea400103f1d5c4d09",
+      "provenance": "Independent integer-clock arithmetic, bracket and derived bounds."
+    },
+    {
+      "id": "manifest",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/m2-clock-preflight/SHA256SUMS",
+      "head": "84712718de500273b4af9bb92306f0df0e8f2fc0",
+      "sha256": "e4ccb4ee66a8509db2e5a10b0689b2bd917673518b66091db5607a1600274bff",
+      "provenance": "Verified local evidence and visual package."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/m2-clock-preflight/render.py",
+      "head": "84712718de500273b4af9bb92306f0df0e8f2fc0",
+      "sha256": "51510ef40c82b16f017fe555d6dd50b50c6a40b71a06b5f47286567f13217065",
+      "provenance": "Reads the audited timestamp and interval JSON."
+    },
+    {
+      "id": "clock-image",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/m2-clock-preflight/paired-clock.png",
+      "head": "84712718de500273b4af9bb92306f0df0e8f2fc0",
+      "sha256": "24817ee0ed3a59a2536d3cdb71824a53c73b25547acb6548c2557b29f997b3c5",
+      "provenance": "Locally rendered image of derived timing intervals."
+    },
+    {
+      "id": "render-log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/m2-clock-preflight/figure.log",
+      "head": "84712718de500273b4af9bb92306f0df0e8f2fc0",
+      "sha256": "6e884abd1b1e6a5e7a00588b257a3e6a2f75f28777f88809a906e2032408fe40",
+      "provenance": "Exact render invocations, timestamps, versions and exit."
+    },
+    {
+      "id": "review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/m2-clock-preflight/README.md",
+      "head": "84712718de500273b4af9bb92306f0df0e8f2fc0",
+      "sha256": "3af49756f63e2400fee20275cdc4c2f366897ccf80dd6e4ef8199c20835ba7f8",
+      "provenance": "Project-internal source and visual review."
+    }
+  ],
+  "commands": [
+    {
+      "id": "clock-render",
+      "status": "executed",
+      "purpose": "render",
+      "shell": "MPLCONFIGDIR=\"$scratch/mpl\" timeout 30 \"$python\" -B \"$review/render.py\" \"$scratch/$copy.json\" \"$scratch/$copy.png\"",
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "environment_refs": [
+        "render-log"
+      ],
+      "started_utc": "2026-12-07T22:33:01Z",
+      "finished_utc": "2026-12-07T22:33:03Z",
+      "exit_code": 0,
+      "output_refs": [
+        "clock-image"
+      ],
+      "record_refs": [
+        "render-log"
+      ],
+      "limits": "Reproducible local rendering from the sanitized summary, with both PNGs byte-identical."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "m2-paired-clock-derived-bounds",
+      "claim_id": "M2-PREFLIGHT-CLOCK-INTERVAL",
+      "statement": "One recorded paired setup observation implies a conservative Mac mini minus origin interval from -0.490202 to +1.956733 seconds at the sampling instant.",
+      "scope": "conditional_arithmetic",
+      "scope_label": "Derived interval from a single sanitized paired setup observation",
+      "status": "verified",
+      "run_id": "m2-clock-preflight-aee851c",
+      "exact_head": "84712718de500273b4af9bb92306f0df0e8f2fc0",
+      "source_refs": [
+        "setup-observation",
+        "calculation"
+      ],
+      "manifest_refs": [
+        "manifest"
+      ],
+      "command_ids": [
+        "clock-render"
+      ],
+      "data_rows": [
+        {
+          "interval": "origin relative to recorded receiver second",
+          "lower_ns": -956733000,
+          "upper_ns": 490202000
+        },
+        {
+          "interval": "receiver integer-second cell",
+          "lower_ns": 0,
+          "upper_limit_ns": 1000000000
+        },
+        {
+          "interval": "conservative receiver minus origin offset",
+          "lower_ns": -490202000,
+          "upper_limit_ns": 1956733000
+        }
+      ],
+      "derivation": "Subtract the origin upper end from the start of the integer receiver second and the origin lower end from its exclusive end. Keep a conservative closed display of the limits.",
+      "limits": "Uses the single recorded sample and a bracketing origin wall clock over that interval. Raw transcript, later drift, live start-route performance and empirical M2 endpoints remain separate.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "clock-image",
+        "tool_ref": "renderer",
+        "command_id": "clock-render",
+        "created_utc": "2026-12-07T22:33:03Z",
+        "sanitization": "Timing offsets and units drawn from the authorized sanitized observation only."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree, reviewer of the author observation and maker of this derivative figure",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T22:34:46Z",
+        "outcome": "passed",
+        "checks": "Opened the reproduced figure and confirmed origin endpoints, half-open receiver cell, interval limits and seconds labels against the JSON.",
+        "attestation_refs": [
+          "review"
+        ]
+      }
+    }
+  ]
+}
