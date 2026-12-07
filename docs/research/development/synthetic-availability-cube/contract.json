@@ -1,0 +1,21 @@
+{
+  "scope": "additional synthetic development patterns with equal analytical exposure, not an availability frequency estimate",
+  "snapshot_routing_sha256": "2097a57dd8812ee46c89c04dedc04467a586ead91a3e2ee2c508db83f0ce4c34",
+  "snapshot_fixture_generator_sha256": "24892fcfa7621f9629177903e82da05a9752770fb84c90e6e214f4b4443428a4",
+  "supplied_result_sha256": "509ed9858284b942c3e0c6f8395e5d64d9055d3b23f2fab2e6ab52dab8533e1b",
+  "active_model_head": "cc287931594e1c33c1caa2d9cfd7ec064b6ea06c",
+  "active_routing_sha256": "19406cb27c7af082c7902809d1bf917e5cb526fcddb2777215296078f83b633d",
+  "active_fixture_generator_sha256": "768c93e2cc557f85f709d5cd0d33df4664838e1d9a9bd7fbbc174a1662c1e647",
+  "frozen_inputs_sha256": "3bcf35fc63669229b15b8051fc1e4a57dfd5514033897b10da4d4bc207d534fc",
+  "frozen_oracle_sha256": "b07da8c1282b8deb92679b3dd8de8f30520ac2272497d12dd483c18202bde25a",
+  "oracle": {
+    "cases_per_pattern": 12,
+    "patterns": 16,
+    "closure_widths": [3, 3, 4, 4],
+    "broadcast_units": 26,
+    "max_candidate_units": 18,
+    "exact_source_decisions_per_snapshot": 192,
+    "passing_patterns": {"0111": 18, "1011": 18, "1111": 16},
+    "additional_charged_units_headroom": {"0111": 0, "1011": 0, "1111": 2}
+  }
+}
