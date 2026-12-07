@@ -95,10 +95,18 @@ struct Reply {
 #[serde(tag = "status", rename_all = "snake_case", deny_unknown_fields)]
 enum ReplyBody {
     Delivered {
+        #[serde(deserialize_with = "explicit_receipt")]
         receipt: Option<Receipt>,
         attachments: Vec<Attachment>,
     },
     Unavailable,
+}
+
+// A delivered response must acknowledge the receipt field even when empty.
+fn explicit_receipt<'de, D: serde::Deserializer<'de>>(
+    value: D,
+) -> Result<Option<Receipt>, D::Error> {
+    Option::<Receipt>::deserialize(value)
 }
 
 #[derive(Serialize)]

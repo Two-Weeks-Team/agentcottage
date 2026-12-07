@@ -158,3 +158,28 @@ fn a_complete_empty_read_and_an_unavailable_route_are_not_equivalent() {
     assert_eq!(frames[4]["source"]["disposition"], "abstain_missing");
     assert_eq!(frames[4]["unavailable"], json!(["normal-2"]));
 }
+
+#[test]
+fn a_delivered_reply_requires_an_explicit_nullable_receipt() {
+    let mut lines = vec![start("candidate").to_string()];
+    for (index, route) in ["normal-1", "normal-2", "normal-3", "normal-4"]
+        .into_iter()
+        .enumerate()
+    {
+        lines.push(json!({
+            "sequence":index+1,"route":route,"response":{"status":"delivered","receipt":null,"attachments":[]}
+        }).to_string());
+    }
+    let (result, frames, _) = execute(&lines);
+    assert_eq!(result, Ok(()));
+    assert_eq!(frames.last().unwrap()["source"]["day"], 80);
+
+    let mut reply: Value = serde_json::from_str(&lines[1]).unwrap();
+    reply["response"].as_object_mut().unwrap().remove("receipt");
+    lines[1] = reply.to_string();
+    let (result, frames, _) = execute(&lines);
+    assert_eq!(result, Err("invalid reply frame".into()));
+    assert_eq!(frames.len(), 1);
+    assert_eq!(frames[0]["type"], "dispatch");
+    assert_eq!(frames[0]["route"], "normal-1");
+}
