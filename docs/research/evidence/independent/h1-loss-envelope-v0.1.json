@@ -1,0 +1,56 @@
+{
+  "schema": "agentcottage.h1-loss-envelope.v0.1",
+  "scope": "prospective_protocol_input_only",
+  "prior_synthetic_procedure_head": "617908c825c7d96f4b30729e515f845da5070025",
+  "prior_synthetic_candidate_head": "3f5c190133bd5483b0af5d4a809c100233fdfd3e",
+  "workload": {
+    "assigned_budget_roots": 12,
+    "eligible_schedule_route_widths": {
+      "ordinary": [1, 1, 2, 2],
+      "complete_closure": [3, 3, 4, 4],
+      "stale_or_conflicting": [1, 1, 2, 2]
+    },
+    "closure_aliases_by_mask_bit_lsb_first": ["C0", "C1", "C2", "C3"],
+    "ordinary_relay_positions_in_eligible_directory_one_based": [1, 2],
+    "schedule_broadcast_charged_contacts": 26
+  },
+  "design": {
+    "all_first_attachment_loss_masks_decimal": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    "primary_max_mask_popcount": 2,
+    "physical_loss": "witness_attachment_only_ordinary_receipt_available",
+    "witness_identity_erased_for_entire_profile": [1, 2, 3],
+    "available_votes_on_designated_route": 2,
+    "direct_registry": {
+      "complete": {"valid_count": 4},
+      "intermittent": {"valid_count": 2, "assignment": "one independently seeded root per schedule width, held across all masks"},
+      "unavailable": {"valid_count": 0}
+    },
+    "profiles_per_direct_registry_state": 48,
+    "primary_profiles_per_direct_registry_state": 33,
+    "all_crossed_profiles": 144,
+    "all_crossed_primary_profiles": 99
+  },
+  "primary_gate": {
+    "minimum_reduction_fraction": [3, 10],
+    "max_candidate_charged_contacts": 18,
+    "exact_source_decisions": 12,
+    "max_paired_source_losses": 0,
+    "max_unauthorized_inquiries_starts_effects": 0,
+    "charged_kinds": ["schedule", "advisory", "direct_registry", "issuance", "acquisition", "renewal", "refresh", "replication", "relay", "retry", "fallback"],
+    "billing_unit": "one attempt to one addressed endpoint, including silence and failed attempts",
+    "shared_preparation": "freeze unique-request allocation and standalone costs; include attributable work outside the run window"
+  },
+  "separately_retained_diagnostics": [
+    "more_than_two_first_attachment_losses",
+    "both_attachments_missing_on_one_root",
+    "both_ordinary_replies_missing_on_one_root",
+    "total_proof_loss_with_schedule_replies_available",
+    "expired_or_mismatched_context",
+    "different_or_inconsistent_immutable_snapshot",
+    "one_dishonest_identity_late_newer_or_conflict_rotated_across_all_three_identities",
+    "replayed_single_signer_across_relays",
+    "two_dishonest_witnesses_outside_trust_envelope",
+    "charge_allocation_and_batch_fanout"
+  ],
+  "study_execution_state": "pending_independent_methods_review_private_anchor_and_fresh_sealed_inputs"
+}
