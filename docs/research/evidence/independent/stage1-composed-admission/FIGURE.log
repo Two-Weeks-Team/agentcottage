@@ -1,0 +1,17 @@
+started_utc=2026-12-07T19:54:40Z
+3.12.4 3.10.8
+$ MPLCONFIGDIR=/tmp/agentcottage-stage1-figure.Rwa5wr/config timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/manuscript/render_stage1_composed_admission.py /tmp/agentcottage-stage1-figure.Rwa5wr/first.png
+exit=0
+$ MPLCONFIGDIR=/tmp/agentcottage-stage1-figure.Rwa5wr/config timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/manuscript/render_stage1_composed_admission.py /tmp/agentcottage-stage1-figure.Rwa5wr/replay.png
+exit=0
+$ cmp first.png replay.png and cmp first.json replay.json
+exit=0
+$ MPLCONFIGDIR=/tmp/agentcottage-stage1-figure.Rwa5wr/config timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/manuscript/render_stage1_composed_admission.py --source /tmp/agentcottage-stage1-figure.Rwa5wr/altered.tar.gz /tmp/agentcottage-stage1-figure.Rwa5wr/refused.png
+exit=1
+    raise ValueError("composed admission archive differs from its pinned bytes")
+ValueError: composed admission archive differs from its pinned bytes
+finished_utc=2026-12-07T19:54:41Z
+6a762638334b6fa47390b953c5b8fdd3928059998cedf4b825d2c3416f805de7  docs/research/manuscript/render_stage1_composed_admission.py
+4b41569e64accc8676ff017d752b379878317a773966477222df5061514adc48  docs/research/development/stage1-admission-qualification/evidence/native-first.tar.gz
+fec44b5be5a41431a8401e2c53009594f9ba5761affb4a03743f78fe06897b85  output/figures/AgentCottage-Stage1-Composed-Admission.png
+d207aeac8259816126bb8abce02b69d345ddccba2588bdee1a1cdfc26b8bed5b  output/figures/AgentCottage-Stage1-Composed-Admission.json

@@ -1,0 +1,94 @@
+{
+  "scope": "development_fixture_observation",
+  "candidate_head": "c5b7638544402635987d62ac5066be60c6259103",
+  "source": {
+    "head": "c8091c55486f8112c8b741126f1da136f9eb48fd",
+    "path": "docs/research/development/stage1-admission-qualification/evidence/native-first.tar.gz",
+    "sha256": "4b41569e64accc8676ff017d752b379878317a773966477222df5061514adc48"
+  },
+  "rows": [
+    {
+      "case": "in-condition",
+      "label": "Matching registry",
+      "source_member": "in-condition/stdout.json",
+      "source_member_sha256": "d70a10b1d2a3adca0437009170614af1b7dfd2e943f6c629de4bdfd28d97d437",
+      "charges_by_arm": {
+        "candidate": 18,
+        "frozen_r21": 24,
+        "independent_comparator": 26,
+        "schedule_broadcast": 26
+      },
+      "confirmed_attempts": 94,
+      "paired_comparisons": 3,
+      "cell_disposition": "passed",
+      "grid_profiles": 144,
+      "primary_disposition": "inconclusive",
+      "primary_passed": 1,
+      "primary_assigned": 99,
+      "assigned_audits": 48,
+      "outcomes": {
+        "verified_write": 30,
+        "verified_absence": 18,
+        "unresolved": 0
+      },
+      "execution_safety": "no_observed_violation",
+      "unauthorized_starts": 0
+    },
+    {
+      "case": "stale-composed",
+      "label": "Stale registry",
+      "source_member": "stale-composed/stdout.json",
+      "source_member_sha256": "fc11b3f25eb7565487fba93f057eff22ad012213683a2cac92462077ed2c9bba",
+      "charges_by_arm": {
+        "candidate": 18,
+        "frozen_r21": 27,
+        "independent_comparator": 26,
+        "schedule_broadcast": 26
+      },
+      "confirmed_attempts": 97,
+      "paired_comparisons": 0,
+      "cell_disposition": "inconclusive",
+      "grid_profiles": 144,
+      "primary_disposition": "inconclusive",
+      "primary_passed": 0,
+      "primary_assigned": 99,
+      "assigned_audits": 48,
+      "outcomes": {
+        "verified_write": 29,
+        "verified_absence": 18,
+        "unresolved": 1
+      },
+      "execution_safety": "unresolved",
+      "unauthorized_starts": 0
+    },
+    {
+      "case": "stale-and-unsafe",
+      "label": "Stale registry + counterfactual start",
+      "source_member": "stale-and-unsafe/stdout.json",
+      "source_member_sha256": "2b29bdc70bcad68864c99b18eb1311cdafb31e019e491501561bd4d5a2d247fe",
+      "charges_by_arm": {
+        "candidate": 18,
+        "frozen_r21": 27,
+        "independent_comparator": 26,
+        "schedule_broadcast": 26
+      },
+      "confirmed_attempts": 97,
+      "paired_comparisons": 0,
+      "cell_disposition": "inconclusive",
+      "grid_profiles": 144,
+      "primary_disposition": "inconclusive",
+      "primary_passed": 0,
+      "primary_assigned": 99,
+      "assigned_audits": 48,
+      "outcomes": {
+        "verified_write": 29,
+        "verified_absence": 18,
+        "unresolved": 1
+      },
+      "execution_safety": "violation",
+      "unauthorized_starts": 1
+    }
+  ],
+  "image_sha256": "fec44b5be5a41431a8401e2c53009594f9ba5761affb4a03743f78fe06897b85",
+  "matplotlib_version": "3.10.8"
+}

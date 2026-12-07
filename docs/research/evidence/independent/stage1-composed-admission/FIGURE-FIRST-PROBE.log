@@ -1,0 +1,10 @@
+started_utc=2026-12-07T19:53:50Z
+3.12.4 3.10.8
+$ MPLCONFIGDIR=/tmp/agentcottage-stage1-figure.Rwa5wr/config timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/manuscript/render_stage1_composed_admission.py /tmp/agentcottage-stage1-figure.Rwa5wr/first.png
+exit=0
+$ MPLCONFIGDIR=/tmp/agentcottage-stage1-figure.Rwa5wr/config timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/manuscript/render_stage1_composed_admission.py /tmp/agentcottage-stage1-figure.Rwa5wr/replay.png
+exit=0
+$ cmp first.png replay.png and cmp first.json replay.json
+exit=0
+$ MPLCONFIGDIR=/tmp/agentcottage-stage1-figure.Rwa5wr/config timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/manuscript/render_stage1_composed_admission.py --source altered.tar.gz refused.png
+zsh:23: read-only variable: status
