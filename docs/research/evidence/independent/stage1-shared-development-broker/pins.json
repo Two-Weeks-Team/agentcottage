@@ -1,0 +1,50 @@
+{
+  "schema": "agentcottage.stage1.shared-development-broker.plan.v1",
+  "modern_source": "53b760f3e5d7f51d81c54115fe381cb285f4baa3",
+  "modern_sha256": "ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b",
+  "frozen_source": "4a54d16c42006f2ffdcbcfb36e419efa0b325f38",
+  "frozen_signed_tag": "c5bff0b55be6e37261740082b231c78c7b152300",
+  "frozen_sha256": "9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83",
+  "inputs": {
+    "inline.tar.gz": {
+      "object": "0bab6d0c6469164be4f4bfe096b54a0222084138:docs/research/development/h1-inline-relay/first.tar.gz",
+      "sha256": "889a1e36165d5327421c522eeece02bbdeb048208de4f40ab6ceaa8763af5b9f"
+    },
+    "h1-inline-relay/replay.py": {
+      "object": "0bab6d0c6469164be4f4bfe096b54a0222084138:docs/research/development/h1-inline-relay/replay.py",
+      "sha256": "6cdfb0705a3229837b3a6a229b2ec133e5aff6418895d63912ff8f3d82b1888a"
+    },
+    "stage1-batch-delivery/replay.py": {
+      "object": "0bab6d0c6469164be4f4bfe096b54a0222084138:docs/research/development/stage1-batch-delivery/replay.py",
+      "sha256": "e0a6be67c96be132d03e1fca24a8f7eb9a827c2e1eb7ac0721e8dedf2331c8e4"
+    },
+    "batch.tar.gz": {
+      "object": "0bab6d0c6469164be4f4bfe096b54a0222084138:docs/research/development/stage1-batch-preparation/first.tar.gz",
+      "sha256": "14283f59256ae2488998c724a44a1353c13fa27f637449983bc05d3a1f8b6"
+    },
+    "registry.jsonl": {
+      "object": "1eccf573daa611842f5748a17fe79e471c0cba69:docs/research/evidence/independent/stage1-registry-claim-reconstruction/argv-and-streams.jsonl",
+      "sha256": "4f9837561619b9855dc8db3aac0b5dbf9f577225a163697f97e6aecfe69dd9a6"
+    },
+    "projection.py": {
+      "object": "6a0da4f98276dcc64c026fad01b49fcc2a5c9997:docs/research/development/r21-projection/projection.py",
+      "sha256": "c5a959ecf2d45f0e7468644a724823a67c9937cf70f306263dadc6e92f4e2dbe"
+    }
+  },
+  "oracle_member": "one-batch/admitted/oracle.json",
+  "oracle_sha256": "7d16e176999253c59d0f9f80616d6b8080c5ceff91c3b0ef95104413b06fb35f",
+  "widths": {"ordinary": [1, 1, 2, 2], "closure": [3, 3, 4, 4], "held": [1, 1, 2, 2]},
+  "witness_omission": 1,
+  "broadcast_contacts": 26,
+  "budget_cap": 18,
+  "hypothetical_extra_candidate_charge": 1,
+  "profiles": [
+    {"id": "complete-0", "registry": "complete", "timeout_mask": 0, "archive_profile": "00-inline", "first_loss_mask": 0, "candidate": 16, "frozen": 16},
+    {"id": "complete-2", "registry": "complete", "timeout_mask": 0, "archive_profile": "05-inline", "first_loss_mask": 5, "candidate": 18, "frozen": 16},
+    {"id": "intermittent-0", "registry": "intermittent", "timeout_mask": 5, "archive_profile": "00-inline", "first_loss_mask": 0, "candidate": 16, "frozen": 23},
+    {"id": "intermittent-2", "registry": "intermittent", "timeout_mask": 5, "archive_profile": "05-inline", "first_loss_mask": 5, "candidate": 18, "frozen": 23},
+    {"id": "unavailable-0", "registry": "unavailable", "timeout_mask": 15, "archive_profile": "00-inline", "first_loss_mask": 0, "candidate": 16, "frozen": 30},
+    {"id": "unavailable-2", "registry": "unavailable", "timeout_mask": 15, "archive_profile": "05-inline", "first_loss_mask": 5, "candidate": 18, "frozen": 30},
+    {"id": "total-proof-loss", "registry": "unavailable", "timeout_mask": 15, "archive_profile": "03-undistributed", "first_loss_mask": null, "candidate": 26, "frozen": 30}
+  ]
+}
