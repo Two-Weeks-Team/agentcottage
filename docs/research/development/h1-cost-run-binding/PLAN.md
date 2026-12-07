@@ -26,3 +26,24 @@ It must refuse before any score. Also refuse a meter-only run edit.
 Rebuild and independently review the exact corrected archive. Real
 capture-scope ownership and cross-cohort nonce reservation still need
 independent evidence.
+
+The independent review of `c958bf3` also required semantic admission of
+submitted cells. Check their policy matrix and ledger against the full
+frozen roots and supported arm sets before emitting a score. Reject a
+submitted cell that omits a required root/arm row or has an invalid
+allocation or other ledger error, even when its custody and meter
+records agree with the omission. Entirely absent profiles and an
+unavailable independent comparator retain the planned inconclusive
+outcome. An authenticated unrecorded request can leave an assigned
+root without a terminal outcome. Retain its observed costs per arm,
+mark the absent terminal explicitly and withhold source comparison.
+Allow a proven stopped broadcast to retain only the observed prefix
+of its affected ordered directory. The meter's signed rows are an
+unordered independent event index, reconciled into launcher order
+before comparison with the score input's ordered ledger.
+
+Use re-signed incomplete policy and invalid ledger controls, an
+unrecorded request with a missing terminal, a stopped broadcast,
+three available arms, and a rerendered order of the independent
+meter index. Check the complete earlier replays and preserve the
+original exact-head record.
