@@ -119,6 +119,13 @@ fn broker_registry_preserves_literal_scope_and_classifies_withholding() {
     let foreign = admit(frame("other-origin", claim.to_string()), "registry").unwrap();
     assert_eq!(foreign["outcome"], "origin_rejected");
     assert!(foreign["registry_coverage"].is_null());
+    let foreign_empty = reply(json!({"status":"empty","origin_ref":"other-origin"}));
+    let refused = admit(foreign_empty.clone(), "registry").unwrap();
+    assert_eq!(refused, foreign);
+    assert_eq!(
+        admit(foreign_empty, "route").unwrap_err(),
+        "broker empty origin mismatch"
+    );
     let duplicate = "{\"case_id\":\"first\",\"case_id\":\"second\",\"tick\":1,\"revision\":1,\"day\":80,\"route_ids\":[]}";
     let unavailable = admit(
         frame("enrolled-fixture-origin", duplicate.into()),

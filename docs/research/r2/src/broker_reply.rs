@@ -130,11 +130,15 @@ pub(crate) fn normalize(
             origin_ref,
             attachments,
         } => {
-            if origin_ref != origin {
-                return Err("broker empty origin mismatch".into());
-            }
             if channel == Channel::Registry && !attachments.is_empty() {
                 return Err("broker registry empty reply has route attachments".into());
+            }
+            if origin_ref != origin {
+                if channel == Channel::Route {
+                    return Err("broker empty origin mismatch".into());
+                }
+                result.outcome = "origin_rejected";
+                return Ok(result);
             }
             result.outcome = "empty";
             result.route_reply = (channel == Channel::Route).then_some(ReplyBody::Delivered {

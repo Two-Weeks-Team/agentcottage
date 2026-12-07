@@ -172,6 +172,18 @@ def run_controls(decoder, binary, bridge, broker, root, sandbox, template, trust
         projected = result["legacy"]["phases"][1]["input"]["coverage"]
         assert projected == (claim if expected == "delivered" else None)
         registry[name] = result
+    for name, issuer, outcome in (
+        ("explicit_empty", origin("registry"), "empty"),
+        ("empty_wrong_origin", "another-fixture-origin", "origin_rejected"),
+    ):
+        result = frozen_run(decoder, binary, bridge, case, scope_pin, "selective", replies, {
+            "status": "empty", "origin_ref": issuer,
+        })
+        assert len(result["meter"]) == 5 and result["meter"][0]["outcome"] == outcome
+        assert result["legacy"]["phases"][1]["input"]["coverage"] is None
+        assert result["source"] == {"disposition": "select", "day": 81}
+        assert result["legacy"]["error"] is None
+        registry[name] = result
     carrier_replies = {route["id"]: {
         "status": "delivered_route", "origin_ref": origin(route["id"]),
         "receipt": route["receipt"], "attachments": [],
