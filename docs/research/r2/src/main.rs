@@ -1,3 +1,4 @@
+mod effect_dev;
 mod ledger;
 mod model;
 mod resilient;
@@ -135,6 +136,22 @@ fn execute(args: &[String]) -> Result<u8, String> {
             }))?;
             Ok(0)
         }
+        [command, records, records_digest, oracle, oracle_digest]
+            if command == "score-h2-effect-development" =>
+        {
+            let result = effect_dev::score(
+                &read_pinned(records, records_digest)?,
+                &read_pinned(oracle, oracle_digest)?,
+            )?;
+            emit(&serde_json::json!({
+                "schema": "agentcottage.h2.effect-development-score.v1",
+                "scope": "synthetic_file_effect_and_observation_only",
+                "records_sha256": records_digest,
+                "oracle_sha256": oracle_digest,
+                "rows": result
+            }))?;
+            Ok(0)
+        }
         [command, cases, labels, traces]
             if command == "score" || command == "score-development" =>
         {
@@ -146,7 +163,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             Ok(u8::from(!report.passed))
         }
         _ => Err(
-            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | run-resilient-pinned-stream-development ARM DIRECTORY_SHA TRUST_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE"
+            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | run-resilient-pinned-stream-development ARM DIRECTORY_SHA TRUST_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE | score-h2-effect-development RECORDS RECORDS_SHA ORACLE ORACLE_SHA"
                 .into(),
         ),
     }

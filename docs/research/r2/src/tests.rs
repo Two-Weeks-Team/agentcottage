@@ -314,3 +314,4 @@ fn stale_conflicts_and_silent_route_are_scored_separately() {
     assert!(score.arms[&Arm::UnversionedSource].start_on_source_hold);
     assert!(score.arms[&Arm::UnversionedSource].effect_on_source_hold);
 }
+mod effect_rehearsal;
