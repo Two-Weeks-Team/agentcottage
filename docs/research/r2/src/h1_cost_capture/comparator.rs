@@ -170,9 +170,9 @@ pub(crate) fn audit<'a>(
             || start.adapter_sha256 != freeze.adapter_sha256
         {
             "executable_commitment_mismatch"
-        } else if !terminals
+        } else if terminals
             .get(run)
-            .is_some_and(|raw| digest_hex(raw.as_bytes()) == start.source_terminal_sha256)
+            .is_none_or(|raw| digest_hex(raw.as_bytes()) != start.source_terminal_sha256)
         {
             "source_terminal_mismatch"
         } else if processes
