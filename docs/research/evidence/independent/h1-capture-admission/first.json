@@ -1,0 +1,44 @@
+{
+  "capture_admission_undercharge": {
+    "exit_from_pinned_replay": 2,
+    "stdout_bytes": 0
+  },
+  "condition_pin_scope": {
+    "assigned_mask": 6,
+    "cli_exit": 0,
+    "fixed_condition_oracle_admission": "rejected",
+    "same_cost_report": true,
+    "submitted_mask": 3
+  },
+  "legacy_undercharge": {
+    "charged": [
+      18,
+      26
+    ],
+    "exit_from_pinned_replay": 0
+  },
+  "mask-3-refresh": {
+    "assigned_preparation": 2,
+    "candidate_schedule": 16,
+    "charged": [
+      18,
+      26
+    ]
+  },
+  "mask-6-acquire": {
+    "assigned_preparation": 1,
+    "candidate_schedule": 17,
+    "charged": [
+      18,
+      26
+    ]
+  },
+  "mask-6-refresh": {
+    "assigned_preparation": 2,
+    "candidate_schedule": 17,
+    "charged": [
+      19,
+      26
+    ]
+  }
+}
