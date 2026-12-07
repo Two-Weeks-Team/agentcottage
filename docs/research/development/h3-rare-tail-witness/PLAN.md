@@ -49,3 +49,17 @@ and admissible field supports remain unknown. The witness motivates
 measurement of rare recovery costs and defensible supports. It does
 not estimate the live distribution or establish a required enrollment
 of the computed necessary size.
+
+Before running any draws, add a second boundary scenario to cover the
+other four nulls required by the existing audit. A common 1/20 shock
+raises staffed time from 65 to 365 and staffed cost from 85 to 385,
+with both controls remaining at 100 for each measure. The same shock
+changes one credited staffed outcome to zero while control outcomes
+remain credited. The staffed mean time is 80, mean cost is 100 and
+mean quality difference is -0.05. All six adverse contrasts are
+positive multiples of the same two-point contrast. Compute their
+paired t statistic from the sampled spike count, using the archived
+SciPy 1.17.0 one-sided 95% critical values. Use the explicit
+component ordering time, cost and quality against the history-matched
+control, followed by the same three against current context.
+The base pair retains its own 1/128 model and exact power constraint.

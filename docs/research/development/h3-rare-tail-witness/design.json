@@ -1,0 +1,24 @@
+{
+  "fixed_replicates_per_cell": 10000,
+  "scenarios": [
+    {
+      "id": "rare-cost-null",
+      "model_ref": "PLAN.md#fixed-horizon-rare-cost-identifiability-check",
+      "purpose": "boundary_null",
+      "true_null_mask": 18
+    },
+    {
+      "id": "all-boundary-shock",
+      "model_ref": "PLAN.md#fixed-horizon-rare-cost-identifiability-check",
+      "purpose": "boundary_null",
+      "true_null_mask": 63
+    },
+    {
+      "id": "steady-joint-power",
+      "model_ref": "PLAN.md#fixed-horizon-rare-cost-identifiability-check",
+      "purpose": "joint_power_alternative",
+      "true_null_mask": 0
+    }
+  ],
+  "schema": "agentcottage.h3.simulation-audit-design.v1"
+}
