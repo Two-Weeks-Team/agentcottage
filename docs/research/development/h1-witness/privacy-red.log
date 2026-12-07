@@ -1,0 +1,23 @@
+   Compiling agentcottage-research v0.2.1 (<development-worktree>/docs/research/r2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.32s
+     Running unittests src/main.rs (docs/research/r2/target/debug/deps/agentcottage_research-d228dc56f0bb3140)
+
+running 1 test
+test tests::witness_preparation::private_witness_input_values_never_appear_in_rejected_diagnostics ... FAILED
+
+failures:
+
+---- tests::witness_preparation::private_witness_input_values_never_appear_in_rejected_diagnostics stdout ----
+
+thread 'tests::witness_preparation::private_witness_input_values_never_appear_in_rejected_diagnostics' (320902149) panicked at src/tests/witness_preparation.rs:275:5:
+assertion failed: directory_error.contains("invalid witness directory")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::witness_preparation::private_witness_input_values_never_appear_in_rejected_diagnostics
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin agentcottage-research`
+Pre-fix synthetic signer emitted attachments despite the changed directory receipt (exit 0).

@@ -87,3 +87,25 @@ operator enrollment and key control, and an independently attributable
 complete request capture. Several labels in the public fixtures are
 explicitly synthetic. The H1/H2 fresh holdout, M2 paired run and H3
 real-episode feasibility and confirmation remain open.
+
+## Review follow-up
+
+The independent review of PR #14 at `c09fb22` reproduced the witness
+preparation and raised three scope findings. The Rust delta at `2e33cac`
+removes parser-supplied input values and paths from rejected private witness
+directory, trust manifest and snapshot diagnostics. Its clean archive
+passed 69 locked offline Rust tests, format and strict Clippy. All three
+malformed, correctly pinned input probes exited 2 with empty stdout and
+no synthetic private-value marker in stderr. The successful statement,
+candidate trace and audit remained byte-identical to the initial review head.
+[Red and signer pre-fix probe](privacy-red.log) · [Exact Rust verification](privacy-verification.log)
+
+The fixture signer delta at `ef2413e` verifies the expected directory
+digest in the preparation receipt before signing. Replacing only that digest
+now exits 1 without producing an attachment artifact. The unchanged fixture
+still reproduces the earlier signed bytes and ledger.
+
+The modeled combined fixture is parsed before the inquiry loop. The fresh
+sealed run still requires a transport boundary that releases reply data to
+the policy only in response to authorized dispatch. The current replay
+remains development evidence.
