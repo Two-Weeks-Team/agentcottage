@@ -1,0 +1,56 @@
+{
+  "arm_charges": {
+    "candidate": 18,
+    "frozen_r21": 27,
+    "independent_comparator": 26,
+    "schedule_broadcast": 26
+  },
+  "common_input_pins": {
+    "broker": "09f1fe3f9e39b03a6588c8d348cc4601162859b28482695431f301dd52f8fd61",
+    "cost": "d11329a387fe41b72c555e9593aabbf768f991880e15e75b9f9f90da299d1961",
+    "observations": "8e0a2872b6f8297da68a8c43e2697ffd5f058eabf563ceae6983eb4d4d2132d3",
+    "oracle": "7d16e176999253c59d0f9f80616d6b8080c5ceff91c3b0ef95104413b06fb35f",
+    "plan": "adc67dda941214815a709d255b5edbaa8b424d5d4e883a766f007f8e58d90339",
+    "roster": "db9273cb79874363fa70892161652da70129e7844196a27fb8b929b9779dce78",
+    "runs": "e142e45a169fd144b52e45c31f23b01cce0e5d1b64bf022d2a1df7dada3add9c",
+    "scope": "bc98bf8aa52c20eb5df913b33dddcb56605cc03ad396027ac2155edc3e0d71d6",
+    "source": "d6a8344275367a7b9628b2db57161e95ccd614d182d6f8de56d807e25b949903",
+    "source-scope": "9174d4bc696db4cc9943ca900258ca7763ef4d82da0616ea23003db4efa0ab07"
+  },
+  "condition": {
+    "command": "score-h1-crossed-condition-admitted-development",
+    "comparisons": 0,
+    "disposition": "inconclusive",
+    "exit": 1,
+    "inventory_sha256": "fb004412b025b1e6f7242c8090943b8bb45e1333290c8c05366c4e95ac33d73d",
+    "issues": [
+      "registry_claim_not_current"
+    ],
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "761a0a42149802e368c47d9b336fd30c356183890a41c32ac4755d0cef433062"
+  },
+  "confirmed_attempts": 97,
+  "joined": {
+    "command": "score-h1-h2-crossed-joint-development",
+    "comparisons": 3,
+    "effect_capture_pins": {
+      "joint": "4629b6bec8627b67d63dbd1e24ccb4266c81b8c7728e5b4166b53d4880ec79b0",
+      "joint-plan": "e9411574d1cab5f7fd96b6cad04e937221a716e0f21e584340c5dd9f93f4479c",
+      "joint-roster": "60958bc79aa3f26a6850fd12803775fbb6eada6b6ba304ec6c0f3fd6056f709d"
+    },
+    "effect_totals": {
+      "assigned": 48
+    },
+    "exit": 1,
+    "includes_registry_condition": false,
+    "inquiry_disposition": "passed",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "76f548a88df54f796d225c1cf24f29dd48902a8a5b67bb1274c4b4a1e017ae19"
+  },
+  "profile": {
+    "erased_witness": 1,
+    "mask": 0,
+    "registry": "complete"
+  },
+  "scope": "public_development_same_input_admission_check"
+}

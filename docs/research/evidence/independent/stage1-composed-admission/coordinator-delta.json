@@ -1,0 +1,21 @@
+{
+  "checked_utc": "2026-12-07T19:33:33+00:00",
+  "scope": "project-internal verification of changes in existing coordination metadata",
+  "reference_time_utc": "2026-12-07T18:27:50Z",
+  "verified_methods_only_object": "d54d8a9736b106cf8db53d9ca88387e7996ff225",
+  "reviewed_goal_head": "f33fe0818a19a6fca2ff08dd9f06f9b4ffb48481",
+  "completion": {
+    "requestId": "3fabac79-cdb1-4909-98bb-20b014e0bd72",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "gates_with_no_verified_delta": [
+    "independent_comparator_and_separate_holdout_custody",
+    "independent_external_reviewer",
+    "paired_M2_actor_observer_successor_and_signed_journal_pair",
+    "H3_consent_blind_evaluation_independent_measurement_and_cost_envelope"
+  ],
+  "response": "**2026-12-07T18:27:50Z 영수증 이후 검증된 변경 없음.**\n\n- 독립 비교군 운영자·별도 봉인 보관자·프로젝트 외부 독립 검토자의 유효 배정이나 승인된 내부 증빙 참조가 새로 확인되지 않았습니다.\n- 두 Mac 실행자·독립 관찰자·인수자의 승인 범위와 서명 저널 쌍에 검증된 변경이 없습니다.\n- H3 동의·블라인드 평가·독립 측정·비용 상한 기록에 검증된 변경이 없습니다.\n\n`f33fe0818a19a6fca2ff08dd9f06f9b4ffb48481`의 기록과 기존 로컬 Orca 조정 메타데이터를 대조했습니다. `d54d8a9736b106cf8db53d9ca88387e7996ff225`의 확인된 승인 범위는 방법 문서 등록입니다. [기준 영수증](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/2026-12-08-COORDINATOR-ROLE-CHECK.json:12) · [Goal 상태](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/IMPROVEMENT-GOAL.md:132)"
+}
