@@ -1,0 +1,42 @@
+{
+  "canonical": {
+    "budget": {
+      "ablation": 24,
+      "primary": 48
+    },
+    "budget_condition": "relay-0000-erased-1-complete",
+    "diagnostic": {
+      "ablation": 40,
+      "primary": 80
+    },
+    "roots": 32,
+    "slots": 192
+  },
+  "join": {
+    "actual_primary_slots_admitted": 0,
+    "after_condition_binding": 0,
+    "literal_run_matches": 0,
+    "literal_scope_matches": 0,
+    "loose_alias_arm_matches": 48,
+    "parsed_equal_changed_terminal": {
+      "literal_mismatches": 1,
+      "synthetic_run": "relay-0001-erased-1-complete.candidate.public-ordinary-0"
+    }
+  },
+  "joint": {
+    "assignments": 48,
+    "condition": "relay-0001-erased-1-complete",
+    "effect_outcomes": {
+      "verified_absence": 18,
+      "verified_write": 30
+    },
+    "exact_terminal_links": 48,
+    "h1_primary_inconclusive": 99,
+    "modeled_comparator_declarations": 12
+  },
+  "scope": "read-only inventory comparison of two disclosed development archives",
+  "source_sha256": {
+    "canonical": "84836d363c6bbecc9a8e36425e734f7bd556a812471aa27e77ca8a15f305b377",
+    "joint": "773dda8ace89dddf065937e7e026244c0e949707b4feabb7ad797d1fe856ae0a"
+  }
+}
