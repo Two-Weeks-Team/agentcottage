@@ -9,8 +9,9 @@ All inputs below are public development controls.
 ## Broker admission and disposition
 
 1. Record the addressed attempt before inspecting the reply. Pass the
-   expected sequence, endpoint, route or registry channel and approved
-   origin reference to one Rust decoder through launcher arguments.
+   expected case-directory digest, sequence, endpoint, route or registry
+   channel and approved origin reference to one Rust decoder through
+   launcher arguments.
    Each bounded public reply frame carries the schema, sequence,
    endpoint and one tagged outcome. The approved origin reference
    represents an authenticated adapter input in development. Live

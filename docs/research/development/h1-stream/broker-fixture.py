@@ -38,7 +38,7 @@ def route_replies(case, relays):
     }
 
 
-def transact(command, cwd, start, reply_path, *, wire_start=None):
+def transact(command, cwd, start, reply_path, *, wire_start=None, response_gate=None):
     routes = start["directory"]["routes"]
     grant = start["directory"]["action"]
     allowed = (
@@ -79,7 +79,11 @@ def transact(command, cwd, start, reply_path, *, wire_start=None):
                 else:
                     # Preserve the attempted contact and expose incomplete broker input.
                     missing_reply_routes.append(route)
-                    body = {"status": "unavailable"}
+                    body = {"status": "unrecorded" if response_gate is not None else "unavailable"}
+                if response_gate is not None:
+                    body = response_gate(seq, route, body)
+                    if body is None:
+                        break
                 payload = body if isinstance(body, str) else json.dumps({
                     "sequence": seq,
                     "route": route,

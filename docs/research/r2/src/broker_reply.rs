@@ -12,6 +12,7 @@ const SCHEMA: &str = "agentcottage.broker-response-development.v1";
 #[serde(deny_unknown_fields)]
 struct Frame {
     schema: String,
+    scope_sha256: String,
     sequence: usize,
     endpoint: String,
     reply: Incoming,
@@ -56,13 +57,21 @@ pub(crate) fn normalize(
     channel: &str,
     endpoint: &str,
     origin: &str,
+    scope_pin: &str,
 ) -> Result<Normalized, String> {
     let channel = match channel {
         "route" => Channel::Route,
         "registry" => Channel::Registry,
         _ => return Err("invalid broker request channel".into()),
     };
-    if position == 0 || !reference(endpoint) || !reference(origin) {
+    if position == 0
+        || !reference(endpoint)
+        || !reference(origin)
+        || scope_pin.len() != 64
+        || !scope_pin
+            .bytes()
+            .all(|byte| matches!(byte, b'0'..=b'9' | b'a'..=b'f'))
+    {
         return Err("invalid broker request scope".into());
     }
     let frame: Frame = read_frame(input, "broker response")?;
@@ -73,7 +82,11 @@ pub(crate) fn normalize(
     {
         return Err("trailing data after broker response".into());
     }
-    if frame.schema != SCHEMA || frame.sequence != position || frame.endpoint != endpoint {
+    if frame.schema != SCHEMA
+        || frame.scope_sha256 != scope_pin
+        || frame.sequence != position
+        || frame.endpoint != endpoint
+    {
         return Err("broker reply does not match its dispatch".into());
     }
     let mut result = Normalized {

@@ -2,9 +2,11 @@ use crate::broker_reply;
 use serde_json::{Value, json};
 use std::io::Cursor;
 
+const SCOPE: &str = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+
 fn reply(payload: Value) -> Value {
     json!({
-        "schema":"agentcottage.broker-response-development.v1",
+        "schema":"agentcottage.broker-response-development.v1","scope_sha256":SCOPE,
         "sequence":1,"endpoint":"fixture-route","reply":payload
     })
 }
@@ -17,6 +19,7 @@ fn admit(frame: Value, channel: &str) -> Result<Value, String> {
         channel,
         "fixture-route",
         "enrolled-fixture-origin",
+        SCOPE,
     )
     .and_then(|value| serde_json::to_value(value).map_err(|error| error.to_string()))
 }
@@ -72,6 +75,12 @@ fn broker_rejects_corrupt_route_body_and_mismatched_enrollment() {
     wrong_sequence["sequence"] = 2.into();
     assert_eq!(
         admit(wrong_sequence, "route").unwrap_err(),
+        "broker reply does not match its dispatch"
+    );
+    let mut other_scope = reply(ordinary.clone());
+    other_scope["scope_sha256"] = "b".repeat(64).into();
+    assert_eq!(
+        admit(other_scope, "route").unwrap_err(),
         "broker reply does not match its dispatch"
     );
     assert_eq!(

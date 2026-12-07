@@ -76,7 +76,7 @@ fn emit(output: &impl Serialize) -> Result<(), String> {
 
 fn execute(args: &[String]) -> Result<u8, String> {
     match args {
-        [command, position, channel, endpoint, origin]
+        [command, position, channel, endpoint, origin, scope_pin]
             if command == "validate-broker-response-development" =>
         {
             let position = position.parse().map_err(|_| "invalid broker sequence")?;
@@ -86,6 +86,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 channel,
                 endpoint,
                 origin,
+                scope_pin,
             )?)?;
             Ok(0)
         }
@@ -221,7 +222,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             Ok(u8::from(!report.passed))
         }
         _ => Err(
-            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | run-resilient-pinned-stream-development ARM DIRECTORY_SHA TRUST_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE | score-h1-crossed-development PLAN PLAN_SHA ORACLE ORACLE_SHA RUNS RUNS_SHA | score-h2-effect-development[-v2] RECORDS RECORDS_SHA ORACLE ORACLE_SHA | validate-broker-response-development SEQUENCE CHANNEL ENDPOINT ORIGIN"
+            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | run-resilient-pinned-stream-development ARM DIRECTORY_SHA TRUST_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE | score-h1-crossed-development PLAN PLAN_SHA ORACLE ORACLE_SHA RUNS RUNS_SHA | score-h2-effect-development[-v2] RECORDS RECORDS_SHA ORACLE ORACLE_SHA | validate-broker-response-development SEQUENCE CHANNEL ENDPOINT ORIGIN SCOPE_SHA"
                 .into(),
         ),
     }
