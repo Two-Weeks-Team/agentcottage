@@ -1,0 +1,17 @@
+{
+  "archive_head": "dd5f82e028a369d8374ffcb0aab15e492ba923f5",
+  "archive_path": "docs/research/development/h1-transport-coverage/first.tar.gz",
+  "archive_sha256": "ae74e7b453438fd6d1dbfefc54d90e2a9ebb109c3f9fcf4d13526794c7995297",
+  "compiled_source": "137fe8700295c20bf3e1a634105e3d772423725d",
+  "oracle": {
+    "assigned_profiles": 144,
+    "broadcast_charges": 26,
+    "candidate_charges": 18,
+    "cancelled_before_send": 1,
+    "confirmed": 96,
+    "control": {"candidate_exact": 12, "cell_disposition": "passed", "scorer_exit": 1},
+    "matched": 96,
+    "variant": {"candidate_exact": 11, "cell_disposition": "failed", "scorer_exit": 1}
+  },
+  "variation": {"arm": "candidate", "root": "public-ordinary-0", "old_day": 80, "new_day": 81}
+}
