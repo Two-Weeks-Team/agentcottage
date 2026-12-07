@@ -1,0 +1,46 @@
+   Compiling agentcottage-h3-feasibility v0.1.0 (<workspace>/docs/research/h3-feasibility)
+warning: struct `BoundedMargin` is never constructed
+ --> src/bounded.rs:4:12
+  |
+4 | pub struct BoundedMargin {
+  |            ^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `bounded_margin` is never used
+  --> src/bounded.rs:10:15
+   |
+10 | pub(crate) fn bounded_margin(
+   |               ^^^^^^^^^^^^^^
+
+warning: `agentcottage-h3-feasibility` (lib) generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.74s
+     Running unittests src/lib.rs (docs/research/h3-feasibility/target/debug/deps/agentcottage_h3_feasibility-6c273e7f603d6c95)
+
+running 3 tests
+test tests::bounded_screen::bounded_screen_preserves_pooled_denominator_and_adverse_observed_endpoints ... FAILED
+test tests::bounded_screen::hard_cap_screen_is_unfavorable_at_both_synthetic_design_sizes ... FAILED
+test tests::bounded_screen::invalid_support_or_observation_is_rejected ... ok
+
+failures:
+
+---- tests::bounded_screen::bounded_screen_preserves_pooled_denominator_and_adverse_observed_endpoints stdout ----
+
+thread 'tests::bounded_screen::bounded_screen_preserves_pooled_denominator_and_adverse_observed_endpoints' (<pid>) panicked at src/tests/bounded_screen.rs:6:10:
+valid heterogeneous bounded contrasts
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::bounded_screen::hard_cap_screen_is_unfavorable_at_both_synthetic_design_sizes stdout ----
+
+thread 'tests::bounded_screen::hard_cap_screen_is_unfavorable_at_both_synthetic_design_sizes' (<pid>) panicked at src/tests/bounded_screen.rs:32:18:
+bounded synthetic design
+
+
+failures:
+    tests::bounded_screen::bounded_screen_preserves_pooled_denominator_and_adverse_observed_endpoints
+    tests::bounded_screen::hard_cap_screen_is_unfavorable_at_both_synthetic_design_sizes
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 20 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
+exit 101
