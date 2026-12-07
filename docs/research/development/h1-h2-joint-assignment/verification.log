@@ -1,0 +1,87 @@
+Candidate 4cae0c97995c8874211394ced194fdcdb4327b3c
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+Python 3.12.4 cryptography 48.0.0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml
+test result: ok. 75 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.08s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.87s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo build --offline --locked --manifest-path docs/research/r2/Cargo.toml
+exit=0
+9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83  /private/tmp/agentcottage-r21-projection.u5zqee/frozen/docs/research/r2/target/release/agentcottage-research
+c5a959ecf2d45f0e7468644a724823a67c9937cf70f306263dadc6e92f4e2dbe  $FROZEN_REPLAY/projection.py
+
+$ timeout 55 python3 -B docs/research/development/h1-h2-joint-assignment/replay.py $OUT/target/debug/agentcottage-research docs/research/development/h1-frozen-input/first.tar.gz $OUT/joint-first
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h1-h2-joint-assignment/replay.py $OUT/target/debug/agentcottage-research docs/research/development/h1-frozen-input/first.tar.gz $OUT/joint-replay
+exit=0
+
+$ diff -qr $OUT/joint-first $OUT/joint-replay
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h1-frozen-input/replay.py $OUT/target/debug/agentcottage-research /private/tmp/agentcottage-r21-projection.u5zqee/frozen/docs/research/r2/target/release/agentcottage-research $FROZEN_REPLAY/projection.py docs/research/development/h1-transport-coverage/dispatch-first.tar.gz $OUT/historical-ascii
+exit=0
+
+$ diff -qr $FROZEN_REPLAY/first $OUT/historical-ascii
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h1-frozen-input/replay.py $OUT/target/debug/agentcottage-research /private/tmp/agentcottage-r21-projection.u5zqee/frozen/docs/research/r2/target/release/agentcottage-research $FROZEN_REPLAY/projection.py docs/research/development/h1-transport-coverage/dispatch-first.tar.gz $OUT/historical-unicode --unicode
+exit=0
+
+$ diff -qr $FROZEN_REPLAY/unicode-first $OUT/historical-unicode
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h1-source-admission/process_replay.py $OUT/target/debug/agentcottage-research $OUT/historical-source docs/research/development/h1-transport-coverage/dispatch-first.tar.gz
+exit=0
+
+$ diff -qr $SOURCE_REPLAY/inquiry-actual-first $OUT/historical-source
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h2-confirmation-isolation/probe.py $OUT/target/debug/agentcottage-research $OUT/historical-h2
+exit=0
+
+$ diff -qr /tmp/agentcottage-h1-costs.BWyABh/legacy-h2/isolation $OUT/historical-h2
+exit=0
+
+$ git diff --check 3c9a779
+exit=0
+
+$ diff -qr "$OUT/joint-first" "$OUT/packed-final"
+exit=0
+
+$ cmp docs/research/development/h1-h2-joint-assignment/summary.json "$OUT/packed-final/summary.json"
+exit=0

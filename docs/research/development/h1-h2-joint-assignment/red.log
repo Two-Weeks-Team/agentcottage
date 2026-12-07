@@ -1,0 +1,24 @@
+Base 3c9a7791269ff8f04718395acdd2fa704f14f6dd. Standalone effect control returned 1 with 48 assigned. The new joined command returned 2 with no stdout on this binary.
+$ python3 -B docs/research/development/h1-h2-joint-assignment/replay.py "$FROZEN_REPLAY/clean-unicode-target/debug/agentcottage-research" docs/research/development/h1-frozen-input/first.tar.gz "$OUT/red-control"
+exit=1
+Traceback (most recent call last):
+  File "$REPO/docs/research/development/h1-h2-joint-assignment/replay.py", line 261, in <module>
+    main()
+  File "$REPO/docs/research/development/h1-h2-joint-assignment/replay.py", line 215, in main
+    result = invoke("joined")
+             ^^^^^^^^^^^^^^^^
+  File "$REPO/docs/research/development/h1-h2-joint-assignment/replay.py", line 212, in invoke
+    assert result.returncode == 1 and not result.stderr, (name, result.returncode, result.stderr[:250])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('joined', 2, b'usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | audit-h1-root-proof-ledger-development POLICY PO')
+
+Candidate 18d9b790d0b90b75c6cf9001b797f59babe6b8b2. Wrong-day actual attribution existed but the inherited flag was false.
+$ python3 -B docs/research/development/h1-h2-joint-assignment/replay.py "$OUT/target/debug/agentcottage-research" docs/research/development/h1-frozen-input/first.tar.gz "$OUT/attribution-red"
+exit=1
+Traceback (most recent call last):
+  File "$REPO/docs/research/development/h1-h2-joint-assignment/replay.py", line 297, in <module>
+    main()
+  File "$REPO/docs/research/development/h1-h2-joint-assignment/replay.py", line 246, in main
+    assert wrong["wrong_day_attributed_independently"]
+           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
