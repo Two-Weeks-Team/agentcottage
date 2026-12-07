@@ -24,3 +24,10 @@ exit=0
 
 The local tests use disposable signing identities and journals; no target
 on the paired host was changed and no transport terminal event was observed.
+
+Review delta from eb3b7b0e65c5ef9b061bc54e6e0b38c841cf464e.
+$ timeout 45 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --target-dir <scratch>/target request_required_anchor_refuses_nonwire_issuance_and_application
+Red exit=101; the previous non-wire API accepted the required-request anchor.
+Green exit=0; the non-wire start and apply calls are denied before durable state changes.
+Clean locked offline test, format, strict Clippy and diff whitespace passed.
+22 M2 tests, including the additional non-wire fixture.

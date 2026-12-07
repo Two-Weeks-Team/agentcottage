@@ -482,10 +482,10 @@ fn issue_bound(
     let transaction = origin
         .0
         .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
-    run.ensure_active()?;
     if let Some(deadline) = request_deadline {
         check_request_fresh(deadline)?;
     }
+    run.ensure_active()?;
     let current_epoch: i64 = transaction
         .query_row(
             "SELECT a.epoch FROM authority AS a JOIN authority_wire AS w USING (id)
@@ -509,19 +509,27 @@ fn issue_bound(
         };
         let envelope = sign(&serde_json::to_string(&denial)?, owner_key)?;
         verify_revocation_denial(anchor, prepared, &envelope)?;
+        if let Some(deadline) = request_deadline {
+            check_request_fresh(deadline)?;
+        }
         return Err(RevokedStart(envelope).into());
     }
     let issued_at = now()?;
     let deadline = request_deadline
         .unwrap_or(anchor.expires_at)
         .min(issued_at.saturating_add(START_SECONDS));
-    check_fresh(deadline)?;
+    let check_deadline: fn(u64) -> Result<()> = if request_deadline.is_some() {
+        check_request_fresh
+    } else {
+        check_fresh
+    };
+    check_deadline(deadline)?;
     let mut start = new_receipt(anchor, receipt.nonce, Kind::Start, issued_at, deadline);
     start.request_digest = request.map(source_digest);
     let start = make_receipt(anchor, start, owner_key)?;
     let mut envelope_bytes = serde_json::to_vec(&start)?;
     envelope_bytes.push(b'\n');
-    check_fresh(deadline)?;
+    check_deadline(deadline)?;
     crate::request_start_on(&transaction, run)?;
     require_change(transaction.execute(
         "UPDATE authority_wire SET start_digest = ?1
@@ -540,7 +548,7 @@ fn issue_bound(
             &digest(&envelope_bytes)[..]
         ],
     )?;
-    check_fresh(deadline)?;
+    check_deadline(deadline)?;
     transaction.commit()?;
     Ok(envelope_bytes)
 }

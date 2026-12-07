@@ -236,6 +236,36 @@ fn wire_start_round_trips_with_one_effect_and_rejects_tampering_and_other_journa
 }
 
 #[test]
+fn request_required_anchor_refuses_nonwire_issuance_and_application() {
+    let f = Fixture::new();
+    let mut anchor = signed_fixture(&f, 60, b"request-required anchor");
+    anchor.start_request_required = true;
+    let mut receiver = f.receiver();
+    let mut origin = f.origin();
+    let prepared = receiver.prepare_anchored(&anchor).unwrap();
+    origin.reserve_anchored(&anchor, &prepared).unwrap();
+    let nonwire_token = Start(Run::Anchored(&anchor).fingerprint(), None);
+
+    assert!(matches!(
+        request_anchored_start(Some(&mut origin), &anchor),
+        Err(PilotError::Denied)
+    ));
+    assert!(matches!(
+        receiver.apply_anchored(&anchor, &nonwire_token),
+        Err(PilotError::Denied)
+    ));
+    assert_eq!(
+        receiver.phase(Run::Anchored(&anchor)).unwrap().as_deref(),
+        Some("prepared")
+    );
+    assert_eq!(
+        Origin::query_state(&origin.0, Run::Anchored(&anchor)).unwrap(),
+        AuthorityState::Reserved
+    );
+    assert_eq!(fs::read(&f.intent.target).unwrap(), BASELINE);
+}
+
+#[test]
 fn expired_signed_start_request_leaves_reservation_available() {
     let f = Fixture::new();
     let mut anchor = wire_fixture(&f, 60);

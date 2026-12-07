@@ -141,6 +141,13 @@ impl<'a> Run<'a> {
         }
         Ok(())
     }
+
+    fn ensure_start_path(self) -> Result<()> {
+        if matches!(self, Self::Anchored(anchor) if anchor.start_request_required) {
+            return Err(PilotError::Denied);
+        }
+        Ok(())
+    }
 }
 
 pub struct Observation {
@@ -338,6 +345,7 @@ fn request_run_start(origin: Option<&mut Origin>, run: Run<'_>) -> Result<Start>
 }
 
 fn request_start_on(connection: &Connection, run: Run<'_>) -> Result<Start> {
+    run.ensure_start_path()?;
     let intent = run.intent();
     let fingerprint = run.fingerprint();
     let anchor = run.anchor();
@@ -441,6 +449,7 @@ impl Receiver {
     }
 
     fn begin(&mut self, run: Run<'_>, start: &Start) -> Result<bool> {
+        run.ensure_start_path()?;
         let intent = run.intent();
         if start.0 != run.fingerprint() {
             return Err(PilotError::Denied);

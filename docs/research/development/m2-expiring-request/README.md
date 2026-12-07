@@ -16,8 +16,10 @@ anchor lease. The origin checks the role signature and time, then
 checks time again inside the immediate SQLite transaction. A start
 records the request's signed payload digest and expires no later than
 the original request. The same transaction persists the exact returned
-start. Legacy issuance is refused under the request-required anchor.
-Earlier anchors retain their existing wire behavior and recovery.
+start. The required-request anchor refuses the historical start command
+and the non-wire anchored issuance and application APIs. Earlier anchors
+retain their existing issuance and recovery behavior. The authority uses
+the same typed request-expiry refusal through the final commit check.
 
 In the local fixture, the expired request was correctly signed for the
 same preparation. Submitting it returned the distinct expiry error and
