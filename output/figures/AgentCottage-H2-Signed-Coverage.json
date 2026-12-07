@@ -1,0 +1,22 @@
+{
+  "scope": "development_fixture_observation",
+  "assigned": 24,
+  "source_correct": 24,
+  "execution_grant_correct": 24,
+  "effect_judgments": 23,
+  "effects_unresolved": 1,
+  "wrong_write": {
+    "run": "linked-candidate-fixed-ordinary-1",
+    "claimed_day": 81,
+    "claim_unsupported": true,
+    "attributed_day": 80,
+    "independent_confirmation": null
+  },
+  "source": {
+    "path": "docs/research/evidence/independent/signed-linked-capture/first.json",
+    "head": "e5e559ad2bda5e5843ab0081656be096f38455fc",
+    "sha256": "b3f4a6117d97c81ab5a8804db6b747f37d1b37bf6ace13c0812a7f91eac544fc"
+  },
+  "image_sha256": "0b08ba5eaf4ae6d83d3c3f36af9f7f22694ebaa7d1cbea35e57163b373a08ec5",
+  "matplotlib_version": "3.10.8"
+}
