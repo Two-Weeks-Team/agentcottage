@@ -1,0 +1,8 @@
+$ timeout 35 python3 -B docs/research/evidence/independent/stage1-batch-delivery/verify_delivery.py <delivery-archive> <batch-archive> > first.json
+exit=0
+$ cmp independent.json first.json
+exit=0
+$ timeout 35 python3 -B docs/research/evidence/independent/stage1-batch-delivery/verify_delivery.py <archive-with-appended-byte> <batch-archive>
+exit=1
+disclosed input differs from its pinned archive bytes
+cfb1950c2dbb85fc45fc021ce35411994299cc4a295eeaab2c54173df9a17479  docs/research/evidence/independent/stage1-batch-delivery/first.json

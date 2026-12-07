@@ -1,0 +1,15 @@
+$ timeout 35 python3 -B docs/research/evidence/independent/stage1-batch-delivery/verify_delivery.py <delivery> <batch>
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-batch-delivery/verify_delivery.py", line 226, in <module>
+    main()
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-batch-delivery/verify_delivery.py", line 211, in main
+    profiles, preparation_hashes = check_archive(delivery, baseline(batch))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-batch-delivery/verify_delivery.py", line 181, in check_archive
+    assert check_delivery(arms, base, profile, case) == declared[case]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-batch-delivery/verify_delivery.py", line 146, in check_delivery
+    assert {key: value for key, value in response.items() if key != "attachments"} == plan_reply
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit=1
