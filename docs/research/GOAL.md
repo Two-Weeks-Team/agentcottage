@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.58 · 2026-12-08
+Execution record v1.59 · 2026-12-08
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
@@ -10,6 +10,10 @@ The [manuscript version index](manuscript/README.md) links v1.0 and the
 v1.1 update with their source, PDFs and evidence cutoffs. The revised
 manuscript keeps the sealed verdicts alongside conditional development
 results, the native run order and the outstanding real H3 study.
+
+The [experiment readiness record](2026-12-08-EXPERIMENT-READINESS.md)
+connects the current verdicts to the exact evidence and the private
+operating references needed to start the remaining experiments.
 
 ## Active follow-on milestone
 
