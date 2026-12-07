@@ -1,0 +1,18 @@
+{
+  "origin_lower_unix_ns": 1796682106043267000,
+  "origin_upper_unix_ns": 1796682107490202000,
+  "remote_unix_second": 1796682107,
+  "remote_minus_origin_offset_bound_ns": [
+    -490202000,
+    1956733000
+  ],
+  "observation_ns": 1446929542,
+  "paired_head": "1460755873575c1ef73734065f27cad6402078ad",
+  "whole_checkout": "clean",
+  "raw_sha256": {
+    "before.json": "cd379582b787358de30f9c24b0dfd44c2043e66ebdc9c1c676f9f4f74d893f62",
+    "lookup.json": "4ec1a29a014951d03f55e6e3521877aaf3683c3d61895368281a1c52f8c13039",
+    "read-0.json": "b647d9003fd4a5a10cf532e4d15da988c8de7e3907eb48e1466509b1872ddedf",
+    "send.json": "04f1f77b5097db722e0ab945d73fe9cbf803ed4a8efea0a60f1b100e48ca2e23"
+  }
+}
