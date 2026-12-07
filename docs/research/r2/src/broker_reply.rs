@@ -32,6 +32,8 @@ enum Incoming {
     },
     Empty {
         origin_ref: String,
+        #[serde(default)]
+        attachments: Vec<Attachment>,
     },
     Timeout,
     Unrecorded,
@@ -124,14 +126,20 @@ pub(crate) fn normalize(
                 result.outcome = "unrepresentable";
             }
         }
-        Incoming::Empty { origin_ref } => {
+        Incoming::Empty {
+            origin_ref,
+            attachments,
+        } => {
             if origin_ref != origin {
                 return Err("broker empty origin mismatch".into());
+            }
+            if channel == Channel::Registry && !attachments.is_empty() {
+                return Err("broker registry empty reply has route attachments".into());
             }
             result.outcome = "empty";
             result.route_reply = (channel == Channel::Route).then_some(ReplyBody::Delivered {
                 receipt: None,
-                attachments: Vec::new(),
+                attachments,
             });
         }
         Incoming::Timeout => {

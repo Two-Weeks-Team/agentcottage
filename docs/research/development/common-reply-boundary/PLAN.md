@@ -46,6 +46,10 @@ All inputs below are public development controls.
 - Complete empty and timeout controls each issue all four contacts.
   They retain distinct broker outcomes. Report each policy's exact
   resulting source disposition separately.
+- A candidate-facing empty route may still carry previously signed
+  witness attachments. It must preserve both the completed empty
+  receipt and the original proof bytes. Verify the signed pair on the
+  second route of the existing ordinary development case.
 - In a closure case, capture a verified literal legacy claim, a
   structurally representable wrong tick, an origin mismatch and a
   missing legacy field. The frozen arm skips only with the binding it

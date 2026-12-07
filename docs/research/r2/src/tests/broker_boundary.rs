@@ -39,6 +39,17 @@ fn broker_retains_distinct_empty_timeout_and_unrecorded_outcomes() {
         empty["route_reply"],
         json!({"status":"delivered","receipt":null,"attachments":[]})
     );
+    let empty_with_proof = reply(json!({
+        "status":"empty", "origin_ref":"enrolled-fixture-origin",
+        "attachments":[{"witness":1,"signature_hex":"opaque-test-vote"}]
+    }));
+    let carried = admit(empty_with_proof.clone(), "route").unwrap();
+    assert_eq!(carried["route_reply"]["attachments"][0]["witness"], 1);
+    assert_eq!(carried["route_reply"]["receipt"], Value::Null);
+    assert_eq!(
+        admit(empty_with_proof, "registry").unwrap_err(),
+        "broker registry empty reply has route attachments"
+    );
     let timeout = admit(reply(json!({"status":"timeout"})), "route").unwrap();
     assert_eq!(timeout["outcome"], "timeout");
     assert_eq!(timeout["stop"], false);

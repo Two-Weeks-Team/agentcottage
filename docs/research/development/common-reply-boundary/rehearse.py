@@ -80,8 +80,7 @@ def frozen_run(decoder, binary, bridge, case, scope_pin, arm, replies, registry=
     return {"meter": meter, "legacy": result, "source": (result["inquiry"] or {}).get("source")}
 
 
-def modern_run(decoder, broker, root, sandbox, case, trust, replies):
-    arm = "schedule_broadcast"
+def modern_run(decoder, broker, root, sandbox, case, trust, replies, arm="schedule_broadcast"):
     public = broker.startup(case, trust, arm)["directory"]
     directory_json = json.dumps(public, sort_keys=True, separators=(",", ":"))
     scope_pin = sha(directory_json.encode("utf-8"))
@@ -107,7 +106,8 @@ def modern_run(decoder, broker, root, sandbox, case, trust, replies):
     return {"meter": meter, "modern": result, "source": (result["finished"] or {}).get("source")}
 
 
-def run_controls(decoder, binary, bridge, broker, root, sandbox, fixture, trust):
+def run_controls(decoder, binary, bridge, broker, root, sandbox, template, trust):
+    fixture = template["case"]
     case = copy.deepcopy(fixture)
     case["routes"][2]["receipt"].update(revision=2, day=81)
     public = broker.startup(case, trust, "schedule_broadcast")["directory"]
@@ -172,7 +172,20 @@ def run_controls(decoder, binary, bridge, broker, root, sandbox, fixture, trust)
         projected = result["legacy"]["phases"][1]["input"]["coverage"]
         assert projected == (claim if expected == "delivered" else None)
         registry[name] = result
-    return {"case_directory_sha256": scope_pin, "ordinary": ordinary, "registry": registry}
+    carrier_replies = {route["id"]: {
+        "status": "delivered_route", "origin_ref": origin(route["id"]),
+        "receipt": route["receipt"], "attachments": [],
+    } for route in fixture["routes"]}
+    relay, attachments = next(iter(template["relays"].items()))
+    carrier_replies[relay] = {"status": "empty", "origin_ref": origin(relay), "attachments": attachments}
+    carried = modern_run(decoder, broker, root, sandbox, fixture, trust, carrier_replies, arm="candidate")
+    final = carried["modern"]["finished"]
+    assert carried["source"] == {"disposition": "select", "day": 80}
+    assert len(carried["meter"]) == 2 and carried["meter"][-1]["outcome"] == "empty"
+    assert final["relied_on_proof"] and len(final["checks"]) == 2
+    assert all(check["verified"] for check in final["checks"])
+    return {"case_directory_sha256": scope_pin, "ordinary": ordinary, "registry": registry,
+            "empty_with_carried_proof": carried}
 
 
 def main():
@@ -181,7 +194,7 @@ def main():
     assert sha(bridge_source.read_bytes()) == BRIDGE_PIN
     bridge = load("frozen_r21_recipe", bridge_source)
     broker = load("current_broker_fixture", Path("docs/research/development/h1-stream/broker-fixture.py"))
-    fixture = json.loads((broker.SIGNED / "signed.fixture.json").read_bytes())["rows"][0]["case"]
+    fixture = json.loads((broker.SIGNED / "signed.fixture.json").read_bytes())["rows"][0]
     trust = (broker.SIGNED / "trust.fixture.json").read_bytes()
     with tempfile.TemporaryDirectory(prefix="agentcottage-common-reply.") as tmp:
         root = Path(tmp).resolve()
