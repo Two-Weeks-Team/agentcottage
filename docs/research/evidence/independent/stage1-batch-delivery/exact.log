@@ -1,0 +1,7 @@
+checker_head=6ff1e1e1c5e3243a2bc354a6662abac72c5f6199
+$ git archive <head> -- <verifier> <first.json> | tar -xf - -C <exact-archive>
+exit=0
+$ timeout 35 python3 -B <exact-archive>/verify_delivery.py <delivery-archive> <batch-archive>
+exit=0
+$ cmp exact first.json to clean checker replay
+exit=0
