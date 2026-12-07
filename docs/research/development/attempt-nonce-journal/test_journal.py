@@ -30,13 +30,15 @@ class NonceJournalOracle(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stderr)
 
-    def run_command(self, verb, fixture, expected, **kwargs):
+    def run_command(self, verb, fixture, expected, *, diagnostic=None, **kwargs):
         result = subprocess.run(
             self.command(verb, fixture, **kwargs), capture_output=True, timeout=5, check=False
         )
         self.assertEqual(result.returncode, ORACLE[expected], result.stderr)
         if result.returncode:
             self.assertEqual(result.stdout, b"")
+            if diagnostic is not None:
+                self.assertIn(diagnostic, result.stderr.decode())
         else:
             self.assertEqual(result.stderr, b"")
         return result.stdout
@@ -85,7 +87,7 @@ class NonceJournalOracle(unittest.TestCase):
         self.run_command("reserve", "alpha", "wrong_journal_exit")
 
     def test_missing_journal_refuses_without_creating_database(self):
-        self.run_command("reserve", "alpha", "missing_journal_exit")
+        self.run_command("reserve", "alpha", "missing_journal_exit", diagnostic="journal unavailable")
         self.assertFalse(self.database.exists())
 
     def test_wrong_batch_pin_leaves_nonce_available(self):
