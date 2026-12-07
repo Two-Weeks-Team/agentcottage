@@ -38,6 +38,10 @@ def adapt(inputs, public, condition):
     stopped = condition == "unrecorded-registry"
     cost = inputs["cost"]
     cell, = inputs["runs"]["cells"]
+    for label in inputs["oracle"]["rows"]:
+        if label["root"] == ROOT:
+            label["target"] = public["target"]
+    inputs["roster"]["oracle_sha256"] = pin(inputs["oracle"])
     assignments = {row["run"]: row for row in cost["assignments"]}
     directory_pin = pin(public)
     for row in assignments.values():
@@ -147,6 +151,9 @@ def observed_process(bridge, frozen, public, assignment, record, launches):
     assert len(phases) == len(capture.invocations)
     for phase, invocation in zip(phases, capture.invocations):
         assert digest(invocation["input_json"].encode()) == phase["input_sha256"]
+        if not public["target"].isascii():
+            assert invocation["input_json"].isascii()
+            assert json.dumps(public["target"], ensure_ascii=True) in invocation["input_json"]
         invocation["phase"] = phase["phase"]
     inquiry = legacy["inquiry"]
     assert (inquiry is None) == stopped
@@ -190,13 +197,19 @@ def invoke(binary, dest, evidence, *, expect_rejected=None):
 
 
 def main():
-    binary, legacy, adapter, archive, dest = (Path(arg).resolve() for arg in sys.argv[1:])
+    args = sys.argv[1:]
+    unicode_target = args[-1] == "--unicode"
+    if unicode_target:
+        args.pop()
+    binary, legacy, adapter, archive, dest = (Path(arg).resolve() for arg in args)
     assert digest(legacy.read_bytes()) == FROZEN_PIN and digest(adapter.read_bytes()) == BRIDGE_PIN
     spec = importlib.util.spec_from_file_location("frozen_r21_projection", adapter)
     bridge = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bridge)
     dest.mkdir()
     public = directory()
+    if unicode_target:
+        public["target"] = "서울 🧪"
     summary = {}
     for name in ("stale-registry", "matching-registry", "unrecorded-registry"):
         stops = name == "unrecorded-registry"
