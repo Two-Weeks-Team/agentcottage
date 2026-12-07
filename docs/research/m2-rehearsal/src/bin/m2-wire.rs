@@ -161,6 +161,13 @@ fn execute(arguments: &[std::ffi::OsString]) -> Result<()> {
             let bytes = wire::recover_start(&origin, &approval, &prepared)?;
             io::stdout().lock().write_all(&bytes)?;
         }
+        ("verify-revocation-denial", [prepared, denial]) => {
+            let approval = verify(true)?;
+            let prepared = wire::read_envelope(Path::new(prepared))?;
+            let denial = wire::read_envelope(Path::new(denial))?;
+            let verified = wire::verify_revocation_denial(&approval, &prepared, &denial)?;
+            println!("{}", serde_json::to_string(&verified)?);
+        }
         ("revoke", [database, prepared]) => {
             let approval = verify(true)?;
             let prepared = wire::read_envelope(Path::new(prepared))?;
@@ -265,7 +272,11 @@ fn main() -> ExitCode {
     match execute(&arguments) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("{error}");
+            if let Some(denial) = error.downcast_ref::<wire::RevokedStart>() {
+                eprintln!("{}", json!(denial.envelope()));
+            } else {
+                eprintln!("{error}");
+            }
             ExitCode::from(2)
         }
     }

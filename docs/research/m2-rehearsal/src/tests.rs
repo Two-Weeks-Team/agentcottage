@@ -315,18 +315,85 @@ fn revoked_wire_reservation_cannot_issue_a_start() {
     let baseline =
         wire::observe_before(&anchor, &prepared, &f.directory.path().join("observer")).unwrap();
     wire::reserve(&mut f.origin(), &anchor, &prepared, &baseline).unwrap();
-    assert_eq!(
-        wire::revoke(&mut f.origin(), &anchor, &prepared).unwrap(),
-        i64::from(anchor.intent.epoch) + 1
-    );
+    let current_epoch = wire::revoke(&mut f.origin(), &anchor, &prepared).unwrap();
+    assert_eq!(current_epoch, i64::from(anchor.intent.epoch) + 1);
+    let denial = wire::issue(
+        Some(&mut f.origin()),
+        &anchor,
+        &prepared,
+        &f.directory.path().join("owner"),
+    )
+    .unwrap_err();
+    let envelope = denial
+        .downcast_ref::<wire::RevokedStart>()
+        .unwrap()
+        .envelope();
+    let verified = wire::verify_revocation_denial(&anchor, &prepared, envelope).unwrap();
+    assert_eq!(verified.requested_epoch, anchor.intent.epoch);
+    assert_eq!(verified.current_epoch, current_epoch);
+    let mut tampered = envelope.clone();
+    tampered.payload.push(' ');
+    assert!(wire::verify_revocation_denial(&anchor, &prepared, &tampered).is_err());
+    let wrong_signer = wire::sign(&envelope.payload, &f.directory.path().join("executor")).unwrap();
+    assert!(wire::verify_revocation_denial(&anchor, &prepared, &wrong_signer).is_err());
+    let mut invalid_claim: serde_json::Value = serde_json::from_str(&envelope.payload).unwrap();
+    invalid_claim["current_epoch"] = serde_json::json!(anchor.intent.epoch);
+    let signed_invalid = wire::sign(
+        &invalid_claim.to_string(),
+        &f.directory.path().join("owner"),
+    )
+    .unwrap();
+    assert!(wire::verify_revocation_denial(&anchor, &prepared, &signed_invalid).is_err());
+    let mut other = Receiver::open(&f.directory.path().join("other.sqlite")).unwrap();
+    let other_prepared =
+        wire::prepare(&mut other, &anchor, &f.directory.path().join("executor")).unwrap();
+    assert!(wire::verify_revocation_denial(&anchor, &other_prepared, envelope).is_err());
     assert!(
         wire::issue(
             Some(&mut f.origin()),
             &anchor,
-            &prepared,
+            &other_prepared,
             &f.directory.path().join("owner")
         )
-        .is_err()
+        .unwrap_err()
+        .downcast_ref::<wire::RevokedStart>()
+        .is_none()
+    );
+    assert!(wire::recover_start(&f.origin(), &anchor, &prepared).is_err());
+    assert_eq!(fs::read(&f.intent.target).unwrap(), BASELINE);
+}
+
+#[test]
+fn post_revocation_attribution_is_distinct_from_single_use_denial() {
+    let f = Fixture::new();
+    let anchor = wire_fixture(&f, 60);
+    let owner = f.directory.path().join("owner");
+    let prepared = wire::prepare(
+        &mut f.receiver(),
+        &anchor,
+        &f.directory.path().join("executor"),
+    )
+    .unwrap();
+    let baseline =
+        wire::observe_before(&anchor, &prepared, &f.directory.path().join("observer")).unwrap();
+    let mut origin = f.origin();
+    wire::reserve(&mut origin, &anchor, &prepared, &baseline).unwrap();
+    let original = wire::issue(Some(&mut origin), &anchor, &prepared, &owner).unwrap();
+    let consumed = wire::issue(Some(&mut origin), &anchor, &prepared, &owner).unwrap_err();
+    assert!(matches!(
+        consumed.downcast_ref::<PilotError>(),
+        Some(PilotError::Denied)
+    ));
+    wire::revoke(&mut origin, &anchor, &prepared).unwrap();
+    let revoked = wire::issue(Some(&mut origin), &anchor, &prepared, &owner).unwrap_err();
+    let envelope = revoked
+        .downcast_ref::<wire::RevokedStart>()
+        .unwrap()
+        .envelope();
+    wire::verify_revocation_denial(&anchor, &prepared, envelope).unwrap();
+    assert_eq!(
+        wire::recover_start(&origin, &anchor, &prepared).unwrap(),
+        original
     );
     assert_eq!(fs::read(&f.intent.target).unwrap(), BASELINE);
 }

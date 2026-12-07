@@ -1,0 +1,8 @@
+456f14132de9bd57c52a4c561a80f24e181b0d22c4dbdb126c5269b53a21b25c  docs/research/GOAL.md
+90a92db8d7f1719244754634a7f19b1b15d79065fba06522523a585ff0d85b65  docs/research/M2-REVOCATION-EVIDENCE.md
+b650338cb6fa039b9ca86098755e0f84739b756138ef3b95bd8dc161291d8ebb  docs/research/m2-rehearsal/Cargo.toml
+5876d0cbc47469440f5934ce6ae898708f2f2680f3b824a1a3c83353e7513fd5  docs/research/m2-rehearsal/Cargo.lock
+617c3601402a69ba09c7ebe5a7a67a05d59e962b8acebcbcc319255d15bd7f3b  docs/research/m2-rehearsal/src/wire.rs
+dae6deb180c220872c3ce1714e12b01aebe8b152e503936a756ccd9368c42fbb  docs/research/m2-rehearsal/src/bin/m2-wire.rs
+a896fbd0385f3ef28b917c456371b6d0a8a94d2f2d048bed6a77c2ddcad52018  docs/research/m2-rehearsal/src/tests.rs
+8bbb3c7be8b6535cb817131b6d9ce5fc47f3d6570e5a12432dfdfe2cdef86645  docs/research/evidence/m2-revocation/verification.log

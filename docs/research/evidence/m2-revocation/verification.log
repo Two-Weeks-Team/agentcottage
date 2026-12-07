@@ -1,0 +1,98 @@
+M2 post-revocation receipt verification
+The reviewed start wire at bb86a25f6d980d1800a9c8f26c5b25bb9a5ffa5c and H3 intake at d72390949ca406ccd3ccc15d53050a7930db3e33 remain pinned. This delta uses development fixtures. No live permit, key, target modification or handoff was used.
+Before implementation, cargo test --manifest-path docs/research/m2-rehearsal/Cargo.toml --locked --offline --lib post_revocation_attribution_is_distinct_from_single_use_denial exited 101 with E0425 because the scoped refusal and verifier did not exist.
+
+$ rustc --version
+exit 0
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+
+$ cargo --version
+exit 0
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+
+$ /usr/bin/ssh -V
+exit 0
+OpenSSH_10.5p1, LibreSSL 3.3.6
+
+$ /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' /Applications/Orca.app/Contents/Info.plist
+exit 0
+1.4.292
+
+$ git diff --check
+exit 0
+
+
+$ cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit 0
+
+
+$ cargo clippy --manifest-path docs/research/m2-rehearsal/Cargo.toml --offline --locked --all-targets -- -D warnings
+exit 0
+Checking agentcottage-m2-rehearsal v0.1.0 (/Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation/docs/research/m2-rehearsal)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.30s
+
+$ cargo test --manifest-path docs/research/m2-rehearsal/Cargo.toml --offline --locked
+exit 0
+Compiling agentcottage-m2-rehearsal v0.1.0 (/Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation/docs/research/m2-rehearsal)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.54s
+     Running unittests src/lib.rs (docs/research/m2-rehearsal/target/debug/deps/agentcottage_m2_rehearsal-55b63ce46dc7d905)
+     Running unittests src/bin/m2-verify-anchor.rs (docs/research/m2-rehearsal/target/debug/deps/m2_verify_anchor-d2dd539cf956c6d1)
+     Running unittests src/bin/m2-wire.rs (docs/research/m2-rehearsal/target/debug/deps/m2_wire-789fe8450b613f68)
+     Running tests/anchor.rs (docs/research/m2-rehearsal/target/debug/deps/anchor-d8dd196b211ddd37)
+   Doc-tests agentcottage_m2_rehearsal
+
+running 16 tests
+test tests::offline_and_post_revocation_requests_cannot_produce_a_start ... ok
+test tests::modified_precondition_is_never_overwritten ... ok
+test tests::anchored_start_denies_offline_and_revoked_authority_without_writing ... ok
+test tests::competing_connections_consume_only_one_anchored_start ... ok
+test tests::anchored_reservation_requires_the_same_digest_and_cannot_use_fixture_starts ... ok
+test tests::changed_intent_or_wrong_actor_does_not_settle_the_held_target ... ok
+test tests::crash_after_write_leaves_invocation_uncertain_and_replay_cannot_write ... ok
+test tests::lost_ack_restart_and_independent_reconciliation_do_not_reapply ... ok
+test tests::anchored_start_persists_across_reconnection_and_the_receiver_writes_once ... ok
+test tests::old_wire_start_is_historical_and_cannot_begin_an_effect ... ok
+test tests::post_revocation_attribution_is_distinct_from_single_use_denial ... ok
+test tests::wire_start_round_trips_with_one_effect_and_rejects_tampering_and_other_journals ... ok
+test tests::revoked_wire_reservation_cannot_issue_a_start ... ok
+test tests::wire_origin_settles_only_the_independent_readback_of_its_own_start ... ok
+test tests::anchored_lease_is_rechecked_both_at_start_and_at_effect ... ok
+test tests::origin_recovers_the_exact_committed_start_after_losing_the_issue_output ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.69s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test tests::checkout_status_accepts_only_the_expected_unstaged_readme_change ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test verifies_pinned_role_signatures_and_rejects_unauthorized_anchors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo build --manifest-path docs/research/m2-rehearsal/Cargo.toml --offline --locked --bin m2-wire
+exit 0
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s
+
+$ orca worktree ps --environment MacMiniHome --limit 100 --json
+exit 0
+{"worktree": "native-validation-pilot", "list_truncated": false, "attached_agents": 0}
+
+$ gh issue list --repo Two-Weeks-Team/agentcottage --state all --limit 100 --json number,state,labels
+exit 0
+[]
+
+No enrolled scoped actors or authorized H3 cohort were established by these checks. No native receipt or human observation is claimed. Actual live artifacts remain due under the Goal.
