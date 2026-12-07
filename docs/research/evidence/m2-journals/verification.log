@@ -1,0 +1,145 @@
+M2 appointed journal verification
+Base e2cbe6d107cdb18556a7a4671eb53475a3c4eeeb (PR #11). Only scratch role keys, receipts and local journals were used. No target command was run.
+The new integration check before implementation exited 101 (cargo test --manifest-path docs/research/m2-rehearsal/Cargo.toml --locked --offline --test anchor). Legacy wire returned a generic denial and reached SQLite with no signed pair.
+
+$ python3 compare-journals.py
+exit 0
+script SHA-256 0c7f6368a3ad6b6aa1e0bdb5e026169f4eee8987498928d7dd248bf52065284f
+transcript SHA-256 7d92c896eff34ddbe9f32fdf8b4d38ff7ee4f9e3c829314daee5b9e891efe014
+$ m2-wire reserve FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json baseline.json
+exit 0; stdout 20 bytes; stderr 0 bytes
+$ m2-wire issue FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json owner
+exit 0; stdout 973 bytes; stderr 0 bytes
+$ m2-wire reserve FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json baseline.json
+exit 0; stdout 20 bytes; stderr 0 bytes
+$ m2-wire issue FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json owner
+exit 0; stdout 973 bytes; stderr 0 bytes
+Both origin journals returned a start for the identical preparation. No target was read or written.
+$ m2-wire issue FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json owner
+exit 2; stdout 0 bytes; stderr 65 bytes
+$ m2-wire revoke FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json
+exit 0; stdout 30 bytes; stderr 0 bytes
+$ m2-wire issue FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json owner
+exit 2; stdout 0 bytes; stderr 608 bytes
+$ m2-wire verify-revocation-denial FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 prepared.json denied.json
+exit 0; stdout 231 bytes; stderr 0 bytes
+$ m2-wire recover-start FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json
+exit 0; stdout 973 bytes; stderr 0 bytes
+Verified denial kind and epoch transition 9 -> 10. Original start recovered byte-for-byte.
+All commands ran against temporary fixture keys and origin journal. No target command ran.
+
+$ python3 verify-enrolled-journals.py docs/research/m2-rehearsal/target/debug/m2-wire
+exit 0
+script SHA-256 185d01b8d11e30c14d90ece51b4b3a722038db59e448990e3a94fcfedf7ad250
+transcript SHA-256 426bd7f6b694344dfdd0a6c1074bca9a561f95a4bbcb2bfdfc6de4ba35006b78
+$ m2-wire reserve FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json baseline.json
+exit 0; stdout 20 bytes; stderr 0 bytes
+$ m2-wire issue FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json owner
+exit 0; stdout 974 bytes; stderr 0 bytes
+$ m2-wire reserve FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json baseline.json
+exit 2; stdout 0 bytes; stderr 42 bytes
+$ m2-wire issue FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json owner
+exit 2; stdout 0 bytes; stderr 42 bytes
+$ m2-wire reserve FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json baseline.json
+exit 2; stdout 0 bytes; stderr 42 bytes
+$ m2-wire issue FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json owner
+exit 2; stdout 0 bytes; stderr 42 bytes
+The alternate origin and receiver path were refused before SQLite created them.
+$ m2-wire issue FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json owner
+exit 2; stdout 0 bytes; stderr 65 bytes
+$ m2-wire revoke FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json
+exit 0; stdout 30 bytes; stderr 0 bytes
+$ m2-wire issue FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json owner
+exit 2; stdout 0 bytes; stderr 615 bytes
+$ m2-wire verify-revocation-denial FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 prepared.json denied.json
+exit 0; stdout 238 bytes; stderr 0 bytes
+$ m2-wire recover-start FIXTURE_BUNDLE FIXTURE_SIGNERS_SHA256 FIXTURE_DB_ABSOLUTE prepared.json
+exit 0; stdout 974 bytes; stderr 0 bytes
+Verified denial kind and epoch transition 9 -> 10. Original start recovered byte-for-byte.
+All commands ran against temporary fixture keys and origin journal. No target command ran.
+
+$ rustc --version
+exit 0
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+
+$ cargo --version
+exit 0
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+
+$ git diff --check
+exit 0
+
+
+$ cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit 0
+
+
+$ cargo clippy --manifest-path docs/research/m2-rehearsal/Cargo.toml --offline --locked --all-targets -- -D warnings
+exit 0
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s
+
+$ cargo test --manifest-path docs/research/m2-rehearsal/Cargo.toml --offline --locked
+exit 0
+Compiling agentcottage-m2-rehearsal v0.1.0 (/Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation/docs/research/m2-rehearsal)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.91s
+     Running unittests src/lib.rs (docs/research/m2-rehearsal/target/debug/deps/agentcottage_m2_rehearsal-55b63ce46dc7d905)
+     Running unittests src/bin/m2-verify-anchor.rs (docs/research/m2-rehearsal/target/debug/deps/m2_verify_anchor-d2dd539cf956c6d1)
+     Running unittests src/bin/m2-wire.rs (docs/research/m2-rehearsal/target/debug/deps/m2_wire-789fe8450b613f68)
+     Running tests/anchor.rs (docs/research/m2-rehearsal/target/debug/deps/anchor-d8dd196b211ddd37)
+   Doc-tests agentcottage_m2_rehearsal
+
+running 16 tests
+test tests::modified_precondition_is_never_overwritten ... ok
+test tests::competing_connections_consume_only_one_anchored_start ... ok
+test tests::offline_and_post_revocation_requests_cannot_produce_a_start ... ok
+test tests::anchored_start_persists_across_reconnection_and_the_receiver_writes_once ... ok
+test tests::anchored_start_denies_offline_and_revoked_authority_without_writing ... ok
+test tests::changed_intent_or_wrong_actor_does_not_settle_the_held_target ... ok
+test tests::crash_after_write_leaves_invocation_uncertain_and_replay_cannot_write ... ok
+test tests::anchored_reservation_requires_the_same_digest_and_cannot_use_fixture_starts ... ok
+test tests::lost_ack_restart_and_independent_reconciliation_do_not_reapply ... ok
+test tests::old_wire_start_is_historical_and_cannot_begin_an_effect ... ok
+test tests::post_revocation_attribution_is_distinct_from_single_use_denial ... ok
+test tests::revoked_wire_reservation_cannot_issue_a_start ... ok
+test tests::wire_start_round_trips_with_one_effect_and_rejects_tampering_and_other_journals ... ok
+test tests::wire_origin_settles_only_the_independent_readback_of_its_own_start ... ok
+test tests::anchored_lease_is_rechecked_both_at_start_and_at_effect ... ok
+test tests::origin_recovers_the_exact_committed_start_after_losing_the_issue_output ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test tests::checkout_status_accepts_only_the_expected_unstaged_readme_change ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test verifies_pinned_role_signatures_and_rejects_unauthorized_anchors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.82s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo build --manifest-path docs/research/m2-rehearsal/Cargo.toml --offline --locked --bin m2-wire
+exit 0
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s
+
+$ orca worktree ps --environment MacMiniHome --limit 100 --json
+exit 0
+{"worktree": "native-validation-pilot", "attached_agents": 0, "list_truncated": false}
+
+$ gh issue list --repo Two-Weeks-Team/agentcottage --state all --limit 100 --json number,title,state,labels
+exit 0
+[]
+
+M2 signed enrolled actor approvals, physical journals, independent read-back and native probe records remain unobserved. No approved H3 cohort record is available from these checks.

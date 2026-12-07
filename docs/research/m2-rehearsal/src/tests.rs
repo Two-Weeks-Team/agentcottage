@@ -164,6 +164,7 @@ fn signed_fixture(f: &Fixture, lifetime: u64, manifest: &[u8]) -> VerifiedAnchor
         handoff_digest: digest(HANDOFF_FIXTURE),
         valid_from: now - 1,
         expires_at: now + lifetime,
+        journals: None,
     }
 }
 

@@ -1,0 +1,9 @@
+9cf64fb40c0e46e2bc765424b13218079d9f825215cd4718b6859bbfc5b1dedc  docs/research/GOAL.md
+e365a004db0b16974c820a4e5bf29da73b4ea9a24875f0b05e31abc63435ed5e  docs/research/M2-ENROLLED-JOURNALS.md
+b650338cb6fa039b9ca86098755e0f84739b756138ef3b95bd8dc161291d8ebb  docs/research/m2-rehearsal/Cargo.toml
+5876d0cbc47469440f5934ce6ae898708f2f2680f3b824a1a3c83353e7513fd5  docs/research/m2-rehearsal/Cargo.lock
+8a3b8ea1fdc76eb009cc5aaa34ee00e84f40e92dda414d5f0c6b5e3c239f5576  docs/research/m2-rehearsal/src/anchor.rs
+2bdcc5c1cb5bf5e83a57f9b0879ab523b893528bd1198f26739b59dfc63ee662  docs/research/m2-rehearsal/src/bin/m2-wire.rs
+db6548cb97cd1a416d9621e6f201d73dc91d3120db1273c6ac776abb0518accc  docs/research/m2-rehearsal/src/tests.rs
+1eca97deccd1cf0e1a0cc8f396dc275dc184ee35c06fa86c19aac472b88401f6  docs/research/m2-rehearsal/tests/anchor.rs
+8593a88ac5eb4df7d9577d9f200272f03e0ea6f1f3e333b11d8ed9ec2e4c3e5b  docs/research/evidence/m2-journals/verification.log
