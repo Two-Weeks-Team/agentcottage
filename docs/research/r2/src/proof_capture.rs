@@ -50,6 +50,7 @@ struct Terminal {
     #[serde(rename = "type")]
     frame_type: String,
     scope: String,
+    case_id: String,
     grant: Grant,
     attempts: Vec<String>,
     relied_on_proof: bool,
@@ -92,6 +93,9 @@ fn check_policy_row(row: &PolicyRow, captured: &Trace) -> Result<(), String> {
         || terminal.scope != "h1_streamed_development_inquiry_only"
     {
         return Err("invalid or incomplete captured policy session".into());
+    }
+    if terminal.case_id != row.root {
+        return Err("captured terminal case ID disagrees with the assigned root".into());
     }
     if terminal.relied_on_proof != row.relied_on_proof {
         return Err("proof reliance disagrees with the captured terminal decision".into());
@@ -188,6 +192,7 @@ mod tests {
     fn repeated_and_unreached_witness_checks_cannot_establish_a_quorum() {
         let raw = r#"{
             "type":"finished","scope":"h1_streamed_development_inquiry_only",
+            "case_id":"assigned-root",
             "grant":"granted","attempts":["reached"],"relied_on_proof":true,
             "preloaded_checks":[{"witness":1,"verified":true}],
             "checks":[{"witness":1,"verified":true,"route":"reached"},
@@ -196,5 +201,32 @@ mod tests {
         }"#;
         let terminal: Terminal = serde_json::from_str(raw).unwrap();
         assert_eq!(terminal.verified_witnesses(), BTreeSet::from([1]));
+    }
+
+    #[test]
+    fn zero_dispatch_proof_requires_the_assigned_terminal_case() {
+        let raw = r#"{
+            "exit":0,"stderr":"","contacts":[],
+            "finished":{
+                "type":"finished","scope":"h1_streamed_development_inquiry_only",
+                "case_id":"assigned-root","grant":"granted","attempts":[],
+                "relied_on_proof":true,"checks":[],
+                "preloaded_checks":[{"witness":1,"verified":true},{"witness":2,"verified":true}]
+            }
+        }"#;
+        let trace: Trace = serde_json::from_str(raw).unwrap();
+        let mut row = PolicyRow {
+            arm: Arm::Candidate,
+            root: "assigned-root".into(),
+            relied_on_proof: true,
+            attempts: Vec::new(),
+        };
+        assert!(check_policy_row(&row, &trace).is_ok());
+        row.root = "foreign-root".into();
+        assert!(
+            check_policy_row(&row, &trace)
+                .unwrap_err()
+                .contains("terminal case ID disagrees")
+        );
     }
 }
