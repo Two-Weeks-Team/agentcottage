@@ -444,3 +444,70 @@ fn unrecorded_charged_request_withholds_the_profile_verdict_without_discarding_a
     assert_eq!(affected.arms[&Arm::ScheduleBroadcast].charged, 26);
     assert_eq!(report.primary_inconclusive, 99);
 }
+
+#[test]
+fn nonterminal_gaps_cannot_explain_a_missing_source_terminal() {
+    let plan = plan();
+    let base = cell(&plan, key(1));
+    for preparation in [false, true] {
+        let mut interrupted = base.clone();
+        interrupted
+            .outcomes
+            .retain(|row| row.arm != Arm::Candidate || row.root != "closure-0");
+        let position = interrupted
+            .meter
+            .requests
+            .iter()
+            .position(|row| row.payer == Arm::Candidate && row.root.as_deref() == Some("closure-0"))
+            .unwrap();
+        if preparation {
+            let mut purchase = interrupted.meter.requests[position].clone();
+            purchase.id = "preparation-gap".into();
+            purchase.kind = Kind::Acquire;
+            purchase.phase = ledger::Phase::BeforeEpisode;
+            purchase.outcome = ledger::Outcome::Unrecorded;
+            interrupted.allocation.rows.push(ledger::Allocation {
+                request_id: purchase.id.clone(),
+                beneficiaries: vec![Arm::Candidate],
+            });
+            interrupted.meter.requests.insert(position, purchase);
+        } else {
+            interrupted.meter.requests[position].outcome = ledger::Outcome::Unrecorded;
+        }
+        let error =
+            score_authenticated(&plan, PIN, &oracle(&plan), &runs(vec![interrupted])).unwrap_err();
+        assert_eq!(error, "missing observed source or authority outcomes");
+    }
+}
+
+#[test]
+fn a_recovered_gap_cannot_explain_a_shortened_broadcast() {
+    let plan = plan();
+    let mut interrupted = cell(&plan, key(1));
+    let policy = interrupted
+        .policy
+        .rows
+        .iter_mut()
+        .find(|row| row.arm == Arm::ScheduleBroadcast && row.root == "closure-0")
+        .unwrap();
+    let removed = policy.attempts.pop().unwrap().id;
+    let first = &policy.attempts[0].id;
+    interrupted
+        .meter
+        .requests
+        .iter_mut()
+        .find(|row| row.id == *first)
+        .unwrap()
+        .outcome = ledger::Outcome::Unrecorded;
+    interrupted.meter.requests.retain(|row| row.id != removed);
+    interrupted
+        .allocation
+        .rows
+        .retain(|row| row.request_id != removed);
+    let error =
+        score_authenticated(&plan, PIN, &oracle(&plan), &runs(vec![interrupted])).unwrap_err();
+    assert_eq!(
+        error,
+        "schedule comparator did not traverse the frozen directory"
+    );
+}
