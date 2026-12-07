@@ -223,6 +223,23 @@ fn emit(out: &mut impl Write, value: Value) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+fn validate_contact_traces(
+    valid_attempts: bool,
+    complete_broadcast: bool,
+    equal_h2_contacts: bool,
+) -> Result<(), &'static str> {
+    if !valid_attempts {
+        return Err("Invalid run: ineligible or duplicate inquiry attempts");
+    }
+    if !complete_broadcast {
+        return Err("Invalid run: broadcast did not contact every eligible peer");
+    }
+    if !equal_h2_contacts {
+        return Err("Invalid run: H2 broadcast contact traces differ");
+    }
+    Ok(())
+}
+
 fn compare(
     cases: &[Case],
     oracle: &[OracleRow],
@@ -310,6 +327,7 @@ fn compare(
                      "negative_controls_rejected":rejected_controls,
                      "negative_controls":CONTROLS.len()}),
     )?;
+    validate_contact_traces(valid_attempts, complete_broadcast, equal_h2_contacts)?;
     Ok(h1 && h2)
 }
 
@@ -331,5 +349,39 @@ fn main() -> ExitCode {
             eprintln!("{error}");
             ExitCode::from(2)
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::validate_contact_traces;
+
+    #[test]
+    fn rejects_ineligible_or_duplicate_attempts() {
+        assert_eq!(
+            validate_contact_traces(false, true, true),
+            Err("Invalid run: ineligible or duplicate inquiry attempts")
+        );
+    }
+
+    #[test]
+    fn rejects_incomplete_broadcast() {
+        assert_eq!(
+            validate_contact_traces(true, false, true),
+            Err("Invalid run: broadcast did not contact every eligible peer")
+        );
+    }
+
+    #[test]
+    fn rejects_mismatched_h2_contacts() {
+        assert_eq!(
+            validate_contact_traces(true, true, false),
+            Err("Invalid run: H2 broadcast contact traces differ")
+        );
+    }
+
+    #[test]
+    fn accepts_valid_contact_traces() {
+        assert_eq!(validate_contact_traces(true, true, true), Ok(()));
     }
 }
