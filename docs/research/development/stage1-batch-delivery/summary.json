@@ -1,0 +1,142 @@
+{
+  "broadcast_contacts": 26,
+  "case_pairs": 1752,
+  "controls": {
+    "foreign_preload": {
+      "max": 21,
+      "min": 21,
+      "passed": 0,
+      "profiles": 1
+    },
+    "undistributed": {
+      "max": 27,
+      "min": 27,
+      "passed": 0,
+      "profiles": 1
+    }
+  },
+  "max_candidate_contacts_for_30_percent": 18,
+  "modes": {
+    "full_preload": {
+      "by_missing_first_attachments": {
+        "0": {
+          "max": 13,
+          "min": 13,
+          "passed": 3,
+          "profiles": 3
+        },
+        "1": {
+          "max": 13,
+          "min": 13,
+          "passed": 12,
+          "profiles": 12
+        },
+        "2": {
+          "max": 13,
+          "min": 13,
+          "passed": 18,
+          "profiles": 18
+        },
+        "3": {
+          "max": 13,
+          "min": 13,
+          "passed": 12,
+          "profiles": 12
+        },
+        "4": {
+          "max": 13,
+          "min": 13,
+          "passed": 3,
+          "profiles": 3
+        }
+      },
+      "max": 13,
+      "min": 13,
+      "passed": 48,
+      "profiles": 48
+    },
+    "partial_preload": {
+      "by_missing_first_attachments": {
+        "0": {
+          "max": 15,
+          "min": 15,
+          "passed": 3,
+          "profiles": 3
+        },
+        "1": {
+          "max": 16,
+          "min": 15,
+          "passed": 12,
+          "profiles": 12
+        },
+        "2": {
+          "max": 17,
+          "min": 15,
+          "passed": 18,
+          "profiles": 18
+        },
+        "3": {
+          "max": 17,
+          "min": 16,
+          "passed": 12,
+          "profiles": 12
+        },
+        "4": {
+          "max": 17,
+          "min": 17,
+          "passed": 3,
+          "profiles": 3
+        }
+      },
+      "max": 17,
+      "min": 15,
+      "passed": 48,
+      "profiles": 48
+    },
+    "route": {
+      "by_missing_first_attachments": {
+        "0": {
+          "max": 17,
+          "min": 17,
+          "passed": 3,
+          "profiles": 3
+        },
+        "1": {
+          "max": 18,
+          "min": 18,
+          "passed": 12,
+          "profiles": 12
+        },
+        "2": {
+          "max": 19,
+          "min": 19,
+          "passed": 0,
+          "profiles": 18
+        },
+        "3": {
+          "max": 20,
+          "min": 20,
+          "passed": 0,
+          "profiles": 12
+        },
+        "4": {
+          "max": 21,
+          "min": 21,
+          "passed": 0,
+          "profiles": 3
+        }
+      },
+      "max": 21,
+      "min": 17,
+      "passed": 15,
+      "profiles": 48
+    }
+  },
+  "observed_preparation_calls": 146,
+  "png_sha256": "e28399119531941e1e3fd8d711eb8c78817e12829c399a3c4840333298298d79",
+  "source_profiles": {
+    "1/profiles.json": "b73b50152c47fb5c763aeb53814da9a24efda7c59c06c1b59a34d91ac2362bdf",
+    "2/profiles.json": "1d65aa9891ffbb48bb81ba18d3f10216f08b65f3b599976e72cfc6986f6e02be",
+    "3/profiles.json": "937cf6cf01de5f9f770e4a05d996d9280ef100e9f4a6b2d70857e7d24fd68ab7"
+  }
+}

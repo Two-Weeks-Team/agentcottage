@@ -1,0 +1,68 @@
+Clean runner archive 2752c270d7c6cc0920a8097210899f90c236bed6
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+Python 3.12.4
+
+$ timeout 60 cargo build --offline --locked --manifest-path docs/research/r2/Cargo.toml
+exit=0
+
+$ cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+
+$ cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml
+test result: ok. 80 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+exit=0
+
+$ cargo clippy --offline --locked --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/stage1-batch-delivery/replay.py $CANDIDATE 1 $OUT/first/1
+{"foreign_preload":{"max_charged":21,"min_charged":21,"passes":0,"profiles":1},"full_preload":{"max_charged":13,"min_charged":13,"passes":16,"profiles":16},"partial_preload":{"max_charged":17,"min_charged":15,"passes":16,"profiles":16},"route":{"max_charged":21,"min_charged":17,"passes":5,"profiles":16},"undistributed":{"max_charged":27,"min_charged":27,"passes":0,"profiles":1}}
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/stage1-batch-delivery/replay.py $CANDIDATE 1 $OUT/second/1
+{"foreign_preload":{"max_charged":21,"min_charged":21,"passes":0,"profiles":1},"full_preload":{"max_charged":13,"min_charged":13,"passes":16,"profiles":16},"partial_preload":{"max_charged":17,"min_charged":15,"passes":16,"profiles":16},"route":{"max_charged":21,"min_charged":17,"passes":5,"profiles":16},"undistributed":{"max_charged":27,"min_charged":27,"passes":0,"profiles":1}}
+exit=0
+
+$ diff -qr $OUT/first/1 $OUT/second/1
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/stage1-batch-delivery/replay.py $CANDIDATE 2 $OUT/first/2
+{"full_preload":{"max_charged":13,"min_charged":13,"passes":16,"profiles":16},"partial_preload":{"max_charged":17,"min_charged":15,"passes":16,"profiles":16},"route":{"max_charged":21,"min_charged":17,"passes":5,"profiles":16}}
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/stage1-batch-delivery/replay.py $CANDIDATE 2 $OUT/second/2
+{"full_preload":{"max_charged":13,"min_charged":13,"passes":16,"profiles":16},"partial_preload":{"max_charged":17,"min_charged":15,"passes":16,"profiles":16},"route":{"max_charged":21,"min_charged":17,"passes":5,"profiles":16}}
+exit=0
+
+$ diff -qr $OUT/first/2 $OUT/second/2
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/stage1-batch-delivery/replay.py $CANDIDATE 3 $OUT/first/3
+{"full_preload":{"max_charged":13,"min_charged":13,"passes":16,"profiles":16},"partial_preload":{"max_charged":17,"min_charged":15,"passes":16,"profiles":16},"route":{"max_charged":21,"min_charged":17,"passes":5,"profiles":16}}
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/stage1-batch-delivery/replay.py $CANDIDATE 3 $OUT/second/3
+{"full_preload":{"max_charged":13,"min_charged":13,"passes":16,"profiles":16},"partial_preload":{"max_charged":17,"min_charged":15,"passes":16,"profiles":16},"route":{"max_charged":21,"min_charged":17,"passes":5,"profiles":16}}
+exit=0
+
+$ diff -qr $OUT/first/3 $OUT/second/3
+exit=0
+
+$ diff -qr $OUT/first $OUT/second
+exit=0
+
+$ diff -qr $OUT/reference $OUT/first
+exit=0
+
+$ timeout 20 uv run --offline --no-project --python 3.12 --with matplotlib==3.10.8 python -B $STAGE/render.py $STAGE/first.tar.gz $OUT/figure-replay
+exit=0
+
+$ cmp $STAGE/summary.json $OUT/figure-replay/summary.json
+exit=0
+
+$ cmp $STAGE/h1-batch-delivery.png $OUT/figure-replay/h1-batch-delivery.png
+exit=0
+
+A development smoke command exited 1 while reading the route ID from a consumed reply.
+The exact recorded broker envelope carries the route ID. The checked runner recovers and validates it before running either arm.
