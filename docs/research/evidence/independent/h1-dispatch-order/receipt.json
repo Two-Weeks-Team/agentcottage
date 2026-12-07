@@ -1,0 +1,106 @@
+{
+  "archive_diff_exits": [
+    0,
+    0
+  ],
+  "baseline_control_compare_exit": 0,
+  "baseline_probe_exit": 1,
+  "heads": {
+    "base": "dd5f82e028a369d8374ffcb0aab15e492ba923f5",
+    "evidence": "243eefdf685aa60286eedc59ba8f45d40f1b287b",
+    "frozen_controls": "f446832e267420d8fe1e1ec1d8b67f95fb3bbcf4",
+    "implementation": "bed94e2088b5730acd093f1caa6a8fae71ed94be",
+    "plan": "457afc16816db5619b35e49db7c0d92b1a3fc38f"
+  },
+  "independent_result_sha256": "852aa43c83b91d8e0936a78fe127d1469aa7721f507fdf35be8de645b7a527f4",
+  "locked_test_counts": {
+    "h3-feasibility": 28,
+    "m2-rehearsal": 19,
+    "r2": 71
+  },
+  "manifest_files": 18,
+  "replay_steps": {
+    "build": {
+      "command": "timeout 60 cargo build --locked --offline --manifest-path docs/research/r2/Cargo.toml",
+      "exit": 0
+    },
+    "byte-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-h1-dispatch-order-review.CFgeHt/first /private/tmp/agentcottage-h1-dispatch-order-review.CFgeHt/replay",
+      "exit": 0
+    },
+    "diff-check": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --check dd5f82e028a369d8374ffcb0aab15e492ba923f5 bed94e2088b5730acd093f1caa6a8fae71ed94be",
+      "exit": 0
+    },
+    "digests": {
+      "command": "shasum -a 256 /private/tmp/agentcottage-h1-dispatch-order-review.CFgeHt/first/summary.json /private/tmp/agentcottage-h1-dispatch-order-review.CFgeHt/previous/summary.json",
+      "exit": 0
+    },
+    "first-current": {
+      "command": "timeout 60 python3 -B docs/research/development/h1-transport-coverage/dispatch_replay.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h1-dispatch-order-review.CFgeHt/first",
+      "exit": 0
+    },
+    "h3-feasibility-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "h3-feasibility-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "h3-feasibility-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml",
+      "exit": 0
+    },
+    "m2-rehearsal-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "m2-rehearsal-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "m2-rehearsal-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml",
+      "exit": 0
+    },
+    "plan-only": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code dd5f82e028a369d8374ffcb0aab15e492ba923f5 457afc16816db5619b35e49db7c0d92b1a3fc38f -- docs/research/r2 docs/research/m2-rehearsal docs/research/h3-feasibility",
+      "exit": 0
+    },
+    "previous-byte-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-h1-dispatch-order-review.CFgeHt/previous-reference /private/tmp/agentcottage-h1-dispatch-order-review.CFgeHt/previous",
+      "exit": 0
+    },
+    "previous-extract": {
+      "command": "tar -xzf docs/research/development/h1-cost-run-binding/first.tar.gz -C /private/tmp/agentcottage-h1-dispatch-order-review.CFgeHt/previous-reference",
+      "exit": 0
+    },
+    "previous-replay": {
+      "command": "timeout 60 python3 -B docs/research/development/h1-cost-run-binding/replay.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h1-dispatch-order-review.CFgeHt/previous",
+      "exit": 0
+    },
+    "r2-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "r2-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "r2-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/r2/Cargo.toml",
+      "exit": 0
+    },
+    "replay-current": {
+      "command": "timeout 60 python3 -B docs/research/development/h1-transport-coverage/dispatch_replay.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h1-dispatch-order-review.CFgeHt/replay",
+      "exit": 0
+    }
+  },
+  "scope": "project-internal public development fixture review",
+  "source_digests": [
+    "ba3ca10668722d588897099d66d74139713b3be5043e09a8377b32b3e1cecb08  docs/research/development/h1-transport-coverage/DISPATCH-SHA256SUMS",
+    "908acf92addb8c497042824984844eba93a3c4d72abb07cd2c7e7da232acd110  docs/research/development/h1-transport-coverage/dispatch-first.tar.gz",
+    "b3b72288a2e6d59a9e1d949aef9e119dd59cb26e220733333b4aa1f9f03da607  docs/research/development/h1-transport-coverage/dispatch-summary.json"
+  ]
+}

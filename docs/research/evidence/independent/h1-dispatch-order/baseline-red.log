@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h1-dispatch-order-review.CFgeHt/clean/docs/research/development/h1-transport-coverage/dispatch_replay.py", line 10, in <module>
+    main(transport_version=1 if legacy else 2, check_order=True)
+  File "/private/tmp/agentcottage-h1-dispatch-order-review.CFgeHt/clean/docs/research/development/h1-transport-coverage/replay.py", line 209, in main
+    assert reversed_attempts["report"] is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit=1

@@ -1,0 +1,107 @@
+{
+  "control_ordinals": [
+    1,
+    2
+  ],
+  "mixed": {
+    "coverage": {
+      "cancelled_before_send": 1,
+      "confirmed_attempts": 96,
+      "issues": [
+        {
+          "channel": "registry",
+          "kind": "transport_only",
+          "nonce": "0000000000000000000000000000000000000000000000000000000000000007",
+          "observed": {
+            "dispatch_ordinal": 1,
+            "outcome": "timeout",
+            "state": "attempted"
+          },
+          "phase": "before_episode",
+          "request_sha256": "a62df8ce55818406691fbd667d8a4c7603f6367e1741b6b1c66910e2fe7fe071",
+          "run": "relay-0000-erased-1-complete.candidate.public-closure-0"
+        },
+        {
+          "channel": "registry",
+          "kind": "transport_only",
+          "nonce": "0000000000000000000000000000000000000000000000000000000000000008",
+          "observed": {
+            "dispatch_ordinal": 2,
+            "outcome": "delivered",
+            "state": "attempted"
+          },
+          "phase": "before_episode",
+          "request_sha256": "acb961209ae87c6999532582ada6c2f932bca62aa4b5ef76bf99236640801f09",
+          "run": "relay-0000-erased-1-complete.candidate.public-closure-0"
+        }
+      ],
+      "matched_attempts": 94,
+      "pending_boundaries": 0
+    },
+    "score_present": false,
+    "submitted_ledger": {
+      "diagnostic": "fixture-dispatch-1: allocation omits the request payer",
+      "status": "invalid"
+    }
+  },
+  "new_reversal_report_present": false,
+  "old_reversal_report_present": true,
+  "order_results": {
+    "contradictory-dispatch-ordinal": {
+      "confirmed_attempts": 96,
+      "issue": {
+        "channel": "registry",
+        "kind": "dispatch_order_mismatch",
+        "nonce": "0000000000000000000000000000000000000000000000000000000000000008",
+        "observed": {
+          "dispatch_ordinal": 3,
+          "outcome": "delivered",
+          "state": "attempted"
+        },
+        "phase": "before_episode",
+        "request_sha256": "acb961209ae87c6999532582ada6c2f932bca62aa4b5ef76bf99236640801f09",
+        "run": "relay-0000-erased-1-complete.candidate.public-closure-0"
+      },
+      "score_present": false
+    },
+    "contradictory-dispatch-phase": {
+      "confirmed_attempts": 96,
+      "issue": {
+        "channel": "registry",
+        "kind": "dispatch_order_mismatch",
+        "nonce": "0000000000000000000000000000000000000000000000000000000000000007",
+        "observed": {
+          "dispatch_ordinal": 1,
+          "outcome": "timeout",
+          "state": "attempted"
+        },
+        "phase": "during_episode",
+        "request_sha256": "a62df8ce55818406691fbd667d8a4c7603f6367e1741b6b1c66910e2fe7fe071",
+        "run": "relay-0000-erased-1-complete.candidate.public-closure-0"
+      },
+      "score_present": false
+    },
+    "reversed-preparations": {
+      "confirmed_attempts": 96,
+      "issue": {
+        "channel": "registry",
+        "kind": "dispatch_order_mismatch",
+        "nonce": "0000000000000000000000000000000000000000000000000000000000000007",
+        "observed": {
+          "dispatch_ordinal": 1,
+          "outcome": "timeout",
+          "state": "attempted"
+        },
+        "phase": "before_episode",
+        "request_sha256": "a62df8ce55818406691fbd667d8a4c7603f6367e1741b6b1c66910e2fe7fe071",
+        "run": "relay-0000-erased-1-complete.candidate.public-closure-0"
+      },
+      "score_present": false
+    }
+  },
+  "reversed_ordinals": [
+    2,
+    1
+  ],
+  "scope": "public H1 dispatch order and independent ledger diagnostics"
+}
