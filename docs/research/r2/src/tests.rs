@@ -3,6 +3,7 @@ use crate::{model::*, run, score};
 mod ledger_accounting;
 mod resilient_inquiry;
 mod signed_coverage;
+mod stream_boundary;
 mod synthetic_bounds;
 mod witness_preparation;
 

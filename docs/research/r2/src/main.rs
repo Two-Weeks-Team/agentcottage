@@ -4,6 +4,7 @@ mod resilient;
 mod run;
 mod score;
 mod signed;
+mod stream;
 mod witness;
 
 use model::{Case, CaseRun, Label, Manifest, SCHEMA};
