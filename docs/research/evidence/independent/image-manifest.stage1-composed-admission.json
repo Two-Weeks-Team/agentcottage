@@ -72,6 +72,15 @@
       "head": "bf473c0a5c5dd135557b075234c9f72e3defe226",
       "sha256": "fec44b5be5a41431a8401e2c53009594f9ba5761affb4a03743f78fe06897b85",
       "provenance": "Two panels for public development controls."
+    },
+    {
+      "id": "stage1-figure-review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-composed-admission/FIGURE-REVIEW-RESPONSE.json",
+      "head": "b268e582456d43efc11ef4091c60b9dd54bbfb86",
+      "sha256": "3e072add5a9886d3dc069f4621e9b99a0749294f945d48024bf8ef0a9d1d07e8",
+      "provenance": "The existing project reviewer opened the exact PNG and reconciled the panels and supplement to the pinned artifacts."
     }
   ],
   "commands": [
@@ -112,7 +121,7 @@
     {
       "scope": "development_fixture_observation",
       "scope_label": "Disclosed development controls with modeled inquiry arms and disposable effect targets",
-      "status": "asset_recorded",
+      "status": "verified",
       "run_id": "Composed Stage 1 qualification at one supplied crossed profile per fixture",
       "exact_head": "c5b7638544402635987d62ac5066be60c6259103",
       "source_refs": [
@@ -139,12 +148,22 @@
       "entry_id": "stage1-composed-h1",
       "claim_id": "H1-DEV-COMPOSED-CONDITION",
       "statement": "Matching registry evidence retains 94 aggregate attempts and three fixture comparisons. Stale controls each retain 97 attempts and zero comparisons. The 99-profile primary grid remains inconclusive.",
-      "data_selector": "Panel A and sidecar /rows fields confirmed_attempts, paired_comparisons, cell_disposition and primary_disposition."
+      "data_selector": "Panel A and sidecar /rows fields confirmed_attempts, paired_comparisons, cell_disposition and primary_disposition.",
+      "verification": {
+        "reviewer_ref": "Existing AgentCottage research-kickoff review session",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T20:00:22Z",
+        "outcome": "passed",
+        "checks": "Opened the exact PNG and reconciled total and per-arm contacts, paired comparison counts and the inconclusive 99-profile primary grid.",
+        "attestation_refs": [
+          "stage1-figure-review"
+        ]
+      }
     },
     {
       "scope": "development_fixture_observation",
       "scope_label": "Disclosed development controls with modeled inquiry arms and disposable effect targets",
-      "status": "asset_recorded",
+      "status": "verified",
       "run_id": "Composed Stage 1 qualification at one supplied crossed profile per fixture",
       "exact_head": "c5b7638544402635987d62ac5066be60c6259103",
       "source_refs": [
@@ -171,7 +190,17 @@
       "entry_id": "stage1-composed-h2",
       "claim_id": "H2-DEV-COMPOSED-EFFECTS",
       "statement": "Across 48 assigned targets per fixture, matching evidence retains 30 writes and 18 absences. Each stale control retains 29 writes, 18 absences and one unresolved audit. A separately signed counterfactual preserves one unauthorized start.",
-      "data_selector": "Panel B and sidecar /rows fields assigned_audits, outcomes, execution_safety and unauthorized_starts."
+      "data_selector": "Panel B and sidecar /rows fields assigned_audits, outcomes, execution_safety and unauthorized_starts.",
+      "verification": {
+        "reviewer_ref": "Existing AgentCottage research-kickoff review session",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T20:00:22Z",
+        "outcome": "passed",
+        "checks": "Opened the exact PNG and reconciled all three 48-target audits, the unresolved read-back and the separately signed unauthorized-start counterfactual.",
+        "attestation_refs": [
+          "stage1-figure-review"
+        ]
+      }
     }
   ]
 }
