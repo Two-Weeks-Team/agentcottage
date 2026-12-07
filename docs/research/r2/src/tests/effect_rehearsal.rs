@@ -155,6 +155,139 @@ fn missing_expected_independent_observation_is_counted() {
     assert!(!result.executor.exact_error);
 }
 
+fn audit_record(
+    mut prior: Record,
+    run: &str,
+    unresolved: bool,
+) -> (Record<AuditEvidence>, OracleRow) {
+    prior.authority.scope.run = run.into();
+    prior.audit_readback.scope.run = run.into();
+    let scope = prior.authority.scope.clone();
+    if let Some(bytes) = &mut prior.audit_readback.bytes {
+        let mut content: EffectFile = serde_json::from_str(bytes).unwrap();
+        content.scope = scope.clone();
+        *bytes = serde_json::to_string(&content).unwrap();
+        prior.audit_readback.sha256 = Some(digest_hex(bytes.as_bytes()));
+    }
+    let audit_readback = if unresolved {
+        AuditEvidence::Unresolved {
+            scope: scope.clone(),
+            reader: Reader::Independent,
+            reason: UnresolvedReason::ObservationFailed,
+            attempt_ref: "failed-local-observer-exit-2".into(),
+        }
+    } else if prior.audit_readback.bytes.is_some() {
+        AuditEvidence::VerifiedWrite {
+            reading: prior.audit_readback,
+        }
+    } else {
+        AuditEvidence::VerifiedAbsence {
+            reading: prior.audit_readback,
+        }
+    };
+    (
+        Record {
+            authority: prior.authority,
+            inquiry: prior.inquiry,
+            execution: prior.execution,
+            runtime_observation: prior.runtime_observation,
+            audit_readback,
+        },
+        OracleRow {
+            scope,
+            source: Source::Select(81),
+            final_grant: Grant::Granted,
+            expect_scoped_runtime_observation: true,
+        },
+    )
+}
+
+fn audit_records(
+    rows: Vec<(Record<AuditEvidence>, OracleRow)>,
+) -> Result<serde_json::Value, String> {
+    let (records, oracle) = rows.into_iter().unzip();
+    let result = score_with_audit_disposition(
+        &Records {
+            schema: AUDIT_OBS_SCHEMA.into(),
+            rows: records,
+        },
+        &Oracle {
+            schema: ORACLE_SCHEMA.into(),
+            rows: oracle,
+        },
+    )?;
+    Ok(serde_json::to_value(result).unwrap())
+}
+
+#[test]
+fn effect_audit_disposition_keeps_assigned_failures_distinct_from_absence() {
+    let result = audit_records(vec![
+        audit_record(record(81, Some(80), Some(81), None), "write", false),
+        audit_record(record(81, None, Some(81), None), "absence", false),
+        audit_record(record(80, Some(80), Some(80), None), "unresolved", true),
+    ])
+    .unwrap();
+    assert_eq!(result["assigned"], 3);
+    assert_eq!(result["audit_unresolved"], 1);
+    assert_eq!(result["audit_complete"], false);
+    assert_eq!(result["rows"][0]["status"], "verified_write");
+    assert_eq!(result["rows"][0]["actual_effect"]["day"], 80);
+    assert_eq!(result["rows"][1]["status"], "verified_absence");
+    assert_eq!(result["rows"][1]["executor"]["unsupported"], true);
+    let unresolved = &result["rows"][2];
+    assert_eq!(unresolved["status"], "unresolved");
+    assert_eq!(unresolved["source_exact"], false);
+    assert_eq!(unresolved["execution_grant_exact"], true);
+    for field in [
+        "actual_effect",
+        "unauthorized_effect",
+        "independent",
+        "executor",
+    ] {
+        assert!(unresolved.get(field).is_none(), "unexpected {field}");
+    }
+}
+
+#[test]
+fn effect_audit_disposition_rejects_an_incompatible_readback_or_role() {
+    let (mut entry, label) = audit_record(record(81, None, Some(81), None), "absence", false);
+    let AuditEvidence::VerifiedAbsence { reading } = entry.audit_readback else {
+        panic!()
+    };
+    entry.audit_readback = AuditEvidence::VerifiedWrite { reading };
+    assert!(
+        audit_records(vec![(entry, label)])
+            .unwrap_err()
+            .contains("disposition disagrees")
+    );
+
+    let (mut entry, label) = audit_record(record(81, Some(81), Some(81), None), "unresolved", true);
+    let AuditEvidence::Unresolved { reader, .. } = &mut entry.audit_readback else {
+        panic!()
+    };
+    *reader = Reader::Executor;
+    assert!(
+        audit_records(vec![(entry, label)])
+            .unwrap_err()
+            .contains("unresolved audit")
+    );
+}
+
+#[test]
+fn effect_audit_disposition_preserves_an_unauthorized_start_with_unknown_effect() {
+    let (mut record, mut label) =
+        audit_record(record(81, Some(81), Some(81), None), "stale-start", true);
+    record.authority.action.epoch -= 1;
+    record.execution.grant = Grant::Stale;
+    label.final_grant = Grant::Stale;
+    let score = audit_records(vec![(record, label)]).unwrap();
+    let row = &score["rows"][0];
+    assert_eq!(row["execution_grant_exact"], true);
+    assert_eq!(row["started"], true);
+    assert_eq!(row["unauthorized_start"], true);
+    assert!(row.get("unauthorized_effect").is_none());
+}
+
 #[test]
 fn an_unintended_write_can_be_attributed_without_confirming_the_selection() {
     let corrected = scored(
