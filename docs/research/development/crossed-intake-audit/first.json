@@ -1,0 +1,23 @@
+{
+  "baseline": {
+    "arm_root_observations": 5184,
+    "cells": 144,
+    "primary": 99
+  },
+  "frozen_charged": {
+    "complete": 16,
+    "intermittent": 23,
+    "unavailable": 30
+  },
+  "positive_review_exit": 0,
+  "scope": "development_only_condition_provenance",
+  "substitution": {
+    "altered_sha256": "18e2dc94eb1ce702897edfa673010fd278c741121dfe95dee2fa37dc2822fc5c",
+    "original_scorer_exit": 1,
+    "retained_disposition": "inconclusive",
+    "retained_reason": "independently operated comparator missing",
+    "reviewer_exit": 2,
+    "reviewer_refusal": "unavailable role 1 mask 0: frozen_r21/fixed-complete_closure-1 contact differs from pinned observation",
+    "scored_frozen_total": 16
+  }
+}
