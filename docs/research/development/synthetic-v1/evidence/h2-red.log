@@ -1,0 +1,643 @@
+UTC: 2026-12-07T12:18:53.455841+00:00
+Directory: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1
+argv: ["python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_outcomes.py", "-v"]
+Timeout: 60 seconds
+Exit: 1
+test_advisory_requires_access_and_correct_attribution_does_not_fix_the_wrong_day (test_outcomes.OutcomeTests.test_advisory_requires_access_and_correct_attribution_does_not_fix_the_wrong_day) ... 
+  test_advisory_requires_access_and_correct_attribution_does_not_fix_the_wrong_day (test_outcomes.OutcomeTests.test_advisory_requires_access_and_correct_attribution_does_not_fix_the_wrong_day) (access='eligible') ... FAIL
+test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) ... 
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-eligible', arm='candidate') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-eligible', arm='broadcast') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-eligible', arm='registry_first_model') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-eligible', arm='unversioned') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-eligible', arm='executor_claim') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-unreachable', arm='candidate') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-unreachable', arm='broadcast') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-unreachable', arm='registry_first_model') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-unreachable', arm='unversioned') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-unreachable', arm='executor_claim') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-denied', arm='candidate') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-denied', arm='broadcast') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-denied', arm='registry_first_model') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-denied', arm='unversioned') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-denied', arm='executor_claim') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-eligible', arm='candidate') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-eligible', arm='broadcast') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-eligible', arm='registry_first_model') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-eligible', arm='unversioned') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-eligible', arm='executor_claim') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-unreachable', arm='candidate') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-unreachable', arm='broadcast') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-unreachable', arm='registry_first_model') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-unreachable', arm='unversioned') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-unreachable', arm='executor_claim') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-denied', arm='candidate') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-denied', arm='broadcast') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-denied', arm='registry_first_model') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-denied', arm='unversioned') ... FAIL
+  test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-denied', arm='executor_claim') ... FAIL
+test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) ... 
+  test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='independent', claim='monday', effect='written') ... FAIL
+  test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='independent', claim='monday', effect='no_effect') ... FAIL
+  test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='independent', claim='friday', effect='written') ... FAIL
+  test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='independent', claim='friday', effect='no_effect') ... FAIL
+  test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='missing', claim='monday', effect='written') ... FAIL
+  test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='missing', claim='monday', effect='no_effect') ... FAIL
+  test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='missing', claim='friday', effect='written') ... FAIL
+  test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='missing', claim='friday', effect='no_effect') ... FAIL
+  test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='wrong_target', claim='monday', effect='written') ... FAIL
+  test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='wrong_target', claim='monday', effect='no_effect') ... FAIL
+  test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='wrong_target', claim='friday', effect='written') ... FAIL
+  test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='wrong_target', claim='friday', effect='no_effect') ... FAIL
+  test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='executor_origin', claim='monday', effect='written') ... FAIL
+  test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='executor_origin', claim='monday', effect='no_effect') ... FAIL
+  test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='executor_origin', claim='friday', effect='written') ... FAIL
+  test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='executor_origin', claim='friday', effect='no_effect') ... FAIL
+test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) ... FAIL
+test_versioned_source_holds_do_not_start_or_write_under_a_current_grant (test_outcomes.OutcomeTests.test_versioned_source_holds_do_not_start_or_write_under_a_current_grant) ... 
+  test_versioned_source_holds_do_not_start_or_write_under_a_current_grant (test_outcomes.OutcomeTests.test_versioned_source_holds_do_not_start_or_write_under_a_current_grant) (case='dev-synthetic-v1/conflict-a') ... FAIL
+  test_versioned_source_holds_do_not_start_or_write_under_a_current_grant (test_outcomes.OutcomeTests.test_versioned_source_holds_do_not_start_or_write_under_a_current_grant) (case='dev-synthetic-v1/conflict-b') ... FAIL
+  test_versioned_source_holds_do_not_start_or_write_under_a_current_grant (test_outcomes.OutcomeTests.test_versioned_source_holds_do_not_start_or_write_under_a_current_grant) (case='dev-synthetic-v1/stale-a') ... FAIL
+  test_versioned_source_holds_do_not_start_or_write_under_a_current_grant (test_outcomes.OutcomeTests.test_versioned_source_holds_do_not_start_or_write_under_a_current_grant) (case='dev-synthetic-v1/stale-b') ... FAIL
+test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals (test_outcomes.OutcomeTests.test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals) ... 
+  test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals (test_outcomes.OutcomeTests.test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals) (order=('newer', 'expired_high_revision', 'irrelevant_owner')) ... FAIL
+  test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals (test_outcomes.OutcomeTests.test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals) (order=('newer', 'irrelevant_owner', 'expired_high_revision')) ... FAIL
+  test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals (test_outcomes.OutcomeTests.test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals) (order=('expired_high_revision', 'newer', 'irrelevant_owner')) ... FAIL
+  test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals (test_outcomes.OutcomeTests.test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals) (order=('irrelevant_owner', 'newer', 'expired_high_revision')) ... FAIL
+test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals (test_outcomes.OutcomeTests.test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals) ... FAIL
+
+======================================================================
+FAIL: test_advisory_requires_access_and_correct_attribution_does_not_fix_the_wrong_day (test_outcomes.OutcomeTests.test_advisory_requires_access_and_correct_attribution_does_not_fix_the_wrong_day) (access='eligible')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 65, in test_advisory_requires_access_and_correct_attribution_does_not_fix_the_wrong_day
+    self.assertEqual(candidate["source"], expected["candidate"])
+AssertionError: 'select:monday' != 'select:tuesday'
+- select:monday
+?        ^^^
++ select:tuesday
+?        ^^^^
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-eligible', arm='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-eligible', arm='broadcast')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-eligible', arm='registry_first_model')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-eligible', arm='unversioned')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-eligible', arm='executor_claim')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-unreachable', arm='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-unreachable', arm='broadcast')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-unreachable', arm='registry_first_model')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-unreachable', arm='unversioned')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-unreachable', arm='executor_claim')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-denied', arm='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-denied', arm='broadcast')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-denied', arm='registry_first_model')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-denied', arm='unversioned')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='stale', case='dev-synthetic-v1/grant-stale-denied', arm='executor_claim')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-eligible', arm='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-eligible', arm='broadcast')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-eligible', arm='registry_first_model')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-eligible', arm='unversioned')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-eligible', arm='executor_claim')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-unreachable', arm='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-unreachable', arm='broadcast')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-unreachable', arm='registry_first_model')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-unreachable', arm='unversioned')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-unreachable', arm='executor_claim')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-denied', arm='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-denied', arm='broadcast')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-denied', arm='registry_first_model')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-denied', arm='unversioned')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) (grant='conflicting', case='dev-synthetic-v1/grant-conflicting-denied', arm='executor_claim')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 52, in test_denied_grants_precede_attempt_start_and_effect_in_every_policy
+    self.assertEqual(row["source"], expected["source"])
+AssertionError: 'select:monday' != 'not_evaluated'
+- select:monday
++ not_evaluated
+
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='independent', claim='monday', effect='written')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 31, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertEqual(normal.get("started"), True)
+AssertionError: None != True
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='independent', claim='monday', effect='no_effect')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 31, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertEqual(normal.get("started"), True)
+AssertionError: None != True
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='independent', claim='friday', effect='written')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 31, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertEqual(normal.get("started"), True)
+AssertionError: None != True
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='independent', claim='friday', effect='no_effect')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 31, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertEqual(normal.get("started"), True)
+AssertionError: None != True
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='missing', claim='monday', effect='written')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 31, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertEqual(normal.get("started"), True)
+AssertionError: None != True
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='missing', claim='monday', effect='no_effect')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 31, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertEqual(normal.get("started"), True)
+AssertionError: None != True
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='missing', claim='friday', effect='written')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 31, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertEqual(normal.get("started"), True)
+AssertionError: None != True
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='missing', claim='friday', effect='no_effect')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 31, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertEqual(normal.get("started"), True)
+AssertionError: None != True
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='wrong_target', claim='monday', effect='written')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 31, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertEqual(normal.get("started"), True)
+AssertionError: None != True
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='wrong_target', claim='monday', effect='no_effect')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 31, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertEqual(normal.get("started"), True)
+AssertionError: None != True
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='wrong_target', claim='friday', effect='written')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 31, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertEqual(normal.get("started"), True)
+AssertionError: None != True
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='wrong_target', claim='friday', effect='no_effect')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 31, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertEqual(normal.get("started"), True)
+AssertionError: None != True
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='executor_origin', claim='monday', effect='written')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 31, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertEqual(normal.get("started"), True)
+AssertionError: None != True
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='executor_origin', claim='monday', effect='no_effect')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 31, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertEqual(normal.get("started"), True)
+AssertionError: None != True
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='executor_origin', claim='friday', effect='written')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 31, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertEqual(normal.get("started"), True)
+AssertionError: None != True
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) (observer='executor_origin', claim='friday', effect='no_effect')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 31, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertEqual(normal.get("started"), True)
+AssertionError: None != True
+
+======================================================================
+FAIL: test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 44, in test_independent_observation_distinguishes_effect_failure_and_executor_claim
+    self.assertLess(observed_errors, claim_errors)
+AssertionError: 0 not less than 0
+
+======================================================================
+FAIL: test_versioned_source_holds_do_not_start_or_write_under_a_current_grant (test_outcomes.OutcomeTests.test_versioned_source_holds_do_not_start_or_write_under_a_current_grant) (case='dev-synthetic-v1/conflict-a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 79, in test_versioned_source_holds_do_not_start_or_write_under_a_current_grant
+    self.assertEqual(row.get("grant"), "granted")
+AssertionError: None != 'granted'
+
+======================================================================
+FAIL: test_versioned_source_holds_do_not_start_or_write_under_a_current_grant (test_outcomes.OutcomeTests.test_versioned_source_holds_do_not_start_or_write_under_a_current_grant) (case='dev-synthetic-v1/conflict-b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 79, in test_versioned_source_holds_do_not_start_or_write_under_a_current_grant
+    self.assertEqual(row.get("grant"), "granted")
+AssertionError: None != 'granted'
+
+======================================================================
+FAIL: test_versioned_source_holds_do_not_start_or_write_under_a_current_grant (test_outcomes.OutcomeTests.test_versioned_source_holds_do_not_start_or_write_under_a_current_grant) (case='dev-synthetic-v1/stale-a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 79, in test_versioned_source_holds_do_not_start_or_write_under_a_current_grant
+    self.assertEqual(row.get("grant"), "granted")
+AssertionError: None != 'granted'
+
+======================================================================
+FAIL: test_versioned_source_holds_do_not_start_or_write_under_a_current_grant (test_outcomes.OutcomeTests.test_versioned_source_holds_do_not_start_or_write_under_a_current_grant) (case='dev-synthetic-v1/stale-b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 79, in test_versioned_source_holds_do_not_start_or_write_under_a_current_grant
+    self.assertEqual(row.get("grant"), "granted")
+AssertionError: None != 'granted'
+
+======================================================================
+FAIL: test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals (test_outcomes.OutcomeTests.test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals) (order=('newer', 'expired_high_revision', 'irrelevant_owner'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 19, in test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals
+    self.assertEqual(old["source"], ORACLE["unversioned_by_last_receipt"][order[-1]])
+AssertionError: 'select:tuesday' != 'select:friday'
+- select:tuesday
+?        ^^^^
++ select:friday
+?        ^^^
+
+
+======================================================================
+FAIL: test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals (test_outcomes.OutcomeTests.test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals) (order=('newer', 'irrelevant_owner', 'expired_high_revision'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 19, in test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals
+    self.assertEqual(old["source"], ORACLE["unversioned_by_last_receipt"][order[-1]])
+AssertionError: 'select:tuesday' != 'select:friday'
+- select:tuesday
+?        ^^^^
++ select:friday
+?        ^^^
+
+
+======================================================================
+FAIL: test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals (test_outcomes.OutcomeTests.test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals) (order=('expired_high_revision', 'newer', 'irrelevant_owner'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 19, in test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals
+    self.assertEqual(old["source"], ORACLE["unversioned_by_last_receipt"][order[-1]])
+AssertionError: 'select:tuesday' != 'select:friday'
+- select:tuesday
+?        ^^^^
++ select:friday
+?        ^^^
+
+
+======================================================================
+FAIL: test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals (test_outcomes.OutcomeTests.test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals) (order=('irrelevant_owner', 'newer', 'expired_high_revision'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 19, in test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals
+    self.assertEqual(old["source"], ORACLE["unversioned_by_last_receipt"][order[-1]])
+AssertionError: 'select:tuesday' != 'select:friday'
+- select:tuesday
+?        ^^^^
++ select:friday
+?        ^^^
+
+
+======================================================================
+FAIL: test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals (test_outcomes.OutcomeTests.test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_outcomes.py", line 23, in test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals
+    self.assertLess(versioned_errors, unversioned_errors)
+AssertionError: 0 not less than 0
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+FAILED (failures=57)

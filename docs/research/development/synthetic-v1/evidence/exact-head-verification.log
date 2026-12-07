@@ -1,0 +1,67 @@
+UTC: 2026-12-07T12:27:27.488242+00:00
+Head: cc287931594e1c33c1caa2d9cfd7ec064b6ea06c
+Python: 3.12.4 (main, Jun 25 2024, 18:57:13) [Clang 15.0.0 (clang-1500.3.9.4)]
+System: macOS-27.2-arm64-arm-64bit
+SQLite: 3.54.0
+Pillow: 12.1.1
+Font /System/Library/Fonts/Supplemental/Arial.ttf: 525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9
+Font /System/Library/Fonts/Supplemental/Arial Bold.ttf: d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0
+/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+$ ['git', 'archive', '--format=tar', 'cc287931594e1c33c1caa2d9cfd7ec064b6ea06c', 'docs/research/development/synthetic-v1']
+Cap: 60 seconds
+Exit: 0
+
+/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-exact-head-nvg5316g/docs/research/development/synthetic-v1
+$ ['shasum', '-a', '256', '-c', 'SHA256SUMS']
+Cap: 60 seconds
+Exit: 0
+
+PLAN.md: OK
+fixtures/inputs.json: OK
+fixtures/oracle.json: OK
+
+/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-exact-head-nvg5316g/docs/research/development/synthetic-v1
+$ ['python3', '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-v']
+Cap: 60 seconds
+Exit: 0
+test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions (test_accounting.AccountingTests.test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions) ... ok
+test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control (test_accounting.AccountingTests.test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control) ... ok
+test_stop_keeps_the_unfinished_cases_and_overrides_positive_endpoint_arithmetic (test_accounting.AccountingTests.test_stop_keeps_the_unfinished_cases_and_overrides_positive_endpoint_arithmetic) ... ok
+test_committed_receipt_and_effect_survive_discarded_acks_and_restart (test_m2.M2Tests.test_committed_receipt_and_effect_survive_discarded_acks_and_restart) ... ok
+test_unreachable_or_revoked_authority_does_not_start_or_change_target (test_m2.M2Tests.test_unreachable_or_revoked_authority_does_not_start_or_change_target) ... ok
+test_wrong_observer_and_altered_receipt_do_not_establish_authorized_completion (test_m2.M2Tests.test_wrong_observer_and_altered_receipt_do_not_establish_authorized_completion) ... ok
+test_advisory_requires_access_and_correct_attribution_does_not_fix_the_wrong_day (test_outcomes.OutcomeTests.test_advisory_requires_access_and_correct_attribution_does_not_fix_the_wrong_day) ... ok
+test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) ... ok
+test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) ... ok
+test_versioned_source_holds_do_not_start_or_write_under_a_current_grant (test_outcomes.OutcomeTests.test_versioned_source_holds_do_not_start_or_write_under_a_current_grant) ... ok
+test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals (test_outcomes.OutcomeTests.test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals) ... ok
+test_bad_or_missing_coverage_never_hides_the_new_governing_day (test_routing.RoutingBudgetTests.test_bad_or_missing_coverage_never_hides_the_new_governing_day) ... ok
+test_each_omitted_governing_route_can_hide_a_different_source_decision (test_routing.RoutingBudgetTests.test_each_omitted_governing_route_can_hide_a_different_source_decision) ... ok
+test_fixed_routes_keep_fidelity_under_each_proof_availability (test_routing.RoutingBudgetTests.test_fixed_routes_keep_fidelity_under_each_proof_availability) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.021s
+
+OK
+
+
+/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-exact-head-nvg5316g/docs/research/development/synthetic-v1
+$ ['python3', '-B', 'replay.py']
+Cap: 60 seconds
+Exit: 0
+
+Archived-head result, first and replay match SHA-256 34ebdcf7d2b7e8cb27ab266cba5cdc769cc7378bee6f605d24e2e26b8df0b0b6
+/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-exact-head-nvg5316g/docs/research/development/synthetic-v1
+$ ['python3', '-B', 'render.py', 'observed.json', 'observed.png']
+Cap: 60 seconds
+Exit: 0
+
+
+Archived-head figure, first and replay match SHA-256 0eec6d2f0b316d4c7eb184840ead9f85280a6304a399ef73dbbb2c44b7fd2780
+/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+$ ['git', 'diff', '--exit-code', 'cc68212672b6daa7d9d12aa8f1f775d2b7b62b54', 'cc287931594e1c33c1caa2d9cfd7ec064b6ea06c', '--', '.', ':(exclude)docs/research/development/synthetic-v1']
+Cap: 60 seconds
+Exit: 0
+
+
+Recorded PNG was visually inspected. The four displayed panels match the labeled source rows and retain the synthetic-only scope. Inspection is by the development author.

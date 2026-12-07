@@ -1,0 +1,13 @@
+UTC: 2026-12-07T12:23:01.884516+00:00
+Directory: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1
+argv: ["python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_accounting.py", "-v"]
+Timeout: 60 seconds
+Exit: 0
+test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions (test_accounting.AccountingTests.test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions) ... ok
+test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control (test_accounting.AccountingTests.test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control) ... ok
+test_stop_keeps_the_unfinished_cases_and_overrides_positive_endpoint_arithmetic (test_accounting.AccountingTests.test_stop_keeps_the_unfinished_cases_and_overrides_positive_endpoint_arithmetic) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK

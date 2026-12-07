@@ -1,0 +1,13 @@
+UTC: 2026-12-07T12:17:52.585102+00:00
+Directory: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1
+argv: ["python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_routing.py", "-v"]
+Timeout: 60 seconds
+Exit: 0
+test_bad_or_missing_coverage_never_hides_the_new_governing_day (test_routing.RoutingBudgetTests.test_bad_or_missing_coverage_never_hides_the_new_governing_day) ... ok
+test_every_omitted_governing_route_can_hide_a_distinguishable_source_truth (test_routing.RoutingBudgetTests.test_every_omitted_governing_route_can_hide_a_distinguishable_source_truth) ... ok
+test_fixed_routes_keep_fidelity_under_each_proof_availability (test_routing.RoutingBudgetTests.test_fixed_routes_keep_fidelity_under_each_proof_availability) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK

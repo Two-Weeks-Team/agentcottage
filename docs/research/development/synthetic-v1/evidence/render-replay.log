@@ -1,0 +1,5 @@
+UTC: 2026-12-07T12:26:27.465885+00:00
+Directory: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1
+argv: ["python3", "-B", "render.py", "evidence/replay.json", "evidence/synthetic-summary-replay.png"]
+Timeout: 60 seconds
+Exit: 0

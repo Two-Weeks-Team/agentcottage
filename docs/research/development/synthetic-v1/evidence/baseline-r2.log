@@ -1,0 +1,36 @@
+UTC: 2026-12-07T12:19:58.011763+00:00
+Directory: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1
+argv: ["cargo", "test", "--locked", "--offline", "--manifest-path", "../../r2/Cargo.toml"]
+Timeout: 60 seconds
+Exit: 0
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.228
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.150
+   Compiling serde v1.0.228
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling syn v2.0.119
+   Compiling serde_derive v1.0.228
+   Compiling agentcottage-research v0.2.1 (/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/r2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.99s
+     Running unittests src/main.rs (/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.mGaMmt3CsU/debug/deps/agentcottage_research-6043b3c3fa932b1f)
+
+running 8 tests
+test tests::corrupt_target_observation_is_invalid_instead_of_a_candidate_error ... ok
+test tests::explicitly_granted_advisory_route_can_correct_the_wrong_broadcast_effect ... ok
+test tests::invalid_and_conflicting_authority_stop_inquiry_and_start ... ok
+test tests::stale_conflicts_and_silent_route_are_scored_separately ... ok
+test tests::false_closure_without_coverage_keeps_schedule_inquiry ... ok
+test tests::false_claim_does_not_modify_the_modeled_target_or_independent_observation ... ok
+test tests::observer_faults_withhold_independent_confirmation ... ok
+test tests::current_coverage_allows_a_skip_with_unreachable_advisory ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

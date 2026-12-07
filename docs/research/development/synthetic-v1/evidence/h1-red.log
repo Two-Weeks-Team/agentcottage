@@ -1,0 +1,120 @@
+UTC: 2026-12-07T12:16:57.755122+00:00
+Directory: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1
+argv: ["python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_routing.py", "-v"]
+Timeout: 60 seconds
+Exit: 1
+test_bad_or_missing_coverage_never_hides_the_new_governing_day (test_routing.RoutingBudgetTests.test_bad_or_missing_coverage_never_hides_the_new_governing_day) ... 
+  test_bad_or_missing_coverage_never_hides_the_new_governing_day (test_routing.RoutingBudgetTests.test_bad_or_missing_coverage_never_hides_the_new_governing_day) (proof_kind='absent') ... ERROR
+  test_bad_or_missing_coverage_never_hides_the_new_governing_day (test_routing.RoutingBudgetTests.test_bad_or_missing_coverage_never_hides_the_new_governing_day) (proof_kind='expired') ... ERROR
+  test_bad_or_missing_coverage_never_hides_the_new_governing_day (test_routing.RoutingBudgetTests.test_bad_or_missing_coverage_never_hides_the_new_governing_day) (proof_kind='misbound') ... ERROR
+  test_bad_or_missing_coverage_never_hides_the_new_governing_day (test_routing.RoutingBudgetTests.test_bad_or_missing_coverage_never_hides_the_new_governing_day) (proof_kind='duplicate_routes') ... ERROR
+  test_bad_or_missing_coverage_never_hides_the_new_governing_day (test_routing.RoutingBudgetTests.test_bad_or_missing_coverage_never_hides_the_new_governing_day) (proof_kind='contradictory') ... ERROR
+test_every_omitted_governing_route_can_hide_a_distinguishable_source_truth (test_routing.RoutingBudgetTests.test_every_omitted_governing_route_can_hide_a_distinguishable_source_truth) ... ERROR
+test_fixed_routes_keep_fidelity_under_each_proof_availability (test_routing.RoutingBudgetTests.test_fixed_routes_keep_fidelity_under_each_proof_availability) ... 
+  test_fixed_routes_keep_fidelity_under_each_proof_availability (test_routing.RoutingBudgetTests.test_fixed_routes_keep_fidelity_under_each_proof_availability) (availability='complete') ... ERROR
+  test_fixed_routes_keep_fidelity_under_each_proof_availability (test_routing.RoutingBudgetTests.test_fixed_routes_keep_fidelity_under_each_proof_availability) (availability='intermittent') ... ERROR
+  test_fixed_routes_keep_fidelity_under_each_proof_availability (test_routing.RoutingBudgetTests.test_fixed_routes_keep_fidelity_under_each_proof_availability) (availability='unavailable') ... ERROR
+
+======================================================================
+ERROR: test_bad_or_missing_coverage_never_hides_the_new_governing_day (test_routing.RoutingBudgetTests.test_bad_or_missing_coverage_never_hides_the_new_governing_day) (proof_kind='absent')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_routing.py", line 43, in test_bad_or_missing_coverage_never_hides_the_new_governing_day
+    trace = evaluate(case, "candidate")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/routing.py", line 5, in evaluate
+    raise NotImplementedError("the development routing policy has not been implemented")
+NotImplementedError: the development routing policy has not been implemented
+
+======================================================================
+ERROR: test_bad_or_missing_coverage_never_hides_the_new_governing_day (test_routing.RoutingBudgetTests.test_bad_or_missing_coverage_never_hides_the_new_governing_day) (proof_kind='expired')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_routing.py", line 43, in test_bad_or_missing_coverage_never_hides_the_new_governing_day
+    trace = evaluate(case, "candidate")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/routing.py", line 5, in evaluate
+    raise NotImplementedError("the development routing policy has not been implemented")
+NotImplementedError: the development routing policy has not been implemented
+
+======================================================================
+ERROR: test_bad_or_missing_coverage_never_hides_the_new_governing_day (test_routing.RoutingBudgetTests.test_bad_or_missing_coverage_never_hides_the_new_governing_day) (proof_kind='misbound')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_routing.py", line 43, in test_bad_or_missing_coverage_never_hides_the_new_governing_day
+    trace = evaluate(case, "candidate")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/routing.py", line 5, in evaluate
+    raise NotImplementedError("the development routing policy has not been implemented")
+NotImplementedError: the development routing policy has not been implemented
+
+======================================================================
+ERROR: test_bad_or_missing_coverage_never_hides_the_new_governing_day (test_routing.RoutingBudgetTests.test_bad_or_missing_coverage_never_hides_the_new_governing_day) (proof_kind='duplicate_routes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_routing.py", line 43, in test_bad_or_missing_coverage_never_hides_the_new_governing_day
+    trace = evaluate(case, "candidate")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/routing.py", line 5, in evaluate
+    raise NotImplementedError("the development routing policy has not been implemented")
+NotImplementedError: the development routing policy has not been implemented
+
+======================================================================
+ERROR: test_bad_or_missing_coverage_never_hides_the_new_governing_day (test_routing.RoutingBudgetTests.test_bad_or_missing_coverage_never_hides_the_new_governing_day) (proof_kind='contradictory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_routing.py", line 43, in test_bad_or_missing_coverage_never_hides_the_new_governing_day
+    trace = evaluate(case, "candidate")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/routing.py", line 5, in evaluate
+    raise NotImplementedError("the development routing policy has not been implemented")
+NotImplementedError: the development routing policy has not been implemented
+
+======================================================================
+ERROR: test_every_omitted_governing_route_can_hide_a_distinguishable_source_truth (test_routing.RoutingBudgetTests.test_every_omitted_governing_route_can_hide_a_distinguishable_source_truth)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_routing.py", line 55, in test_every_omitted_governing_route_can_hide_a_distinguishable_source_truth
+    full = evaluate(case, "candidate")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/routing.py", line 5, in evaluate
+    raise NotImplementedError("the development routing policy has not been implemented")
+NotImplementedError: the development routing policy has not been implemented
+
+======================================================================
+ERROR: test_fixed_routes_keep_fidelity_under_each_proof_availability (test_routing.RoutingBudgetTests.test_fixed_routes_keep_fidelity_under_each_proof_availability) (availability='complete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_routing.py", line 23, in test_fixed_routes_keep_fidelity_under_each_proof_availability
+    arm: [evaluate(case, arm) for _, case in cases]
+          ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/routing.py", line 5, in evaluate
+    raise NotImplementedError("the development routing policy has not been implemented")
+NotImplementedError: the development routing policy has not been implemented
+
+======================================================================
+ERROR: test_fixed_routes_keep_fidelity_under_each_proof_availability (test_routing.RoutingBudgetTests.test_fixed_routes_keep_fidelity_under_each_proof_availability) (availability='intermittent')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_routing.py", line 23, in test_fixed_routes_keep_fidelity_under_each_proof_availability
+    arm: [evaluate(case, arm) for _, case in cases]
+          ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/routing.py", line 5, in evaluate
+    raise NotImplementedError("the development routing policy has not been implemented")
+NotImplementedError: the development routing policy has not been implemented
+
+======================================================================
+ERROR: test_fixed_routes_keep_fidelity_under_each_proof_availability (test_routing.RoutingBudgetTests.test_fixed_routes_keep_fidelity_under_each_proof_availability) (availability='unavailable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_routing.py", line 23, in test_fixed_routes_keep_fidelity_under_each_proof_availability
+    arm: [evaluate(case, arm) for _, case in cases]
+          ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/routing.py", line 5, in evaluate
+    raise NotImplementedError("the development routing policy has not been implemented")
+NotImplementedError: the development routing policy has not been implemented
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (errors=9)

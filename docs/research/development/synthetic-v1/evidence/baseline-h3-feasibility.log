@@ -1,0 +1,60 @@
+UTC: 2026-12-07T12:19:58.012740+00:00
+Directory: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1
+argv: ["cargo", "test", "--locked", "--offline", "--manifest-path", "../../h3-feasibility/Cargo.toml"]
+Timeout: 60 seconds
+Exit: 0
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling typenum v1.20.1
+   Compiling serde_core v1.0.228
+   Compiling libc v0.2.191
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.228
+   Compiling serde_json v1.0.150
+   Compiling const-oid v0.10.3
+   Compiling memchr v2.8.3
+   Compiling cfg-if v1.0.5
+   Compiling itoa v1.0.19
+   Compiling syn v2.0.119
+   Compiling hybrid-array v0.4.15
+   Compiling cpufeatures v0.3.1
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling serde_derive v1.0.228
+   Compiling agentcottage-h3-feasibility v0.1.0 (/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/h3-feasibility)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.93s
+     Running unittests src/lib.rs (/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.nT4efx2Hf9/debug/deps/agentcottage_h3_feasibility-6c273e7f603d6c95)
+
+running 11 tests
+test tests::enforces_blinded_evaluator_separation_and_the_frozen_observation_link ... ok
+test tests::frozen_allocation_is_reproducible_and_rejects_assignment_changes ... ok
+test tests::keeps_the_common_snapshot_out_of_the_current_context_arm ... ok
+test tests::keeps_cost_and_minutes_that_exceed_the_frozen_envelope ... ok
+test tests::past_deadlines_and_missing_verification_keep_cases_in_denominator ... ok
+test tests::rejects_duplicate_charge_allocation_across_episodes ... ok
+test tests::quarantines_fixture_data_bad_proofs_and_duplicate_active_minutes ... ok
+test tests::all_assigned_cases_remain_in_the_feasibility_denominator ... ok
+test tests::setup_is_counted_waiting_is_separate_and_complete_block_covariance_is_reported ... ok
+test tests::wholly_missing_observations_return_bounds_without_calibration_moments ... ok
+test tests::excludes_completion_at_or_after_a_required_stop_but_retains_recovery ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.nT4efx2Hf9/debug/deps/agentcottage_h3_feasibility-332ebaceb1aa8d1e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agentcottage_h3_feasibility
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

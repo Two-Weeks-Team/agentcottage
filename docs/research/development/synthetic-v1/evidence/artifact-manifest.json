@@ -1,0 +1,189 @@
+{
+  "schema": "agentcottage-synthetic-evidence-v1",
+  "scope": "development_only_synthetic_fixtures",
+  "fixture_freeze_head": "6bce467b0b95d60188b2ecfb3c331e67f2f985ad",
+  "model_exact_head": "cc287931594e1c33c1caa2d9cfd7ec064b6ea06c",
+  "baseline_exact_head": "cc68212672b6daa7d9d12aa8f1f775d2b7b62b54",
+  "commands": {
+    "test_and_build": [
+      "evidence/baseline-h3-feasibility.log",
+      "evidence/baseline-m2-rehearsal.log",
+      "evidence/baseline-r2.log",
+      "evidence/exact-head-verification.log",
+      "evidence/h1-green.log",
+      "evidence/h1-red-assertions.log",
+      "evidence/h1-red.log",
+      "evidence/h2-green.log",
+      "evidence/h2-red.log",
+      "evidence/h3-green.log",
+      "evidence/h3-red.log",
+      "evidence/m2-green.log",
+      "evidence/m2-red.log",
+      "evidence/refactor-all.log"
+    ],
+    "replay": "evidence/replay-log.json",
+    "render": [
+      "evidence/render-first.log",
+      "evidence/render-replay.log"
+    ]
+  },
+  "artifacts": {
+    "PLAN.md": {
+      "sha256": "81375deb3592aba8312dab446a54c77789dad2205fd09aeb0807e09a6c55ca22",
+      "bytes": 4618
+    },
+    "SHA256SUMS": {
+      "sha256": "4a7586435a2a6bfea1d1658f4ddb2761e7649c4b99f249ca152fdffa53b8ac12",
+      "bytes": 248
+    },
+    "evidence/baseline-h3-feasibility.log": {
+      "sha256": "f243cab59614bcc1214c5656bfad24366c1e996e0553cdc378735d32a1920eac",
+      "bytes": 2904
+    },
+    "evidence/baseline-m2-rehearsal.log": {
+      "sha256": "cffd498f6dbe512d5281e77874cbdc7fea327bf8d534702c8d66459f99207951",
+      "bytes": 4671
+    },
+    "evidence/baseline-r2.log": {
+      "sha256": "a851b3b07824f94ebc07b9c5d09b5dac7ccf18216f091b575b5aa25a81c4ac18",
+      "bytes": 1918
+    },
+    "evidence/exact-head-verification.log": {
+      "sha256": "2d1387739077ab79693aa3190c2557b845b1b4c85c82aefb7b17498a2d4391e5",
+      "bytes": 4874
+    },
+    "evidence/first.json": {
+      "sha256": "34ebdcf7d2b7e8cb27ab266cba5cdc769cc7378bee6f605d24e2e26b8df0b0b6",
+      "bytes": 264289
+    },
+    "evidence/h1-green.log": {
+      "sha256": "99a894a92c9f3e29a2d9e18405dab3c2607a32929a694f9c8879ec97800d0956",
+      "bytes": 905
+    },
+    "evidence/h1-red-assertions.log": {
+      "sha256": "2e09df03e9fd50bc5e319786c7d7f07de865dc8c4946604497b40bf1bdb9efae",
+      "bytes": 23886
+    },
+    "evidence/h1-red.log": {
+      "sha256": "b25d1607e15a342fe3821d06796a8eb29c945b7a8d22652ebd20cbaff94a04aa",
+      "bytes": 11327
+    },
+    "evidence/h2-green.log": {
+      "sha256": "863977d5a6832b8ffbfe658e36cdace3f66d4889af011f548ce880a18a88be9d",
+      "bytes": 1810
+    },
+    "evidence/h2-red.log": {
+      "sha256": "6870703196c8ab49c558324a00680bc7332ef14583294d84bcbd885d5d04d23c",
+      "bytes": 59960
+    },
+    "evidence/h3-green.log": {
+      "sha256": "88679e7c2f3ed0df81773708ef35fdac9ff9fee725914585e72ab6a3fc1506e5",
+      "bytes": 972
+    },
+    "evidence/h3-red.log": {
+      "sha256": "4e7c6775a87e413cbeccf43144b81472e7e3316ab463862ebfbc7531599f716c",
+      "bytes": 10109
+    },
+    "evidence/m2-green.log": {
+      "sha256": "35710636fc41bb5e6522cc6e35682bbdc78aa026196727dca7db882f31f1c1a5",
+      "bytes": 888
+    },
+    "evidence/m2-red.log": {
+      "sha256": "f6c3b1866251b718fc33f51dea768594e40e20f05bc87607562ca323415a3275",
+      "bytes": 7840
+    },
+    "evidence/refactor-all.log": {
+      "sha256": "6f19b52677608cca050901bb3c77a0dc22eaf1d0d1039c9a82ccdc2dc2d7df76",
+      "bytes": 2901
+    },
+    "evidence/render-first.log": {
+      "sha256": "02a6263fe60888f72be5d5cc1d425dd13e9ecdb064cca9af3ec0354695c2e5ce",
+      "bytes": 278
+    },
+    "evidence/render-replay.log": {
+      "sha256": "70242c9b75b65d4d6cb3b673ad7f26bafd18abe614acfdfba76b8ab780ada6d0",
+      "bytes": 286
+    },
+    "evidence/replay-log.json": {
+      "sha256": "8cc6c9d57128ac8c866cbf613c886215d9643908238a10c0219f7a9a1a9fcf2d",
+      "bytes": 943
+    },
+    "evidence/replay.json": {
+      "sha256": "34ebdcf7d2b7e8cb27ab266cba5cdc769cc7378bee6f605d24e2e26b8df0b0b6",
+      "bytes": 264289
+    },
+    "evidence/synthetic-summary-replay.png": {
+      "sha256": "0eec6d2f0b316d4c7eb184840ead9f85280a6304a399ef73dbbb2c44b7fd2780",
+      "bytes": 120786
+    },
+    "evidence/synthetic-summary.png": {
+      "sha256": "0eec6d2f0b316d4c7eb184840ead9f85280a6304a399ef73dbbb2c44b7fd2780",
+      "bytes": 120786
+    },
+    "fixtures/inputs.json": {
+      "sha256": "3bcf35fc63669229b15b8051fc1e4a57dfd5514033897b10da4d4bc207d534fc",
+      "bytes": 3523
+    },
+    "fixtures/oracle.json": {
+      "sha256": "b07da8c1282b8deb92679b3dd8de8f30520ac2272497d12dd483c18202bde25a",
+      "bytes": 3764
+    },
+    "render.py": {
+      "sha256": "03581f1a409edfcc66a1edf6ebaff2176034afad83496ed686ca2c208271e23e",
+      "bytes": 4868
+    },
+    "replay.py": {
+      "sha256": "3c9685f02cd78ae0cbcf2c77558660da5f8a5936d65926d671ad09b8c907f807",
+      "bytes": 5295
+    }
+  },
+  "figure": {
+    "asset": "evidence/synthetic-summary.png",
+    "run_id": "development/synthetic-v1/first",
+    "source": "evidence/first.json",
+    "renderer": "render.py",
+    "render_command_log": "evidence/render-first.log",
+    "capture_scope": "rendered_fixture_observations",
+    "sanitization": "none; all inputs generated from the development freeze",
+    "byte_identical_replay": "evidence/synthetic-summary-replay.png",
+    "verification": {
+      "scope": "project_internal_development_author",
+      "checked_utc": "2026-12-07T12:29:10.306413+00:00",
+      "evidence": "evidence/exact-head-verification.log",
+      "status": "visual_and_byte_checks_passed",
+      "independent_review": "open"
+    },
+    "claims": [
+      {
+        "claim_id": "SYNTHETIC-V1-H1",
+        "panel": "H1 dispatch and source fidelity",
+        "source_selectors": [
+          "/routing/budget"
+        ]
+      },
+      {
+        "claim_id": "SYNTHETIC-V1-H2",
+        "panel": "H2 decisions, confirmation, and grants",
+        "source_selectors": [
+          "/routing/source_errors",
+          "/routing/observation_errors",
+          "/routing/grants"
+        ]
+      },
+      {
+        "claim_id": "SYNTHETIC-V1-M2",
+        "panel": "M2 local SQLite and README fixtures",
+        "source_selectors": [
+          "/m2"
+        ]
+      },
+      {
+        "claim_id": "SYNTHETIC-V1-H3",
+        "panel": "H3 staffing arithmetic",
+        "source_selectors": [
+          "/h3"
+        ]
+      }
+    ]
+  }
+}

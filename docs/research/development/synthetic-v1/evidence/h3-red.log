@@ -1,0 +1,117 @@
+UTC: 2026-12-07T12:22:25.318914+00:00
+Directory: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1
+argv: ["python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_accounting.py", "-v"]
+Timeout: 60 seconds
+Exit: 1
+test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions (test_accounting.AccountingTests.test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions) ... 
+  test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions (test_accounting.AccountingTests.test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions) (scenario='favorable') ... FAIL
+  test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions (test_accounting.AccountingTests.test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions) (scenario='neutral') ... FAIL
+  test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions (test_accounting.AccountingTests.test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions) (scenario='adverse') ... FAIL
+  test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions (test_accounting.AccountingTests.test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions) (scenario='missing_data') ... FAIL
+  test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions (test_accounting.AccountingTests.test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions) (scenario='safety') ... FAIL
+  test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions (test_accounting.AccountingTests.test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions) (scenario='zero_baseline') ... FAIL
+test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control (test_accounting.AccountingTests.test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control) ... 
+  test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control (test_accounting.AccountingTests.test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control) (scenario='favorable') ... FAIL
+  test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control (test_accounting.AccountingTests.test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control) (scenario='missing_data') ... FAIL
+test_stop_keeps_the_unfinished_cases_and_overrides_positive_endpoint_arithmetic (test_accounting.AccountingTests.test_stop_keeps_the_unfinished_cases_and_overrides_positive_endpoint_arithmetic) ... FAIL
+
+======================================================================
+FAIL: test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions (test_accounting.AccountingTests.test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions) (scenario='favorable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_accounting.py", line 18, in test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions
+    self.assertEqual(result.get("decision"), expected["decision"])
+AssertionError: None != 'pass'
+
+======================================================================
+FAIL: test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions (test_accounting.AccountingTests.test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions) (scenario='neutral')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_accounting.py", line 18, in test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions
+    self.assertEqual(result.get("decision"), expected["decision"])
+AssertionError: None != 'fail'
+
+======================================================================
+FAIL: test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions (test_accounting.AccountingTests.test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions) (scenario='adverse')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_accounting.py", line 18, in test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions
+    self.assertEqual(result.get("decision"), expected["decision"])
+AssertionError: None != 'fail'
+
+======================================================================
+FAIL: test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions (test_accounting.AccountingTests.test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions) (scenario='missing_data')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_accounting.py", line 18, in test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions
+    self.assertEqual(result.get("decision"), expected["decision"])
+AssertionError: None != 'inconclusive'
+
+======================================================================
+FAIL: test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions (test_accounting.AccountingTests.test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions) (scenario='safety')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_accounting.py", line 18, in test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions
+    self.assertEqual(result.get("decision"), expected["decision"])
+AssertionError: None != 'safety_failure'
+
+======================================================================
+FAIL: test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions (test_accounting.AccountingTests.test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions) (scenario='zero_baseline')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_accounting.py", line 18, in test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions
+    self.assertEqual(result.get("decision"), expected["decision"])
+AssertionError: None != 'inconclusive'
+
+======================================================================
+FAIL: test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control (test_accounting.AccountingTests.test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control) (scenario='favorable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_accounting.py", line 28, in test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control
+    self.assertEqual([(row["control"], row["metric"]) for row in contrasts],
+AssertionError: Lists differ: [] != [('history_matched', 'minutes'), ('history[139 chars]ty')]
+
+Second list contains 6 additional elements.
+First extra element 0:
+('history_matched', 'minutes')
+
+- []
++ [('history_matched', 'minutes'),
++  ('history_matched', 'cost'),
++  ('history_matched', 'quality'),
++  ('current_context', 'minutes'),
++  ('current_context', 'cost'),
++  ('current_context', 'quality')]
+
+======================================================================
+FAIL: test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control (test_accounting.AccountingTests.test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control) (scenario='missing_data')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_accounting.py", line 28, in test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control
+    self.assertEqual([(row["control"], row["metric"]) for row in contrasts],
+AssertionError: Lists differ: [] != [('history_matched', 'minutes'), ('history[139 chars]ty')]
+
+Second list contains 6 additional elements.
+First extra element 0:
+('history_matched', 'minutes')
+
+- []
++ [('history_matched', 'minutes'),
++  ('history_matched', 'cost'),
++  ('history_matched', 'quality'),
++  ('current_context', 'minutes'),
++  ('current_context', 'cost'),
++  ('current_context', 'quality')]
+
+======================================================================
+FAIL: test_stop_keeps_the_unfinished_cases_and_overrides_positive_endpoint_arithmetic (test_accounting.AccountingTests.test_stop_keeps_the_unfinished_cases_and_overrides_positive_endpoint_arithmetic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_accounting.py", line 38, in test_stop_keeps_the_unfinished_cases_and_overrides_positive_endpoint_arithmetic
+    self.assertEqual(result.get("decision"), "safety_failure")
+AssertionError: None != 'safety_failure'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (failures=9)

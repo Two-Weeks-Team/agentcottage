@@ -1,0 +1,13 @@
+UTC: 2026-12-07T12:21:25.700795+00:00
+Directory: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1
+argv: ["python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_m2.py", "-v"]
+Timeout: 60 seconds
+Exit: 0
+test_committed_receipt_and_effect_survive_discarded_acks_and_restart (test_m2.M2Tests.test_committed_receipt_and_effect_survive_discarded_acks_and_restart) ... ok
+test_unreachable_or_revoked_authority_does_not_start_or_change_target (test_m2.M2Tests.test_unreachable_or_revoked_authority_does_not_start_or_change_target) ... ok
+test_wrong_observer_and_altered_receipt_do_not_establish_authorized_completion (test_m2.M2Tests.test_wrong_observer_and_altered_receipt_do_not_establish_authorized_completion) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.016s
+
+OK

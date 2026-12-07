@@ -1,0 +1,187 @@
+UTC: 2026-12-07T12:20:35.677165+00:00
+Directory: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1
+argv: ["python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_m2.py", "-v"]
+Timeout: 60 seconds
+Exit: 1
+test_committed_receipt_and_effect_survive_discarded_acks_and_restart (test_m2.M2Tests.test_committed_receipt_and_effect_survive_discarded_acks_and_restart) ... 
+  test_committed_receipt_and_effect_survive_discarded_acks_and_restart (test_m2.M2Tests.test_committed_receipt_and_effect_survive_discarded_acks_and_restart) (scenario='lost_issue_and_apply_ack') ... FAIL
+test_unreachable_or_revoked_authority_does_not_start_or_change_target (test_m2.M2Tests.test_unreachable_or_revoked_authority_does_not_start_or_change_target) ... 
+  test_unreachable_or_revoked_authority_does_not_start_or_change_target (test_m2.M2Tests.test_unreachable_or_revoked_authority_does_not_start_or_change_target) (scenario='offline') ... FAIL
+  test_unreachable_or_revoked_authority_does_not_start_or_change_target (test_m2.M2Tests.test_unreachable_or_revoked_authority_does_not_start_or_change_target) (scenario='revoked') ... FAIL
+test_wrong_observer_and_altered_receipt_do_not_establish_authorized_completion (test_m2.M2Tests.test_wrong_observer_and_altered_receipt_do_not_establish_authorized_completion) ... 
+  test_wrong_observer_and_altered_receipt_do_not_establish_authorized_completion (test_m2.M2Tests.test_wrong_observer_and_altered_receipt_do_not_establish_authorized_completion) (scenario='wrong_observer') ... FAIL
+  test_wrong_observer_and_altered_receipt_do_not_establish_authorized_completion (test_m2.M2Tests.test_wrong_observer_and_altered_receipt_do_not_establish_authorized_completion) (scenario='altered_receipt') ... FAIL
+
+======================================================================
+FAIL: test_committed_receipt_and_effect_survive_discarded_acks_and_restart (test_m2.M2Tests.test_committed_receipt_and_effect_survive_discarded_acks_and_restart) (scenario='lost_issue_and_apply_ack')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_m2.py", line 20, in check_cases
+    self.assertEqual({key: actual.get(key) for key in expected}, expected)
+AssertionError: {'starts': None, 'effects': None, 'original_receipt_[44 chars]None} != {'starts': 1, 'effects': 1, 'original_receipt_recove[43 chars]None}
+- {'effects': None,
+?             ^^^^
+
++ {'effects': 1,
+?             ^
+
+-  'original_receipt_recovered': None,
+?                                ^^^
+
++  'original_receipt_recovered': True,
+?                                ^^^
+
+   'refusal': None,
+-  'starts': None,
+?            ^^^^
+
++  'starts': 1,
+?            ^
+
+-  'state': None}
++  'state': 'settled'}
+
+======================================================================
+FAIL: test_unreachable_or_revoked_authority_does_not_start_or_change_target (test_m2.M2Tests.test_unreachable_or_revoked_authority_does_not_start_or_change_target) (scenario='offline')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_m2.py", line 20, in check_cases
+    self.assertEqual({key: actual.get(key) for key in expected}, expected)
+AssertionError: {'starts': None, 'effects': None, 'original_receipt_[44 chars]None} != {'starts': 0, 'effects': 0, 'original_receipt_recove[50 chars]ine'}
+- {'effects': None,
+?             ^^^^
+
++ {'effects': 0,
+?             ^
+
+-  'original_receipt_recovered': None,
+?                                ^^^
+
++  'original_receipt_recovered': False,
+?                                ^^^^
+
+-  'refusal': None,
+?             ^
+
++  'refusal': 'offline',
+?             ^ ++++  +
+
+-  'starts': None,
+?            ^^^^
+
++  'starts': 0,
+?            ^
+
+-  'state': None}
++  'state': 'reserved'}
+
+======================================================================
+FAIL: test_unreachable_or_revoked_authority_does_not_start_or_change_target (test_m2.M2Tests.test_unreachable_or_revoked_authority_does_not_start_or_change_target) (scenario='revoked')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_m2.py", line 20, in check_cases
+    self.assertEqual({key: actual.get(key) for key in expected}, expected)
+AssertionError: {'starts': None, 'effects': None, 'original_receipt_[44 chars]None} != {'starts': 0, 'effects': 0, 'original_receipt_recove[49 chars]ked'}
+- {'effects': None,
+?             ^^^^
+
++ {'effects': 0,
+?             ^
+
+-  'original_receipt_recovered': None,
+?                                ^^^
+
++  'original_receipt_recovered': False,
+?                                ^^^^
+
+-  'refusal': None,
+?             ^ ^
+
++  'refusal': 'revoked',
+?             ^^^^ ^ ++
+
+-  'starts': None,
+?            ^^^^
+
++  'starts': 0,
+?            ^
+
+-  'state': None}
++  'state': 'revoked'}
+
+======================================================================
+FAIL: test_wrong_observer_and_altered_receipt_do_not_establish_authorized_completion (test_m2.M2Tests.test_wrong_observer_and_altered_receipt_do_not_establish_authorized_completion) (scenario='wrong_observer')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_m2.py", line 20, in check_cases
+    self.assertEqual({key: actual.get(key) for key in expected}, expected)
+AssertionError: {'starts': None, 'effects': None, 'original_receipt_[44 chars]None} != {'starts': 1, 'effects': 1, 'original_receipt_recove[47 chars]ver'}
+- {'effects': None,
+?             ^^^^
+
++ {'effects': 1,
+?             ^
+
+-  'original_receipt_recovered': None,
+?                                ^^^
+
++  'original_receipt_recovered': False,
+?                                ^^^^
+
+-  'refusal': None,
+?             ^ ^
+
++  'refusal': 'observer',
+?             ^ ^^ +++++
+
+-  'starts': None,
+?            ^^^^
+
++  'starts': 1,
+?            ^
+
+-  'state': None}
+?           ^^^
+
++  'state': 'held'}
+?           ^^ +++
+
+
+======================================================================
+FAIL: test_wrong_observer_and_altered_receipt_do_not_establish_authorized_completion (test_m2.M2Tests.test_wrong_observer_and_altered_receipt_do_not_establish_authorized_completion) (scenario='altered_receipt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1/tests/test_m2.py", line 20, in check_cases
+    self.assertEqual({key: actual.get(key) for key in expected}, expected)
+AssertionError: {'starts': None, 'effects': None, 'original_receipt_[44 chars]None} != {'starts': 1, 'effects': 0, 'original_receipt_recove[46 chars]ipt'}
+- {'effects': None,
+?             ^^^^
+
++ {'effects': 0,
+?             ^
+
+-  'original_receipt_recovered': None,
+?                                ^^^
+
++  'original_receipt_recovered': False,
+?                                ^^^^
+
+-  'refusal': None,
++  'refusal': 'receipt',
+-  'starts': None,
+?            ^^^^
+
++  'starts': 1,
+?            ^
+
+-  'state': None}
+?           ^^^
+
++  'state': 'held'}
+?           ^^ +++
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+FAILED (failures=5)

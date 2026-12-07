@@ -1,0 +1,32 @@
+{
+  "utc": "2026-12-07T12:26:15.165273+00:00",
+  "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-v1",
+  "cap_seconds": 60,
+  "python": "3.12.4 (main, Jun 25 2024, 18:57:13) [Clang 15.0.0 (clang-1500.3.9.4)]",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "sqlite": "3.54.0",
+  "runs": [
+    {
+      "argv": [
+        "/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3",
+        "-B",
+        "replay.py"
+      ],
+      "stdout": "evidence/first.json",
+      "exit": 0,
+      "stderr": "",
+      "sha256": "34ebdcf7d2b7e8cb27ab266cba5cdc769cc7378bee6f605d24e2e26b8df0b0b6"
+    },
+    {
+      "argv": [
+        "/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3",
+        "-B",
+        "replay.py"
+      ],
+      "stdout": "evidence/replay.json",
+      "exit": 0,
+      "stderr": "",
+      "sha256": "34ebdcf7d2b7e8cb27ab266cba5cdc769cc7378bee6f605d24e2e26b8df0b0b6"
+    }
+  ]
+}
