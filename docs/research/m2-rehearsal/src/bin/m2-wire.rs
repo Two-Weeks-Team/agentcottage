@@ -268,6 +268,14 @@ fn execute(arguments: &[std::ffi::OsString]) -> Result<()> {
             )?;
             println!("{}", json!({"kind":"handoff_recorded"}));
         }
+        ("recover-handoff", [database, observed]) => {
+            let approval = verify(true)?;
+            let observed = wire::read_envelope(Path::new(observed))?;
+            let path = journal_path(&approval, JournalRole::Origin, Path::new(database), false)?;
+            let origin = Origin::open_read_only(&path)?;
+            let bytes = wire::recover_handoff(&origin, &approval, &observed)?;
+            io::stdout().lock().write_all(&bytes)?;
+        }
         _ => return Err("invalid M2 operation or inputs".into()),
     }
     Ok(())

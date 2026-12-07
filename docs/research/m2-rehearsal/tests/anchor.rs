@@ -135,7 +135,16 @@ fn check_signed_journal_pair(root: &Path, pin: &str, legacy: &Value) {
         &[&envelope],
         "differs from the signed role path",
     );
+    assert_wire_denied(
+        &root,
+        pin,
+        "recover-handoff",
+        &receiver,
+        &[&envelope],
+        "differs from the signed role path",
+    );
     assert!(!origin.exists());
+    assert!(!receiver.exists());
 
     let elsewhere = root.join("elsewhere");
     fs::create_dir(&elsewhere).unwrap();
