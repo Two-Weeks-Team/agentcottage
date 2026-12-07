@@ -63,6 +63,15 @@
       "head": "e3e9ca0265fd5727f9bdc1f80f130256c4f3dc22",
       "sha256": "0b08ba5eaf4ae6d83d3c3f36af9f7f22694ebaa7d1cbea35e57163b373a08ec5",
       "provenance": "PNG from the project-local development rendering."
+    },
+    {
+      "id": "h2-figure-independent-review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/signed-linked-capture/FIGURE-REVIEW-RESPONSE.json",
+      "head": "b24eb28b1ba934bd8d98e3354c35a7a286fb70b5",
+      "sha256": "56b0078a06694dea1587060777ded720c42cc020bacc505ce002b90fc579c4c4",
+      "provenance": "Existing project kickoff reviewer opened the pinned image and checked it against the scoped source and the new H2 manuscript paragraph."
     }
   ],
   "commands": [
@@ -102,7 +111,7 @@
     {
       "scope": "development_fixture_observation",
       "scope_label": "Signed two-arm H2 development fixture",
-      "status": "asset_recorded",
+      "status": "verified",
       "run_id": "Signed linked H1/H2 public two-arm fixture replay",
       "exact_head": "0eb02b4f425c8629ab2fc0259d5e2c2adb0c6044",
       "source_refs": [
@@ -117,7 +126,7 @@
         "h2-replay",
         "h2-figure-render"
       ],
-      "limits": "Fixture keys and development process records. Independent technical checks cover only this fixture. The render reproducibility and author visual inspection are recorded, with the separate visual review pending.",
+      "limits": "Fixture keys and development process records. Project-internal figure verification covers only this two-arm fixture and the matching H2 supplement paragraph.",
       "asset": {
         "kind": "rendered",
         "original_ref": "h2-figure-image",
@@ -129,12 +138,22 @@
       "entry_id": "h2-signed-audit-coverage",
       "claim_id": "H2-SIGNED-DEV-AUDIT-COVERAGE",
       "statement": "All 24 assignments retain exact source and execution-grant decisions. Effect judgments cover 23 assignments and leave one unresolved.",
-      "data_selector": "Sidecar /assigned, /source_correct, /execution_grant_correct, /effect_judgments and /effects_unresolved; left panel."
+      "data_selector": "Sidecar /assigned, /source_correct, /execution_grant_correct, /effect_judgments and /effects_unresolved; left panel.",
+      "verification": {
+        "reviewer_ref": "AgentCottage research kickoff session; request beb1986b-b746-4caf-84c6-3667305b949d",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T17:08:40Z",
+        "outcome": "passed",
+        "checks": "Opened the pinned PNG. Reconciled 24/24 source and grant judgments, 23/24 effect judgments and the unresolved row, day-80 attribution and unsupported day-81 claim, withheld confirmation, and the development scope of the new manuscript paragraph.",
+        "attestation_refs": [
+          "h2-figure-independent-review"
+        ]
+      }
     },
     {
       "scope": "development_fixture_observation",
       "scope_label": "Signed two-arm H2 development fixture",
-      "status": "asset_recorded",
+      "status": "verified",
       "run_id": "Signed linked H1/H2 public two-arm fixture replay",
       "exact_head": "0eb02b4f425c8629ab2fc0259d5e2c2adb0c6044",
       "source_refs": [
@@ -149,7 +168,7 @@
         "h2-replay",
         "h2-figure-render"
       ],
-      "limits": "Fixture keys and development process records. Independent technical checks cover only this fixture. The render reproducibility and author visual inspection are recorded, with the separate visual review pending.",
+      "limits": "Fixture keys and development process records. Project-internal figure verification covers only this two-arm fixture and the matching H2 supplement paragraph.",
       "asset": {
         "kind": "rendered",
         "original_ref": "h2-figure-image",
@@ -161,7 +180,17 @@
       "entry_id": "h2-signed-wrong-write",
       "claim_id": "H2-SIGNED-DEV-WRONG-WRITE",
       "statement": "Matching read-back attributed the actual day-80 write. The executor's day-81 claim remained unsupported and independent confirmation was withheld.",
-      "data_selector": "Sidecar /wrong_write; right panel."
+      "data_selector": "Sidecar /wrong_write; right panel.",
+      "verification": {
+        "reviewer_ref": "AgentCottage research kickoff session; request beb1986b-b746-4caf-84c6-3667305b949d",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T17:08:40Z",
+        "outcome": "passed",
+        "checks": "Opened the pinned PNG. Reconciled 24/24 source and grant judgments, 23/24 effect judgments and the unresolved row, day-80 attribution and unsupported day-81 claim, withheld confirmation, and the development scope of the new manuscript paragraph.",
+        "attestation_refs": [
+          "h2-figure-independent-review"
+        ]
+      }
     }
   ]
 }
