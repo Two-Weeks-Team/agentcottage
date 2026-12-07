@@ -1,4 +1,4 @@
-4ffc7aa4cfcb6450916dc73d336ee17cf2f073b2b1bab239674b7834f63b4615  docs/research/2026-12-08-EXPERIMENT-READINESS.md
+5d0507435c0463a69f55897695c2eb06b2205723fe1eb24af1c703bff3de6fc9  docs/research/2026-12-08-EXPERIMENT-READINESS.md
 ad622e4f7631a83e64215eeb3e1430a5b7006582119172e6a5e14b7036925cbd  docs/research/GOAL.md
 603ad6d007de64b1a8db3fbfc8c86771f73e3b9539e3adf125754c3b2651891d  docs/research/PROTOCOL.md
 4ab9110aa77563606f50837b2d1a33696c19e2844e026e3e86b3a3cf40d9220d  docs/research/RESULTS.md
@@ -13,3 +13,5 @@ dfb3347541acca576a7dbb1a8c68c1c79c05bb64286c8f52fbb29bf8d5706046  docs/research/
 03c0e2831e2be518c45422d9937cb42211aee547bafe6b2c3d4e9da010266f72  docs/research/development/m2-release-preflight/BINARIES.sha256
 1fd73efe4d817a1991705f3bf278ff954cfac50273dfd86f14f0796a129177d1  docs/research/development/h3-blinded-review/README.md
 ae4f914fa9b353348209526d8bbe230c82f2ca3855547c4d8332792dd51107d8  output/pdf/AgentCottage-Manuscript-v1.1.pdf
+fd24d962addb67ce741449fa1cef320170060bb5374312c9259ea6615a92fe6a  docs/research/M2-RUN-ANCHOR.md
+24f2ccc4c2db6b1b22ac0cb987c8d01eee0ef4d2f7a8a8f20625df1db1b9003b  docs/research/M2-PREFLIGHT.md
