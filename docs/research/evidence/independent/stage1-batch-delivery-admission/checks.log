@@ -1,0 +1,7 @@
+$ timeout 35 python3 -B docs/research/evidence/independent/stage1-batch-delivery-admission/verify_admission.py <admission> <delivery> <batch> <exact-candidate> <first>
+exit=0
+$ timeout 35 python3 -B docs/research/evidence/independent/stage1-batch-delivery-admission/verify_admission.py <admission> <delivery> <batch> <exact-candidate> <repeat>
+exit=0
+$ diff -qr <first> <repeat>
+exit=0
+856b60830d19f35f12a12530aa1ace163a53cefbf97d85d29cebc3219a652847  /tmp/agentcottage-delivery-admission-review.6pOsBN/independent-first/summary.json
