@@ -23,11 +23,37 @@ const START_SECONDS: u64 = 30;
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
-#[derive(Clone, Deserialize, Serialize)]
+#[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Envelope {
     pub payload: String,
     pub signature: String,
+}
+
+#[derive(Debug, thiserror::Error)]
+#[error("start denied by revocation")]
+pub struct RevokedStart(Envelope);
+
+impl RevokedStart {
+    pub fn envelope(&self) -> &Envelope {
+        &self.0
+    }
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct RevocationDenial {
+    kind: RevocationKind,
+    prepared_digest: [u8; 32],
+    pub requested_epoch: u32,
+    pub current_epoch: i64,
+    pub denied_at: u64,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum RevocationKind {
+    StartDeniedByRevocation,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -115,7 +141,7 @@ pub(crate) fn sign(payload: &str, key: &Path) -> Result<Envelope> {
     })
 }
 
-fn open_receipt(anchor: &VerifiedAnchor, envelope: &Envelope, kind: Kind) -> Result<Receipt> {
+fn verify_signature(anchor: &VerifiedAnchor, envelope: &Envelope, role: &str) -> Result<()> {
     if envelope.payload.len() > 8_192 || envelope.signature.len() > 4_096 {
         return Err(PilotError::Denied.into());
     }
@@ -126,13 +152,18 @@ fn open_receipt(anchor: &VerifiedAnchor, envelope: &Envelope, kind: Kind) -> Res
     fs::write(&signature, &envelope.signature)?;
     if !anchor::signature_valid(
         NAMESPACE,
-        kind.signer(),
+        role,
         &signers,
         &signature,
         envelope.payload.as_bytes(),
     )? {
         return Err(PilotError::Denied.into());
     }
+    Ok(())
+}
+
+fn open_receipt(anchor: &VerifiedAnchor, envelope: &Envelope, kind: Kind) -> Result<Receipt> {
+    verify_signature(anchor, envelope, kind.signer())?;
     let receipt: Receipt = serde_json::from_str(&envelope.payload)?;
     let run = Run::Wired(anchor, &receipt.nonce);
     if receipt.kind != kind
@@ -334,6 +365,37 @@ pub fn issue(
 ) -> Result<Vec<u8>> {
     let origin = origin.ok_or(PilotError::Offline)?;
     let receipt = open_receipt(anchor, prepared, Kind::Prepared)?;
+    let run = Run::Wired(anchor, &receipt.nonce);
+    let prepared_digest = source_digest(prepared);
+    let transaction = origin
+        .0
+        .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+    run.ensure_active()?;
+    let current_epoch: i64 = transaction
+        .query_row(
+            "SELECT a.epoch FROM authority AS a JOIN authority_wire AS w USING (id)
+             WHERE a.id = ?1 AND a.fingerprint = ?2 AND w.prepared_digest = ?3",
+            params![
+                anchor.intent.id,
+                &run.fingerprint()[..],
+                &prepared_digest[..]
+            ],
+            |row| row.get(0),
+        )
+        .optional()?
+        .ok_or(PilotError::Denied)?;
+    if current_epoch > i64::from(anchor.intent.epoch) {
+        let denial = RevocationDenial {
+            kind: RevocationKind::StartDeniedByRevocation,
+            prepared_digest,
+            requested_epoch: anchor.intent.epoch,
+            current_epoch,
+            denied_at: now()?,
+        };
+        let envelope = sign(&serde_json::to_string(&denial)?, owner_key)?;
+        verify_revocation_denial(anchor, prepared, &envelope)?;
+        return Err(RevokedStart(envelope).into());
+    }
     let issued_at = now()?;
     let deadline = anchor
         .expires_at
@@ -346,18 +408,15 @@ pub fn issue(
     )?;
     let mut envelope_bytes = serde_json::to_vec(&start)?;
     envelope_bytes.push(b'\n');
-    let transaction = origin
-        .0
-        .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
     check_fresh(deadline)?;
-    crate::request_start_on(&transaction, Run::Wired(anchor, &receipt.nonce))?;
+    crate::request_start_on(&transaction, run)?;
     require_change(transaction.execute(
         "UPDATE authority_wire SET start_digest = ?1
          WHERE id = ?2 AND prepared_digest = ?3 AND start_digest IS NULL",
         params![
             &source_digest(&start)[..],
             anchor.intent.id,
-            &source_digest(prepared)[..]
+            &prepared_digest[..]
         ],
     )?)?;
     transaction.execute(
@@ -371,6 +430,27 @@ pub fn issue(
     check_fresh(deadline)?;
     transaction.commit()?;
     Ok(envelope_bytes)
+}
+
+/// Verify the owner's refusal of this exact preparation against its original lease.
+pub fn verify_revocation_denial(
+    anchor: &VerifiedAnchor,
+    prepared: &Envelope,
+    envelope: &Envelope,
+) -> Result<RevocationDenial> {
+    let preparation = open_receipt(anchor, prepared, Kind::Prepared)?;
+    verify_signature(anchor, envelope, "owner")?;
+    let denial: RevocationDenial = serde_json::from_str(&envelope.payload)?;
+    if denial.prepared_digest != source_digest(prepared)
+        || denial.requested_epoch != anchor.intent.epoch
+        || denial.current_epoch <= i64::from(denial.requested_epoch)
+        || denial.denied_at < preparation.issued_at
+        || denial.denied_at > now()?
+        || denial.denied_at >= anchor.expires_at
+    {
+        return Err(PilotError::Denied.into());
+    }
+    Ok(denial)
 }
 
 /// Return the original signed bytes. Recovery neither mints a start nor extends its lease.
