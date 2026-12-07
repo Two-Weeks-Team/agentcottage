@@ -1,0 +1,7 @@
+# Private reviewer package at the current evidence cutoff
+
+Prepare a local, reproducible review package from exact Git objects. Include the two versioned manuscripts, approved first-result summaries, anchored methods, reviewed working addenda, current admission records and the schema-based claim-to-figure evidence checked by the figure inventory. Add selected development reports and reproduction recipes for the open Stage 1, M2 and H3 gates. Keep each file at its original commit and path in the archive. The guide and catalogue identify the scope and cite the report that already owns each interpretation.
+
+Freeze the source inventory in `selection.json` and in the previously audited figure manifest set. Read only the explicitly selected files, exact schema-based manifests and their already approved repository sources. Keep protected references as opaque labels in those original manifests. Open no protected original. Development archives that appear on the approved shareable list are copied as exact Git blobs without inspecting their contents. The package stays local and inherits the existing access scope. It creates no external review, field observation or new authorization.
+
+Build two clean archives with stable ordering and normalized archive metadata. Compare the compressed bytes, then check an extracted copy with the complete file manifest and catalogue. Preserve the manifest, archive digest and exact commands. The package is an interim artifact inventory. All original execution, safety, custody and external review requirements govern completion.
