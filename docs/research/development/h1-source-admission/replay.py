@@ -177,6 +177,21 @@ def main():
     assert complete["source"]["checked_policy_replies"] == 94
     assert complete["coverage"]["confirmed_attempts"] == 96
 
+    changed_execution = copy.deepcopy(base)
+    held = next(row for row in changed_execution["runs"]["cells"][0]["outcomes"]
+                if row["arm"] == "candidate" and row["root"] == "public-held-0")
+    held.update(started=True, written={"target": "fixture-target", "day": 80})
+    resign_cost(changed_execution)
+    ignored_execution = invoke("changed-execution-claim", source_bundle(changed_execution, records), 1)
+    assert ignored_execution["report"] == complete["report"]
+    assert ignored_execution["execution_safety"] == "unverified"
+    for counts in ignored_execution["report"]["cells"][0]["arms"].values():
+        assert not {"unauthorized_starts", "unauthorized_effects", "starts_on_source_hold",
+                    "writes_on_source_hold"} & counts.keys()
+    assert (dest / "complete/source.json").read_bytes() == (dest / "changed-execution-claim/source.json").read_bytes()
+    assert (dest / "complete/observations.json").read_bytes() == (
+        dest / "changed-execution-claim/observations.json").read_bytes()
+
     def withheld(label, supplied, source_records_doc, kind):
         result = invoke(label, source_bundle(supplied, source_records_doc), 1)
         assert result["report"] is None

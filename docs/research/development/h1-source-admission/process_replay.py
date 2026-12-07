@@ -130,10 +130,19 @@ def main():
     rejected = admit("altered-child-input", changed)
     assert rejected["report"] is None and rejected["coverage"]["confirmed_attempts"] == 96
     assert [row["kind"] for row in rejected["source"]["issues"]] == ["child_input_mismatch"]
+    untrusted = copy.deepcopy(records)
+    process_record = next(row for row in untrusted if row["run"] == recorded[0]["run"])
+    startup = json.loads(process_record["startup_json"])
+    startup["trust_json"] = "{}"
+    process_record["startup_json"] = encode(startup).decode() + "\n"
+    malformed = admit("malformed-child-trust", untrusted)
+    assert malformed["report"] is None and malformed["coverage"]["confirmed_attempts"] == 96
+    assert [row["kind"] for row in malformed["source"]["issues"]] == ["startup_mismatch"]
     (dest / "summary.json").write_bytes(encode({
         "scope": "two captured disposable Rust subprocesses and 46 generated companion transcripts",
         "processes": recorded, "admitted_processes": report["source"]["accepted_processes"],
         "attempts": report["coverage"]["confirmed_attempts"], "altered_child_input_score": False,
+        "malformed_child_trust_score": False,
     }) + b"\n")
 
 
