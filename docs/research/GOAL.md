@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.22 · 2026-12-08
+Execution record v1.23 · 2026-12-08
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
@@ -150,6 +150,33 @@ reconciles six-component replicate histograms over the full
 marginals and distinct joint rates of 91% and 46%. Short and absent
 simulation cells remain assigned. The real pilot still supplies
 the distributions for validation and enrollment decisions.
+
+## Private draft submissions
+
+GitHub reported four open drafts on December 8. The base and head
+identities came from `gh pr view --json baseRefOid,headRefOid,isDraft,state,statusCheckRollup`.
+Each head was matched to the local commit and its exact-archive manifest.
+The repository reports zero registered Actions workflows. The checks
+below refer to the locked local replays and project-internal review.
+The remote `main` remained at kickoff `1460755873575c1ef73734065f27cad6402078ad`.
+
+| Draft | Base → head | Recorded evidence and review |
+| --- | --- | --- |
+| [#20 H3 joint simulation power](https://github.com/Two-Weeks-Team/agentcottage/pull/20) | `a59ee2ba4e16e6c61deedcf49c5a5503d335c221` → `f5e74db6b3038fa35f385e110372c04b4fc3953e` | 17 manifest entries and independent exact-head replay at `0578bc5`. The real pilot and simulator calibration remain open. |
+| [#19 M2 origin CLI](https://github.com/Two-Weeks-Team/agentcottage/pull/19) | `f5e74db6b3038fa35f385e110372c04b4fc3953e` → `6a5ca33b02d02b231d2c3745c1d190cc08154b80` | Six manifest entries and independent exact-head CLI and build review at `072ecd5`. Paired execution and signed enrollment remain open. |
+| [#18 H1 preload and proof cost](https://github.com/Two-Weeks-Team/agentcottage/pull/18) | `6a5ca33b02d02b231d2c3745c1d190cc08154b80` → `6426f0f4aab3221ae06f5ac5fad135effca097d5` | 13 manifest entries and independent exact-head review at `27acad3`. Independent reconciliation to actual proof capture remains required before a sealed comparison. |
+| [#17 H2 audit completeness](https://github.com/Two-Weeks-Team/agentcottage/pull/17) | `6426f0f4aab3221ae06f5ac5fad135effca097d5` → `ec52ec07be26e1ec5d2d00e9afc20639007f693c` | 19 manifest entries and coordinator and independent exact-head reviews of `0239025f`. The documentation delta preserves the Rust tree and first evidence. A fresh archive of the published head passed 61 tests, format, strict Clippy and exact replay. |
+
+The H2 capture review at
+`7313ae8:docs/research/evidence/independent/h2-unresolved-audit/README.md`
+also reconciles audit attempt references against raw local process
+receipts. A rehashed wrong attempt reference passed intake while its
+capture reconciliation failed. A fresh comparison must resolve the
+attempt reference using the independently authenticated capture.
+
+These are development and methods drafts. Further merges require
+separate authorization. Sealed comparison, paired execution and real
+staffed-work measurement continue to use the acceptance conditions below.
 
 ## Execution order
 
