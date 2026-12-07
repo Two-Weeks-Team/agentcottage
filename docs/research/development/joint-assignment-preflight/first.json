@@ -1,0 +1,36 @@
+{
+  "archive_sha256": {
+    "h1": "ace2cdca1683f6e1d231a7415ecd02566b90a8329b71b3250126ff242ef97d1b",
+    "h2": "84836d363c6bbecc9a8e36425e734f7bd556a812471aa27e77ca8a15f305b377",
+    "linked": "c355810c154937ca3d3865d2da793147b59c35a0f3491ec7312c44138d4da486"
+  },
+  "linked_control": {
+    "broker_cell_sha256": "21ab564e7c7aebf7027966e9ee5df67a6a75b89da560cc8b82f9b8db4be89b77",
+    "distinct_linked_assignments": 24,
+    "observations_sha256": "aa1a7f02d977c553c29428d94e9dec2a1875608d9bfdc5ecd0df27bdd2c42d8c",
+    "plan_sha256": "c2687c5cbbdf89f7f175c2ffff221e796530cc3baa00a86e3ff648ec3c199d32",
+    "unresolved_effect_runs": [
+      "linked-schedule_broadcast-fixed-ordinary-1"
+    ]
+  },
+  "scope": "previously disclosed development archive provenance audit",
+  "separated_control": {
+    "common_run_ids": [],
+    "h1_assignments": 48,
+    "h1_plan_sha256": "adc67dda941214815a709d255b5edbaa8b424d5d4e883a766f007f8e58d90339",
+    "h2_assignments": 192,
+    "h2_plan_sha256": "b8bc35cde77b7675e3ebd15f40c9208b378742ca6909beb25f0658a68adfd9f3",
+    "reason": "separate_plan_commitments_disjoint_runs_and_no_shared_assignment",
+    "shared_arm_labels": [
+      "candidate",
+      "frozen_r21",
+      "independent_comparator",
+      "schedule_broadcast"
+    ],
+    "shared_condition_labels": [
+      "relay-0000-erased-1-complete"
+    ],
+    "verdict": "withheld",
+    "weak_arm_source_grant_pairs": 64
+  }
+}
