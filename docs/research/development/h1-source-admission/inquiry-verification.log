@@ -1,0 +1,86 @@
+Clean Git archive 5e9abb3ecd17f0515936b5aa1c269028e2fa6101
+
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+cryptography 48.0.0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml
+test result: ok. 73 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.11s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.92s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo build --offline --locked --manifest-path docs/research/r2/Cargo.toml
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h1-source-admission/replay.py /tmp/agentcottage-h1-source.4lWrsu/inquiry-clean-target/debug/agentcottage-research /tmp/agentcottage-h1-source.4lWrsu/inquiry-source-first docs/research/development/h1-transport-coverage/dispatch-first.tar.gz
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h1-source-admission/process_replay.py /tmp/agentcottage-h1-source.4lWrsu/inquiry-clean-target/debug/agentcottage-research /tmp/agentcottage-h1-source.4lWrsu/inquiry-actual-first docs/research/development/h1-transport-coverage/dispatch-first.tar.gz
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h1-source-admission/replay.py /tmp/agentcottage-h1-source.4lWrsu/inquiry-clean-target/debug/agentcottage-research /tmp/agentcottage-h1-source.4lWrsu/inquiry-source-replay docs/research/development/h1-transport-coverage/dispatch-first.tar.gz
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h1-source-admission/process_replay.py /tmp/agentcottage-h1-source.4lWrsu/inquiry-clean-target/debug/agentcottage-research /tmp/agentcottage-h1-source.4lWrsu/inquiry-actual-replay docs/research/development/h1-transport-coverage/dispatch-first.tar.gz
+exit=0
+
+$ diff -qr /tmp/agentcottage-h1-source.4lWrsu/inquiry-source-first /tmp/agentcottage-h1-source.4lWrsu/inquiry-source-replay
+exit=0
+
+$ diff -qr /tmp/agentcottage-h1-source.4lWrsu/inquiry-actual-first /tmp/agentcottage-h1-source.4lWrsu/inquiry-actual-replay
+exit=0
+
+$ timeout 50 python3 -B docs/research/development/h1-transport-coverage/dispatch_replay.py /tmp/agentcottage-h1-source.4lWrsu/inquiry-clean-target/debug/agentcottage-research /tmp/agentcottage-h1-source.4lWrsu/inquiry-covered
+exit=0
+
+$ diff -qr /tmp/agentcottage-h1-transport.inQXZ4/dispatch-reference /tmp/agentcottage-h1-source.4lWrsu/inquiry-covered
+exit=0
+
+$ timeout 60 python3 -B docs/research/development/h2-confirmation-isolation/probe.py /tmp/agentcottage-h1-source.4lWrsu/inquiry-clean-target/debug/agentcottage-research /tmp/agentcottage-h1-source.4lWrsu/inquiry-h2
+exit=0
+
+$ diff -qr /tmp/agentcottage-h1-costs.BWyABh/legacy-h2/isolation /tmp/agentcottage-h1-source.4lWrsu/inquiry-h2
+exit=0
+
+$ timeout 60 /tmp/agentcottage-h1-source.4lWrsu/inquiry-clean-target/debug/agentcottage-research score-h1-crossed-development /tmp/agentcottage-h1-costs.BWyABh/legacy-h1/plan.json 1f6a146c7501f3b7c838f20966ae4de73213bc139889d753bdbb7bf7ba554664 /tmp/agentcottage-h1-costs.BWyABh/legacy-h1/oracle.json 90973077d449e9e26dcb2876a3104fbcee849afe451d421313ebbe4c038a2126 /tmp/agentcottage-h1-costs.BWyABh/legacy-h1/runs.json f628ac89071b86de1f67c4ebde12bb8e4eda8040b6b0a58e5d9b3729b1056710
+exit=1 (expected 1)
+
+$ cmp /tmp/agentcottage-h1-costs.BWyABh/legacy-h1/score.json /tmp/agentcottage-h1-source.4lWrsu/inquiry-legacy-h1.json
+exit=0
+
+Independent reply variants from 17a257ce908978c03114357f5efc06d351ffd49d
+Adjusted only the comparison of the matching baselines to the inquiry-only report scope and omitted execution fields.
+$ timeout 35 python3 -B peer-inquiry.py inquiry-clean-target/debug/agentcottage-research inquiry-source-first peer-inquiry-result
+exit=0
+6ee8773e4e0c0dab3a40abba41787efd3fc9ea1af44604100456595453bc620a  docs/research/development/h1-source-admission/inquiry-peer-summary.json
