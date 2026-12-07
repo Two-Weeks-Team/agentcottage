@@ -1,0 +1,166 @@
+{
+  "aligned_four_arm_profiles": 0,
+  "archive_sha256": {
+    "ascii": "4bf78f3c5d32f0f0e1d935d4fc83c11eb7d84fab6a95b77d1ce254d660830831",
+    "crossed": "2640a33f6965cd879e978f50cdd6d63aa4e40685e38c1c7a832c63aabb608ce3",
+    "unicode": "908651b3cb0754c93a51b9b44b55801ca98eab51b03ee4113ef05e6716284cba"
+  },
+  "crossed_three_arm": {
+    "oracle_sha256": "90973077d449e9e26dcb2876a3104fbcee849afe451d421313ebbe4c038a2126",
+    "plan_sha256": "1f6a146c7501f3b7c838f20966ae4de73213bc139889d753bdbb7bf7ba554664",
+    "primary_inconclusive": 99,
+    "profiles": 144,
+    "registry_states": {
+      "complete": {
+        "primary": 33,
+        "primary_contact_source_threshold_only": 33,
+        "profiles": 48
+      },
+      "intermittent": {
+        "primary": 33,
+        "primary_contact_source_threshold_only": 33,
+        "profiles": 48
+      },
+      "unavailable": {
+        "primary": 33,
+        "primary_contact_source_threshold_only": 33,
+        "profiles": 48
+      }
+    },
+    "remaining_inconclusive": 45
+  },
+  "scope": "public development evidence coverage audit",
+  "signed_phase_controls": {
+    "ascii": {
+      "matching-registry": {
+        "archived_cell_disposition": "passed",
+        "assigned_key": {
+          "erased_witness": 1,
+          "mask": 0,
+          "registry": "complete"
+        },
+        "confirmed_fixture_attempts": 94,
+        "crossed_oracle_matches": false,
+        "crossed_plan_matches": false,
+        "observed_registry_root": "public-closure-0",
+        "observed_registry_state": "matching_current_claim_one_root",
+        "oracle_sha256": "7d16e176999253c59d0f9f80616d6b8080c5ceff91c3b0ef95104413b06fb35f",
+        "other_closure_roots_without_registry_observation": [
+          "public-closure-1",
+          "public-closure-2",
+          "public-closure-3"
+        ],
+        "plan_sha256": "adc67dda941214815a709d255b5edbaa8b424d5d4e883a766f007f8e58d90339",
+        "qualified_complete_profile": false
+      },
+      "stale-registry": {
+        "archived_cell_disposition": "passed",
+        "assigned_key": {
+          "erased_witness": 1,
+          "mask": 0,
+          "registry": "complete"
+        },
+        "confirmed_fixture_attempts": 97,
+        "crossed_oracle_matches": false,
+        "crossed_plan_matches": false,
+        "observed_registry_root": "public-closure-0",
+        "observed_registry_state": "stale_claim_at_reached_registry",
+        "oracle_sha256": "7d16e176999253c59d0f9f80616d6b8080c5ceff91c3b0ef95104413b06fb35f",
+        "other_closure_roots_without_registry_observation": [
+          "public-closure-1",
+          "public-closure-2",
+          "public-closure-3"
+        ],
+        "plan_sha256": "adc67dda941214815a709d255b5edbaa8b424d5d4e883a766f007f8e58d90339",
+        "qualified_complete_profile": false
+      },
+      "unrecorded-registry": {
+        "archived_cell_disposition": "inconclusive",
+        "assigned_key": {
+          "erased_witness": 1,
+          "mask": 0,
+          "registry": "complete"
+        },
+        "confirmed_fixture_attempts": 94,
+        "crossed_oracle_matches": false,
+        "crossed_plan_matches": false,
+        "observed_registry_root": "public-closure-0",
+        "observed_registry_state": "unresolved_registry_delivery",
+        "oracle_sha256": "7d16e176999253c59d0f9f80616d6b8080c5ceff91c3b0ef95104413b06fb35f",
+        "other_closure_roots_without_registry_observation": [
+          "public-closure-1",
+          "public-closure-2",
+          "public-closure-3"
+        ],
+        "plan_sha256": "adc67dda941214815a709d255b5edbaa8b424d5d4e883a766f007f8e58d90339",
+        "qualified_complete_profile": false
+      }
+    },
+    "unicode": {
+      "matching-registry": {
+        "archived_cell_disposition": "passed",
+        "assigned_key": {
+          "erased_witness": 1,
+          "mask": 0,
+          "registry": "complete"
+        },
+        "confirmed_fixture_attempts": 94,
+        "crossed_oracle_matches": false,
+        "crossed_plan_matches": false,
+        "observed_registry_root": "public-closure-0",
+        "observed_registry_state": "matching_current_claim_one_root",
+        "oracle_sha256": "2f7fb9a2ec4a8a358592ecc0c912fce7196f28b35e793598a947cbd90c4a7ee9",
+        "other_closure_roots_without_registry_observation": [
+          "public-closure-1",
+          "public-closure-2",
+          "public-closure-3"
+        ],
+        "plan_sha256": "adc67dda941214815a709d255b5edbaa8b424d5d4e883a766f007f8e58d90339",
+        "qualified_complete_profile": false
+      },
+      "stale-registry": {
+        "archived_cell_disposition": "passed",
+        "assigned_key": {
+          "erased_witness": 1,
+          "mask": 0,
+          "registry": "complete"
+        },
+        "confirmed_fixture_attempts": 97,
+        "crossed_oracle_matches": false,
+        "crossed_plan_matches": false,
+        "observed_registry_root": "public-closure-0",
+        "observed_registry_state": "stale_claim_at_reached_registry",
+        "oracle_sha256": "2f7fb9a2ec4a8a358592ecc0c912fce7196f28b35e793598a947cbd90c4a7ee9",
+        "other_closure_roots_without_registry_observation": [
+          "public-closure-1",
+          "public-closure-2",
+          "public-closure-3"
+        ],
+        "plan_sha256": "adc67dda941214815a709d255b5edbaa8b424d5d4e883a766f007f8e58d90339",
+        "qualified_complete_profile": false
+      },
+      "unrecorded-registry": {
+        "archived_cell_disposition": "inconclusive",
+        "assigned_key": {
+          "erased_witness": 1,
+          "mask": 0,
+          "registry": "complete"
+        },
+        "confirmed_fixture_attempts": 94,
+        "crossed_oracle_matches": false,
+        "crossed_plan_matches": false,
+        "observed_registry_root": "public-closure-0",
+        "observed_registry_state": "unresolved_registry_delivery",
+        "oracle_sha256": "2f7fb9a2ec4a8a358592ecc0c912fce7196f28b35e793598a947cbd90c4a7ee9",
+        "other_closure_roots_without_registry_observation": [
+          "public-closure-1",
+          "public-closure-2",
+          "public-closure-3"
+        ],
+        "plan_sha256": "adc67dda941214815a709d255b5edbaa8b424d5d4e883a766f007f8e58d90339",
+        "qualified_complete_profile": false
+      }
+    }
+  },
+  "verdict": "combined_confirmatory_comparison_withheld"
+}
