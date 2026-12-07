@@ -22,6 +22,8 @@ The [H1 and H2 development correction review](evidence/independent/h1h2-correcti
 
 The [subsequent cost and actual-attribution review](evidence/independent/h1-cost-h2-attribution/README.md) independently reconciles local dispatches with assigned synthetic proof charges at `a8c56b5` and verifies the v2 separation of actual write attribution and intended confirmation at `37b5d08`. The reviewed H2 v1 outputs retain their original bytes. These are development checkpoints under the existing gates.
 
+The [crossed condition audit](development/crossed-intake-audit/README.md) retained all 144 provisional cells at `c82772c`, including all 99 primary cells marked inconclusive because the independent comparator was absent. The audit also reproduced a registry-label substitution that reconciles under the development scorer. Before fresh scoring, verify the connection between independently frozen condition assignments and actual observed reply and cost records.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |
