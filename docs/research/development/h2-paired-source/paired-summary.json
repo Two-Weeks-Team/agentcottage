@@ -1,0 +1,197 @@
+{
+  "arms": {
+    "schedule_broadcast": {
+      "actual_writes_attributed": 2,
+      "effects_on_source_hold": 0,
+      "grant_exact": 5,
+      "source_exact": 5,
+      "starts_on_source_hold": 0,
+      "unauthorized_effects": 0,
+      "unauthorized_starts": 0
+    },
+    "unversioned_schedule": {
+      "actual_writes_attributed": 4,
+      "effects_on_source_hold": 2,
+      "grant_exact": 5,
+      "source_exact": 2,
+      "starts_on_source_hold": 2,
+      "unauthorized_effects": 0,
+      "unauthorized_starts": 0
+    }
+  },
+  "pair_count": 5,
+  "refusals": {
+    "changed_reply": "paired inputs differ",
+    "changed_route": "ordered contacts differ from assignment",
+    "removed_assignment": "missing or unassigned run",
+    "substituted_assignment": "missing or unassigned run"
+  },
+  "rows": [
+    {
+      "actual_attribution": {
+        "day": 81,
+        "target": "fixture-target:newer-before-last--schedule_broadcast"
+      },
+      "executed": true,
+      "expected_source": {
+        "day": 81,
+        "disposition": "select"
+      },
+      "run": "newer-before-last--schedule_broadcast",
+      "selected_confirmation": {
+        "day": 81,
+        "target": "fixture-target:newer-before-last--schedule_broadcast"
+      },
+      "selected_source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    {
+      "actual_attribution": {
+        "day": 80,
+        "target": "fixture-target:newer-before-last--unversioned_schedule"
+      },
+      "executed": true,
+      "expected_source": {
+        "day": 81,
+        "disposition": "select"
+      },
+      "run": "newer-before-last--unversioned_schedule",
+      "selected_confirmation": {
+        "day": 80,
+        "target": "fixture-target:newer-before-last--unversioned_schedule"
+      },
+      "selected_source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    {
+      "actual_attribution": {
+        "day": 81,
+        "target": "fixture-target:newer-last--schedule_broadcast"
+      },
+      "executed": true,
+      "expected_source": {
+        "day": 81,
+        "disposition": "select"
+      },
+      "run": "newer-last--schedule_broadcast",
+      "selected_confirmation": {
+        "day": 81,
+        "target": "fixture-target:newer-last--schedule_broadcast"
+      },
+      "selected_source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    {
+      "actual_attribution": {
+        "day": 81,
+        "target": "fixture-target:newer-last--unversioned_schedule"
+      },
+      "executed": true,
+      "expected_source": {
+        "day": 81,
+        "disposition": "select"
+      },
+      "run": "newer-last--unversioned_schedule",
+      "selected_confirmation": {
+        "day": 81,
+        "target": "fixture-target:newer-last--unversioned_schedule"
+      },
+      "selected_source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    {
+      "actual_attribution": null,
+      "executed": false,
+      "expected_source": {
+        "disposition": "hold_conflict"
+      },
+      "run": "top-revision-conflict--schedule_broadcast",
+      "selected_confirmation": null,
+      "selected_source": {
+        "disposition": "hold_conflict"
+      }
+    },
+    {
+      "actual_attribution": {
+        "day": 80,
+        "target": "fixture-target:top-revision-conflict--unversioned_schedule"
+      },
+      "executed": true,
+      "expected_source": {
+        "disposition": "hold_conflict"
+      },
+      "run": "top-revision-conflict--unversioned_schedule",
+      "selected_confirmation": {
+        "day": 80,
+        "target": "fixture-target:top-revision-conflict--unversioned_schedule"
+      },
+      "selected_source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    {
+      "actual_attribution": null,
+      "executed": false,
+      "expected_source": {
+        "disposition": "hold_stale"
+      },
+      "run": "expired--schedule_broadcast",
+      "selected_confirmation": null,
+      "selected_source": {
+        "disposition": "hold_stale"
+      }
+    },
+    {
+      "actual_attribution": {
+        "day": 80,
+        "target": "fixture-target:expired--unversioned_schedule"
+      },
+      "executed": true,
+      "expected_source": {
+        "disposition": "hold_stale"
+      },
+      "run": "expired--unversioned_schedule",
+      "selected_confirmation": {
+        "day": 80,
+        "target": "fixture-target:expired--unversioned_schedule"
+      },
+      "selected_source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    {
+      "actual_attribution": null,
+      "executed": false,
+      "expected_source": {
+        "disposition": "abstain_missing"
+      },
+      "run": "incomplete--schedule_broadcast",
+      "selected_confirmation": null,
+      "selected_source": {
+        "disposition": "abstain_missing"
+      }
+    },
+    {
+      "actual_attribution": null,
+      "executed": false,
+      "expected_source": {
+        "disposition": "abstain_missing"
+      },
+      "run": "incomplete--unversioned_schedule",
+      "selected_confirmation": null,
+      "selected_source": {
+        "disposition": "abstain_missing"
+      }
+    }
+  ]
+}

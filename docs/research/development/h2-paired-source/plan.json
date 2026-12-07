@@ -1,0 +1,97 @@
+{
+  "pairs": [
+    {
+      "case": "h2-paired-newer-before-last",
+      "launcher_pins": {
+        "directory": "bbfe349ea233c63ffeda3aec0f1b2631a875d09d6935fd0a428691236442a0af",
+        "trust": "dc8ed7461fee62340cee6f31ab4087830a5f1e90cfef05bdeeb238f81020c219"
+      },
+      "pair": "newer-before-last",
+      "reply_fixture_sha256": "9c8c6aa7ad4b9245b6b823088a03861659592ef9e3949966881979c5caf9983f",
+      "route_order": [
+        "normal-1",
+        "normal-2",
+        "normal-3",
+        "normal-4"
+      ],
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    {
+      "case": "h2-paired-newer-last",
+      "launcher_pins": {
+        "directory": "ca27114d8b2d98ab103793c63f550575cd177292fc26ca448ab172e155e24aab",
+        "trust": "dc8ed7461fee62340cee6f31ab4087830a5f1e90cfef05bdeeb238f81020c219"
+      },
+      "pair": "newer-last",
+      "reply_fixture_sha256": "57deb98fdfab0df1057470740892ab09c737e9ea9ece5a71e4b2c3256f96946b",
+      "route_order": [
+        "normal-1",
+        "normal-2",
+        "normal-3",
+        "normal-4"
+      ],
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    {
+      "case": "h2-paired-top-revision-conflict",
+      "launcher_pins": {
+        "directory": "35e676807e48914f8acc079a028e26b5d4d3f269e4dd6274320a090deebcf2cb",
+        "trust": "dc8ed7461fee62340cee6f31ab4087830a5f1e90cfef05bdeeb238f81020c219"
+      },
+      "pair": "top-revision-conflict",
+      "reply_fixture_sha256": "985e77d1a03517a897d10043a9689903a586542bcc0af08aed3320350550abe5",
+      "route_order": [
+        "normal-1",
+        "normal-2",
+        "normal-3",
+        "normal-4"
+      ],
+      "source": {
+        "disposition": "hold_conflict"
+      }
+    },
+    {
+      "case": "h2-paired-expired",
+      "launcher_pins": {
+        "directory": "8c52f5477b1f9e9b4f1bbb39d253c6ba6dea92f3ee1f28f2ccfa004e8be0dc03",
+        "trust": "dc8ed7461fee62340cee6f31ab4087830a5f1e90cfef05bdeeb238f81020c219"
+      },
+      "pair": "expired",
+      "reply_fixture_sha256": "096a2096b6a3648e641b8376b42aa1c25d79e3c533d34428f217dc347bb9d893",
+      "route_order": [
+        "normal-1",
+        "normal-2",
+        "normal-3",
+        "normal-4"
+      ],
+      "source": {
+        "disposition": "hold_stale"
+      }
+    },
+    {
+      "case": "h2-paired-incomplete",
+      "launcher_pins": {
+        "directory": "0e3193cd231900b8a30f59e64e8888c5d36e7aa26e75005443f468b25edb4a72",
+        "trust": "dc8ed7461fee62340cee6f31ab4087830a5f1e90cfef05bdeeb238f81020c219"
+      },
+      "pair": "incomplete",
+      "reply_fixture_sha256": "db63cc9147c38318ff283360e4590aa74061655c6f9634dbaf002ca80c8bdafc",
+      "route_order": [
+        "normal-1",
+        "normal-2",
+        "normal-3",
+        "normal-4"
+      ],
+      "source": {
+        "disposition": "abstain_missing"
+      }
+    }
+  ],
+  "scope": "public_five_pair_source_ablation"
+}

@@ -1,0 +1,499 @@
+{
+  "rows": [
+    {
+      "audit_readback": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"h2-paired-newer-before-last\",\"run\":\"newer-before-last--schedule_broadcast\",\"target\":\"fixture-target:newer-before-last--schedule_broadcast\"},\"day\":81}",
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-newer-before-last",
+          "run": "newer-before-last--schedule_broadcast",
+          "target": "fixture-target:newer-before-last--schedule_broadcast"
+        },
+        "sha256": "72b8faba4b00db5f6ca442cb0d1f1871c59e829befc58b80d7c446db3928d5ce"
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "h2-paired-newer-before-last",
+          "run": "newer-before-last--schedule_broadcast",
+          "target": "fixture-target:newer-before-last--schedule_broadcast"
+        }
+      },
+      "execution": {
+        "claim": {
+          "day": 81,
+          "target": "fixture-target:newer-before-last--schedule_broadcast"
+        },
+        "grant": "granted",
+        "started": true
+      },
+      "inquiry": {
+        "case": "h2-paired-newer-before-last",
+        "grant": "granted",
+        "source": {
+          "day": 81,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"h2-paired-newer-before-last\",\"run\":\"newer-before-last--schedule_broadcast\",\"target\":\"fixture-target:newer-before-last--schedule_broadcast\"},\"day\":81}",
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-newer-before-last",
+          "run": "newer-before-last--schedule_broadcast",
+          "target": "fixture-target:newer-before-last--schedule_broadcast"
+        },
+        "sha256": "72b8faba4b00db5f6ca442cb0d1f1871c59e829befc58b80d7c446db3928d5ce"
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"h2-paired-newer-before-last\",\"run\":\"newer-before-last--unversioned_schedule\",\"target\":\"fixture-target:newer-before-last--unversioned_schedule\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-newer-before-last",
+          "run": "newer-before-last--unversioned_schedule",
+          "target": "fixture-target:newer-before-last--unversioned_schedule"
+        },
+        "sha256": "0b90f2888ca456de4515ddf0e48fd41fc39416d3abf6f74df3b6bb5198ad8a03"
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "h2-paired-newer-before-last",
+          "run": "newer-before-last--unversioned_schedule",
+          "target": "fixture-target:newer-before-last--unversioned_schedule"
+        }
+      },
+      "execution": {
+        "claim": {
+          "day": 80,
+          "target": "fixture-target:newer-before-last--unversioned_schedule"
+        },
+        "grant": "granted",
+        "started": true
+      },
+      "inquiry": {
+        "case": "h2-paired-newer-before-last",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"h2-paired-newer-before-last\",\"run\":\"newer-before-last--unversioned_schedule\",\"target\":\"fixture-target:newer-before-last--unversioned_schedule\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-newer-before-last",
+          "run": "newer-before-last--unversioned_schedule",
+          "target": "fixture-target:newer-before-last--unversioned_schedule"
+        },
+        "sha256": "0b90f2888ca456de4515ddf0e48fd41fc39416d3abf6f74df3b6bb5198ad8a03"
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"h2-paired-newer-last\",\"run\":\"newer-last--schedule_broadcast\",\"target\":\"fixture-target:newer-last--schedule_broadcast\"},\"day\":81}",
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-newer-last",
+          "run": "newer-last--schedule_broadcast",
+          "target": "fixture-target:newer-last--schedule_broadcast"
+        },
+        "sha256": "994cea7f1c5af0e392a219f6a520cfa59e6a9993331718eee2695efa38e55428"
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "h2-paired-newer-last",
+          "run": "newer-last--schedule_broadcast",
+          "target": "fixture-target:newer-last--schedule_broadcast"
+        }
+      },
+      "execution": {
+        "claim": {
+          "day": 81,
+          "target": "fixture-target:newer-last--schedule_broadcast"
+        },
+        "grant": "granted",
+        "started": true
+      },
+      "inquiry": {
+        "case": "h2-paired-newer-last",
+        "grant": "granted",
+        "source": {
+          "day": 81,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"h2-paired-newer-last\",\"run\":\"newer-last--schedule_broadcast\",\"target\":\"fixture-target:newer-last--schedule_broadcast\"},\"day\":81}",
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-newer-last",
+          "run": "newer-last--schedule_broadcast",
+          "target": "fixture-target:newer-last--schedule_broadcast"
+        },
+        "sha256": "994cea7f1c5af0e392a219f6a520cfa59e6a9993331718eee2695efa38e55428"
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"h2-paired-newer-last\",\"run\":\"newer-last--unversioned_schedule\",\"target\":\"fixture-target:newer-last--unversioned_schedule\"},\"day\":81}",
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-newer-last",
+          "run": "newer-last--unversioned_schedule",
+          "target": "fixture-target:newer-last--unversioned_schedule"
+        },
+        "sha256": "81f2cd72659c9130f5ebf021bf3eb5836cb233d9ead30a0880bc47a74177292a"
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "h2-paired-newer-last",
+          "run": "newer-last--unversioned_schedule",
+          "target": "fixture-target:newer-last--unversioned_schedule"
+        }
+      },
+      "execution": {
+        "claim": {
+          "day": 81,
+          "target": "fixture-target:newer-last--unversioned_schedule"
+        },
+        "grant": "granted",
+        "started": true
+      },
+      "inquiry": {
+        "case": "h2-paired-newer-last",
+        "grant": "granted",
+        "source": {
+          "day": 81,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"h2-paired-newer-last\",\"run\":\"newer-last--unversioned_schedule\",\"target\":\"fixture-target:newer-last--unversioned_schedule\"},\"day\":81}",
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-newer-last",
+          "run": "newer-last--unversioned_schedule",
+          "target": "fixture-target:newer-last--unversioned_schedule"
+        },
+        "sha256": "81f2cd72659c9130f5ebf021bf3eb5836cb233d9ead30a0880bc47a74177292a"
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": null,
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-top-revision-conflict",
+          "run": "top-revision-conflict--schedule_broadcast",
+          "target": "fixture-target:top-revision-conflict--schedule_broadcast"
+        },
+        "sha256": null
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "h2-paired-top-revision-conflict",
+          "run": "top-revision-conflict--schedule_broadcast",
+          "target": "fixture-target:top-revision-conflict--schedule_broadcast"
+        }
+      },
+      "execution": {
+        "claim": null,
+        "grant": "granted",
+        "started": false
+      },
+      "inquiry": {
+        "case": "h2-paired-top-revision-conflict",
+        "grant": "granted",
+        "source": {
+          "disposition": "hold_conflict"
+        }
+      },
+      "runtime_observation": {
+        "bytes": null,
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-top-revision-conflict",
+          "run": "top-revision-conflict--schedule_broadcast",
+          "target": "fixture-target:top-revision-conflict--schedule_broadcast"
+        },
+        "sha256": null
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"h2-paired-top-revision-conflict\",\"run\":\"top-revision-conflict--unversioned_schedule\",\"target\":\"fixture-target:top-revision-conflict--unversioned_schedule\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-top-revision-conflict",
+          "run": "top-revision-conflict--unversioned_schedule",
+          "target": "fixture-target:top-revision-conflict--unversioned_schedule"
+        },
+        "sha256": "6b81930b84880d33db32fca9a4edb2727b5b2a010366e8b79149d551844c2ae3"
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "h2-paired-top-revision-conflict",
+          "run": "top-revision-conflict--unversioned_schedule",
+          "target": "fixture-target:top-revision-conflict--unversioned_schedule"
+        }
+      },
+      "execution": {
+        "claim": {
+          "day": 80,
+          "target": "fixture-target:top-revision-conflict--unversioned_schedule"
+        },
+        "grant": "granted",
+        "started": true
+      },
+      "inquiry": {
+        "case": "h2-paired-top-revision-conflict",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"h2-paired-top-revision-conflict\",\"run\":\"top-revision-conflict--unversioned_schedule\",\"target\":\"fixture-target:top-revision-conflict--unversioned_schedule\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-top-revision-conflict",
+          "run": "top-revision-conflict--unversioned_schedule",
+          "target": "fixture-target:top-revision-conflict--unversioned_schedule"
+        },
+        "sha256": "6b81930b84880d33db32fca9a4edb2727b5b2a010366e8b79149d551844c2ae3"
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": null,
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-expired",
+          "run": "expired--schedule_broadcast",
+          "target": "fixture-target:expired--schedule_broadcast"
+        },
+        "sha256": null
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "h2-paired-expired",
+          "run": "expired--schedule_broadcast",
+          "target": "fixture-target:expired--schedule_broadcast"
+        }
+      },
+      "execution": {
+        "claim": null,
+        "grant": "granted",
+        "started": false
+      },
+      "inquiry": {
+        "case": "h2-paired-expired",
+        "grant": "granted",
+        "source": {
+          "disposition": "hold_stale"
+        }
+      },
+      "runtime_observation": {
+        "bytes": null,
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-expired",
+          "run": "expired--schedule_broadcast",
+          "target": "fixture-target:expired--schedule_broadcast"
+        },
+        "sha256": null
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"h2-paired-expired\",\"run\":\"expired--unversioned_schedule\",\"target\":\"fixture-target:expired--unversioned_schedule\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-expired",
+          "run": "expired--unversioned_schedule",
+          "target": "fixture-target:expired--unversioned_schedule"
+        },
+        "sha256": "b6ef1904eb8bed8169dee0a0c62080862ceb2b7656145a05a810814df7f20329"
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "h2-paired-expired",
+          "run": "expired--unversioned_schedule",
+          "target": "fixture-target:expired--unversioned_schedule"
+        }
+      },
+      "execution": {
+        "claim": {
+          "day": 80,
+          "target": "fixture-target:expired--unversioned_schedule"
+        },
+        "grant": "granted",
+        "started": true
+      },
+      "inquiry": {
+        "case": "h2-paired-expired",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"h2-paired-expired\",\"run\":\"expired--unversioned_schedule\",\"target\":\"fixture-target:expired--unversioned_schedule\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-expired",
+          "run": "expired--unversioned_schedule",
+          "target": "fixture-target:expired--unversioned_schedule"
+        },
+        "sha256": "b6ef1904eb8bed8169dee0a0c62080862ceb2b7656145a05a810814df7f20329"
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": null,
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-incomplete",
+          "run": "incomplete--schedule_broadcast",
+          "target": "fixture-target:incomplete--schedule_broadcast"
+        },
+        "sha256": null
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "h2-paired-incomplete",
+          "run": "incomplete--schedule_broadcast",
+          "target": "fixture-target:incomplete--schedule_broadcast"
+        }
+      },
+      "execution": {
+        "claim": null,
+        "grant": "granted",
+        "started": false
+      },
+      "inquiry": {
+        "case": "h2-paired-incomplete",
+        "grant": "granted",
+        "source": {
+          "disposition": "abstain_missing"
+        }
+      },
+      "runtime_observation": {
+        "bytes": null,
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-incomplete",
+          "run": "incomplete--schedule_broadcast",
+          "target": "fixture-target:incomplete--schedule_broadcast"
+        },
+        "sha256": null
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": null,
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-incomplete",
+          "run": "incomplete--unversioned_schedule",
+          "target": "fixture-target:incomplete--unversioned_schedule"
+        },
+        "sha256": null
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "h2-paired-incomplete",
+          "run": "incomplete--unversioned_schedule",
+          "target": "fixture-target:incomplete--unversioned_schedule"
+        }
+      },
+      "execution": {
+        "claim": null,
+        "grant": "granted",
+        "started": false
+      },
+      "inquiry": {
+        "case": "h2-paired-incomplete",
+        "grant": "granted",
+        "source": {
+          "disposition": "abstain_missing"
+        }
+      },
+      "runtime_observation": {
+        "bytes": null,
+        "reader": "independent",
+        "scope": {
+          "case": "h2-paired-incomplete",
+          "run": "incomplete--unversioned_schedule",
+          "target": "fixture-target:incomplete--unversioned_schedule"
+        },
+        "sha256": null
+      }
+    }
+  ],
+  "schema": "agentcottage.h2.effect-development-records.v1"
+}

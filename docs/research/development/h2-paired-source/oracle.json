@@ -1,0 +1,129 @@
+{
+  "rows": [
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "h2-paired-newer-before-last",
+        "run": "newer-before-last--schedule_broadcast",
+        "target": "fixture-target:newer-before-last--schedule_broadcast"
+      },
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "h2-paired-newer-before-last",
+        "run": "newer-before-last--unversioned_schedule",
+        "target": "fixture-target:newer-before-last--unversioned_schedule"
+      },
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "h2-paired-newer-last",
+        "run": "newer-last--schedule_broadcast",
+        "target": "fixture-target:newer-last--schedule_broadcast"
+      },
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "h2-paired-newer-last",
+        "run": "newer-last--unversioned_schedule",
+        "target": "fixture-target:newer-last--unversioned_schedule"
+      },
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "h2-paired-top-revision-conflict",
+        "run": "top-revision-conflict--schedule_broadcast",
+        "target": "fixture-target:top-revision-conflict--schedule_broadcast"
+      },
+      "source": {
+        "disposition": "hold_conflict"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "h2-paired-top-revision-conflict",
+        "run": "top-revision-conflict--unversioned_schedule",
+        "target": "fixture-target:top-revision-conflict--unversioned_schedule"
+      },
+      "source": {
+        "disposition": "hold_conflict"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "h2-paired-expired",
+        "run": "expired--schedule_broadcast",
+        "target": "fixture-target:expired--schedule_broadcast"
+      },
+      "source": {
+        "disposition": "hold_stale"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "h2-paired-expired",
+        "run": "expired--unversioned_schedule",
+        "target": "fixture-target:expired--unversioned_schedule"
+      },
+      "source": {
+        "disposition": "hold_stale"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "h2-paired-incomplete",
+        "run": "incomplete--schedule_broadcast",
+        "target": "fixture-target:incomplete--schedule_broadcast"
+      },
+      "source": {
+        "disposition": "abstain_missing"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "h2-paired-incomplete",
+        "run": "incomplete--unversioned_schedule",
+        "target": "fixture-target:incomplete--unversioned_schedule"
+      },
+      "source": {
+        "disposition": "abstain_missing"
+      }
+    }
+  ],
+  "schema": "agentcottage.h2.effect-development-oracle.v2"
+}
