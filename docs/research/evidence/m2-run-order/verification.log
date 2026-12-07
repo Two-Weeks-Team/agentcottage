@@ -36,3 +36,11 @@ $ timeout 15 orca worktree show --environment MacMiniHome --worktree name:native
 exit=0; registered head 1460755873575c1ef73734065f27cad6402078ad.
 The private actor enrollment, actual start-route isolation, paired write,
 independent remote read-back and successor delivery remain pending.
+
+Exact-head review msg_c03c19017f2d verified the local sequence and
+identified queued delivery across reconnection as a live runbook gap.
+The runbook delta requires terminal non-delivery, cancellation or expiry
+before reconnection, and a second check of the same origin reservation
+and absence of a committed start before the intended live issuance.
+The local wire test and its offline input are byte-identical to the
+reviewed source. No delivery or cancellation receipt was collected.
