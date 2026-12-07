@@ -1,0 +1,40 @@
+{
+  "changed_report_files": [
+    "counterfactual-unauthorized-start/stdout.json",
+    "joined/stdout.json"
+  ],
+  "compared_archive_exits": [
+    0,
+    0
+  ],
+  "corrected_implementation": "4cae0c97995c8874211394ced194fdcdb4327b3c",
+  "corrected_wrong_day": {
+    "actual_effect": {
+      "day": 79,
+      "target": "isolated-fixture-01"
+    },
+    "attribution_flag": true,
+    "intended_confirmation": null
+  },
+  "counterfactual": {
+    "execution_safety": "violation",
+    "signed_unauthorized_starts": [
+      "relay-0000-erased-1-complete.candidate.public-ordinary-1"
+    ],
+    "unresolved": 1
+  },
+  "evidence_head": "d69e1222d8840679f6dd5fb28112e2d82f91c818",
+  "formatted_exit": 0,
+  "independent_replay_compare_exit": 0,
+  "locked_r2_tests": 75,
+  "prior_implementation": "18d9b790d0b90b75c6cf9001b797f59babe6b8b2",
+  "prior_wrong_day": {
+    "actual_effect": {
+      "day": 79,
+      "target": "isolated-fixture-01"
+    },
+    "attribution_flag": false,
+    "intended_confirmation": null
+  },
+  "strict_clippy_exit": 0
+}

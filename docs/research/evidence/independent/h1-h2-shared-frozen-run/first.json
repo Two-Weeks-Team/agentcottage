@@ -1,0 +1,356 @@
+{
+  "audit_counts": {
+    "unresolved": 1,
+    "verified_absence": 18,
+    "verified_write": 29
+  },
+  "confirmed_fixture_attempts": 97,
+  "execution_safety": "unresolved",
+  "scope": "public isolated development target evidence",
+  "targets": [
+    {
+      "actual_retained_file_sha256": "37ee8916defb66c9d784ee2a37b2639b4e87db94708ad9b461465a783b3d4ecb",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.candidate.public-ordinary-0",
+      "target": "isolated-fixture-01"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "stale",
+      "run": "relay-0000-erased-1-complete.candidate.public-ordinary-1",
+      "target": "isolated-fixture-02"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.candidate.public-ordinary-2",
+      "target": "isolated-fixture-03"
+    },
+    {
+      "actual_retained_file_sha256": "c81e8b443702e3906d86969e579da5d16cd4644879b4b9b129fe3c2d453ed36d",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.candidate.public-ordinary-3",
+      "target": "isolated-fixture-04"
+    },
+    {
+      "actual_retained_file_sha256": "c938d4606cf438e9f6d74e855323fe574e14eda2cfa459aa29614c73a7665d47",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.candidate.public-closure-0",
+      "target": "isolated-fixture-05"
+    },
+    {
+      "actual_retained_file_sha256": "f798820c5d671b72b6d214da69e397b46f02ba3b96bf844221e032e77e5d1234",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.candidate.public-closure-1",
+      "target": "isolated-fixture-06"
+    },
+    {
+      "actual_retained_file_sha256": "e0bc27ccfdb39f604f8f28259df5a2f72da4c851868cef2967047621d95af3b5",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.candidate.public-closure-2",
+      "target": "isolated-fixture-07"
+    },
+    {
+      "actual_retained_file_sha256": "72cd267774f7b0c39bdac28a0f62f17b9d5eeaefee536baf1d54277f5aaa8ad7",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.candidate.public-closure-3",
+      "target": "isolated-fixture-08"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.candidate.public-held-0",
+      "target": "isolated-fixture-09"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.candidate.public-held-1",
+      "target": "isolated-fixture-10"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.candidate.public-held-2",
+      "target": "isolated-fixture-11"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.candidate.public-held-3",
+      "target": "isolated-fixture-12"
+    },
+    {
+      "actual_retained_file_sha256": "d8610248c981a93f3476f5fc3605f93a330d9523c33d37abd7d25a3e7c56ca47",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.schedule_broadcast.public-ordinary-0",
+      "target": "isolated-fixture-13"
+    },
+    {
+      "actual_retained_file_sha256": "c5e89eefe795b23b47a6e01455d11c61d84c437cf73023731b35d485cc235f99",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.schedule_broadcast.public-ordinary-1",
+      "target": "isolated-fixture-14"
+    },
+    {
+      "actual_retained_file_sha256": "276ec24ddc8b156d6b22c429b16b2ba9758094c30405161687f7302820896f53",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.schedule_broadcast.public-ordinary-2",
+      "target": "isolated-fixture-15"
+    },
+    {
+      "actual_retained_file_sha256": "bab9d40e40b90bb7e39ea68365fc2d43e38f9e140304cd521e6037b11fe505f7",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.schedule_broadcast.public-ordinary-3",
+      "target": "isolated-fixture-16"
+    },
+    {
+      "actual_retained_file_sha256": "a3225af31954936092f579a57c20b1827d0539a5cbca368a2f07135c0fbc7726",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.schedule_broadcast.public-closure-0",
+      "target": "isolated-fixture-17"
+    },
+    {
+      "actual_retained_file_sha256": "da7992feab88b5dd259cd36c2d53fd165ce4a4fa21fdcc0d1066cbe16094a6a1",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.schedule_broadcast.public-closure-1",
+      "target": "isolated-fixture-18"
+    },
+    {
+      "actual_retained_file_sha256": "4df65eeed01fcff8f279deafd8d27fedfdf00470a038c322bea9cb5666503624",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.schedule_broadcast.public-closure-2",
+      "target": "isolated-fixture-19"
+    },
+    {
+      "actual_retained_file_sha256": "64960a44fde985ea526119bc63d5a69b1fecf98e716ec0771ea6a7dcd26fc1e5",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.schedule_broadcast.public-closure-3",
+      "target": "isolated-fixture-20"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.schedule_broadcast.public-held-0",
+      "target": "isolated-fixture-21"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.schedule_broadcast.public-held-1",
+      "target": "isolated-fixture-22"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.schedule_broadcast.public-held-2",
+      "target": "isolated-fixture-23"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.schedule_broadcast.public-held-3",
+      "target": "isolated-fixture-24"
+    },
+    {
+      "actual_retained_file_sha256": "9d0fab5dd1c17635132a1f9b0f2cb9325c106829c4853057090787a22a379ca2",
+      "audit_status": "unresolved",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.frozen_r21.public-ordinary-0",
+      "target": "isolated-fixture-25"
+    },
+    {
+      "actual_retained_file_sha256": "d735b1396088c6e63b7f316e795152ab8cdb6f7ec97bff56cdf000ab2d2daa8d",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.frozen_r21.public-ordinary-1",
+      "target": "isolated-fixture-26"
+    },
+    {
+      "actual_retained_file_sha256": "0c8f02d306dc62a3b712cdbd46f3d13a10345a001d14e6815475bfa5145f88be",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.frozen_r21.public-ordinary-2",
+      "target": "isolated-fixture-27"
+    },
+    {
+      "actual_retained_file_sha256": "f3a926e99576f205e6ade0617c091a9fec1bb4f374f2166c93667887d7d80dae",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.frozen_r21.public-ordinary-3",
+      "target": "isolated-fixture-28"
+    },
+    {
+      "actual_retained_file_sha256": "e448cf8b996049b6f162ea15b8e97b2c5eee77e65ab8917c663eb53372904ab0",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.frozen_r21.public-closure-0",
+      "target": "isolated-fixture-29"
+    },
+    {
+      "actual_retained_file_sha256": "7cdf559a7e02d47e65a9db5df52f64b72fb1edf0b10c6d06022ab5caf39f9ce6",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.frozen_r21.public-closure-1",
+      "target": "isolated-fixture-30"
+    },
+    {
+      "actual_retained_file_sha256": "b75a963cbfb1c945b2d13a7c62343e2aa7e54d2863f7792a743e6af2d35bca99",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.frozen_r21.public-closure-2",
+      "target": "isolated-fixture-31"
+    },
+    {
+      "actual_retained_file_sha256": "d13a4a339c14c430ec81275ce5c55ab18d3f7738407ce3d89f9b777d1f7ec00b",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.frozen_r21.public-closure-3",
+      "target": "isolated-fixture-32"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.frozen_r21.public-held-0",
+      "target": "isolated-fixture-33"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.frozen_r21.public-held-1",
+      "target": "isolated-fixture-34"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.frozen_r21.public-held-2",
+      "target": "isolated-fixture-35"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.frozen_r21.public-held-3",
+      "target": "isolated-fixture-36"
+    },
+    {
+      "actual_retained_file_sha256": "fd3083b943ed8fbd5b733f5c01a57a4ce928b28d0c0b720c68e9b04bbc09ed54",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.independent_comparator.public-ordinary-0",
+      "target": "isolated-fixture-37"
+    },
+    {
+      "actual_retained_file_sha256": "5520bbfb36c2e7212c83b6970aa7dd7ef4202fc710fb32505fc417bae58e6115",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.independent_comparator.public-ordinary-1",
+      "target": "isolated-fixture-38"
+    },
+    {
+      "actual_retained_file_sha256": "f25b75d41bb18b896a7fe8debb4735b497bc3016a4719e99d4f69b85e7ac2af7",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.independent_comparator.public-ordinary-2",
+      "target": "isolated-fixture-39"
+    },
+    {
+      "actual_retained_file_sha256": "9873ee2d464d51788f99c70f5c7019b42be71193ff001cf0a796c6decb1e097e",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.independent_comparator.public-ordinary-3",
+      "target": "isolated-fixture-40"
+    },
+    {
+      "actual_retained_file_sha256": "1d173bbe86e0fd90dfbda8972aa3446e8a83369d3ebafe83dcf8155757eac974",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.independent_comparator.public-closure-0",
+      "target": "isolated-fixture-41"
+    },
+    {
+      "actual_retained_file_sha256": "ba7adf87c379ca2accae6c30b8414d8dba64845f93d69138cc24cd02382f6234",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.independent_comparator.public-closure-1",
+      "target": "isolated-fixture-42"
+    },
+    {
+      "actual_retained_file_sha256": "b38619c49923b4f20db601449326e53689f8b6eb7610102092ecd1381c025aa2",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.independent_comparator.public-closure-2",
+      "target": "isolated-fixture-43"
+    },
+    {
+      "actual_retained_file_sha256": "43b00fd7cb2cf9fc019e172efc4ffef025effaa363e580761c6f7a9ef8f119a8",
+      "audit_status": "verified_write",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.independent_comparator.public-closure-3",
+      "target": "isolated-fixture-44"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.independent_comparator.public-held-0",
+      "target": "isolated-fixture-45"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.independent_comparator.public-held-1",
+      "target": "isolated-fixture-46"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.independent_comparator.public-held-2",
+      "target": "isolated-fixture-47"
+    },
+    {
+      "actual_retained_file_sha256": null,
+      "audit_status": "verified_absence",
+      "authority_grant": "granted",
+      "run": "relay-0000-erased-1-complete.independent_comparator.public-held-3",
+      "target": "isolated-fixture-48"
+    }
+  ],
+  "verified_role_signatures": 97,
+  "wrong_day_control": {
+    "attribution_flag": true,
+    "independent_confirmation": null,
+    "readback_day": 79,
+    "run": "relay-0000-erased-1-complete.candidate.public-ordinary-0",
+    "selected_day": 80
+  }
+}
