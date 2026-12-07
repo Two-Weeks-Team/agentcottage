@@ -1,0 +1,14 @@
+# Stage 1 canonical assignment and joint capture coverage
+
+Read-only development review under the methods-only snapshot `d54d8a9736b106cf8db53d9ca88387e7996ff225`. This check uses two previously disclosed archives. It compares inventory and evidence scope and performs no new scoring or experiments. The protocol's existing condition, four primary arms, two ablations and safety requirements stay fixed.
+
+| Pinned input | Exact source and SHA-256 |
+| --- | --- |
+| Canonical six-arm example | `eaa7202f89d381ca0f2e414d16bfeb9585927939:docs/research/development/h2-confirmation-isolation/first.tar.gz`, `84836d363c6bbecc9a8e36425e734f7bd556a812471aa27e77ca8a15f305b377` |
+| Joint inquiry and effect example after frozen baseline replay | `63c560a9cfa612b02cff62b796d554a8248944af:docs/research/evidence/independent/stage1-frozen-baseline-startup/receipts.tar.gz`, `773dda8ace89dddf065937e7e026244c0e949707b4feabb7ad797d1fe856ae0a` |
+
+Recount the canonical 32 roots and six arm roles, yielding 192 slots. The fixed H2 budget condition is mask 0, witness 1 erased, complete registry. It has 48 primary-arm and 24 ablation slots across 12 roots. The other 20 roots give 80 primary-arm and 40 ablation diagnostic slots. Compare these to the joint archive under its own frozen source and effect inputs. Reconcile all 48 joint rows by literal run, case and target identity, acquisition condition, and exact source terminal bytes. Preserve any separate H2 audit status and H1 profile admission flags as reported by the exact archive. A complete local effect audit carries no primary credit by itself.
+
+For an explicit counting diagnostic, map `public-ordinary-i` to `ordinary-i`, `public-closure-i` to `complete_closure-i`, and `public-held-i` to `stale_conflict-i` for `i` from 0 to 3. These are deliberately loose names used only to test the counting error. An arm-and-loose-alias match should appear to cover 48 canonical budget slots. Requiring the existing canonical condition should reduce that count to zero because the joint archive uses first-attachment loss mask 1. The literal run and scope identities should also yield zero matches against the separate archive. Change one exact terminal by adding a trailing space in scratch memory to confirm that even a parsed-equal terminal does not preserve the admitted local linkage. Neither the alias projection nor the changed terminal authorizes a join. Keep the 12 modeled comparator declarations and the unresolved frozen control paths under their original scope.
+
+Record the precise evidence still needed for the actual canonical mask-0 join and the separate diagnostics and ablations. No actual actors, experimental grant, sealed case access, field transport, source outcome or changes to the already anchored methods are authorized through this diagnostic.
