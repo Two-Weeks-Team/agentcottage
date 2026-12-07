@@ -1,0 +1,224 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "delivery-archive",
+      "kind": "first_traces",
+      "locator_type": "repository",
+      "locator": "docs/research/development/stage1-batch-delivery/first.tar.gz",
+      "head": "2001e868877f9f6b8f4b4ea41c6a7dbc07a40e8b",
+      "sha256": "fa87ce3faf766426b0e34bb792cbdb490b82467f7b89706459cde027f01c4d8e",
+      "provenance": "Disclosed transcripts for all 146 two-arm profiles."
+    },
+    {
+      "id": "delivery-manifest",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/development/stage1-batch-delivery/SHA256SUMS",
+      "head": "2001e868877f9f6b8f4b4ea41c6a7dbc07a40e8b",
+      "sha256": "5848bcfbfdef6ed1e5200dbd95fe0042d856466489e34be67cc82c7c4355f6b2",
+      "provenance": "Source, replay, figure and archive pins."
+    },
+    {
+      "id": "delivery-original-image",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "docs/research/development/stage1-batch-delivery/h1-batch-delivery.png",
+      "head": "2001e868877f9f6b8f4b4ea41c6a7dbc07a40e8b",
+      "sha256": "e28399119531941e1e3fd8d711eb8c78817e12829c399a3c4840333298298d79",
+      "provenance": "Publisher's observed contact curves."
+    },
+    {
+      "id": "delivery-renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/development/stage1-batch-delivery/render.py",
+      "head": "2001e868877f9f6b8f4b4ea41c6a7dbc07a40e8b",
+      "sha256": "124388010980536d6223807b1045cdb385449a3c7a6ae0f29cef776773905b42",
+      "provenance": "Plots charged maxima and ranges by first attachment loss count."
+    },
+    {
+      "id": "delivery-plot-data",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-batch-delivery/figure-values.json",
+      "head": "6ff1e1e1c5e3243a2bc354a6662abac72c5f6199",
+      "sha256": "2f08736c5c722824689b072ad8c9bd9822363cdd0663de4b8359f0669b360837",
+      "provenance": "Byte-identical plotted counts, ranges and passing profiles."
+    },
+    {
+      "id": "delivery-reproduced-image",
+      "kind": "shared_image",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-batch-delivery/h1-batch-delivery.png",
+      "head": "6ff1e1e1c5e3243a2bc354a6662abac72c5f6199",
+      "sha256": "e28399119531941e1e3fd8d711eb8c78817e12829c399a3c4840333298298d79",
+      "provenance": "Byte-identical local reproduction for visual review."
+    },
+    {
+      "id": "delivery-verifier-results",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-batch-delivery/first.json",
+      "head": "6ff1e1e1c5e3243a2bc354a6662abac72c5f6199",
+      "sha256": "cfb1950c2dbb85fc45fc021ce35411994299cc4a295eeaab2c54173df9a17479",
+      "provenance": "Independent transcript recount and labeled conditional increments."
+    },
+    {
+      "id": "delivery-figure-log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-batch-delivery/figure.log",
+      "head": "6ff1e1e1c5e3243a2bc354a6662abac72c5f6199",
+      "sha256": "0c8e7e9c7356f014c753140d840d02c6fd2944747a32f0a99bfd95947ef9dd1c",
+      "provenance": "Exact render and byte-comparison commands and exits."
+    },
+    {
+      "id": "delivery-replay-log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-batch-delivery/verification.log",
+      "head": "6ff1e1e1c5e3243a2bc354a6662abac72c5f6199",
+      "sha256": "8ef8aae5bc8a2ac654a27e1b44c85f6b628d723d7d3c1b7f9691aa325cc58b55",
+      "provenance": "Clean build, three role replays and retained archive comparison."
+    },
+    {
+      "id": "delivery-visual-review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-batch-delivery/FIGURE-REVIEW.json",
+      "head": "357d81fbaa6382159be388aac4f2e31981ef0339",
+      "sha256": "9d9b23b63b40fae606a21c85c4b0739364e64d9b75dc2b67c32d92c3f158de33",
+      "provenance": "Independent visual inspection and reconstructed figure series from raw transcripts."
+    }
+  ],
+  "commands": [
+    {
+      "id": "delivery-replay",
+      "purpose": "replay",
+      "status": "historical_record",
+      "shell": "timeout 55 python3 -B docs/research/development/stage1-batch-delivery/replay.py \"$binary\" \"$role\" \"$scratch\"",
+      "record_refs": [
+        "delivery-replay-log"
+      ],
+      "limits": "Three replay invocations over disclosed synthetic processes and route replies."
+    },
+    {
+      "id": "delivery-render",
+      "purpose": "render",
+      "status": "executed",
+      "shell": "MPLCONFIGDIR=\"$scratch/config\" timeout 35 \"$python\" -B docs/research/development/stage1-batch-delivery/render.py \"$archive\" \"$figure_output\"",
+      "cwd": "/tmp/agentcottage-delivery-review.d7G8FQ/evidence",
+      "started_utc": "2026-12-07T20:23:02Z",
+      "finished_utc": "2026-12-07T20:23:20Z",
+      "exit_code": 0,
+      "environment_refs": [
+        "delivery-figure-log"
+      ],
+      "output_refs": [
+        "delivery-reproduced-image",
+        "delivery-plot-data"
+      ],
+      "record_refs": [
+        "delivery-figure-log"
+      ],
+      "limits": "Independent render and visual review of the disclosed raw archive."
+    }
+  ],
+  "entries": [
+    {
+      "scope_label": "Fixed two-arm development fixture with synthetic colocated snapshots",
+      "status": "verified",
+      "run_id": "Disclosed two-arm batch delivery across 16 masks and three witness erasures",
+      "exact_head": "2752c270d7c6cc0920a8097210899f90c236bed6",
+      "source_refs": [
+        "delivery-archive",
+        "delivery-plot-data",
+        "delivery-verifier-results"
+      ],
+      "manifest_refs": [
+        "delivery-manifest"
+      ],
+      "command_ids": [
+        "delivery-replay",
+        "delivery-render"
+      ],
+      "limits": "Fixture contacts, fixed route mix and local proof supplies. Independently operated arms and actual field costs remain open.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "delivery-original-image",
+        "shared_ref": "delivery-reproduced-image",
+        "tool_ref": "delivery-renderer",
+        "command_id": "delivery-render",
+        "created_utc": "2026-12-07T20:23:20Z",
+        "sanitization": "Aggregate public development counts and a reference threshold."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T20:26:40Z",
+        "outcome": "passed",
+        "checks": "Opened the exact PNG, compared the three maxima and range shading at each missing-attachment count to the independently derived trace totals, and checked the arithmetic reference.",
+        "attestation_refs": [
+          "delivery-visual-review"
+        ]
+      },
+      "entry_id": "h1-delivery-observed-profiles",
+      "claim_id": "H1-DEV-BATCH-DELIVERY-CROSS",
+      "scope": "development_fixture_observation",
+      "statement": "Route delivery passes 15/48 profiles at 17\u201321 contacts. Two fixed preloads pass 48/48 at 15\u201317 and full preload passes 48/48 at 13. The broadcast fixture uses 26.",
+      "data_selector": "Three colored curves, route and preload pass counts and range shading, with values grouped by missing first attachments."
+    },
+    {
+      "scope_label": "Fixed two-arm development fixture with synthetic colocated snapshots",
+      "status": "verified",
+      "run_id": "Disclosed two-arm batch delivery across 16 masks and three witness erasures",
+      "exact_head": "2752c270d7c6cc0920a8097210899f90c236bed6",
+      "source_refs": [
+        "delivery-archive",
+        "delivery-plot-data",
+        "delivery-verifier-results"
+      ],
+      "manifest_refs": [
+        "delivery-manifest"
+      ],
+      "command_ids": [
+        "delivery-replay",
+        "delivery-render"
+      ],
+      "limits": "Fixture contacts, fixed route mix and local proof supplies. Independently operated arms and actual field costs remain open.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "delivery-original-image",
+        "shared_ref": "delivery-reproduced-image",
+        "tool_ref": "delivery-renderer",
+        "command_id": "delivery-render",
+        "created_utc": "2026-12-07T20:23:20Z",
+        "sanitization": "Aggregate public development counts and a reference threshold."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T20:26:40Z",
+        "outcome": "passed",
+        "checks": "Opened the exact PNG, compared the three maxima and range shading at each missing-attachment count to the independently derived trace totals, and checked the arithmetic reference.",
+        "attestation_refs": [
+          "delivery-visual-review"
+        ]
+      },
+      "entry_id": "h1-delivery-arithmetic-threshold",
+      "claim_id": "H1-CALC-DELIVERY-CONTACT-THRESHOLD",
+      "scope": "conditional_arithmetic",
+      "statement": "Against the verified broadcast fixture cost of 26, the 30% threshold appears at 18.2 and the inclusive integer cap is 18.",
+      "data_selector": "Dashed 30% threshold and horizontal 26-contact fixture reference.",
+      "data_rows": [
+        {
+          "broadcast": 26,
+          "reference_contacts": 18.2,
+          "integer_cap": 18
+        }
+      ],
+      "derivation": "26 multiplied by 0.70 equals 18.2. The largest whole count at or below the reference is 18."
+    }
+  ]
+}
