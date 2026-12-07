@@ -1,0 +1,79 @@
+{
+  "cli": {
+    "changed-design": {
+      "exit": 2,
+      "stderr": "H3 simulation schema or frozen design binding mismatch",
+      "stdout_empty": true
+    },
+    "duplicate": {
+      "exit": 2,
+      "stderr": "H3 simulation grid contains a duplicate cell",
+      "stdout_empty": true
+    },
+    "extra-size": {
+      "exit": 2,
+      "stderr": "H3 simulation run is outside the prespecified grid",
+      "stdout_empty": true
+    },
+    "full": {
+      "exit": 0,
+      "stderr": "",
+      "stdout_empty": false
+    },
+    "incomplete": {
+      "exit": 0,
+      "stderr": "",
+      "stdout_empty": false
+    },
+    "missing-mask-bin": {
+      "exit": 2,
+      "stderr": "invalid H3 six-bit histogram",
+      "stdout_empty": true
+    },
+    "wrong_run_sha": {
+      "exit": 2,
+      "stderr": "input bytes differ from the supplied freeze digest",
+      "stdout_empty": true
+    }
+  },
+  "incomplete_dispositions": {
+    "missing": {
+      "blocks": 60,
+      "scenario": "paired-alternative",
+      "trials": null
+    },
+    "under_replicated": {
+      "blocks": 60,
+      "scenario": "boundary-six",
+      "trials": 9999
+    }
+  },
+  "incomplete_withheld_screen_size": true,
+  "maximum_tail_residual": "6.7956e-13",
+  "planned_cells": 98,
+  "replayed_joint_examples": {
+    "12": {
+      "events": 4600,
+      "lower_95": 0.45176147214743545,
+      "point": 0.46,
+      "upper_95": 0.4682557539406166
+    },
+    "13": {
+      "events": 9000,
+      "lower_95": 0.8949288834127693,
+      "point": 0.9,
+      "upper_95": 0.9048979865424158
+    },
+    "16": {
+      "events": 9100,
+      "lower_95": 0.9051538876264369,
+      "point": 0.91,
+      "upper_95": 0.914668546154122
+    }
+  },
+  "scope": "development_monte_carlo_aggregate_review_only",
+  "tail_checks": {
+    "full": 1372,
+    "incomplete": 1358
+  }
+}

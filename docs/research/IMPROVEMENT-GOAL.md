@@ -30,6 +30,8 @@ The [follow-up exact-head review](evidence/independent/common-crossed-wrapper/RE
 
 The [registry-origin and H3 development review](evidence/independent/registry-origin-h3-bounds/README.md) closed the claim-versus-empty registry response discrepancy at `a59ee2b`, while retaining the ordinary-route stops. It also independently reproduced the conditional H3 hard-support calculation at `25ea61d`, including the all-assigned denominators and the missing and stopped controls. Real hard-support certification, enrollment, feasibility and confirmatory H3 inference remain open.
 
+The [H3 joint-power development review](evidence/independent/h3-joint-power/README.md) reproduced six-bit simulation aggregation and exact one-sided binomial limits at `f5e74db`. It confirmed that all assigned cells remain visible when a condition is short or missing. Model calibration, real coverage, joint power and final sample-size selection still require the independently observed pilot and prospective methods review.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |
