@@ -11,6 +11,8 @@ execution, authority and runtime read-back all remain bound. The
 independent audit's completed read-back or failed attempt must agree
 with the submitted disposition. A failed attempt reference is hashed
 from the exact receipt string, preserving formatting and line endings.
+An independently classified ambiguous read-back may have a successful
+process exit. The other unresolved reasons require a nonzero exit.
 
 The replay uses the three prior public fixture assignments and their
 captured terminal and process outputs. Authority and scope come from the

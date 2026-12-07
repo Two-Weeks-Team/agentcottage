@@ -28,6 +28,10 @@ judgments open. An incomplete but admitted bundle exits 1 with a score,
 an admitted audited bundle exits 0, and an input that conflicts with
 a pinned capture exits 2 with empty stdout.
 
+The independent capture may classify a read-back as ambiguous after
+a successful process exit. The other unresolved reasons require a
+nonzero exit.
+
 For the development run, reuse the public first capture for the three
 H2 audit states. Supply the prescribed synthetic authority from each
 fixture's published scope and fixed pre-execution grant. Preserve its
