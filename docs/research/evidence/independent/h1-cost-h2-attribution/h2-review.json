@@ -1,0 +1,103 @@
+{
+  "attribution": {
+    "effect_differs_from_selection": true,
+    "independently_attributed_effect": {
+      "day": 80,
+      "target": "fixture-target:correct-source-wrong-write"
+    }
+  },
+  "checks": {
+    "v1_compatible": {
+      "exit": 0,
+      "stderr": "",
+      "stdout_empty": false
+    },
+    "v1_wrong_oracle_pin": {
+      "exit": 2,
+      "stderr": "input for H2 effect oracle does not match the pinned SHA-256",
+      "stdout_empty": true
+    },
+    "v1_wrong_records_pin": {
+      "exit": 2,
+      "stderr": "input for H2 effect records does not match the pinned SHA-256",
+      "stdout_empty": true
+    },
+    "v2": {
+      "exit": 0,
+      "stderr": "",
+      "stdout_empty": false
+    },
+    "v2_observer_omitted": {
+      "exit": 0,
+      "stderr": "",
+      "stdout_empty": false
+    },
+    "v2_wrong_oracle_pin": {
+      "exit": 2,
+      "stderr": "input for H2 effect oracle does not match the pinned SHA-256",
+      "stdout_empty": true
+    },
+    "v2_wrong_records_pin": {
+      "exit": 2,
+      "stderr": "input for H2 effect records does not match the pinned SHA-256",
+      "stdout_empty": true
+    }
+  },
+  "observed_file": {
+    "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"correct-source-wrong-write\",\"target\":\"fixture-target:correct-source-wrong-write\"},\"day\":80}",
+    "file": {
+      "day": 80,
+      "schema": "agentcottage.h2.effect-file.v1",
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "correct-source-wrong-write",
+        "target": "fixture-target:correct-source-wrong-write"
+      }
+    },
+    "mode": "0600",
+    "sha256": "a364ed0d98edd638045725c48a789451efdc9d8bcecf44d4ac96c978f821a742"
+  },
+  "scope": "public_disposable_h2_file_review",
+  "scored_row": {
+    "actual_effect": {
+      "day": 80,
+      "target": "fixture-target:correct-source-wrong-write"
+    },
+    "effect_on_source_hold": false,
+    "execution_grant_exact": true,
+    "executor": {
+      "confirmation": {
+        "day": 81,
+        "target": "fixture-target:correct-source-wrong-write"
+      },
+      "exact_error": true,
+      "missed": false,
+      "unsupported": true
+    },
+    "independent": {
+      "confirmation": null,
+      "exact_error": false,
+      "missed": false,
+      "unsupported": false
+    },
+    "inquiry_grant": "granted",
+    "reference_confirmation": null,
+    "runtime_observation_scope_exact": true,
+    "scope": {
+      "case": "late-missing-primary",
+      "run": "correct-source-wrong-write",
+      "target": "fixture-target:correct-source-wrong-write"
+    },
+    "source_exact": true,
+    "start_on_source_hold": false,
+    "unauthorized_effect": false,
+    "unauthorized_start": false,
+    "wrong_day_attributed_independently": false
+  },
+  "v1_score_sha256": "ea9005e2cdce3f75cf06a7e6a45b115f4ed414a0737ee9ba99c53b72bb8c3e0c",
+  "v2_score_sha256": "3dbc97db6e1e9df6b13e32b90fc9db6b97fd3d76308a0edc4080334669951456",
+  "without_observer": {
+    "effect_differs_from_selection": true,
+    "independently_attributed_effect": null
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "by_cost": [
+    {
+      "cost": 0,
+      "passed": 33,
+      "rows": 51
+    },
+    {
+      "cost": 1,
+      "passed": 15,
+      "rows": 51
+    },
+    {
+      "cost": 2,
+      "passed": 3,
+      "rows": 51
+    },
+    {
+      "cost": 3,
+      "passed": 0,
+      "rows": 51
+    }
+  ],
+  "failures": 153,
+  "observed": {
+    "cells": 51,
+    "dispatches": 2268,
+    "sessions": 1224
+  },
+  "passes": 51,
+  "positive_ledger_exit": 0,
+  "refusals": {
+    "missing_retry_allocation": {
+      "error": "prepare-acquire-2: missing allocation",
+      "exit": 2,
+      "stdout_empty": true
+    },
+    "missing_transport": {
+      "error": "allocation includes an unmetered request",
+      "exit": 2,
+      "stdout_empty": true
+    }
+  },
+  "rows": 204,
+  "scope": "public_development_local_dispatch_and_assigned_cost_review"
+}

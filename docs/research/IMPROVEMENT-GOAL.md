@@ -20,6 +20,8 @@ H3 has a separate [paired contrast preparation checkpoint](evidence/independent/
 
 The [H1 and H2 development correction review](evidence/independent/h1h2-correction/README.md) pins two separate descendants of the reviewed PR #15 head. The H1 fixture distinguishes explicit empty, omitted and unavailable replies and retains dispatches for unrecorded routes. The H2 review verifies two wrong-day disposable writes, the observer omission control and current-grant refusals. These results leave independent confirmation, authenticated transport capture, actor enrollment and native studies open.
 
+The [subsequent cost and actual-attribution review](evidence/independent/h1-cost-h2-attribution/README.md) independently reconciles local dispatches with assigned synthetic proof charges at `a8c56b5` and verifies the v2 separation of actual write attribution and intended confirmation at `37b5d08`. The reviewed H2 v1 outputs retain their original bytes. These are development checkpoints under the existing gates.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |
