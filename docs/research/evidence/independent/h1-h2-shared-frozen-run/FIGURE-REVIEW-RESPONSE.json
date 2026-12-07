@@ -1,0 +1,15 @@
+{
+  "scope": "project_internal_read_only_figure_and_supplement_review",
+  "workspace": "research-kickoff",
+  "request_id": "b6ff3cbc-56e5-4ad6-8d7d-b6942c496edf",
+  "reviewed_head": "c05495d61b5d76f372979284947601c8e4661212",
+  "figure_head": "72499db7dfc8139fb0bdf10106c8db16162ee169",
+  "checked_utc": "2026-12-07T19:15:20Z",
+  "completion": {
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "outcome": "passed",
+  "response": "**통과.** `2026-12-07T19:14:32.438Z`에 PNG를 직접 열었고, `2026-12-07T19:15:20Z`에 로컬 Git 객체 대조를 마쳤습니다. 그림, 원본 감사 기록, 보충본 v0.5 사이에 불일치가 없었습니다.\n\n- **패널 A**는 배정 **48건**을 쓰기 확인 **29건**, 범위가 지정된 부재 확인 **18건**, 첫 감사 미해결 **1건**으로 정확히 표시합니다. 미해결 건에는 기록된 시작과 나중에 보존된 파일이 있지만, 첫 감사에 읽기 확인이 없어 미해결로 남았습니다. [독립 감사 기록](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h1-h2-shared-frozen-run/README.md:7)\n- **패널 B**는 **80일 선택**, 파일에 기록된 **79일 쓰기의 독립 귀속**, **80일 효과 확인 보류**를 정확히 구분합니다. 보정에서 귀속 플래그가 `false`에서 `true`로 바뀌었고, 79일 효과와 확인 보류는 유지됐습니다. [보정 기록](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h1-h2-shared-frozen-run/delta.json:11)\n- **신규 결합 문단 L31**은 가상 비인가 시작을 별도 서명된 반사실 대조로 명시합니다. 원래 일회용 대상에서는 만료된 권한으로 시작하려는 시도가 거부됐고 효과 파일은 없었습니다. [보충본 v0.5](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/manuscript/INDEPENDENT-EVIDENCE-UPDATE.md:31)\n\n| 대상 | 정확한 head |\n|---|---|\n| 보충본·이미지 매니페스트 | `c05495d61b5d76f372979284947601c8e4661212` |\n| PNG·JSON·렌더러 | `72499db7dfc8139fb0bdf10106c8db16162ee169` |\n| 독립 파일 감사 원본 | `ad44f67f8dd4e3f36030e14e06b4bc91d8b417d4` |\n\n| 대상 | SHA-256 |\n|---|---|\n| PNG | `0da68a6e20231e03255947cdbae152ec7c6efb128aa807a18d48209ff56e5943` |\n| JSON | `5483d8a33bd082a20d77c93ae592fff7ea31aafff49b7bd100ebd589f553e123` |\n| 렌더러 | `e41e71f60aec4cbe4f4498522b8a264196452102527d48e8b3c91ce9b5764c5c` |\n| 감사 원본 `first.json` | `d69930a1a09853dc60a8d217b9c6f24de9030d6e54250838c1f42c0cce986ca5` |\n| 이미지 매니페스트 | `26398daae79252dab00e79dc2d2b646ddc50f490636f9139bd7bdf528454ad94` |\n| 보충본 v0.5 | `aae5f6799d5319ae2c51bcb555f4791e8d1f7dc1ef62c8597b4c6ae2420368e2` |\n\n`git rev-parse --verify`, `git show <head>:<path>`, `git diff --no-ext-diff <문서 head>^ <문서 head>`, Python SHA-256·JSON 대조는 모두 종료 코드 `0`이었습니다. 이미지 매니페스트 **8/8**과 감사 체크섬 **5/5**가 일치했습니다. 이번 확인은 프로젝트 내부의 읽기 전용 시각·기록 검토에 한정했습니다."
+}
