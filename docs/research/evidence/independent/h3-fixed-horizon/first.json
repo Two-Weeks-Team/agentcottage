@@ -1,0 +1,12 @@
+{
+  "adjusted_selected": 13,
+  "cells": 98,
+  "declared_replicates": 12000,
+  "design_sha256": "fc4213ffb3fdcc36982678eebc8ce8d28b24752c1ac18bbcf37ef89b75ce6867",
+  "exit": 0,
+  "grid_complete": true,
+  "nominal_selected": 12,
+  "output_sha256": "9ef9327830867b27a01d4e85bf26e6d34ae9b0355494eef962b0fa069c06b54b",
+  "runs_sha256": "4149f13acaaa3d0500eb3aba316cb9becf51781dffff1173d5196c87fa9b2d31",
+  "scope": "synthetic positive control for a fixed horizon above the minimum"
+}

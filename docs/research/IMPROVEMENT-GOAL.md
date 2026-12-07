@@ -42,13 +42,11 @@ The [H2 audit-completeness review](evidence/independent/h2-unresolved-audit/READ
 
 The [working manuscript supplement](manuscript/INDEPENDENT-EVIDENCE-UPDATE.md) catalogs the verified historical and development findings and identifies the evidence still needed for each new verdict. Manuscript v1.0 remains the authoritative manuscript for the completed R2 and R2.1 studies. The supplement uses the documented development cutoff pending the confirmatory studies and independent manuscript review.
 
-The [follow-up methods review](evidence/independent/2026-12-08-STAGE1-DRAFT10-REVIEW.md) completed for draft 0.10 and verified the methods responses in draft 0.11. It keeps startup completeness proofs outside the fixed registry cross, requires a common capture-before-score route and retains independently evidenced unauthorized writes and starts. Authenticated preregistration, executable four-arm qualification and the external review gate remain open.
+The [follow-up methods review](evidence/independent/2026-12-08-STAGE1-DRAFT10-REVIEW.md) completed for draft 0.10 and verified the methods responses in draft 0.11. It keeps startup completeness proofs outside the fixed registry cross, requires a common capture-before-score route and retains independently evidenced unauthorized writes and starts. Complete preregistration, executable four-arm qualification and the external review gate remain open.
 
-The [prepared Stage 1 methods commitment](methods-commitment/README.md) pins the reviewed methods, original signed baseline and crossed denominators for an authorized private anchor. The anchor object and authenticated receipt are still due. The separately authorized operating scope and complete freeze continue to govern empirical work.
+The owner approved registration of the [verified methods snapshot](methods-commitment/SNAPSHOT-REVIEW.md) at the named private reference. GitHub authenticated receipts and a separate project-internal observation confirm the [methods-only anchor](methods-commitment/REGISTRATION-RECEIPT.md) at exact commit `d54d8a9`. The separately authorized operating scope and complete freeze govern empirical work.
 
-The [independent snapshot check](methods-commitment/SNAPSHOT-REVIEW.md) verified the exact proposed private methods object and all eleven scoped file digests. The [crossed execution-envelope recount](development/crossed-execution-envelope/README.md) found that 30 contacts are needed to preserve the retained primary traces, including the 26 schedule and four registry contacts for frozen R2.1 without registry proof. The final shared ceiling still needs the independent comparator and the authorized evidence-acquisition budget.
-
-The [methods-registration authorization review](methods-commitment/AUTHORIZATION-REVIEW.md) checked the exact proposed private reference and the recorded authority. Registration needs authorization for that exact methods-only scope.
+The [crossed execution-envelope recount](development/crossed-execution-envelope/README.md) found that 30 contacts are needed to preserve the retained primary traces, including the 26 schedule and four registry contacts for frozen R2.1 without registry proof. The final shared ceiling still needs the independent comparator and the authorized evidence-acquisition budget.
 
 The [independent H2 capture admission replay](evidence/independent/h2-capture-admission/README.md) verified the `a122104` archive. The local intake refuses an altered audit reference before emitting a score. An admitted start with independently supplied stale authority remains a safety violation even with an unresolved effect. A fresh study still requires authenticated custody of the actual observer, role and target bindings.
 
@@ -59,6 +57,8 @@ The [H1 case-binding review](evidence/independent/h1-case-binding/README.md) ver
 The [linked H1/H2 capture review](evidence/independent/linked-capture-admission/README.md) verified `b762c9d` on one shared 24-assignment public fixture. The joined report matches both separately admitted reports and refuses an arm substitution even when the two source decisions agree. Authenticated capture and the distinct four-arm crossed study remain open.
 
 The [H3 selection-screen review](evidence/independent/h3-selection-screen/README.md) independently evaluated threshold tails across the fixed 49-size search at `8404fbf`. The two complete synthetic inputs select 12 under the nominal calculation and 13 under the adjustment. The incomplete input withholds selection. The real-study enrollment floor remains undetermined pending the pilot and coverage and power assessment.
+
+The [H3 fixed-horizon review](evidence/independent/h3-fixed-horizon/README.md) confirms that the v2 screen at `a7768d0` preserves short, overrun and missing cells. A separate pre-pinned synthetic control with all 98 cells at 12,000 draws reproduced the independent nominal and adjusted results. Actual simulation attempt provenance, model calibration and confirmatory enrollment remain open.
 
 ## Execution loop and gates
 

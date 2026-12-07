@@ -1,0 +1,30 @@
+{
+  "authenticated_receipts": {
+    "commit": {
+      "git_commit_signature": {
+        "reason": "unsigned",
+        "verified": false
+      },
+      "parent": "1460755873575c1ef73734065f27cad6402078ad",
+      "request_id": "D057:25F8EF:AAB39:1284A8:6B16DE79",
+      "server_date_utc": "2026-12-07T16:27:37Z",
+      "sha256": "86424e95037297805ef29adb27a63827dfc423cde9f080535de080e8ef88f2f6",
+      "status": 200,
+      "tree": "1a2fc84b113a8f4c76a9adba49ebcd2cd3140616"
+    },
+    "ref": {
+      "request_id": "D056:3E9D9A:A3FEA:121089:6B16DE79",
+      "server_date_utc": "2026-12-07T16:27:37Z",
+      "sha256": "550a28b527054199ae2c8b4573d1ae600577b0291c8dcd963c7945053005d8c5",
+      "status": 200
+    }
+  },
+  "object": "d54d8a9736b106cf8db53d9ca88387e7996ff225",
+  "push_exit": 0,
+  "push_finished_utc": "2026-12-07T16:26:46Z",
+  "push_started_utc": "2026-12-07T16:26:45Z",
+  "ref": "refs/heads/ComBba/agentcottage-stage1-methods-v0.11",
+  "repository": "Two-Weeks-Team/agentcottage",
+  "scope": "methods-only registration",
+  "unchanged_main": "1460755873575c1ef73734065f27cad6402078ad"
+}
