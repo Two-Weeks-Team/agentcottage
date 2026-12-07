@@ -1,0 +1,7 @@
+independent_verifier_head=7dfdff284ca8d1082536dc278f6f9272592ef5b6
+$ git archive <verifier-head> -- <verifier> <first.json> | tar -xf - -C <exact-archive>
+exit=0
+$ timeout 25 python3 -B <exact-archive>/verify_receipt_join.py <evidence-archive>
+exit=0
+$ cmp exact first.json to replay
+exit=0
