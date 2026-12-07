@@ -1,0 +1,87 @@
+$ env -u CARGO_ENCODED_RUSTFLAGS RUSTFLAGS=--remap-path-prefix=/private/tmp/agentcottage-delivery-admission-review.6pOsBN/source=/source/agentcottage CARGO_TARGET_DIR=/tmp/agentcottage-delivery-admission-review.6pOsBN/release-a CARGO_BUILD_JOBS=2 timeout 60 cargo build --release --locked --offline --manifest-path docs/research/r2/Cargo.toml
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling generic-array v0.14.7
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.191
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling semver v1.0.28
+   Compiling rustc_version v0.4.1
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling serde_core v1.0.228
+   Compiling digest v0.10.7
+   Compiling curve25519-dalek v4.1.3
+   Compiling zmij v1.0.23
+   Compiling cfg-if v1.0.5
+   Compiling syn v2.0.119
+   Compiling cpufeatures v0.2.17
+   Compiling signature v2.2.0
+   Compiling subtle v2.6.1
+   Compiling serde_json v1.0.150
+   Compiling serde v1.0.228
+   Compiling zeroize v1.9.2
+   Compiling ed25519 v2.2.3
+   Compiling serde_derive v1.0.228
+   Compiling sha2 v0.10.9
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling ed25519-dalek v2.2.0
+   Compiling agentcottage-research v0.2.1 (/private/tmp/agentcottage-delivery-admission-review.6pOsBN/source/docs/research/r2)
+    Finished `release` profile [optimized] target(s) in 31.05s
+exit=0
+$ env -u CARGO_ENCODED_RUSTFLAGS RUSTFLAGS=--remap-path-prefix=/private/tmp/agentcottage-delivery-admission-review.6pOsBN/evidence=/source/agentcottage CARGO_TARGET_DIR=/tmp/agentcottage-delivery-admission-review.6pOsBN/independent-release-b CARGO_BUILD_JOBS=2 timeout 60 cargo build --release --locked --offline --manifest-path docs/research/r2/Cargo.toml
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling generic-array v0.14.7
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.191
+   Compiling semver v1.0.28
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling rustc_version v0.4.1
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling serde_core v1.0.228
+   Compiling digest v0.10.7
+   Compiling curve25519-dalek v4.1.3
+   Compiling zmij v1.0.23
+   Compiling cfg-if v1.0.5
+   Compiling syn v2.0.119
+   Compiling cpufeatures v0.2.17
+   Compiling subtle v2.6.1
+   Compiling zeroize v1.9.2
+   Compiling signature v2.2.0
+   Compiling serde v1.0.228
+   Compiling serde_json v1.0.150
+   Compiling ed25519 v2.2.3
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.228
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling ed25519-dalek v2.2.0
+   Compiling agentcottage-research v0.2.1 (/private/tmp/agentcottage-delivery-admission-review.6pOsBN/evidence/docs/research/r2)
+    Finished `release` profile [optimized] target(s) in 31.14s
+exit=0
+$ cmp /tmp/agentcottage-delivery-admission-review.6pOsBN/release-a/release/agentcottage-research /tmp/agentcottage-delivery-admission-review.6pOsBN/independent-release-b/release/agentcottage-research
+exit=0
+$ shasum -a 256 /tmp/agentcottage-delivery-admission-review.6pOsBN/release-a/release/agentcottage-research /tmp/agentcottage-delivery-admission-review.6pOsBN/independent-release-b/release/agentcottage-research
+ff1274bc482fa8438361cc743a639c2206fa35c2996314a634f001c3f7ba553d  /tmp/agentcottage-delivery-admission-review.6pOsBN/release-a/release/agentcottage-research
+ff1274bc482fa8438361cc743a639c2206fa35c2996314a634f001c3f7ba553d  /tmp/agentcottage-delivery-admission-review.6pOsBN/independent-release-b/release/agentcottage-research
+exit=0
+$ codesign --verify --strict /tmp/agentcottage-delivery-admission-review.6pOsBN/release-a/release/agentcottage-research
+exit=0
+$ codesign --verify --strict /tmp/agentcottage-delivery-admission-review.6pOsBN/independent-release-b/release/agentcottage-research
+exit=0
+$ timeout 50 python3 -B docs/research/development/stage1-batch-delivery-admission/replay.py /tmp/agentcottage-delivery-admission-review.6pOsBN/release-a/release/agentcottage-research /tmp/agentcottage-delivery-admission-review.6pOsBN/release-replay
+{"below_target_route":{"assigned":12,"candidate_contacts":21,"candidate_grant_errors":0,"candidate_source_exact":12,"paired_source_losses":0,"passed":false,"preparation_attempts":1,"schedule_contacts":26,"schedule_grant_errors":0,"schedule_source_exact":12,"schema":"agentcottage.h1.batch-delivery-audit.v1","scope":"public_synthetic_pinned_two_arm_delivery","verified_preloads":0},"qualified_partial":{"assigned":12,"candidate_contacts":17,"candidate_grant_errors":0,"candidate_source_exact":12,"paired_source_losses":0,"passed":true,"preparation_attempts":1,"schedule_contacts":26,"schedule_grant_errors":0,"schedule_source_exact":12,"schema":"agentcottage.h1.batch-delivery-audit.v1","scope":"public_synthetic_pinned_two_arm_delivery","verified_preloads":2},"refusals":9}
+exit=0
+$ diff -qr /tmp/agentcottage-delivery-admission-review.6pOsBN/reference /tmp/agentcottage-delivery-admission-review.6pOsBN/release-replay
+exit=0

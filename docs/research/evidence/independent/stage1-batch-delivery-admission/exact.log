@@ -1,0 +1,7 @@
+verification_head=f974627d32830a8eec4dcceb33fda1a545b03145
+$ git archive <head> -- <verifier> <first.json> | tar -xf - -C <exact-archive>
+exit=0
+$ timeout 35 python3 -B <exact-archive>/verify_admission.py <admission> <delivery> <batch> <candidate> <exact-replay>
+exit=0
+$ cmp exact first.json to archive replay summary
+exit=0
