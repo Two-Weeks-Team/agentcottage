@@ -1,0 +1,85 @@
+test_concurrent_conflicting_processes_yield_one_reservation (test_journal.NonceJournalOracle.test_concurrent_conflicting_processes_yield_one_reservation) ... FAIL
+test_existing_journal_cannot_be_reset_by_initialize (test_journal.NonceJournalOracle.test_existing_journal_cannot_be_reset_by_initialize) ... FAIL
+test_missing_journal_refuses_without_creating_database (test_journal.NonceJournalOracle.test_missing_journal_refuses_without_creating_database) ... ok
+test_partial_conflict_rolls_back_first_row_and_receipt (test_journal.NonceJournalOracle.test_partial_conflict_rolls_back_first_row_and_receipt) ... FAIL
+test_rehashed_request_in_foreign_cohort_cannot_consume_original_nonce (test_journal.NonceJournalOracle.test_rehashed_request_in_foreign_cohort_cannot_consume_original_nonce) ... FAIL
+test_restarted_audit_recovers_original_receipt_without_reserving_again (test_journal.NonceJournalOracle.test_restarted_audit_recovers_original_receipt_without_reserving_again) ... FAIL
+test_wrong_batch_pin_leaves_nonce_available (test_journal.NonceJournalOracle.test_wrong_batch_pin_leaves_nonce_available) ... FAIL
+test_wrong_journal_refuses_valid_batch (test_journal.NonceJournalOracle.test_wrong_journal_refuses_valid_batch) ... FAIL
+
+======================================================================
+FAIL: test_concurrent_conflicting_processes_yield_one_reservation (test_journal.NonceJournalOracle.test_concurrent_conflicting_processes_yield_one_reservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/test_journal.py", line 70, in test_concurrent_conflicting_processes_yield_one_reservation
+    self.init()
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/test_journal.py", line 31, in init
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : b"/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/journal.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_existing_journal_cannot_be_reset_by_initialize (test_journal.NonceJournalOracle.test_existing_journal_cannot_be_reset_by_initialize)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/test_journal.py", line 97, in test_existing_journal_cannot_be_reset_by_initialize
+    self.init()
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/test_journal.py", line 31, in init
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : b"/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/journal.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_partial_conflict_rolls_back_first_row_and_receipt (test_journal.NonceJournalOracle.test_partial_conflict_rolls_back_first_row_and_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/test_journal.py", line 63, in test_partial_conflict_rolls_back_first_row_and_receipt
+    self.init()
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/test_journal.py", line 31, in init
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : b"/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/journal.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rehashed_request_in_foreign_cohort_cannot_consume_original_nonce (test_journal.NonceJournalOracle.test_rehashed_request_in_foreign_cohort_cannot_consume_original_nonce)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/test_journal.py", line 58, in test_rehashed_request_in_foreign_cohort_cannot_consume_original_nonce
+    self.init()
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/test_journal.py", line 31, in init
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : b"/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/journal.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_restarted_audit_recovers_original_receipt_without_reserving_again (test_journal.NonceJournalOracle.test_restarted_audit_recovers_original_receipt_without_reserving_again)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/test_journal.py", line 45, in test_restarted_audit_recovers_original_receipt_without_reserving_again
+    self.init()
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/test_journal.py", line 31, in init
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : b"/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/journal.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_wrong_batch_pin_leaves_nonce_available (test_journal.NonceJournalOracle.test_wrong_batch_pin_leaves_nonce_available)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/test_journal.py", line 92, in test_wrong_batch_pin_leaves_nonce_available
+    self.init()
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/test_journal.py", line 31, in init
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : b"/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/journal.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_wrong_journal_refuses_valid_batch (test_journal.NonceJournalOracle.test_wrong_journal_refuses_valid_batch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/test_journal.py", line 84, in test_wrong_journal_refuses_valid_batch
+    self.init("different-synthetic-journal")
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/test_journal.py", line 31, in init
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : b"/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-journal/journal.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.256s
+
+FAILED (failures=7)
+
+exit=1

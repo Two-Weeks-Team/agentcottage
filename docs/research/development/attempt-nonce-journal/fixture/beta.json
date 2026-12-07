@@ -1,0 +1,12 @@
+{
+  "cohort": "cohort-b",
+  "journal_id": "synthetic-journal-a",
+  "rows": [
+    {
+      "attempt_id": "fresh-retry",
+      "request_json": "{\"channel\":\"route\",\"endpoint\":\"synthetic-relay\",\"nonce\":\"9292929292929292929292929292929292929292929292929292929292929292\",\"schema\":\"agentcottage.broker-request-development.v1\",\"scope_sha256\":\"abababababababababababababababababababababababababababababababab\",\"sequence\":2}\n",
+      "request_sha256": "11854a9ea799486f28b642d877325d0d57b738f2b4efb3f56e515cf6d2eb2fe1"
+    }
+  ],
+  "schema": "agentcottage.attempt-nonce-development.v1"
+}

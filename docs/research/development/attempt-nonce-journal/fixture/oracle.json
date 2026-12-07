@@ -1,0 +1,24 @@
+{
+  "audit_exit": 0,
+  "audit_of_refused_batch_exit": 2,
+  "concurrent_exit_multiset": [
+    0,
+    2
+  ],
+  "conflicting_batch_exit": 2,
+  "cross_cohort_reserve_exit": 2,
+  "first": {
+    "attempt_id": "initial",
+    "cohort": "cohort-a",
+    "journal_id": "synthetic-journal-a",
+    "nonce": "9191919191919191919191919191919191919191919191919191919191919191"
+  },
+  "fresh_after_rollback_exit": 0,
+  "fresh_reserve_exit": 0,
+  "missing_journal_exit": 2,
+  "reinitialize_exit": 2,
+  "recovery_same_receipt": true,
+  "repeated_reserve_exit": 2,
+  "wrong_journal_exit": 2,
+  "wrong_pin_exit": 2
+}
