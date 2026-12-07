@@ -1,0 +1,16 @@
+$ python3 -c import\ sys,cryptography\;\ print\(sys.version.split\(\)\[0\],cryptography.__version__\)
+3.12.4 48.0.0
+exit=0
+$ timeout 40 python3 -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-comparator-startup/check_snapshot.py /tmp/agentcottage-comparator-admission-review.uDNERG/target/debug/agentcottage-research /tmp/agentcottage-comparator-admission-review.uDNERG/replay /tmp/agentcottage-comparator-admission-review.uDNERG/cold /tmp/agentcottage-comparator-admission-review.uDNERG/control-final
+Verified 12 declarations and 24 signatures. A one-byte source change withheld 12; rebinding admitted 12.
+exit=0
+$ timeout 40 python3 -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-comparator-startup/check_snapshot.py /tmp/agentcottage-comparator-admission-review.uDNERG/release-target-a/release/agentcottage-research /tmp/agentcottage-comparator-admission-review.uDNERG/release-replay /tmp/agentcottage-comparator-admission-review.uDNERG/cold /tmp/agentcottage-comparator-admission-review.uDNERG/control-final-release
+Verified 12 declarations and 24 signatures. A one-byte source change withheld 12; rebinding admitted 12.
+exit=0
+$ diff -qr -x command.txt /tmp/agentcottage-comparator-admission-review.uDNERG/control-final /tmp/agentcottage-comparator-admission-review.uDNERG/control-final-release
+exit=0
+$ shasum -a 256 /tmp/agentcottage-comparator-admission-review.uDNERG/control-final/first.json /tmp/agentcottage-comparator-admission-review.uDNERG/control-final/original-signatures/stdout.json /tmp/agentcottage-comparator-admission-review.uDNERG/control-final/resealed-signatures/stdout.json
+5e78b1c75a8c12bdc5b6827808816ffc794afadd8e03fda2cf1b6f3b05b99cf8  /tmp/agentcottage-comparator-admission-review.uDNERG/control-final/first.json
+e975e3479119fc9830d688d754f20cdb7837feb429677b878b71d7928059220a  /tmp/agentcottage-comparator-admission-review.uDNERG/control-final/original-signatures/stdout.json
+46a3929440ea46b7a0fa950e0ffb77640b415cd3b2066381133c28e206040e14  /tmp/agentcottage-comparator-admission-review.uDNERG/control-final/resealed-signatures/stdout.json
+exit=0

@@ -1,0 +1,230 @@
+source=82292e16c6e5affafaa545bfe71beaaa77b9c4ee
+evidence=a707cbff886472d9f3396df93d7d073ceb4917b3
+$ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code 82292e16c6e5affafaa545bfe71beaaa77b9c4ee a707cbff886472d9f3396df93d7d073ceb4917b3 -- docs/research/r2 docs/research/development/h1-cold-start-admission/PLAN.md docs/research/development/h1-cold-start-admission/replay.py
+exit=0
+$ shasum -a 256 -c docs/research/development/h1-cold-start-admission/SHA256SUMS
+docs/research/GOAL.md: OK
+docs/research/development/h1-authenticated-costs/probe.py: OK
+docs/research/development/h1-cold-start-admission/PLAN.md: OK
+docs/research/development/h1-cold-start-admission/README.md: OK
+docs/research/development/h1-cold-start-admission/first.tar.gz: OK
+docs/research/development/h1-cold-start-admission/replay.py: OK
+docs/research/development/h1-cold-start-admission/summary.json: OK
+docs/research/development/h1-cold-start-admission/verification.log: OK
+docs/research/development/h1-frozen-input/replay.py: OK
+docs/research/development/h1-h2-joint-assignment/replay.py: OK
+docs/research/development/h1-source-admission/replay.py: OK
+docs/research/development/h1-transport-coverage/replay.py: OK
+docs/research/development/h2-effects/target-fixture.py: OK
+docs/research/development/stage1-batch-composition/first.tar.gz: OK
+docs/research/development/stage1-composed-admission/replay.py: OK
+docs/research/development/stage1-proof-replay/first.tar.gz: OK
+docs/research/development/stage1-proof-replay/fixtures.py: OK
+docs/research/development/stage1-proof-replay/replay.py: OK
+docs/research/r2/Cargo.lock: OK
+docs/research/r2/Cargo.toml: OK
+docs/research/r2/src/batch_admission.rs: OK
+docs/research/r2/src/batch_admission/matrix.rs: OK
+docs/research/r2/src/broker_reply.rs: OK
+docs/research/r2/src/crossed.rs: OK
+docs/research/r2/src/effect_capture.rs: OK
+docs/research/r2/src/effect_dev.rs: OK
+docs/research/r2/src/h1_cost_capture.rs: OK
+docs/research/r2/src/h1_cost_capture/cold_start.rs: OK
+docs/research/r2/src/h1_cost_capture/condition.rs: OK
+docs/research/r2/src/h1_cost_capture/joint.rs: OK
+docs/research/r2/src/h1_cost_capture/proof.rs: OK
+docs/research/r2/src/h1_cost_capture/source.rs: OK
+docs/research/r2/src/h1_cost_capture/source/frozen.rs: OK
+docs/research/r2/src/h1_cost_capture/transport.rs: OK
+docs/research/r2/src/h2_canonical.rs: OK
+docs/research/r2/src/ledger.rs: OK
+docs/research/r2/src/linked_capture.rs: OK
+docs/research/r2/src/linked_capture/attestation.rs: OK
+docs/research/r2/src/main.rs: OK
+docs/research/r2/src/model.rs: OK
+docs/research/r2/src/proof_capture.rs: OK
+docs/research/r2/src/resilient.rs: OK
+docs/research/r2/src/run.rs: OK
+docs/research/r2/src/score.rs: OK
+docs/research/r2/src/signed.rs: OK
+docs/research/r2/src/signed_broker.rs: OK
+docs/research/r2/src/stream.rs: OK
+docs/research/r2/src/tests.rs: OK
+docs/research/r2/src/tests/broker_boundary.rs: OK
+docs/research/r2/src/tests/crossed_scoring.rs: OK
+docs/research/r2/src/tests/effect_rehearsal.rs: OK
+docs/research/r2/src/tests/ledger_accounting.rs: OK
+docs/research/r2/src/tests/resilient_inquiry.rs: OK
+docs/research/r2/src/tests/signed_coverage.rs: OK
+docs/research/r2/src/tests/stream_boundary.rs: OK
+docs/research/r2/src/tests/synthetic_bounds.rs: OK
+docs/research/r2/src/tests/witness_preparation.rs: OK
+docs/research/r2/src/witness.rs: OK
+exit=0
+$ shasum -a 256 docs/research/development/h1-cold-start-admission/SHA256SUMS docs/research/development/h1-cold-start-admission/first.tar.gz docs/research/development/h1-cold-start-admission/summary.json
+093acd72949bce11367f1501ab3caea39a4d4cea3e3425b0a357762c9c7ffe4f  docs/research/development/h1-cold-start-admission/SHA256SUMS
+2a96df65d9355e20f8db821c601c30f39fc775664afe9d72f532db1c52ffd6ad  docs/research/development/h1-cold-start-admission/first.tar.gz
+a65d1de81a96e19983262e530a1655850bbb0e01ccc8be8eb3b9063e20764cb1  docs/research/development/h1-cold-start-admission/summary.json
+exit=0
+$ cargo fmt --check --manifest-path docs/research/r2/Cargo.toml
+exit=0
+$ timeout 60 cargo test --locked --offline --manifest-path docs/research/r2/Cargo.toml
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling generic-array v0.14.7
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.191
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling semver v1.0.28
+   Compiling rustc_version v0.4.1
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling serde_core v1.0.228
+   Compiling digest v0.10.7
+   Compiling curve25519-dalek v4.1.3
+   Compiling zmij v1.0.23
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.2.17
+   Compiling syn v2.0.119
+   Compiling signature v2.2.0
+   Compiling serde_json v1.0.150
+   Compiling serde v1.0.228
+   Compiling zeroize v1.9.2
+   Compiling subtle v2.6.1
+   Compiling serde_derive v1.0.228
+   Compiling ed25519 v2.2.3
+   Compiling sha2 v0.10.9
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling ed25519-dalek v2.2.0
+   Compiling agentcottage-research v0.2.1 (/private/tmp/agentcottage-h1-cold-start-review.xL3tdu/source/docs/research/r2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.50s
+     Running unittests src/main.rs (/tmp/agentcottage-h1-cold-start-review.xL3tdu/target/debug/deps/agentcottage_research-d228dc56f0bb3140)
+
+running 80 tests
+test h1_cost_capture::condition::tests::literal_claim_and_unavailable_modes_stay_distinct ... ok
+test h1_cost_capture::condition::tests::the_balanced_pair_does_not_depend_on_attachment_loss ... ok
+test h1_cost_capture::source::frozen::tests::frozen_serialization_preserves_json_escapes_and_matches_ascii_unicode_encoding ... ok
+test effect_capture::tests::a_failed_audit_binds_the_exact_captured_receipt_bytes ... ok
+test h1_cost_capture::source::tests::terminal_binds_assigned_case_grant_and_the_ordered_inquiry ... ok
+test proof_capture::tests::repeated_and_unreached_witness_checks_cannot_establish_a_quorum ... ok
+test proof_capture::tests::zero_dispatch_proof_requires_the_assigned_terminal_case ... ok
+test h1_cost_capture::transport::tests::observed_ordinals_increase_within_each_run_phase_and_channel ... ok
+test h1_cost_capture::transport::tests::independently_observed_cross_channel_dispatch_times_must_match_ordinals ... ok
+test tests::broker_boundary::broker_registry_preserves_literal_scope_and_classifies_withholding ... ok
+test h1_cost_capture::source::frozen::tests::the_signed_startup_directory_cannot_carry_preloaded_route_or_registry_replies ... ok
+test tests::broker_boundary::broker_rejects_corrupt_route_body_and_mismatched_enrollment ... ok
+test tests::broker_boundary::broker_retains_distinct_empty_timeout_and_unrecorded_outcomes ... ok
+test tests::corrupt_target_observation_is_invalid_instead_of_a_candidate_error ... ok
+test linked_capture::attestation::tests::canonical_payload_requires_the_signed_role_and_exact_receipt_text ... ok
+test signed_broker::tests::one_key_cannot_claim_distinct_endpoint_actors ... ok
+test tests::crossed_scoring::a_recovered_gap_cannot_explain_a_shortened_broadcast ... ok
+test tests::crossed_scoring::a_meter_entry_cannot_expand_the_frozen_schedule_directory ... ok
+test tests::crossed_scoring::a_registry_capture_gap_withholds_only_its_own_paired_comparison ... ok
+test tests::crossed_scoring::cheap_wrong_source_and_overbudget_authorized_runs_are_distinct_failures ... ok
+test tests::crossed_scoring::inquiry_scoring_preserves_source_and_contact_counts_without_execution_claims ... ok
+test tests::crossed_scoring::rejects_unfrozen_scope_and_duplicate_grid_coordinates ... ok
+test tests::crossed_scoring::missing_or_incoherent_cells_remain_inconclusive_without_dropping_the_denominator ... ok
+test tests::crossed_scoring::unrecorded_charged_request_withholds_the_profile_verdict_without_discarding_arm_totals ... ok
+test tests::current_coverage_allows_a_skip_with_unreachable_advisory ... ok
+test tests::crossed_scoring::nonterminal_gaps_cannot_explain_a_missing_source_terminal ... ok
+test tests::crossed_scoring::valid_three_arm_cells_keep_counts_without_passing_the_complete_comparison ... ok
+test tests::current_registry_claim_requires_exact_scoped_startup_fields ... ok
+test tests::effect_rehearsal::actual_wrong_day_can_be_attributed_without_crediting_the_source ... ok
+test tests::effect_rehearsal::an_unintended_write_can_be_attributed_without_confirming_the_selection ... ok
+test tests::effect_rehearsal::effect_audit_disposition_preserves_an_unauthorized_start_with_unknown_effect ... ok
+test tests::effect_rehearsal::effect_audit_disposition_keeps_assigned_failures_distinct_from_absence ... ok
+test tests::effect_rehearsal::effect_audit_disposition_rejects_an_incompatible_readback_or_role ... ok
+test tests::effect_rehearsal::independently_audited_bytes_must_be_scoped_and_intact ... ok
+test tests::effect_rehearsal::missing_expected_independent_observation_is_counted ... ok
+test tests::explicitly_granted_advisory_route_can_correct_the_wrong_broadcast_effect ... ok
+test tests::effect_rehearsal::unsupported_claims_and_missing_confirmations_are_scored_separately ... ok
+test tests::effect_rehearsal::role_target_and_authority_boundaries_apply_independently ... ok
+test tests::false_closure_without_coverage_keeps_schedule_inquiry ... ok
+test tests::false_claim_does_not_modify_the_modeled_target_or_independent_observation ... ok
+test tests::invalid_and_conflicting_authority_stop_inquiry_and_start ... ok
+test tests::ledger_accounting::proof_use_with_no_upstream_capture_needs_a_specific_equal_access_inventory ... ok
+test tests::ledger_accounting::budget_uses_individually_metered_preparation_and_failed_attempts ... ok
+test tests::ledger_accounting::retains_retries_and_batch_members_and_counts_denied_attempts ... ok
+test tests::observer_faults_withhold_independent_confirmation ... ok
+test tests::resilient_inquiry::a_quorum_cannot_override_a_current_contradiction_and_advisory_evidence ... ok
+test tests::ledger_accounting::rejects_fabrication_omission_and_duplicate_accounting ... ok
+test tests::ledger_accounting::root_proof_basis_requires_a_delivered_and_allocated_acquisition ... ok
+test tests::ledger_accounting::root_proof_basis_does_not_blanket_other_roots_with_one_charge ... ok
+test tests::resilient_inquiry::counts_distinct_witnesses_across_relays_and_requires_matching_bindings ... ok
+test tests::resilient_inquiry::grant_and_independent_effect_confirmation_remain_separate ... ok
+test tests::resilient_inquiry::one_dishonest_witness_cannot_hide_a_late_governing_or_conflicting_receipt ... ok
+test tests::resilient_inquiry::no_authenticated_coverage_needs_all_twenty_six_schedule_contacts ... ok
+test tests::resilient_inquiry::attributable_upstream_requests_use_the_same_budget_headroom ... ok
+test tests::signed_coverage::pinned_roster_rejects_key_alias_and_weak_key_and_duplicate_actor ... ok
+test tests::signed_coverage::a_reused_role_or_another_snapshot_cannot_make_a_valid_pair ... ok
+test tests::stale_conflicts_and_silent_route_are_scored_separately ... ok
+test tests::resilient_inquiry::all_prespecified_relay_erasure_masks_preserve_exact_sources_and_charge_fallback ... ok
+test tests::signed_coverage::grant_and_directory_changes_and_expired_snapshots_force_safe_fallback ... ok
+test tests::stream_boundary::a_delivered_reply_requires_an_explicit_nullable_receipt ... ok
+test tests::stream_boundary::a_complete_empty_read_and_an_unavailable_route_are_not_equivalent ... ok
+test tests::stream_boundary::candidate_stops_after_queried_signed_pair_without_reading_the_unreached_reply ... ok
+test tests::stream_boundary::comparator_reports_dispatch_before_reached_reply_errors_and_uses_valid_newer_data ... ok
+test tests::stream_boundary::preloaded_and_live_signatures_share_a_distinct_witness_quorum ... ok
+test tests::synthetic_bounds::h1_unattested_omissions_are_indistinguishable_and_can_change_the_correct_source ... ok
+test tests::stream_boundary::preloaded_proof_avoids_dispatch_only_for_the_candidate ... ok
+test tests::stream_boundary::external_pins_bind_arm_directory_and_trust_before_any_dispatch ... ok
+test tests::synthetic_bounds::h2_exact_readback_cannot_make_a_dishonest_coverage_claim_a_correct_source ... ok
+test tests::stream_boundary::proves_the_directory_and_each_requested_response_are_distinct_boundaries ... ok
+test tests::synthetic_bounds::h2_grants_and_attribution_remain_separate_across_the_synthetic_fault_product ... ok
+test tests::stream_boundary::preloaded_fallback_preserves_newer_truth_and_authority ... ok
+test tests::stream_boundary::preloaded_proof_cannot_hide_an_advisory_or_outlive_the_snapshot ... ok
+test tests::witness_preparation::an_authorized_complete_snapshot_yields_the_candidate_message ... ok
+test tests::witness_preparation::batch_keeps_order_and_rejects_every_row_when_one_scope_is_invalid ... ok
+test tests::witness_preparation::snapshot_hash_and_independent_directory_scope_fail_closed ... ok
+test tests::witness_preparation::private_witness_input_values_never_appear_in_rejected_diagnostics ... ok
+test tests::witness_preparation::late_governing_truth_prevents_an_honest_statement ... ok
+test tests::witness_preparation::an_omitted_route_is_distinct_from_evidenced_empty_and_unavailable ... ok
+test tests::crossed_scoring::a_complete_development_grid_keeps_all_144_profiles ... ok
+test tests::signed_coverage::signed_witnesses_reproduce_each_frozen_relay_erasure_profile ... ok
+
+test result: ok. 80 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+exit=0
+$ timeout 60 cargo clippy --locked --offline --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+    Checking typenum v1.20.1
+    Checking libc v0.2.191
+    Checking generic-array v0.14.7
+    Checking cfg-if v1.0.5
+    Checking cpufeatures v0.2.17
+    Checking serde_core v1.0.228
+    Checking crypto-common v0.1.7
+    Checking block-buffer v0.10.4
+    Checking digest v0.10.7
+    Checking signature v2.2.0
+    Checking zeroize v1.9.2
+    Checking subtle v2.6.1
+    Checking curve25519-dalek v4.1.3
+    Checking ed25519 v2.2.3
+    Checking sha2 v0.10.9
+    Checking zmij v1.0.23
+    Checking memchr v2.8.3
+    Checking itoa v1.0.19
+    Checking ed25519-dalek v2.2.0
+    Checking serde_json v1.0.150
+    Checking serde v1.0.228
+    Checking agentcottage-research v0.2.1 (/private/tmp/agentcottage-h1-cold-start-review.xL3tdu/source/docs/research/r2)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.13s
+exit=0
+$ timeout 60 cargo build --locked --offline --manifest-path docs/research/r2/Cargo.toml
+   Compiling agentcottage-research v0.2.1 (/private/tmp/agentcottage-h1-cold-start-review.xL3tdu/source/docs/research/r2)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 11.25s
+exit=0
+$ timeout 55 python3 -B docs/research/development/h1-cold-start-admission/replay.py /tmp/agentcottage-h1-cold-start-review.xL3tdu/target/debug/agentcottage-research /tmp/agentcottage-h1-cold-start-review.xL3tdu/replay
+{"changed_trust_pin":{"observed_frozen":2,"opaque_startup":34,"pinned_startup_disagrees":12},"cold_charges_retained":98,"comparisons_admitted":0,"effect_assignments":48,"observed_cold":{"observed_frozen":2,"observed_pinned":12,"opaque_startup":34},"old_signature_domain_refused":1,"preloaded_excluded":{"observed_frozen":1,"opaque_startup":23,"preload_interface":24},"preloaded_marker_removed":{"observed_frozen":1,"opaque_startup":24,"preload_interface":23},"warm_charges_retained":91,"warm_unresolved_audits":1,"warm_wrong_day_attributed":79}
+exit=0
+$ mkdir /tmp/agentcottage-h1-cold-start-review.xL3tdu/reference
+exit=0
+$ tar -xzf docs/research/development/h1-cold-start-admission/first.tar.gz -C /tmp/agentcottage-h1-cold-start-review.xL3tdu/reference
+exit=0
+$ diff -qr /tmp/agentcottage-h1-cold-start-review.xL3tdu/reference /tmp/agentcottage-h1-cold-start-review.xL3tdu/replay
+exit=0
+$ cmp docs/research/development/h1-cold-start-admission/summary.json /tmp/agentcottage-h1-cold-start-review.xL3tdu/replay/summary.json
+exit=0
