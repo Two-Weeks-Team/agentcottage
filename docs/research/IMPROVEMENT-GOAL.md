@@ -52,6 +52,8 @@ The [H1 capture-admission review](evidence/independent/h1-capture-admission/READ
 
 The [H1 case-binding review](evidence/independent/h1-case-binding/README.md) verified `517ccd0`. At zero ordinary dispatches, a terminal record for another fixture case now stops the cost admission path. The fresh comparison needs the custodian's explicit mapping from run, arm and condition to independently assigned case and root IDs.
 
+The [linked H1/H2 capture review](evidence/independent/linked-capture-admission/README.md) verified `b762c9d` on one shared 24-assignment public fixture. The joined report matches both separately admitted reports and refuses an arm substitution even when the two source decisions agree. Authenticated capture and the distinct four-arm crossed study remain open.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |

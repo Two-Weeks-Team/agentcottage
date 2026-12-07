@@ -1,0 +1,8 @@
+{
+  "scope": "project-internal independent visual review of historical deterministic R2",
+  "session": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+  "request_id": "a40710e8-148d-4f87-bac3-bf836484541a",
+  "state": "done",
+  "checked_utc": "2026-12-07T16:07:37Z",
+  "response": "Visually inspected all three panels of `AgentCottage-R2-Baseline.png` at commit `4a93144e80e544af1c7c59ff3474e632e262a734`, blob `1ea932e8d328a5737f575506e6ace14198588c24`. **Checked UTC:** `2026-12-07T16:07:37Z`.\n\n- **Dispatch cost:** 29 selective versus 36 broadcast contacts across **24 granted pairs**, a **19.4%** reduction. The dashed line correctly marks **25 contacts**, the largest integer that meets the 30% target. Selective was exact on **20/24**, with **four paired losses** and four gains. H1 remains unsupported.\n- **Source exactness:** **28/32** for the versioned schedule policy versus **20/32** for the unversioned policy.\n- **Confirmation errors:** **0 versus 4** across **32 cases** is the descriptive sum of unsupported plus missed confirmations. The executor’s four comprise **three unsupported and one missed**. The footnote correctly preserves the original unsupported-only gate of **0 versus 3**.\n\nThe PNG SHA-256 matched `7197019281962ba067baca99e462d875974aa8cfae2b0023c90fa437224d7410`. All four sidecar arm rows matched `R2-FIRST-RESULT.md` at `628699fcf3caf4bf8dc06aea52ec981fb0c5f207`. No discrepancies found. [Figure](https://github.com/Two-Weeks-Team/agentcottage/blob/4a93144e80e544af1c7c59ff3474e632e262a734/output/figures/AgentCottage-R2-Baseline.png) · [First-result record](https://github.com/Two-Weeks-Team/agentcottage/blob/628699fcf3caf4bf8dc06aea52ec981fb0c5f207/docs/research/R2-FIRST-RESULT.md#L22-L33)"
+}

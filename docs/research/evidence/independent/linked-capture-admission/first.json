@@ -1,0 +1,21 @@
+{
+  "counts": {
+    "assigned": 24,
+    "audit_unresolved": 1,
+    "broadcast_contacts": 26,
+    "candidate_contacts": 18,
+    "source_exact": 24,
+    "starts": 16
+  },
+  "reused_target": {
+    "exit": 2,
+    "stderr": "linked assignments reuse an effect target",
+    "stdout_bytes": 0
+  },
+  "scope": "public two-arm linked development replay",
+  "separate_reports_match_linked": true,
+  "standalone_exits": {
+    "h1": 0,
+    "h2": 1
+  }
+}
