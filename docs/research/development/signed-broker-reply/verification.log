@@ -1,0 +1,72 @@
+Clean Git archive fcb9bf1af4c0bf62f1dcebae976d1016c76dd5d4
+
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+cryptography 48.0.0
+$ timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml
+test result: ok. 65 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.17s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo build --offline --locked --manifest-path docs/research/r2/Cargo.toml
+exit=0
+
+$ timeout 60 python3 -B docs/research/development/signed-broker-reply/probe.py <scratch>/clean-target/debug/agentcottage-research <scratch>/clean-probe
+exit=0
+
+$ diff -qr <scratch>/first <scratch>/clean-probe
+exit=0
+
+$ timeout 60 python3 -B docs/research/development/signed-broker-reply/rehearse.py <scratch>/clean-target/debug/agentcottage-research <scratch>/frozen/docs/research/r2/target/release/agentcottage-research <scratch>/projection.py <scratch>/clean-paired
+exit=0
+
+$ diff -qr <scratch>/first-paired <scratch>/clean-paired
+exit=0
+
+Historical controls
+
+$ git verify-tag c5bff0b55be6e37261740082b231c78c7b152300 using the pinned project allowed-signers file
+exit=0
+$ shasum -a 256 -c docs/research/evidence/v21/R21-SHA256SUMS from the 4a54d16 archive
+17 files verified, exit=0
+$ RUSTFLAGS="--remap-path-prefix=$(pwd -P)=/source/agentcottage" timeout 60 cargo build --locked --offline --release --manifest-path docs/research/r2/Cargo.toml
+exit=0
+release SHA-256 9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83
+bridge SHA-256 c5a959ecf2d45f0e7468644a724823a67c9937cf70f306263dadc6e92f4e2dbe
+
+The initial signed rehearsal comparison to the historical archive exited 1.
+The measured difference contained only the two registry-empty controls added
+in 82632ee after that archive. A fresh run with the modeled-origin decoder
+matched every byte, including the added controls. The formal replay retains
+all current rows and also reconciles the historical archive separately.
