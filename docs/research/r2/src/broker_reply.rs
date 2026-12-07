@@ -1,0 +1,139 @@
+use crate::{
+    model::{Coverage, Receipt, valid_receipt},
+    signed::Attachment,
+    stream::{ReplyBody, read_frame},
+};
+use serde::{Deserialize, Serialize};
+use std::io::BufRead;
+
+const SCHEMA: &str = "agentcottage.broker-response-development.v1";
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Frame {
+    schema: String,
+    sequence: usize,
+    endpoint: String,
+    reply: Incoming,
+}
+
+#[derive(Deserialize)]
+#[serde(tag = "status", rename_all = "snake_case", deny_unknown_fields)]
+enum Incoming {
+    DeliveredRoute {
+        origin_ref: String,
+        receipt: Receipt,
+        attachments: Vec<Attachment>,
+    },
+    DeliveredRegistry {
+        origin_ref: String,
+        claim_json: String,
+    },
+    Empty {
+        origin_ref: String,
+    },
+    Timeout,
+    Unrecorded,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Channel {
+    Route,
+    Registry,
+}
+
+#[derive(Serialize)]
+pub(crate) struct Normalized {
+    outcome: &'static str,
+    stop: bool,
+    route_reply: Option<ReplyBody>,
+    registry_coverage: Option<Coverage>,
+}
+
+pub(crate) fn normalize(
+    input: &mut impl BufRead,
+    position: usize,
+    channel: &str,
+    endpoint: &str,
+    origin: &str,
+) -> Result<Normalized, String> {
+    let channel = match channel {
+        "route" => Channel::Route,
+        "registry" => Channel::Registry,
+        _ => return Err("invalid broker request channel".into()),
+    };
+    if position == 0 || !reference(endpoint) || !reference(origin) {
+        return Err("invalid broker request scope".into());
+    }
+    let frame: Frame = read_frame(input, "broker response")?;
+    if !input
+        .fill_buf()
+        .map_err(|_| "unreadable broker response")?
+        .is_empty()
+    {
+        return Err("trailing data after broker response".into());
+    }
+    if frame.schema != SCHEMA || frame.sequence != position || frame.endpoint != endpoint {
+        return Err("broker reply does not match its dispatch".into());
+    }
+    let mut result = Normalized {
+        outcome: "delivered",
+        stop: false,
+        route_reply: None,
+        registry_coverage: None,
+    };
+    match frame.reply {
+        Incoming::DeliveredRoute {
+            origin_ref,
+            receipt,
+            attachments,
+        } if channel == Channel::Route => {
+            if origin_ref != origin {
+                return Err("broker route origin mismatch".into());
+            }
+            if !valid_receipt(&receipt) {
+                return Err("invalid broker route receipt".into());
+            }
+            result.route_reply = Some(ReplyBody::Delivered {
+                receipt: Some(receipt),
+                attachments,
+            });
+        }
+        Incoming::DeliveredRegistry {
+            origin_ref,
+            claim_json,
+        } if channel == Channel::Registry => {
+            if origin_ref != origin {
+                result.outcome = "origin_rejected";
+            } else if let Ok(coverage) = serde_json::from_str(&claim_json) {
+                result.registry_coverage = Some(coverage);
+            } else {
+                result.outcome = "unrepresentable";
+            }
+        }
+        Incoming::Empty { origin_ref } => {
+            if origin_ref != origin {
+                return Err("broker empty origin mismatch".into());
+            }
+            result.outcome = "empty";
+            result.route_reply = (channel == Channel::Route).then_some(ReplyBody::Delivered {
+                receipt: None,
+                attachments: Vec::new(),
+            });
+        }
+        Incoming::Timeout => {
+            result.outcome = "timeout";
+            result.route_reply = (channel == Channel::Route).then_some(ReplyBody::Unavailable);
+        }
+        Incoming::Unrecorded => {
+            result.outcome = "unrecorded";
+            result.stop = true;
+        }
+        _ => return Err("broker reply channel mismatch".into()),
+    }
+    Ok(result)
+}
+
+fn reference(value: &str) -> bool {
+    !value.is_empty() && value.trim() == value && !value.chars().any(char::is_control)
+}

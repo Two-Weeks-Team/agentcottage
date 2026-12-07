@@ -102,9 +102,9 @@ struct Reply {
     response: ReplyBody,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(tag = "status", rename_all = "snake_case", deny_unknown_fields)]
-enum ReplyBody {
+pub(crate) enum ReplyBody {
     Delivered {
         #[serde(deserialize_with = "explicit_receipt")]
         receipt: Option<Receipt>,
@@ -266,7 +266,10 @@ fn serve_session(
     )
 }
 
-fn read_frame<T: DeserializeOwned>(input: &mut impl BufRead, name: &str) -> Result<T, String> {
+pub(crate) fn read_frame<T: DeserializeOwned>(
+    input: &mut impl BufRead,
+    name: &str,
+) -> Result<T, String> {
     let mut frame = Vec::new();
     let count = input
         .take((MAX_LINE_BYTES + 1) as u64)
