@@ -1,0 +1,63 @@
+{
+  "scope": "development_fixture_observation",
+  "sources": [
+    {
+      "path": "docs/research/development/h1-reply-evidence-scope/first.json",
+      "head": "7c75c035cdc546c3b9d15bfc6b4df516c1e21748",
+      "sha256": "44f73d5de7ddb43662257e0c9d715aa6acc17c2699637ffd80a94db8fb9cd6b1"
+    },
+    {
+      "path": "docs/research/evidence/independent/h1-dispatch-order/first.json",
+      "head": "08cf23197ee55c6c0c69a877fdc12921a3c86644",
+      "sha256": "852aa43c83b91d8e0936a78fe127d1469aa7721f507fdf35be8de645b7a527f4"
+    }
+  ],
+  "source_rows": [
+    {
+      "label": "Original submission",
+      "exact": 12,
+      "assigned_in_cell": 12,
+      "confirmed_attempts": 96,
+      "candidate_contacts": 18
+    },
+    {
+      "label": "One source changed",
+      "exact": 11,
+      "assigned_in_cell": 12,
+      "confirmed_attempts": 96,
+      "candidate_contacts": 18
+    }
+  ],
+  "observer_bytes_equal": true,
+  "order_rows": [
+    {
+      "label": "Reversed preparations",
+      "confirmed_attempts": 96,
+      "score_present": false,
+      "issue": "dispatch_order_mismatch"
+    },
+    {
+      "label": "Conflicting ordinal",
+      "confirmed_attempts": 96,
+      "score_present": false,
+      "issue": "dispatch_order_mismatch"
+    },
+    {
+      "label": "Conflicting phase",
+      "confirmed_attempts": 96,
+      "score_present": false,
+      "issue": "dispatch_order_mismatch"
+    },
+    {
+      "label": "Omissions + invalid allocation",
+      "confirmed_attempts": 96,
+      "score_present": false,
+      "transport_only_attempts": 2,
+      "allocation": "invalid"
+    }
+  ],
+  "old_reversal_report_present": true,
+  "new_reversal_report_present": false,
+  "image_sha256": "f6f2290d9b8d10113244a1204ed9e95cbf338f6aa4d13ec3bf0c2b11616306fa",
+  "matplotlib_version": "3.10.8"
+}
