@@ -60,6 +60,19 @@ class QualificationTests(unittest.TestCase):
         self.assertEqual(output["h1"]["coverage"]["confirmed_attempts"], 97)
         self.assertIsNone(output["h2"])
 
+    def test_incomplete_condition_receipt_preserves_otherwise_bound_effects(self):
+        del self.condition["source"]
+        output = combine(PINS, self.condition, self.joint)
+        self.assertEqual(output["problems"], ["condition_receipt_binding_invalid"])
+        self.assertIsNone(output["h1"])
+        self.assertEqual(output["h2"]["assigned"], 48)
+
+    def test_joint_receipt_missing_effect_audit_cannot_grade_h2(self):
+        del self.joint["joint"]["effect_audit"]
+        output = combine(PINS, self.condition, self.joint)
+        self.assertEqual(output["problems"], ["joint_receipt_binding_invalid"])
+        self.assertIsNone(output["h2"])
+
     def test_combining_preserves_first_child_objects(self):
         before = copy.deepcopy((self.condition, self.joint))
         output = combine(PINS, self.condition, self.joint)
