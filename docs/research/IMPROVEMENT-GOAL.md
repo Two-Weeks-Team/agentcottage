@@ -26,6 +26,8 @@ The [crossed condition audit](development/crossed-intake-audit/README.md) retain
 
 The [common response review](evidence/independent/common-reply-boundary/README.md) verifies paired first-fault stopping at `2f72731` and an intentionally different legacy timeout disposition. Specify registry refusal rules for both claimed and empty responses before applying origin faults to comparisons. Independently authenticate delivery and bind it to the assigned run and condition before using the development transport in fresh custody.
 
+The [follow-up exact-head review](evidence/independent/common-crossed-wrapper/README.md) reproduced the audit-before-score wrapper at `6616ab3`. The valid crossed score retains all 99 primary inconclusive cells. A relabeled input and an unpinned auditor both stopped before invoking the scorer. This supports the public development admission workflow. The actual comparison needs custody-controlled condition commitments and an authorized independent fourth arm.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |

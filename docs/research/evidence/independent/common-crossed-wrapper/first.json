@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "different_auditor": {
+      "exit": 2,
+      "score_stdout_bytes": 0,
+      "scorer_invocation": null,
+      "stderr": "Crossed development provenance pin mismatch"
+    },
+    "relabeled": {
+      "exit": 2,
+      "score_stdout_bytes": 0,
+      "scorer_invocation": null,
+      "stderr": "unavailable role 1 mask 0: frozen_r21/fixed-complete_closure-1 contact differs from pinned observation"
+    },
+    "valid": {
+      "exit": 1,
+      "score_stdout_bytes": 167903,
+      "scorer_invocation": {
+        "private_snapshot_mode": "0700",
+        "runs_sha256": "f628ac89071b86de1f67c4ebde12bb8e4eda8040b6b0a58e5d9b3729b1056710",
+        "same_snapshot_for_all_scored_inputs": true,
+        "scorer_called_after_audit": true
+      },
+      "stderr": ""
+    }
+  },
+  "scope": "public_development_crossed_wrapper_review"
+}
