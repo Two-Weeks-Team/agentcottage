@@ -1,5 +1,6 @@
 """Join two actual pinned Rust inquiry subprocesses to the public source gate."""
 
+import copy
 import json
 import subprocess
 import sys
@@ -73,7 +74,9 @@ def process(binary, arm, directory, trust, record, folder):
              "terminal.json": terminal_bytes, "stderr.log": stderr}
     for name, data in files.items():
         (folder / name).write_bytes(data)
-    record.update(terminal_json=terminal_bytes.decode(), exit_code=child.returncode, stderr=stderr.decode())
+    record.update(interface="modern_stream", startup_json=startup.decode(),
+                  terminal_json=terminal_bytes.decode(), exit_code=child.returncode, stderr=stderr.decode())
+    read["child_input_json"] = projected.decode()
     return {"arm": arm, "run": record["run"], "exit": child.returncode,
             "digests": {name: digest(data) for name, data in files.items()}}
 
@@ -100,23 +103,37 @@ def main():
         record, = [row for row in records if row["run"] == assignment["run"]]
         recorded.append(process(binary, arm, directory, trust, record, dest / arm))
 
-    evidence_dir = dest / "evidence"
-    evidence_dir.mkdir()
-    argv = [str(binary), SCORE]
-    for name, value in source_bundle(bundle, records).items():
-        output = evidence_dir / f"{name}.json"
-        output.write_bytes(encode(value))
-        argv += [str(output), pin(value)]
-    admitted = subprocess.run(argv, capture_output=True, timeout=20, check=False)
-    assert admitted.returncode == 1 and not admitted.stderr, admitted.stderr
-    report = json.loads(admitted.stdout)
+    def admit(name, processes):
+        evidence_dir = dest / name
+        evidence_dir.mkdir()
+        argv = [str(binary), SCORE]
+        for label, value in source_bundle(bundle, processes).items():
+            output = evidence_dir / f"{label}.json"
+            output.write_bytes(encode(value))
+            argv += [str(output), pin(value)]
+        admitted = subprocess.run(argv, capture_output=True, timeout=20, check=False)
+        assert admitted.returncode == 1 and not admitted.stderr, admitted.stderr
+        (evidence_dir / "score.json").write_bytes(admitted.stdout)
+        (evidence_dir / "exit.txt").write_text(f"{admitted.returncode}\n")
+        return json.loads(admitted.stdout)
+
+    report = admit("evidence", records)
     assert report["source"]["accepted_processes"] == 48 and not report["source"]["issues"]
+    assert report["source"]["checked_modern_processes"] == 2
     assert report["report"]["cells"][0]["arms"]["candidate"]["exact"] == 12
-    (dest / "score.json").write_bytes(admitted.stdout)
+    changed = copy.deepcopy(records)
+    changed_process = next(row for row in changed if row["run"] == recorded[0]["run"])
+    read, = changed_process["reads"]
+    projected = json.loads(read["child_input_json"])
+    projected["response"]["receipt"]["day"] = 81
+    read["child_input_json"] = encode(projected).decode() + "\n"
+    rejected = admit("altered-child-input", changed)
+    assert rejected["report"] is None and rejected["coverage"]["confirmed_attempts"] == 96
+    assert [row["kind"] for row in rejected["source"]["issues"]] == ["child_input_mismatch"]
     (dest / "summary.json").write_bytes(encode({
         "scope": "two captured disposable Rust subprocesses and 46 generated companion transcripts",
         "processes": recorded, "admitted_processes": report["source"]["accepted_processes"],
-        "attempts": report["coverage"]["confirmed_attempts"],
+        "attempts": report["coverage"]["confirmed_attempts"], "altered_child_input_score": False,
     }) + b"\n")
 
 

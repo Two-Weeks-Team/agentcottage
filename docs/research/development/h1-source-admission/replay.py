@@ -92,7 +92,8 @@ def fixture(binary, dest, archive):
         normalized = json.loads(result.stdout)
         assert normalized["outcome"] == outcome
         return {"request_sha256": digest(raw), "envelope_json": envelope.decode(),
-                "consumed_json": None if normalized["stop"] else result.stdout.decode()}
+                "consumed_json": None if normalized["stop"] else result.stdout.decode(),
+                "child_input_json": None}
 
     def source_records(bundle):
         meter = {row["event"]["id"]: row["event"]["outcome"] for row in bundle["cost"]["meter"]}
@@ -110,6 +111,7 @@ def fixture(binary, dest, archive):
                 "attempts": [json.loads(launch["request_json"])["endpoint"] for launch in launches],
             }).decode() + "\n"
             result.append({"run": assignment["run"], "startup_sha256": assignment["directory_sha256"],
+                           "interface": "common_adapter", "startup_json": None,
                            "reads": reads, "terminal_json": terminal, "exit_code": 0 if terminal else 2,
                            "stderr": "" if terminal else "fixture stopped on unrecorded reply"})
         return result

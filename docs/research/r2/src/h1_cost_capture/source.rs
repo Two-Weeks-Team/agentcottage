@@ -2,11 +2,12 @@ use super::{Assignment, Capture, Launch, MeterContact, Roster, transport};
 use crate::{
     broker_reply::Normalized,
     crossed::{Observed, Runs},
-    ledger::{Outcome, Phase},
+    ledger::{Arm, Outcome, Phase},
     linked_capture::attestation::{Binding, Signer, additional_key, canonical_digest},
     model::{Grant, Source},
     signed::digest_hex,
     signed_broker::{self, Request},
+    stream::captured_pinned_start_matches,
 };
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, io::Cursor};
@@ -36,10 +37,19 @@ pub(crate) struct Observations {
 struct Process {
     run: String,
     startup_sha256: String,
+    interface: Interface,
+    startup_json: Option<String>,
     reads: Vec<ReplyRead>,
     terminal_json: Option<String>,
     exit_code: i32,
     stderr: String,
+}
+
+#[derive(Clone, Copy, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+enum Interface {
+    CommonAdapter,
+    ModernStream,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -48,6 +58,7 @@ struct ReplyRead {
     request_sha256: String,
     envelope_json: String,
     consumed_json: Option<String>,
+    child_input_json: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -71,6 +82,7 @@ enum IssueKind {
     InvalidEndpointReply,
     DispositionMismatch,
     ConsumedInputMismatch,
+    ChildInputMismatch,
     TerminalMismatch,
     ForeignProcess,
 }
@@ -85,6 +97,7 @@ struct Issue<'a> {
 pub(crate) struct Audit<'a> {
     accepted_processes: usize,
     checked_policy_replies: usize,
+    checked_modern_processes: usize,
     issues: Vec<Issue<'a>>,
 }
 
@@ -144,6 +157,23 @@ fn check_process(
     if process.startup_sha256 != assignment.directory_sha256 {
         return Err(IssueKind::StartupMismatch);
     }
+    let modern = process.interface == Interface::ModernStream;
+    let startup_matches = match process.interface {
+        Interface::CommonAdapter => process.startup_json.is_none(),
+        Interface::ModernStream => {
+            matches!(assignment.arm, Arm::Candidate | Arm::ScheduleBroadcast)
+                && process.startup_json.as_deref().is_some_and(|raw| {
+                    captured_pinned_start_matches(
+                        raw,
+                        &assignment.directory_sha256,
+                        &assignment.root,
+                    )
+                })
+        }
+    };
+    if !startup_matches {
+        return Err(IssueKind::StartupMismatch);
+    }
     if attempts.len() != process.reads.len() {
         return Err(IssueKind::InquiryInventoryMismatch);
     }
@@ -180,6 +210,18 @@ fn check_process(
         };
         if read.consumed_json != consumed {
             return Err(IssueKind::ConsumedInputMismatch);
+        }
+        let child_input = if modern && !stopped {
+            Some(
+                normalized
+                    .modern_stream_input(request.sequence, &request.endpoint)
+                    .ok_or(IssueKind::ChildInputMismatch)?,
+            )
+        } else {
+            None
+        };
+        if read.child_input_json != child_input {
+            return Err(IssueKind::ChildInputMismatch);
         }
         endpoints.push(request.endpoint);
         *checked += 1;
@@ -279,26 +321,27 @@ pub(crate) fn audit<'a>(
     let mut result = Audit::default();
     for assignment in &cost.assignments {
         let run = assignment.run.as_str();
-        let issue = match processes.remove(run) {
-            Some(process) => {
-                let outcome =
-                    outcomes.get(&(assignment.key, assignment.arm, assignment.root.as_str()));
-                check_process(
-                    evidence,
-                    assignment,
-                    process,
-                    by_run.get(run).map_or(&[], Vec::as_slice),
-                    outcome.copied(),
-                    &mut result.checked_policy_replies,
-                )
-                .err()
-            }
-            None => Some(IssueKind::MissingProcess),
+        let Some(process) = processes.remove(run) else {
+            result.issues.push(Issue {
+                run,
+                kind: IssueKind::MissingProcess,
+            });
+            continue;
         };
-        if let Some(kind) = issue {
+        let outcome = outcomes.get(&(assignment.key, assignment.arm, assignment.root.as_str()));
+        if let Err(kind) = check_process(
+            evidence,
+            assignment,
+            process,
+            by_run.get(run).map_or(&[], Vec::as_slice),
+            outcome.copied(),
+            &mut result.checked_policy_replies,
+        ) {
             result.issues.push(Issue { run, kind });
         } else {
             result.accepted_processes += 1;
+            result.checked_modern_processes +=
+                usize::from(process.interface == Interface::ModernStream);
         }
     }
     result.issues.extend(processes.keys().map(|&run| Issue {

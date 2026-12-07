@@ -202,6 +202,17 @@ fn pinned_directory(directory_bytes: &[u8], directory_pin: &str) -> Result<Direc
     serde_json::from_slice(directory_bytes).map_err(|_| "invalid pinned public directory".into())
 }
 
+pub(crate) fn captured_pinned_start_matches(raw: &str, directory_pin: &str, case: &str) -> bool {
+    let mut input = std::io::Cursor::new(raw.as_bytes());
+    let Ok(start) = read_frame::<PinnedStart>(&mut input, "pinned start") else {
+        return false;
+    };
+    start.schema == PINNED_SCHEMA
+        && input.position() == raw.len() as u64
+        && pinned_directory(start.directory_json.as_bytes(), directory_pin)
+            .is_ok_and(|directory| directory.id == case)
+}
+
 pub(crate) fn serve(input: &mut impl BufRead, output: &mut impl Write) -> Result<(), String> {
     let start: Start = read_frame(input, "start")?;
     if start.schema != SCHEMA {

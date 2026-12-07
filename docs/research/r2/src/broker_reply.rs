@@ -193,6 +193,15 @@ pub(crate) fn reference(value: &str) -> bool {
 }
 
 impl Normalized {
+    pub(crate) fn modern_stream_input(&self, sequence: usize, route: &str) -> Option<String> {
+        let response = self.route_reply.as_ref()?;
+        Some(
+            serde_json::json!({"sequence": sequence, "route": route, "response": response})
+                .to_string()
+                + "\n",
+        )
+    }
+
     pub(crate) fn rejected_registry_origin() -> Self {
         Self {
             outcome: "origin_rejected",
