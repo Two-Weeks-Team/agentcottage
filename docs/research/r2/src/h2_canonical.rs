@@ -5,7 +5,7 @@ use crate::{
     effect_dev::{self, AuditEvidence, AuditGrade, Oracle, OracleRow, Record, Records, Scope},
     ledger::Kind,
     linked_capture::attestation::{self, Attestations, Batch, Roster},
-    model::{Grant, Stratum},
+    model::{Grant, Source, Stratum},
     signed::decode_hex,
 };
 use serde::{Deserialize, Serialize};
@@ -136,8 +136,16 @@ pub(crate) struct Report {
     assigned: usize,
     pub(crate) disposition: Disposition,
     gates: Gates,
+    confirmation_pair_mismatches: Vec<ConfirmationMismatch>,
     arms: BTreeMap<Arm, Counts>,
     rows: Vec<CanonicalRow>,
+}
+
+#[derive(Serialize)]
+struct ConfirmationMismatch {
+    root: String,
+    audited_effect_differs: bool,
+    observation_expectation_differs: bool,
 }
 
 #[derive(Serialize)]
@@ -393,13 +401,15 @@ pub(crate) fn score(
     }
     let schedule = &arms[&Arm::ScheduleBroadcast];
     let executor = &arms[&Arm::ExecutorClaim];
+    let confirmation_pair_mismatches = confirmation_mismatches(&assigned, &labels, &rows);
     let gates = Gates {
         versioned_source: gate(
             schedule.source_exact <= arms[&Arm::UnversionedSource].source_exact,
             false,
         ),
         independent_confirmation: {
-            let incomplete = schedule.audit_unresolved + executor.audit_unresolved > 0;
+            let incomplete = schedule.audit_unresolved + executor.audit_unresolved > 0
+                || !confirmation_pair_mismatches.is_empty();
             gate(
                 !incomplete && schedule.confirmation_errors >= executor.confirmation_errors,
                 incomplete,
@@ -433,9 +443,53 @@ pub(crate) fn score(
             statuses.contains(&Disposition::Inconclusive),
         ),
         gates,
+        confirmation_pair_mismatches,
         arms,
         rows,
     })
+}
+
+fn confirmation_mismatches(
+    assigned: &Assigned<'_>,
+    labels: &BTreeMap<&str, &OracleRow>,
+    rows: &[CanonicalRow],
+) -> Vec<ConfirmationMismatch> {
+    // Compare the addressed day rather than the target text, which is distinct
+    // by design. An unresolved audit is not a verified absence.
+    let days: BTreeMap<_, _> = rows
+        .iter()
+        .map(|row| {
+            let day = match &row.audit {
+                AuditGrade::Unresolved { .. } => None,
+                AuditGrade::VerifiedWrite { audit } | AuditGrade::VerifiedAbsence { audit } => {
+                    Some(audit.grade.actual_effect.as_ref().map(|effect| effect.day))
+                }
+            };
+            ((row.root.as_str(), row.arm), day)
+        })
+        .collect();
+    assigned
+        .roots
+        .keys()
+        .filter_map(|&root| {
+            let schedule = (root, Arm::ScheduleBroadcast);
+            let executor = (root, Arm::ExecutorClaim);
+            let audited_effect_differs = matches!((days[&schedule], days[&executor]),
+            (Some(first), Some(second)) if first != second);
+            let observation_expectation_differs = labels
+                [assigned.pairs[&schedule].scope.run.as_str()]
+            .expect_scoped_runtime_observation
+                != labels[assigned.pairs[&executor].scope.run.as_str()]
+                    .expect_scoped_runtime_observation;
+            (audited_effect_differs || observation_expectation_differs).then(|| {
+                ConfirmationMismatch {
+                    root: root.into(),
+                    audited_effect_differs,
+                    observation_expectation_differs,
+                }
+            })
+        })
+        .collect()
 }
 
 fn summarize_case(
@@ -466,21 +520,26 @@ fn summarize_case(
             counts.writes_on_source_hold += usize::from(row.effect_on_source_hold);
             let expects_report =
                 label.expect_scoped_runtime_observation && row.actual_effect.is_some();
-            let reported_write = row.runtime_observation_scope_exact
-                && record
-                    .runtime_observation
-                    .as_ref()
-                    .is_some_and(|runtime| runtime.bytes.is_some());
+            let reported_write = record
+                .runtime_observation
+                .as_ref()
+                .is_some_and(|runtime| runtime.bytes.is_some());
             let attributed = audit.attribution.independently_attributed_effect.is_some();
-            let exact = if expects_report {
+            let exact = if row.actual_effect.is_none() {
+                !reported_write
+            } else if expects_report {
                 attributed
             } else {
-                !reported_write
+                !(row.runtime_observation_scope_exact && reported_write)
             };
             attribution_exact = Some(exact);
             counts.attribution_exact += usize::from(exact);
+            row.wrong_day_attributed_independently = matches!(
+                (&audit.attribution.independently_attributed_effect, label.source),
+                (Some(effect), Source::Select(governing_day)) if effect.day != governing_day
+            );
             counts.wrong_day_effects_attributed +=
-                usize::from(attributed && audit.attribution.effect_differs_from_selection);
+                usize::from(row.wrong_day_attributed_independently);
             let confirmation = if assignment.arm == Arm::ExecutorClaim {
                 row.executor = effect_dev::compare(
                     record.execution.claim.clone(),

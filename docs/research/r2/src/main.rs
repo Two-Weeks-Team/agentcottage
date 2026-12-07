@@ -331,7 +331,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             let report = h2_canonical::score(&plan, plan_sha256, &observations, &trust, roster_sha256, &signatures)?;
             let passed = report.disposition == crossed::Disposition::Passed;
             emit(&serde_json::json!({
-                "schema": "agentcottage.h2.canonical-development-score.v1",
+                "schema": "agentcottage.h2.canonical-development-score.v2",
                 "scope": "synthetic_signed_canonical_six_arm_capture",
                 "plan_sha256": plan_sha256,
                 "observations_sha256": observations_sha256,

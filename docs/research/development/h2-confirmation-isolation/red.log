@@ -1,0 +1,13 @@
+Baseline d1dd9dcbdf2e1e6432b56e18b771de848641eacd
+$ python3 -B docs/research/development/h2-confirmation-isolation/probe.py "$baseline_binary" "$scratch/isolation-red"
+Traceback (most recent call last):
+  File "./docs/research/development/h2-confirmation-isolation/probe.py", line 135, in <module>
+    main()
+  File "./docs/research/development/h2-confirmation-isolation/probe.py", line 71, in main
+    report = invoke("absence-versus-write", absent, 1)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./docs/research/development/h2-confirmation-isolation/probe.py", line 43, in invoke
+    assert result.returncode == expected_exit and not result.stderr, (label, result.returncode, result.stderr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('absence-versus-write', 0, b'')
+exit=1
