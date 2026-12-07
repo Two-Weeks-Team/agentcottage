@@ -92,7 +92,7 @@ pub enum ObserverFault {
     ExecutorOrigin,
 }
 
-#[derive(Debug, Deserialize, Serialize)]
+#[derive(Debug, Deserialize, PartialEq, Eq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Action {
     pub granted: bool,

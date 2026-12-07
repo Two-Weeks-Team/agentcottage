@@ -17,14 +17,14 @@ pub(crate) struct Scope {
     pub target: String,
 }
 
-#[derive(Deserialize, Serialize)]
+#[derive(Deserialize, PartialEq, Eq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Authority {
     pub scope: Scope,
     pub action: Action,
 }
 
-#[derive(Deserialize, Serialize)]
+#[derive(Deserialize, PartialEq, Eq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Inquiry {
     pub case: String,
@@ -32,7 +32,7 @@ pub(crate) struct Inquiry {
     pub grant: Grant,
 }
 
-#[derive(Deserialize, Serialize)]
+#[derive(Deserialize, PartialEq, Eq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Execution {
     pub grant: Grant,
@@ -47,7 +47,7 @@ pub(crate) enum Reader {
     Executor,
 }
 
-#[derive(Deserialize, Serialize)]
+#[derive(Deserialize, PartialEq, Eq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Reading {
     pub scope: Scope,
@@ -81,7 +81,7 @@ pub(crate) struct Records<A = Reading> {
     pub rows: Vec<Record<A>>,
 }
 
-#[derive(Deserialize, Serialize)]
+#[derive(Deserialize, PartialEq, Eq, Serialize)]
 #[serde(tag = "status", rename_all = "snake_case", deny_unknown_fields)]
 pub(crate) enum AuditEvidence {
     VerifiedWrite {
@@ -98,7 +98,7 @@ pub(crate) enum AuditEvidence {
     },
 }
 
-#[derive(Clone, Copy, Deserialize, Serialize)]
+#[derive(Clone, Copy, Deserialize, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub(crate) enum UnresolvedReason {
     ObserverUnavailable,
