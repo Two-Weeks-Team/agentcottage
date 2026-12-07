@@ -10,6 +10,7 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
+use std::fmt::Write;
 
 const BINARY_SHA256: &str = "9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83";
 const ADAPTER_SHA256: &str = "c5a959ecf2d45f0e7468644a724823a67c9937cf70f306263dadc6e92f4e2dbe";
@@ -86,6 +87,21 @@ fn initial_case(raw: &str, assignment: &Assignment) -> Result<Case, IssueKind> {
     Ok(case)
 }
 
+fn legacy_ascii_json(json: &str) -> String {
+    let mut ascii = String::with_capacity(json.len() + 1);
+    // Python's JSON encoder escapes DEL and emits supplementary scalars as surrogate pairs.
+    for character in json.chars() {
+        if character <= '~' {
+            ascii.push(character);
+        } else {
+            for unit in character.encode_utf16(&mut [0; 2]) {
+                write!(&mut ascii, "\\u{unit:04x}").expect("writing to a String is infallible");
+            }
+        }
+    }
+    ascii
+}
+
 fn read_phase(
     invocations: &mut std::slice::Iter<'_, Invocation>,
     phase: Phase,
@@ -96,7 +112,8 @@ fn read_phase(
     if record.phase != phase {
         return Err(IssueKind::FrozenPhaseMismatch);
     }
-    let input = json!({"schema": model::SCHEMA, "rows": [case]}).to_string() + "\n";
+    let manifest = json!({"schema": model::SCHEMA, "rows": [case]}).to_string();
+    let input = legacy_ascii_json(&manifest) + "\n";
     if record.input_json != input {
         return Err(IssueKind::FrozenInputMismatch);
     }
@@ -246,6 +263,17 @@ impl Transcript {
 mod tests {
     use super::*;
     use crate::crossed::{Key, Registry};
+
+    #[test]
+    fn frozen_serialization_preserves_json_escapes_and_matches_ascii_unicode_encoding() {
+        let value = json!({"target": "서울 🧪\u{7f}\n\"\\"});
+        let escaped = legacy_ascii_json(&value.to_string());
+        assert_eq!(
+            escaped,
+            r#"{"target":"\uc11c\uc6b8 \ud83e\uddea\u007f\n\"\\"}"#,
+        );
+        assert_eq!(serde_json::from_str::<Value>(&escaped).unwrap(), value);
+    }
 
     #[test]
     fn the_signed_startup_directory_cannot_carry_preloaded_route_or_registry_replies() {

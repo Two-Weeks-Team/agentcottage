@@ -1,0 +1,4 @@
+Prior reviewed head 1372510 and public Unicode fixture 6d69abf.
+Prior verifier declined the actual historical phase receipts after transport admission.
+scorer exit=1
+{"score_present":false,"confirmed":97,"issues":[{"kind":"frozen_input_mismatch","run":"relay-0000-erased-1-complete.schedule_broadcast.public-closure-0"},{"kind":"frozen_input_mismatch","run":"relay-0000-erased-1-complete.frozen_r21.public-closure-0"}]}
