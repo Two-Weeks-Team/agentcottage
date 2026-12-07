@@ -1,0 +1,154 @@
+{
+  "actual_enrollment_or_outcomes": 0,
+  "allocation_replays": 36,
+  "binary_sha256": "c438bb831d89e9554c568cd6062006c186504084e881088d3fd90717182b28d9",
+  "blocks": [
+    {
+      "counter": 0,
+      "first_byte": 140,
+      "id": "development-block-0",
+      "matching_orders": 6,
+      "operator_to_arm": {
+        "development-op-0-a": "history_matched",
+        "development-op-0-b": "staffed",
+        "development-op-0-c": "current_context"
+      },
+      "sorted_arms": [
+        "history_matched",
+        "staffed",
+        "current_context"
+      ]
+    },
+    {
+      "counter": 0,
+      "first_byte": 131,
+      "id": "development-block-1",
+      "matching_orders": 6,
+      "operator_to_arm": {
+        "development-op-1-a": "current_context",
+        "development-op-1-b": "history_matched",
+        "development-op-1-c": "staffed"
+      },
+      "sorted_arms": [
+        "current_context",
+        "history_matched",
+        "staffed"
+      ]
+    },
+    {
+      "counter": 0,
+      "first_byte": 65,
+      "id": "development-block-2",
+      "matching_orders": 6,
+      "operator_to_arm": {
+        "development-op-2-a": "current_context",
+        "development-op-2-b": "history_matched",
+        "development-op-2-c": "staffed"
+      },
+      "sorted_arms": [
+        "current_context",
+        "history_matched",
+        "staffed"
+      ]
+    },
+    {
+      "counter": 0,
+      "first_byte": 34,
+      "id": "development-block-3",
+      "matching_orders": 6,
+      "operator_to_arm": {
+        "development-op-3-a": "current_context",
+        "development-op-3-b": "staffed",
+        "development-op-3-c": "history_matched"
+      },
+      "sorted_arms": [
+        "current_context",
+        "staffed",
+        "history_matched"
+      ]
+    },
+    {
+      "counter": 0,
+      "first_byte": 36,
+      "id": "development-block-4",
+      "matching_orders": 6,
+      "operator_to_arm": {
+        "development-op-4-a": "staffed",
+        "development-op-4-b": "history_matched",
+        "development-op-4-c": "current_context"
+      },
+      "sorted_arms": [
+        "staffed",
+        "history_matched",
+        "current_context"
+      ]
+    },
+    {
+      "counter": 1,
+      "first_byte": 204,
+      "id": "development-block-5",
+      "matching_orders": 6,
+      "operator_to_arm": {
+        "development-op-5-a": "staffed",
+        "development-op-5-b": "history_matched",
+        "development-op-5-c": "current_context"
+      },
+      "sorted_arms": [
+        "staffed",
+        "history_matched",
+        "current_context"
+      ]
+    }
+  ],
+  "controls": {
+    "changed_block": {
+      "blocks": 6,
+      "episodes": 18,
+      "exit": 0,
+      "minimum_met": true,
+      "roster_matches": false,
+      "seed_matches": true
+    },
+    "changed_seed": {
+      "blocks": 6,
+      "episodes": 18,
+      "exit": 0,
+      "minimum_met": true,
+      "roster_matches": true,
+      "seed_matches": false
+    },
+    "complete": {
+      "blocks": 6,
+      "episodes": 18,
+      "exit": 0,
+      "minimum_met": true,
+      "roster_matches": true,
+      "seed_matches": true
+    },
+    "short": {
+      "blocks": 5,
+      "episodes": 15,
+      "exit": 0,
+      "minimum_met": false,
+      "roster_matches": false,
+      "seed_matches": true
+    },
+    "wrong_arm": {
+      "exit": 2,
+      "reason": "arm differs from the frozen seed"
+    },
+    "wrong_plan_pin": {
+      "exit": 2,
+      "reason": "input bytes differ from the supplied freeze digest"
+    },
+    "wrong_seed_pin": {
+      "exit": 2,
+      "reason": "assignment seed differs from its supplied commitment"
+    }
+  },
+  "frozen_pins": {
+    "roster_sha256": "8f62b2ddf49f981bca3ab5446bd7010f123f85610a7b7dba0e155e8efb8f334f",
+    "seed_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd"
+  },
+  "scope": "development-only assignment and commitment check"
+}

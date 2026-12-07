@@ -170,6 +170,8 @@ The [M2 paired clock preflight review](evidence/independent/m2-clock-preflight/R
 
 The [H3 blinded evaluation exchange review](evidence/independent/h3-blinded-evaluation/README.md) verified `3fda4fc` with 31 locked tests, byte-identical replay and the independent synthetic oracle pinned before candidate review. All six hidden permutations retain the same normalized evaluator content with six different opaque-ID sets. Duplicate and foreign returns are refused, and a missing return retains all 36 assignments. The [wording follow-up](evidence/independent/h3-blinded-evaluation/WORDING-FOLLOWUP.md) verified `cae77db` against the same first fixture, with 34 unsubmitted slots, one awaiting a return and one joined. Authenticated evaluator custody and rubric, artifact redaction, proof verification, durable close and unblind, linkage to measured inputs and the real pilot remain open.
 
+The [H3 allocation freeze review](evidence/independent/h3-allocation-freeze/README.md) verified all 36 operator-order permutations on the locked feasibility binary from `aee851c`, including the rejection-sampling branch. A five-block plan and separately recomputed block or seed changes passed the structural CLI with their own valid file pins. Comparison to the original synthetic preallocation roster and seed commitments detected those changes. The real six-triple gate still needs the independently approved roster and seed chronology, actual roles and consent, and the final pre-outcome assignment commitment.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |

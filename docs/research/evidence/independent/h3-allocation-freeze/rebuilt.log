@@ -1,0 +1,30 @@
++zsh:6> tar -xf /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/exact.tar -C /private/tmp/agentcottage-h3-second.harxfI
++zsh:7> timeout 85 cargo build --locked --offline --release --manifest-path /private/tmp/agentcottage-h3-second.harxfI/docs/research/h3-feasibility/Cargo.toml --target-dir /private/tmp/agentcottage-h3-second.harxfI/target
+   Compiling proc-macro2 v1.0.107
+   Compiling typenum v1.20.1
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.228
+   Compiling libc v0.2.191
+   Compiling zmij v1.0.23
+   Compiling const-oid v0.10.3
+   Compiling serde_json v1.0.150
+   Compiling serde v1.0.228
+   Compiling cfg-if v1.0.5
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling hybrid-array v0.4.15
+   Compiling syn v2.0.119
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling cpufeatures v0.3.1
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling serde_derive v1.0.228
+   Compiling agentcottage-h3-feasibility v0.1.0 (/private/tmp/agentcottage-h3-second.harxfI/docs/research/h3-feasibility)
+    Finished `release` profile [optimized] target(s) in 7.80s
++zsh:8> cmp /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility /private/tmp/agentcottage-h3-second.harxfI/target/release/agentcottage-h3-feasibility
++zsh:9> shasum -a 256 /private/tmp/agentcottage-h3-second.harxfI/target/release/agentcottage-h3-feasibility
+c438bb831d89e9554c568cd6062006c186504084e881088d3fd90717182b28d9  /private/tmp/agentcottage-h3-second.harxfI/target/release/agentcottage-h3-feasibility
++zsh:10> set +x
+second build and cmp exit 0
