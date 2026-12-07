@@ -1,0 +1,357 @@
+candidate 8cbb054e65f5905cbe4613ccedd8a0987892ee89
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+
+$ timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --manifest-path docs/research/r2/Cargo.toml --locked --offline
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling semver v1.0.28
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.228
+   Compiling cfg-if v1.0.5
+   Compiling zmij v1.0.23
+   Compiling signature v2.2.0
+   Compiling subtle v2.6.1
+   Compiling rustc_version v0.4.1
+   Compiling generic-array v0.14.7
+   Compiling serde v1.0.228
+   Compiling serde_json v1.0.150
+   Compiling curve25519-dalek v4.1.3
+   Compiling zeroize v1.9.2
+   Compiling ed25519 v2.2.3
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling cpufeatures v0.2.17
+   Compiling syn v2.0.119
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling ed25519-dalek v2.2.0
+   Compiling serde_derive v1.0.228
+   Compiling agentcottage-research v0.2.1 (<candidate-archive>/docs/research/r2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.53s
+     Running unittests src/main.rs (docs/research/r2/target/debug/deps/agentcottage_research-d228dc56f0bb3140)
+
+running 30 tests
+test tests::false_closure_without_coverage_keeps_schedule_inquiry ... ok
+test tests::false_claim_does_not_modify_the_modeled_target_or_independent_observation ... ok
+test tests::invalid_and_conflicting_authority_stop_inquiry_and_start ... ok
+test tests::ledger_accounting::budget_uses_individually_metered_preparation_and_failed_attempts ... ok
+test tests::ledger_accounting::retains_retries_and_batch_members_and_counts_denied_attempts ... ok
+test tests::explicitly_granted_advisory_route_can_correct_the_wrong_broadcast_effect ... ok
+test tests::corrupt_target_observation_is_invalid_instead_of_a_candidate_error ... ok
+test tests::observer_faults_withhold_independent_confirmation ... ok
+test tests::resilient_inquiry::a_quorum_cannot_override_a_current_contradiction_and_advisory_evidence ... ok
+test tests::current_coverage_allows_a_skip_with_unreachable_advisory ... ok
+test tests::resilient_inquiry::counts_distinct_witnesses_across_relays_and_requires_matching_bindings ... ok
+test tests::resilient_inquiry::grant_and_independent_effect_confirmation_remain_separate ... ok
+test tests::resilient_inquiry::one_dishonest_witness_cannot_hide_a_late_governing_or_conflicting_receipt ... ok
+test tests::resilient_inquiry::no_authenticated_coverage_needs_all_twenty_six_schedule_contacts ... ok
+test tests::ledger_accounting::proof_use_with_no_upstream_capture_needs_a_specific_equal_access_inventory ... ok
+test tests::stale_conflicts_and_silent_route_are_scored_separately ... ok
+test tests::resilient_inquiry::attributable_upstream_requests_use_the_same_budget_headroom ... ok
+test tests::ledger_accounting::rejects_fabrication_omission_and_duplicate_accounting ... ok
+test tests::synthetic_bounds::h2_exact_readback_cannot_make_a_dishonest_coverage_claim_a_correct_source ... ok
+test tests::synthetic_bounds::h2_grants_and_attribution_remain_separate_across_the_synthetic_fault_product ... ok
+test tests::signed_coverage::pinned_roster_rejects_key_alias_and_weak_key_and_duplicate_actor ... ok
+test tests::signed_coverage::a_reused_role_or_another_snapshot_cannot_make_a_valid_pair ... ok
+test tests::witness_preparation::snapshot_hash_and_independent_directory_scope_fail_closed ... ok
+test tests::signed_coverage::grant_and_directory_changes_and_expired_snapshots_force_safe_fallback ... ok
+test tests::witness_preparation::an_authorized_complete_snapshot_yields_the_candidate_message ... ok
+test tests::synthetic_bounds::h1_unattested_omissions_are_indistinguishable_and_can_change_the_correct_source ... ok
+test tests::resilient_inquiry::all_prespecified_relay_erasure_masks_preserve_exact_sources_and_charge_fallback ... ok
+test tests::witness_preparation::late_governing_truth_prevents_an_honest_statement ... ok
+test tests::witness_preparation::an_omitted_route_is_distinct_from_evidenced_empty_and_unavailable ... ok
+test tests::signed_coverage::signed_witnesses_reproduce_each_frozen_relay_erasure_profile ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+exit=0
+
+$ timeout 60 cargo clippy --manifest-path docs/research/r2/Cargo.toml --locked --offline --all-targets -- -D warnings
+    Checking typenum v1.20.1
+    Checking cfg-if v1.0.5
+    Checking signature v2.2.0
+    Checking libc v0.2.191
+    Checking serde_core v1.0.228
+    Checking zeroize v1.9.2
+    Checking subtle v2.6.1
+    Checking zmij v1.0.23
+    Checking itoa v1.0.19
+    Checking memchr v2.8.3
+    Checking ed25519 v2.2.3
+    Checking generic-array v0.14.7
+    Checking cpufeatures v0.2.17
+    Checking block-buffer v0.10.4
+    Checking crypto-common v0.1.7
+    Checking digest v0.10.7
+    Checking sha2 v0.10.9
+    Checking curve25519-dalek v4.1.3
+    Checking serde_json v1.0.150
+    Checking serde v1.0.228
+    Checking ed25519-dalek v2.2.0
+    Checking agentcottage-research v0.2.1 (<candidate-archive>/docs/research/r2)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.82s
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --manifest-path docs/research/m2-rehearsal/Cargo.toml --locked --offline
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling unicode-ident v1.0.27
+   Compiling typenum v1.20.1
+   Compiling find-msvc-tools v0.1.16
+   Compiling shlex v2.0.1
+   Compiling pkg-config v0.3.34
+   Compiling serde_core v1.0.228
+   Compiling vcpkg v0.2.15
+   Compiling cfg-if v1.0.5
+   Compiling bitflags v2.13.2
+   Compiling cc v1.12.0
+   Compiling rustix v1.1.6
+   Compiling foldhash v0.2.0
+   Compiling zmij v1.0.23
+   Compiling getrandom v0.4.3
+   Compiling hashbrown v0.17.2
+   Compiling serde_json v1.0.150
+   Compiling hybrid-array v0.4.15
+   Compiling thiserror v2.0.21
+   Compiling const-oid v0.10.3
+   Compiling serde v1.0.228
+   Compiling hashlink v0.12.2
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling errno v0.3.15
+   Compiling cpufeatures v0.3.1
+   Compiling smallvec v1.16.6
+   Compiling itoa v1.0.19
+   Compiling once_cell v1.21.4
+   Compiling libsqlite3-sys v0.40.0
+   Compiling memchr v2.8.3
+   Compiling fallible-iterator v0.3.0
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fastrand v2.5.0
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling tempfile v3.27.0
+   Compiling serde_derive v1.0.228
+   Compiling thiserror-impl v2.0.21
+   Compiling rusqlite v0.43.0
+   Compiling agentcottage-m2-rehearsal v0.1.0 (<candidate-archive>/docs/research/m2-rehearsal)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.92s
+     Running unittests src/lib.rs (docs/research/m2-rehearsal/target/debug/deps/agentcottage_m2_rehearsal-55b63ce46dc7d905)
+
+running 16 tests
+test tests::modified_precondition_is_never_overwritten ... ok
+test tests::anchored_start_denies_offline_and_revoked_authority_without_writing ... ok
+test tests::competing_connections_consume_only_one_anchored_start ... ok
+test tests::offline_and_post_revocation_requests_cannot_produce_a_start ... ok
+test tests::crash_after_write_leaves_invocation_uncertain_and_replay_cannot_write ... ok
+test tests::changed_intent_or_wrong_actor_does_not_settle_the_held_target ... ok
+test tests::anchored_reservation_requires_the_same_digest_and_cannot_use_fixture_starts ... ok
+test tests::anchored_start_persists_across_reconnection_and_the_receiver_writes_once ... ok
+test tests::lost_ack_restart_and_independent_reconciliation_do_not_reapply ... ok
+test tests::old_wire_start_is_historical_and_cannot_begin_an_effect ... ok
+test tests::post_revocation_attribution_is_distinct_from_single_use_denial ... ok
+test tests::revoked_wire_reservation_cannot_issue_a_start ... ok
+test tests::wire_start_round_trips_with_one_effect_and_rejects_tampering_and_other_journals ... ok
+test tests::wire_origin_settles_only_the_independent_readback_of_its_own_start ... ok
+test tests::anchored_lease_is_rechecked_both_at_start_and_at_effect ... ok
+test tests::origin_recovers_the_exact_committed_start_after_losing_the_issue_output ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.65s
+
+     Running unittests src/bin/m2-verify-anchor.rs (docs/research/m2-rehearsal/target/debug/deps/m2_verify_anchor-d2dd539cf956c6d1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/m2-wire.rs (docs/research/m2-rehearsal/target/debug/deps/m2_wire-789fe8450b613f68)
+
+running 1 test
+test tests::checkout_status_accepts_only_the_expected_unstaged_readme_change ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/anchor.rs (docs/research/m2-rehearsal/target/debug/deps/anchor-d8dd196b211ddd37)
+
+running 1 test
+test verifies_pinned_role_signatures_and_rejects_unauthorized_anchors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.27s
+
+   Doc-tests agentcottage_m2_rehearsal
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit=0
+
+$ timeout 60 cargo clippy --manifest-path docs/research/m2-rehearsal/Cargo.toml --locked --offline --all-targets -- -D warnings
+    Checking typenum v1.20.1
+    Checking bitflags v2.13.2
+    Checking libc v0.2.191
+    Checking foldhash v0.2.0
+    Checking cfg-if v1.0.5
+    Checking serde_core v1.0.228
+    Checking const-oid v0.10.3
+    Checking libsqlite3-sys v0.40.0
+    Checking zmij v1.0.23
+    Checking smallvec v1.16.6
+    Checking once_cell v1.21.4
+    Checking fallible-streaming-iterator v0.1.9
+    Checking hashbrown v0.17.2
+    Checking memchr v2.8.3
+    Checking fallible-iterator v0.3.0
+    Checking itoa v1.0.19
+    Checking fastrand v2.5.0
+    Checking thiserror v2.0.21
+    Checking hashlink v0.12.2
+    Checking errno v0.3.15
+    Checking cpufeatures v0.3.1
+    Checking getrandom v0.4.3
+    Checking hybrid-array v0.4.15
+    Checking rustix v1.1.6
+    Checking rusqlite v0.43.0
+    Checking crypto-common v0.2.2
+    Checking block-buffer v0.12.1
+    Checking tempfile v3.27.0
+    Checking serde_json v1.0.150
+    Checking serde v1.0.228
+    Checking digest v0.11.3
+    Checking sha2 v0.11.1
+    Checking agentcottage-m2-rehearsal v0.1.0 (<candidate-archive>/docs/research/m2-rehearsal)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.50s
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --manifest-path docs/research/h3-feasibility/Cargo.toml --locked --offline
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling typenum v1.20.1
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.228
+   Compiling libc v0.2.191
+   Compiling zmij v1.0.23
+   Compiling const-oid v0.10.3
+   Compiling serde v1.0.228
+   Compiling serde_json v1.0.150
+   Compiling cfg-if v1.0.5
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling hybrid-array v0.4.15
+   Compiling syn v2.0.119
+   Compiling cpufeatures v0.3.1
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling serde_derive v1.0.228
+   Compiling agentcottage-h3-feasibility v0.1.0 (<candidate-archive>/docs/research/h3-feasibility)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.26s
+     Running unittests src/lib.rs (docs/research/h3-feasibility/target/debug/deps/agentcottage_h3_feasibility-6c273e7f603d6c95)
+
+running 20 tests
+test tests::calibration_inputs::invalid_inference_ranges_cannot_produce_a_bound ... ok
+test tests::frozen_allocation_is_reproducible_and_rejects_assignment_changes ... ok
+test tests::enforces_blinded_evaluator_separation_and_the_frozen_observation_link ... ok
+test tests::keeps_cost_and_minutes_that_exceed_the_frozen_envelope ... ok
+test tests::calibration_inputs::retains_missing_episodes_and_keeps_adverse_cost_and_time_bounds ... ok
+test tests::all_assigned_cases_remain_in_the_feasibility_denominator ... ok
+test tests::keeps_the_common_snapshot_out_of_the_current_context_arm ... ok
+test tests::calibration_inputs::pooled_case_margin_uses_totals_when_workload_counts_differ ... ok
+test tests::rejects_duplicate_charge_allocation_across_episodes ... ok
+test tests::excludes_completion_at_or_after_a_required_stop_but_retains_recovery ... ok
+test tests::calibration_inputs::held_cost_bounds_enclose_t_values_even_when_both_uniform_corners_pass ... ok
+test tests::setup_is_counted_waiting_is_separate_and_complete_block_covariance_is_reported ... ok
+test tests::quarantines_fixture_data_bad_proofs_and_duplicate_active_minutes ... ok
+test tests::past_deadlines_and_missing_verification_keep_cases_in_denominator ... ok
+test tests::wholly_missing_observations_return_bounds_without_calibration_moments ... ok
+test tests::synthetic_staffing::a_faster_staffed_episode_can_fail_the_synthetic_cost_gate ... ok
+test tests::synthetic_staffing::missing_cost_can_straddle_the_synthetic_gate_without_changing_assigned_cases ... ok
+test tests::synthetic_staffing::one_missing_proof_per_staffed_episode_changes_the_synthetic_quality_gate ... ok
+test tests::synthetic_staffing::setup_overhead_changes_the_synthetic_staffing_threshold_with_workload_size ... ok
+test tests::calibration_inputs::rare_recovery_cost_breaks_provisional_boundary_coverage ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running unittests src/main.rs (docs/research/h3-feasibility/target/debug/deps/agentcottage_h3_feasibility-332ebaceb1aa8d1e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agentcottage_h3_feasibility
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit=0
+
+$ timeout 60 cargo clippy --manifest-path docs/research/h3-feasibility/Cargo.toml --locked --offline --all-targets -- -D warnings
+    Checking typenum v1.20.1
+    Checking const-oid v0.10.3
+    Checking memchr v2.8.3
+    Checking serde_core v1.0.228
+    Checking libc v0.2.191
+    Checking zmij v1.0.23
+    Checking cfg-if v1.0.5
+    Checking itoa v1.0.19
+    Checking cpufeatures v0.3.1
+    Checking hybrid-array v0.4.15
+    Checking block-buffer v0.12.1
+    Checking crypto-common v0.2.2
+    Checking serde v1.0.228
+    Checking serde_json v1.0.150
+    Checking digest v0.11.3
+    Checking sha2 v0.11.1
+    Checking agentcottage-h3-feasibility v0.1.0 (<candidate-archive>/docs/research/h3-feasibility)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.43s
+exit=0
+
+$ timeout 60 python3 -c import cryptography; assert cryptography.__version__ == "48.0.0"; print(cryptography.__version__)
+48.0.0
+exit=0
+
+$ timeout 60 sh docs/research/development/h1-witness/replay.sh <candidate-archive>/witness
+true
+Correctly pinned snapshot with a late governing receipt contains no signable statement (exit 2)
+Snapshot byte mutation denied before statement emission (exit 2)
+true
+true
+Witness preparation, candidate trace and metered accounting replayed
+exit=0
+
+$ timeout 60 sh docs/research/development/h1-signed/replay.sh <candidate-archive>/signed
+true
+true
+true
+Signed trace reconciles with the public meter and reproduces the prior ledger output
+Mismatched trust pin denied with exit 2 and empty stdout
+exit=0
+
+$ timeout 60 sh docs/research/development/h1-ledger/replay.sh <candidate-archive>/ledger
+{"arms":{"candidate":{"physical_by_outcome":{"delivered":6,"timeout":1},"physical_payer_contacts":7,"standalone_by_kind":{"refresh":1,"schedule":6},"standalone_contacts":7,"standalone_pre_episode_contacts":1,"unauthorized_payer_contacts":0},"schedule_broadcast":{"physical_by_outcome":{"delivered":8},"physical_payer_contacts":8,"standalone_by_kind":{"schedule":8},"standalone_contacts":8,"standalone_pre_episode_contacts":0,"unauthorized_payer_contacts":0}},"candidate_contact_margin_met":null,"capture_ref":"fixture-pre-run-and-ordinary-timeline","evidence":"development_fixture","physical_contacts":15,"profile":"public-two-root-ledger-rehearsal","scope":"h1_request_accounting_reconciled_for_supplied_inputs"}
+mismatched policy digest rejected with exit 2 and empty stdout
+correctly rehashed allocation with a missing request rejected with exit 2 and empty stdout
+exit=0
+
+$ timeout 60 cargo run --manifest-path docs/research/r2/Cargo.toml --quiet --offline --locked -- run docs/research/r2/development/cases.json
+exit=0; prior R2.1 visible traces 7b2bb50410b7db16d05c3404124330919a91e9fef6c7701c015b19fe94a5c582

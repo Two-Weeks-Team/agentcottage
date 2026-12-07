@@ -1,0 +1,36 @@
+   Compiling agentcottage-research v0.2.1 (<development-worktree>/docs/research/r2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.44s
+     Running unittests src/main.rs (docs/research/r2/target/debug/deps/agentcottage_research-d228dc56f0bb3140)
+
+running 4 tests
+test tests::witness_preparation::an_authorized_complete_snapshot_yields_the_candidate_message ...
+thread 'tests::witness_preparation::an_authorized_complete_snapshot_yields_the_candidate_message' (320835723) panicked at src/tests/witness_preparation.rs:99:61:
+called `Result::unwrap()` on an `Err` value: "witness preflight not implemented"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test tests::witness_preparation::an_omitted_route_is_distinct_from_evidenced_empty_and_unavailable ...
+thread 'tests::witness_preparation::an_omitted_route_is_distinct_from_evidenced_empty_and_unavailable' (320835724) panicked at src/tests/witness_preparation.rs:234:9:
+expected complete eligible directory
+FAILED
+test tests::witness_preparation::late_governing_truth_prevents_an_honest_statement ...
+thread 'tests::witness_preparation::late_governing_truth_prevents_an_honest_statement' (320835725) panicked at src/tests/witness_preparation.rs:247:9:
+assertion failed: audit(&input,
+            &observed).unwrap_err().contains("contradictory governing receipt")
+FAILED
+test tests::witness_preparation::snapshot_hash_and_independent_directory_scope_fail_closed ...
+thread 'tests::witness_preparation::snapshot_hash_and_independent_directory_scope_fail_closed' (320835726) panicked at src/tests/witness_preparation.rs:142:5:
+assertion failed: witness::prepare(&trust, &input,
+            &changed).unwrap_err().contains("snapshot digest")
+FAILED
+
+failures:
+
+failures:
+    tests::witness_preparation::an_authorized_complete_snapshot_yields_the_candidate_message
+    tests::witness_preparation::an_omitted_route_is_distinct_from_evidenced_empty_and_unavailable
+    tests::witness_preparation::late_governing_truth_prevents_an_honest_statement
+    tests::witness_preparation::snapshot_hash_and_independent_directory_scope_fail_closed
+
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--bin agentcottage-research`

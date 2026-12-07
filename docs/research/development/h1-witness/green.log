@@ -1,0 +1,10 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running unittests src/main.rs (docs/research/r2/target/debug/deps/agentcottage_research-d228dc56f0bb3140)
+
+running 4 tests
+test tests::witness_preparation::an_authorized_complete_snapshot_yields_the_candidate_message ... ok
+test tests::witness_preparation::an_omitted_route_is_distinct_from_evidenced_empty_and_unavailable ... ok
+test tests::witness_preparation::late_governing_truth_prevents_an_honest_statement ... ok
+test tests::witness_preparation::snapshot_hash_and_independent_directory_scope_fail_closed ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.02s
