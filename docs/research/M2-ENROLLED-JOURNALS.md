@@ -14,6 +14,12 @@ Earlier bundles without journal paths remain readable by the anchor verifier and
 
 The existing Mac mini shell reported `arm64`, OpenSSH 10.5p1 and selected developer tools. Cargo and Rustc were absent from that shell's command path. The clean local build of `m2-wire` is an arm64 Mach-O executable with macOS 11.0 as its declared minimum and system library dependencies. The local signature check passed. Use the existing authorized route to transfer the pinned binary into the receiver's scoped private staging location once enrollment is established. Verify its SHA-256 on receipt and capture a receiver-side execution check before using it in the pilot. Transfer and receiver execution remain pending. [Toolchain transcript](evidence/m2-journals/toolchain.log)
 
+The newer [release preflight](development/m2-release-preflight/README.md)
+pins both executables after the request-bound authority review. It
+records byte-identical local releases, release-mode tests, and the
+paired shell's fresh read-only baseline output. Recipient-side
+binary receipt and startup still require the enrolled route.
+
 ## Scope of the development check
 
 At the preceding head, the same signed fixture preparation reserved and issued a start in two separate temporary origin files. The new fixture allows issuance only at its enrolled origin. An alternate path and the receiver path are refused, and restart recovers the original start. No target read or write ran in either fixture probe. Actual host and actor enrollment, the paired effect, independent observation and handoff remain open. [Verification log](evidence/m2-journals/verification.log)
