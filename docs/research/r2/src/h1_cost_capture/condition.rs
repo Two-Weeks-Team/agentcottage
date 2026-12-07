@@ -73,11 +73,16 @@ pub(crate) struct Report {
 }
 
 impl Report {
-    pub(crate) fn withheld_profiles(&self) -> BTreeSet<Key> {
+    pub(crate) fn withheld_profiles(&self) -> BTreeMap<Key, &'static str> {
         self.profiles
             .iter()
             .filter(|profile| !profile.issues.is_empty())
-            .map(|profile| profile.key)
+            .map(|profile| {
+                (
+                    profile.key,
+                    "registry receipt disagrees with the frozen condition",
+                )
+            })
             .collect()
     }
 }

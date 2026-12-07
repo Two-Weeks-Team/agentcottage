@@ -69,6 +69,8 @@ struct Directory {
     id: String,
     root: String,
     target: String,
+    #[serde(default)]
+    stratum: Option<Stratum>,
     tick: u32,
     action: Action,
     local_closure: bool,
@@ -216,6 +218,38 @@ pub(crate) fn captured_pinned_case(raw: &str, directory_pin: &str, case: &str) -
     .then_some(initialized_case)
 }
 
+pub(crate) fn replay_pinned_candidate(
+    input: &[u8],
+    terminal: &str,
+    directory_pin: &str,
+    trust_pin: &str,
+) -> Result<bool, String> {
+    #[derive(Deserialize)]
+    struct ProofUse {
+        relied_on_proof: bool,
+    }
+
+    let mut cursor = std::io::Cursor::new(input);
+    let mut output = Vec::new();
+    serve_pinned(
+        &mut cursor,
+        &mut output,
+        "candidate",
+        directory_pin,
+        trust_pin,
+    )?;
+    if cursor.position() != input.len() as u64
+        || output
+            .strip_suffix(terminal.as_bytes())
+            .is_none_or(|prefix| !prefix.is_empty() && !prefix.ends_with(b"\n"))
+    {
+        return Err("candidate proof replay disagrees with the observed terminal or input".into());
+    }
+    serde_json::from_str::<ProofUse>(terminal)
+        .map(|frame| frame.relied_on_proof)
+        .map_err(|_| "candidate proof replay has no typed proof-use result".into())
+}
+
 pub(crate) fn serve(input: &mut impl BufRead, output: &mut impl Write) -> Result<(), String> {
     let start: Start = read_frame(input, "start")?;
     if start.schema != SCHEMA {
@@ -264,6 +298,12 @@ pub(crate) fn serve_preloaded(
 }
 
 fn validate_directory(directory: Directory) -> Result<Case, String> {
+    if directory
+        .stratum
+        .is_some_and(|value| value != Stratum::Ordinary)
+    {
+        return Err("modern startup accepts only the neutral legacy stratum".into());
+    }
     let case = Case::from(directory);
     model::validate_cases(std::slice::from_ref(&case)).map_err(|_| "invalid start directory")?;
     Ok(case)

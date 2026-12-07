@@ -176,8 +176,14 @@ fn a_registry_capture_gap_withholds_only_its_own_paired_comparison() {
         ..complete
     };
     let runs = runs(vec![cell(&plan, complete), cell(&plan, unavailable)]);
-    let report =
-        score_condition_admitted(&plan, PIN, &oracle(&plan), &runs, &[complete].into()).unwrap();
+    let report = score_admitted_inquiry(
+        &plan,
+        PIN,
+        &oracle(&plan),
+        &runs,
+        &[(complete, "registry condition withheld")].into(),
+    )
+    .unwrap();
     let held = report.cells.iter().find(|row| row.key == complete).unwrap();
     let unaffected = report
         .cells

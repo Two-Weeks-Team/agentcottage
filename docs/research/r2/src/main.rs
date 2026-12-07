@@ -188,8 +188,9 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 || (command == "score-h1-crossed-source-admitted-development" && transport.len() == 10)
                 || (command == "score-h1-crossed-condition-admitted-development" && transport.len() == 12)
                 || (command == "score-h1-h2-crossed-joint-development" && transport.len() == 16)
-                || (command == "score-h1-h2-crossed-composed-development" && transport.len() == 18) =>
+                || (matches!(command.as_str(), "score-h1-h2-crossed-composed-development" | "score-h1-h2-crossed-proof-replay-development") && transport.len() == 18) =>
         {
+            let require_proof_replay = command == "score-h1-h2-crossed-proof-replay-development";
             let plan = read_pinned_private(plan, plan_pin, "H1 crossed plan")?;
             let oracle = read_pinned_private(oracle, oracle_pin, "H1 crossed oracle")?;
             let runs = read_pinned_private(runs, runs_pin, "H1 crossed runs")?;
@@ -219,6 +220,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 let mut source_output = serde_json::Value::Null;
                 let mut condition_report = None;
                 let mut joint_report = None;
+                let mut proof_report = None;
                 if coverage.permits_score()
                     && let [source_scope, source_scope_pin, broker, broker_pin, source, source_pin, ..] = source_inputs
                 {
@@ -260,13 +262,20 @@ fn execute(args: &[String]) -> Result<u8, String> {
                     {
                         crossed::validate_authenticated(&plan, plan_pin, &oracle, &runs)?;
                         use h1_cost_capture::joint::PlanInput;
-                        let joint_plan = if let Some((_, inventory_pin)) = inventory_input {
-                            PlanInput::ConditionBound {
+                        let joint_plan = match inventory_input {
+                            Some((_, inventory_pin)) if require_proof_replay => {
+                                let frozen: h1_cost_capture::joint::ProofBoundPlan =
+                                    read_pinned_private(joint_plan, joint_plan_pin, "proof-bound joint plan")?;
+                                proof_report = Some(h1_cost_capture::proof::reconcile(
+                                    frozen.witness_pin()?, &capture, &runs, &source,
+                                ));
+                                PlanInput::ProofBound { plan: frozen, inventory_pin }
+                            }
+                            Some((_, inventory_pin)) => PlanInput::ConditionBound {
                                 plan: read_pinned_private(joint_plan, joint_plan_pin, "condition-bound joint plan")?,
                                 inventory_pin,
-                            }
-                        } else {
-                            PlanInput::Joint(read_pinned_private(joint_plan, joint_plan_pin, "joint plan")?)
+                            },
+                            None => PlanInput::Joint(read_pinned_private(joint_plan, joint_plan_pin, "joint plan")?),
                         };
                         joint_report = Some(h1_cost_capture::joint::admit(
                             h1_cost_capture::joint::Input {
@@ -290,9 +299,13 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 }
                 let (report, integrity_error) = if coverage.permits_score() && source_verified {
                     let scored = if let Some(condition) = condition_report.as_ref() {
-                        crossed::score_condition_admitted(
-                            &plan, plan_pin, &oracle, &runs, &condition.withheld_profiles(),
-                        )?
+                        let mut withheld = condition.withheld_profiles();
+                        if let Some(proof) = proof_report.as_ref() {
+                            for profile in proof.withheld_profiles() {
+                                withheld.entry(profile).or_insert("candidate proof replay disagrees or is unavailable");
+                            }
+                        }
+                        crossed::score_admitted_inquiry(&plan, plan_pin, &oracle, &runs, &withheld)?
                     } else if source_inputs.is_empty() {
                         crossed::score_authenticated(&plan, plan_pin, &oracle, &runs)?
                     } else {
@@ -351,6 +364,11 @@ fn execute(args: &[String]) -> Result<u8, String> {
                         if inventory_input.is_some() {
                             output["schema"] = serde_json::json!("agentcottage.h1h2.crossed-composed-development.v1");
                             output["scope"] = serde_json::json!("synthetic_shared_condition_inquiry_and_effect_capture");
+                        }
+                        if require_proof_replay {
+                            output["schema"] = serde_json::json!("agentcottage.h1h2.crossed-proof-replay-development.v1");
+                            output["scope"] = serde_json::json!("synthetic_shared_proof_replay_and_effect_capture");
+                            output["proof"] = serde_json::json!(proof_report);
                         }
                     }
                 }

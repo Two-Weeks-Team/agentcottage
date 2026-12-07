@@ -12,6 +12,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 pub(crate) mod condition;
 pub(crate) mod joint;
+pub(crate) mod proof;
 pub(crate) mod source;
 pub(crate) mod transport;
 

@@ -8,7 +8,7 @@ use crate::{
     run::registry_claim_is_current,
     signed::digest_hex,
     signed_broker::{self, Request},
-    stream::captured_pinned_case,
+    stream::{captured_pinned_case, replay_pinned_candidate},
 };
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, io::Cursor};
@@ -42,11 +42,18 @@ impl Observations {
             .filter_map(|process| Some((process.run.as_str(), process.terminal_json.as_deref()?)))
             .collect()
     }
+
+    pub(super) fn proof_processes(&self) -> BTreeMap<&str, &Process> {
+        self.processes
+            .iter()
+            .map(|process| (process.run.as_str(), process))
+            .collect()
+    }
 }
 
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
-struct Process {
+pub(super) struct Process {
     run: String,
     startup_sha256: String,
     interface: Interface,
@@ -57,6 +64,29 @@ struct Process {
     stderr: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     frozen: Option<frozen::Transcript>,
+}
+
+impl Process {
+    pub(super) fn replay_modern_proof(
+        &self,
+        directory_pin: &str,
+        trust_pin: &str,
+    ) -> Option<Result<bool, String>> {
+        if self.interface != Interface::ModernStream {
+            return None;
+        }
+        let terminal = self.terminal_json.as_deref()?;
+        let mut input = self.startup_json.as_ref()?.as_bytes().to_vec();
+        for read in &self.reads {
+            input.extend_from_slice(read.child_input_json.as_ref()?.as_bytes());
+        }
+        Some(replay_pinned_candidate(
+            &input,
+            terminal,
+            directory_pin,
+            trust_pin,
+        ))
+    }
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize, PartialEq, Eq)]

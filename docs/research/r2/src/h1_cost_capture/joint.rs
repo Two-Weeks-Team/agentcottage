@@ -34,6 +34,40 @@ pub(crate) enum PlanInput<'a> {
         plan: ConditionBoundPlan,
         inventory_pin: &'a str,
     },
+    ProofBound {
+        plan: ProofBoundPlan,
+        inventory_pin: &'a str,
+    },
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct ProofBoundPlan {
+    schema: String,
+    witness_trust_sha256: String,
+    conditioned: ConditionBoundPlan,
+}
+
+impl ProofBoundPlan {
+    pub(crate) fn witness_pin(&self) -> Result<&str, String> {
+        if self.schema != "agentcottage.h1h2.crossed-proof-replay-development-plan.v1"
+            || crate::signed::decode_hex::<32>(&self.witness_trust_sha256).is_none()
+        {
+            return Err("invalid proof-bound joint plan or witness trust pin".into());
+        }
+        Ok(&self.witness_trust_sha256)
+    }
+}
+
+impl ConditionBoundPlan {
+    fn verify_inventory(&self, pin: &str) -> Result<&Plan, String> {
+        if self.schema != "agentcottage.h1h2.crossed-composed-development-plan.v1"
+            || self.registry_inventory_sha256 != pin
+        {
+            return Err("joint plan registry inventory pin disagrees".into());
+        }
+        Ok(&self.joint)
+    }
 }
 
 #[derive(Deserialize)]
@@ -112,17 +146,17 @@ pub(crate) fn admit(input: Input<'_>, inquiry: Inquiry<'_>) -> Result<Report, St
         PlanInput::ConditionBound {
             plan,
             inventory_pin,
-        } => {
-            if plan.schema != "agentcottage.h1h2.crossed-composed-development-plan.v1"
-                || plan.registry_inventory_sha256 != *inventory_pin
-            {
-                return Err("joint plan registry inventory pin disagrees".into());
-            }
-            (
-                &plan.joint,
-                "agentcottage.h1h2.crossed-composed-capture-signature.v1",
-            )
-        }
+        } => (
+            plan.verify_inventory(inventory_pin)?,
+            "agentcottage.h1h2.crossed-composed-capture-signature.v1",
+        ),
+        PlanInput::ProofBound {
+            plan,
+            inventory_pin,
+        } => (
+            plan.conditioned.verify_inventory(inventory_pin)?,
+            "agentcottage.h1h2.crossed-proof-replay-capture-signature.v1",
+        ),
     };
     let observations = input.observations;
     let source = inquiry.source;

@@ -174,7 +174,7 @@ pub(crate) struct Score {
 }
 
 pub(crate) fn score(plan: &Plan, pin: &str, oracle: &Oracle, runs: &Runs) -> Result<Score, String> {
-    score_crossed(plan, pin, oracle, runs, Mode::Legacy, &BTreeSet::new())
+    score_crossed(plan, pin, oracle, runs, Mode::Legacy, &BTreeMap::new())
 }
 
 pub(crate) fn score_authenticated(
@@ -189,7 +189,7 @@ pub(crate) fn score_authenticated(
         oracle,
         runs,
         Mode::Authenticated,
-        &BTreeSet::new(),
+        &BTreeMap::new(),
     )
 }
 
@@ -199,15 +199,15 @@ pub(crate) fn score_authenticated_inquiry(
     oracle: &Oracle,
     runs: &Runs,
 ) -> Result<Score, String> {
-    score_crossed(plan, pin, oracle, runs, Mode::InquiryOnly, &BTreeSet::new())
+    score_crossed(plan, pin, oracle, runs, Mode::InquiryOnly, &BTreeMap::new())
 }
 
-pub(crate) fn score_condition_admitted(
+pub(crate) fn score_admitted_inquiry(
     plan: &Plan,
     pin: &str,
     oracle: &Oracle,
     runs: &Runs,
-    withheld: &BTreeSet<Key>,
+    withheld: &BTreeMap<Key, &'static str>,
 ) -> Result<Score, String> {
     score_crossed(plan, pin, oracle, runs, Mode::InquiryOnly, withheld)
 }
@@ -277,7 +277,7 @@ pub(crate) fn validate_authenticated(
         supplied,
     } = index_inputs(plan, pin, oracle, runs)?;
     for run in supplied.values() {
-        score_cell(run, &roots, &labels, None, Mode::Authenticated, true)?;
+        score_cell(run, &roots, &labels, None, Mode::Authenticated, None)?;
     }
     Ok(())
 }
@@ -288,7 +288,7 @@ fn score_crossed(
     oracle: &Oracle,
     runs: &Runs,
     mode: Mode,
-    withheld: &BTreeSet<Key>,
+    withheld: &BTreeMap<Key, &'static str>,
 ) -> Result<Score, String> {
     let Inputs {
         roots,
@@ -342,7 +342,7 @@ fn score_crossed(
                             &labels,
                             Some(&mut row),
                             mode,
-                            !withheld.contains(&key),
+                            withheld.get(&key).copied(),
                         ) {
                             if !matches!(mode, Mode::Legacy) {
                                 return Err(error);
@@ -456,7 +456,7 @@ fn score_cell(
     labels: &BTreeMap<&str, &OracleRow>,
     row: Option<&mut ScoredCell>,
     mode: Mode,
-    registry_condition_met: bool,
+    withholding_reason: Option<&str>,
 ) -> Result<(), String> {
     let authenticated = !matches!(mode, Mode::Legacy);
     let observed_arms: BTreeSet<_> = run.policy.arms.iter().copied().collect();
@@ -608,8 +608,8 @@ fn score_cell(
             (arm, counts)
         })
         .collect();
-    if !registry_condition_met {
-        row.reason = Some("registry receipt disagrees with the frozen condition".into());
+    if let Some(reason) = withholding_reason {
+        row.reason = Some(reason.into());
         return Ok(());
     }
     if authenticated
