@@ -21,11 +21,11 @@ The native Codex Goal is active in the dedicated Orca `hypothesis-validation` wo
 | --- | --- | --- |
 | Baseline | Exact kickoff merge and unchanged originals. R0 reuse scoped to the recorded archive and toolchain. | Base verified. Original fixture and R1 development results are linked above. |
 | Protocol freeze | Private remote timestamp receipt, immutable signed payload, digest and pinned version. | Anchored before outcome access. See the [freeze receipt](evidence/v2/README.md). |
-| Candidate and scorer | Frozen head, lockfile, binary/target digests, development output, test inventory, exit codes and independent review. | Open. |
+| Candidate and scorer | Frozen head, lockfile, binary/target digests, development output, test inventory, exit codes and independent review. | Developer checks passed on pinned head. Independent review requested. [Candidate freeze](evidence/v2/README.md#r2-candidate-freeze) |
 | H1 comparative fixture | First scored sealed manifest, paired contact ledger on granted actions, source exact matches, losses and integrity checks. | Open. |
 | H2 contract and comparative fixture | Same sealed cases, separately scored decisions, effect attribution and grants, concrete negative witnesses and independent review. | Open. |
-| Native M2 | Distinct Orca identities, typed intent/start/effect, target read-back, recovery and successor receipts, bounded one-effect run. | Open. |
-| H3 feasibility | Independently scored real episodes, complete assignments, variance and coverage/power analysis, approved time and access. | Open. |
+| Native M2 | Distinct Orca identities, typed intent/start/effect, target read-back, recovery and successor receipts, bounded one-effect run. | Paired machines and clean target observed. Five local rehearsal tests passed. Live actor enrollment and typed start/effect gates open. [Native preflight](M2-PREFLIGHT.md) · [Local rehearsal](evidence/v2/m2-rehearsal.log) |
+| H3 feasibility | Independently scored real episodes, complete assignments, variance and coverage/power analysis, approved time and access. | Awaiting authorized participants, real workloads and qualified measurement. [H3 readiness](H3-READINESS.md) |
 | H3 confirmation | Pre-outcome design anchor, all assigned real cases, six one-sided results, missingness bounds, authority and isolation logs. | Open. |
 
 Record each blocker with the exact command, exit code, reference and evidence withheld. A valid result can support, reject or leave a hypothesis inconclusive. A missing study leaves its gate open.

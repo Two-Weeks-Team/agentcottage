@@ -1,0 +1,50 @@
+2026-12-07 UTC
+Native discovery and read-only target preflight. This record preserves only the AgentCottage target and sanitized matching output.
+
+$ orca environment list --json
+exit=0
+One saved MacMiniHome environment matched.
+
+$ orca worktree ps --environment MacMiniHome --json
+exit=0
+Initial scoped response contained zero AgentCottage worktrees.
+
+$ orca repo list --environment MacMiniHome --json
+exit=0
+Initial scoped response contained zero AgentCottage repos.
+
+$ orca project setup-clone --project github:two-weeks-team/agentcottage --host runtime:5aa91194-1ef1-484d-9cee-f493ee09cfa3 --url https://github.com/Two-Weeks-Team/agentcottage.git --destination /Users/centisgood/GitHub --folder-name agentcottage-native-pilot --json
+exit=0
+Follow-up orca repo list --environment MacMiniHome --json returned the registered clone agentcottage-native-pilot and repo dbddd696-fbdd-4319-8609-7e74bd737181.
+
+$ orca worktree create --environment MacMiniHome --repo id:dbddd696-fbdd-4319-8609-7e74bd737181 --name native-validation-pilot --branch AgentCottage/native-validation-pilot --no-parent --base-branch origin/main --setup skip --json
+exit=0
+Follow-up orca worktree show returned the paired address identity:wt2:local:b4adfc4f-bf78-4580-9011-354d55b2b8e0 and exact head 1460755873575c1ef73734065f27cad6402078ad.
+
+$ orca terminal create --environment MacMiniHome --worktree identity:wt2:local:b4adfc4f-bf78-4580-9011-354d55b2b8e0 --title 'AgentCottage native read-only preflight' --command '<read-only probe below>' --json
+exit=0
+The native terminal handle was term_1aa49fd9-7004-4065-bd23-c2a265a6aca4.
+Probe used pwd -P, git rev-parse HEAD, sysctl -n hw.model, sw_vers -productVersion, shasum -a 256 README.md, and git status --porcelain | wc -l. The shell emitted its final sentinel after the commands.
+
+$ orca terminal read --environment MacMiniHome --terminal term_1aa49fd9-7004-4065-bd23-c2a265a6aca4 --limit 80 --json
+exit=0
+root=~/orca/workspaces/agentcottage-native-pilot/native-validation-pilot
+head=1460755873575c1ef73734065f27cad6402078ad
+model=Mac16,10
+macOS=27.2.1
+readme.sha256=5d960fe610b32ecfccd03304b97b6b7c178c3d7abb7db968a1d321d77f82f824
+dirty=0
+pilot-proof-complete
+
+$ sysctl -n hw.model
+exit=0
+MacBookPro18,2
+$ sw_vers -productVersion
+exit=0
+27.2
+$ git show 1460755873575c1ef73734065f27cad6402078ad:README.md | shasum -a 256
+exit=0
+5d960fe610b32ecfccd03304b97b6b7c178c3d7abb7db968a1d321d77f82f824
+
+Withheld for the live stage: no actor-enrolled intent and lease, authentic typed start, controlled receiver journal or effect, independent observation, recovery and revocation receipts, or successor handoff.
+Orca handoff msg_cacfdb9905f2 requested scoped actor prerequisites. Coordinator status msg_a3eca0aa5d10 confirmed no attached agents in the remote AgentCottage worktrees and no separately authenticated observer/successor with documented scope in the available records. Keep the native effect withheld.
