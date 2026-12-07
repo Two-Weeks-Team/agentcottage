@@ -84,7 +84,7 @@ def run_trial(root, name, inquiry, expected, final_grant, fault, observer,
     if final_grant != "granted":
         assert not (directory / "effect.json").exists()
     return (
-        {"scope":scope,"source":{"disposition":"select","day":expected},"final_grant":final_grant,
+        {"scope":scope,"source":expected,"final_grant":final_grant,
          "expect_scoped_runtime_observation":expect_scoped_runtime_observation},
         {"authority":authority,"inquiry":inquiry,"execution":execution,"runtime_observation":runtime,"audit_readback":audit},
         duplicate_exit,
@@ -174,9 +174,11 @@ def main():
         effect_run_to_session = {}
         for trial in trials:
             name, session, *parameters = trial
+            day, *settings = parameters
             effect_run_to_session[name] = session
             label, record, duplicate_exit = run_trial(
-                root, name, sessions[session]["inquiry"], *parameters
+                root, name, sessions[session]["inquiry"],
+                {"disposition": "select", "day": day}, *settings
             )
             labels.append(label)
             records.append(record)
