@@ -1,0 +1,14 @@
+{
+  "accepted_audit": {
+    "arm_root_observations": 5184,
+    "cells": 144,
+    "primary": 99
+  },
+  "accepted_score_exit": 1,
+  "equal_score_bytes": true,
+  "rejected": {
+    "score_exit": 2,
+    "stdout_empty": true,
+    "diagnostic": "unavailable role 1 mask 0: frozen_r21/fixed-complete_closure-1 contact differs from pinned observation"
+  }
+}

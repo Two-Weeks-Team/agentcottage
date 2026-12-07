@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.14 · 2026-12-07
+Execution record v1.15 · 2026-12-07
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
@@ -66,10 +66,13 @@ on first-response corruption, a wrong origin reference or an unrecorded
 reply. Empty and timed-out replies retained separate meter outcomes.
 Literal legacy coverage mapping and fallback replayed. Independent
 endpoint authentication and methods acceptance remain open.
-The separate crossed-intake review also identified a missing check
+The separate crossed-intake review identified a missing check
 between a cell's declared registry state and its independent raw
-observation. Preserve that provenance requirement before using the
-crossed scorer on a sealed run.
+observation. The [development provenance gate](development/h1-crossed-integration/PROVENANCE.md)
+now verifies these records before scoring. It reproduced the baseline
+bytes and rejected a changed condition before emitting a score. A
+fresh study needs the equivalent audit over independently delivered
+evidence and its own frozen inputs.
 
 The [metered pinned-stream benchmark](development/h1-stream-ledger/README.md)
 ran 51 paired public cells and 204 cost profiles. Both arms resolved

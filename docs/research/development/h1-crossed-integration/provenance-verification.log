@@ -1,0 +1,17 @@
+Implementation 6f0941d4cf1426b11d4493c9985feec4903f036f
+
+$ sh docs/research/development/h1-crossed-integration/score-with-provenance.sh <scratch>/first <scorer-archive>/src/docs/research/r2/target/debug/agentcottage-research <independent-scratch>/audit.py <independent-scratch>/reference <independent-scratch>/reference/runs.json
+exit 1
+score bytes match retained first result
+{"arm_root_observations": 5184, "cells": 144, "primary": 99}
+
+$ sh docs/research/development/h1-crossed-integration/score-with-provenance.sh <scratch>/repeat <scorer-archive>/src/docs/research/r2/target/debug/agentcottage-research <independent-scratch>/audit.py <independent-scratch>/reference <independent-scratch>/reference/runs.json
+exit 1
+score bytes match retained first result
+{"arm_root_observations": 5184, "cells": 144, "primary": 99}
+audit bytes match between replays
+
+$ sh docs/research/development/h1-crossed-integration/score-with-provenance.sh (registry-condition substitution)
+exit 2
+stdout empty
+unavailable role 1 mask 0: frozen_r21/fixed-complete_closure-1 contact differs from pinned observation
