@@ -1,0 +1,63 @@
+UTC: 2026-12-07T12:31:38.790353+00:00
+Directory: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-transport-v1
+argv: ["python3", "-B", "-m", "unittest", "-v"]
+Timeout: 60 seconds
+Exit: 1
+test_attributable_proof_traffic_changes_the_fixed_budget_gate (test_model.TransportTests.test_attributable_proof_traffic_changes_the_fixed_budget_gate) ... 
+  test_attributable_proof_traffic_changes_the_fixed_budget_gate (test_model.TransportTests.test_attributable_proof_traffic_changes_the_fixed_budget_gate) (profile='two_extra_requests') ... FAIL
+  test_attributable_proof_traffic_changes_the_fixed_budget_gate (test_model.TransportTests.test_attributable_proof_traffic_changes_the_fixed_budget_gate) (profile='three_extra_requests') ... FAIL
+  test_attributable_proof_traffic_changes_the_fixed_budget_gate (test_model.TransportTests.test_attributable_proof_traffic_changes_the_fixed_budget_gate) (profile='four_extra_requests') ... FAIL
+test_first_peer_agreement_can_hide_a_dishonest_coverage_proof (test_model.TransportTests.test_first_peer_agreement_can_hide_a_dishonest_coverage_proof) ... FAIL
+test_the_same_workload_crosses_delivery_channels_independently (test_model.TransportTests.test_the_same_workload_crosses_delivery_channels_independently) ... FAIL
+
+======================================================================
+FAIL: test_attributable_proof_traffic_changes_the_fixed_budget_gate (test_model.TransportTests.test_attributable_proof_traffic_changes_the_fixed_budget_gate) (profile='two_extra_requests')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-transport-v1/test_model.py", line 35, in test_attributable_proof_traffic_changes_the_fixed_budget_gate
+    self.assertIn(spec["id"], result)
+AssertionError: 'two_extra_requests' not found in {}
+
+======================================================================
+FAIL: test_attributable_proof_traffic_changes_the_fixed_budget_gate (test_model.TransportTests.test_attributable_proof_traffic_changes_the_fixed_budget_gate) (profile='three_extra_requests')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-transport-v1/test_model.py", line 35, in test_attributable_proof_traffic_changes_the_fixed_budget_gate
+    self.assertIn(spec["id"], result)
+AssertionError: 'three_extra_requests' not found in {}
+
+======================================================================
+FAIL: test_attributable_proof_traffic_changes_the_fixed_budget_gate (test_model.TransportTests.test_attributable_proof_traffic_changes_the_fixed_budget_gate) (profile='four_extra_requests')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-transport-v1/test_model.py", line 35, in test_attributable_proof_traffic_changes_the_fixed_budget_gate
+    self.assertIn(spec["id"], result)
+AssertionError: 'four_extra_requests' not found in {}
+
+======================================================================
+FAIL: test_first_peer_agreement_can_hide_a_dishonest_coverage_proof (test_model.TransportTests.test_first_peer_agreement_can_hide_a_dishonest_coverage_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-transport-v1/test_model.py", line 43, in test_first_peer_agreement_can_hide_a_dishonest_coverage_proof
+    self.assertEqual(len(rows), expected["pairs"])
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_the_same_workload_crosses_delivery_channels_independently (test_model.TransportTests.test_the_same_workload_crosses_delivery_channels_independently)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-transport-v1/test_model.py", line 17, in test_the_same_workload_crosses_delivery_channels_independently
+    self.assertCountEqual(results, ORACLE["profiles"])
+AssertionError: Element counts were not equal:
+First has 0, Second has 1:  'both_preexisting'
+First has 0, Second has 1:  'direct_only'
+First has 0, Second has 1:  'carrier_only'
+First has 0, Second has 1:  'neither'
+First has 0, Second has 1:  'two_extra_requests'
+First has 0, Second has 1:  'three_extra_requests'
+First has 0, Second has 1:  'four_extra_requests'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=5)

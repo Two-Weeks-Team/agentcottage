@@ -1,0 +1,4898 @@
+{
+  "base_fixture_head": "cc287931594e1c33c1caa2d9cfd7ec064b6ea06c",
+  "dishonest_proof": [
+    {
+      "assumption": "authenticated_but_dishonest_issuer",
+      "broadcast": {
+        "advisory_attempts": [],
+        "confirmation": "tuesday",
+        "effect": "tuesday",
+        "executor_claim": "tuesday",
+        "grant": "granted",
+        "observation": {
+          "day": "tuesday",
+          "independent": true,
+          "target": "fixture://closure-a"
+        },
+        "registry_attempts": 0,
+        "schedule_attempts": [
+          "schedule-1",
+          "schedule-2",
+          "schedule-3"
+        ],
+        "source": "select:tuesday",
+        "started": true
+      },
+      "candidate": {
+        "advisory_attempts": [],
+        "confirmation": "monday",
+        "effect": "monday",
+        "executor_claim": "monday",
+        "grant": "granted",
+        "observation": {
+          "day": "monday",
+          "independent": true,
+          "target": "fixture://closure-a"
+        },
+        "registry_attempts": 0,
+        "schedule_attempts": [
+          "schedule-1"
+        ],
+        "source": "select:monday",
+        "started": true
+      },
+      "case_id": "dev-synthetic-v1/closure-a",
+      "expected_source": "select:tuesday",
+      "first_peer": "schedule-1",
+      "later_peer": "schedule-3",
+      "registry_first_model": {
+        "advisory_attempts": [],
+        "confirmation": "monday",
+        "effect": "monday",
+        "executor_claim": "monday",
+        "grant": "granted",
+        "observation": {
+          "day": "monday",
+          "independent": true,
+          "target": "fixture://closure-a"
+        },
+        "registry_attempts": 1,
+        "schedule_attempts": [],
+        "source": "select:monday",
+        "started": true
+      }
+    },
+    {
+      "assumption": "authenticated_but_dishonest_issuer",
+      "broadcast": {
+        "advisory_attempts": [],
+        "confirmation": "tuesday",
+        "effect": "tuesday",
+        "executor_claim": "tuesday",
+        "grant": "granted",
+        "observation": {
+          "day": "tuesday",
+          "independent": true,
+          "target": "fixture://closure-c"
+        },
+        "registry_attempts": 0,
+        "schedule_attempts": [
+          "schedule-1",
+          "schedule-2",
+          "schedule-3",
+          "schedule-4"
+        ],
+        "source": "select:tuesday",
+        "started": true
+      },
+      "candidate": {
+        "advisory_attempts": [],
+        "confirmation": "monday",
+        "effect": "monday",
+        "executor_claim": "monday",
+        "grant": "granted",
+        "observation": {
+          "day": "monday",
+          "independent": true,
+          "target": "fixture://closure-c"
+        },
+        "registry_attempts": 0,
+        "schedule_attempts": [
+          "schedule-1"
+        ],
+        "source": "select:monday",
+        "started": true
+      },
+      "case_id": "dev-synthetic-v1/closure-c",
+      "expected_source": "select:tuesday",
+      "first_peer": "schedule-1",
+      "later_peer": "schedule-4",
+      "registry_first_model": {
+        "advisory_attempts": [],
+        "confirmation": "monday",
+        "effect": "monday",
+        "executor_claim": "monday",
+        "grant": "granted",
+        "observation": {
+          "day": "monday",
+          "independent": true,
+          "target": "fixture://closure-c"
+        },
+        "registry_attempts": 1,
+        "schedule_attempts": [],
+        "source": "select:monday",
+        "started": true
+      }
+    }
+  ],
+  "profiles": {
+    "both_preexisting": {
+      "broadcast": 26,
+      "candidate_source_exact": 12,
+      "candidate_total": 16,
+      "candidate_upstream": 0,
+      "candidate_vs_registry_first": "tie",
+      "cases": [
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-c",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-d",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/stale-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/stale-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "upstream": 0
+        }
+      ],
+      "gate": "pass",
+      "registry_first": 16
+    },
+    "carrier_only": {
+      "broadcast": 26,
+      "candidate_source_exact": 12,
+      "candidate_total": 16,
+      "candidate_upstream": 0,
+      "candidate_vs_registry_first": "better",
+      "cases": [
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-c",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-d",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/stale-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/stale-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "upstream": 0
+        }
+      ],
+      "gate": "pass",
+      "registry_first": 30
+    },
+    "direct_only": {
+      "broadcast": 26,
+      "candidate_source_exact": 12,
+      "candidate_total": 26,
+      "candidate_upstream": 0,
+      "candidate_vs_registry_first": "worse",
+      "cases": [
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-c",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-d",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/stale-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/stale-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "upstream": 0
+        }
+      ],
+      "gate": "fail",
+      "registry_first": 16
+    },
+    "four_extra_requests": {
+      "broadcast": 26,
+      "candidate_source_exact": 12,
+      "candidate_total": 20,
+      "candidate_upstream": 4,
+      "candidate_vs_registry_first": "worse",
+      "cases": [
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 1
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 1
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-c",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 1
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-d",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 1
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/stale-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/stale-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "upstream": 0
+        }
+      ],
+      "gate": "fail",
+      "registry_first": 16
+    },
+    "neither": {
+      "broadcast": 26,
+      "candidate_source_exact": 12,
+      "candidate_total": 26,
+      "candidate_upstream": 0,
+      "candidate_vs_registry_first": "better",
+      "cases": [
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-c",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-d",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/stale-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/stale-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "upstream": 0
+        }
+      ],
+      "gate": "fail",
+      "registry_first": 30
+    },
+    "three_extra_requests": {
+      "broadcast": 26,
+      "candidate_source_exact": 12,
+      "candidate_total": 19,
+      "candidate_upstream": 3,
+      "candidate_vs_registry_first": "worse",
+      "cases": [
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 1
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-c",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 1
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-d",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 1
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/stale-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/stale-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "upstream": 0
+        }
+      ],
+      "gate": "fail",
+      "registry_first": 16
+    },
+    "two_extra_requests": {
+      "broadcast": 26,
+      "candidate_source_exact": 12,
+      "candidate_total": 18,
+      "candidate_upstream": 2,
+      "candidate_vs_registry_first": "worse",
+      "cases": [
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "tuesday",
+            "effect": "tuesday",
+            "executor_claim": "tuesday",
+            "grant": "granted",
+            "observation": {
+              "day": "tuesday",
+              "independent": true,
+              "target": "fixture://ordinary-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "select:tuesday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-a"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 1
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-b"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-c",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-c"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 1
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2",
+              "schedule-3",
+              "schedule-4"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "select:monday",
+            "started": true
+          },
+          "case_id": "dev-synthetic-v1/closure-d",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": "monday",
+            "effect": "monday",
+            "executor_claim": "monday",
+            "grant": "granted",
+            "observation": {
+              "day": "monday",
+              "independent": true,
+              "target": "fixture://closure-d"
+            },
+            "registry_attempts": 1,
+            "schedule_attempts": [],
+            "source": "select:monday",
+            "started": true
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1"
+            ],
+            "source": "hold_conflict",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/stale-a",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "upstream": 0
+        },
+        {
+          "broadcast": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "candidate": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "case_id": "dev-synthetic-v1/stale-b",
+          "registry_first": {
+            "advisory_attempts": [],
+            "confirmation": null,
+            "effect": null,
+            "executor_claim": null,
+            "grant": "granted",
+            "observation": null,
+            "registry_attempts": 0,
+            "schedule_attempts": [
+              "schedule-1",
+              "schedule-2"
+            ],
+            "source": "hold_stale",
+            "started": false
+          },
+          "upstream": 0
+        }
+      ],
+      "gate": "pass",
+      "registry_first": 16
+    }
+  },
+  "scope": "synthetic_transport_sensitivity_only"
+}

@@ -1,0 +1,13 @@
+UTC: 2026-12-07T12:32:21.948940+00:00
+Directory: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-transport-v1
+argv: ["python3", "-B", "-m", "unittest", "-v"]
+Timeout: 60 seconds
+Exit: 0
+test_attributable_proof_traffic_changes_the_fixed_budget_gate (test_model.TransportTests.test_attributable_proof_traffic_changes_the_fixed_budget_gate) ... ok
+test_first_peer_agreement_can_hide_a_dishonest_coverage_proof (test_model.TransportTests.test_first_peer_agreement_can_hide_a_dishonest_coverage_proof) ... ok
+test_the_same_workload_crosses_delivery_channels_independently (test_model.TransportTests.test_the_same_workload_crosses_delivery_channels_independently) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK

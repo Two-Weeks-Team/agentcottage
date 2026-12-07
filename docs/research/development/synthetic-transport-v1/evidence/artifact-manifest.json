@@ -1,0 +1,79 @@
+{
+  "schema": "agentcottage-synthetic-evidence-v1",
+  "scope": "synthetic_transport_sensitivity_only",
+  "protocol_head": "9d7105bd3316c1cc42f1037bf218b17098a6bb62",
+  "model_head": "ceacbd81b90b8bc0c26446da110650f37b6efe33",
+  "base_model_head": "cc287931594e1c33c1caa2d9cfd7ec064b6ea06c",
+  "artifacts": {
+    "evidence/first.json": {
+      "sha256": "0b2bae407e5819a971adbae43cd5a42da613920e6325cc0424c0b6bae8ee9987",
+      "bytes": 147101
+    },
+    "evidence/replay.json": {
+      "sha256": "0b2bae407e5819a971adbae43cd5a42da613920e6325cc0424c0b6bae8ee9987",
+      "bytes": 147101
+    },
+    "evidence/transport-green.log": {
+      "sha256": "b490708b70d8757a007f54a9fb1d00284814bf1a6ffe522e9c31bf7d71d5e1af",
+      "bytes": 819
+    },
+    "evidence/transport-red.log": {
+      "sha256": "1c7f4dc6528bc1971ae53c1d3381e399e6ebbe9a0889a7048709ca4b7adaabbd",
+      "bytes": 5049
+    },
+    "evidence/transport-summary.png": {
+      "sha256": "a9d5eb24cf1d55b2386da560f3052d0a6ee395895d3cab911c2ddf3ef7e251af",
+      "bytes": 77841
+    },
+    "evidence/verification.log": {
+      "sha256": "61eed4019647df66039741c36827ba997ad76600e7b5fa117176dff74016a6ad",
+      "bytes": 6689
+    },
+    "PLAN.md": {
+      "sha256": "7706dbedbbbf5b9d54318c7113fbe62fb3af217f927c01dc8bfd70710be2290f",
+      "bytes": 2158
+    },
+    "inputs.json": {
+      "sha256": "d0e18e1f57a5f236ce03b1e63c6590006451ba31a415d1728e990ebc91b5cee5",
+      "bytes": 832
+    },
+    "oracle.json": {
+      "sha256": "a4aa05365b77934b5f74aaf31011f55290d43e5e24417d95169d9b6e5a87b692",
+      "bytes": 1140
+    },
+    "SHA256SUMS": {
+      "sha256": "fa5f7d98a74e99ffc9e3eb535e201941af2fbdf76efb3271119fc03c09ffce4c",
+      "bytes": 230
+    },
+    "model.py": {
+      "sha256": "4386859cd18921aa1895ae4e82f18ba4f9ddf5a858f0ebc5d929cb3883c24350",
+      "bytes": 3807
+    },
+    "test_model.py": {
+      "sha256": "e20eafa94bd30f5dd9321cda0b61c24853166aeed9691adee0dc5743fd7f0b8f",
+      "bytes": 2465
+    },
+    "render.py": {
+      "sha256": "1417fd3e1b647fbc4b36051bb905783bc90002f7a30acc52e18cc8d4d740a7a2",
+      "bytes": 2521
+    }
+  },
+  "figure": {
+    "asset": "evidence/transport-summary.png",
+    "run_id": "development/synthetic-transport-v1/first",
+    "source": "evidence/first.json",
+    "renderer": "render.py",
+    "command_log": "evidence/verification.log",
+    "sanitization": "none; all inputs are frozen synthetic fixtures",
+    "verification": {
+      "scope": "project_internal_development_author",
+      "checked_utc": "2026-12-07T12:34:49.538420+00:00",
+      "status": "byte_checks_passed_and_panels_match_source",
+      "independent_review": "open"
+    },
+    "claims": {
+      "SYNTHETIC-CARRIER-COST": "/profiles",
+      "SYNTHETIC-LATE-DISHONEST-COVERAGE": "/dishonest_proof"
+    }
+  }
+}

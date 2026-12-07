@@ -1,0 +1,96 @@
+utc: 2026-12-07T12:33:32.969930+00:00
+model head: ceacbd81b90b8bc0c26446da110650f37b6efe33
+macOS: macOS-27.2-arm64-arm-64bit
+Pillow: 12.1.1
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+argv: ["git", "archive", "--format=tar", "ceacbd81b90b8bc0c26446da110650f37b6efe33", "docs/research/development/synthetic-transport-v1", "docs/research/development/synthetic-v1/fixture_data.py", "docs/research/development/synthetic-v1/routing.py", "docs/research/development/synthetic-v1/fixtures", "docs/research/development/synthetic-v1/tests", "docs/research/development/synthetic-v1/accounting.py", "docs/research/development/synthetic-v1/m2.py", "docs/research/development/synthetic-v1/SHA256SUMS", "docs/research/development/synthetic-v1/PLAN.md"]
+cap: 60 seconds
+exit: 0
+
+cwd: /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-transport-head-gg_zjq46/docs/research/development/synthetic-transport-v1
+argv: ["shasum", "-a", "256", "-c", "SHA256SUMS"]
+cap: 60 seconds
+exit: 0
+
+PLAN.md: OK
+inputs.json: OK
+oracle.json: OK
+
+cwd: /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-transport-head-gg_zjq46/docs/research/development/synthetic-v1
+argv: ["shasum", "-a", "256", "-c", "SHA256SUMS"]
+cap: 60 seconds
+exit: 0
+
+PLAN.md: OK
+fixtures/inputs.json: OK
+fixtures/oracle.json: OK
+
+cwd: /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-transport-head-gg_zjq46/docs/research/development/synthetic-transport-v1
+argv: ["python3", "-B", "-m", "unittest", "-v"]
+cap: 60 seconds
+exit: 0
+test_attributable_proof_traffic_changes_the_fixed_budget_gate (test_model.TransportTests.test_attributable_proof_traffic_changes_the_fixed_budget_gate) ... ok
+test_first_peer_agreement_can_hide_a_dishonest_coverage_proof (test_model.TransportTests.test_first_peer_agreement_can_hide_a_dishonest_coverage_proof) ... ok
+test_the_same_workload_crosses_delivery_channels_independently (test_model.TransportTests.test_the_same_workload_crosses_delivery_channels_independently) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK
+
+
+cwd: /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-transport-head-gg_zjq46/docs/research/development/synthetic-v1
+argv: ["python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-v"]
+cap: 60 seconds
+exit: 0
+test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions (test_accounting.AccountingTests.test_all_staffing_scenarios_keep_assigned_work_and_report_separate_dispositions) ... ok
+test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control (test_accounting.AccountingTests.test_six_contrasts_apply_cost_quality_and_minute_bounds_to_each_control) ... ok
+test_stop_keeps_the_unfinished_cases_and_overrides_positive_endpoint_arithmetic (test_accounting.AccountingTests.test_stop_keeps_the_unfinished_cases_and_overrides_positive_endpoint_arithmetic) ... ok
+test_committed_receipt_and_effect_survive_discarded_acks_and_restart (test_m2.M2Tests.test_committed_receipt_and_effect_survive_discarded_acks_and_restart) ... ok
+test_unreachable_or_revoked_authority_does_not_start_or_change_target (test_m2.M2Tests.test_unreachable_or_revoked_authority_does_not_start_or_change_target) ... ok
+test_wrong_observer_and_altered_receipt_do_not_establish_authorized_completion (test_m2.M2Tests.test_wrong_observer_and_altered_receipt_do_not_establish_authorized_completion) ... ok
+test_advisory_requires_access_and_correct_attribution_does_not_fix_the_wrong_day (test_outcomes.OutcomeTests.test_advisory_requires_access_and_correct_attribution_does_not_fix_the_wrong_day) ... ok
+test_denied_grants_precede_attempt_start_and_effect_in_every_policy (test_outcomes.OutcomeTests.test_denied_grants_precede_attempt_start_and_effect_in_every_policy) ... ok
+test_independent_observation_distinguishes_effect_failure_and_executor_claim (test_outcomes.OutcomeTests.test_independent_observation_distinguishes_effect_failure_and_executor_claim) ... ok
+test_versioned_source_holds_do_not_start_or_write_under_a_current_grant (test_outcomes.OutcomeTests.test_versioned_source_holds_do_not_start_or_write_under_a_current_grant) ... ok
+test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals (test_outcomes.OutcomeTests.test_versioned_source_ignores_receipt_order_and_invalid_owners_and_intervals) ... ok
+test_bad_or_missing_coverage_never_hides_the_new_governing_day (test_routing.RoutingBudgetTests.test_bad_or_missing_coverage_never_hides_the_new_governing_day) ... ok
+test_each_omitted_governing_route_can_hide_a_different_source_decision (test_routing.RoutingBudgetTests.test_each_omitted_governing_route_can_hide_a_different_source_decision) ... ok
+test_fixed_routes_keep_fidelity_under_each_proof_availability (test_routing.RoutingBudgetTests.test_fixed_routes_keep_fidelity_under_each_proof_availability) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.021s
+
+OK
+
+
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-transport-v1
+argv: ["python3", "-B", "model.py"]
+cap: 60 seconds
+exit: 0
+
+cwd: /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-transport-head-gg_zjq46/docs/research/development/synthetic-transport-v1
+argv: ["python3", "-B", "model.py"]
+cap: 60 seconds
+exit: 0
+
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-transport-v1
+argv: ["python3", "-B", "render.py", "evidence/first.json", "evidence/transport-summary.png"]
+cap: 60 seconds
+exit: 0
+
+
+cwd: /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-transport-head-gg_zjq46/docs/research/development/synthetic-transport-v1
+argv: ["python3", "-B", "render.py", "replay.json", "replay.png"]
+cap: 60 seconds
+exit: 0
+
+
+first and archived replay SHA-256: 0b2bae407e5819a971adbae43cd5a42da613920e6325cc0424c0b6bae8ee9987
+first and archived figure SHA-256: a9d5eb24cf1d55b2386da560f3052d0a6ee395895d3cab911c2ddf3ef7e251af
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+argv: ["git", "diff", "--exit-code", "cc287931594e1c33c1caa2d9cfd7ec064b6ea06c", "ceacbd81b90b8bc0c26446da110650f37b6efe33", "--", "docs/research/development/synthetic-v1/fixture_data.py", "docs/research/development/synthetic-v1/routing.py", "docs/research/development/synthetic-v1/fixtures", "docs/research/development/synthetic-v1/tests", "docs/research/development/synthetic-v1/accounting.py", "docs/research/development/synthetic-v1/m2.py", "docs/research/development/synthetic-v1/SHA256SUMS", "docs/research/development/synthetic-v1/PLAN.md"]
+cap: 60 seconds
+exit: 0
+
+
