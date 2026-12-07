@@ -85,7 +85,7 @@ pub(crate) struct PolicyTraces {
     pub rows: Vec<PolicyRow>,
 }
 
-#[derive(Clone, Deserialize, Serialize)]
+#[derive(Clone, Deserialize, PartialEq, Eq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct MeterEvent {
     pub id: String,
@@ -100,7 +100,7 @@ pub(crate) struct MeterEvent {
     pub authorization: Authorization,
 }
 
-#[derive(Clone, Deserialize, Serialize)]
+#[derive(Clone, Deserialize, PartialEq, Eq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Meter {
     pub schema: String,
@@ -110,14 +110,14 @@ pub(crate) struct Meter {
     pub requests: Vec<MeterEvent>,
 }
 
-#[derive(Clone, Deserialize, Serialize)]
+#[derive(Clone, Deserialize, PartialEq, Eq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Allocation {
     pub request_id: String,
     pub beneficiaries: Vec<Arm>,
 }
 
-#[derive(Clone, Deserialize, Serialize)]
+#[derive(Clone, Deserialize, PartialEq, Eq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct ProofInventory {
     pub arm: Arm,
@@ -125,7 +125,7 @@ pub(crate) struct ProofInventory {
     pub equivalent_access_ref: String,
 }
 
-#[derive(Clone, Deserialize, Serialize)]
+#[derive(Clone, Deserialize, PartialEq, Eq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct AllocationPlan {
     pub schema: String,
@@ -134,7 +134,7 @@ pub(crate) struct AllocationPlan {
     pub zero_incremental_proof: Vec<ProofInventory>,
 }
 
-#[derive(Clone, Deserialize, Serialize)]
+#[derive(Clone, Deserialize, PartialEq, Eq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct ProofBasis {
     pub schema: String,
@@ -142,7 +142,7 @@ pub(crate) struct ProofBasis {
     pub rows: Vec<ProofBasisRow>,
 }
 
-#[derive(Clone, Deserialize, Serialize)]
+#[derive(Clone, Deserialize, PartialEq, Eq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct ProofBasisRow {
     pub arm: Arm,
@@ -152,7 +152,7 @@ pub(crate) struct ProofBasisRow {
     pub requests: Vec<String>,
 }
 
-#[derive(Clone, Deserialize, Serialize)]
+#[derive(Clone, Deserialize, PartialEq, Eq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct ExistingProof {
     pub inventory_ref: String,
