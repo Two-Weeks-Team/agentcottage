@@ -1,0 +1,164 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "author-fixture",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-confirmation-isolation/first.tar.gz",
+      "head": "eaa7202f89d381ca0f2e414d16bfeb9585927939",
+      "sha256": "84836d363c6bbecc9a8e36425e734f7bd556a812471aa27e77ca8a15f305b377",
+      "provenance": "Disclosed signed synthetic baseline archive."
+    },
+    {
+      "id": "controls",
+      "kind": "design",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h2-confirmation-input-parity/PLAN.md",
+      "head": "afdb43d72f9d1c6cdb737795fda8f8e6f7668874",
+      "sha256": "8d4cbb8433b5801a5e330d3a3f905af7220c1379234e859d61265f3ca7954dd9",
+      "provenance": "Controls frozen before the first attempted replay."
+    },
+    {
+      "id": "first-score",
+      "kind": "first_score",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h2-confirmation-input-parity/first.json",
+      "head": "52071b9c747e1d29268c3d84871426353a07bedf",
+      "sha256": "ea025b981d3995ed389a4b5f02b33153af96faf4b05a43530d1c8ec34617219c",
+      "provenance": "First complete replay, reproduced byte for byte."
+    },
+    {
+      "id": "replay-archive",
+      "kind": "first_traces",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h2-confirmation-input-parity/first.tar.gz",
+      "head": "52071b9c747e1d29268c3d84871426353a07bedf",
+      "sha256": "9e4c9e0e4d3b0e48a69a34ac5b12675fa525c322f71e7b5ada78a425a4716a67",
+      "provenance": "Four first runs with ordered arguments, inputs, scores and earlier harness failure."
+    },
+    {
+      "id": "manifest",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h2-confirmation-input-parity/SHA256SUMS",
+      "head": "52071b9c747e1d29268c3d84871426353a07bedf",
+      "sha256": "4d4dd0916461447c7f6847ac14cda6c7f48d02d98852d8e06fb6986e5ca47908",
+      "provenance": "Verified replay and figure package digests."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h2-confirmation-input-parity/render.py",
+      "head": "52071b9c747e1d29268c3d84871426353a07bedf",
+      "sha256": "01af1ba63c885c0ca608106d8653ff086c056a81ae8fa783614b460b81dbcdbd",
+      "provenance": "Renders four cases from the signed replay summary."
+    },
+    {
+      "id": "image",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h2-confirmation-input-parity/confirmation-parity.png",
+      "head": "52071b9c747e1d29268c3d84871426353a07bedf",
+      "sha256": "6b75822a59d3fa45f78af8da1dd09832128c22a2e520538e3e8461bb56cd375e",
+      "provenance": "First rendered image. A repeat image matched byte for byte."
+    },
+    {
+      "id": "figure-log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h2-confirmation-input-parity/figure.log",
+      "head": "52071b9c747e1d29268c3d84871426353a07bedf",
+      "sha256": "1f6a30dca2fdaa6420eda8af524f5141c584e1ace7f3a4e1f685d42659aabe67",
+      "provenance": "Exact render commands, environment and byte comparison."
+    },
+    {
+      "id": "review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h2-confirmation-input-parity/README.md",
+      "head": "52071b9c747e1d29268c3d84871426353a07bedf",
+      "sha256": "b8376ff5489577c70fd27028e1fcffa2d510185aed88f1b0196a870afe44e1aa",
+      "provenance": "Internal independent replay of the author scorer and visual reconciliation by the figure maker."
+    }
+  ],
+  "commands": [
+    {
+      "id": "render-first",
+      "status": "executed",
+      "purpose": "render",
+      "shell": "MPLCONFIGDIR=/private/tmp/agentcottage-h2-confirmation-parity.jFx9Fh/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/h2-confirmation-input-parity/render.py /private/tmp/agentcottage-h2-confirmation-parity.jFx9Fh/qualified-first.json /private/tmp/agentcottage-h2-confirmation-parity.jFx9Fh/first.png",
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "environment_refs": [
+        "figure-log"
+      ],
+      "started_utc": "2026-12-07T22:48:29Z",
+      "finished_utc": "2026-12-07T22:48:47Z",
+      "exit_code": 0,
+      "output_refs": [
+        "image"
+      ],
+      "record_refs": [
+        "figure-log"
+      ],
+      "limits": "Recorded UTC bracket covers both renders and their byte comparison."
+    },
+    {
+      "id": "replay-controls",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 55 python3 -B \"$review/replay.py\" \"$bin\" \"$scratch/isolation.tar.gz\" \"$scratch/published_probe.py\" \"$scratch/$run\"",
+      "record_refs": [
+        "replay-archive",
+        "review"
+      ],
+      "limits": "The replay archive retains exact per-case arguments and exits. The recipe names the locked build and environment."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h2-confirmation-parity-development",
+      "claim_id": "H2-CONFIRMATION-INPUT-PARITY-DEV",
+      "statement": "With a shared wrong claim and missing executor-arm runtime read-back, the existing cross-arm gate passes while both rules make one error on the same executor record.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Four synthetic signed diagnostics, 192 assignments each",
+      "status": "verified",
+      "run_id": "h2-confirmation-parity-52071b9",
+      "exact_head": "53b760f3e5d7f51d81c54115fe381cb285f4baa3",
+      "source_refs": [
+        "author-fixture",
+        "controls",
+        "first-score",
+        "replay-archive"
+      ],
+      "manifest_refs": [
+        "manifest"
+      ],
+      "command_ids": [
+        "render-first",
+        "replay-controls"
+      ],
+      "data_selector": "first.json cases in order. Read schedule_record_errors, executor_record_errors and current_gates.independent_confirmation.",
+      "limits": "Local disclosed development fixtures using deterministic test keys. No fresh custody, field evidence or external review.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render-first",
+        "created_utc": "2026-12-07T22:48:47Z",
+        "sanitization": "The renderer reads only the public-scope synthetic result summary."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree, independent of scorer authorship and maker of this derived figure",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T22:49:08Z",
+        "outcome": "passed",
+        "checks": "Both renders reproduced byte for byte. Opened the figure and checked case names, both error columns, cross-arm dispositions and development scope against the retained result.",
+        "attestation_refs": [
+          "review"
+        ]
+      }
+    }
+  ]
+}
