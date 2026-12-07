@@ -389,3 +389,4 @@ fn keeps_the_common_snapshot_out_of_the_current_context_arm() {
             .contains("history scope or delivery")
     );
 }
+mod bounded_screen;

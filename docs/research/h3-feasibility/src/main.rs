@@ -1,6 +1,6 @@
 use agentcottage_h3_feasibility::{
     MINIMUM_FEASIBILITY_BLOCKS, Observations, Plan, allocation, decode_seed, describe, hex_digest,
-    paired_contrast_inputs, validate_plan,
+    paired_contrast_inputs, screen_bounded_contrasts, validate_plan,
 };
 use serde_json::json;
 use std::{
@@ -46,13 +46,23 @@ fn execute(args: &[String]) -> Result<(), Box<dyn Error>> {
             }));
         }
         [operation, plan_path, plan_sha, observation_path, observation_sha]
-            if operation == "describe" || operation == "prepare-contrasts" =>
+            if operation == "describe" || operation == "prepare-contrasts"
+                || operation == "screen-bounded-contrasts" =>
         {
             let plan: Plan = serde_json::from_slice(&pinned_file(plan_path, plan_sha)?)?;
             let observations: Observations = serde_json::from_slice(&pinned_file(observation_path, observation_sha)?)?;
             let report = describe(&plan, plan_sha, &observations)?;
             let value = if operation == "describe" {
                 json!({"observation_sha256": observation_sha, "descriptive_report": report})
+            } else if operation == "screen-bounded-contrasts" {
+                json!({
+                    "schema": "agentcottage.h3.bounded-contrast-screen.v1",
+                    "scope": "private_conditional_sensitivity_only",
+                    "assignment_sha256": plan_sha,
+                    "observation_sha256": observation_sha,
+                    "assumptions": ["independent_blocks", "hard_support_for_all_assignments"],
+                    "bounded_screen": screen_bounded_contrasts(&plan, &report)?,
+                })
             } else {
                 json!({
                     "schema": "agentcottage.h3.feasibility-contrast-inputs.v1",
@@ -76,7 +86,7 @@ fn execute(args: &[String]) -> Result<(), Box<dyn Error>> {
             serde_json::to_writer_pretty(&mut output, &value)?;
             writeln!(output)?;
         }
-        _ => return Err("usage: agentcottage-h3-feasibility allocate SEED_FILE RAW_SEED_SHA256 BLOCK OP1 OP2 OP3 | verify-plan PLAN PLAN_SHA256 | (describe | prepare-contrasts) PLAN PLAN_SHA256 OBSERVATIONS OBSERVATION_SHA256".into()),
+        _ => return Err("usage: agentcottage-h3-feasibility allocate SEED_FILE RAW_SEED_SHA256 BLOCK OP1 OP2 OP3 | verify-plan PLAN PLAN_SHA256 | (describe | prepare-contrasts | screen-bounded-contrasts) PLAN PLAN_SHA256 OBSERVATIONS OBSERVATION_SHA256".into()),
     }
     Ok(())
 }
