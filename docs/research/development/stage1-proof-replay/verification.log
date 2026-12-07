@@ -1,0 +1,82 @@
+Clean candidate archive 0264408159869aeb47e5c34266611c21f131809b
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+Python 3.12.4 cryptography 48.0.0
+9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83  $FROZEN_R21
+c5a959ecf2d45f0e7468644a724823a67c9937cf70f306263dadc6e92f4e2dbe  $OUT/projection.py
+
+$ timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml
+test result: ok. 79 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.24s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo build --offline --locked --manifest-path docs/research/r2/Cargo.toml
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/stage1-proof-replay/replay.py $OUT/target/debug/agentcottage-research $FROZEN_R21 $OUT/projection.py $OUT/first
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/stage1-proof-replay/replay.py $OUT/target/debug/agentcottage-research $FROZEN_R21 $OUT/projection.py $OUT/replay
+exit=0
+
+$ diff -qr $OUT/first $OUT/replay
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/stage1-composed-admission/replay.py $OUT/target/debug/agentcottage-research $OUT/composed-control
+exit=0
+
+$ diff -qr $OUT/composed-reference $OUT/composed-control
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h1-registry-condition-admission/freshness_replay.py $OUT/target/debug/agentcottage-research docs/research/development/h1-frozen-input/first.tar.gz docs/research/development/h1-registry-condition-admission/first.tar.gz $OUT/freshness-control
+exit=0
+
+$ diff -qr $OUT/freshness-reference $OUT/freshness-control
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h1-h2-joint-assignment/replay.py $OUT/target/debug/agentcottage-research docs/research/development/h1-frozen-input/first.tar.gz $OUT/joint-control
+exit=0
+
+$ diff -qr $OUT/joint-reference $OUT/joint-control
+exit=0
+
+$ git -c gpg.ssh.allowedSignersFile=docs/research/evidence/v2/allowed-signers verify-tag c5bff0b55be6e37261740082b231c78c7b152300
+Good "git" signature for agentcottage-research with ED25519 key SHA256:i8dX2/6Sx+yQh/PyfiVE7BOe5ulfp9XITvFUMDgaOgA
+exit=0
+
+$ git diff --check 241c821
+exit=0
+
+$ diff -qr "$OUT/first" "$OUT/packed"
+exit=0

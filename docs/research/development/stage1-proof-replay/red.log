@@ -1,0 +1,6 @@
+Baseline 241c8216f6231102e243894a09648a1e51c01117. Neutral shared startup extracted from observations/public-closure-0/candidate/transcript.json in the archived replay.
+$ timeout 10 "$PRIOR_OUT/target/debug/agentcottage-research" run-resilient-pinned-stream-development candidate "$DIRECTORY_SHA256" "$TRUST_SHA256" < "$OUT/baseline-startup.json"
+exit=2, stdout empty
+invalid pinned public directory
+
+The previous composed command accepted the re-signed suppressed proof flag and returned three paired comparisons with exit 1. Its raw receipt is in first.tar.gz, suppression-legacy/.
