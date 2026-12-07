@@ -1,0 +1,193 @@
+{
+  "heads": {
+    "base": "eaa7202f89d381ca0f2e414d16bfeb9585927939",
+    "evidence": "c958bf3a64e6be1fd8b705a604877a634d52ead2",
+    "implementation": "c060e9b0cf856030d76e999e2a44f443dcb98859",
+    "plan": "d2c599cf86f25ece1c91a7b004704c5fff2201ff"
+  },
+  "independent_bound": {
+    "replay_comparison_exit": 0,
+    "result_sha256": "d6920ab34cd087999916172bf8271fe179760aece70a85befcb6dd78989fc713",
+    "two_runner_exits": [
+      0,
+      0
+    ]
+  },
+  "locked_test_counts": {
+    "h3-feasibility": 28,
+    "m2-rehearsal": 19,
+    "r2": 67
+  },
+  "manifest_entries": 20,
+  "published_controls": {
+    "charged_preparation_retry": 2,
+    "full_attempts": 13824,
+    "full_primary_passed": 99,
+    "full_profiles": 144,
+    "partial_attempts": 191,
+    "partial_primary_inconclusive": 98,
+    "refusals": {
+      "changed-allocation": {
+        "error": "signed H1 allocation commitment mismatch",
+        "exit": 2
+      },
+      "changed-meter": {
+        "error": "submitted H1 cost rows disagree with physical capture",
+        "exit": 2
+      },
+      "foreign-assignment": {
+        "error": "repeated or foreign H1 custody assignment",
+        "exit": 2
+      },
+      "foreign-key": {
+        "error": "physical cost meter signature failed",
+        "exit": 2
+      },
+      "foreign-retry": {
+        "error": "ineligible physical retry predecessor",
+        "exit": 2
+      },
+      "missing-meter": {
+        "error": "each launch requires one independently metered charge",
+        "exit": 2
+      },
+      "phantom-meter": {
+        "error": "each launch requires one independently metered charge and no extras",
+        "exit": 2
+      },
+      "reused-nonce": {
+        "error": "reused request or nonce across H1 attempts",
+        "exit": 2
+      },
+      "sequence-gap": {
+        "error": "physical meter binding disagrees with the launch, request or custody scope",
+        "exit": 2
+      },
+      "wrong-payer": {
+        "error": "physical meter binding disagrees with the launch, request or custody scope",
+        "exit": 2
+      },
+      "wrong-units": {
+        "error": "each physical request must have exactly one charge",
+        "exit": 2
+      }
+    }
+  },
+  "replay_digests": [
+    "089fecba7cb9ccc5a78a2b238ff8a4615c20afc569ab6b1ea9b6c1384525e5c9  /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/first/summary.json",
+    "781b927cd32744ed999b02434fa3fbf4d2eaf9e8b471e76f6301d0e0dcbc9909  /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/legacy-h1-replayed.json",
+    "aad231fe01dbee4c4e402d2d139fb0b9ad538ff745d054547ae9d729e80c1470  /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/legacy-h2-replayed/summary.json"
+  ],
+  "replay_steps": {
+    "build": {
+      "command": "timeout 60 cargo build --locked --offline --manifest-path docs/research/r2/Cargo.toml",
+      "exit": 0
+    },
+    "first-current": {
+      "command": "timeout 60 python3 -B docs/research/development/h1-authenticated-costs/probe.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/first",
+      "exit": 0
+    },
+    "first-diff": {
+      "command": "diff -qr /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/reference /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/first",
+      "exit": 0
+    },
+    "h3-feasibility-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "h3-feasibility-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "h3-feasibility-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml",
+      "exit": 0
+    },
+    "implementation-evidence": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code c060e9b0cf856030d76e999e2a44f443dcb98859 c958bf3a64e6be1fd8b705a604877a634d52ead2 -- docs/research/r2 docs/research/m2-rehearsal docs/research/h3-feasibility docs/research/development/h1-authenticated-costs/PLAN.md docs/research/development/h1-authenticated-costs/probe.py docs/research/development/h1-authenticated-costs/red.log",
+      "exit": 0
+    },
+    "legacy-h1-replay": {
+      "command": "bash -c rc=0\\;\\ timeout\\ 60\\ \\\"\\$1\\\"\\ score-h1-crossed-development\\ \\\"\\$2/plan.json\\\"\\ \\\"\\$\\(shasum\\ -a\\ 256\\ \\\"\\$2/plan.json\\\"\\ \\|\\ cut\\ -d\\\"\\ \\\"\\ -f1\\)\\\"\\ \\\"\\$2/oracle.json\\\"\\ \\\"\\$\\(shasum\\ -a\\ 256\\ \\\"\\$2/oracle.json\\\"\\ \\|\\ cut\\ -d\\\"\\ \\\"\\ -f1\\)\\\"\\ \\\"\\$2/runs.json\\\"\\ \\\"\\$\\(shasum\\ -a\\ 256\\ \\\"\\$2/runs.json\\\"\\ \\|\\ cut\\ -d\\\"\\ \\\"\\ -f1\\)\\\"\\ \\>\\ \\\"\\$3\\\"\\ \\|\\|\\ rc=\\$\\?\\;\\ test\\ \\\"\\$rc\\\"\\ -eq\\ 1\\ \\&\\&\\ cmp\\ \\\"\\$2/score.json\\\"\\ \\\"\\$3\\\" _ docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/legacy-h1 /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/legacy-h1-replayed.json",
+      "exit": 0
+    },
+    "legacy-h2-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/legacy-h2/isolation /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/legacy-h2-replayed",
+      "exit": 0
+    },
+    "legacy-h2-replay": {
+      "command": "timeout 60 python3 -B docs/research/development/h2-confirmation-isolation/probe.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/legacy-h2-replayed",
+      "exit": 0
+    },
+    "m2-rehearsal-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "m2-rehearsal-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "m2-rehearsal-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml",
+      "exit": 0
+    },
+    "manifest": {
+      "command": "shasum -a 256 -c docs/research/development/h1-authenticated-costs/SHA256SUMS",
+      "exit": 0
+    },
+    "old-h1-extract": {
+      "command": "tar -xzf docs/research/development/h1-crossed-integration/first.tar.gz -C /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/legacy-h1",
+      "exit": 0
+    },
+    "old-h2-extract": {
+      "command": "tar -xzf docs/research/development/h2-confirmation-isolation/first.tar.gz -C /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/legacy-h2",
+      "exit": 0
+    },
+    "patch": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --check eaa7202f89d381ca0f2e414d16bfeb9585927939 c958bf3a64e6be1fd8b705a604877a634d52ead2",
+      "exit": 0
+    },
+    "prospective": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code eaa7202f89d381ca0f2e414d16bfeb9585927939 d2c599cf86f25ece1c91a7b004704c5fff2201ff -- docs/research/r2 docs/research/m2-rehearsal docs/research/h3-feasibility",
+      "exit": 0
+    },
+    "r2-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "r2-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "r2-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/r2/Cargo.toml",
+      "exit": 0
+    },
+    "reference-extract": {
+      "command": "tar -xzf docs/research/development/h1-authenticated-costs/first.tar.gz -C /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/reference",
+      "exit": 0
+    },
+    "replay-current": {
+      "command": "timeout 60 python3 -B docs/research/development/h1-authenticated-costs/probe.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/replay",
+      "exit": 0
+    },
+    "replay-diff": {
+      "command": "diff -qr /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/reference /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/replay",
+      "exit": 0
+    },
+    "replay-digests": {
+      "command": "shasum -a 256 /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/first/summary.json /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/legacy-h1-replayed.json /private/tmp/agentcottage-h1-auth-cost-review.GbrHOG/legacy-h2-replayed/summary.json",
+      "exit": 0
+    },
+    "source-digests": {
+      "command": "shasum -a 256 docs/research/development/h1-authenticated-costs/SHA256SUMS docs/research/development/h1-authenticated-costs/first.tar.gz docs/research/development/h1-authenticated-costs/summary.json",
+      "exit": 0
+    }
+  },
+  "scope": "project-internal review of H1 signed synthetic accounting",
+  "source_digests": [
+    "ab08d1fb8b2904e8f687e991c5bedf5fec14ee5d3b778b1bdaa046d897d6b10a  docs/research/development/h1-authenticated-costs/SHA256SUMS",
+    "b05171dc75672bfe5670c5b5579efe70a68d30619c3fff49cc8b991097498548  docs/research/development/h1-authenticated-costs/first.tar.gz",
+    "089fecba7cb9ccc5a78a2b238ff8a4615c20afc569ab6b1ea9b6c1384525e5c9  docs/research/development/h1-authenticated-costs/summary.json"
+  ]
+}

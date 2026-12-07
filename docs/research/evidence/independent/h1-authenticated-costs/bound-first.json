@@ -1,0 +1,37 @@
+{
+  "recorded": {
+    "assigned_profiles": 144,
+    "budget_can_pass": false,
+    "candidate_charge_lower_bound": 19,
+    "combined_disposition": "failed",
+    "contact_cap_for_30_percent": 18,
+    "fixed_broadcast_charges": 26,
+    "input_sha256": {
+      "evidence": "6c254e2fe94c91a568701a74c0fb8a77b99610ff5f063a78419ca4043d87aa46",
+      "oracle": "7d16e176999253c59d0f9f80616d6b8080c5ceff91c3b0ef95104413b06fb35f",
+      "plan": "adc67dda941214815a709d255b5edbaa8b424d5d4e883a766f007f8e58d90339",
+      "roster": "922bb0b44f715bf98b8427671c142d71af5673a7d9ac4b4ede63c8b37ed27d20",
+      "runs": "e0343d96f444a26a0617f993ebd5c538b4187382b0bda956588aca52aa33cfec"
+    },
+    "reason": null,
+    "scorer_exit": 1
+  },
+  "scope": "signed public fixture and conditional budget arithmetic",
+  "unrecorded": {
+    "assigned_profiles": 144,
+    "budget_can_pass": false,
+    "candidate_charge_lower_bound": 19,
+    "combined_disposition": "inconclusive",
+    "contact_cap_for_30_percent": 18,
+    "fixed_broadcast_charges": 26,
+    "input_sha256": {
+      "evidence": "6e52cb0a67f4326e68997ed68bdccf8b50cd596493875c578b04827287316654",
+      "oracle": "7d16e176999253c59d0f9f80616d6b8080c5ceff91c3b0ef95104413b06fb35f",
+      "plan": "adc67dda941214815a709d255b5edbaa8b424d5d4e883a766f007f8e58d90339",
+      "roster": "922bb0b44f715bf98b8427671c142d71af5673a7d9ac4b4ede63c8b37ed27d20",
+      "runs": "29f67ea76309a02d1f6fe0e5f5f4791facb20f392708b0ff0bbb9326c23556a0"
+    },
+    "reason": "charged contact has no recorded reply",
+    "scorer_exit": 1
+  }
+}
