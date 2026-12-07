@@ -1,0 +1,11 @@
+2026-12-07T22:48:29Z
+3.12.4 3.10.8
++zsh:9> MPLCONFIGDIR=/private/tmp/agentcottage-h2-confirmation-parity.jFx9Fh/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/h2-confirmation-input-parity/render.py /private/tmp/agentcottage-h2-confirmation-parity.jFx9Fh/qualified-first.json /private/tmp/agentcottage-h2-confirmation-parity.jFx9Fh/first.png
+Matplotlib is building the font cache; this may take a moment.
++zsh:10> MPLCONFIGDIR=/private/tmp/agentcottage-h2-confirmation-parity.jFx9Fh/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/h2-confirmation-input-parity/render.py /private/tmp/agentcottage-h2-confirmation-parity.jFx9Fh/repeat.json /private/tmp/agentcottage-h2-confirmation-parity.jFx9Fh/repeat.png
++zsh:11> cmp /private/tmp/agentcottage-h2-confirmation-parity.jFx9Fh/first.png /private/tmp/agentcottage-h2-confirmation-parity.jFx9Fh/repeat.png
++zsh:12> shasum -a 256 /private/tmp/agentcottage-h2-confirmation-parity.jFx9Fh/first.png /private/tmp/agentcottage-h2-confirmation-parity.jFx9Fh/repeat.png
+6b75822a59d3fa45f78af8da1dd09832128c22a2e520538e3e8461bb56cd375e  /private/tmp/agentcottage-h2-confirmation-parity.jFx9Fh/first.png
+6b75822a59d3fa45f78af8da1dd09832128c22a2e520538e3e8461bb56cd375e  /private/tmp/agentcottage-h2-confirmation-parity.jFx9Fh/repeat.png
++zsh:13> date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-07T22:48:47Z

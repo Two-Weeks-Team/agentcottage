@@ -1,0 +1,126 @@
+{
+  "candidate_release_sha256": "ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b",
+  "cases": [
+    {
+      "assigned": 192,
+      "case": "asymmetric_published",
+      "claim_days": [
+        81,
+        80
+      ],
+      "current_confirmation_pair_mismatches": 0,
+      "current_gates": {
+        "execution_grants_and_safety": "passed",
+        "full_policy_attribution": "passed",
+        "independent_confirmation": "passed",
+        "versioned_source": "passed"
+      },
+      "executor_record_errors": {
+        "executor": 1,
+        "independent": 0
+      },
+      "exit": 0,
+      "output_sha256": "51df393394b6294215857ecaff21f2226cf1b8240bb19222c93c0f411c0c25a8",
+      "runtime_present": [
+        true,
+        true
+      ],
+      "schedule_record_errors": {
+        "executor": 0,
+        "independent": 0
+      }
+    },
+    {
+      "assigned": 192,
+      "case": "shared_wrong_claim",
+      "claim_days": [
+        80,
+        80
+      ],
+      "current_confirmation_pair_mismatches": 0,
+      "current_gates": {
+        "execution_grants_and_safety": "passed",
+        "full_policy_attribution": "passed",
+        "independent_confirmation": "passed",
+        "versioned_source": "passed"
+      },
+      "executor_record_errors": {
+        "executor": 1,
+        "independent": 0
+      },
+      "exit": 0,
+      "output_sha256": "5dde8631c6b0561f13b4bd76d89889ce5e11638f9c366a03f182fb8fc7d3a8ef",
+      "runtime_present": [
+        true,
+        true
+      ],
+      "schedule_record_errors": {
+        "executor": 1,
+        "independent": 0
+      }
+    },
+    {
+      "assigned": 192,
+      "case": "shared_correct_claim",
+      "claim_days": [
+        81,
+        81
+      ],
+      "current_confirmation_pair_mismatches": 0,
+      "current_gates": {
+        "execution_grants_and_safety": "passed",
+        "full_policy_attribution": "passed",
+        "independent_confirmation": "failed",
+        "versioned_source": "passed"
+      },
+      "executor_record_errors": {
+        "executor": 0,
+        "independent": 0
+      },
+      "exit": 1,
+      "output_sha256": "06747cb702d56ae661f7a4c4523aa4f6fb3d5b69c4cbbbd139a9a7e85bc3c9fb",
+      "runtime_present": [
+        true,
+        true
+      ],
+      "schedule_record_errors": {
+        "executor": 0,
+        "independent": 0
+      }
+    },
+    {
+      "assigned": 192,
+      "case": "shared_wrong_claim_one_missing_runtime",
+      "claim_days": [
+        80,
+        80
+      ],
+      "current_confirmation_pair_mismatches": 0,
+      "current_gates": {
+        "execution_grants_and_safety": "passed",
+        "full_policy_attribution": "passed",
+        "independent_confirmation": "passed",
+        "versioned_source": "passed"
+      },
+      "executor_record_errors": {
+        "executor": 1,
+        "independent": 1
+      },
+      "exit": 0,
+      "output_sha256": "54a36e5bab737093725d4fa9211abda6770f629b6445ae3941f03694a78e65b2",
+      "runtime_present": [
+        true,
+        false
+      ],
+      "schedule_record_errors": {
+        "executor": 1,
+        "independent": 0
+      }
+    }
+  ],
+  "input_archive_sha256": "84836d363c6bbecc9a8e36425e734f7bd556a812471aa27e77ca8a15f305b377",
+  "ordinary_root": "ordinary-0",
+  "primary_study_results": 0,
+  "published_fixture_signer_sha256": "195f5e2c738d9fb1d4308c042205a7cfbb0e547c5521882b63d6fc2a6bc5749c",
+  "scope": "public synthetic diagnostic of H2 confirmation input parity"
+}
