@@ -1,0 +1,59 @@
+M2 local release preflight · 2026-12-08 KST
+Source 5a2a4e7c2dd55adeadb7509e448021c6923f308b
+Source tree 975d9ef55dc647cd0c7bf64f50822042c748c1c5
+Independent source review: msg_83508bfcd7cf.
+Origin arm64 macOS 27.2, SDK 27.2, linker 27106.1.
+rustc 1.95.0 (59807616e), LLVM 22.1.3; cargo 1.95.0 (f2d3ce0bd).
+
+$ git archive 5a2a4e7c2dd55adeadb7509e448021c6923f308b docs/research/m2-rehearsal
+Exit 0 in both separate exports.
+$ RUSTFLAGS="--remap-path-prefix=<physical export>=/source/agentcottage" timeout 55 cargo build --offline --locked --release --manifest-path docs/research/m2-rehearsal/Cargo.toml --target-dir <export>/target --bin m2-wire --bin m2-verify-anchor
+Exit 0 in both exports. Both pairs matched byte for byte.
+$ RUSTFLAGS="--remap-path-prefix=<physical export>=/source/agentcottage" timeout 55 cargo test --offline --locked --release --manifest-path docs/research/m2-rehearsal/Cargo.toml --target-dir <export>/target
+Exit 0. Release-mode tests: 18 library, one wire CLI unit and three CLI integration tests.
+Production pairs still matched afterward.
+$ file -b <binary>
+Exit 0 for both. Mach-O 64-bit executable arm64.
+$ /usr/bin/vtool -show-build <binary>
+Exit 0 for both. MACOS; minos 11.0; sdk 27.2; LD 27106.1.
+$ /usr/bin/otool -L <binary>
+Exit 0 for both. /usr/lib/libiconv.2.dylib and /usr/lib/libSystem.B.dylib.
+$ /usr/bin/codesign --verify <binary>
+Exit 0 for both.
+$ timeout 6 <binary>
+Exit 2 with empty stdout and its expected usage description on stderr for both.
+
+Paired read-only preflight.
+$ timeout 15 orca terminal list --environment MacMiniHome --worktree name:native-validation-pilot --limit 20 --json
+Exit 0. The named read-only setup shell was connected and writable; the inventory was complete.
+$ timeout 15 orca terminal read --environment MacMiniHome --terminal <preflight handle> --limit 8 --json
+Exit 0. Retained the initial cursor.
+$ timeout 15 orca terminal send --environment MacMiniHome --terminal <preflight handle> --text <command below> --enter --json
+Exit 0. accepted=true, replayed=false, 311 bytes. Prompt observation unsupported for this shell.
+Remote shell command:
+(
+set -e
+/usr/bin/printf "m2-release-preflight-v1-begin\n"
+/usr/bin/uname -m
+/usr/bin/sw_vers -productVersion
+GIT_OPTIONAL_LOCKS=0 /usr/bin/git rev-parse HEAD
+/usr/bin/shasum -a 256 -- README.md
+GIT_OPTIONAL_LOCKS=0 /usr/bin/git status --porcelain -- README.md
+/usr/bin/printf "m2-release-preflight-v1-end\n"
+)
+$ timeout 15 orca terminal read --environment MacMiniHome --terminal <preflight handle> --cursor <prior cursor> --limit 90 --json
+Exit 0. Stream result complete, with the marked output below.
+m2-release-preflight-v1-begin
+arm64
+27.2.1
+1460755873575c1ef73734065f27cad6402078ad
+5d960fe610b32ecfccd03304b97b6b7c178c3d7abb7db968a1d321d77f82f824  README.md
+m2-release-preflight-v1-end
+$ timeout 15 orca orchestration request-show --environment MacMiniHome --request <send request ID> --json
+Exit 0. method terminal.send, state completed.
+
+Sanitized claims above refer to three private runtime JSON responses.
+Send SHA-256 7887b6cfaf44029e08a181fb1468c5b5232f50373b0db3f98f71fe303933fb37
+Read SHA-256 ea4eeda6e73632b0f374d99cb6bf4035ccb7e554cc44b4d6d403e72b0aeced72
+Lookup SHA-256 8a8bb8114be1db49af67d2f26035708b2df2f28a6bca69a6b0e05d9a340bae2d
+No files transferred; no verifier command or M2 effect ran on the receiver.
