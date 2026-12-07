@@ -1,0 +1,14 @@
+$ timeout 25 python3 -B docs/research/evidence/independent/stage1-proof-replay/verify_receipt_join.py <exact-evidence-head>/first.tar.gz > first.json
+exit=0
+$ timeout 25 python3 -B docs/research/evidence/independent/stage1-proof-replay/verify_receipt_join.py <exact-evidence-head>/first.tar.gz > second.json
+exit=0
+$ cmp first.json second.json
+exit=0
+98eb3530f19dde3e66e70e5eedd0bc61fa4b38428c04c2181d7a35f9950ce302  docs/research/evidence/independent/stage1-proof-replay/first.json
+$ timeout 25 python3 -B docs/research/evidence/independent/stage1-proof-replay/verify_receipt_join.py <exact-evidence-head>/first.tar.gz
+exit=0
+$ cmp first.json receipt-join-final.json
+exit=0
+$ timeout 25 python3 -B docs/research/evidence/independent/stage1-proof-replay/verify_receipt_join.py <archive-with-appended-byte>
+exit=1
+disclosed fixture archive differs from its pinned bytes

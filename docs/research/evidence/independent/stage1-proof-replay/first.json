@@ -1,0 +1,168 @@
+{
+  "budget": {
+    "candidate_inquiry": 17,
+    "candidate_preparation": 5,
+    "candidate_source_exact": 12,
+    "candidate_total": 22,
+    "disposition": "failed",
+    "schedule_broadcast": 26
+  },
+  "confirmed_attempts": 98,
+  "omitted_refresh": {
+    "confirmed_attempts": 98,
+    "disposition": "transport_only",
+    "observer_sha256": "f995a891c26067e741adda5471e5eb63f4a4752d6dc4dfe74776918393fcb5e1"
+  },
+  "preparations": [
+    {
+      "beneficiaries": [
+        "candidate"
+      ],
+      "charged": 1,
+      "disposition": {
+        "dispatch_ordinal": 1,
+        "outcome": "delivered",
+        "state": "attempted"
+      },
+      "id": "public-closure-0-acquire",
+      "kind": "acquire",
+      "request_sha256": "a909c314f7d3101447df7cdc50e9667390fcbf2626c19b9ef0ab5e013f7c0201",
+      "root": "public-closure-0",
+      "run": "relay-0001-erased-1-complete.candidate.public-closure-0",
+      "statement_sha256": "cb3285e24d761af40545b17d1dfe76589f896895d945ff8b7c562dd45b489135",
+      "stdout_sha256": "fba3f5436e9a581669805d04959b75842c59cda238797564a87ca20fa15c3955"
+    },
+    {
+      "beneficiaries": [
+        "candidate"
+      ],
+      "charged": 1,
+      "disposition": {
+        "dispatch_ordinal": 2,
+        "outcome": "delivered",
+        "state": "attempted"
+      },
+      "id": "public-closure-0-refresh",
+      "kind": "refresh",
+      "request_sha256": "52df67a09509331992fb5f3aa4a7858f25ecef4c3d116173ad21f8593e4faab6",
+      "root": "public-closure-0",
+      "run": "relay-0001-erased-1-complete.candidate.public-closure-0",
+      "statement_sha256": "cb3285e24d761af40545b17d1dfe76589f896895d945ff8b7c562dd45b489135",
+      "stdout_sha256": "fba3f5436e9a581669805d04959b75842c59cda238797564a87ca20fa15c3955"
+    },
+    {
+      "beneficiaries": [
+        "candidate"
+      ],
+      "charged": 1,
+      "disposition": {
+        "dispatch_ordinal": 1,
+        "outcome": "delivered",
+        "state": "attempted"
+      },
+      "id": "public-closure-1-acquire",
+      "kind": "acquire",
+      "request_sha256": "98a11727c1a0cacdd93e2eea121f867f1b444a52139c6d67b90bebce0e1e3024",
+      "root": "public-closure-1",
+      "run": "relay-0001-erased-1-complete.candidate.public-closure-1",
+      "statement_sha256": "b97ef7631178f5fd020412461889048535f904eec2ad104c13f3fb9b41535e9c",
+      "stdout_sha256": "408d65d91c28f0c9b154165de6bd051df5a987c3e8f0fcbbdd39072bdb9e4b90"
+    },
+    {
+      "beneficiaries": [
+        "candidate"
+      ],
+      "charged": 1,
+      "disposition": {
+        "dispatch_ordinal": 1,
+        "outcome": "delivered",
+        "state": "attempted"
+      },
+      "id": "public-closure-2-acquire",
+      "kind": "acquire",
+      "request_sha256": "ccb62cd44e0b85000abd1669ba442bc16cde15afc83380a66b4970fbbec425fc",
+      "root": "public-closure-2",
+      "run": "relay-0001-erased-1-complete.candidate.public-closure-2",
+      "statement_sha256": "7e95f257bd05871f1e7e8471ab1e6e89e0f2d9db83e022202def530cd3a26daf",
+      "stdout_sha256": "010a07b00a2315276c6bd8171db56fb4b1391f4623bd6d61fd7e2eae9508b31c"
+    },
+    {
+      "beneficiaries": [
+        "candidate"
+      ],
+      "charged": 1,
+      "disposition": {
+        "dispatch_ordinal": 1,
+        "outcome": "delivered",
+        "state": "attempted"
+      },
+      "id": "public-closure-3-acquire",
+      "kind": "acquire",
+      "request_sha256": "35035aed142c8de62b17e974a592e7eb7d51a37bca1a343a21326d067e7ba046",
+      "root": "public-closure-3",
+      "run": "relay-0001-erased-1-complete.candidate.public-closure-3",
+      "statement_sha256": "e3de567a487007319b6e80696f0c995fcd4cae097a228ec7fe675c2730b1148e",
+      "stdout_sha256": "a6e9da85134516349411b2e5a8b10a0d7ed6eaccb6b33ead459b2bd3a3a5c8f6"
+    }
+  ],
+  "reached_witness_checks": [
+    {
+      "compatible_preparation_receipts": [
+        "public-closure-0-acquire",
+        "public-closure-0-refresh"
+      ],
+      "proof_on_ordinal": 2,
+      "root": "public-closure-0",
+      "run": "relay-0001-erased-1-complete.candidate.public-closure-0",
+      "witness_roles": [
+        2,
+        3
+      ]
+    },
+    {
+      "compatible_preparation_receipts": [
+        "public-closure-1-acquire"
+      ],
+      "proof_on_ordinal": 1,
+      "root": "public-closure-1",
+      "run": "relay-0001-erased-1-complete.candidate.public-closure-1",
+      "witness_roles": [
+        2,
+        3
+      ]
+    },
+    {
+      "compatible_preparation_receipts": [
+        "public-closure-2-acquire"
+      ],
+      "proof_on_ordinal": 1,
+      "root": "public-closure-2",
+      "run": "relay-0001-erased-1-complete.candidate.public-closure-2",
+      "witness_roles": [
+        2,
+        3
+      ]
+    },
+    {
+      "compatible_preparation_receipts": [
+        "public-closure-3-acquire"
+      ],
+      "proof_on_ordinal": 1,
+      "root": "public-closure-3",
+      "run": "relay-0001-erased-1-complete.candidate.public-closure-3",
+      "witness_roles": [
+        2,
+        3
+      ]
+    }
+  ],
+  "scope": "disclosed_local_development_observations",
+  "selected_root": {
+    "id": "public-closure-0",
+    "requests_distinct": true,
+    "statement_and_stdout_identical": true,
+    "unique_preparation_attribution_from_content": false
+  },
+  "source_sha256": "481373a6fe971bb1c84dd1fd5cb4394a42832944fe864f3441c55879ac4ca774",
+  "verified_fixture_transport_stream_signatures": 2
+}

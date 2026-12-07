@@ -1,0 +1,3 @@
+$ timeout 25 python3 -B docs/research/evidence/independent/stage1-proof-replay/verify_receipt_join.py <archive-with-appended-byte>
+exit=0
+The first verifier read the targeted members and did not refuse extra bytes on the archive.
