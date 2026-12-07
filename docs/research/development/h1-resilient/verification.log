@@ -163,3 +163,17 @@ figure replay identical
 Evidence-only rendering adjustment widened bars and lowered their labels.
 Matplotlib 3.10.8 rendered the tracked profile twice with identical bytes.
 Updated figure SHA-256 5029db0cb86d6c71bd490dd9fb70427c0e8c733f01ee10c91c4a6184a2cae1ab
+
+Historical development compatibility check from clean archives
+baseline 918fae61a20e51b1ce736adf8e255d2286b81e89
+candidate evidence head 6f659fde19dd0f4b9e840f135c7f839cb0dc0c7b
+$ timeout 60 cargo run --offline --locked --quiet --manifest-path docs/research/r2/Cargo.toml -- run docs/research/r2/development/cases.json > traces.json
+exit=0 in both archives
+$ timeout 60 cargo run --offline --locked --quiet --manifest-path docs/research/r2/Cargo.toml -- score-development docs/research/r2/development/cases.json docs/research/r2/development/oracle.json traces.json > result.json
+exit=1 in both archives (historical development gate disposition)
+$ cmp baseline/traces.json candidate/traces.json
+exit=0
+$ cmp baseline/result.json candidate/result.json
+exit=0
+7b2bb50410b7db16d05c3404124330919a91e9fef6c7701c015b19fe94a5c582  traces.json
+802e9a08f2f024c676084f00a83644213929fc4778f5f6490b7c05e8d0d9e37e  result.json
