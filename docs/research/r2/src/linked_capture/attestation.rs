@@ -54,6 +54,22 @@ pub(crate) fn distinct_keys(roles: [&Signer; 3]) -> Result<[VerifyingKey; 3], St
     Ok([verify(first)?, verify(second)?, verify(third)?])
 }
 
+pub(crate) fn additional_key(
+    roles: [&Signer; 3],
+    observer: &Signer,
+) -> Result<VerifyingKey, String> {
+    let key = verifying_key(&observer.public_key_hex).ok_or("invalid capture signer key")?;
+    if !reference(&observer.actor_ref)
+        || roles.iter().any(|prior| {
+            prior.actor_ref == observer.actor_ref
+                || verifying_key(&prior.public_key_hex) == Some(key)
+        })
+    {
+        return Err("capture roles require distinct actor identities and keys".into());
+    }
+    Ok(key)
+}
+
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Attestations {

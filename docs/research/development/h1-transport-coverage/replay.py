@@ -133,8 +133,15 @@ def main():
     assert omission["report"] is None
     assert omission["coverage"]["confirmed_attempts"] == len(costs["meter"])
     assert [item["kind"] for item in omission["coverage"]["issues"]] == ["transport_only"] * 2
+    assert [item["observed"]["outcome"] for item in omission["coverage"]["issues"]] == [
+        "timeout", "delivered"]
     assert (destination / "complete/observations.json").read_bytes() == (
         destination / "joint-omission/observations.json").read_bytes()
+    empty_registry = {**by_channel, "registry": {**by_channel["registry"], "entries": []}}
+    zero_registry = invoke("closed-empty-registry", 1, cells=omitted_runs, cost=omitted_costs,
+                           observed=seal(empty_registry))
+    assert zero_registry["report"] is not None
+    assert zero_registry["coverage"]["confirmed_attempts"] == len(costs["meter"]) - len(prep)
 
     def changed(name, mutate, expected_kind):
         changed_streams = copy.deepcopy(by_channel)
@@ -161,6 +168,8 @@ def main():
     duplicated = copy.deepcopy(by_channel)
     duplicated["registry"]["entries"][-1]["request_json"] = observations["registry"][0]["request_json"]
     shared_scope = {**scope, "observer": roster["meter"]}
+    key_only_scope = {**scope, "observer": {**roster["meter"], "actor_ref": "other-actor"}}
+    actor_only_scope = {**scope, "observer": {**scope["observer"], "actor_ref": "fixture-meter"}}
     refusals = {
         "missing-stream": invoke("missing-stream", 2, observed=seal({"route": by_channel["route"]}),
                                  diagnostic="one closed stream for each authorized channel"),
@@ -169,11 +178,18 @@ def main():
         "reused-nonce": invoke("reused-nonce", 2, observed=seal(duplicated), diagnostic="reused transport nonce"),
         "shared-role": invoke("shared-role", 2, scoped=shared_scope, observed=seal(by_channel, shared_scope,
                               fixture.KEYS["meter"]), diagnostic="distinct actor identities and keys"),
+        "shared-key": invoke("shared-key", 2, scoped=key_only_scope, observed=seal(
+                             by_channel, key_only_scope, fixture.KEYS["meter"]),
+                             diagnostic="distinct actor identities and keys"),
+        "shared-actor": invoke("shared-actor", 2, scoped=actor_only_scope,
+                               observed=seal(by_channel, actor_only_scope),
+                               diagnostic="distinct actor identities and keys"),
         "foreign-signature": invoke("foreign-signature", 2, observed=seal(by_channel, key=fixture.KEYS["meter"]),
                                     diagnostic="transport observer signature failed"),
     }
     summary = {"known_attempts": len(costs["meter"]), "jointly_omitted_charges": len(prep),
                "original_candidate_charges": 16, "covered_candidate_charges": 18,
+               "closed_empty_registry_attempts": zero_registry["coverage"]["confirmed_attempts"],
                "separately_observed": {"foreign": foreign, "missing": missing, "pending": pending,
                                        "mismatch": mismatch}, "refusals": refusals}
     (destination / "summary.json").write_bytes(encode(summary) + b"\n")

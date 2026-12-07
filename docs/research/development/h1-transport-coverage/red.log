@@ -1,0 +1,5 @@
+Review base 1f70bdf, frozen controls a15860b
+Existing scorer emitted an ordinary partial report for the jointly omitted acquisition and retry.
+Legacy scorer exit=1
+{"candidate_charges":16,"physical_attempts":94}
+Legacy scorer has no covered entry point. Replay exit 1 at the new command.

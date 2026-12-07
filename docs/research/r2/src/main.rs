@@ -182,8 +182,9 @@ fn execute(args: &[String]) -> Result<u8, String> {
             }))?;
             Ok(0)
         }
-        [command, plan, plan_pin, oracle, oracle_pin, runs, runs_pin, roster, roster_pin, evidence, evidence_pin]
-            if command == "score-h1-crossed-authenticated-costs-development" =>
+        [command, plan, plan_pin, oracle, oracle_pin, runs, runs_pin, roster, roster_pin, evidence, evidence_pin, transport @ ..]
+            if (command == "score-h1-crossed-authenticated-costs-development" && transport.is_empty())
+                || (command == "score-h1-crossed-transport-covered-development" && transport.len() == 4) =>
         {
             let plan = read_pinned_private(plan, plan_pin, "H1 crossed plan")?;
             let oracle = read_pinned_private(oracle, oracle_pin, "H1 crossed oracle")?;
@@ -197,6 +198,35 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 broker_cell_sha256: runs_pin,
             };
             let admission = h1_cost_capture::admit(&binding, oracle_pin, &roster, &capture, &runs)?;
+            if let [scope, scope_pin, observations, observations_pin] = transport {
+                let scope = read_pinned_private(scope, scope_pin, "H1 transport scope")?;
+                let observations =
+                    read_pinned_private(observations, observations_pin, "H1 transport observations")?;
+                let coverage = h1_cost_capture::transport::audit(
+                    &binding, scope_pin, &scope, &observations, &roster, &capture,
+                )?;
+                let report = coverage
+                    .permits_score()
+                    .then(|| crossed::score_authenticated(&plan, plan_pin, &oracle, &runs))
+                    .transpose()?;
+                let passed = report.as_ref().is_some_and(|score| {
+                    score.primary_disposition == crossed::Disposition::Passed
+                });
+                emit(&serde_json::json!({
+                    "schema": "agentcottage.h1.transport-coverage-development.v1",
+                    "scope": "synthetic_independent_transport_capture",
+                    "plan_sha256": plan_pin,
+                    "oracle_sha256": oracle_pin,
+                    "runs_sha256": runs_pin,
+                    "roster_sha256": roster_pin,
+                    "evidence_sha256": evidence_pin,
+                    "transport_scope_sha256": scope_pin,
+                    "transport_observations_sha256": observations_pin,
+                    "coverage": coverage,
+                    "report": report,
+                }))?;
+                return Ok(u8::from(!passed));
+            }
             let report = crossed::score_authenticated(&plan, plan_pin, &oracle, &runs)?;
             let passed = report.primary_disposition == crossed::Disposition::Passed;
             emit(&serde_json::json!({
