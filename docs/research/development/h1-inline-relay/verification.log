@@ -1,0 +1,63 @@
+Public development qualification · 2026-12-08 KST
+
+Base 53b760f3e5d7f51d81c54115fe381cb285f4baa3
+Prospective plan a1e41c0a6d543feef92b7e6f769dedbd5e404729
+R2 tree 57bd49ca8b31cee00f67a0054cf00c3916925ce8
+M2 tree 601cd44e3a2882a20bdd5446afab83d1a9aa691f
+H3 tree d4d7c216cb515f6afcab8a605a6fa097f864a8b3
+The Rust source and Cargo files match the base.
+
+Rust/Cargo 1.95.0. Replay on Python 3.12.4 and cryptography 48.0.0.
+Figure on Python 3.12.12 and Matplotlib 3.10.8.
+
+$ timeout 55 cargo build --offline --locked --manifest-path docs/research/r2/Cargo.toml --target-dir <scratch>/target
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h1-inline-relay/replay.py <binary> 1 <first>/1
+exit=0 {"erased_witness":1,"passes":11,"profiles":18}
+$ timeout 55 python3 -B docs/research/development/h1-inline-relay/replay.py <binary> 2 <first>/2
+exit=0 {"erased_witness":2,"passes":11,"profiles":16}
+$ timeout 55 python3 -B docs/research/development/h1-inline-relay/replay.py <binary> 3 <first>/3
+exit=0 {"erased_witness":3,"passes":11,"profiles":16}
+The initial runner setup exited 1 before any assigned process. It had
+compared the legacy full witness directory directly with the stripped
+startup bytes. The successful runner verifies the decoded scope with
+explicit neutral defaults using both original byte strings. The fixed
+loss placement, role, charge and source requirements were preserved.
+
+The same three commands in a separate scratch output exited 0.
+$ diff -qr <first> <replay>
+exit=0; all files match byte for byte.
+
+$ timeout 25 uv run --offline --no-project --python 3.12 --with matplotlib==3.10.8 python -B docs/research/development/h1-inline-relay/render.py docs/research/development/stage1-batch-delivery/first.tar.gz docs/research/development/h1-inline-relay/first.tar.gz <output>
+exit=0
+The 48 inline and historical profile pairs differ by one addressed
+preparation operation. Thirty-three
+in-envelope inline profiles passed 16–18/26. Fifteen stress profiles
+retained 19–20/26. The fresh extra-call and undistributed controls
+retained 19/26 and 26/26, respectively.
+PNG 5c62ccb8f6861a9ec2a3f4a92f9cd379e8fe0e38b9d2cfa326b035d3e934448e
+First archive 889a1e36165d5327421c522eeece02bbdeb048208de4f40ab6ceaa8763af5b9f
+
+Fresh Git archive, including the tracked public tests and their fixtures.
+$ timeout 40 cargo fmt --check --manifest-path docs/research/<crate>/Cargo.toml
+$ timeout 55 cargo test --locked --offline --manifest-path docs/research/<crate>/Cargo.toml --target-dir <scratch>/<crate>
+$ timeout 55 cargo clippy --locked --offline --all-targets --manifest-path docs/research/<crate>/Cargo.toml --target-dir <scratch>/<crate> -- -D warnings
+R2: fmt 0, test 0 (80), Clippy 0.
+M2: fmt 0, test 0 (19), Clippy 0.
+H3: fmt 0, test 0 (30), Clippy 0.
+An initial partial R2 export hit exit 101 before any tests because
+it omitted two tracked h1-signed include files. The corrected
+export included that exact base fixture directory.
+
+$ timeout 15 orca worktree show --environment MacMiniHome --worktree name:native-validation-pilot --json
+exit=0; head 1460755873575c1ef73734065f27cad6402078ad.
+$ timeout 15 orca worktree ps --environment MacMiniHome --limit 100 --json
+exit=0; native-validation-pilot still shows zero attached agents and two setup terminals.
+$ timeout 15 gh issue list --repo Two-Weeks-Team/agentcottage --state all --limit 100 --json number,state
+exit=0; [].
+
+The independent PR #44 review receipt msg_fb4f2c8c061b confirmed
+the separate comparator operating references are unavailable in the
+authorized project records. This fixture collected zero primary
+profiles, zero enrolled remote runs and zero human work episodes.
