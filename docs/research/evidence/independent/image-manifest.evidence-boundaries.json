@@ -1,0 +1,285 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "reached",
+      "kind": "first_score",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-reached-delivery-composition/first.json",
+      "head": "e3d39da93af74110d91f8e838f8b3e16cefc0648",
+      "sha256": "699ab9581c27f1367eece9ca3d0b2ebbf90b8e02a3ea0d51794c846a367ee7cd",
+      "provenance": "Replayed reached-only matching and mismatched delivery results and observed attempts."
+    },
+    {
+      "id": "reached-receipts",
+      "kind": "first_traces",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-reached-delivery-composition/receipts.tar.gz",
+      "head": "e3d39da93af74110d91f8e838f8b3e16cefc0648",
+      "sha256": "7478b60773ef15a925835b6235cc0b7534f51155c05d970bfd3cd5ec87dc7bc1",
+      "provenance": "Pinned exact received structured output, input files and invocation."
+    },
+    {
+      "id": "reached-manifest",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-reached-delivery-composition/SHA256SUMS",
+      "head": "e3d39da93af74110d91f8e838f8b3e16cefc0648",
+      "sha256": "18f5aef854a96d4558b5d25ebbea9d1b02e03b6281e78204291a2685df7f45a6",
+      "provenance": "Pins the reached-only replay and independent receipt archive."
+    },
+    {
+      "id": "composed",
+      "kind": "first_score",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-batch-composition/first.json",
+      "head": "e3d39da93af74110d91f8e838f8b3e16cefc0648",
+      "sha256": "01cda38afc50178ffe5676661b9656aaef54423e29cf8a46e6cca4dfa7c46e2f",
+      "provenance": "Replayed common meter omission and the independently preserved attempt."
+    },
+    {
+      "id": "composed-manifest",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-batch-composition/SHA256SUMS",
+      "head": "e3d39da93af74110d91f8e838f8b3e16cefc0648",
+      "sha256": "20496aa858dd45a60b91639d7d2a87f4538635a465cf324e45d0bcb9ce6feabf",
+      "provenance": "Pins the original joint scope and separately induced accounting control."
+    },
+    {
+      "id": "m2",
+      "kind": "first_score",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/m2-successor-recovery/first.json",
+      "head": "e3d39da93af74110d91f8e838f8b3e16cefc0648",
+      "sha256": "c844fb4b13c698dee9e0c113cf911a4d26bc383737b0264863c72c631f977613",
+      "provenance": "Replayed local CLI command results, journal and receipt-pair digests."
+    },
+    {
+      "id": "m2-manifest",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/m2-successor-recovery/SHA256SUMS",
+      "head": "e3d39da93af74110d91f8e838f8b3e16cefc0648",
+      "sha256": "50ba805926f8caf1c8506132b4c909034474cf58b5087254b328778f77e4ffd1",
+      "provenance": "Pins M2 test sources, build commands, hardware scope and repeat results."
+    },
+    {
+      "id": "m2-commands",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/m2-successor-recovery/probe.log",
+      "head": "e3d39da93af74110d91f8e838f8b3e16cefc0648",
+      "sha256": "3e432bfe5ee05f04e4c7b8b04f0650a9f81ba54db55a87fc10d8728e728feead",
+      "provenance": "Local CLI test entry points, three test runs and complete structured receipts."
+    },
+    {
+      "id": "render-log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/supplement-v07/render.log",
+      "head": "e3d39da93af74110d91f8e838f8b3e16cefc0648",
+      "sha256": "3927ae19062d2ad0f1c6cd3cd2548ec20d21dac25f00aab0e39869ed446eb616",
+      "provenance": "Exact render arguments, tool versions, clock timestamps, exits and byte comparison."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/manuscript/render_evidence_boundaries.py",
+      "head": "e3d39da93af74110d91f8e838f8b3e16cefc0648",
+      "sha256": "a7c8ae933ab5a31813bcf56e41e30babf56efa82ce635f07ec6da817e93df01a",
+      "provenance": "Renderer reads the pinned development result JSON and archive directly."
+    },
+    {
+      "id": "values",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "output/figures/AgentCottage-Evidence-Boundaries.json",
+      "head": "e3d39da93af74110d91f8e838f8b3e16cefc0648",
+      "sha256": "cfd796c4224c696d314951f658afd86f053d440a6b1d4ab3b59965b27aa9ca73",
+      "provenance": "Text and values displayed in both panels with source data hashes."
+    },
+    {
+      "id": "image",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "output/figures/AgentCottage-Evidence-Boundaries.png",
+      "head": "e3d39da93af74110d91f8e838f8b3e16cefc0648",
+      "sha256": "2368694b300f1c4d954d16b0000a3c3f5ef720aa8809b007a2ce72284d0c2a8a",
+      "provenance": "The two-panel 1680 by 800 development evidence figure."
+    }
+  ],
+  "commands": [
+    {
+      "id": "render-first",
+      "status": "executed",
+      "purpose": "render",
+      "argv": [
+        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python",
+        "-B",
+        "docs/research/manuscript/render_evidence_boundaries.py",
+        "docs/research/evidence/independent/stage1-reached-delivery-composition/first.json",
+        "docs/research/evidence/independent/stage1-reached-delivery-composition/receipts.tar.gz",
+        "docs/research/evidence/independent/stage1-batch-composition/first.json",
+        "docs/research/evidence/independent/m2-successor-recovery/first.json",
+        "/tmp/agentcottage-supplement-v07.as7Hmr/final-a"
+      ],
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "environment_refs": [
+        "render-log"
+      ],
+      "started_utc": "2026-12-07T21:07:25Z",
+      "finished_utc": "2026-12-07T21:07:26Z",
+      "exit_code": 0,
+      "output_refs": [
+        "image",
+        "values"
+      ],
+      "record_refs": [
+        "render-log"
+      ],
+      "limits": "Local Matplotlib 3.10.8 rendering of disclosed synthetic receipts."
+    },
+    {
+      "id": "render-repeat",
+      "status": "executed",
+      "purpose": "render",
+      "argv": [
+        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python",
+        "-B",
+        "docs/research/manuscript/render_evidence_boundaries.py",
+        "docs/research/evidence/independent/stage1-reached-delivery-composition/first.json",
+        "docs/research/evidence/independent/stage1-reached-delivery-composition/receipts.tar.gz",
+        "docs/research/evidence/independent/stage1-batch-composition/first.json",
+        "docs/research/evidence/independent/m2-successor-recovery/first.json",
+        "/tmp/agentcottage-supplement-v07.as7Hmr/final-b"
+      ],
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "environment_refs": [
+        "render-log"
+      ],
+      "started_utc": "2026-12-07T21:07:26Z",
+      "finished_utc": "2026-12-07T21:07:26Z",
+      "exit_code": 0,
+      "output_refs": [
+        "image",
+        "values"
+      ],
+      "record_refs": [
+        "render-log"
+      ],
+      "limits": "Local Matplotlib 3.10.8 rendering of disclosed synthetic receipts."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h1_h2-v07",
+      "claim_id": "stage1-comparison-admission",
+      "statement": "The common meter gate and supplemental delivery gate have distinct effects on the two fixture grades.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Local development fixtures with synthetic assignments and role keys",
+      "status": "asset_recorded",
+      "run_id": "supplement-v07-h1_h2",
+      "exact_head": "34a23939d65a78d6e4cbc30fb3e6b670e487e259",
+      "source_refs": [
+        "reached",
+        "reached-receipts",
+        "composed",
+        "values"
+      ],
+      "manifest_refs": [
+        "reached-manifest",
+        "composed-manifest"
+      ],
+      "command_ids": [
+        "render-first",
+        "render-repeat"
+      ],
+      "data_selector": "panels.h1_h2.rows",
+      "data_rows": [
+        {
+          "Delivery and accounting condition": "Reached proof, matching inputs",
+          "Confirmed / matched\nphysical attempts": "94 / 94",
+          "H1 comparisons": "3",
+          "H2 effect audit": "48 assigned, 1 unresolved"
+        },
+        {
+          "Delivery and accounting condition": "Reached proof, wrong profile",
+          "Confirmed / matched\nphysical attempts": "94 / 94",
+          "H1 comparisons": "0",
+          "H2 effect audit": "48 assigned, 1 unresolved"
+        },
+        {
+          "Delivery and accounting condition": "Partial preload, batch charge omitted",
+          "Confirmed / matched\nphysical attempts": "91 / 90",
+          "H1 comparisons": "Withheld",
+          "H2 effect audit": "Withheld"
+        }
+      ],
+      "limits": "One reached-only profile and one separate partial-preload omission control. The fourth fixture arm is modeled. Primary study and field efficiency remain open.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render-first",
+        "created_utc": "2026-12-07T21:07:26Z",
+        "sanitization": "Only previously disclosed modeled receipts and aggregate outcomes are rendered."
+      }
+    },
+    {
+      "entry_id": "m2-v07",
+      "claim_id": "native-successor-receipt-development",
+      "statement": "The local CLI recovers the original journaled receipt pair after revocation and rejects a new release.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Local development fixtures with synthetic assignments and role keys",
+      "status": "asset_recorded",
+      "run_id": "supplement-v07-m2",
+      "exact_head": "29d143f4e6366f77804136c772058381f34440b2",
+      "source_refs": [
+        "m2",
+        "m2-commands",
+        "values"
+      ],
+      "manifest_refs": [
+        "m2-manifest"
+      ],
+      "command_ids": [
+        "render-first",
+        "render-repeat"
+      ],
+      "data_selector": "panels.m2.rows",
+      "data_rows": [
+        {
+          "Local M2 command and state": "Recover before origin records acceptance",
+          "Exit": "2",
+          "Recovered historical evidence": "No receipt"
+        },
+        {
+          "Local M2 command and state": "Recover after origin records acceptance",
+          "Exit": "0",
+          "Recovered historical evidence": "Original signed pair"
+        },
+        {
+          "Local M2 command and state": "Recover after revocation and input removal",
+          "Exit": "0",
+          "Recovered historical evidence": "Same original pair"
+        },
+        {
+          "Local M2 command and state": "Request a fresh release after revocation",
+          "Exit": "2",
+          "Recovered historical evidence": "No receipt"
+        }
+      ],
+      "limits": "Local disposable journal and synthetic observation. Live target and recipient delivery require enrolled actual actors and independent receipts.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render-first",
+        "created_utc": "2026-12-07T21:07:26Z",
+        "sanitization": "Only previously disclosed modeled receipts and aggregate outcomes are rendered."
+      }
+    }
+  ]
+}
