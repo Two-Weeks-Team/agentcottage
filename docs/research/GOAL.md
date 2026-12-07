@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.23 · 2026-12-08
+Execution record v1.24 · 2026-12-08
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
@@ -174,6 +174,12 @@ receipts. A rehashed wrong attempt reference passed intake while its
 capture reconciliation failed. A fresh comparison must resolve the
 attempt reference using the independently authenticated capture.
 
+The [capture-admitted scorer](development/h2-capture-admission/README.md)
+now applies that reconciliation before scoring the retained development
+cases. Eight inconsistent inputs were refused and the two original
+audit statuses replayed. Independently authenticated capture is still
+required for a fresh seal.
+
 These are development and methods drafts. Further merges require
 separate authorization. Sealed comparison, paired execution and real
 staffed-work measurement continue to use the acceptance conditions below.
@@ -207,6 +213,7 @@ staffed-work measurement continue to use the acceptance conditions below.
 | H2 actual-write development correction | Score observer attribution of a write different from the correct selection, separately from intended effect confirmation. Keep confidential-path diagnostics static. | Correct day-81 selection, observed day-80 write and absent intended confirmation replayed. The prior thirteen-case artifacts matched. [Actual-write replay](development/h2-actual-attribution/README.md) |
 | H2 paired source development | Equal ordered contacts and reply bytes for versioned and unversioned source selection. Score actual writes, attribution and grants independently. | Five paired cases and ten disposable effect records reconciled. Versioned source 5/5 versus unversioned 2/5. Both arms 5/5 on action grants. The unversioned arm had two starts and writes on source holds. [Paired ablation](development/h2-paired-source/README.md) |
 | H2 audit completeness | Verified write, verified absence and unresolved audit remain distinct over all assigned scope and grant records. | The local three-case audit retained one unresolved row with a source error and granted start. Effect outcomes for that row were withheld, and the scorer reported incomplete audit. Prior scores reproduced. Independent audit custody and new holdout remain open. [Audit completeness replay](development/h2-unresolved-audit/README.md) |
+| H2 capture admission | Verify each assigned scope, inquiry decision, execution authority, writer output and observation against separate capture before scoring. | Complete and incomplete public controls retained their decisions. Eight invalid submitted records or capture inventories were refused without a score. Independent capture enrollment and a new sealed evaluation remain open. [Capture admission evidence](development/h2-capture-admission/README.md) |
 | Native M2 | Distinct Orca identities, typed intent/start/effect, target read-back, recovery and successor receipts, bounded one-effect run. | Paired machines and clean target observed. Local fixtures cover signed preparation, start, read-back, replay, successor receipts, an attributed post-revocation denial and the signed role-specific journal pair. An origin-only process test now verifies the denial channel and byte-exact recovery after separate CLI invocations. Actor enrollment and the empirical run over the paired route remain open. [Native preflight](M2-PREFLIGHT.md) · [Signed wire workflow](M2-WIRE-RECEIPTS.md) · [Post-revocation evidence](M2-REVOCATION-EVIDENCE.md) · [Journal enrollment](M2-ENROLLED-JOURNALS.md) |
 | H3 feasibility | Independently scored real episodes, complete assignments, variance and coverage/power analysis, approved time and access. | Frozen-input validation and descriptive intake implemented and locally tested. Pending 18 already authorized and consented qualified operators, eligible real workloads, separate measurement and budget/time bounds. [H3 intake](H3-FEASIBILITY-INPUT.md) · [Latest preflight](2026-12-07-LIVE-PREREQUISITES.md) |
 | H3 estimator sensitivity | Retain missing and stopped assignments, reject envelope discrepancies, and check candidate method precision under stated assumptions. | Conditional bounded screen retained the denominator and left the deterministic design alternative unresolved at 60 triples. The provisional paired-t tail witness replayed. Actual pilot distributions and selected method remain open. [Bounded screen](development/h3-bounded-screen/README.md) |
