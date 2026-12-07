@@ -1,0 +1,15 @@
+[
+  {"case":"favorable","weights":{"one":"1"},"costs":{"one":{"candidate":[16,16],"broadcast":[26,26]}},"expected":{"assigned":1,"lower":"22","upper":"22","traffic":"meets"}},
+  {"case":"boundary","weights":{"one":"1"},"costs":{"one":{"candidate":[7,7],"broadcast":[10,10]}},"expected":{"assigned":1,"lower":"0","upper":"0","traffic":"meets"}},
+  {"case":"adverse","weights":{"one":"1"},"costs":{"one":{"candidate":[19,19],"broadcast":[26,26]}},"expected":{"assigned":1,"lower":"-8","upper":"-8","traffic":"misses"}},
+  {"case":"no_proof","weights":{"one":"1"},"costs":{"one":{"candidate":[26,26],"broadcast":[26,26]}},"expected":{"assigned":1,"lower":"-78","upper":"-78","traffic":"misses"}},
+  {"case":"uncertain_preparation","weights":{"one":"1"},"costs":{"one":{"candidate":[18,20],"broadcast":[26,26]}},"expected":{"assigned":1,"lower":"-18","upper":"2","traffic":"inconclusive"}},
+  {"case":"bounded_preparation","weights":{"one":"1"},"costs":{"one":{"candidate":[16,18],"broadcast":[26,26]}},"expected":{"assigned":1,"lower":"2","upper":"22","traffic":"meets"}},
+  {"case":"missing_candidate_upper","weights":{"one":"1"},"costs":{"one":{"candidate":[16,null],"broadcast":[26,26]}},"expected":{"assigned":1,"lower":null,"upper":"22","traffic":"inconclusive"}},
+  {"case":"missing_broadcast_lower","weights":{"one":"1"},"costs":{"one":{"candidate":[0,0],"broadcast":[0,26]}},"expected":{"assigned":1,"lower":"0","upper":"182","traffic":"positive_broadcast_unverified"}},
+  {"case":"zero_denominator","weights":{"one":"1"},"costs":{"one":{"candidate":[0,0],"broadcast":[0,0]}},"expected":{"assigned":1,"lower":"0","upper":"0","traffic":"zero_broadcast"}},
+  {"case":"unequal_weights","weights":{"one":"1/2","two":"3/2"},"costs":{"one":{"candidate":[8,8],"broadcast":[10,10]},"two":{"candidate":[12,12],"broadcast":[20,20]}},"expected":{"assigned":2,"lower":"25","upper":"25","traffic":"meets"}},
+  {"case":"missing_broadcast_upper","weights":{"one":"1"},"costs":{"one":{"candidate":[18,18],"broadcast":[26,null]}},"expected":{"assigned":1,"lower":"2","upper":null,"traffic":"meets"}},
+  {"case":"adverse_known_charges","weights":{"one":"1"},"costs":{"one":{"candidate":[19,null],"broadcast":[26,26]}},"expected":{"assigned":1,"lower":null,"upper":"-8","traffic":"misses"}},
+  {"case":"absent_assignment_costs_retained","weights":{"one":"1","two":"1"},"costs":{"one":{"candidate":[16,16],"broadcast":[26,26]},"two":{"candidate":[0,null],"broadcast":[0,null]}},"expected":{"assigned":2,"lower":null,"upper":null,"traffic":"inconclusive"}}
+]
