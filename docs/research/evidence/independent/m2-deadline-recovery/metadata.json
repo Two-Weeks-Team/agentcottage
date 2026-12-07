@@ -1,0 +1,47 @@
+{
+  "agents": {
+    "matchingAgents": 0,
+    "ok": true,
+    "truncated": false
+  },
+  "command": "bash -x docs/research/evidence/independent/experiment-readiness/read_live_metadata.sh \"$scratch/metadata\"",
+  "exit": 0,
+  "finished_utc": "2026-12-07T23:14:59Z",
+  "git_refs": [
+    "d54d8a9736b106cf8db53d9ca88387e7996ff225\trefs/heads/ComBba/agentcottage-stage1-methods-v0.11",
+    "1460755873575c1ef73734065f27cad6402078ad\trefs/heads/main"
+  ],
+  "inventory": {
+    "ok": true,
+    "pilot": [
+      {
+        "attachedAgents": 0,
+        "displayName": "native-validation-pilot"
+      }
+    ],
+    "total": 14,
+    "truncated": false
+  },
+  "issues": {
+    "count": 0
+  },
+  "pilot": {
+    "ok": true,
+    "pilot": {
+      "branch": "refs/heads/AgentCottage/native-validation-pilot",
+      "displayName": "native-validation-pilot",
+      "head": "1460755873575c1ef73734065f27cad6402078ad"
+    }
+  },
+  "references": {
+    "count": 37,
+    "nonProjectPrCount": 0,
+    "ok": true,
+    "types": [
+      "pr"
+    ]
+  },
+  "scope": "Read-only registration metadata for the designated pilot and private project. This sample establishes no new operating authorization.",
+  "script_sha256": "bbc51147fcb709da33cb3f041e663dc5674d02432b9902b19bf59dec11a92e95",
+  "started_utc": "2026-12-07T23:14:55Z"
+}

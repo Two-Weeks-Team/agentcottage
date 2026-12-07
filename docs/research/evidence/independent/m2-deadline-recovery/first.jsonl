@@ -1,0 +1,3 @@
+{"anchor_still_active":true,"case":"unapplied_after_request_deadline","first_application_refused":true,"origin":"held","original_start_recovered":true,"receiver_phase":"prepared","target_effects":0}
+{"after_read_settled":true,"case":"applied_after_request_deadline","replay":true,"successor_accepted_while_anchor_active":true,"target_effects":1}
+{"additional_target_effects":0,"case":"expired_anchor_with_fixture_drift","fixture_drift_preserved":true,"fresh_handoff_refused":true,"fresh_observation_refused":true,"historical_settlement":"settled","historical_start_and_handoff_recovered":true,"replay":true}

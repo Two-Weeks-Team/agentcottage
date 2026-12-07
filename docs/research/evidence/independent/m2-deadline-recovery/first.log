@@ -1,0 +1,65 @@
++zsh:9> cargo --version
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
++zsh:10> rustc --version
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
++zsh:11> timeout 55 cargo test --locked --offline --manifest-path /private/tmp/agentcottage-m2-deadline-recovery.BQYsDn/source/docs/research/m2-rehearsal/Cargo.toml --target-dir /private/tmp/agentcottage-m2-deadline-recovery.BQYsDn/source/target --lib tests::review_request_deadline_preserves_historical_replay_and_current_readback -- --exact --nocapture
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.191
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling typenum v1.20.1
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.16
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling serde_core v1.0.228
+   Compiling bitflags v2.13.2
+   Compiling cc v1.12.0
+   Compiling foldhash v0.2.0
+   Compiling rustix v1.1.6
+   Compiling zmij v1.0.23
+   Compiling cfg-if v1.0.5
+   Compiling getrandom v0.4.3
+   Compiling hashbrown v0.17.2
+   Compiling serde v1.0.228
+   Compiling thiserror v2.0.21
+   Compiling const-oid v0.10.3
+   Compiling serde_json v1.0.150
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling hybrid-array v0.4.15
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling hashlink v0.12.2
+   Compiling itoa v1.0.19
+   Compiling once_cell v1.21.4
+   Compiling smallvec v1.16.6
+   Compiling memchr v2.8.3
+   Compiling fastrand v2.5.0
+   Compiling errno v0.3.15
+   Compiling cpufeatures v0.3.1
+   Compiling libsqlite3-sys v0.40.0
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling tempfile v3.27.0
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.228
+   Compiling rusqlite v0.43.0
+   Compiling agentcottage-m2-rehearsal v0.1.0 (/private/tmp/agentcottage-m2-deadline-recovery.BQYsDn/source/docs/research/m2-rehearsal)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.10s
+     Running unittests src/lib.rs (/private/tmp/agentcottage-m2-deadline-recovery.BQYsDn/source/target/debug/deps/agentcottage_m2_rehearsal-55b63ce46dc7d905)
+
+running 1 test
+{"anchor_still_active":true,"case":"unapplied_after_request_deadline","first_application_refused":true,"origin":"held","original_start_recovered":true,"receiver_phase":"prepared","target_effects":0}
+{"after_read_settled":true,"case":"applied_after_request_deadline","replay":true,"successor_accepted_while_anchor_active":true,"target_effects":1}
+{"additional_target_effects":0,"case":"expired_anchor_with_fixture_drift","fixture_drift_preserved":true,"fresh_handoff_refused":true,"fresh_observation_refused":true,"historical_settlement":"settled","historical_start_and_handoff_recovered":true,"replay":true}
+test tests::review_request_deadline_preserves_historical_replay_and_current_readback ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 19.65s
+
+exit 0
