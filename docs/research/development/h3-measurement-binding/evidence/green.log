@@ -1,0 +1,25 @@
+test_baseline_keeps_observed_zero_and_missing_bounds_separate (__main__.MeasurementBindingTests.test_baseline_keeps_observed_zero_and_missing_bounds_separate) ... ok
+test_claimed_zero_without_capture (__main__.MeasurementBindingTests.test_claimed_zero_without_capture) ... ok
+test_dropped_recovery (__main__.MeasurementBindingTests.test_dropped_recovery) ... ok
+test_erased_cost_uncertainty (__main__.MeasurementBindingTests.test_erased_cost_uncertainty) ... ok
+test_observed_zero_with_unknown_remainder (__main__.MeasurementBindingTests.test_observed_zero_with_unknown_remainder) ... ok
+test_repinned_estimated_cost (__main__.MeasurementBindingTests.test_repinned_estimated_cost) ... ok
+test_repinned_operator_as_ledger (__main__.MeasurementBindingTests.test_repinned_operator_as_ledger) ... ok
+test_repinned_other_assignment (__main__.MeasurementBindingTests.test_repinned_other_assignment) ... ok
+test_repinned_partial_without_upper (__main__.MeasurementBindingTests.test_repinned_partial_without_upper) ... ok
+test_repinned_wrong_episode (__main__.MeasurementBindingTests.test_repinned_wrong_episode) ... ok
+test_repinned_wrong_recorder (__main__.MeasurementBindingTests.test_repinned_wrong_recorder) ... ok
+test_same_missing_endpoint (__main__.MeasurementBindingTests.test_same_missing_endpoint) ... ok
+test_substituted_duration (__main__.MeasurementBindingTests.test_substituted_duration) ... ok
+test_unassigned_endpoint (__main__.MeasurementBindingTests.test_unassigned_endpoint) ... ok
+test_unassigned_episode (__main__.MeasurementBindingTests.test_unassigned_episode) ... ok
+test_withheld_zero_receipt (__main__.MeasurementBindingTests.test_withheld_zero_receipt) ... ok
+test_wrong_assignment_pin (__main__.MeasurementBindingTests.test_wrong_assignment_pin) ... ok
+test_wrong_capture_pin (__main__.MeasurementBindingTests.test_wrong_capture_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.004s
+
+OK
+
+exit=0
