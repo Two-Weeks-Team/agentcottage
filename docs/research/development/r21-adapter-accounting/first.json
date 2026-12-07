@@ -1,0 +1,229 @@
+{
+  "contract_sha256": "43786e8250cbe59e1bafee8b97cca098056b1aab319863f901525e305365dab4",
+  "runs": [
+    {
+      "addressed_contacts": 1,
+      "arm": "selective",
+      "callbacks": [
+        {
+          "endpoint": "registry",
+          "finished_children": 1,
+          "kind": "registry"
+        }
+      ],
+      "child_invocations": [
+        {
+          "exit": 0,
+          "input_sha256": "9cfea1c5972c2e981d1b21c395c29c0cc177112b8b62483d9432d2a241759f32",
+          "modeled_arms": 4,
+          "modeled_writes": 4,
+          "phase": "directory",
+          "stdout_sha256": "e3c1a533b850bcdab44852df75e4d06eccf4c5b7ceb1ed352fb712252cc255aa"
+        },
+        {
+          "exit": 0,
+          "input_sha256": "c6824193cf469235e682153860dedae1bd2633c27944e750e9cf899f0a94b0e5",
+          "modeled_arms": 4,
+          "modeled_writes": 4,
+          "phase": "registry",
+          "stdout_sha256": "eaf3d13ba42c6bca48fcdbe7d8ea835e9271238db7e180ab2690728b550c7979"
+        }
+      ],
+      "grant": "granted",
+      "source": {
+        "day": 80,
+        "disposition": "select"
+      },
+      "variant": "matched"
+    },
+    {
+      "addressed_contacts": 3,
+      "arm": "schedule_broadcast",
+      "callbacks": [
+        {
+          "endpoint": "route-0",
+          "finished_children": 1,
+          "kind": "schedule"
+        },
+        {
+          "endpoint": "route-1",
+          "finished_children": 1,
+          "kind": "schedule"
+        },
+        {
+          "endpoint": "route-2",
+          "finished_children": 1,
+          "kind": "schedule"
+        }
+      ],
+      "child_invocations": [
+        {
+          "exit": 0,
+          "input_sha256": "9cfea1c5972c2e981d1b21c395c29c0cc177112b8b62483d9432d2a241759f32",
+          "modeled_arms": 4,
+          "modeled_writes": 4,
+          "phase": "directory",
+          "stdout_sha256": "e3c1a533b850bcdab44852df75e4d06eccf4c5b7ceb1ed352fb712252cc255aa"
+        },
+        {
+          "exit": 0,
+          "input_sha256": "7843d3526f33a6ec46f76c15c34ba1d7d4e72fe1f3eeb1584606eec84495770b",
+          "modeled_arms": 4,
+          "modeled_writes": 4,
+          "phase": "routes",
+          "stdout_sha256": "e3c1a533b850bcdab44852df75e4d06eccf4c5b7ceb1ed352fb712252cc255aa"
+        }
+      ],
+      "grant": "granted",
+      "source": {
+        "day": 80,
+        "disposition": "select"
+      },
+      "variant": "matched"
+    },
+    {
+      "addressed_contacts": 4,
+      "arm": "selective",
+      "callbacks": [
+        {
+          "endpoint": "registry",
+          "finished_children": 1,
+          "kind": "registry"
+        },
+        {
+          "endpoint": "route-0",
+          "finished_children": 2,
+          "kind": "schedule"
+        },
+        {
+          "endpoint": "route-1",
+          "finished_children": 2,
+          "kind": "schedule"
+        },
+        {
+          "endpoint": "route-2",
+          "finished_children": 2,
+          "kind": "schedule"
+        }
+      ],
+      "child_invocations": [
+        {
+          "exit": 0,
+          "input_sha256": "9cfea1c5972c2e981d1b21c395c29c0cc177112b8b62483d9432d2a241759f32",
+          "modeled_arms": 4,
+          "modeled_writes": 4,
+          "phase": "directory",
+          "stdout_sha256": "e3c1a533b850bcdab44852df75e4d06eccf4c5b7ceb1ed352fb712252cc255aa"
+        },
+        {
+          "exit": 0,
+          "input_sha256": "0e79a2b8ccf17a02396b992694c8e3aa876403d3b5c6f1930efeaadd3eacf903",
+          "modeled_arms": 4,
+          "modeled_writes": 4,
+          "phase": "registry",
+          "stdout_sha256": "e3c1a533b850bcdab44852df75e4d06eccf4c5b7ceb1ed352fb712252cc255aa"
+        },
+        {
+          "exit": 0,
+          "input_sha256": "b5845405c007372274b998c2424f11c39839704e7ec3c0e912aba1d232073442",
+          "modeled_arms": 4,
+          "modeled_writes": 4,
+          "phase": "routes",
+          "stdout_sha256": "e3c1a533b850bcdab44852df75e4d06eccf4c5b7ceb1ed352fb712252cc255aa"
+        }
+      ],
+      "grant": "granted",
+      "source": {
+        "day": 80,
+        "disposition": "select"
+      },
+      "variant": "stale"
+    },
+    {
+      "addressed_contacts": 3,
+      "arm": "schedule_broadcast",
+      "callbacks": [
+        {
+          "endpoint": "route-0",
+          "finished_children": 1,
+          "kind": "schedule"
+        },
+        {
+          "endpoint": "route-1",
+          "finished_children": 1,
+          "kind": "schedule"
+        },
+        {
+          "endpoint": "route-2",
+          "finished_children": 1,
+          "kind": "schedule"
+        }
+      ],
+      "child_invocations": [
+        {
+          "exit": 0,
+          "input_sha256": "9cfea1c5972c2e981d1b21c395c29c0cc177112b8b62483d9432d2a241759f32",
+          "modeled_arms": 4,
+          "modeled_writes": 4,
+          "phase": "directory",
+          "stdout_sha256": "e3c1a533b850bcdab44852df75e4d06eccf4c5b7ceb1ed352fb712252cc255aa"
+        },
+        {
+          "exit": 0,
+          "input_sha256": "7843d3526f33a6ec46f76c15c34ba1d7d4e72fe1f3eeb1584606eec84495770b",
+          "modeled_arms": 4,
+          "modeled_writes": 4,
+          "phase": "routes",
+          "stdout_sha256": "e3c1a533b850bcdab44852df75e4d06eccf4c5b7ceb1ed352fb712252cc255aa"
+        }
+      ],
+      "grant": "granted",
+      "source": {
+        "day": 80,
+        "disposition": "select"
+      },
+      "variant": "stale"
+    },
+    {
+      "addressed_contacts": 0,
+      "arm": "selective",
+      "callbacks": [],
+      "child_invocations": [
+        {
+          "exit": 0,
+          "input_sha256": "f48c7a01e3af25f795193f650af5e13a8272652719b536187ca3f9715a38e07f",
+          "modeled_arms": 4,
+          "modeled_writes": 0,
+          "phase": "directory",
+          "stdout_sha256": "75b6c8baf5f140ab134311f9500139a25a7f91f1d4df862e4cb98a20f5b7b676"
+        }
+      ],
+      "grant": "refused",
+      "source": {
+        "disposition": "not_evaluated"
+      },
+      "variant": "refused"
+    },
+    {
+      "addressed_contacts": 0,
+      "arm": "schedule_broadcast",
+      "callbacks": [],
+      "child_invocations": [
+        {
+          "exit": 0,
+          "input_sha256": "f48c7a01e3af25f795193f650af5e13a8272652719b536187ca3f9715a38e07f",
+          "modeled_arms": 4,
+          "modeled_writes": 0,
+          "phase": "directory",
+          "stdout_sha256": "75b6c8baf5f140ab134311f9500139a25a7f91f1d4df862e4cb98a20f5b7b676"
+        }
+      ],
+      "grant": "refused",
+      "source": {
+        "disposition": "not_evaluated"
+      },
+      "variant": "refused"
+    }
+  ],
+  "scope": "public development fixture with unchanged R2.1 comparator bytes"
+}
