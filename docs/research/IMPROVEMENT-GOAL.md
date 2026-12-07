@@ -18,6 +18,8 @@ Use the private AgentCottage repository and the existing Orca project. Maintain 
 
 H3 has a separate [paired contrast preparation checkpoint](evidence/independent/2026-12-07-H3-CONTRAST-PREPARATION.md) at development candidate `4bca61c1503f87e24d6cb08c22c6dc27e9d5f284`. The rare-cost and mixed-missingness fixtures expose limits of provisional t inference. The real six-triple feasibility pilot, pilot-calibrated coverage and joint power, and privately anchored confirmatory analysis remain open.
 
+The [H1 and H2 development correction review](evidence/independent/h1h2-correction/README.md) pins two separate descendants of the reviewed PR #15 head. The H1 fixture distinguishes explicit empty, omitted and unavailable replies and retains dispatches for unrecorded routes. The H2 review verifies two wrong-day disposable writes, the observer omission control and current-grant refusals. These results leave independent confirmation, authenticated transport capture, actor enrollment and native studies open.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |

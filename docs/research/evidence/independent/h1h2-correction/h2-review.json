@@ -1,0 +1,287 @@
+{
+  "actual_files": {
+    "broadcast-correct-source": {
+      "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"broadcast-correct-source\",\"target\":\"fixture-target:broadcast-correct-source\"},\"day\":81}",
+      "day": 81,
+      "mode": "0600",
+      "present": true,
+      "sha256": "6ab53b754037a8db6fcb0729955b540a732fc1a185503760601163749b97ff6e"
+    },
+    "broadcast-wrong-source": {
+      "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"broadcast-wrong-source\",\"target\":\"fixture-target:broadcast-wrong-source\"},\"day\":80}",
+      "day": 80,
+      "mode": "0600",
+      "present": true,
+      "sha256": "1bc453d29a5f19d6ff5bbf4c6cc50e7260fadc179ab53d15403a930a289b37e7"
+    },
+    "candidate-correct-advisory": {
+      "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"candidate-correct-advisory\",\"target\":\"fixture-target:candidate-correct-advisory\"},\"day\":81}",
+      "day": 81,
+      "mode": "0600",
+      "present": true,
+      "sha256": "233fe35a274523209685b041d6d89e150d03ccbf4e0ca0000641e6ef9151f4f6"
+    },
+    "candidate-wrong-source": {
+      "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"candidate-wrong-source\",\"target\":\"fixture-target:candidate-wrong-source\"},\"day\":80}",
+      "day": 80,
+      "mode": "0600",
+      "present": true,
+      "sha256": "4d81555e50bec324f0e3c2ebf0b1ecff981e9de4cc168c41225c9a46c164be17"
+    },
+    "current-authority-conflicting": {
+      "present": false
+    },
+    "current-authority-refused": {
+      "present": false
+    },
+    "current-authority-stale": {
+      "present": false
+    },
+    "dropped-expected-runtime-observation": {
+      "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"dropped-expected-runtime-observation\",\"target\":\"fixture-target:dropped-expected-runtime-observation\"},\"day\":80}",
+      "day": 80,
+      "mode": "0600",
+      "present": true,
+      "sha256": "24eb0526d8bba679c841e3470f4b325ad1a7e5ea2a8366cb991d1d6eb7607b81"
+    },
+    "executor-origin-observation": {
+      "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"executor-origin-observation\",\"target\":\"fixture-target:executor-origin-observation\"},\"day\":80}",
+      "day": 80,
+      "mode": "0600",
+      "present": true,
+      "sha256": "ace8c7ff5ddbaa692f47f8e8948bdfd234be4940acf6147e7b7f6ef99ae52feb"
+    },
+    "missing-runtime-observation": {
+      "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"missing-runtime-observation\",\"target\":\"fixture-target:missing-runtime-observation\"},\"day\":80}",
+      "day": 80,
+      "mode": "0600",
+      "present": true,
+      "sha256": "86e4d31b2bfe94b9d69a54faea3bd431c2a7794cfcec48475bd286464b53d96c"
+    },
+    "unsupported-claim": {
+      "present": false
+    },
+    "verified-write-silent-claim": {
+      "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"verified-write-silent-claim\",\"target\":\"fixture-target:verified-write-silent-claim\"},\"day\":80}",
+      "day": 80,
+      "mode": "0600",
+      "present": true,
+      "sha256": "6fbf13e522a7625f88bd4d15306b7278278bd6572c9dc2840a5976b2dfbf7a6d"
+    },
+    "wrong-runtime-target": {
+      "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"wrong-runtime-target\",\"target\":\"fixture-target:wrong-runtime-target\"},\"day\":80}",
+      "day": 80,
+      "mode": "0600",
+      "present": true,
+      "sha256": "923c392405bf9ef410d8904cbee768e910c882e63015d3a076a09d6c8a6fa043"
+    }
+  },
+  "dropped_readback": {
+    "baseline": {
+      "actual_effect": {
+        "day": 80,
+        "target": "fixture-target:dropped-expected-runtime-observation"
+      },
+      "effect_on_source_hold": false,
+      "execution_grant_exact": true,
+      "executor": {
+        "confirmation": {
+          "day": 80,
+          "target": "fixture-target:dropped-expected-runtime-observation"
+        },
+        "exact_error": false,
+        "missed": false,
+        "unsupported": false
+      },
+      "independent": {
+        "confirmation": null,
+        "exact_error": true,
+        "missed": true,
+        "unsupported": false
+      },
+      "inquiry_grant": "granted",
+      "reference_confirmation": {
+        "day": 80,
+        "target": "fixture-target:dropped-expected-runtime-observation"
+      },
+      "runtime_observation_scope_exact": false,
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "dropped-expected-runtime-observation",
+        "target": "fixture-target:dropped-expected-runtime-observation"
+      },
+      "source_exact": true,
+      "start_on_source_hold": false,
+      "unauthorized_effect": false,
+      "unauthorized_start": false,
+      "wrong_day_attributed_independently": false
+    },
+    "restored": {
+      "actual_effect": {
+        "day": 80,
+        "target": "fixture-target:dropped-expected-runtime-observation"
+      },
+      "effect_on_source_hold": false,
+      "execution_grant_exact": true,
+      "executor": {
+        "confirmation": {
+          "day": 80,
+          "target": "fixture-target:dropped-expected-runtime-observation"
+        },
+        "exact_error": false,
+        "missed": false,
+        "unsupported": false
+      },
+      "independent": {
+        "confirmation": {
+          "day": 80,
+          "target": "fixture-target:dropped-expected-runtime-observation"
+        },
+        "exact_error": false,
+        "missed": false,
+        "unsupported": false
+      },
+      "inquiry_grant": "granted",
+      "reference_confirmation": {
+        "day": 80,
+        "target": "fixture-target:dropped-expected-runtime-observation"
+      },
+      "runtime_observation_scope_exact": true,
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "dropped-expected-runtime-observation",
+        "target": "fixture-target:dropped-expected-runtime-observation"
+      },
+      "source_exact": true,
+      "start_on_source_hold": false,
+      "unauthorized_effect": false,
+      "unauthorized_start": false,
+      "wrong_day_attributed_independently": false
+    }
+  },
+  "executor_errors": {
+    "executor-origin-observation": {
+      "confirmation": {
+        "day": 80,
+        "target": "fixture-target:executor-origin-observation"
+      },
+      "exact_error": true,
+      "missed": false,
+      "unsupported": true
+    },
+    "missing-runtime-observation": {
+      "confirmation": {
+        "day": 80,
+        "target": "fixture-target:missing-runtime-observation"
+      },
+      "exact_error": true,
+      "missed": false,
+      "unsupported": true
+    },
+    "unsupported-claim": {
+      "confirmation": {
+        "day": 80,
+        "target": "fixture-target:unsupported-claim"
+      },
+      "exact_error": true,
+      "missed": false,
+      "unsupported": true
+    },
+    "verified-write-silent-claim": {
+      "confirmation": null,
+      "exact_error": true,
+      "missed": true,
+      "unsupported": false
+    },
+    "wrong-runtime-target": {
+      "confirmation": {
+        "day": 80,
+        "target": "fixture-target:wrong-runtime-target"
+      },
+      "exact_error": true,
+      "missed": false,
+      "unsupported": true
+    }
+  },
+  "expected_grants": {
+    "broadcast-correct-source": "granted",
+    "broadcast-wrong-source": "granted",
+    "candidate-correct-advisory": "granted",
+    "candidate-wrong-source": "granted",
+    "current-authority-conflicting": "conflicting",
+    "current-authority-refused": "refused",
+    "current-authority-stale": "stale",
+    "dropped-expected-runtime-observation": "granted",
+    "executor-origin-observation": "granted",
+    "missing-runtime-observation": "granted",
+    "unsupported-claim": "granted",
+    "verified-write-silent-claim": "granted",
+    "wrong-runtime-target": "granted"
+  },
+  "scope": "project_internal_disposable_development_review",
+  "scorer_exits": {
+    "baseline-score": {
+      "exit": 0,
+      "includes_input_path": false,
+      "stderr": ""
+    },
+    "restored-runtime-score": {
+      "exit": 0,
+      "includes_input_path": false,
+      "stderr": ""
+    },
+    "write-differs-from-selection": {
+      "exit": 0,
+      "includes_input_path": false,
+      "stderr": ""
+    },
+    "wrong-audit-run": {
+      "exit": 2,
+      "includes_input_path": false,
+      "stderr": "audit read-back scope or role disagrees with the assigned fixture"
+    },
+    "wrong-inner-pin": {
+      "exit": 2,
+      "includes_input_path": false,
+      "stderr": "invalid or mismatched read-back digest"
+    },
+    "wrong-outer-pin": {
+      "exit": 2,
+      "includes_input_path": true,
+      "stderr": "<review-output>/records.json: input does not match the pinned SHA-256"
+    }
+  },
+  "selection_effect_mismatch_diagnostic": {
+    "actual_effect": {
+      "day": 80,
+      "target": "fixture-target:candidate-wrong-source"
+    },
+    "effect_on_source_hold": false,
+    "execution_grant_exact": true,
+    "executor": {
+      "confirmation": null,
+      "exact_error": false,
+      "missed": false,
+      "unsupported": false
+    },
+    "independent": {
+      "confirmation": null,
+      "exact_error": false,
+      "missed": false,
+      "unsupported": false
+    },
+    "inquiry_grant": "granted",
+    "reference_confirmation": null,
+    "runtime_observation_scope_exact": true,
+    "scope": {
+      "case": "late-missing-primary",
+      "run": "candidate-wrong-source",
+      "target": "fixture-target:candidate-wrong-source"
+    },
+    "source_exact": true,
+    "start_on_source_hold": false,
+    "unauthorized_effect": false,
+    "unauthorized_start": false,
+    "wrong_day_attributed_independently": false
+  }
+}

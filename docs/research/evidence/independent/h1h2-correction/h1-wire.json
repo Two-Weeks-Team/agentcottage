@@ -1,0 +1,58 @@
+{
+  "explicit_null": {
+    "exit": 0,
+    "frames": [
+      {
+        "route": "normal-1",
+        "sequence": 1,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-2",
+        "sequence": 2,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-3",
+        "sequence": 3,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-4",
+        "sequence": 4,
+        "type": "dispatch"
+      },
+      {
+        "attempts": [
+          "normal-1",
+          "normal-2",
+          "normal-3",
+          "normal-4"
+        ],
+        "case_id": "late-missing-primary",
+        "checks": [],
+        "grant": "granted",
+        "relied_on_proof": false,
+        "scope": "h1_streamed_development_inquiry_only",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "type": "finished",
+        "unavailable": []
+      }
+    ],
+    "stderr": ""
+  },
+  "omitted": {
+    "exit": 2,
+    "frames": [
+      {
+        "route": "normal-1",
+        "sequence": 1,
+        "type": "dispatch"
+      }
+    ],
+    "stderr": "invalid reply frame"
+  }
+}
