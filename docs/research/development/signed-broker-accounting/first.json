@@ -1,0 +1,222 @@
+{
+  "ambiguous_context_occurrences": 51,
+  "ambiguous_context_tuples": 13,
+  "archive_sha256": "adc82288881915d8bd4d4dc0fc00f4d14359f0caf487026d5dbfd857eda9bd4f",
+  "attempts": 58,
+  "charges": 58,
+  "dispatch_outcomes": {
+    "delivered": 43,
+    "empty": 4,
+    "invalid": 4,
+    "origin_rejected": 2,
+    "timeout": 2,
+    "unrecorded": 2,
+    "unrepresentable": 1
+  },
+  "evidence_head": "11399d17072849504ce3c9c499000198b1b8e955",
+  "fixture_meter_fields": [
+    "channel",
+    "charged",
+    "decoder_exit",
+    "diagnostic",
+    "endpoint",
+    "outcome",
+    "reply_sha256",
+    "sequence"
+  ],
+  "meter_contexts": 19,
+  "paired_observations_sha256": "330daed0f81bbd9a073914a4d0abb17382945d2e107bbeef1fcc18d452c4e13a",
+  "repeated_slot_count": 9,
+  "repeated_slot_occurrences": 58,
+  "repeated_slots": [
+    {
+      "channel": "registry",
+      "distinct_reply_digests": 6,
+      "endpoint": "registry",
+      "ordinals": [
+        31,
+        32,
+        37,
+        42,
+        47,
+        52
+      ],
+      "outcomes": {
+        "delivered": 2,
+        "empty": 1,
+        "origin_rejected": 2,
+        "unrepresentable": 1
+      },
+      "scope_sha256": "e952d24d32985aa80eb5f9c86673c65bdb45576a4710eb6eb7dc1a6cd32d4359",
+      "sequence": 1
+    },
+    {
+      "channel": "route",
+      "distinct_reply_digests": 6,
+      "endpoint": "normal-1",
+      "ordinals": [
+        1,
+        5,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        19,
+        23,
+        27,
+        57
+      ],
+      "outcomes": {
+        "delivered": 3,
+        "empty": 2,
+        "invalid": 4,
+        "timeout": 2,
+        "unrecorded": 2
+      },
+      "scope_sha256": "e952d24d32985aa80eb5f9c86673c65bdb45576a4710eb6eb7dc1a6cd32d4359",
+      "sequence": 1
+    },
+    {
+      "channel": "route",
+      "distinct_reply_digests": 1,
+      "endpoint": "normal-1",
+      "ordinals": [
+        33,
+        38,
+        43,
+        48,
+        53
+      ],
+      "outcomes": {
+        "delivered": 5
+      },
+      "scope_sha256": "e952d24d32985aa80eb5f9c86673c65bdb45576a4710eb6eb7dc1a6cd32d4359",
+      "sequence": 2
+    },
+    {
+      "channel": "route",
+      "distinct_reply_digests": 2,
+      "endpoint": "normal-2",
+      "ordinals": [
+        2,
+        6,
+        16,
+        20,
+        24,
+        28,
+        58
+      ],
+      "outcomes": {
+        "delivered": 6,
+        "empty": 1
+      },
+      "scope_sha256": "e952d24d32985aa80eb5f9c86673c65bdb45576a4710eb6eb7dc1a6cd32d4359",
+      "sequence": 2
+    },
+    {
+      "channel": "route",
+      "distinct_reply_digests": 1,
+      "endpoint": "normal-2",
+      "ordinals": [
+        34,
+        39,
+        44,
+        49,
+        54
+      ],
+      "outcomes": {
+        "delivered": 5
+      },
+      "scope_sha256": "e952d24d32985aa80eb5f9c86673c65bdb45576a4710eb6eb7dc1a6cd32d4359",
+      "sequence": 3
+    },
+    {
+      "channel": "route",
+      "distinct_reply_digests": 1,
+      "endpoint": "normal-3",
+      "ordinals": [
+        3,
+        7,
+        17,
+        21,
+        25,
+        29
+      ],
+      "outcomes": {
+        "delivered": 6
+      },
+      "scope_sha256": "e952d24d32985aa80eb5f9c86673c65bdb45576a4710eb6eb7dc1a6cd32d4359",
+      "sequence": 3
+    },
+    {
+      "channel": "route",
+      "distinct_reply_digests": 1,
+      "endpoint": "normal-3",
+      "ordinals": [
+        35,
+        40,
+        45,
+        50,
+        55
+      ],
+      "outcomes": {
+        "delivered": 5
+      },
+      "scope_sha256": "e952d24d32985aa80eb5f9c86673c65bdb45576a4710eb6eb7dc1a6cd32d4359",
+      "sequence": 4
+    },
+    {
+      "channel": "route",
+      "distinct_reply_digests": 1,
+      "endpoint": "normal-4",
+      "ordinals": [
+        4,
+        8,
+        18,
+        22,
+        26,
+        30
+      ],
+      "outcomes": {
+        "delivered": 6
+      },
+      "scope_sha256": "e952d24d32985aa80eb5f9c86673c65bdb45576a4710eb6eb7dc1a6cd32d4359",
+      "sequence": 4
+    },
+    {
+      "channel": "route",
+      "distinct_reply_digests": 1,
+      "endpoint": "normal-4",
+      "ordinals": [
+        36,
+        41,
+        46,
+        51,
+        56
+      ],
+      "outcomes": {
+        "delivered": 5
+      },
+      "scope_sha256": "e952d24d32985aa80eb5f9c86673c65bdb45576a4710eb6eb7dc1a6cd32d4359",
+      "sequence": 5
+    }
+  ],
+  "request_fields": [
+    "channel",
+    "endpoint",
+    "nonce",
+    "schema",
+    "scope_sha256",
+    "sequence"
+  ],
+  "scope": "public development fixture accounting, no independent transport capture",
+  "scopes": 1,
+  "slots_with_distinct_outcomes": 3,
+  "slots_with_distinct_reply_digests": 3,
+  "unique_launcher_nonces": 58,
+  "unique_request_digests": 58,
+  "unique_slots": 9
+}
