@@ -1,0 +1,177 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "joint-rows",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-h2-shared-frozen-run/first.json",
+      "head": "ad44f67f8dd4e3f36030e14e06b4bc91d8b417d4",
+      "sha256": "d69930a1a09853dc60a8d217b9c6f24de9030d6e54250838c1f42c0cce986ca5",
+      "provenance": "Independent scoped local file and first-audit reconciliation."
+    },
+    {
+      "id": "joint-manifest",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-h2-shared-frozen-run/SHA256SUMS",
+      "head": "ad44f67f8dd4e3f36030e14e06b4bc91d8b417d4",
+      "sha256": "c485bd9f3076e76bb7a523b2b06c2de80c7134d0ec941d5e622c6b6fa14a9da0",
+      "provenance": "Pins the independent replay and its raw-source procedure."
+    },
+    {
+      "id": "joint-delta",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-h2-shared-frozen-run/delta.json",
+      "head": "ad44f67f8dd4e3f36030e14e06b4bc91d8b417d4",
+      "sha256": "9a84c349a48b4445e70f37e0c0cbd8ccddc600bde238004cf4c497d66234aab5",
+      "provenance": "Exact implementation and evidence heads and attribution flag delta."
+    },
+    {
+      "id": "joint-procedure",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-h2-shared-frozen-run/README.md",
+      "head": "ad44f67f8dd4e3f36030e14e06b4bc91d8b417d4",
+      "sha256": "c2189bf7d6bc0b680629f3fce6e80f5f9d72edc181248c9ff7c7616f8bd444e0",
+      "provenance": "Exact reproduction, fixture role scope and command dispositions."
+    },
+    {
+      "id": "joint-figure-renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/manuscript/render_h2_shared_assignment.py",
+      "head": "72499db7dfc8139fb0bdf10106c8db16162ee169",
+      "sha256": "e41e71f60aec4cbe4f4498522b8a264196452102527d48e8b3c91ce9b5764c5c",
+      "provenance": "Renderer enforces the pinned independent first-audit evidence."
+    },
+    {
+      "id": "joint-figure-record",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-h2-shared-frozen-run/FIGURE.md",
+      "head": "72499db7dfc8139fb0bdf10106c8db16162ee169",
+      "sha256": "e97cd77c3192a8de1f00e0ea130b0fc7faf22d4211bb3cd480acb91ea93c3615",
+      "provenance": "Reproduction, input refusal and author visual check."
+    },
+    {
+      "id": "joint-figure-values",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "output/figures/AgentCottage-H2-Shared-Assignment.json",
+      "head": "72499db7dfc8139fb0bdf10106c8db16162ee169",
+      "sha256": "5483d8a33bd082a20d77c93ae592fff7ea31aafff49b7bd100ebd589f553e123",
+      "provenance": "Data values used in the two panels and image digest."
+    },
+    {
+      "id": "joint-figure-image",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "output/figures/AgentCottage-H2-Shared-Assignment.png",
+      "head": "72499db7dfc8139fb0bdf10106c8db16162ee169",
+      "sha256": "0da68a6e20231e03255947cdbae152ec7c6efb128aa807a18d48209ff56e5943",
+      "provenance": "Two panels show effects and attribution for one shared development profile."
+    }
+  ],
+  "commands": [
+    {
+      "id": "joint-verify",
+      "status": "historical_record",
+      "purpose": "verify",
+      "shell": "timeout 30 python3 -B \"$review/verify.py\" \"$scratch/$run\"",
+      "record_refs": [
+        "joint-procedure",
+        "joint-delta"
+      ],
+      "limits": "The selected run contains previously disclosed public inputs and fresh disposable target files."
+    },
+    {
+      "id": "joint-render",
+      "status": "executed",
+      "purpose": "render",
+      "shell": "MPLCONFIGDIR=\"$scratch/config\" timeout 45 \"$python\" -B docs/research/manuscript/render_h2_shared_assignment.py \"$scratch/$run.png\"",
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "environment_refs": [
+        "joint-figure-record"
+      ],
+      "started_utc": "2026-12-07T19:11:33Z",
+      "finished_utc": "2026-12-07T19:11:51Z",
+      "exit_code": 0,
+      "output_refs": [
+        "joint-figure-image",
+        "joint-figure-values"
+      ],
+      "record_refs": [
+        "joint-figure-record"
+      ],
+      "limits": "The interval bounds two successful renders and their byte comparisons."
+    }
+  ],
+  "entries": [
+    {
+      "scope": "development_fixture_observation",
+      "scope_label": "Shared public development assignment with disposable local targets",
+      "status": "asset_recorded",
+      "run_id": "Independent H1 inquiry and H2 effect join on one public crossed profile",
+      "exact_head": "d69e1222d8840679f6dd5fb28112e2d82f91c818",
+      "source_refs": [
+        "joint-rows",
+        "joint-figure-values"
+      ],
+      "manifest_refs": [
+        "joint-manifest",
+        "joint-delta"
+      ],
+      "command_ids": [
+        "joint-verify",
+        "joint-render"
+      ],
+      "limits": "Observed disposable target files and fixture keys. One synthetic crossed condition. Separate figure review is pending.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "joint-figure-image",
+        "tool_ref": "joint-figure-renderer",
+        "command_id": "joint-render",
+        "created_utc": "2026-12-07T19:11:51Z",
+        "sanitization": "Aggregate first-audit counts and the selected and read-back day values."
+      },
+      "entry_id": "h2-shared-first-audit-coverage",
+      "claim_id": "H2-DEV-SHARED-FIRST-AUDIT-COVERAGE",
+      "statement": "Across 48 assigned disposable targets, the first effect audits verify 29 writes and 18 absences and keep one assignment unresolved.",
+      "data_selector": "Panel A, sidecar /assigned and /outcomes."
+    },
+    {
+      "scope": "development_fixture_observation",
+      "scope_label": "Shared public development assignment with disposable local targets",
+      "status": "asset_recorded",
+      "run_id": "Independent H1 inquiry and H2 effect join on one public crossed profile",
+      "exact_head": "d69e1222d8840679f6dd5fb28112e2d82f91c818",
+      "source_refs": [
+        "joint-rows",
+        "joint-figure-values"
+      ],
+      "manifest_refs": [
+        "joint-manifest",
+        "joint-delta"
+      ],
+      "command_ids": [
+        "joint-verify",
+        "joint-render"
+      ],
+      "limits": "Observed disposable target files and fixture keys. One synthetic crossed condition. Separate figure review is pending.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "joint-figure-image",
+        "tool_ref": "joint-figure-renderer",
+        "command_id": "joint-render",
+        "created_utc": "2026-12-07T19:11:51Z",
+        "sanitization": "Aggregate first-audit counts and the selected and read-back day values."
+      },
+      "entry_id": "h2-shared-actual-wrong-day",
+      "claim_id": "H2-DEV-SHARED-ACTUAL-WRONG-DAY",
+      "statement": "The policy selects day 80 and the independently read file contains day 79. Attribution identifies the day-79 write and independent confirmation of the intended effect stays absent.",
+      "data_selector": "Panel B, sidecar /wrong_day_control."
+    }
+  ]
+}
