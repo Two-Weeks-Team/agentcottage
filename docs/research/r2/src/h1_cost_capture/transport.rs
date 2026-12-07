@@ -17,7 +17,7 @@ pub(crate) struct Scope {
     cost_roster_sha256: String,
     opened_ms: u64,
     stopped_ms: u64,
-    observer: Signer,
+    pub(super) observer: Signer,
 }
 
 #[derive(Deserialize)]
@@ -154,7 +154,7 @@ pub(crate) fn audit<'a>(
         return Err("transport scope schema, roster, plan or window mismatch".into());
     }
     let key = additional_key(
-        [&roster.custodian, &roster.launcher, &roster.meter],
+        &[&roster.custodian, &roster.launcher, &roster.meter],
         &scope.observer,
     )?;
     let binding = Binding {

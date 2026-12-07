@@ -17,6 +17,18 @@ pub(crate) struct Signer {
     public_key_hex: String,
 }
 
+impl Signer {
+    pub(crate) fn identity_key(&self) -> Result<(&str, VerifyingKey), String> {
+        if !reference(&self.actor_ref) {
+            return Err("invalid capture signer actor".into());
+        }
+        Ok((
+            &self.actor_ref,
+            verifying_key(&self.public_key_hex).ok_or("invalid capture signer key")?,
+        ))
+    }
+}
+
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Roster {
@@ -54,10 +66,7 @@ pub(crate) fn distinct_keys(roles: [&Signer; 3]) -> Result<[VerifyingKey; 3], St
     Ok([verify(first)?, verify(second)?, verify(third)?])
 }
 
-pub(crate) fn additional_key(
-    roles: [&Signer; 3],
-    observer: &Signer,
-) -> Result<VerifyingKey, String> {
+pub(crate) fn additional_key(roles: &[&Signer], observer: &Signer) -> Result<VerifyingKey, String> {
     let key = verifying_key(&observer.public_key_hex).ok_or("invalid capture signer key")?;
     if !reference(&observer.actor_ref)
         || roles.iter().any(|prior| {

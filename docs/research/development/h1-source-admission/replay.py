@@ -110,7 +110,8 @@ def fixture(binary, dest, archive):
                 "attempts": [json.loads(launch["request_json"])["endpoint"] for launch in launches],
             }).decode() + "\n"
             result.append({"run": assignment["run"], "startup_sha256": assignment["directory_sha256"],
-                           "reads": reads, "terminal_json": terminal})
+                           "reads": reads, "terminal_json": terminal, "exit_code": 0 if terminal else 2,
+                           "stderr": "" if terminal else "fixture stopped on unrecorded reply"})
         return result
 
     def resign_cost(bundle):
@@ -198,6 +199,10 @@ def main():
     terminal["case_id"] = "foreign-case"
     foreign_terminal[0]["terminal_json"] = encode(terminal).decode() + "\n"
     issues["wrong-terminal-case"] = withheld("wrong-terminal-case", base, foreign_terminal, "terminal_mismatch")
+    failed_terminal = copy.deepcopy(records)
+    failed_terminal[0]["exit_code"] = 2
+    issues["failed-process-terminal"] = withheld("failed-process-terminal", base, failed_terminal,
+                                                 "terminal_mismatch")
     issues["missing-process"] = withheld("missing-process", base, records[1:], "missing_process")
     substituted = {**scope, "observer": base["roster"]["meter"]}
     refused = invoke("shared-signer", source_bundle(base, records, substituted, transport.fixture.KEYS["meter"]),
@@ -234,7 +239,8 @@ def main():
     assert stopped["report"]["cells"][0]["compared"] == []
 
     summary = {"complete_attempts": 96, "processes": 48, "authenticated_policy_replies": 94,
-               "exact": [12, 11], "issues": issues, "shared_signer_exit": refused,
+               "complete_candidate_exact": 12, "legacy_substitution_exact": 11,
+               "issues": issues, "shared_signer_exit": refused,
                "stopped_scope": stopped["report"]["cells"][0]["reason"]}
     (dest / "summary.json").write_bytes(encode(summary) + b"\n")
     print(encode(summary).decode())

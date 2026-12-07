@@ -72,6 +72,26 @@ pub(crate) struct Roster {
 }
 
 impl Roster {
+    pub(crate) fn require_disjoint_roles(
+        &self,
+        capture_roles: &[(&str, VerifyingKey)],
+    ) -> Result<(), String> {
+        for signer in std::iter::once(&self.observer)
+            .chain(self.endpoints.iter().map(|endpoint| &endpoint.signer))
+        {
+            let key = signer.key()?;
+            if capture_roles
+                .iter()
+                .any(|(actor, capture_key)| *actor == signer.actor_ref || *capture_key == key)
+            {
+                return Err(
+                    "broker and capture roles require distinct actor identities and keys".into(),
+                );
+            }
+        }
+        Ok(())
+    }
+
     fn enrolled_endpoint(
         &self,
         request: &Request,

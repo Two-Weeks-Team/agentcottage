@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::json;
 use std::collections::{BTreeMap, BTreeSet};
 
+pub(crate) mod source;
 pub(crate) mod transport;
 
 #[derive(Deserialize)]

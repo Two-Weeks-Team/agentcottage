@@ -48,8 +48,8 @@ pub(crate) enum Channel {
 
 #[derive(Serialize)]
 pub(crate) struct Normalized {
-    outcome: &'static str,
-    stop: bool,
+    pub(crate) outcome: &'static str,
+    pub(crate) stop: bool,
     route_reply: Option<ReplyBody>,
     registry_coverage: Option<Coverage>,
 }

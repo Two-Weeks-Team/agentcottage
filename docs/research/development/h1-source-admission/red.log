@@ -1,0 +1,5 @@
+Prior coverage implementation bed94e2, reviewed evidence 243eefd, frozen fixture bed2008
+Old transport-only command emitted a partial comparison after a submitted-only source change.
+exit=1
+{"candidate_exact":11,"candidate_charges":18,"confirmed_attempts":96}
+Replay stopped at the unavailable newly specified source-admission command.

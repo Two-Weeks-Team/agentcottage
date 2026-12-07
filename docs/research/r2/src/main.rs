@@ -184,7 +184,8 @@ fn execute(args: &[String]) -> Result<u8, String> {
         }
         [command, plan, plan_pin, oracle, oracle_pin, runs, runs_pin, roster, roster_pin, evidence, evidence_pin, transport @ ..]
             if (command == "score-h1-crossed-authenticated-costs-development" && transport.is_empty())
-                || (command == "score-h1-crossed-transport-covered-development" && transport.len() == 4) =>
+                || (command == "score-h1-crossed-transport-covered-development" && transport.len() == 4)
+                || (command == "score-h1-crossed-source-admitted-development" && transport.len() == 10) =>
         {
             let plan = read_pinned_private(plan, plan_pin, "H1 crossed plan")?;
             let oracle = read_pinned_private(oracle, oracle_pin, "H1 crossed oracle")?;
@@ -198,14 +199,39 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 broker_cell_sha256: runs_pin,
             };
             let admission = h1_cost_capture::admit(&binding, oracle_pin, &roster, &capture, &runs)?;
-            if let [scope, scope_pin, observations, observations_pin] = transport {
+            if let [scope, scope_pin, observations, observations_pin, source_inputs @ ..] = transport {
                 let scope = read_pinned_private(scope, scope_pin, "H1 transport scope")?;
                 let observations =
                     read_pinned_private(observations, observations_pin, "H1 transport observations")?;
                 let coverage = h1_cost_capture::transport::audit(
                     &binding, scope_pin, &scope, &observations, &roster, &capture,
                 )?;
-                let (report, integrity_error) = if coverage.permits_score() {
+                let mut source_verified = source_inputs.is_empty();
+                let mut source_output = serde_json::Value::Null;
+                if coverage.permits_score()
+                    && let [source_scope, source_scope_pin, broker, broker_pin, source, source_pin] = source_inputs
+                {
+                    let source_scope = read_pinned_private(source_scope, source_scope_pin, "H1 source scope")?;
+                    let broker = read_pinned_private(broker, broker_pin, "H1 broker roster")?;
+                    let source = read_pinned_private(source, source_pin, "H1 source observations")?;
+                    let source_evidence = h1_cost_capture::source::Evidence {
+                        scope: &source_scope,
+                        scope_pin: source_scope_pin,
+                        broker: &broker,
+                        broker_pin,
+                        observations: &source,
+                        cost_binding: &binding,
+                        transport_scope: &scope,
+                        transport_scope_pin: scope_pin,
+                        transport_observations_pin: observations_pin,
+                    };
+                    let source_audit =
+                        h1_cost_capture::source::audit(&source_evidence, &roster, &capture, &runs)?;
+                    source_verified = source_audit.permits_score();
+                    source_output =
+                        serde_json::to_value(source_audit).map_err(|error| error.to_string())?;
+                }
+                let (report, integrity_error) = if coverage.permits_score() && source_verified {
                     (Some(crossed::score_authenticated(&plan, plan_pin, &oracle, &runs)?), None)
                 } else {
                     (None, crossed::validate_authenticated(&plan, plan_pin, &oracle, &runs).err())
@@ -217,7 +243,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 let passed = report.as_ref().is_some_and(|score| {
                     score.primary_disposition == crossed::Disposition::Passed
                 });
-                emit(&serde_json::json!({
+                let mut output = serde_json::json!({
                     "schema": "agentcottage.h1.transport-coverage-development.v2",
                     "scope": "synthetic_independent_transport_capture",
                     "plan_sha256": plan_pin,
@@ -230,7 +256,16 @@ fn execute(args: &[String]) -> Result<u8, String> {
                     "coverage": coverage,
                     "submitted_ledger": submitted_ledger,
                     "report": report,
-                }))?;
+                });
+                if let [_, source_scope_pin, _, broker_pin, _, source_pin] = source_inputs {
+                    output["schema"] = serde_json::json!("agentcottage.h1.source-admitted-development.v1");
+                    output["scope"] = serde_json::json!("synthetic_transport_and_source_capture");
+                    output["source"] = source_output;
+                    output["source_scope_sha256"] = serde_json::json!(source_scope_pin);
+                    output["broker_roster_sha256"] = serde_json::json!(broker_pin);
+                    output["source_observations_sha256"] = serde_json::json!(source_pin);
+                }
+                emit(&output)?;
                 return Ok(u8::from(!passed));
             }
             let report = crossed::score_authenticated(&plan, plan_pin, &oracle, &runs)?;

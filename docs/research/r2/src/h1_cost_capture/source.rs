@@ -1,0 +1,372 @@
+use super::{Assignment, Capture, Launch, MeterContact, Roster, transport};
+use crate::{
+    broker_reply::Normalized,
+    crossed::{Observed, Runs},
+    ledger::{Outcome, Phase},
+    linked_capture::attestation::{Binding, Signer, additional_key, canonical_digest},
+    model::{Grant, Source},
+    signed::digest_hex,
+    signed_broker::{self, Request},
+};
+use serde::{Deserialize, Serialize};
+use std::{collections::BTreeMap, io::Cursor};
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct Scope {
+    schema: String,
+    plan_sha256: String,
+    cost_roster_sha256: String,
+    transport_scope_sha256: String,
+    assignments_sha256: String,
+    broker_roster_sha256: String,
+    observer: Signer,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct Observations {
+    schema: String,
+    processes: Vec<Process>,
+    signature: String,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct Process {
+    run: String,
+    startup_sha256: String,
+    reads: Vec<ReplyRead>,
+    terminal_json: Option<String>,
+    exit_code: i32,
+    stderr: String,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct ReplyRead {
+    request_sha256: String,
+    envelope_json: String,
+    consumed_json: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct Terminal {
+    #[serde(rename = "type")]
+    frame_type: String,
+    scope: String,
+    case_id: String,
+    grant: Grant,
+    source: Source,
+    attempts: Vec<String>,
+}
+
+#[derive(Clone, Copy, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum IssueKind {
+    MissingProcess,
+    StartupMismatch,
+    InquiryInventoryMismatch,
+    WrongRequestBinding,
+    InvalidEndpointReply,
+    DispositionMismatch,
+    ConsumedInputMismatch,
+    TerminalMismatch,
+    ForeignProcess,
+}
+
+#[derive(Serialize)]
+struct Issue<'a> {
+    run: &'a str,
+    kind: IssueKind,
+}
+
+#[derive(Default, Serialize)]
+pub(crate) struct Audit<'a> {
+    accepted_processes: usize,
+    checked_policy_replies: usize,
+    issues: Vec<Issue<'a>>,
+}
+
+impl Audit<'_> {
+    pub(crate) fn permits_score(&self) -> bool {
+        self.issues.is_empty()
+    }
+}
+
+pub(crate) struct Evidence<'a> {
+    pub(crate) scope: &'a Scope,
+    pub(crate) scope_pin: &'a str,
+    pub(crate) broker: &'a signed_broker::Roster,
+    pub(crate) broker_pin: &'a str,
+    pub(crate) observations: &'a Observations,
+    pub(crate) cost_binding: &'a Binding<'a>,
+    pub(crate) transport_scope: &'a transport::Scope,
+    pub(crate) transport_scope_pin: &'a str,
+    pub(crate) transport_observations_pin: &'a str,
+}
+
+fn matched_outcome(normalized: &Normalized, expected: Outcome) -> bool {
+    match normalized.outcome {
+        "delivered" | "unrepresentable" => expected == Outcome::Delivered,
+        "empty" => expected == Outcome::Empty,
+        "timeout" => expected == Outcome::Timeout,
+        "origin_rejected" => expected == Outcome::Refused,
+        "unrecorded" => expected == Outcome::Unrecorded,
+        _ => false,
+    }
+}
+
+fn terminal_matches(
+    raw: &str,
+    assignment: &Assignment,
+    outcome: &Observed,
+    endpoints: &[String],
+) -> bool {
+    serde_json::from_str::<Terminal>(raw).is_ok_and(|terminal| {
+        terminal.frame_type == "finished"
+            && terminal.scope == "h1_streamed_development_inquiry_only"
+            && terminal.case_id == assignment.root
+            && terminal.grant == outcome.grant
+            && terminal.source == outcome.source
+            && terminal.attempts == endpoints
+    })
+}
+
+fn check_process(
+    evidence: &Evidence<'_>,
+    assignment: &Assignment,
+    process: &Process,
+    attempts: &[(&Launch, &MeterContact)],
+    outcome: Option<&Observed>,
+    checked: &mut usize,
+) -> Result<(), IssueKind> {
+    if process.startup_sha256 != assignment.directory_sha256 {
+        return Err(IssueKind::StartupMismatch);
+    }
+    if attempts.len() != process.reads.len() {
+        return Err(IssueKind::InquiryInventoryMismatch);
+    }
+    let mut stopped = false;
+    let mut endpoints = Vec::with_capacity(attempts.len());
+    for ((launch, metered), read) in attempts.iter().zip(&process.reads) {
+        if stopped {
+            return Err(IssueKind::InquiryInventoryMismatch);
+        }
+        let request_pin = digest_hex(launch.request_json.as_bytes());
+        if read.request_sha256 != request_pin {
+            return Err(IssueKind::WrongRequestBinding);
+        }
+        let request: Request = serde_json::from_str(&launch.request_json)
+            .map_err(|_| IssueKind::WrongRequestBinding)?;
+        let normalized = signed_broker::normalize(
+            &mut Cursor::new(read.envelope_json.as_bytes()),
+            &request,
+            &request_pin,
+            evidence.broker,
+            evidence.broker_pin,
+        )
+        .map_err(|_| IssueKind::InvalidEndpointReply)?;
+        if !matched_outcome(&normalized, metered.event.outcome) {
+            return Err(IssueKind::DispositionMismatch);
+        }
+        stopped = normalized.stop;
+        let consumed = if stopped {
+            None
+        } else {
+            let bytes =
+                serde_json::to_string(&normalized).map_err(|_| IssueKind::ConsumedInputMismatch)?;
+            Some(bytes + "\n")
+        };
+        if read.consumed_json != consumed {
+            return Err(IssueKind::ConsumedInputMismatch);
+        }
+        endpoints.push(request.endpoint);
+        *checked += 1;
+    }
+
+    match (
+        stopped,
+        process.terminal_json.as_deref(),
+        outcome,
+        process.exit_code,
+    ) {
+        (true, None, None, status) if status != 0 => Ok(()),
+        (false, Some(raw), Some(outcome), 0)
+            if process.stderr.is_empty()
+                && terminal_matches(raw, assignment, outcome, &endpoints) =>
+        {
+            Ok(())
+        }
+        _ => Err(IssueKind::TerminalMismatch),
+    }
+}
+
+pub(crate) fn audit<'a>(
+    evidence: &Evidence<'a>,
+    roster: &Roster,
+    cost: &'a Capture,
+    runs: &Runs,
+) -> Result<Audit<'a>, String> {
+    let scope = evidence.scope;
+    let observations = evidence.observations;
+    if scope.schema != "agentcottage.h1.source-scope-development.v1"
+        || observations.schema != "agentcottage.h1.source-observations-development.v1"
+        || scope.plan_sha256 != evidence.cost_binding.plan_sha256
+        || scope.cost_roster_sha256 != evidence.cost_binding.roster_sha256
+        || scope.transport_scope_sha256 != evidence.transport_scope_pin
+        || scope.broker_roster_sha256 != evidence.broker_pin
+        || scope.assignments_sha256 != canonical_digest(&cost.assignments)?
+    {
+        return Err("source scope, roster, assignment or schema mismatch".into());
+    }
+    let roles = [
+        &roster.custodian,
+        &roster.launcher,
+        &roster.meter,
+        &evidence.transport_scope.observer,
+    ];
+    let key = additional_key(&roles, &scope.observer)?;
+    let capture_roles = roles
+        .into_iter()
+        .chain([&scope.observer])
+        .map(Signer::identity_key)
+        .collect::<Result<Vec<_>, _>>()?;
+    evidence.broker.require_disjoint_roles(&capture_roles)?;
+    let binding = Binding {
+        domain: "agentcottage.h1.source-capture-signature.v1",
+        plan_sha256: evidence.cost_binding.plan_sha256,
+        roster_sha256: evidence.scope_pin,
+        broker_cell_sha256: evidence.transport_observations_pin,
+    };
+    if !binding.verify(
+        "process_observer",
+        &key,
+        &observations.processes,
+        &observations.signature,
+    )? {
+        return Err("source observer signature failed".into());
+    }
+    let mut processes = BTreeMap::new();
+    for process in &observations.processes {
+        if processes.insert(process.run.as_str(), process).is_some() {
+            return Err("duplicate source process run".into());
+        }
+    }
+    let metered: BTreeMap<_, _> = cost
+        .meter
+        .iter()
+        .map(|row| (row.event.id.as_str(), row))
+        .collect();
+    let mut by_run: BTreeMap<_, Vec<_>> = BTreeMap::new();
+    for launch in &cost.launches {
+        if launch.phase == Phase::DuringEpisode && launch.kind.is_policy_contact() {
+            by_run
+                .entry(launch.run.as_str())
+                .or_default()
+                .push((launch, metered[launch.id.as_str()]));
+        }
+    }
+    let outcomes: BTreeMap<_, _> = runs
+        .cells
+        .iter()
+        .flat_map(|cell| {
+            cell.outcomes
+                .iter()
+                .map(|row| ((cell.key, row.arm, row.root.as_str()), row))
+        })
+        .collect();
+    let mut result = Audit::default();
+    for assignment in &cost.assignments {
+        let run = assignment.run.as_str();
+        let issue = match processes.remove(run) {
+            Some(process) => {
+                let outcome =
+                    outcomes.get(&(assignment.key, assignment.arm, assignment.root.as_str()));
+                check_process(
+                    evidence,
+                    assignment,
+                    process,
+                    by_run.get(run).map_or(&[], Vec::as_slice),
+                    outcome.copied(),
+                    &mut result.checked_policy_replies,
+                )
+                .err()
+            }
+            None => Some(IssueKind::MissingProcess),
+        };
+        if let Some(kind) = issue {
+            result.issues.push(Issue { run, kind });
+        } else {
+            result.accepted_processes += 1;
+        }
+    }
+    result.issues.extend(processes.keys().map(|&run| Issue {
+        run,
+        kind: IssueKind::ForeignProcess,
+    }));
+    Ok(result)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{
+        crossed::{Key, Registry},
+        ledger::Arm,
+    };
+    use serde_json::json;
+
+    #[test]
+    fn terminal_binds_assigned_case_grant_and_the_ordered_inquiry() {
+        let assignment = Assignment {
+            key: Key {
+                mask: 0,
+                erased_witness: 1,
+                registry: Registry::Complete,
+            },
+            arm: Arm::Candidate,
+            root: "public-root".into(),
+            run: "public-run".into(),
+            directory_sha256: "ab".repeat(32),
+        };
+        let decision = Observed {
+            root: "public-root".into(),
+            arm: Arm::Candidate,
+            source: Source::Select(80),
+            grant: Grant::Granted,
+            started: false,
+            written: None,
+        };
+        let endpoints = ["registry".to_owned(), "route".to_owned()];
+        let mut raw = json!({
+            "type": "finished",
+            "scope": "h1_streamed_development_inquiry_only",
+            "case_id": "public-root",
+            "source": {"disposition": "select", "day": 80},
+            "grant": "granted",
+            "attempts": endpoints,
+        });
+        assert!(terminal_matches(
+            &raw.to_string(),
+            &assignment,
+            &decision,
+            &endpoints
+        ));
+        raw["attempts"] = json!(["route", "registry"]);
+        assert!(!terminal_matches(
+            &raw.to_string(),
+            &assignment,
+            &decision,
+            &endpoints
+        ));
+        raw["attempts"] = json!(endpoints);
+        raw["grant"] = json!("denied");
+        assert!(!terminal_matches(
+            &raw.to_string(),
+            &assignment,
+            &decision,
+            &endpoints
+        ));
+    }
+}
