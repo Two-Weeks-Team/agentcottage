@@ -1,0 +1,67 @@
+Clean implementation archive 1b4ec9f52c4af4f22e9290743fe6b8bab2d70e2c
+
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+Python 3.12.4
+
+$ timeout 60 cargo build --offline --locked --manifest-path docs/research/r2/Cargo.toml
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/independent-comparator-admission/replay.py $CANDIDATE $OUT/qualified-first
+{"alias_control":1,"attested_synthetic_comparator_rows":12,"integrity_refusals":2,"observed_supported_starts":14,"primary_comparisons_admitted":0,"retained_attempts":98,"retained_effect_rows":48,"row_failure_controls":5}
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/independent-comparator-admission/replay.py $CANDIDATE $OUT/qualified-second
+{"alias_control":1,"attested_synthetic_comparator_rows":12,"integrity_refusals":2,"observed_supported_starts":14,"primary_comparisons_admitted":0,"retained_attempts":98,"retained_effect_rows":48,"row_failure_controls":5}
+exit=0
+
+$ diff -qr $OUT/qualified-first $OUT/qualified-second
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h1-cold-start-admission/replay.py $CANDIDATE $OUT/qualified-historical
+{"changed_trust_pin":{"observed_frozen":2,"opaque_startup":34,"pinned_startup_disagrees":12},"cold_charges_retained":98,"comparisons_admitted":0,"effect_assignments":48,"observed_cold":{"observed_frozen":2,"observed_pinned":12,"opaque_startup":34},"old_signature_domain_refused":1,"preloaded_excluded":{"observed_frozen":1,"opaque_startup":23,"preload_interface":24},"preloaded_marker_removed":{"observed_frozen":1,"opaque_startup":24,"preload_interface":23},"warm_charges_retained":91,"warm_unresolved_audits":1,"warm_wrong_day_attributed":79}
+exit=0
+
+$ diff -qr $OUT/old-reference $OUT/qualified-historical
+exit=0
+
+$ timeout 55 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml
+test result: ok. 80 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+exit=0
+
+$ timeout 55 cargo clippy --offline --locked --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 55 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.92s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.02s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 55 cargo clippy --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 55 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.11s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 55 cargo clippy --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ diff -qr $OUT/ref $OUT/qualified-first
+exit=0
+
+A development build required serialization of the exact signer roster, and a preliminary strict lint run rejected a negated optional terminal expression. Both were corrected before the qualified evidence above.
