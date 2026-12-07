@@ -1,0 +1,12 @@
+Original code 2628950b4533608cd2b8017756cb73fb274804b1, reviewed evidence cf740dfd4d461629c022fb9d0ce329d81ac54b36.
+$ CARGO_TARGET_DIR="$OUT/baseline-target" timeout 60 cargo build --offline --locked --manifest-path "$OUT/clean/docs/research/r2/Cargo.toml"
+exit=0
+$ timeout 50 python3 -B docs/research/development/h1-registry-condition-admission/freshness_replay.py "$OUT/baseline-target/debug/agentcottage-research" docs/research/development/h1-frozen-input/first.tar.gz docs/research/development/h1-registry-condition-admission/first.tar.gz "$OUT/freshness-red-corrected"
+exit=1
+Traceback (most recent call last):
+  File "$REPO/docs/research/development/h1-registry-condition-admission/freshness_replay.py", line 80, in <module>
+    main()
+  File "$REPO/docs/research/development/h1-registry-condition-admission/freshness_replay.py", line 74, in main
+    assert not failures, failures
+           ^^^^^^^^^^^^
+AssertionError: [('custodian-pinned-stale', 'passed', []), ('missing-startup', 'passed', [])]

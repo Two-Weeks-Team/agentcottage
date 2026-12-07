@@ -48,6 +48,9 @@ profile while leaving another profile's comparison visible.
 
 ## Reproduce
 
+The original manifest and replay below apply to exact evidence head
+`cf740dfd4d461629c022fb9d0ce329d81ac54b36`. For the current admission
+command and archive use the [startup freshness correction](FRESHNESS.md).
 Use Rust and Cargo 1.95.0 and Python 3.12 with cryptography 48.0.0.
 The [verification log](verification.log) records commands, exits and
 test counts. The [first archive](first.tar.gz) keeps the exact
@@ -55,8 +58,12 @@ inventory, inputs, attempted commands' outputs and typed dispositions.
 
 ```sh
 set -eu
+set -o pipefail
 study=docs/research/development/h1-registry-condition-admission
 out=$(mktemp -d)
+mkdir "$out/original"
+git archive cf740dfd4d461629c022fb9d0ce329d81ac54b36 | tar -xf - -C "$out/original"
+cd "$out/original"
 shasum -a 256 -c "$study/SHA256SUMS"
 timeout 60 cargo build --offline --locked --manifest-path docs/research/r2/Cargo.toml \
   --target-dir "$out/target"
