@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.17 · 2026-12-07
+Execution record v1.18 · 2026-12-07
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
@@ -120,6 +120,12 @@ retains stopped and missing assignments and tests a conditional
 independent-block alternative. The hypothetical design ratios and no
 quality loss still left the bounded upper contrast above the margin
 at 60 triples. The real pilot and prospective calibration remain open.
+The [joint power audit](development/h3-joint-power/README.md)
+reconciles six-component replicate histograms over the full
+12–60 block design grid. Two synthetic profiles had identical 91%
+marginals and distinct joint rates of 91% and 46%. Short and absent
+simulation cells remain assigned. The real pilot still supplies
+the distributions for validation and enrollment decisions.
 
 ## Execution order
 
@@ -150,6 +156,7 @@ at 60 triples. The real pilot and prospective calibration remain open.
 | Native M2 | Distinct Orca identities, typed intent/start/effect, target read-back, recovery and successor receipts, bounded one-effect run. | Paired machines and clean target observed. Local fixtures cover signed preparation, start, read-back, replay, successor receipts, an attributed post-revocation denial and the signed role-specific journal pair. Actor enrollment and the empirical run over the paired route remain open. [Native preflight](M2-PREFLIGHT.md) · [Signed wire workflow](M2-WIRE-RECEIPTS.md) · [Post-revocation evidence](M2-REVOCATION-EVIDENCE.md) · [Journal enrollment](M2-ENROLLED-JOURNALS.md) |
 | H3 feasibility | Independently scored real episodes, complete assignments, variance and coverage/power analysis, approved time and access. | Frozen-input validation and descriptive intake implemented and locally tested. Pending 18 already authorized and consented qualified operators, eligible real workloads, separate measurement and budget/time bounds. [H3 intake](H3-FEASIBILITY-INPUT.md) · [Latest preflight](2026-12-07-LIVE-PREREQUISITES.md) |
 | H3 estimator sensitivity | Retain missing and stopped assignments, reject envelope discrepancies, and check candidate method precision under stated assumptions. | Conditional bounded screen retained the denominator and left the deterministic design alternative unresolved at 60 triples. The provisional paired-t tail witness replayed. Actual pilot distributions and selected method remain open. [Bounded screen](development/h3-bounded-screen/README.md) |
+| H3 joint power development | Preserve six-way dependence, verify all assigned cells, and apply Monte Carlo limits to coverage and power. | The 49-size synthetic replay distinguished marginal from joint success and withheld a numerical floor on incomplete data. Actual pilot and simulator validation remain open. [Joint power audit](development/h3-joint-power/README.md) |
 | H3 confirmation | Pre-outcome design anchor, all assigned real cases, six one-sided results, missingness bounds, authority and isolation logs. | Open. |
 
 Record each blocker with the exact command, exit code, reference and evidence withheld. A valid result can support, reject or leave a hypothesis inconclusive. A missing study leaves its gate open.

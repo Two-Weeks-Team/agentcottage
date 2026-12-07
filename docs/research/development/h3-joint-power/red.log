@@ -1,0 +1,52 @@
+   Compiling agentcottage-h3-feasibility v0.1.0 (<workspace>/docs/research/h3-feasibility)
+warning: struct `Tally` is never constructed
+ --> src/power_audit.rs:2:19
+  |
+2 | pub(crate) struct Tally {
+  |                   ^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `histogram_tally` is never used
+ --> src/power_audit.rs:8:15
+  |
+8 | pub(crate) fn histogram_tally(_histogram: &[u32]) -> Option<Tally> {
+  |               ^^^^^^^^^^^^^^^
+
+warning: function `binomial_limits` is never used
+  --> src/power_audit.rs:12:15
+   |
+12 | pub(crate) fn binomial_limits(_events: u32, _trials: u32) -> [f64; 2] {
+   |               ^^^^^^^^^^^^^^^
+
+warning: `agentcottage-h3-feasibility` (lib) generated 3 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.92s
+     Running unittests src/lib.rs (docs/research/h3-feasibility/target/debug/deps/agentcottage_h3_feasibility-6c273e7f603d6c95)
+
+running 3 tests
+test tests::joint_power::exact_tail_inversion_matches_closed_form_cases_and_flags_excess_false_positives ... FAILED
+test tests::joint_power::histogram_shape_and_overflow_are_rejected ... ok
+test tests::joint_power::joint_power_uses_joint_replicates_instead_of_six_marginal_rates ... FAILED
+
+failures:
+
+---- tests::joint_power::exact_tail_inversion_matches_closed_form_cases_and_flags_excess_false_positives stdout ----
+
+thread 'tests::joint_power::exact_tail_inversion_matches_closed_form_cases_and_flags_excess_false_positives' (<pid>) panicked at src/tests/joint_power.rs:32:5:
+assertion failed: (all_successes[0] - alpha.powf(0.1)).abs() < 1e-12
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::joint_power::joint_power_uses_joint_replicates_instead_of_six_marginal_rates stdout ----
+
+thread 'tests::joint_power::joint_power_uses_joint_replicates_instead_of_six_marginal_rates' (<pid>) panicked at src/tests/joint_power.rs:13:47:
+called `Option::unwrap()` on a `None` value
+
+
+failures:
+    tests::joint_power::exact_tail_inversion_matches_closed_form_cases_and_flags_excess_false_positives
+    tests::joint_power::joint_power_uses_joint_replicates_instead_of_six_marginal_rates
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
+exit 101
