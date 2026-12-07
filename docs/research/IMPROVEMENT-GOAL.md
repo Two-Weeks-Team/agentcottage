@@ -44,9 +44,13 @@ The [working manuscript supplement](manuscript/INDEPENDENT-EVIDENCE-UPDATE.md) c
 
 The [follow-up methods review](evidence/independent/2026-12-08-STAGE1-DRAFT10-REVIEW.md) completed for draft 0.10 and verified the methods responses in draft 0.11. It keeps startup completeness proofs outside the fixed registry cross, requires a common capture-before-score route and retains independently evidenced unauthorized writes and starts. Authenticated preregistration, executable four-arm qualification and the external review gate remain open.
 
+The [prepared Stage 1 methods commitment](methods-commitment/README.md) pins the reviewed methods, original signed baseline and crossed denominators for an authorized private anchor. The anchor object and authenticated receipt are still due. The separately authorized operating scope and complete freeze continue to govern empirical work.
+
 The [independent H2 capture admission replay](evidence/independent/h2-capture-admission/README.md) verified the `a122104` archive. The local intake refuses an altered audit reference before emitting a score. An admitted start with independently supplied stale authority remains a safety violation even with an unresolved effect. A fresh study still requires authenticated custody of the actual observer, role and target bindings.
 
 The [H1 capture-admission review](evidence/independent/h1-capture-admission/README.md) verified `3c0a706`. The pinned capture catches a jointly omitted refresh that otherwise changes 19/26 to 18/26. A separate condition substitution probe establishes the standalone ledger's scope. The full confirmation path must also enforce the independently assigned condition and all four arms.
+
+The [H1 case-binding review](evidence/independent/h1-case-binding/README.md) verified `517ccd0`. At zero ordinary dispatches, a terminal record for another fixture case now stops the cost admission path. The fresh comparison needs the custodian's explicit mapping from run, arm and condition to independently assigned case and root IDs.
 
 ## Execution loop and gates
 

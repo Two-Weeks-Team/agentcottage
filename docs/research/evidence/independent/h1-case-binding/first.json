@@ -1,0 +1,37 @@
+{
+  "scope": "project-internal review of preloaded public zero-dispatch fixture",
+  "base": "3c0a706c86a5f8a45658027017f572254b8750e2",
+  "candidate": "c11262a849447316a349c7a9bf45a5b44b857a21",
+  "evidence_head": "517ccd0d4173370be5930b386f070ddeb0b8efd9",
+  "source_manifest_sha256": "9df803abf582eaff6eb2af672816532dfa0ab7413f52f03f4705cb38e3984c19",
+  "manifest_entries_verified": 18,
+  "case_binding_archive_sha256": "f2b40a71d7b7236cf087d3bb194c14beac3197f06533cbb27aa0fca095165256",
+  "case_binding_original_summary_sha256": "e7288e109337717943dfb51c174cfbd74db42ae409f682ba852a44613c9eda7f",
+  "case_binding_corrected_summary_sha256": "8b829cb5bc1e277e1dbe08d5be3ceb19d2ff9efe5631830b6cb1418d89f9978a",
+  "cost_replay_summary_sha256": "d33028bb709090a9b8e82edd2cae0392dc8b19510a57e0146241574f8c3dbb69",
+  "cost_replays": 2,
+  "cost_replays_match_archive": true,
+  "locked_offline_tests": {"passed": 64, "failed": 0, "exit": 0},
+  "format_exit": 0,
+  "strict_clippy_exit": 0,
+  "case_binding": {
+    "assigned_case": "fixed-complete_closure-1",
+    "substituted_terminal_case": "fixed-ordinary-1",
+    "ordinary_dispatches_on_assigned_root": 0,
+    "valid_original_and_corrected_contacts": [18, 26],
+    "original_substitution_exit": 0,
+    "original_substitution_contacts": [18, 26],
+    "corrected_substitution_exit": 2,
+    "corrected_substitution_stdout_bytes": 0,
+    "corrected_substitution_stderr": "captured terminal case ID disagrees with the assigned root",
+    "archived_probe_tree_compare_exits": [0, 0]
+  },
+  "local_locked_release": {
+    "build_exits": [0, 0],
+    "byte_compare_exit": 0,
+    "mach_o": "arm64",
+    "sha256": "e594671341b977e3b65831cdc0664042cbafa92b16c3c4d209d66a1ca6839064"
+  },
+  "local_log_directory": "/private/tmp/agentcottage-h1-case-binding-review.oRUas4",
+  "seal_requirement": "verify a separately pinned association of run, condition, arm, root and case with independently authenticated terminal and authority receipts"
+}
