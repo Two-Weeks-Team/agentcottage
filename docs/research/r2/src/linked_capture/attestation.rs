@@ -1,6 +1,8 @@
 use super::{Observations, Plan};
 use crate::{
     broker_reply::reference,
+    effect_capture::Capture,
+    effect_dev::{Oracle, Scope},
     signed::{decode_hex, digest_hex, verifying_key},
 };
 use ed25519_dalek::{Signature, VerifyingKey};
@@ -69,12 +71,13 @@ struct RunAttestation {
 }
 
 struct Binding<'a> {
+    domain: &'static str,
     plan_sha256: &'a str,
     roster_sha256: &'a str,
     broker_cell_sha256: &'a str,
 }
 
-fn canonical_digest(value: &impl Serialize) -> Result<String, String> {
+pub(crate) fn canonical_digest(value: &impl Serialize) -> Result<String, String> {
     // This crate uses serde_json's sorted map representation. In particular,
     // a capture's inner receipt strings stay opaque through serialization.
     let sorted = serde_json::to_value(value).map_err(|_| "cannot encode signed capture value")?;
@@ -91,7 +94,7 @@ impl Binding<'_> {
         signature_hex: &str,
     ) -> Result<bool, String> {
         let statement = serde_json::to_vec(&json!({
-            "domain": "agentcottage.h1h2.capture-signature.v1",
+            "domain": self.domain,
             "role": role,
             "plan_sha256": self.plan_sha256,
             "roster_sha256": self.roster_sha256,
@@ -114,28 +117,61 @@ pub(crate) fn admit(
     roster_pin: &str,
     attestations: &Attestations,
 ) -> Result<(), String> {
+    let broker = &observations.h1.capture;
+    admit_batch(
+        Batch {
+            domain: "agentcottage.h1h2.capture-signature.v1",
+            plan_pin,
+            oracle: &observations.h2.oracle,
+            captures: &observations.h2.capture,
+            assignments: plan.rows.iter().map(|row| (&row.scope, row)).collect(),
+            broker,
+            broker_cell_sha256: broker.cell_sha256(),
+        },
+        roster,
+        roster_pin,
+        attestations,
+    )
+}
+
+pub(crate) struct Batch<'a, Assignment, Broker> {
+    pub(crate) domain: &'static str,
+    pub(crate) plan_pin: &'a str,
+    pub(crate) oracle: &'a Oracle,
+    pub(crate) captures: &'a Capture,
+    pub(crate) assignments: Vec<(&'a Scope, &'a Assignment)>,
+    pub(crate) broker: &'a Broker,
+    pub(crate) broker_cell_sha256: String,
+}
+
+pub(crate) fn admit_batch(
+    batch: Batch<'_, impl Serialize, impl Serialize>,
+    roster: &Roster,
+    roster_pin: &str,
+    attestations: &Attestations,
+) -> Result<(), String> {
     if roster.schema != "agentcottage.h1h2.capture-roster-development.v1"
         || attestations.schema != "agentcottage.h1h2.capture-attestations-development.v1"
-        || roster.plan_sha256 != plan_pin
+        || roster.plan_sha256 != batch.plan_pin
         || decode_hex::<32>(&roster.attempt_nonce).is_none()
         || roster.window_start_ms >= roster.window_end_ms
     {
         return Err("invalid capture attestation schema, plan pin, nonce or window".into());
     }
-    if roster.oracle_sha256 != canonical_digest(&observations.h2.oracle)? {
+    if roster.oracle_sha256 != canonical_digest(batch.oracle)? {
         return Err("frozen oracle commitment mismatch".into());
     }
     let [broker_key, launch_key, observer_key] = roster.keys()?;
-    let broker = &observations.h1.capture;
     let binding = Binding {
-        plan_sha256: plan_pin,
+        domain: batch.domain,
+        plan_sha256: batch.plan_pin,
         roster_sha256: roster_pin,
-        broker_cell_sha256: &broker.cell_sha256(),
+        broker_cell_sha256: &batch.broker_cell_sha256,
     };
     if !binding.verify(
         "broker",
         &broker_key,
-        broker,
+        batch.broker,
         &attestations.broker_signature_hex,
     )? {
         return Err("broker capture signature failed".into());
@@ -147,7 +183,7 @@ pub(crate) fn admit(
         }
     }
     let mut captures = BTreeMap::new();
-    for capture in &observations.h2.capture.rows {
+    for capture in &batch.captures.rows {
         if captures
             .insert(capture.scope.run.as_str(), capture)
             .is_some()
@@ -155,15 +191,15 @@ pub(crate) fn admit(
             return Err("duplicate captured execution assignment".into());
         }
     }
-    for assignment in &plan.rows {
-        let run = assignment.scope.run.as_str();
+    for (scope, assignment) in batch.assignments {
+        let run = scope.run.as_str();
         let receipt = signed_runs
             .remove(run)
             .ok_or("missing signed capture assignment")?;
         let capture = captures
             .remove(run)
             .ok_or("missing captured execution assignment")?;
-        if capture.scope != assignment.scope {
+        if &capture.scope != scope {
             return Err("signed capture and assigned scope disagree".into());
         }
         if !(roster.window_start_ms..roster.window_end_ms).contains(&receipt.observed_at_ms) {
@@ -216,6 +252,7 @@ mod tests {
         let key = SigningKey::from_bytes(&[9; 32]);
         let payload = json!({"receipt_json": "{\"exit\":0}\n", "observed_at_ms": 42});
         let commitment = Binding {
+            domain: "agentcottage.h1h2.capture-signature.v1",
             plan_sha256: "plan",
             roster_sha256: "roster",
             broker_cell_sha256: "cell",

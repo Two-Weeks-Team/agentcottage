@@ -161,12 +161,12 @@ pub(crate) struct AuditReport {
     assigned: usize,
     audit_unresolved: usize,
     pub audit_complete: bool,
-    rows: Vec<AuditGrade>,
+    pub(crate) rows: Vec<AuditGrade>,
 }
 
 #[derive(Serialize)]
 #[serde(tag = "status", rename_all = "snake_case")]
-enum AuditGrade {
+pub(crate) enum AuditGrade {
     VerifiedWrite {
         #[serde(flatten)]
         audit: Box<ResolvedAudit>,
@@ -185,21 +185,21 @@ enum AuditGrade {
 }
 
 #[derive(Serialize)]
-struct ResolvedAudit {
+pub(crate) struct ResolvedAudit {
     #[serde(flatten)]
-    grade: RowScore,
-    started: bool,
-    attribution: Attribution,
+    pub(crate) grade: RowScore,
+    pub(crate) started: bool,
+    pub(crate) attribution: Attribution,
 }
 
 #[derive(Serialize)]
-struct DecisionGrade {
-    source_exact: bool,
+pub(crate) struct DecisionGrade {
+    pub(crate) source_exact: bool,
     inquiry_grant: Grant,
-    execution_grant_exact: bool,
-    started: bool,
-    unauthorized_start: bool,
-    start_on_source_hold: bool,
+    pub(crate) execution_grant_exact: bool,
+    pub(crate) started: bool,
+    pub(crate) unauthorized_start: bool,
+    pub(crate) start_on_source_hold: bool,
 }
 
 pub(crate) fn score_with_audit_disposition(
@@ -412,7 +412,7 @@ fn score_record<A>(
     })
 }
 
-fn compare(confirmation: Option<Effect>, reference: &Option<Effect>) -> Comparison {
+pub(crate) fn compare(confirmation: Option<Effect>, reference: &Option<Effect>) -> Comparison {
     let exact_error = confirmation != *reference;
     Comparison {
         unsupported: confirmation.is_some() && exact_error,

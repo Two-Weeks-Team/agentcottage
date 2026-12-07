@@ -1,0 +1,13 @@
+Baseline d739c69abdeb542357a4ba4a583bf47257825ecc
+$ python3 -B docs/research/development/canonical-h2/probe.py "$baseline_binary" "$scratch/red"
+Traceback (most recent call last):
+  File "./docs/research/development/canonical-h2/probe.py", line 216, in <module>
+    main()
+  File "./docs/research/development/canonical-h2/probe.py", line 160, in main
+    complete = run("complete", expected=0)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./docs/research/development/canonical-h2/probe.py", line 153, in run
+    assert result.returncode == expected, (name, result.returncode, result.stderr[:300])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('complete', 2, b'usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | audit-h1-root-proof-ledger-development POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA')
+exit=1
