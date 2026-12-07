@@ -1,0 +1,13 @@
+baseline: 8404fbf32bed17c4d6047afe811e84ce9fd28fd8
+$ python3 -B docs/research/development/h3-selection-horizon/probe.py "$scratch/clean-target/debug/agentcottage-h3-feasibility" docs/research/development/h3-selection-screen/first.tar.gz "$scratch/horizon-red"
+Traceback (most recent call last):
+  File "./docs/research/development/h3-selection-horizon/probe.py", line 91, in <module>
+    main()
+  File "./docs/research/development/h3-selection-horizon/probe.py", line 56, in main
+    assert accepted(profile, data) == old[profile], profile
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "./docs/research/development/h3-selection-horizon/probe.py", line 46, in accepted
+    assert result.returncode == 0 and not result.stderr, (result.returncode, result.stderr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (2, 'unknown field `fixed_replicates_per_cell`, expected `schema` or `scenarios` at line 1 column 28\n')
+exit=1

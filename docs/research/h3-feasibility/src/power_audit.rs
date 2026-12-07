@@ -109,6 +109,7 @@ struct Scenario {
 pub struct PowerSimulationDesign {
     schema: String,
     scenarios: Vec<Scenario>,
+    fixed_replicates_per_cell: Option<u32>,
 }
 
 #[derive(Deserialize)]
@@ -195,6 +196,7 @@ pub struct SizeSelectionAudit<'a> {
     grid_complete: bool,
     searched_sizes: usize,
     per_size_tail: f64,
+    fixed_replicates_per_cell: u32,
     nominal_first_size: Option<u8>,
     adjusted_first_size: Option<u8>,
     blocks: Vec<SelectionBlock<'a>>,
@@ -205,36 +207,50 @@ pub fn audit_size_selection<'a>(
     design_pin: &str,
     runs: &PowerSimulationRuns,
 ) -> Result<SizeSelectionAudit<'a>, String> {
+    let fixed_replicates_per_cell = design
+        .fixed_replicates_per_cell
+        .filter(|&count| count >= MINIMUM_REPLICATES)
+        .ok_or_else(|| {
+            format!("H3 size selection requires a frozen count of at least {MINIMUM_REPLICATES} replicates per cell")
+        })?;
     let nominal = audit_power_simulations(design, design_pin, runs)?;
     let searched_sizes = nominal.blocks.len();
     let per_size_tail = ALPHA / searched_sizes as f64;
     let blocks: Vec<_> = nominal
         .blocks
         .iter()
-        .map(|block| adjusted_block(block, per_size_tail))
+        .map(|block| adjusted_block(block, per_size_tail, fixed_replicates_per_cell))
         .collect();
+    let grid_complete = blocks.iter().all(|block| block.eligible.is_some());
     let adjusted_first_size = blocks
         .iter()
         .find(|block| block.eligible == Some(true))
-        .filter(|_| nominal.grid_complete)
+        .filter(|_| grid_complete)
         .map(|block| block.matched_blocks);
     Ok(SizeSelectionAudit {
-        grid_complete: nominal.grid_complete,
+        grid_complete,
         searched_sizes,
         per_size_tail,
-        nominal_first_size: nominal.first_size_meeting_numerical_screen,
+        fixed_replicates_per_cell,
+        nominal_first_size: nominal
+            .first_size_meeting_numerical_screen
+            .filter(|_| grid_complete),
         adjusted_first_size,
         blocks,
     })
 }
 
-fn adjusted_block<'a>(block: &BlockAudit<'a>, tail: f64) -> SelectionBlock<'a> {
+fn adjusted_block<'a>(
+    block: &BlockAudit<'a>,
+    tail: f64,
+    fixed_replicates: u32,
+) -> SelectionBlock<'a> {
     let mut incomplete_scenarios = Vec::new();
     let mut maximum_null_upper = 0.0_f64;
     let mut minimum_joint_power_lower = 1.0_f64;
     for row in &block.scenarios {
         let (Some(trials), Some(estimates)) = (
-            row.trials.filter(|&count| count >= MINIMUM_REPLICATES),
+            row.trials.filter(|&count| count == fixed_replicates),
             &row.estimates,
         ) else {
             incomplete_scenarios.push(IncompleteScenario {

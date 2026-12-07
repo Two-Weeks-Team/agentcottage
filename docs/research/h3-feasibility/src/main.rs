@@ -53,7 +53,7 @@ fn execute(args: &[String]) -> Result<(), Box<dyn Error>> {
             let runs: PowerSimulationRuns = serde_json::from_slice(&pinned_file(runs_path, runs_sha)?)?;
             let (schema, scope, audit) = if operation == "audit-size-selection" {
                 (
-                    "agentcottage.h3.simulation-size-selection.v1",
+                    "agentcottage.h3.simulation-size-selection.v2",
                     "private_monte_carlo_size_selection_only",
                     serde_json::to_value(audit_size_selection(&design, design_sha, &runs)?)?,
                 )
