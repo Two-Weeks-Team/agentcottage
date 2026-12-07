@@ -1,0 +1,11 @@
+2026-12-07T22:01:54Z
+3.12.4 3.10.8
++zsh:1> MPLCONFIGDIR=/private/tmp/agentcottage-r21-registry-availability.XY7bpw/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/r21-registry-availability/render.py /private/tmp/agentcottage-r21-registry-availability.XY7bpw/first/summary.json /private/tmp/agentcottage-r21-registry-availability.XY7bpw/first/r21-availability.png
+Matplotlib is building the font cache; this may take a moment.
++zsh:1> MPLCONFIGDIR=/private/tmp/agentcottage-r21-registry-availability.XY7bpw/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/r21-registry-availability/render.py /private/tmp/agentcottage-r21-registry-availability.XY7bpw/repeat/summary.json /private/tmp/agentcottage-r21-registry-availability.XY7bpw/repeat/r21-availability.png
++zsh:1> cmp /private/tmp/agentcottage-r21-registry-availability.XY7bpw/first/r21-availability.png /private/tmp/agentcottage-r21-registry-availability.XY7bpw/repeat/r21-availability.png
++zsh:1> shasum -a 256 /private/tmp/agentcottage-r21-registry-availability.XY7bpw/first/r21-availability.png
+0b9d08da69c2ed5571babcb2d539531e18322dfc17396c22cd0cb7ce64064f7d  /private/tmp/agentcottage-r21-registry-availability.XY7bpw/first/r21-availability.png
++zsh:1> set +x
+2026-12-07T22:02:14Z
+exit=0

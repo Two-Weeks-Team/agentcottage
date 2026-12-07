@@ -1,0 +1,12 @@
+2026-12-07T22:02:43Z
+3.12.4 3.10.8
++zsh:1> run=first
++zsh:1> MPLCONFIGDIR=/private/tmp/agentcottage-r21-registry-availability.XY7bpw/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/r21-registry-availability/render.py /private/tmp/agentcottage-r21-registry-availability.XY7bpw/first/summary.json /private/tmp/agentcottage-r21-registry-availability.XY7bpw/first/r21-availability.png
++zsh:1> run=repeat
++zsh:1> MPLCONFIGDIR=/private/tmp/agentcottage-r21-registry-availability.XY7bpw/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/r21-registry-availability/render.py /private/tmp/agentcottage-r21-registry-availability.XY7bpw/repeat/summary.json /private/tmp/agentcottage-r21-registry-availability.XY7bpw/repeat/r21-availability.png
++zsh:1> cmp /private/tmp/agentcottage-r21-registry-availability.XY7bpw/first/r21-availability.png /private/tmp/agentcottage-r21-registry-availability.XY7bpw/repeat/r21-availability.png
++zsh:1> shasum -a 256 /private/tmp/agentcottage-r21-registry-availability.XY7bpw/first/r21-availability.png
+257091c79188fe02211179aa2bef60fbc31cf9c31af778136f04da06fa3d6745  /private/tmp/agentcottage-r21-registry-availability.XY7bpw/first/r21-availability.png
++zsh:1> set +x
+2026-12-07T22:02:44Z
+exit=0
