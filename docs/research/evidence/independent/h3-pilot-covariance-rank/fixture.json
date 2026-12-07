@@ -1,0 +1,23 @@
+{
+  "scope": "synthetic per-case endpoints and assigned-block accounting",
+  "column_order": ["staffed_minutes", "staffed_cost", "staffed_quality", "history_minutes", "history_cost", "history_quality", "current_minutes", "current_cost", "current_quality"],
+  "assigned_cases_per_arm_per_block": 20,
+  "rows": [
+    [65,85,16,100,100,16,100,100,16],
+    [67,87,18,102,101,17,101,101,17],
+    [67,87,18,101,102,17,101,101,17],
+    [67,87,18,101,101,18,101,101,17],
+    [67,87,18,101,101,17,102,101,17],
+    [67,87,18,101,101,17,101,102,17],
+    [67,87,18,101,101,17,101,101,18],
+    [68,87,18,101,101,17,101,101,17],
+    [67,88,18,101,101,17,101,101,17],
+    [67,87,19,101,101,17,101,101,17]
+  ],
+  "views": [
+    {"id":"six_complete","assigned_blocks":6,"excluded_blocks":[],"expected_raw_rank":5,"expected_contrast_rank":5},
+    {"id":"six_with_one_missing_cost","assigned_blocks":6,"excluded_blocks":[2],"expected_raw_rank":4,"expected_contrast_rank":4},
+    {"id":"seven_complete","assigned_blocks":7,"excluded_blocks":[],"expected_raw_rank":6,"expected_contrast_rank":6},
+    {"id":"ten_complete","assigned_blocks":10,"excluded_blocks":[],"expected_raw_rank":9,"expected_contrast_rank":6}
+  ]
+}
