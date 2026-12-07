@@ -1,0 +1,23 @@
+$ timeout 40 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h3-rare-tail-witness/verify_witness.py replay-first docs/research/h3-feasibility/src/tests/rare_cost_power/design.json docs/research/development/h3-rare-tail-witness/render.py independent-first
+{"12": {"n": 12, "rare_null_events": 9133, "null_no_spike": 0.9101752373148526, "all_boundary_events": 5416, "all_boundary_exact_error": 0.540360087662637, "power_cap": 0.05493447629657248}, "60": {"n": 60, "rare_null_events": 6147, "null_no_spike": 0.6246332211536147, "all_boundary_events": 2019, "all_boundary_exact_error": 0.1915533747352218, "power_cap": 0.08004697525958773}, "crossing": 369, "ideal_six_triple_no_spike": 0.9540310463055448, "figure": {"source_sha256": "69616589981290863af515e0d9fdc7802d68ab7253bc366fc116283e88f0ab39", "png_sha256": "8989719b1822fb36999a891cf3e92f4a6f963a2933d728a42678401c0b267537", "series_rows_checked": 49}}
+exit=0
+$ timeout 40 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h3-rare-tail-witness/verify_witness.py replay-repeat docs/research/h3-feasibility/src/tests/rare_cost_power/design.json docs/research/development/h3-rare-tail-witness/render.py independent-repeat
+{"12": {"n": 12, "rare_null_events": 9133, "null_no_spike": 0.9101752373148526, "all_boundary_events": 5416, "all_boundary_exact_error": 0.540360087662637, "power_cap": 0.05493447629657248}, "60": {"n": 60, "rare_null_events": 6147, "null_no_spike": 0.6246332211536147, "all_boundary_events": 2019, "all_boundary_exact_error": 0.1915533747352218, "power_cap": 0.08004697525958773}, "crossing": 369, "ideal_six_triple_no_spike": 0.9540310463055448, "figure": {"source_sha256": "69616589981290863af515e0d9fdc7802d68ab7253bc366fc116283e88f0ab39", "png_sha256": "8989719b1822fb36999a891cf3e92f4a6f963a2933d728a42678401c0b267537", "series_rows_checked": 49}}
+exit=0
+$ cmp independent-first/first.json independent-repeat/first.json
+exit=0
+$ cmp docs/research/development/h3-rare-tail-witness/h3-rare-tail.png independent-first/h3-rare-tail.png
+exit=0
+$ cmp docs/research/development/h3-rare-tail-witness/figure-evidence.json independent-first/figure-evidence.json
+exit=0
+$ shasum -a 256 independent-first/first.json docs/research/development/h3-rare-tail-witness/h3-rare-tail.png
+428e93800ce7ee8ab867a8bf592d51735180014c6a48602bde67ac00454b0618  independent-first/first.json
+8989719b1822fb36999a891cf3e92f4a6f963a2933d728a42678401c0b267537  docs/research/development/h3-rare-tail-witness/h3-rare-tail.png
+exit=0
+$ timeout 20 target/debug/agentcottage-h3-feasibility audit-size-selection docs/research/h3-feasibility/src/tests/rare_cost_power/design.json 604f2c86ab70b5f9a433137a63b1c7a7629dcc5c0dce9cb97e5c585ef9822943 replay-first/mask-histograms.json 38970ab001da1610d4015a09b4261be5e5d2fb544b90d464cabac85b7d6e2b43 > direct-cli.json 2> direct-cli.stderr
+exit=0
+$ cmp direct-cli.json replay-first/cli-selection.json
+exit=0
+$ cmp direct-cli.stderr replay-first/cli-stderr.log
+exit=0
+6c02f65eae1bada8ecbd91e201dd641be57c191d00431671fe3afafd9d8d98b3  direct-cli.json

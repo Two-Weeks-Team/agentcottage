@@ -1,0 +1,103 @@
+$ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code 31b3fca21554bd8dd540571b473fccfb67c1b260 4d40cf59a12c43e44db59725dffb716089bde893 -- docs/research/h3-feasibility docs/research/development/h3-rare-tail-witness/PLAN.md docs/research/development/h3-rare-tail-witness/collect.py
+exit=0
+archive exact evidence exit=0
+$ shasum -a 256 -c docs/research/development/h3-rare-tail-witness/SHA256SUMS
+shasum: docs/research/GOAL.md: No such file or directory
+docs/research/GOAL.md: FAILED open or read
+shasum: docs/research/PREREGISTRATION-V2.md: No such file or directory
+docs/research/PREREGISTRATION-V2.md: FAILED open or read
+docs/research/development/h3-rare-tail-witness/PLAN.md: OK
+docs/research/development/h3-rare-tail-witness/README.md: OK
+docs/research/development/h3-rare-tail-witness/collect.py: OK
+docs/research/development/h3-rare-tail-witness/figure-evidence.json: OK
+docs/research/development/h3-rare-tail-witness/first.tar.gz: OK
+docs/research/development/h3-rare-tail-witness/h3-rare-tail.png: OK
+docs/research/development/h3-rare-tail-witness/readiness.log: OK
+docs/research/development/h3-rare-tail-witness/render.py: OK
+docs/research/development/h3-rare-tail-witness/summary.json: OK
+docs/research/development/h3-rare-tail-witness/verification.log: OK
+docs/research/h3-feasibility/Cargo.lock: OK
+docs/research/h3-feasibility/Cargo.toml: OK
+docs/research/h3-feasibility/src/bounded.rs: OK
+docs/research/h3-feasibility/src/contrasts.rs: OK
+docs/research/h3-feasibility/src/lib.rs: OK
+docs/research/h3-feasibility/src/main.rs: OK
+docs/research/h3-feasibility/src/plan.rs: OK
+docs/research/h3-feasibility/src/power_audit.rs: OK
+docs/research/h3-feasibility/src/report.rs: OK
+docs/research/h3-feasibility/src/tests.rs: OK
+docs/research/h3-feasibility/src/tests/bounded_screen.rs: OK
+docs/research/h3-feasibility/src/tests/calibration_inputs.rs: OK
+docs/research/h3-feasibility/src/tests/joint_power.rs: OK
+docs/research/h3-feasibility/src/tests/rare_cost_power.rs: OK
+docs/research/h3-feasibility/src/tests/rare_cost_power/design.json: OK
+docs/research/h3-feasibility/src/tests/rare_cost_power/parameters.json: OK
+docs/research/h3-feasibility/src/tests/synthetic_staffing.rs: OK
+shasum: WARNING: 2 listed files could not be read
+exit=1
+archive manifest-referenced methods docs exit=0
+$ shasum -a 256 -c docs/research/development/h3-rare-tail-witness/SHA256SUMS
+docs/research/GOAL.md: OK
+docs/research/PREREGISTRATION-V2.md: OK
+docs/research/development/h3-rare-tail-witness/PLAN.md: OK
+docs/research/development/h3-rare-tail-witness/README.md: OK
+docs/research/development/h3-rare-tail-witness/collect.py: OK
+docs/research/development/h3-rare-tail-witness/figure-evidence.json: OK
+docs/research/development/h3-rare-tail-witness/first.tar.gz: OK
+docs/research/development/h3-rare-tail-witness/h3-rare-tail.png: OK
+docs/research/development/h3-rare-tail-witness/readiness.log: OK
+docs/research/development/h3-rare-tail-witness/render.py: OK
+docs/research/development/h3-rare-tail-witness/summary.json: OK
+docs/research/development/h3-rare-tail-witness/verification.log: OK
+docs/research/h3-feasibility/Cargo.lock: OK
+docs/research/h3-feasibility/Cargo.toml: OK
+docs/research/h3-feasibility/src/bounded.rs: OK
+docs/research/h3-feasibility/src/contrasts.rs: OK
+docs/research/h3-feasibility/src/lib.rs: OK
+docs/research/h3-feasibility/src/main.rs: OK
+docs/research/h3-feasibility/src/plan.rs: OK
+docs/research/h3-feasibility/src/power_audit.rs: OK
+docs/research/h3-feasibility/src/report.rs: OK
+docs/research/h3-feasibility/src/tests.rs: OK
+docs/research/h3-feasibility/src/tests/bounded_screen.rs: OK
+docs/research/h3-feasibility/src/tests/calibration_inputs.rs: OK
+docs/research/h3-feasibility/src/tests/joint_power.rs: OK
+docs/research/h3-feasibility/src/tests/rare_cost_power.rs: OK
+docs/research/h3-feasibility/src/tests/rare_cost_power/design.json: OK
+docs/research/h3-feasibility/src/tests/rare_cost_power/parameters.json: OK
+docs/research/h3-feasibility/src/tests/synthetic_staffing.rs: OK
+exit=0
+$ shasum -a 256 docs/research/development/h3-rare-tail-witness/SHA256SUMS docs/research/development/h3-rare-tail-witness/first.tar.gz docs/research/development/h3-rare-tail-witness/summary.json docs/research/development/h3-rare-tail-witness/h3-rare-tail.png docs/research/development/h3-rare-tail-witness/figure-evidence.json
+95534275d30f12c8aba88a4213a98c4ad48d5cd2113332529ea1c0267ccff39e  docs/research/development/h3-rare-tail-witness/SHA256SUMS
+1cb419653a51e89575c31229adf52995883cf93ed5a8aebee7788b8b66224579  docs/research/development/h3-rare-tail-witness/first.tar.gz
+acd9ad43e911505c0dfd674f46630960ff98d23ab715a557dd4b82e47c797e01  docs/research/development/h3-rare-tail-witness/summary.json
+8989719b1822fb36999a891cf3e92f4a6f963a2933d728a42678401c0b267537  docs/research/development/h3-rare-tail-witness/h3-rare-tail.png
+362f5d44dfd7f0d09bdc902df9b3e39e77881f88bdb3716feebe7ff78cfd0746  docs/research/development/h3-rare-tail-witness/figure-evidence.json
+exit=0
+$ /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -c import\ sys,scipy,matplotlib\;\ print\(sys.version.split\(\)\[0\],\ scipy.__version__,\ matplotlib.__version__\)
+3.12.4 1.17.0 3.10.8
+exit=0
+$ timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/development/h3-rare-tail-witness/collect.py /tmp/agentcottage-h3-rare-tail-review.dSXCbs/target/debug/agentcottage-h3-feasibility /tmp/agentcottage-h3-rare-tail-review.dSXCbs/trial-first.log /tmp/agentcottage-h3-rare-tail-review.dSXCbs/replay-first
+{"adjusted_first_size":null,"early":{"matched_blocks":12,"maximum_power_for_any_level_0_05_joint_test":0.05493447629657248,"null_probability_of_steady_record":0.9101752373148526,"simulated_cost_null_false_positives":9133},"fixed_replicates_per_cell":10000,"independent_scipy":"1.17.0","latest":{"matched_blocks":60,"maximum_power_for_any_level_0_05_joint_test":0.08004697525958775,"null_probability_of_steady_record":0.6246332211536147,"simulated_cost_null_false_positives":6147},"maximum_absolute_simulation_rate_difference":0.01034662526477817,"maximum_critical_error":0.0,"minimum_size_for_necessary_power_condition":369,"nominal_first_size":null,"scenarios":3,"scope":"synthetic_rare_cost_witness_only","sizes":49,"total_trials":1470000}
+exit=0
+$ timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/development/h3-rare-tail-witness/collect.py /tmp/agentcottage-h3-rare-tail-review.dSXCbs/target/debug/agentcottage-h3-feasibility /tmp/agentcottage-h3-rare-tail-review.dSXCbs/trial-repeat.log /tmp/agentcottage-h3-rare-tail-review.dSXCbs/replay-repeat
+{"adjusted_first_size":null,"early":{"matched_blocks":12,"maximum_power_for_any_level_0_05_joint_test":0.05493447629657248,"null_probability_of_steady_record":0.9101752373148526,"simulated_cost_null_false_positives":9133},"fixed_replicates_per_cell":10000,"independent_scipy":"1.17.0","latest":{"matched_blocks":60,"maximum_power_for_any_level_0_05_joint_test":0.08004697525958775,"null_probability_of_steady_record":0.6246332211536147,"simulated_cost_null_false_positives":6147},"maximum_absolute_simulation_rate_difference":0.01034662526477817,"maximum_critical_error":0.0,"minimum_size_for_necessary_power_condition":369,"nominal_first_size":null,"scenarios":3,"scope":"synthetic_rare_cost_witness_only","sizes":49,"total_trials":1470000}
+exit=0
+$ mkdir /tmp/agentcottage-h3-rare-tail-review.dSXCbs/reference
+exit=0
+$ tar -xzf docs/research/development/h3-rare-tail-witness/first.tar.gz -C /tmp/agentcottage-h3-rare-tail-review.dSXCbs/reference
+exit=0
+$ diff -qr /tmp/agentcottage-h3-rare-tail-review.dSXCbs/reference /tmp/agentcottage-h3-rare-tail-review.dSXCbs/replay-first
+exit=0
+$ diff -qr /tmp/agentcottage-h3-rare-tail-review.dSXCbs/replay-first /tmp/agentcottage-h3-rare-tail-review.dSXCbs/replay-repeat
+exit=0
+$ cmp docs/research/development/h3-rare-tail-witness/summary.json /tmp/agentcottage-h3-rare-tail-review.dSXCbs/replay-first/summary.json
+exit=0
+$ mkdir /tmp/agentcottage-h3-rare-tail-review.dSXCbs/figure
+exit=0
+$ timeout 20 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/development/h3-rare-tail-witness/render.py /tmp/agentcottage-h3-rare-tail-review.dSXCbs/replay-first/analytic-witness.json /tmp/agentcottage-h3-rare-tail-review.dSXCbs/figure
+exit=0
+$ cmp docs/research/development/h3-rare-tail-witness/h3-rare-tail.png /tmp/agentcottage-h3-rare-tail-review.dSXCbs/figure/h3-rare-tail.png
+exit=0
+$ cmp docs/research/development/h3-rare-tail-witness/figure-evidence.json /tmp/agentcottage-h3-rare-tail-review.dSXCbs/figure/figure-evidence.json
+exit=0
