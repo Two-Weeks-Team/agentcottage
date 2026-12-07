@@ -1,0 +1,70 @@
+Clean candidate archive a9a9d4c27cd41263aeb21d1fa754a30fe4f9e9b0
+
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+Python 3.12.4
+
+$ timeout 60 cargo build --offline --locked --manifest-path docs/research/r2/Cargo.toml
+exit=0
+
+$ timeout 50 python3 -B docs/research/development/stage1-batch-delivery-admission/replay.py $CANDIDATE $OUT/first
+{"below_target_route":{"assigned":12,"candidate_contacts":21,"candidate_grant_errors":0,"candidate_source_exact":12,"paired_source_losses":0,"passed":false,"preparation_attempts":1,"schedule_contacts":26,"schedule_grant_errors":0,"schedule_source_exact":12,"schema":"agentcottage.h1.batch-delivery-audit.v1","scope":"public_synthetic_pinned_two_arm_delivery","verified_preloads":0},"qualified_partial":{"assigned":12,"candidate_contacts":17,"candidate_grant_errors":0,"candidate_source_exact":12,"paired_source_losses":0,"passed":true,"preparation_attempts":1,"schedule_contacts":26,"schedule_grant_errors":0,"schedule_source_exact":12,"schema":"agentcottage.h1.batch-delivery-audit.v1","scope":"public_synthetic_pinned_two_arm_delivery","verified_preloads":2},"refusals":9}
+exit=0
+
+$ timeout 50 python3 -B docs/research/development/stage1-batch-delivery-admission/replay.py $CANDIDATE $OUT/second
+{"below_target_route":{"assigned":12,"candidate_contacts":21,"candidate_grant_errors":0,"candidate_source_exact":12,"paired_source_losses":0,"passed":false,"preparation_attempts":1,"schedule_contacts":26,"schedule_grant_errors":0,"schedule_source_exact":12,"schema":"agentcottage.h1.batch-delivery-audit.v1","scope":"public_synthetic_pinned_two_arm_delivery","verified_preloads":0},"qualified_partial":{"assigned":12,"candidate_contacts":17,"candidate_grant_errors":0,"candidate_source_exact":12,"paired_source_losses":0,"passed":true,"preparation_attempts":1,"schedule_contacts":26,"schedule_grant_errors":0,"schedule_source_exact":12,"schema":"agentcottage.h1.batch-delivery-audit.v1","scope":"public_synthetic_pinned_two_arm_delivery","verified_preloads":2},"refusals":9}
+exit=0
+
+$ diff -qr $OUT/first $OUT/second
+exit=0
+
+$ timeout 50 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+
+$ timeout 50 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml
+test result: ok. 80 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+exit=0
+
+$ timeout 50 cargo clippy --offline --locked --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 50 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+
+$ timeout 50 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.44s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.93s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 50 cargo clippy --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 50 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit=0
+
+$ timeout 50 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 50 cargo clippy --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings
+exit=0
+$ timeout 55 python3 -B docs/research/development/stage1-batch-preparation/replay.py $CANDIDATE $FROZEN_R21 $ADAPTER $OUT/historical-batch
+{"omitted_refresh":"transport_only","preparation_refusals":4,"prepared_roots":4,"schedule_requests":17,"separate_refresh":{"broadcast":26,"budget":"failed","candidate":19,"full_h1":"inconclusive","source_exact":12,"source_losses":0},"single_batch":{"broadcast":26,"budget":"passed","candidate":18,"full_h1":"inconclusive","source_exact":12,"source_losses":0}}
+exit=0
+
+$ diff -qr $OUT/historical-batch-ref $OUT/historical-batch
+exit=0
+$ timeout 55 python3 -B docs/research/development/stage1-batch-delivery/replay.py $CANDIDATE 1 $OUT/historical-delivery
+{"foreign_preload":{"max_charged":21,"min_charged":21,"passes":0,"profiles":1},"full_preload":{"max_charged":13,"min_charged":13,"passes":16,"profiles":16},"partial_preload":{"max_charged":17,"min_charged":15,"passes":16,"profiles":16},"route":{"max_charged":21,"min_charged":17,"passes":5,"profiles":16},"undistributed":{"max_charged":27,"min_charged":27,"passes":0,"profiles":1}}
+exit=0
+
+$ diff -qr $OUT/historical-delivery-ref/1 $OUT/historical-delivery
+exit=0
+
+$ diff -qr $OUT/first $OUT/ref
+exit=0
