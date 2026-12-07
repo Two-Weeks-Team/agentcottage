@@ -5,7 +5,7 @@ pub mod anchor;
 pub mod wire;
 pub use anchor::VerifiedAnchor;
 
-use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
+use rusqlite::{Connection, OpenFlags, OptionalExtension, TransactionBehavior, params};
 use sha2::{Digest, Sha256};
 use std::{
     fs,
@@ -165,6 +165,13 @@ pub enum AuthorityState {
 }
 
 impl Origin {
+    pub fn open_read_only(database: &Path) -> Result<Self> {
+        Ok(Self(Connection::open_with_flags(
+            database,
+            OpenFlags::SQLITE_OPEN_READ_ONLY,
+        )?))
+    }
+
     pub fn open(database: &Path) -> Result<Self> {
         let connection = Connection::open(database)?;
         connection.execute_batch(

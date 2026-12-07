@@ -327,10 +327,13 @@ fn wire_origin_settles_only_the_independent_readback_of_its_own_start() {
 
     wire::revoke(&mut f.origin(), &anchor, &prepared).unwrap();
     assert!(wire::authorize_handoff(&f.origin(), &anchor, &readback, &owner).is_err());
+    let path = f.directory.path().join("origin.sqlite");
+    let database_bytes = fs::read(&path).unwrap();
     assert_eq!(
-        wire::recover_handoff(&f.origin(), &anchor, &readback).unwrap(),
+        wire::recover_handoff(&Origin::open_read_only(&path).unwrap(), &anchor, &readback).unwrap(),
         recorded
     );
+    assert_eq!(fs::read(&path).unwrap(), database_bytes);
     f.origin()
         .0
         .execute("UPDATE authority_wire_handoff SET receipt_pair = X'00'", [])
