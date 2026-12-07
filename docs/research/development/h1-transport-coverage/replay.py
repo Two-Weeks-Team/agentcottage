@@ -31,7 +31,7 @@ def sign(key, role, payload, domain, plan_pin, roster_pin, context_pin):
     return key.sign(encode(statement)).hex()
 
 
-def main():
+def main(transport_version=1, check_order=False):
     binary, destination = map(lambda arg: Path(arg).resolve(), sys.argv[1:])
     destination.mkdir()
     plan, oracle = fixture.directory()
@@ -55,10 +55,14 @@ def main():
     meters = {row["event"]["id"]: row for row in costs["meter"]}
     for launch in costs["launches"]:
         meter = meters[launch["id"]]
-        observations[meter["channel"]].append({
+        entry = {
             "run": launch["run"], "request_json": launch["request_json"],
             "disposition": {"state": "attempted", "outcome": meter["event"]["outcome"]},
-        })
+        }
+        if transport_version == 2:
+            entry["phase"] = launch["phase"]
+            entry["disposition"]["dispatch_ordinal"] = json.loads(launch["request_json"])["sequence"]
+        observations[meter["channel"]].append(entry)
     cancellation = copy.deepcopy(observations["registry"][0])
     request = json.loads(cancellation["request_json"])
     request.update(nonce="2a" * 32, sequence=3)
@@ -79,10 +83,11 @@ def main():
             payload = {**stream, "closing_index": len(stream["entries"]),
                        "entries_sha256": pin(stream["entries"])}
             signature = sign(key, "transport_observer", payload,
-                             "agentcottage.h1.transport-coverage-signature.v1",
+                             f"agentcottage.h1.transport-coverage-signature.v{transport_version}",
                              plan_pin, pin(pair_scope), roster_pin)
             signed.append({"stream": payload, "signature": signature})
-        return {"schema": "agentcottage.h1.transport-observations-development.v1", "streams": signed}
+        return {"schema": f"agentcottage.h1.transport-observations-development.v{transport_version}",
+                "streams": signed}
 
     captures = seal(by_channel)
 
@@ -152,12 +157,14 @@ def main():
         return result["coverage"]["confirmed_attempts"]
 
     foreign = changed("foreign-run", lambda streams: streams["registry"]["entries"][-1].update(
-        run="outside-custody", disposition={"state": "attempted", "outcome": "timeout"}), "unassigned_attempt")
+        run="outside-custody", disposition={"state": "attempted", "outcome": "timeout",
+                                            **({"dispatch_ordinal": 3} if transport_version == 2 else {})}),
+        "unassigned_attempt")
     missing = changed("ledger-only", lambda streams: streams["route"]["entries"].pop(), "ledger_only")
     pending = changed("pending", lambda streams: streams["registry"]["entries"][-1].update(
         disposition={"state": "pending"}), "pending_boundary")
-    mismatch = changed("outcome-mismatch", lambda streams: streams["registry"]["entries"][0].update(
-        disposition={"state": "attempted", "outcome": "empty"}), "mismatched_attempt")
+    mismatch = changed("outcome-mismatch", lambda streams: streams["registry"]["entries"][0]["disposition"].update(
+        outcome="empty"), "mismatched_attempt")
     assert (foreign, missing, pending, mismatch) == (
         len(costs["meter"]) + 1, len(costs["meter"]) - 1, len(costs["meter"]), len(costs["meter"]))
 
@@ -192,6 +199,43 @@ def main():
                "closed_empty_registry_attempts": zero_registry["coverage"]["confirmed_attempts"],
                "separately_observed": {"foreign": foreign, "missing": missing, "pending": pending,
                                        "mismatch": mismatch}, "refusals": refusals}
+    if check_order:
+        reversed_stream = copy.deepcopy(by_channel)
+        entries = reversed_stream["registry"]["entries"]
+        entries[0], entries[1] = entries[1], entries[0]
+        for index, entry in enumerate(entries, 1):
+            entry.update(index=index, observed_ms=1000 + index)
+        reversed_attempts = invoke("reversed-preparations", 1, observed=seal(reversed_stream))
+        assert reversed_attempts["report"] is None
+        assert [issue["kind"] for issue in reversed_attempts["coverage"]["issues"]] == [
+            "dispatch_order_mismatch"]
+        wrong_ordinal = copy.deepcopy(by_channel)
+        wrong_ordinal["registry"]["entries"][1]["disposition"]["dispatch_ordinal"] = 3
+        contradictory = invoke("contradictory-dispatch-ordinal", 1, observed=seal(wrong_ordinal))
+        assert contradictory["report"] is None
+        assert [issue["kind"] for issue in contradictory["coverage"]["issues"]] == [
+            "dispatch_order_mismatch"]
+        wrong_phase = copy.deepcopy(by_channel)
+        wrong_phase["registry"]["entries"][0]["phase"] = "during_episode"
+        phase_result = invoke("contradictory-dispatch-phase", 1, observed=seal(wrong_phase))
+        assert phase_result["report"] is None
+        assert [issue["kind"] for issue in phase_result["coverage"]["issues"]] == [
+            "dispatch_order_mismatch"]
+
+        mixed_runs, mixed_costs = copy.deepcopy((omitted_runs, omitted_costs))
+        mixed_runs["cells"][0]["allocation"]["rows"][0]["beneficiaries"] = ["frozen_r21"]
+        mixed_costs["allocation_pins"][0]["sha256"] = pin(mixed_runs["cells"][0]["allocation"])
+        mixed = invoke("joint-omission-with-invalid-allocation", 1, cells=mixed_runs, cost=mixed_costs)
+        assert mixed["report"] is None and mixed["coverage"]["confirmed_attempts"] == len(costs["meter"])
+        assert len(mixed["coverage"]["issues"]) == 2
+        assert mixed["submitted_ledger"]["status"] == "invalid"
+        assert "allocation omits the request payer" in mixed["submitted_ledger"]["diagnostic"]
+        summary["dispatch_controls"] = {
+            "reversed": reversed_attempts["coverage"]["confirmed_attempts"],
+            "wrong_ordinal": contradictory["coverage"]["confirmed_attempts"],
+            "wrong_phase": phase_result["coverage"]["confirmed_attempts"],
+            "mixed": mixed["submitted_ledger"]["status"],
+        }
     (destination / "summary.json").write_bytes(encode(summary) + b"\n")
     print(encode(summary).decode())
 
