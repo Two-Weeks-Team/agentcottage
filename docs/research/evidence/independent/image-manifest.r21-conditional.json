@@ -1,0 +1,160 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "r21-result",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/2026-12-07-R21-FIRST-RESULT.md",
+      "head": "911707590b25d3ef649c68aa3000960bfccb7cdc",
+      "sha256": "b96eb49a63f3bc3fcb56e680cede0689d67563b75d79d1b8eea43f448cf2090c",
+      "provenance": "Frozen sanitized aggregate pinned by the renderer. It reports the first-score and seal-manifest commitments."
+    },
+    {
+      "id": "r21-protocol",
+      "kind": "design",
+      "locator_type": "repository",
+      "locator": "docs/research/PREREGISTRATION-V2.1.md",
+      "head": "e94db70814c4d4a7528fbdc2307a815478bdb72f",
+      "sha256": "e44cd84eaa852f87fe4af7fe2fda90f72fdfd844249d75648c852397d3584e05",
+      "provenance": "Frozen R2.1 method and route-count multisets."
+    },
+    {
+      "id": "r21-conditional-renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/manuscript/render_r21_conditional_budget.py",
+      "head": "85a7ae2fb9d209e6e53cf685358147e1a0f0a5e7",
+      "sha256": "abdde4cd01c46b0a1755e550bec547e7d8b4974a95d1273a696656017d06b380",
+      "provenance": "Renderer checks the frozen first-result source before recalculating the conditional values."
+    },
+    {
+      "id": "r21-conditional-sidecar",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "output/figures/AgentCottage-R21-Conditional-Budget.json",
+      "head": "85a7ae2fb9d209e6e53cf685358147e1a0f0a5e7",
+      "sha256": "03cddb26a3a741815a42fd5cecdae27688b5c1d27f4527ae115b437169f1191d",
+      "provenance": "Typed conditional rows and separate realized historical total."
+    },
+    {
+      "id": "r21-conditional-png",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "output/figures/AgentCottage-R21-Conditional-Budget.png",
+      "head": "85a7ae2fb9d209e6e53cf685358147e1a0f0a5e7",
+      "sha256": "33eebcd308a8c813edd91d39b21d8ae1fbc3433ee0daed5d804c734b1d2f98fb",
+      "provenance": "Conditional arithmetic figure, independently visually checked."
+    },
+    {
+      "id": "r21-conditional-reproduction",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/R21-CONDITIONAL-BUDGET-FIGURE.md",
+      "head": "85a7ae2fb9d209e6e53cf685358147e1a0f0a5e7",
+      "sha256": "d1d56773df75a03cac95bf427f9918501eda7eaa5ccc5f24948cb2e3f3f0b65a",
+      "provenance": "Exact source pins, two identical renders and altered-source refusal check."
+    },
+    {
+      "id": "r21-conditional-independent-review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/R21-CONDITIONAL-BUDGET-RESPONSE.json",
+      "head": "206407535507a9d8646b1c69bc6c32eea1b27351",
+      "sha256": "84dc10de801cb6e266fc128d983b7e3f03ce8ce4a0611c000756fffc1f9278ba",
+      "provenance": "Separate project-internal reviewer inspected the image and validated the arithmetic, scope and observed-row separation."
+    }
+  ],
+  "commands": [
+    {
+      "id": "r21-conditional-render",
+      "status": "historical_record",
+      "purpose": "render",
+      "argv": [
+        "/Users/kimsejun/.cache/uv/archive-v0/hWr8RFFLYBhO7chfVDYD7/bin/python",
+        "-B",
+        "docs/research/manuscript/render_r21_conditional_budget.py",
+        "output/figures/AgentCottage-R21-Conditional-Budget.png"
+      ],
+      "cwd": "/private/tmp/agentcottage-r21-conditional-review.QErbYZ/final1",
+      "environment_refs": [
+        "r21-conditional-reproduction"
+      ],
+      "finished_utc": "2026-12-07T16:17:10Z",
+      "exit_code": 0,
+      "output_refs": [
+        "r21-conditional-png",
+        "r21-conditional-sidecar"
+      ],
+      "record_refs": [
+        "r21-conditional-reproduction"
+      ],
+      "limits": "The UTC file write time was retained. Exact process start was not recorded. The output is a rendering of fixed arithmetic."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "r21-h1-conditional-figure",
+      "claim_id": "R21-H1-CONDITIONAL-BUDGET",
+      "statement": "On the fixed R2.1 route mix, four valid replies imply 16 units. A missing reply adds the number of eligible schedule routes on that closure case.",
+      "scope": "conditional_arithmetic",
+      "scope_label": "Conditional accounting on the prescribed R2.1 route mix",
+      "status": "verified",
+      "run_id": "R2.1 fixed route mix derivation",
+      "exact_head": "4a54d16c42006f2ffdcbcfb36e419efa0b325f38",
+      "source_refs": [
+        "r21-protocol",
+        "r21-result",
+        "r21-conditional-sidecar"
+      ],
+      "data_rows": [
+        {
+          "scenario": "all four replies valid",
+          "selective_units": 16,
+          "broadcast_units": 26,
+          "reduction_percent_rounded": 38.5,
+          "observed_in_first_run": false
+        },
+        {
+          "scenario": "one missing reply on a three-route case",
+          "selective_units": 19,
+          "broadcast_units": 26,
+          "reduction_percent_rounded": 26.9,
+          "observed_in_first_run": true
+        },
+        {
+          "scenario": "one missing reply on a four-route case",
+          "selective_units": 20,
+          "broadcast_units": 26,
+          "reduction_percent_rounded": 23.1,
+          "observed_in_first_run": false
+        }
+      ],
+      "derivation": "Ordinary and stale cases cost 12 units and four registry lookups cost 4. For one missing reply add its 3 or 4 eligible schedule calls. Reduction is 100 times (26 minus selective units) divided by 26, rounded to one decimal place.",
+      "limits": "Computed on the fixed workload. The middle scenario matches the one historical observation. The three plotted values are all displayed as conditional arithmetic.",
+      "command_ids": [
+        "r21-conditional-render"
+      ],
+      "data_selector": "Sidecar /conditional_rows for the bars and /separate_historical_observation for the caption.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "r21-conditional-png",
+        "tool_ref": "r21-conditional-renderer",
+        "command_id": "r21-conditional-render",
+        "created_utc": "2026-12-07T16:17:10Z",
+        "sanitization": "Rendered from the approved sanitized source."
+      },
+      "verification": {
+        "reviewer_ref": "AgentCottage research-kickoff session; request 2d737948-8e2d-4cd4-a540-048c43f6df03",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T16:19:27Z",
+        "outcome": "passed",
+        "checks": "Inspected the pinned image, independently reconciled the three bar values and threshold, and verified the separate observation caption.",
+        "attestation_refs": [
+          "r21-conditional-reproduction",
+          "r21-conditional-independent-review"
+        ]
+      }
+    }
+  ]
+}

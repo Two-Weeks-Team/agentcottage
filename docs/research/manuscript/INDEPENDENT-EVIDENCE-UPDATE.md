@@ -8,7 +8,7 @@ The two independently authored and sealed deterministic evaluations remain the c
 
 Under equal schedule contacts, versioning improved source accuracy from 20/32 to 28/32 in R2 and from 18/32 to 28/32 in R2.1. Independent confirmation had zero errors and executor claims had four in R2.1. R2.1 recorded complete action-grant agreement and zero grant-unauthorized starts or effects while also observing starts and effects on source holds. These findings support the comparative H2 mechanisms within the two fixture studies. The paired-Mac and real H3 work were unrun at the v1.0 cutoff. [Manuscript v1.0](AGENTCOTTAGE.md) · [R2 first result](../R2-FIRST-RESULT.md) · [R2.1 first result](../2026-12-07-R21-FIRST-RESULT.md)
 
-The historical R2 figure's three panels each have a schema-checked entry with the original aggregate, exact executable, command provenance, image digest and separate visual review. The R2.1 controls keep their original manifest, including the conditional arithmetic row awaiting its own visual. [R2 manifest](../evidence/independent/image-manifest.r2.json) · [R2.1 manifest](../evidence/independent/image-manifest.example.json)
+The historical R2 figure's three panels each have a schema-checked entry with the original aggregate, exact executable, command provenance, image digest and separate visual review. The R2.1 observed panels keep their original manifest. A separately reviewed and verified figure preserves the conditional scope of the alternative costs. [R2 manifest](../evidence/independent/image-manifest.r2.json) · [R2.1 observed panels](../evidence/independent/image-manifest.example.json) · [R2.1 conditional figure manifest](../evidence/independent/image-manifest.r21-conditional.json)
 
 ## Development evidence for the next studies
 
