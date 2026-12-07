@@ -1,0 +1,26 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running unittests src/main.rs (docs/research/r2/target/debug/deps/agentcottage_research-d228dc56f0bb3140)
+
+running 4 tests
+test tests::signed_coverage::a_reused_role_or_another_snapshot_cannot_make_a_valid_pair ... ok
+test tests::signed_coverage::grant_and_directory_changes_and_expired_snapshots_force_safe_fallback ... ok
+test tests::signed_coverage::pinned_roster_rejects_key_alias_and_weak_key_and_duplicate_actor ... ok
+test tests::signed_coverage::signed_witnesses_reproduce_each_frozen_relay_erasure_profile ... H1_SIGNED	0000	16	26
+H1_SIGNED	0001	17	26
+H1_SIGNED	0010	17	26
+H1_SIGNED	0011	18	26
+H1_SIGNED	0100	17	26
+H1_SIGNED	0101	18	26
+H1_SIGNED	0110	18	26
+H1_SIGNED	0111	19	26
+H1_SIGNED	1000	17	26
+H1_SIGNED	1001	18	26
+H1_SIGNED	1010	18	26
+H1_SIGNED	1011	19	26
+H1_SIGNED	1100	18	26
+H1_SIGNED	1101	19	26
+H1_SIGNED	1110	19	26
+H1_SIGNED	1111	20	26
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.14s

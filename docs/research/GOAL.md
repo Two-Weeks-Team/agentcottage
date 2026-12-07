@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.5 · 2026-12-07
+Execution record v1.6 · 2026-12-07
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
@@ -24,13 +24,22 @@ All 48 crossed masks were 12/12 source-exact. Two first-proof misses used
 18/26 contacts with no additional acquisition, refresh or forwarding requests.
 Three or four misses exceeded the budget. A complete absence of acceptable
 proof required all 26 contacts. The new milestone is development evidence.
-An independent review, externally anchored protocol and untouched sealed
-H1/H2 follow-on still gate a fresh comparative finding.
+The signed follow-on reproduced the same scope with pinned Ed25519 keys
+and an immutable snapshot commitment. A separate request-level audit
+reconciles policy traces, upstream contacts and allocations. Genuine
+witness enrollment, snapshot completeness and attributable transport
+capture remain to be independently established. Review, an external
+protocol anchor and untouched sealed H1/H2 evaluation still gate a fresh
+comparative finding. [Signed development evidence](development/h1-signed/README.md)
+· [Request ledger](development/h1-ledger/README.md)
 
 Keep source decisions, effect attribution and grants separate for H2. Carry
 forward the independently observed native effect and successor gates, and H3's
 original time, quality, fully loaded cost and safety criteria. The live
-prerequisites apply to those experiments while development and review continue.
+prerequisites apply to those experiments while development and review continue. The H3 calibration-input preparation preserves
+unequal workload weights and missing costs, and retains a stress case that
+exposes insufficient nominal-t coverage before any empirical calibration.
+[H3 preparation and live readiness recheck](development/h3-contrasts/README.md)
 
 ## Execution order
 
