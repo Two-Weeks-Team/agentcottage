@@ -1,0 +1,172 @@
+{
+  "budget_bound_sha256": "e88915512b4d281a3dc4a2210e0c974679c2edf8193f5a743a8992ab7d4e5c24",
+  "commands": {
+    "build": {
+      "command": "timeout 60 cargo build --locked --offline --manifest-path docs/research/r2/Cargo.toml",
+      "exit": 0
+    },
+    "byte-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-h1-run-binding-review.0gWHUI/first /private/tmp/agentcottage-h1-run-binding-review.0gWHUI/replay",
+      "exit": 0
+    },
+    "diff-check": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --check c958bf3a64e6be1fd8b705a604877a634d52ead2 20bc1cdfe26808b81f928d5a14d1fca5d267464c",
+      "exit": 0
+    },
+    "digests": {
+      "command": "shasum -a 256 /private/tmp/agentcottage-h1-run-binding-review.0gWHUI/first/summary.json /private/tmp/agentcottage-h1-run-binding-review.0gWHUI/first/full-grid/stdout.json /private/tmp/agentcottage-h1-run-binding-review.0gWHUI/first/partial-and-gap/stdout.json",
+      "exit": 0
+    },
+    "first-current": {
+      "command": "timeout 60 python3 -B docs/research/development/h1-cost-run-binding/replay.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h1-run-binding-review.0gWHUI/first",
+      "exit": 0
+    },
+    "h3-feasibility-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "h3-feasibility-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "h3-feasibility-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml",
+      "exit": 0
+    },
+    "m2-rehearsal-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "m2-rehearsal-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "m2-rehearsal-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml",
+      "exit": 0
+    },
+    "plan-only": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code c958bf3a64e6be1fd8b705a604877a634d52ead2 1aaaaa47a2510d973ac9a7b5680b0d8f91c589d4 -- docs/research/r2 docs/research/m2-rehearsal docs/research/h3-feasibility",
+      "exit": 0
+    },
+    "r2-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "r2-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "r2-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/r2/Cargo.toml",
+      "exit": 0
+    },
+    "replay-current": {
+      "command": "timeout 60 python3 -B docs/research/development/h1-cost-run-binding/replay.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h1-run-binding-review.0gWHUI/replay",
+      "exit": 0
+    }
+  },
+  "legacy_positive_reports_equal_after_excluding_versioned_transport_wrapper": true,
+  "new_refusals": {
+    "edited-meter-run": {
+      "diagnostic": "independent meter run disagrees with custody assignment",
+      "exit": 2
+    },
+    "relocated-preparation": {
+      "diagnostic": "independent meter run disagrees with custody assignment",
+      "exit": 2
+    }
+  },
+  "old_scorer_admitted_shift": {
+    "original_candidate_charges": [
+      18,
+      17
+    ],
+    "red_probe_exit": 1,
+    "scorer_exit": 1,
+    "shifted_candidate_charges": [
+      16,
+      19
+    ]
+  },
+  "plan_head": "1aaaaa47a2510d973ac9a7b5680b0d8f91c589d4",
+  "positive_and_negative_archive_free_replay": {
+    "charged_preparation_retry": 2,
+    "full_attempts": 13824,
+    "full_primary_passed": 99,
+    "full_profiles": 144,
+    "partial_attempts": 191,
+    "partial_primary_inconclusive": 98,
+    "refusals": {
+      "changed-allocation": {
+        "error": "signed H1 allocation commitment mismatch",
+        "exit": 2
+      },
+      "changed-meter": {
+        "error": "submitted H1 cost rows disagree with physical capture",
+        "exit": 2
+      },
+      "edited-meter-run": {
+        "error": "independent meter run disagrees with custody assignment",
+        "exit": 2
+      },
+      "foreign-assignment": {
+        "error": "repeated or foreign H1 custody assignment",
+        "exit": 2
+      },
+      "foreign-key": {
+        "error": "physical cost meter signature failed",
+        "exit": 2
+      },
+      "foreign-retry": {
+        "error": "ineligible physical retry predecessor",
+        "exit": 2
+      },
+      "missing-meter": {
+        "error": "each launch requires one independently metered charge",
+        "exit": 2
+      },
+      "phantom-meter": {
+        "error": "each launch requires one independently metered charge and no extras",
+        "exit": 2
+      },
+      "relocated-preparation": {
+        "error": "independent meter run disagrees with custody assignment",
+        "exit": 2
+      },
+      "reused-nonce": {
+        "error": "reused request or nonce across H1 attempts",
+        "exit": 2
+      },
+      "sequence-gap": {
+        "error": "physical meter binding disagrees with the launch, request or custody scope",
+        "exit": 2
+      },
+      "wrong-payer": {
+        "error": "physical meter binding disagrees with the launch, request or custody scope",
+        "exit": 2
+      },
+      "wrong-units": {
+        "error": "each physical request must have exactly one charge",
+        "exit": 2
+      }
+    }
+  },
+  "previous_head": "c958bf3a64e6be1fd8b705a604877a634d52ead2",
+  "relocated_attempts": [
+    {
+      "changed_run": "relay-0001-erased-1-complete.candidate.public-closure-0",
+      "id": "fixture-dispatch-7",
+      "original_run": "relay-0000-erased-1-complete.candidate.public-closure-0",
+      "retry_of": null
+    },
+    {
+      "changed_run": "relay-0001-erased-1-complete.candidate.public-closure-0",
+      "id": "fixture-dispatch-8",
+      "original_run": "relay-0000-erased-1-complete.candidate.public-closure-0",
+      "retry_of": "fixture-dispatch-7"
+    }
+  ],
+  "reviewed_implementation_head": "20bc1cdfe26808b81f928d5a14d1fca5d267464c",
+  "scope": "project-internal public development run-binding review"
+}

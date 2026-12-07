@@ -72,6 +72,8 @@ The [cross-cohort nonce reservation model](development/attempt-nonce-journal/REA
 
 The [authenticated H1 cost review](evidence/independent/h1-authenticated-costs/README.md) verified `c958bf3` on the full synthetic grid and missing-profile controls. A separate paired probe retained 19 observed candidate charges against the fixed 26-contact baseline. One unrecorded reply withheld the combined verdict while the known cost still exceeded the 18-contact cap. Preserve that budget failure and the missing source evidence separately.
 
+The [meter run-binding implementation review](evidence/independent/h1-cost-run-binding/README.md) verified `20bc1cd` on the published synthetic generator. The correction rejects relocating a charged preparation and its retry to a different run when the independently recorded meter run stays fixed. The [proposed transport coverage check](TRANSPORT-COVERAGE-DESIGN.md) specifies how to reconcile reservations, confirmed physical attempts, missing read-back and incomplete capture at the authorized dispatch boundary.
+
 The [signed broker frame-boundary review](evidence/independent/signed-broker-boundary-tests/README.md) verified `e87edf7`. The signed and bare development paths now apply the same decoded frame limit. The correction preserves all 58 previously recorded signed fixture dispatches byte for byte.
 
 The [H3 selection-screen review](evidence/independent/h3-selection-screen/README.md) independently evaluated threshold tails across the fixed 49-size search at `8404fbf`. The two complete synthetic inputs select 12 under the nominal calculation and 13 under the adjustment. The incomplete input withholds selection. The real-study enrollment floor remains undetermined pending the pilot and coverage and power assessment.

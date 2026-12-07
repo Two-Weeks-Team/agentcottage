@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h1-run-binding-review.0gWHUI/clean/docs/research/development/h1-cost-run-binding/replay.py", line 15, in <module>
+    fixture.main(meter_version=1 if old_format else 2, check_run_binding=True)
+  File "/private/tmp/agentcottage-h1-run-binding-review.0gWHUI/clean/docs/research/development/h1-authenticated-costs/probe.py", line 240, in main
+    refusals["relocated-preparation"] = invoke("relocated-preparation", moved_runs, moved_evidence,
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-h1-run-binding-review.0gWHUI/clean/docs/research/development/h1-authenticated-costs/probe.py", line 170, in invoke
+    assert result.returncode == expected, (name, result.returncode, result.stderr[:250])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('relocated-preparation', 1, b'')
+exit=1
