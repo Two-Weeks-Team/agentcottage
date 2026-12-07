@@ -1,0 +1,79 @@
+{
+  "scope": "project-internal independent replay of public synthetic data",
+  "evidence_head": "cfca075aa557bf17f286c7399001efcce11404dc",
+  "candidate_head": "6e44d64d5c4ea9524db099b8fc8ab88d437984e8",
+  "prospective_fixture_plan": "df7cddd7194b5dbc77d5cffb410f8d95967d7dfe",
+  "source_manifest": {
+    "path": "docs/research/development/h1-preloaded-proof/SHA256SUMS",
+    "sha256": "ff2ae29c5c47f3fd6d2d2b7c0da411ec80356ba31a947ed36b197a54a9d14359",
+    "verified_entries": 19,
+    "exit": 0
+  },
+  "source_archive": {
+    "path": "docs/research/development/h1-preloaded-proof/first.tar.gz",
+    "sha256": "756a8c55c01127cbe9dfb220f5d02013e62df5980a0fc974d99dfb10e3f6fcff",
+    "byte_identical_replay_files": 9
+  },
+  "scoped_outcome": {
+    "fixed_roots": 12,
+    "broadcast_contacts": 26,
+    "candidate_contact_gate": 18,
+    "paired_cells": 144,
+    "exact_source_decisions_each_arm": 1728,
+    "cost_profiles": 432,
+    "cost_passes": 216,
+    "cost_failures": 216,
+    "legacy_control_cells": 51,
+    "legacy_cost_profiles": 204,
+    "legacy_byte_identical_replay_files": 12,
+    "legacy_zero_additional_no_proof_contacts_either_arm": [26, 26, 26],
+    "legacy_first_archive_sha256": "b8e9c71976330654187290cf75ce21f9dbdfcc0eefa014ce1bb6ffdd12f22a64"
+  },
+  "figure": {
+    "claim": "Counted candidate contact ranges with two missing first proof attachments and assigned preparation costs",
+    "scope": "public synthetic paired replay",
+    "path": "docs/research/development/h1-preloaded-proof/contact-range.png",
+    "sha256": "a2c5571b985e45da421445bcc0ec63c75fae56ef922cdc91e07000c754e58f65",
+    "summary_path": "docs/research/development/h1-preloaded-proof/contact-range.json",
+    "summary_sha256": "c44d38d8cfc54083cc3d2ab1a7780dda1c8e34fb9673c948800746e44fd44987",
+    "renderer_path": "docs/research/development/h1-preloaded-proof/render.py",
+    "renderer_sha256": "612eae720de224be5560370e4974f6098963120a511ff407d9075d64c3f20f70",
+    "visual_inspection": "Labels, range markers, fixed denominator, 18-contact line and synthetic provenance agree with the source",
+    "byte_equal_replay": true
+  },
+  "checks": {
+    "cargo_test": {"exit": 0, "passed": 56, "failed": 0},
+    "format_exit": 0,
+    "strict_clippy_exit": 0,
+    "locked_offline_build_exit": 0,
+    "preload_replay_exits_by_role": [0, 0, 0],
+    "legacy_replay_exits_by_role": [0, 0, 0],
+    "archived_tree_comparison_exits": [0, 0],
+    "independent_recount_exits": [0, 0],
+    "independent_recount_sha256": "c9569695279fae24b65f2177a2638a6ca113301fe8047cf935dd2cc960d339e0",
+    "render_exit_with_existing_interpreter": 0,
+    "summary_and_png_compare_exits": [0, 0]
+  },
+  "local_log_directory": "/private/tmp/agentcottage-h1-preload-review.5BGj5e",
+  "retained_setup_failures": [
+    {
+      "command": "cargo test --locked --offline with the initial partial archive",
+      "exit": 101,
+      "finding": "The archive omitted the two public h1-signed fixture dependencies",
+      "log": "omitted-dependency.log",
+      "sha256": "fcc82a3faf5b182e93a5532eac06b000cc693b0b43d8d63952b03505c70db793"
+    },
+    {
+      "command": "uv run --offline --no-project --with 'matplotlib==3.10.8' python -B render.py",
+      "exit": 1,
+      "finding": "The offline uv resolver did not find a cached package candidate. An existing cached Matplotlib environment rendered matching bytes.",
+      "log": "uv-render.log",
+      "sha256": "eb65cb720fafbc03b662fc1cce5d55a449876b09f6de16325168a61089dcede1"
+    }
+  ],
+  "open": [
+    "Current preloaded inventory, exact proof basis for every relying root and authentic attributable issuance or renewal capture",
+    "Equal actual access, independent comparison ownership, fresh private custody and external review",
+    "Crossed direct-registry study and representative field measurements"
+  ]
+}

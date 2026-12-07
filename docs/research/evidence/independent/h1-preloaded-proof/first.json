@@ -1,0 +1,156 @@
+{
+  "outcomes": {
+    "cost_failures": 216,
+    "cost_passes": 216,
+    "cost_profiles": 432,
+    "paired_cells": 144,
+    "source_decisions": 3456
+  },
+  "profiles": [
+    {
+      "all_contacts": {
+        "15": 6,
+        "16": 18,
+        "17": 18,
+        "18": 6
+      },
+      "all_passes": 48,
+      "extra": 0,
+      "preload": "available",
+      "two_loss_contacts": {
+        "16": 9,
+        "17": 9
+      },
+      "two_loss_passes": 18
+    },
+    {
+      "all_contacts": {
+        "16": 6,
+        "17": 18,
+        "18": 18,
+        "19": 6
+      },
+      "all_passes": 42,
+      "extra": 1,
+      "preload": "available",
+      "two_loss_contacts": {
+        "17": 9,
+        "18": 9
+      },
+      "two_loss_passes": 18
+    },
+    {
+      "all_contacts": {
+        "17": 6,
+        "18": 18,
+        "19": 18,
+        "20": 6
+      },
+      "all_passes": 24,
+      "extra": 2,
+      "preload": "available",
+      "two_loss_contacts": {
+        "18": 9,
+        "19": 9
+      },
+      "two_loss_passes": 9
+    },
+    {
+      "all_contacts": {
+        "16": 3,
+        "17": 12,
+        "18": 18,
+        "19": 12,
+        "20": 3
+      },
+      "all_passes": 33,
+      "extra": 0,
+      "preload": "absent",
+      "two_loss_contacts": {
+        "18": 18
+      },
+      "two_loss_passes": 18
+    },
+    {
+      "all_contacts": {
+        "17": 3,
+        "18": 12,
+        "19": 18,
+        "20": 12,
+        "21": 3
+      },
+      "all_passes": 15,
+      "extra": 1,
+      "preload": "absent",
+      "two_loss_contacts": {
+        "19": 18
+      },
+      "two_loss_passes": 0
+    },
+    {
+      "all_contacts": {
+        "18": 3,
+        "19": 12,
+        "20": 18,
+        "21": 12,
+        "22": 3
+      },
+      "all_passes": 3,
+      "extra": 2,
+      "preload": "absent",
+      "two_loss_contacts": {
+        "20": 18
+      },
+      "two_loss_passes": 0
+    },
+    {
+      "all_contacts": {
+        "16": 3,
+        "17": 12,
+        "18": 18,
+        "19": 12,
+        "20": 3
+      },
+      "all_passes": 33,
+      "extra": 0,
+      "preload": "cross_root",
+      "two_loss_contacts": {
+        "18": 18
+      },
+      "two_loss_passes": 18
+    },
+    {
+      "all_contacts": {
+        "17": 3,
+        "18": 12,
+        "19": 18,
+        "20": 12,
+        "21": 3
+      },
+      "all_passes": 15,
+      "extra": 1,
+      "preload": "cross_root",
+      "two_loss_contacts": {
+        "19": 18
+      },
+      "two_loss_passes": 0
+    },
+    {
+      "all_contacts": {
+        "18": 3,
+        "19": 12,
+        "20": 18,
+        "21": 12,
+        "22": 3
+      },
+      "all_passes": 3,
+      "extra": 2,
+      "preload": "cross_root",
+      "two_loss_contacts": {
+        "20": 18
+      },
+      "two_loss_passes": 0
+    }
+  ],
+  "scope": "review of fixed public development fixture"
+}

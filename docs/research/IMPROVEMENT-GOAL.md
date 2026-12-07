@@ -34,6 +34,8 @@ The [H3 joint-power development review](evidence/independent/h3-joint-power/READ
 
 The [M2 origin CLI development review](evidence/independent/m2-cli-revocation/README.md) verified the signed refusal and original receipt recovery at `6a5ca33`. Two locked archive builds produced identical arm64 executables. The [paired-pilot prerequisites](2026-12-07-LIVE-GATE-CHECKPOINT.md#inputs-that-allow-resumption) still govern the authorized route, target, actor enrollment, observer read-back and successor evidence.
 
+The [H1 preloaded-proof development review](evidence/independent/h1-preloaded-proof/README.md) verified `cfca075` on the fixed 12-root fixture. With exactly two missing first attachments and one assigned preparation contact, the valid preload uses 17 or 18 contacts in all 18 cells. Missing and cross-root preloads use 19. Across all 432 cost profiles the review retains 216 failures, and the earlier no-proof case still uses 26 contacts. Preloaded proof needs independently verified current common inventory, per-root provenance and complete attributable costs before inclusion in a sealed comparison. The crossed direct-registry conditions and four-arm freeze still apply.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |
