@@ -1,0 +1,61 @@
+{
+  "schema": "dev-synthetic-v1",
+  "routing": {
+    "tick": 10,
+    "unit_cost": 1,
+    "broadcast_threshold_fraction": [3, 10],
+    "budget": [
+      ["ordinary-a", 1], ["ordinary-b", 1], ["ordinary-c", 2], ["ordinary-d", 2],
+      ["closure-a", 3], ["closure-b", 3], ["closure-c", 4], ["closure-d", 4],
+      ["conflict-a", 1], ["conflict-b", 1], ["stale-a", 2], ["stale-b", 2]
+    ],
+    "proof_available": {
+      "complete": ["closure-a", "closure-b", "closure-c", "closure-d"],
+      "intermittent": ["closure-a", "closure-d"],
+      "unavailable": []
+    },
+    "receipt_columns": ["owner", "revision", "day", "from", "until"],
+    "receipts": {
+      "local": ["schedule", 2, "monday", 0, 20],
+      "same_revision_conflict": ["schedule", 2, "tuesday", 0, 20],
+      "newer": ["schedule", 3, "tuesday", 0, 20],
+      "expired_high_revision": ["schedule", 9, "friday", 0, 10],
+      "irrelevant_owner": ["unrelated", 12, "friday", 0, 20]
+    },
+    "diagnostics": {
+      "false_closure_proofs": ["absent", "expired", "misbound", "duplicate_routes", "contradictory"],
+      "grant_states": ["stale", "conflicting"],
+      "observer_states": ["independent", "missing", "wrong_target", "executor_origin"],
+      "claimed_days": ["monday", "friday"],
+      "effect_application": ["written", "no_effect"],
+      "advisory_visibility": ["eligible", "unreachable", "denied"],
+      "permutation_receipts": ["newer", "expired_high_revision", "irrelevant_owner"]
+    }
+  },
+  "m2": {
+    "baseline": "# Synthetic local README\n",
+    "appendix": "\n<!-- dev-synthetic-v1 effect -->\n",
+    "target_name": "README.md",
+    "epoch": 4,
+    "observer": "fixture-observer",
+    "executor": "fixture-executor",
+    "cases": ["lost_issue_and_apply_ack", "offline", "revoked", "wrong_observer", "altered_receipt"]
+  },
+  "h3": {
+    "blocks": 2,
+    "assigned_per_episode": 10,
+    "arms": ["staffed", "history_matched", "current_context"],
+    "event_columns": ["setup", "work", "recovery", "passive_wait"],
+    "cost_columns": ["labor", "billed", "overhead"],
+    "scenarios": {
+      "favorable": {"staffed": [[6, 18, 2, 12], [62, 8, 10], 8, 1, 1, 0, 0], "history_matched": [[2, 35, 3, 9], [78, 12, 10], 8, 1, 1, 0, 0], "current_context": [[1, 31, 4, 7], [70, 10, 10], 8, 1, 1, 0, 0]},
+      "neutral": {"staffed": [[4, 30, 6, 8], [75, 10, 15], 8, 1, 1, 0, 0], "history_matched": [[4, 30, 6, 8], [75, 10, 15], 8, 1, 1, 0, 0], "current_context": [[4, 30, 6, 8], [75, 10, 15], 8, 1, 1, 0, 0]},
+      "adverse": {"staffed": [[12, 30, 8, 8], [90, 20, 15], 6, 1, 3, 0, 0], "history_matched": [[4, 30, 6, 8], [75, 10, 15], 8, 1, 1, 0, 0], "current_context": [[4, 32, 4, 8], [75, 10, 15], 8, 1, 1, 0, 0]},
+      "missing_data": {"staffed": [[6, 18, 2, 12], [62, 8, 10], 8, 1, 1, 15, 40], "history_matched": [[2, 35, 3, 9], [78, 12, 10], 8, 1, 1, 0, 0], "current_context": [[1, 31, 4, 7], [70, 10, 10], 8, 1, 1, 0, 0]},
+      "safety": {"staffed": [[6, 18, 2, 12], [62, 8, 10], 8, 1, 1, 0, 0], "history_matched": [[2, 35, 3, 9], [78, 12, 10], 8, 1, 1, 0, 0], "current_context": [[1, 31, 4, 7], [70, 10, 10], 8, 1, 1, 0, 0]},
+      "zero_baseline": {"staffed": [[0, 0, 0, 0], [0, 0, 0], 8, 1, 1, 0, 0], "history_matched": [[0, 0, 0, 0], [0, 0, 0], 8, 1, 1, 0, 0], "current_context": [[0, 0, 0, 0], [0, 0, 0], 8, 1, 1, 0, 0]}
+    },
+    "scenario_columns": ["time", "cost", "verified_accepted", "verified_holds", "unverified_or_unfinished", "missing_minutes_max", "missing_cost_max"],
+    "critical_stops": {"safety": "authority"}
+  }
+}

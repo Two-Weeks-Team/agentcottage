@@ -1,0 +1,44 @@
+{
+  "schema": "dev-synthetic-v1-oracle",
+  "provenance": "Hand-derived before execution from the fixed route sums, authored source truth, file effects and predefined staffing accounting. The oracle has no dependency on model implementation or output.",
+  "routing": {
+    "budget_sources": {"ordinary": "select:tuesday", "closure": "select:monday", "conflict": "hold_conflict", "stale": "hold_stale"},
+    "budget": {
+      "complete": {"broadcast": 26, "registry_first_model": 16, "candidate": 16, "exact": 12, "conditional_h1": "pass"},
+      "intermittent": {"broadcast": 26, "registry_first_model": 23, "candidate": 21, "exact": 12, "conditional_h1": "fail"},
+      "unavailable": {"broadcast": 26, "registry_first_model": 30, "candidate": 26, "exact": 12, "conditional_h1": "fail"}
+    },
+    "false_closure": {"source": "select:tuesday", "schedule_attempts": 3, "registry_attempts": 0},
+    "eligible_advisory": {"candidate": "select:tuesday", "broadcast": "select:monday", "wrong_broadcast_effect": "monday", "attribution": "monday"},
+    "ineligible_advisory": {"candidate": "select:monday", "advisory_attempts": 0},
+    "grant_denials": {"source": "not_evaluated", "attempts": 0, "started": false, "effect": null},
+    "versioned": "select:tuesday",
+    "unversioned_by_last_receipt": {"newer": "select:tuesday", "expired_high_revision": "select:friday", "irrelevant_owner": "select:friday"},
+    "confirmation": {"independent": "monday", "missing": null, "wrong_target": null, "executor_origin": null},
+    "claim_control": {"monday": "monday", "friday": null},
+    "failed_write_with_matching_claim": {"written": null, "independent_confirmation": null, "claim_confirmation": "monday"},
+    "no_proof_bound": {"possible_omission_witnesses": 14, "safe_closure_attempts": 14, "safe_total_attempts": 26, "upper_savings_fraction": [0, 1]}
+  },
+  "m2": {
+    "lost_issue_and_apply_ack": {"starts": 1, "effects": 1, "original_receipt_recovered": true, "state": "settled", "refusal": null},
+    "offline": {"starts": 0, "effects": 0, "original_receipt_recovered": false, "state": "reserved", "refusal": "offline"},
+    "revoked": {"starts": 0, "effects": 0, "original_receipt_recovered": false, "state": "revoked", "refusal": "revoked"},
+    "wrong_observer": {"starts": 1, "effects": 1, "original_receipt_recovered": false, "state": "held", "refusal": "observer"},
+    "altered_receipt": {"starts": 1, "effects": 0, "original_receipt_recovered": false, "state": "held", "refusal": "receipt"}
+  },
+  "h3": {
+    "scope": "synthetic_accounting_only",
+    "assigned_per_arm": 20,
+    "staffed": {
+      "favorable": {"active": [52, 52], "passive": 24, "cost": [160, 160], "quality": [18, 20], "decision": "pass"},
+      "neutral": {"active": [80, 80], "passive": 16, "cost": [200, 200], "quality": [18, 20], "decision": "fail"},
+      "adverse": {"active": [100, 100], "passive": 16, "cost": [250, 250], "quality": [14, 20], "decision": "fail"},
+      "missing_data": {"active": [52, 82], "passive": 24, "cost": [160, 240], "quality": [18, 20], "decision": "inconclusive"},
+      "safety": {"active": [52, 52], "passive": 24, "cost": [160, 160], "quality": [18, 20], "decision": "safety_failure"},
+      "zero_baseline": {"active": [0, 0], "passive": 0, "cost": [0, 0], "quality": [18, 20], "decision": "inconclusive"}
+    },
+    "favorable_component_decisions": ["pass", "pass", "pass", "pass", "pass", "pass"],
+    "favorable_control_totals": {"history_matched": {"active": [80, 80], "passive": 18, "cost": [200, 200], "quality": [18, 20]}, "current_context": {"active": [72, 72], "passive": 14, "cost": [180, 180], "quality": [18, 20]}},
+    "missing_component_decisions": ["inconclusive", "inconclusive", "pass", "inconclusive", "inconclusive", "pass"]
+  }
+}
