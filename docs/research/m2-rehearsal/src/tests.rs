@@ -265,14 +265,34 @@ fn wire_origin_settles_only_the_independent_readback_of_its_own_start() {
     assert!(wire::observe_before(&anchor, &prepared, &executor).is_err());
     let baseline = wire::observe_before(&anchor, &prepared, &observer).unwrap();
     wire::reserve(&mut f.origin(), &anchor, &prepared, &baseline).unwrap();
-    let start = wire::issue(Some(&mut f.origin()), &anchor, &prepared, &owner).unwrap();
-    let start = serde_json::from_slice(&start).unwrap();
+    let offline = wire::issue(None, &anchor, &prepared, &owner).unwrap_err();
+    assert!(matches!(
+        offline.downcast_ref::<PilotError>(),
+        Some(PilotError::Offline)
+    ));
+    assert_eq!(
+        wire::state(&f.origin(), &anchor, &prepared).unwrap(),
+        AuthorityState::Reserved
+    );
+    assert!(wire::recover_start(&f.origin(), &anchor, &prepared).is_err());
+    assert_eq!(fs::read(&f.intent.target).unwrap(), BASELINE);
+
+    let issued_bytes = wire::issue(Some(&mut f.origin()), &anchor, &prepared, &owner).unwrap();
+    let start = serde_json::from_slice(&issued_bytes).unwrap();
     assert!(wire::observe_after(&anchor, &start, &observer).is_err());
     assert_eq!(
         wire::apply(&mut f.receiver(), &anchor, &start).unwrap(),
         Application::Applied
     );
     // Drop the executor's acknowledgement. The observer reads the actual target independently.
+    assert_eq!(
+        wire::state(&f.origin(), &anchor, &prepared).unwrap(),
+        AuthorityState::Held
+    );
+    assert_eq!(
+        wire::apply(&mut f.receiver(), &anchor, &start).unwrap(),
+        Application::Replay
+    );
     assert!(wire::observe_after(&anchor, &start, &executor).is_err());
     let readback = wire::observe_after(&anchor, &start, &observer).unwrap();
     assert!(wire::authorize_handoff(&f.origin(), &anchor, &readback, &owner).is_err());
@@ -325,7 +345,22 @@ fn wire_origin_settles_only_the_independent_readback_of_its_own_start() {
         recorded
     );
 
-    wire::revoke(&mut f.origin(), &anchor, &prepared).unwrap();
+    let already_consumed =
+        wire::issue(Some(&mut f.origin()), &anchor, &prepared, &owner).unwrap_err();
+    assert!(matches!(
+        already_consumed.downcast_ref::<PilotError>(),
+        Some(PilotError::Denied)
+    ));
+    let revoked_epoch = wire::revoke(&mut f.origin(), &anchor, &prepared).unwrap();
+    let refusal = wire::issue(Some(&mut f.origin()), &anchor, &prepared, &owner).unwrap_err();
+    let refusal = refusal.downcast_ref::<wire::RevokedStart>().unwrap();
+    let refusal = wire::verify_revocation_denial(&anchor, &prepared, refusal.envelope()).unwrap();
+    assert_eq!(refusal.requested_epoch, anchor.intent.epoch);
+    assert_eq!(refusal.current_epoch, revoked_epoch);
+    assert_eq!(
+        wire::recover_start(&f.origin(), &anchor, &prepared).unwrap(),
+        issued_bytes
+    );
     assert!(wire::authorize_handoff(&f.origin(), &anchor, &readback, &owner).is_err());
     let path = f.directory.path().join("origin.sqlite");
     let database_bytes = fs::read(&path).unwrap();
@@ -343,6 +378,10 @@ fn wire_origin_settles_only_the_independent_readback_of_its_own_start() {
     assert_eq!(
         wire::apply(&mut f.receiver(), &anchor, &start).unwrap(),
         Application::Replay
+    );
+    assert_eq!(
+        fs::read(&f.intent.target).unwrap(),
+        [BASELINE, APPENDIX].concat()
     );
 }
 
