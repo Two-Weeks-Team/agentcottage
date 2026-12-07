@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h1-semantic-admission-review.jpaFdW/clean/docs/research/development/h1-cost-run-binding/replay.py", line 15, in <module>
+    fixture.main(meter_version=1 if old_format else 2, check_run_binding=True)
+  File "/private/tmp/agentcottage-h1-semantic-admission-review.jpaFdW/clean/docs/research/development/h1-authenticated-costs/probe.py", line 272, in main
+    refusals["short-policy-matrix"] = invoke("short-policy-matrix", incomplete, corresponding, 2,
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-h1-semantic-admission-review.jpaFdW/clean/docs/research/development/h1-authenticated-costs/probe.py", line 192, in invoke
+    assert result.returncode == expected, (name, result.returncode, result.stderr[:250])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('short-policy-matrix', 1, b'')
+exit=1

@@ -1,0 +1,62 @@
+{
+  "continued": {
+    "broadcast_contacts_in_meter": 25,
+    "broadcast_contacts_reported": 25,
+    "observed_prefix": [
+      {
+        "endpoint": "closure-0-route-0",
+        "id": "fixture-dispatch-23",
+        "kind": "schedule",
+        "outcome": "unrecorded"
+      },
+      {
+        "endpoint": "closure-0-route-1",
+        "id": "fixture-dispatch-24",
+        "kind": "schedule",
+        "outcome": "delivered"
+      }
+    ],
+    "paired_comparisons": [],
+    "reason": "charged contact has no recorded reply",
+    "scorer_exit": 1,
+    "signed_input_sha256": {
+      "evidence": "b329af6863c8a064e1e682cd525cf238c8d02a8cd182badf59e01eae242150d2",
+      "oracle": "7d16e176999253c59d0f9f80616d6b8080c5ceff91c3b0ef95104413b06fb35f",
+      "plan": "adc67dda941214815a709d255b5edbaa8b424d5d4e883a766f007f8e58d90339",
+      "roster": "6cc27ae79992eac9eed916220b7092293259d808af2adfadad46879f4e465742",
+      "runs": "747a79eea98661c90945c3facecac5b1b812bce8169745a53c45a0faa5394bc8"
+    },
+    "status": "inconclusive",
+    "unresolved_ids": [
+      "public-closure-0"
+    ]
+  },
+  "scope": "public development fixture for first-fault stopping",
+  "stop_causality_checked": false,
+  "valid_stopped_prefix": {
+    "broadcast_contacts_in_meter": 24,
+    "broadcast_contacts_reported": 24,
+    "observed_prefix": [
+      {
+        "endpoint": "closure-0-route-0",
+        "id": "fixture-dispatch-23",
+        "kind": "schedule",
+        "outcome": "unrecorded"
+      }
+    ],
+    "paired_comparisons": [],
+    "reason": "charged contact has no recorded reply",
+    "scorer_exit": 1,
+    "signed_input_sha256": {
+      "evidence": "d5d1ac15995614d6fd477f46696bfee98a47f848c359715090d3f5d4603a1fa0",
+      "oracle": "7d16e176999253c59d0f9f80616d6b8080c5ceff91c3b0ef95104413b06fb35f",
+      "plan": "adc67dda941214815a709d255b5edbaa8b424d5d4e883a766f007f8e58d90339",
+      "roster": "6cc27ae79992eac9eed916220b7092293259d808af2adfadad46879f4e465742",
+      "runs": "e1cf7b86b0065a1246026f49ec22b89104a8d060f48a138d8d6cf283b99e0219"
+    },
+    "status": "inconclusive",
+    "unresolved_ids": [
+      "public-closure-0"
+    ]
+  }
+}

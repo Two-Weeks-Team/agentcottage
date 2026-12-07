@@ -18,6 +18,7 @@ The controls compare the independently observed attempt universe with the submit
 | --- | --- |
 | Approved request, completed pre-send cancellation | No addressed charge. An independently evidenced cancellation closes the reservation. |
 | Verified addressed attempt, response times out or is unrecorded | One charge. Preserve the exact response disposition and withhold a missing source judgment. |
+| An inquiry appears after the common protocol's first unrecorded-response stop | Preserve both charges and the ordered evidence. Require the stop receipt and its exact pending attempt to establish prefix integrity. Withhold the affected comparison on a sequencing discrepancy. |
 | One attempt appears in both authorized egress and delivery records | One charge after run and nonce reconciliation. Retain both evidence references. |
 | Launcher and submitted meter omit the same request, but an independent capture observed it | Retain a physical charge and the coverage mismatch. Withhold the affected comparative score. |
 | Reservation is visible, but the evidence cannot distinguish send from pre-send failure | Preserve the unresolved attempt, with a provisional charge interval of zero to one under the one-use fixture assumption. Verify the missing boundary before scoring. |
