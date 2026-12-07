@@ -1,0 +1,43 @@
+$ python3 -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/m2-successor-recovery/install_probe.py docs/research/m2-rehearsal/tests/anchor.rs
+exit=0
+$ timeout 55 cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --test anchor review_successor_recovery_cli -- --exact --nocapture > /tmp/agentcottage-m2-handoff-review.B8GIEX/first.log
+zsh:15: read-only variable: status
+$ timeout 55 cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --test anchor review_successor_recovery_cli -- --exact --nocapture > /tmp/agentcottage-m2-handoff-review.B8GIEX/first.log
+exit=0
+$ timeout 55 cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --test anchor review_successor_recovery_cli -- --exact --nocapture > /tmp/agentcottage-m2-handoff-review.B8GIEX/repeat.log
+exit=0
+8b5a111773fc278afd291b4730d4e2a8fd9b9a8f38fcfd7ba2312851f9934af7  /tmp/agentcottage-m2-handoff-review.B8GIEX/target/debug/m2-wire
+   Compiling agentcottage-m2-rehearsal v0.1.0 (/private/tmp/agentcottage-m2-handoff-review.B8GIEX/source/docs/research/m2-rehearsal)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.66s
+     Running tests/anchor.rs (/tmp/agentcottage-m2-handoff-review.B8GIEX/target/debug/deps/anchor-d8dd196b211ddd37)
+
+running 1 test
+M2_SUCCESSOR_REVIEW	{"alternate_first_record_exit":0,"alternate_second_record_exit":2,"before_and_after_recovery_database_sha256":"8147aafbb70d4f92db5904c8e4a6b7fee7fb47479dd2fad32e894e7c603b76c4","fixture_signers_sha256":"63b782fa49752cdd4c855514f497f2deccb8b23c7c46817b35ed7205a3c9d9ca","historical_pair_sha256":"9c7c9f39b81e909533155d4a63933d3e8543b7d1aeaa615c6a0142488fea1f39","historical_recover_exit":0,"identical_pair_after_revocation":true,"missing_journal_exit":2,"new_release_after_revocation_exit":2,"no_stdout_on_refusal":true,"original_pair_sha256":"9c7c9f39b81e909533155d4a63933d3e8543b7d1aeaa615c6a0142488fea1f39","original_recover_exit":0,"private_fixture_keys_removed":true,"record_exit":0,"recover_before_record_exit":2,"remote_or_target_io":false,"revoked_epoch":10,"scope":"local_protocol_fixture_synthetic_observer_statement","transfer_and_excerpt_removed":true,"unchanged_database_bytes_and_mtime":true,"wrong_role_exit":2}
+test review_successor_recovery_cli ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 3.20s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running tests/anchor.rs (/tmp/agentcottage-m2-handoff-review.B8GIEX/target/debug/deps/anchor-d8dd196b211ddd37)
+
+running 1 test
+M2_SUCCESSOR_REVIEW	{"alternate_first_record_exit":0,"alternate_second_record_exit":2,"before_and_after_recovery_database_sha256":"069f63c90cb3375e4d66cf06781b8fa5275f6e56ef76d6f57bd926ae93daa837","fixture_signers_sha256":"e6d55b823f5cdddb3e47ebaf5e182e00716789a5e97a7c0f369a13ecb4aaf1ca","historical_pair_sha256":"1709a1d27e1cf78c5a684355bce930d5be7df7781492cb32ba2d18c862d778eb","historical_recover_exit":0,"identical_pair_after_revocation":true,"missing_journal_exit":2,"new_release_after_revocation_exit":2,"no_stdout_on_refusal":true,"original_pair_sha256":"1709a1d27e1cf78c5a684355bce930d5be7df7781492cb32ba2d18c862d778eb","original_recover_exit":0,"private_fixture_keys_removed":true,"record_exit":0,"recover_before_record_exit":2,"remote_or_target_io":false,"revoked_epoch":10,"scope":"local_protocol_fixture_synthetic_observer_statement","transfer_and_excerpt_removed":true,"unchanged_database_bytes_and_mtime":true,"wrong_role_exit":2}
+test review_successor_recovery_cli ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 3.21s
+
+$ python3 -B <review>/install_probe.py docs/research/m2-rehearsal/tests/anchor.rs
+exit=0
+$ CARGO_TARGET_DIR=/tmp/agentcottage-m2-handoff-review.B8GIEX/release-target-a CARGO_BUILD_JOBS=2 RUSTFLAGS=--remap-path-prefix=/private/tmp/agentcottage-m2-handoff-review.B8GIEX/release-a=/source/agentcottage timeout 55 cargo test --release --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --test anchor review_successor_recovery_cli -- --exact --nocapture > /tmp/agentcottage-m2-handoff-review.B8GIEX/release-probe-result.log
+exit=0
+$ cmp <release-a> <untouched-release-b>
+exit=0
+   Compiling agentcottage-m2-rehearsal v0.1.0 (/private/tmp/agentcottage-m2-handoff-review.B8GIEX/release-a/docs/research/m2-rehearsal)
+    Finished `release` profile [optimized] target(s) in 1.17s
+     Running tests/anchor.rs (/tmp/agentcottage-m2-handoff-review.B8GIEX/release-target-a/release/deps/anchor-686f3457e4fc53e4)
+
+running 1 test
+M2_SUCCESSOR_REVIEW	{"alternate_first_record_exit":0,"alternate_second_record_exit":2,"before_and_after_recovery_database_sha256":"77d3d2456c946bdec92ca4898886cc5b3bb9c3d55ab291e9ca49db1604e4b663","fixture_signers_sha256":"ea38630adfb474aac907cf8828c3ff96e749cd7fffd830e044cde97bad504606","historical_pair_sha256":"39f32606f3cd6e1b4a24c1e33d72816ee301e8a78644433e4aa18c658029ce9b","historical_recover_exit":0,"identical_pair_after_revocation":true,"missing_journal_exit":2,"new_release_after_revocation_exit":2,"no_stdout_on_refusal":true,"original_pair_sha256":"39f32606f3cd6e1b4a24c1e33d72816ee301e8a78644433e4aa18c658029ce9b","original_recover_exit":0,"private_fixture_keys_removed":true,"record_exit":0,"recover_before_record_exit":2,"remote_or_target_io":false,"revoked_epoch":10,"scope":"local_protocol_fixture_synthetic_observer_statement","transfer_and_excerpt_removed":true,"unchanged_database_bytes_and_mtime":true,"wrong_role_exit":2}
+test review_successor_recovery_cli ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 3.33s
