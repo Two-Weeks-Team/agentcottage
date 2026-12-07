@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.46 · 2026-12-08
+Execution record v1.47 · 2026-12-08
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
@@ -243,6 +243,7 @@ executable freeze and independent custody remain due.
 | H3 estimator sensitivity | Retain missing and stopped assignments, reject envelope discrepancies, and check candidate method precision under stated assumptions. | Conditional bounded screen retained the denominator and left the deterministic design alternative unresolved at 60 triples. The provisional paired-t tail witness replayed. Actual pilot distributions and selected method remain open. [Bounded screen](development/h3-bounded-screen/README.md) |
 | H3 joint power development | Preserve six-way dependence, verify all assigned cells, and apply Monte Carlo limits to coverage and power. | The 49-size synthetic replay distinguished marginal from joint success and withheld a numerical floor on incomplete data. Actual pilot and simulator validation remain open. [Joint power audit](development/h3-joint-power/README.md) |
 | H3 simulated size selection | Validate the fixed 49-size Monte Carlo search with exact adjusted bounds and a frozen count for each cell. | The synthetic grid selected 13 after adjustment, where the pointwise screen selected 12. The corrected audit retains short and overrun cells and withholds both selections. The historical pointwise replay remains byte-identical. Pilot calibration, independent simulator validation and real enrollment remain open. [Original diagnostic and figure](development/h3-selection-screen/README.md) · [Fixed-horizon disposition](development/h3-selection-horizon/README.md) |
+| H3 rare-cost power qualification | Generate the full fixed-horizon mask grid from known synthetic matched-block distributions and independently verify the null and power limits. | All 147 cells and 1,470,000 trials were retained. Neither screen selected a size from 12–60. For the specific rare-event model pair, at 60 blocks a test controlling its null error at 5% can have at most 8.0% power. The pilot must establish plausible recovery-cost supports. Real H3 remains open. [Rare-cost witness and figure](development/h3-rare-tail-witness/README.md) |
 | H3 confirmation | Pre-outcome design anchor, all assigned real cases, six one-sided results, missingness bounds, authority and isolation logs. | Open. |
 
 Record each blocker with the exact command, exit code, reference and evidence withheld. A valid result can support, reject or leave a hypothesis inconclusive. A missing study leaves its gate open.

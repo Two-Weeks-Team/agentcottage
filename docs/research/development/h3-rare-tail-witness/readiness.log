@@ -1,0 +1,22 @@
+Read-only recheck · 2026-12-08 KST
+Research base 6e71ac4db68131c0d287991e8e0c5009efee95a9
+
+$ timeout 20 orca worktree ps --environment MacMiniHome --limit 100 --json
+exit=0
+The registered native-validation-pilot reports zero attached agents and two live terminals.
+
+$ timeout 20 orca agent list --environment MacMiniHome --json
+exit=0
+The complete paired-host list contains nine other agents. The project, workspace and pilot-identity filter returns zero.
+
+$ timeout 20 orca terminal list --environment MacMiniHome --worktree name:native-validation-pilot --limit 20 --json
+exit=0
+The complete list reports Terminal 1 and AgentCottage native read-only preflight. Terminal presence provides no enrolled executor, independent observer or successor identity.
+
+$ timeout 20 gh issue list --repo Two-Weeks-Team/agentcottage --state all --limit 100 --json number,title,state,labels
+exit=0
+Observed issue list: [].
+
+$ git ls-files docs/research | rg -i 'roster|consent|enrollment|episode.*(csv|json|tsv)|operator|rates|billing'
+exit=1
+Zero matching tracked data paths. The previously checked private registration and enrollment references have supplied no new approved H3 roster, evaluator, episodes, clock, billing source or time and cost envelope in this turn. No private participant data or live outcome was accessed.

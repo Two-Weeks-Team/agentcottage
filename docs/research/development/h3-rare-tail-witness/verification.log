@@ -1,0 +1,81 @@
+Clean runner archive 31b3fca21554bd8dd540571b473fccfb67c1b260
+
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+Python 3.12.4
+SciPy 1.17.0
+
+$ timeout 55 cargo build --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+exit=0
+
+$ timeout 55 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml rare_cost_power -- --nocapture --test-threads=1
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 28 filtered out; finished in 1.07s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 25 python3 -B docs/research/development/h3-rare-tail-witness/collect.py $H3_CLI $OUT/first-raw.log $OUT/first
+{"adjusted_first_size":null,"early":{"matched_blocks":12,"maximum_power_for_any_level_0_05_joint_test":0.05493447629657248,"null_probability_of_steady_record":0.9101752373148526,"simulated_cost_null_false_positives":9133},"fixed_replicates_per_cell":10000,"independent_scipy":"1.17.0","latest":{"matched_blocks":60,"maximum_power_for_any_level_0_05_joint_test":0.08004697525958775,"null_probability_of_steady_record":0.6246332211536147,"simulated_cost_null_false_positives":6147},"maximum_absolute_simulation_rate_difference":0.01034662526477817,"maximum_critical_error":0.0,"minimum_size_for_necessary_power_condition":369,"nominal_first_size":null,"scenarios":3,"scope":"synthetic_rare_cost_witness_only","sizes":49,"total_trials":1470000}
+exit=0
+
+$ timeout 55 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml rare_cost_power -- --nocapture --test-threads=1
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 28 filtered out; finished in 1.08s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 25 python3 -B docs/research/development/h3-rare-tail-witness/collect.py $H3_CLI $OUT/second-raw.log $OUT/second
+{"adjusted_first_size":null,"early":{"matched_blocks":12,"maximum_power_for_any_level_0_05_joint_test":0.05493447629657248,"null_probability_of_steady_record":0.9101752373148526,"simulated_cost_null_false_positives":9133},"fixed_replicates_per_cell":10000,"independent_scipy":"1.17.0","latest":{"matched_blocks":60,"maximum_power_for_any_level_0_05_joint_test":0.08004697525958775,"null_probability_of_steady_record":0.6246332211536147,"simulated_cost_null_false_positives":6147},"maximum_absolute_simulation_rate_difference":0.01034662526477817,"maximum_critical_error":0.0,"minimum_size_for_necessary_power_condition":369,"nominal_first_size":null,"scenarios":3,"scope":"synthetic_rare_cost_witness_only","sizes":49,"total_trials":1470000}
+exit=0
+
+$ diff -qr $OUT/first $OUT/second
+exit=0
+
+$ timeout 55 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+
+$ timeout 55 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml
+test result: ok. 80 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+exit=0
+
+$ timeout 55 cargo clippy --offline --locked --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 55 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+
+$ timeout 55 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.18s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.92s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 55 cargo clippy --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 55 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit=0
+
+$ timeout 55 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.09s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 55 cargo clippy --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings
+exit=0
+NumPy 2.4.2
+
+$ diff -qr $OUT/first $OUT/reference
+exit=0
+
+$ timeout 20 uv run --offline --no-project --python 3.12 --with matplotlib==3.10.8 python -B $STAGE/render.py $OUT/first/analytic-witness.json $OUT/image-replay
+exit=0
+
+$ cmp $STAGE/h3-rare-tail.png $OUT/image-replay/h3-rare-tail.png
+exit=0
+
+$ cmp $STAGE/figure-evidence.json $OUT/image-replay/figure-evidence.json
+exit=0
+
+A smoke collector exited 1 because Cargo prefixed the first marker with the test name. The final marker begins on its own line. The synthetic design, seed and drawing code are unchanged.
