@@ -1,0 +1,31 @@
+# AgentCottage hypothesis validation
+
+Execution record v1.0 · 2026-12-07
+
+The native Codex Goal is active in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference.
+
+`git fetch origin main` exited 0. Both the clean follow-on branch `ComBba/hypothesis-validation` and fetched `origin/main` pointed to kickoff PR #1 merge `1460755873575c1ef73734065f27cad6402078ad`. The kickoff branch, [protocol](PROTOCOL.md), original cases and oracle, [results](RESULTS.md), and [evidence checksums](evidence/SHA256SUMS) are preserved. R0’s locked Rust fixture may support the same fixture claim at the same digest. R1’s policies and revealed outcomes are development evidence.
+
+## Execution order
+
+1. Commit and remotely anchor [preregistration v2.0](PREREGISTRATION-V2.md) before holdout access, the native effect, or H3 assignment. Record the remote ref, tag object, push and server receipt timestamps, and exact files hashed. Record changes prospectively as numbered amendments with the evidence still withheld.
+2. Implement and locally verify the versioned Rust R2 candidate, modeled target and separate scorer under `docs/research/r2`. Add explicit development tests for unseen IDs, false closure, authorized advisory evidence, wrong selections through both arms, observer faults, and stale/conflicting authority. Retain failing probes and capture deterministic replay with locked dependencies. Push the exact PR head with an externally anchored executable and scorer manifest, then request independent sealed custody and review through the coordinator.
+3. The custodian runs the primary sealed H1/H2 evaluation with the frozen candidate and scorer. Retain the first outputs, including failures, then attest reveal and disclose the authorized evidence or sanitized digests. The candidate author does not run or see the primary inputs before that first score.
+4. Verify native route, actor identities, exact allowlisted documentation target, and observer readiness. Run the two-Mac pilot only with those prerequisites and the frozen target manifest, using the prescribed one-effect cap and recovery sequence. Independent read-back and the successor's receipt are distinct acceptance evidence.
+5. Verify H3 access to consented, already authorized episodes, qualified independent operators, workloads and measurement. Run only a separate feasibility cohort until the confirmatory method, simulated coverage and power, and numerical roster and enrollment floor are frozen externally. Run a bounded confirmatory cohort only after its gates pass.
+6. Maintain the verdict matrix at each frozen head. Record commands, exit codes, versions, denominators, raw or sanitized logs and digests, omissions and independent review links. Keep the native Goal active while a required study is open. Each milestone PR needs review and checks at its pinned head. Further merges require authorization.
+
+## Acceptance and verdict matrix
+
+| Stage | Evidence needed | Disposition |
+| --- | --- | --- |
+| Baseline | Exact kickoff merge and unchanged originals. R0 reuse scoped to the recorded archive and toolchain. | Base verified. Original fixture and R1 development results are linked above. |
+| Protocol freeze | Private remote timestamp receipt, immutable signed payload, digest and pinned version. | v2.0 drafted before outcome access. Remote receipt pending. |
+| Candidate and scorer | Frozen head, lockfile, binary/target digests, development output, test inventory, exit codes and independent review. | Open. |
+| H1 comparative fixture | First scored sealed manifest, paired contact ledger on granted actions, source exact matches, losses and integrity checks. | Open. |
+| H2 contract and comparative fixture | Same sealed cases, separately scored decisions, effect attribution and grants, concrete negative witnesses and independent review. | Open. |
+| Native M2 | Distinct Orca identities, typed intent/start/effect, target read-back, recovery and successor receipts, bounded one-effect run. | Open. |
+| H3 feasibility | Independently scored real episodes, complete assignments, variance and coverage/power analysis, approved time and access. | Open. |
+| H3 confirmation | Pre-outcome design anchor, all assigned real cases, six one-sided results, missingness bounds, authority and isolation logs. | Open. |
+
+Record each blocker with the exact command, exit code, reference and evidence withheld. A valid result can support, reject or leave a hypothesis inconclusive. A missing study leaves its gate open.
