@@ -1,7 +1,8 @@
 use agentcottage_h3_feasibility::{
-    MINIMUM_FEASIBILITY_BLOCKS, Observations, Plan, PowerSimulationDesign, PowerSimulationRuns,
-    allocation, audit_power_simulations, audit_size_selection, decode_seed, describe, hex_digest,
-    paired_contrast_inputs, screen_bounded_contrasts, validate_plan,
+    BlindAssessments, MINIMUM_FEASIBILITY_BLOCKS, Observations, Plan, PowerSimulationDesign,
+    PowerSimulationRuns, ReviewExport, allocation, audit_power_simulations, audit_size_selection,
+    decode_seed, describe, hex_digest, paired_contrast_inputs, prepare_blinded_evaluation,
+    reconcile_blinded_evaluation, screen_bounded_contrasts, validate_plan,
 };
 use serde_json::json;
 use std::{
@@ -45,6 +46,33 @@ fn execute(args: &[String]) -> Result<(), Box<dyn Error>> {
                 "assigned_cases": plan.blocks.iter().map(|block| block.cases.len() * 3).sum::<usize>(),
                 "minimum_matched_blocks": MINIMUM_FEASIBILITY_BLOCKS
             }));
+        }
+        [operation, plan_path, plan_sha, export_path, export_sha, seed_path, seed_sha, tail @ ..]
+            if matches!(operation.as_str(), "prepare-blinded-evaluation" | "reconcile-blinded-evaluation") =>
+        {
+            let plan = serde_json::from_slice::<Plan>(&pinned_file(plan_path, plan_sha)?)?;
+            let export = serde_json::from_slice::<ReviewExport>(&pinned_file(export_path, export_sha)?)?;
+            let seed = decode_seed(fs::read_to_string(seed_path)?.trim())?;
+            if hex_digest(&seed) != *seed_sha {
+                return Err("review seed differs from its supplied commitment".into());
+            }
+            match (operation.as_str(), tail) {
+                ("prepare-blinded-evaluation", []) => {
+                    io::stdout().lock().write_all(&prepare_blinded_evaluation(&plan, plan_sha, &export, &seed)?)?;
+                }
+                ("reconcile-blinded-evaluation", [results_path, results_sha]) => {
+                    let results = serde_json::from_slice::<BlindAssessments>(&pinned_file(results_path, results_sha)?)?;
+                    let report = reconcile_blinded_evaluation(&plan, plan_sha, &export, &seed, &results)?;
+                    println!("{}", json!({
+                        "schema": "agentcottage.h3.private-review-reconciliation.v1",
+                        "assignment_sha256": plan_sha,
+                        "export_sha256": export_sha,
+                        "assessment_sha256": results_sha,
+                        "report": report,
+                    }));
+                }
+                _ => return Err("invalid blinded evaluation arguments".into()),
+            }
         }
         [operation, design_path, design_sha, runs_path, runs_sha]
             if operation == "audit-simulation-power" || operation == "audit-size-selection" =>
@@ -113,7 +141,7 @@ fn execute(args: &[String]) -> Result<(), Box<dyn Error>> {
             serde_json::to_writer_pretty(&mut output, &value)?;
             writeln!(output)?;
         }
-        _ => return Err("usage: agentcottage-h3-feasibility allocate SEED_FILE RAW_SEED_SHA256 BLOCK OP1 OP2 OP3 | verify-plan PLAN PLAN_SHA256 | (describe | prepare-contrasts | screen-bounded-contrasts) PLAN PLAN_SHA256 OBSERVATIONS OBSERVATION_SHA256 | (audit-simulation-power | audit-size-selection) DESIGN DESIGN_SHA256 RUNS RUNS_SHA256".into()),
+        _ => return Err("usage: agentcottage-h3-feasibility allocate SEED_FILE RAW_SEED_SHA256 BLOCK OP1 OP2 OP3 | verify-plan PLAN PLAN_SHA256 | (describe | prepare-contrasts | screen-bounded-contrasts) PLAN PLAN_SHA256 OBSERVATIONS OBSERVATION_SHA256 | (audit-simulation-power | audit-size-selection) DESIGN DESIGN_SHA256 RUNS RUNS_SHA256 | prepare-blinded-evaluation PLAN PLAN_SHA256 EXPORT EXPORT_SHA256 SEED_FILE RAW_SEED_SHA256 | reconcile-blinded-evaluation PLAN PLAN_SHA256 EXPORT EXPORT_SHA256 SEED_FILE RAW_SEED_SHA256 ASSESSMENTS ASSESSMENTS_SHA256".into()),
     }
     Ok(())
 }

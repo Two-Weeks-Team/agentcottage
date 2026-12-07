@@ -31,6 +31,11 @@ Use schema `agentcottage.h3.feasibility-plan.v1`. IDs are stable pseudonyms. Str
 
 ## Private observation file
 
+The independent steward can use the [blinded evaluation exchange](development/h3-blinded-review/README.md)
+to prepare redacted artifacts, bind the evaluator's return to the exact
+queue and recover the original episode and slot privately. Enrollment,
+redaction, clock and proof authentication remain the steward's responsibility.
+
 Use schema `agentcottage.h3.feasibility-observations.v1` with `cohort_id`, `assignment_sha256`, `evidence_kind`, `unblinding_ref`, optional `isolation_ref` and `evaluator_agreement_ref`, and `episodes`. The analysis command admits `independently_observed` and refuses `development_fixture`. Complete blank references before treating isolation or evaluator agreement as recorded. The independent coordinator and enrolled operators cannot count as blinded evaluators.
 
 | Record | Exact fields |

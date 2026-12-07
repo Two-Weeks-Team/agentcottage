@@ -4,6 +4,98 @@ mod calibration_inputs;
 mod rare_cost_power;
 mod synthetic_staffing;
 
+#[test]
+fn blinded_review_keeps_assignment_metadata_private_and_binds_the_return() {
+    let plan = roster();
+    let plan_sha = hex_digest(b"pinned fixture assignment");
+    let mut input = ReviewExport {
+        schema: "agentcottage.h3.review-export.v1".into(),
+        assignment_sha256: plan_sha.clone(),
+        submissions: (0..2)
+            .map(|index| {
+                let artifact = format!("Redacted work output {index}");
+                ReviewSubmission {
+                    episode_id: plan.blocks[0].episodes[index].id.clone(),
+                    slot: "standard".into(),
+                    artifact_sha256: hex_digest(artifact.as_bytes()),
+                    artifact,
+                }
+            })
+            .collect(),
+    };
+    let review_seed = [57; 32];
+    assert!(prepare_blinded_evaluation(&plan, &plan_sha, &input, &SEED).is_err());
+    let queue = prepare_blinded_evaluation(&plan, &plan_sha, &input, &review_seed).unwrap();
+    input.submissions.reverse();
+    assert_eq!(
+        prepare_blinded_evaluation(&plan, &plan_sha, &input, &review_seed).unwrap(),
+        queue
+    );
+    let public: serde_json::Value = serde_json::from_slice(&queue).unwrap();
+    let items = public["cases"].as_array().unwrap();
+    assert_eq!(items.len(), 2);
+    let row = items[0].as_object().unwrap();
+    assert_eq!(
+        row.keys().map(String::as_str).collect::<Vec<_>>(),
+        ["artifact", "artifact_sha256", "expected", "review_id"]
+    );
+    let public_string = String::from_utf8(queue.clone()).unwrap();
+    for private in [
+        "operator",
+        "episode",
+        "history",
+        "cost",
+        "assignment",
+        "standard",
+    ] {
+        assert!(!public_string.contains(private), "{private}");
+    }
+
+    let mut results = BlindAssessments {
+        schema: "agentcottage.h3.blind-assessments.v1".into(),
+        queue_sha256: hex_digest(&queue),
+        evaluator_id: "fixture-independent-evaluator".into(),
+        assessments: vec![BlindAssessment {
+            review_id: row["review_id"].as_str().unwrap().into(),
+            artifact_sha256: row["artifact_sha256"].as_str().unwrap().into(),
+            outcome: Outcome::Acceptable,
+            proof_ref: "fixture-blind-evaluation".into(),
+        }],
+    };
+    let report =
+        reconcile_blinded_evaluation(&plan, &plan_sha, &input, &review_seed, &results).unwrap();
+    assert_eq!(report.assigned_cases, 36);
+    assert_eq!(report.pending_assessments, 1);
+    assert_eq!(report.cases.len(), 1);
+    let source = input
+        .submissions
+        .iter()
+        .find(|item| item.artifact_sha256 == results.assessments[0].artifact_sha256)
+        .unwrap();
+    assert_eq!(report.cases[0].episode_id, source.episode_id);
+    assert_eq!(report.cases[0].slot, "standard");
+
+    let rejected = |result: &BlindAssessments| {
+        reconcile_blinded_evaluation(&plan, &plan_sha, &input, &review_seed, result).is_err()
+    };
+    results.assessments.push(results.assessments[0].clone());
+    assert!(rejected(&results));
+    results.assessments.pop();
+    let artifact = results.assessments[0].artifact_sha256.clone();
+    results.assessments[0].artifact_sha256 = hex_digest(b"wrong output");
+    assert!(rejected(&results));
+    results.assessments[0].artifact_sha256 = artifact;
+    results.evaluator_id = plan.blocks[0].episodes[0].operator_id.clone();
+    assert!(rejected(&results));
+    results.evaluator_id = plan.coordinator_id.clone();
+    assert!(rejected(&results));
+    results.evaluator_id = "fixture-independent-evaluator".into();
+    results.queue_sha256 = hex_digest(b"different packet");
+    assert!(rejected(&results));
+    input.submissions[0].artifact.push('!');
+    assert!(prepare_blinded_evaluation(&plan, &plan_sha, &input, &review_seed).is_err());
+}
+
 const SEED: [u8; 32] = [42; 32];
 
 fn history() -> History {

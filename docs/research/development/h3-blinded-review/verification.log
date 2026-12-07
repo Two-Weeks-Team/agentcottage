@@ -1,0 +1,25 @@
+Private H3 evaluator handoff qualification · 2026-12-08 KST
+Base 5a2a4e7c2dd55adeadb7509e448021c6923f308b
+Rust/Cargo 1.95.0; Python 3.12.4.
+
+$ timeout 55 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --target-dir <scratch>/target blinded_review_keeps_assignment_metadata_private_and_binds_the_return
+Red exit=101; the blinded queue and reconciliation APIs were absent.
+$ timeout 55 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --target-dir <scratch>/target
+Exit 0; 31 H3 tests.
+$ timeout 40 cargo fmt --check --manifest-path docs/research/h3-feasibility/Cargo.toml
+Exit 0.
+$ timeout 55 cargo clippy --offline --locked --all-targets --manifest-path docs/research/h3-feasibility/Cargo.toml --target-dir <scratch>/target -- -D warnings
+Exit 0.
+$ timeout 45 cargo build --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --target-dir <scratch>/target
+Exit 0.
+$ timeout 40 python3 -B docs/research/development/h3-blinded-review/replay.py <binary> <first>
+Exit 0. Assigned 36, queued 2, joined 1, pending 1. Foreign queue exit 2 with empty stdout.
+The same command into a separate output and diff -qr exited 0.
+
+$ timeout 20 gh issue list --repo Two-Weeks-Team/agentcottage --state all --limit 100 --json number,state
+Exit 0; [].
+$ orca reference list --worktree current --json
+Exit 0; 64 registered URL references, all PR URLs.
+No approved enrollment or source measurement reference in those sources.
+The actual evaluator identity, privacy review, recruitment eligibility,
+study enrollment and measured episodes remain open.
