@@ -1,0 +1,181 @@
+test_baseline_keeps_observed_zero_and_missing_bounds_separate (__main__.MeasurementBindingTests.test_baseline_keeps_observed_zero_and_missing_bounds_separate) ... FAIL
+test_claimed_zero_without_capture (__main__.MeasurementBindingTests.test_claimed_zero_without_capture) ... FAIL
+test_dropped_recovery (__main__.MeasurementBindingTests.test_dropped_recovery) ... FAIL
+test_erased_cost_uncertainty (__main__.MeasurementBindingTests.test_erased_cost_uncertainty) ... FAIL
+test_observed_zero_with_unknown_remainder (__main__.MeasurementBindingTests.test_observed_zero_with_unknown_remainder) ... FAIL
+test_repinned_estimated_cost (__main__.MeasurementBindingTests.test_repinned_estimated_cost) ... FAIL
+test_repinned_operator_as_ledger (__main__.MeasurementBindingTests.test_repinned_operator_as_ledger) ... FAIL
+test_repinned_other_assignment (__main__.MeasurementBindingTests.test_repinned_other_assignment) ... FAIL
+test_repinned_partial_without_upper (__main__.MeasurementBindingTests.test_repinned_partial_without_upper) ... FAIL
+test_repinned_wrong_episode (__main__.MeasurementBindingTests.test_repinned_wrong_episode) ... FAIL
+test_repinned_wrong_recorder (__main__.MeasurementBindingTests.test_repinned_wrong_recorder) ... FAIL
+test_same_missing_endpoint (__main__.MeasurementBindingTests.test_same_missing_endpoint) ... FAIL
+test_substituted_duration (__main__.MeasurementBindingTests.test_substituted_duration) ... FAIL
+test_unassigned_endpoint (__main__.MeasurementBindingTests.test_unassigned_endpoint) ... FAIL
+test_unassigned_episode (__main__.MeasurementBindingTests.test_unassigned_episode) ... FAIL
+test_withheld_zero_receipt (__main__.MeasurementBindingTests.test_withheld_zero_receipt) ... FAIL
+test_wrong_assignment_pin (__main__.MeasurementBindingTests.test_wrong_assignment_pin) ... FAIL
+test_wrong_capture_pin (__main__.MeasurementBindingTests.test_wrong_capture_pin) ... FAIL
+
+======================================================================
+FAIL: test_baseline_keeps_observed_zero_and_missing_bounds_separate (__main__.MeasurementBindingTests.test_baseline_keeps_observed_zero_and_missing_bounds_separate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 14, in test_baseline_keeps_observed_zero_and_missing_bounds_separate
+    self.assertEqual(audit(bundle, pins), BASELINE)
+AssertionError: {} != {'scope': 'synthetic_h3_measurement_bindin[404 chars]0]}}}
+Diff is 698 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_claimed_zero_without_capture (__main__.MeasurementBindingTests.test_claimed_zero_without_capture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 26, in test
+    self.assertEqual(audit(bundle, pins), target, group)
+AssertionError: {} != {'scope': 'synthetic_h3_measurement_bindin[418 chars]e]}}}
+Diff is 712 characters long. Set self.maxDiff to None to see it. : missing_data
+
+======================================================================
+FAIL: test_dropped_recovery (__main__.MeasurementBindingTests.test_dropped_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 26, in test
+    self.assertEqual(audit(bundle, pins), target, group)
+AssertionError: {} != {'scope': 'synthetic_h3_measurement_bindin[415 chars]0]}}}
+Diff is 709 characters long. Set self.maxDiff to None to see it. : adverse
+
+======================================================================
+FAIL: test_erased_cost_uncertainty (__main__.MeasurementBindingTests.test_erased_cost_uncertainty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 26, in test
+    self.assertEqual(audit(bundle, pins), target, group)
+AssertionError: {} != {'scope': 'synthetic_h3_measurement_bindin[419 chars]0]}}}
+Diff is 713 characters long. Set self.maxDiff to None to see it. : adverse
+
+======================================================================
+FAIL: test_observed_zero_with_unknown_remainder (__main__.MeasurementBindingTests.test_observed_zero_with_unknown_remainder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 26, in test
+    self.assertEqual(audit(bundle, pins), target, group)
+AssertionError: {} != {'scope': 'synthetic_h3_measurement_bindin[407 chars]0]}}}
+Diff is 701 characters long. Set self.maxDiff to None to see it. : neutral
+
+======================================================================
+FAIL: test_repinned_estimated_cost (__main__.MeasurementBindingTests.test_repinned_estimated_cost)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 26, in test
+    self.assertEqual(audit(bundle, pins), target, group)
+AssertionError: {} != {'scope': 'synthetic_h3_measurement_bindin[422 chars]0]}}}
+Diff is 716 characters long. Set self.maxDiff to None to see it. : adverse
+
+======================================================================
+FAIL: test_repinned_operator_as_ledger (__main__.MeasurementBindingTests.test_repinned_operator_as_ledger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 34, in test
+    with self.assertRaisesRegex(AuditError, f"^{expected}$"):
+AssertionError: AuditError not raised
+
+======================================================================
+FAIL: test_repinned_other_assignment (__main__.MeasurementBindingTests.test_repinned_other_assignment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 34, in test
+    with self.assertRaisesRegex(AuditError, f"^{expected}$"):
+AssertionError: AuditError not raised
+
+======================================================================
+FAIL: test_repinned_partial_without_upper (__main__.MeasurementBindingTests.test_repinned_partial_without_upper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 26, in test
+    self.assertEqual(audit(bundle, pins), target, group)
+AssertionError: {} != {'scope': 'synthetic_h3_measurement_bindin[427 chars]0]}}}
+Diff is 721 characters long. Set self.maxDiff to None to see it. : missing_data
+
+======================================================================
+FAIL: test_repinned_wrong_episode (__main__.MeasurementBindingTests.test_repinned_wrong_episode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 26, in test
+    self.assertEqual(audit(bundle, pins), target, group)
+AssertionError: {} != {'scope': 'synthetic_h3_measurement_bindin[420 chars]0]}}}
+Diff is 714 characters long. Set self.maxDiff to None to see it. : safety
+
+======================================================================
+FAIL: test_repinned_wrong_recorder (__main__.MeasurementBindingTests.test_repinned_wrong_recorder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 26, in test
+    self.assertEqual(audit(bundle, pins), target, group)
+AssertionError: {} != {'scope': 'synthetic_h3_measurement_bindin[413 chars]0]}}}
+Diff is 707 characters long. Set self.maxDiff to None to see it. : safety
+
+======================================================================
+FAIL: test_same_missing_endpoint (__main__.MeasurementBindingTests.test_same_missing_endpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 26, in test
+    self.assertEqual(audit(bundle, pins), target, group)
+AssertionError: {} != {'scope': 'synthetic_h3_measurement_bindin[408 chars]0]}}}
+Diff is 702 characters long. Set self.maxDiff to None to see it. : missing_data
+
+======================================================================
+FAIL: test_substituted_duration (__main__.MeasurementBindingTests.test_substituted_duration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 26, in test
+    self.assertEqual(audit(bundle, pins), target, group)
+AssertionError: {} != {'scope': 'synthetic_h3_measurement_bindin[413 chars]0]}}}
+Diff is 707 characters long. Set self.maxDiff to None to see it. : adverse
+
+======================================================================
+FAIL: test_unassigned_endpoint (__main__.MeasurementBindingTests.test_unassigned_endpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 34, in test
+    with self.assertRaisesRegex(AuditError, f"^{expected}$"):
+AssertionError: AuditError not raised
+
+======================================================================
+FAIL: test_unassigned_episode (__main__.MeasurementBindingTests.test_unassigned_episode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 34, in test
+    with self.assertRaisesRegex(AuditError, f"^{expected}$"):
+AssertionError: AuditError not raised
+
+======================================================================
+FAIL: test_withheld_zero_receipt (__main__.MeasurementBindingTests.test_withheld_zero_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 26, in test
+    self.assertEqual(audit(bundle, pins), target, group)
+AssertionError: {} != {'scope': 'synthetic_h3_measurement_bindin[427 chars]0]}}}
+Diff is 721 characters long. Set self.maxDiff to None to see it. : missing_data
+
+======================================================================
+FAIL: test_wrong_assignment_pin (__main__.MeasurementBindingTests.test_wrong_assignment_pin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 34, in test
+    with self.assertRaisesRegex(AuditError, f"^{expected}$"):
+AssertionError: AuditError not raised
+
+======================================================================
+FAIL: test_wrong_capture_pin (__main__.MeasurementBindingTests.test_wrong_capture_pin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/test_audit.py", line 34, in test
+    with self.assertRaisesRegex(AuditError, f"^{expected}$"):
+AssertionError: AuditError not raised
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.009s
+
+FAILED (failures=18)
+
+exit=1
