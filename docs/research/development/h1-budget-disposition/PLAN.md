@@ -1,0 +1,9 @@
+# H1 budget disposition under incomplete capture
+
+This development oracle exercises the fixed workload and unchanged 30% threshold in the [registered comparison design](../../INDEPENDENT-COMPARISON-DRAFT.md). It does not read a sealed case, infer a source, qualify a comparator or report an overall H1 verdict. It treats supplied coverage flags and counts as fixed fixture assumptions.
+
+Only a validated, closed record of exactly 26 broadcast contacts supplies the comparison denominator. Its ceiling for candidate contacts is 18. Preserve the independently confirmed candidate charge count as a lower bound. When independent evidence also bounds pending contacts, report the finite upper bound. An unbounded pending portion leaves the upper bound unknown. A closed candidate record supplies an exact bound.
+
+Report the mathematical relation of the interval to the cap separately from the cost disposition. A lower bound of 19 or higher rejects the budget even when more candidate contacts may be missing. A closed candidate record at or below 18 supports the budget for that profile. An incomplete candidate record stays inconclusive even when its asserted upper bound is inside the cap. Without the verified fixed baseline, report a missing comparator basis and keep the candidate charge evidence. A stopped 24-contact broadcast must not be substituted for the validated denominator.
+
+The fixed inputs and literal oracle distinguish known budget failure, fully observed cost acceptance, a straddling interval, arithmetic headroom with incomplete provenance, missing or short comparator coverage, zero counted candidate contacts and no finite upper bound. The tests require empty stdout on structurally invalid inputs. In real work every confirmed cost and independent upper bound needs its own provenance, including attributable preparation. Source accuracy, authorization, paired effects and external independence keep their separate admission gates.

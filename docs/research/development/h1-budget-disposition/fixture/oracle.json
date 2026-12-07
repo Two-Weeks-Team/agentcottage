@@ -1,0 +1,71 @@
+{
+  "cap": 18,
+  "case_expectations": {
+    "at_the_cap": [
+      18,
+      18,
+      "at_or_below_cap",
+      "supported"
+    ],
+    "bounded_but_incomplete_below_cap": [
+      16,
+      18,
+      "at_or_below_cap",
+      "inconclusive"
+    ],
+    "incomplete_provenance_at_cap": [
+      18,
+      18,
+      "at_or_below_cap",
+      "inconclusive"
+    ],
+    "known_failure_with_missing_contacts": [
+      19,
+      null,
+      "above_cap",
+      "rejected"
+    ],
+    "missing_broadcast": [
+      20,
+      null,
+      "fixed_baseline_unverified",
+      "inconclusive"
+    ],
+    "one_over_cap": [
+      19,
+      19,
+      "above_cap",
+      "rejected"
+    ],
+    "potentially_over_cap": [
+      18,
+      19,
+      "straddles_cap",
+      "inconclusive"
+    ],
+    "stopped_broadcast": [
+      19,
+      19,
+      "fixed_baseline_unverified",
+      "inconclusive"
+    ],
+    "unbounded_candidate": [
+      16,
+      null,
+      "upper_unknown",
+      "inconclusive"
+    ],
+    "wrong_closed_baseline": [
+      16,
+      16,
+      "fixed_baseline_unverified",
+      "inconclusive"
+    ],
+    "zero_count": [
+      0,
+      0,
+      "at_or_below_cap",
+      "supported"
+    ]
+  }
+}

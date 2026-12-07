@@ -1,0 +1,137 @@
+{
+  "cases": [
+    {
+      "broadcast": {
+        "confirmed": 26,
+        "coverage": "closed"
+      },
+      "candidate": {
+        "confirmed": 18,
+        "coverage": "closed",
+        "maximum_additional": 0
+      },
+      "id": "at_the_cap"
+    },
+    {
+      "broadcast": {
+        "confirmed": 26,
+        "coverage": "closed"
+      },
+      "candidate": {
+        "confirmed": 19,
+        "coverage": "closed",
+        "maximum_additional": 0
+      },
+      "id": "one_over_cap"
+    },
+    {
+      "broadcast": {
+        "confirmed": 26,
+        "coverage": "closed"
+      },
+      "candidate": {
+        "confirmed": 19,
+        "coverage": "partial",
+        "maximum_additional": null
+      },
+      "id": "known_failure_with_missing_contacts"
+    },
+    {
+      "broadcast": {
+        "confirmed": 26,
+        "coverage": "closed"
+      },
+      "candidate": {
+        "confirmed": 16,
+        "coverage": "partial",
+        "maximum_additional": 2
+      },
+      "id": "bounded_but_incomplete_below_cap"
+    },
+    {
+      "broadcast": {
+        "confirmed": 26,
+        "coverage": "closed"
+      },
+      "candidate": {
+        "confirmed": 18,
+        "coverage": "partial",
+        "maximum_additional": 1
+      },
+      "id": "potentially_over_cap"
+    },
+    {
+      "broadcast": {
+        "confirmed": 26,
+        "coverage": "closed"
+      },
+      "candidate": {
+        "confirmed": 18,
+        "coverage": "partial",
+        "maximum_additional": 0
+      },
+      "id": "incomplete_provenance_at_cap"
+    },
+    {
+      "broadcast": {
+        "confirmed": 26,
+        "coverage": "closed"
+      },
+      "candidate": {
+        "confirmed": 16,
+        "coverage": "partial",
+        "maximum_additional": null
+      },
+      "id": "unbounded_candidate"
+    },
+    {
+      "broadcast": {
+        "confirmed": 24,
+        "coverage": "partial"
+      },
+      "candidate": {
+        "confirmed": 19,
+        "coverage": "closed",
+        "maximum_additional": 0
+      },
+      "id": "stopped_broadcast"
+    },
+    {
+      "broadcast": {
+        "confirmed": null,
+        "coverage": "unavailable"
+      },
+      "candidate": {
+        "confirmed": 20,
+        "coverage": "partial",
+        "maximum_additional": null
+      },
+      "id": "missing_broadcast"
+    },
+    {
+      "broadcast": {
+        "confirmed": 24,
+        "coverage": "closed"
+      },
+      "candidate": {
+        "confirmed": 16,
+        "coverage": "closed",
+        "maximum_additional": 0
+      },
+      "id": "wrong_closed_baseline"
+    },
+    {
+      "broadcast": {
+        "confirmed": 26,
+        "coverage": "closed"
+      },
+      "candidate": {
+        "confirmed": 0,
+        "coverage": "closed",
+        "maximum_additional": 0
+      },
+      "id": "zero_count"
+    }
+  ],
+  "schema": "agentcottage.h1-budget-disposition-fixture.v1"
+}
