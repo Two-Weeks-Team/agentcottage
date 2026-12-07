@@ -1,0 +1,12 @@
+{
+  "scope": "synthetic_development_cost_fixture",
+  "claim_ids": ["H1-DEV-REUSE-WINDOW-COST", "H1-DEV-REUSE-RETAINED-FAILURES"],
+  "head": "1ede4cc22591a62e0337c3a61f27464bd376caf8",
+  "frozen_head": "b40b081d2c0c58f2f6ddb713195f413cdb8ba220",
+  "captured_on": "2026-12-07",
+  "source": {"path": "first.json.gz", "gzip_sha256": "67dd893b8a0a197318b01dc9f8f068b7960eb066d0a1b4eb1eab3f66e7f1c8bd", "json_sha256": "2ca0ce3f39fd4c8e39dcb5dbbf76633bf4ddd67186432fa5be51305377ff6706"},
+  "profile": {"path": "profile.json", "sha256": "01b34938b47026baa8946f0e5b7f273180046b9bb9bb45211af1dcf1de346f87"},
+  "image": {"path": "AgentCottage-H1-Attestation-Reuse.png", "sha256": "1357de94fdb3940bdbacac347f80ea4e7975314967df442c582b3c370a7b02c2"},
+  "renderer": {"path": "../render.py", "sha256": "23e459e7e92bab27899634ecf6bc8395ba7aed5970bf8f5b0eaed75896bf53b9", "command_from_study_dir": "python3 -B render.py FIRST_JSON OUTPUT_DIR", "python": "3.12.4", "matplotlib": "3.10.8"},
+  "verification": {"source_replay_byte_identical": true, "profile_replay_byte_identical": true, "image_replay_byte_identical": true, "display_checked": true, "sanitization": "Deterministic synthetic inputs throughout"}
+}

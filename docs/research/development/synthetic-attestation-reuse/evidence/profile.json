@@ -1,0 +1,332 @@
+{
+  "acquisition_timeout": [
+    {
+      "broadcast_contacts": 26,
+      "budget": "fail",
+      "candidate_contacts": 30,
+      "qualified_uses": 0,
+      "reason": "no-proof",
+      "tick": 10
+    }
+  ],
+  "altered_status": [
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 16,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 10
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "fail",
+      "candidate_contacts": 27,
+      "qualified_uses": 0,
+      "reason": "status",
+      "tick": 11
+    }
+  ],
+  "always_acquire": [
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 16,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 10
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 16,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 11
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 16,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 12
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 16,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 13
+    }
+  ],
+  "charged_extra_relay": [
+    {
+      "broadcast_contacts": 26,
+      "budget": "fail",
+      "candidate_contacts": 19,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 10
+    }
+  ],
+  "duplicate_role": [
+    {
+      "broadcast_contacts": 26,
+      "budget": "fail",
+      "candidate_contacts": 30,
+      "qualified_uses": 0,
+      "reason": "quorum",
+      "tick": 10
+    }
+  ],
+  "epoch_advanced": [
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 16,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 10
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "fail",
+      "candidate_contacts": 27,
+      "qualified_uses": 0,
+      "reason": "context",
+      "tick": 11
+    }
+  ],
+  "expiry": [
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 16,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 10
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 13,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 11
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 13,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 12
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "fail",
+      "candidate_contacts": 27,
+      "qualified_uses": 0,
+      "reason": "lease",
+      "tick": 13
+    }
+  ],
+  "fully_unavailable": [
+    {
+      "broadcast_contacts": 26,
+      "budget": "fail",
+      "candidate_contacts": 26,
+      "qualified_uses": 0,
+      "reason": "no-proof",
+      "tick": 10
+    }
+  ],
+  "grant_denied_after_acquisition": [
+    {
+      "broadcast_contacts": 26,
+      "budget": null,
+      "candidate_contacts": 16,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 10
+    },
+    {
+      "broadcast_contacts": 23,
+      "budget": null,
+      "candidate_contacts": 13,
+      "qualified_uses": 3,
+      "reason": "qualified",
+      "tick": 11
+    }
+  ],
+  "late_governing_revision": [
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 16,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 10
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "fail",
+      "candidate_contacts": 27,
+      "qualified_uses": 0,
+      "reason": "context",
+      "tick": 11
+    }
+  ],
+  "proof_revoked": [
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 16,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 10
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "fail",
+      "candidate_contacts": 27,
+      "qualified_uses": 0,
+      "reason": "revoked",
+      "tick": 11
+    }
+  ],
+  "renewal": [
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 16,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 10
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 13,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 11
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 13,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 12
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 16,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 13
+    }
+  ],
+  "replayed_status": [
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 16,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 10
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "fail",
+      "candidate_contacts": 27,
+      "qualified_uses": 0,
+      "reason": "status",
+      "tick": 11
+    }
+  ],
+  "signed_dissent": [
+    {
+      "broadcast_contacts": 26,
+      "budget": "fail",
+      "candidate_contacts": 31,
+      "qualified_uses": 0,
+      "reason": "disagreement",
+      "tick": 10
+    }
+  ],
+  "stable_reuse": [
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 16,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 10
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 13,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 11
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 13,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 12
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 13,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 13
+    }
+  ],
+  "status_timeout": [
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 16,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 10
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "fail",
+      "candidate_contacts": 27,
+      "qualified_uses": 0,
+      "reason": "status",
+      "tick": 11
+    }
+  ],
+  "witness_revoked": [
+    {
+      "broadcast_contacts": 26,
+      "budget": "pass",
+      "candidate_contacts": 16,
+      "qualified_uses": 4,
+      "reason": "qualified",
+      "tick": 10
+    },
+    {
+      "broadcast_contacts": 26,
+      "budget": "fail",
+      "candidate_contacts": 27,
+      "qualified_uses": 0,
+      "reason": "quorum",
+      "tick": 11
+    }
+  ]
+}

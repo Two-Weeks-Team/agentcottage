@@ -1,0 +1,19 @@
+Python 3.12.4
+cryptography 48.0.0
+$ shasum -a 256 -c SHA256SUMS
+PLAN.md: OK
+contract.json: OK
+inputs.json: OK
+oracle.json: OK
+$ timeout 60 python3 -B -m unittest -v
+test_all_contacts_have_unique_ledger_ids_and_failed_calls_count (test_reuse.ReuseContract.test_all_contacts_have_unique_ledger_ids_and_failed_calls_count) ... ok
+test_amortized_usage_cannot_overwrite_per_window_failures (test_reuse.ReuseContract.test_amortized_usage_cannot_overwrite_per_window_failures) ... ok
+test_both_arms_keep_exact_source_in_every_window (test_reuse.ReuseContract.test_both_arms_keep_exact_source_in_every_window) ... ok
+test_current_signed_binding_disagreement_even_when_two_match (test_reuse.ReuseContract.test_current_signed_binding_disagreement_even_when_two_match) ... ok
+test_fixed_cost_and_qualification_oracle (test_reuse.ReuseContract.test_fixed_cost_and_qualification_oracle) ... ok
+test_grant_denial_produces_no_dispatch_start_or_effect (test_reuse.ReuseContract.test_grant_denial_produces_no_dispatch_start_or_effect) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.052s
+
+OK
