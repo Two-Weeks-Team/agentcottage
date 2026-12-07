@@ -2,6 +2,7 @@ use crate::{model::*, run, score};
 
 mod ledger_accounting;
 mod resilient_inquiry;
+mod signed_coverage;
 mod synthetic_bounds;
 
 fn case(id: &str, stratum: Stratum) -> Case {

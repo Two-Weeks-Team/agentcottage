@@ -3,6 +3,7 @@ mod model;
 mod resilient;
 mod run;
 mod score;
+mod signed;
 
 use model::{Case, CaseRun, Label, Manifest, SCHEMA};
 use serde::{Serialize, de::DeserializeOwned};
