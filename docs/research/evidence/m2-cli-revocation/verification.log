@@ -1,0 +1,79 @@
+M2 origin CLI contract, 2026-12-08 KST
+Baseline f5e74db6b3038fa35f385e110372c04b4fc3953e
+Scope synthetic inputs, ephemeral role keys, disposable origin journal
+Tool limit 60 seconds per command
+Exact staged tree b7ec5948356b68c0a2eb0ca4dc2d524bd74e4d84
+$ rustc --version
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+exit=0
+$ cargo --version
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+exit=0
+$ timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+$ timeout 60 cargo test --manifest-path docs/research/m2-rehearsal/Cargo.toml --offline --locked
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.23s
+     Running unittests src/lib.rs (docs/research/m2-rehearsal/target/debug/deps/agentcottage_m2_rehearsal-55b63ce46dc7d905)
+
+running 16 tests
+test tests::anchored_start_denies_offline_and_revoked_authority_without_writing ... ok
+test tests::modified_precondition_is_never_overwritten ... ok
+test tests::offline_and_post_revocation_requests_cannot_produce_a_start ... ok
+test tests::anchored_reservation_requires_the_same_digest_and_cannot_use_fixture_starts ... ok
+test tests::competing_connections_consume_only_one_anchored_start ... ok
+test tests::crash_after_write_leaves_invocation_uncertain_and_replay_cannot_write ... ok
+test tests::changed_intent_or_wrong_actor_does_not_settle_the_held_target ... ok
+test tests::anchored_start_persists_across_reconnection_and_the_receiver_writes_once ... ok
+test tests::lost_ack_restart_and_independent_reconciliation_do_not_reapply ... ok
+test tests::old_wire_start_is_historical_and_cannot_begin_an_effect ... ok
+test tests::post_revocation_attribution_is_distinct_from_single_use_denial ... ok
+test tests::wire_start_round_trips_with_one_effect_and_rejects_tampering_and_other_journals ... ok
+test tests::revoked_wire_reservation_cannot_issue_a_start ... ok
+test tests::wire_origin_settles_only_the_independent_readback_of_its_own_start ... ok
+test tests::anchored_lease_is_rechecked_both_at_start_and_at_effect ... ok
+test tests::origin_recovers_the_exact_committed_start_after_losing_the_issue_output ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.11s
+
+     Running unittests src/bin/m2-verify-anchor.rs (docs/research/m2-rehearsal/target/debug/deps/m2_verify_anchor-d2dd539cf956c6d1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/m2-wire.rs (docs/research/m2-rehearsal/target/debug/deps/m2_wire-789fe8450b613f68)
+
+running 1 test
+test tests::checkout_status_accepts_only_the_expected_unstaged_readme_change ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/anchor.rs (docs/research/m2-rehearsal/target/debug/deps/anchor-d8dd196b211ddd37)
+
+running 2 tests
+test origin_cli_persists_one_start_and_emits_a_verifiable_refusal_on_stderr ... ok
+test verifies_pinned_role_signatures_and_rejects_unauthorized_anchors ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.92s
+
+   Doc-tests agentcottage_m2_rehearsal
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit=0
+$ timeout 60 cargo clippy --manifest-path docs/research/m2-rehearsal/Cargo.toml --offline --locked --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.50s
+exit=0
+
+Negative control from a separate archive of the same tree
+
+Changed only the revoked-start envelope channel from stderr to stdout.
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --test anchor origin_cli_persists_one_start_and_emits_a_verifiable_refusal_on_stderr
+test origin_cli_persists_one_start_and_emits_a_verifiable_refusal_on_stderr ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.98s
+exit=101
+Failed at the empty-stdout assertion. The process still exited 2 and emitted its envelope on stdout. The synthetic payload and signature are omitted.
+The mutation was confined to the scratch archive. The enrolled target was outside the experiment.
