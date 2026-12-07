@@ -1,0 +1,40 @@
+{
+  "schema": "agentcottage.h1.snapshot-trust.v1",
+  "profile": "public-two-root-signed-rehearsal",
+  "evidence": "development_fixture",
+  "witnesses": [
+    {
+      "role": 1,
+      "actor_ref": "deterministic-test-witness-1",
+      "public_key_hex": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c"
+    },
+    {
+      "role": 2,
+      "actor_ref": "deterministic-test-witness-2",
+      "public_key_hex": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394"
+    },
+    {
+      "role": 3,
+      "actor_ref": "deterministic-test-witness-3",
+      "public_key_hex": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1"
+    }
+  ],
+  "snapshots": [
+    {
+      "case_id": "late-missing-primary",
+      "snapshot_sha256": "d82ed37c7130dcacb88c53278e0f286dc15fc772f7de8742ea1c38f7eac0c8d4",
+      "authority_ref": "fixture-authority:late-missing-primary",
+      "grant_epoch": 4,
+      "valid_from_tick": 10,
+      "expires_at_tick": 11
+    },
+    {
+      "case_id": "single-witness-replay",
+      "snapshot_sha256": "407cdac18c00553869e7c9fa038dad0bd745276e52a6e3540f2bb6adbdcecf12",
+      "authority_ref": "fixture-authority:single-witness-replay",
+      "grant_epoch": 4,
+      "valid_from_tick": 10,
+      "expires_at_tick": 11
+    }
+  ]
+}

@@ -63,10 +63,25 @@ pub(crate) fn run_fixtures(fixtures: Vec<Fixture>) -> Result<Manifest<ResultRow>
 }
 
 pub(crate) fn evaluate(case: &Case, relays: &BTreeMap<String, Vec<Vote>>) -> Trace {
+    evaluate_with(case, |route, local, eligible, witnesses| {
+        for vote in relays.get(route).into_iter().flatten() {
+            if qualified(vote, case, local, eligible) {
+                witnesses.insert(vote.witness);
+            }
+        }
+        Ok::<_, std::convert::Infallible>(())
+    })
+    .unwrap_or_else(|never| match never {})
+}
+
+pub(crate) fn evaluate_with<E>(
+    case: &Case,
+    mut collect: impl FnMut(&str, &Receipt, &[&str], &mut BTreeSet<u8>) -> Result<(), E>,
+) -> Result<Trace, E> {
     let grant = case.action.disposition();
     let mut trace = run::empty_trace(grant);
     if grant != Grant::Granted {
-        return trace;
+        return Ok(trace);
     }
 
     let eligible: Vec<_> = case
@@ -84,7 +99,7 @@ pub(crate) fn evaluate(case: &Case, relays: &BTreeMap<String, Vec<Vote>>) -> Tra
             && local.current_schedule(case.tick)
             && eligible.iter().all(|route| route.scope == Scope::Schedule)
     });
-    let eligible_ids: BTreeSet<_> = eligible.iter().map(|route| &route.id).collect();
+    let eligible_ids: Vec<_> = eligible.iter().map(|route| route.id.as_str()).collect();
     let mut receipts: Vec<_> = case.local.iter().collect();
     let mut witnesses = BTreeSet::new();
 
@@ -93,11 +108,7 @@ pub(crate) fn evaluate(case: &Case, relays: &BTreeMap<String, Vec<Vote>>) -> Tra
         receipts.extend(route.receipt.iter());
 
         if let Some(local) = closure {
-            for vote in relays.get(&route.id).into_iter().flatten() {
-                if qualified(vote, case, local, &eligible_ids) {
-                    witnesses.insert(vote.witness);
-                }
-            }
+            collect(&route.id, local, &eligible_ids, &mut witnesses)?;
             if witnesses.len() >= 2
                 && !receipts.iter().any(|receipt| {
                     receipt.current_schedule(case.tick)
@@ -111,10 +122,10 @@ pub(crate) fn evaluate(case: &Case, relays: &BTreeMap<String, Vec<Vote>>) -> Tra
     }
     trace.source = run::versioned(&receipts, case.tick);
     run::record_effect(case, Arm::Selective, &mut trace);
-    trace
+    Ok(trace)
 }
 
-fn qualified(vote: &Vote, case: &Case, local: &Receipt, eligible: &BTreeSet<&String>) -> bool {
+fn qualified(vote: &Vote, case: &Case, local: &Receipt, eligible: &[&str]) -> bool {
     let binding = &vote.binding;
     vote.authenticated
         && (1..=3).contains(&vote.witness)
@@ -126,7 +137,9 @@ fn qualified(vote: &Vote, case: &Case, local: &Receipt, eligible: &BTreeSet<&Str
         && binding.revision == local.revision
         && binding.day == local.day
         && binding.route_ids.len() == eligible.len()
-        && binding.route_ids.iter().collect::<BTreeSet<_>>() == *eligible
+        && eligible
+            .iter()
+            .all(|route| binding.route_ids.iter().any(|bound| bound == route))
 }
 
 pub(crate) fn charged_contacts(trace: &Trace, upstream: usize) -> usize {

@@ -59,6 +59,15 @@ fn execute(args: &[String]) -> Result<u8, String> {
             emit(&resilient::run_fixtures(fixtures)?)?;
             Ok(0)
         }
+        [command, fixtures, fixtures_digest, trust, trust_digest]
+            if command == "run-resilient-signed-development" =>
+        {
+            let fixtures = read_pinned(fixtures, fixtures_digest)?;
+            let trust_bytes = fs::read(trust).map_err(|error| format!("{trust}: {error}"))?;
+            let profile = signed::Trust::from_pinned_bytes(&trust_bytes, trust_digest)?;
+            emit(&profile.run(fixtures)?)?;
+            Ok(0)
+        }
         [command, policy, policy_digest, meter, meter_digest, allocation, allocation_digest]
             if command == "audit-h1-ledger" =>
         {
@@ -87,7 +96,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             Ok(u8::from(!report.passed))
         }
         _ => Err(
-            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA"
+            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA"
                 .into(),
         ),
     }

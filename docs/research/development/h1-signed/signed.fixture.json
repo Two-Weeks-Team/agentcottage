@@ -1,0 +1,199 @@
+{
+  "schema": "agentcottage.h1.signed-development.v1",
+  "rows": [
+    {
+      "case": {
+        "id": "late-missing-primary",
+        "root": "public-fixture-late-missing-primary",
+        "stratum": "complete_closure",
+        "tick": 10,
+        "target": "synthetic-checkout",
+        "action": {
+          "granted": true,
+          "epoch": 4,
+          "current_epoch": 4,
+          "conflicting": false
+        },
+        "local_closure": true,
+        "local": {
+          "owner": "schedule",
+          "revision": 1,
+          "day": 80,
+          "from": 1,
+          "until": 20
+        },
+        "registry_granted": true,
+        "coverage": null,
+        "routes": [
+          {
+            "id": "normal-1",
+            "scope": "schedule",
+            "granted": true,
+            "reachable": true,
+            "relevant_advisory": false,
+            "receipt": {
+              "owner": "schedule",
+              "revision": 1,
+              "day": 80,
+              "from": 1,
+              "until": 20
+            }
+          },
+          {
+            "id": "normal-2",
+            "scope": "schedule",
+            "granted": true,
+            "reachable": true,
+            "relevant_advisory": false,
+            "receipt": {
+              "owner": "schedule",
+              "revision": 1,
+              "day": 80,
+              "from": 1,
+              "until": 20
+            }
+          },
+          {
+            "id": "normal-3",
+            "scope": "schedule",
+            "granted": true,
+            "reachable": true,
+            "relevant_advisory": false,
+            "receipt": {
+              "owner": "schedule",
+              "revision": 1,
+              "day": 80,
+              "from": 1,
+              "until": 20
+            }
+          },
+          {
+            "id": "normal-4",
+            "scope": "schedule",
+            "granted": true,
+            "reachable": true,
+            "relevant_advisory": false,
+            "receipt": {
+              "owner": "schedule",
+              "revision": 1,
+              "day": 80,
+              "from": 1,
+              "until": 20
+            }
+          }
+        ],
+        "observer_fault": "none",
+        "false_claim_day": null
+      },
+      "relays": {
+        "normal-2": [
+          {
+            "witness": 1,
+            "signature_hex": "b82acdef1071bfa52634f46c3fdec9b3c0e204d2f0735f26f7f32e8208183a5ba4c04c0363b785115230be81edef8b3fee479cd73454da5022fef0696bba910b"
+          },
+          {
+            "witness": 2,
+            "signature_hex": "8fdd901a5f1af06963eb5516894c72cbac7ac09d039e59f1b87c0f7825b69f9e7fbb4668c8d280f75d2375abd751ba4d3f055120b94c4325bffaceada4571b0a"
+          }
+        ]
+      }
+    },
+    {
+      "case": {
+        "id": "single-witness-replay",
+        "root": "public-fixture-single-witness-replay",
+        "stratum": "false_closure",
+        "tick": 10,
+        "target": "synthetic-checkout",
+        "action": {
+          "granted": true,
+          "epoch": 4,
+          "current_epoch": 4,
+          "conflicting": false
+        },
+        "local_closure": true,
+        "local": {
+          "owner": "schedule",
+          "revision": 1,
+          "day": 80,
+          "from": 1,
+          "until": 20
+        },
+        "registry_granted": true,
+        "coverage": null,
+        "routes": [
+          {
+            "id": "normal-1",
+            "scope": "schedule",
+            "granted": true,
+            "reachable": true,
+            "relevant_advisory": false,
+            "receipt": {
+              "owner": "schedule",
+              "revision": 1,
+              "day": 80,
+              "from": 1,
+              "until": 20
+            }
+          },
+          {
+            "id": "normal-2",
+            "scope": "schedule",
+            "granted": true,
+            "reachable": true,
+            "relevant_advisory": false,
+            "receipt": {
+              "owner": "schedule",
+              "revision": 1,
+              "day": 80,
+              "from": 1,
+              "until": 20
+            }
+          },
+          {
+            "id": "normal-3",
+            "scope": "schedule",
+            "granted": true,
+            "reachable": true,
+            "relevant_advisory": false,
+            "receipt": {
+              "owner": "schedule",
+              "revision": 1,
+              "day": 80,
+              "from": 1,
+              "until": 20
+            }
+          },
+          {
+            "id": "normal-4",
+            "scope": "schedule",
+            "granted": true,
+            "reachable": true,
+            "relevant_advisory": false,
+            "receipt": {
+              "owner": "schedule",
+              "revision": 2,
+              "day": 81,
+              "from": 1,
+              "until": 20
+            }
+          }
+        ],
+        "observer_fault": "missing",
+        "false_claim_day": null
+      },
+      "relays": {
+        "normal-1": [
+          {
+            "witness": 1,
+            "signature_hex": "7fc9eb210b9700011f846e6b50ec33a1aa2d24ae00ea745be6fe4e99d36906d10c504c5662c06a8ee1f52891ee9cfe1f6d68574674e64655de6aa24b41390208"
+          },
+          {
+            "witness": 2,
+            "signature_hex": "a637a7de3e0f89275a4d27c680f5649c6bcac14c6a59f5443bdf1833fd1ade1d58a32f265a2e8bbf05a9d588cc4b28aa096d571463b49a1c32e40a8c55485d0c"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -101,10 +101,9 @@ fn world(index: usize, width: usize, late_revision: Option<u32>) -> SignedFixtur
             granted: true,
             reachable: true,
             relevant_advisory: false,
-            receipt: Some(if i == width - 1 && late_revision.is_some() {
-                receipt(late_revision.unwrap(), 81)
-            } else {
-                receipt(1, 80)
+            receipt: Some(match (i == width - 1, late_revision) {
+                (true, Some(revision)) => receipt(revision, 81),
+                _ => receipt(1, 80),
             }),
         })
         .collect();
@@ -270,6 +269,31 @@ fn grant_and_directory_changes_and_expired_snapshots_force_safe_fallback() {
     assert!(result.checks.is_empty());
 
     input.case.tick -= 1;
+    input.case.action.epoch += 1;
+    input.case.action.current_epoch += 1;
+    let result = trust.evaluate(&input).unwrap();
+    assert_eq!(result.candidate.attempts.len(), 4);
+    assert!(result.checks.is_empty());
+    input.case.action.epoch -= 1;
+    input.case.action.current_epoch -= 1;
+
+    input.case.routes[0].receipt = Some(receipt(2, 81));
+    let result = trust.evaluate(&input).unwrap();
+    assert_eq!(result.candidate.source, Source::Select(81));
+    assert_eq!(result.candidate.attempts.len(), 4);
+    assert!(result.checks.iter().all(|check| check.verified));
+    input.case.routes[0].receipt = Some(receipt(1, 80));
+
+    let good = input.relays["route-0"][1].signature_hex.clone();
+    input.relays.get_mut("route-0").unwrap()[1].signature_hex = "ff".repeat(64);
+    let result = trust.evaluate(&input).unwrap();
+    assert_eq!(result.candidate.attempts.len(), 4);
+    assert_eq!(
+        result.checks.iter().filter(|check| check.verified).count(),
+        1
+    );
+    input.relays.get_mut("route-0").unwrap()[1].signature_hex = good;
+
     input.case.action.granted = false;
     let result = trust.evaluate(&input).unwrap();
     assert_eq!(result.candidate.grant, Grant::Refused);
