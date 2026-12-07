@@ -152,6 +152,25 @@ fn execute(arguments: &[std::ffi::OsString]) -> Result<()> {
             )?;
             println!("{}", json!({"kind":"reserved"}));
         }
+        ("sign-start-request", [prepared, executor_key]) => {
+            let approval = verify(false)?;
+            let prepared = wire::read_envelope(Path::new(prepared))?;
+            let request = wire::sign_start_request(&approval, &prepared, Path::new(executor_key))?;
+            println!("{}", serde_json::to_string(&request)?);
+        }
+        ("issue-request", [database, prepared, request, owner_key]) => {
+            let approval = verify(false)?;
+            let prepared = wire::read_envelope(Path::new(prepared))?;
+            let request = wire::read_envelope(Path::new(request))?;
+            let bytes = wire::issue_request(
+                Some(&mut open_origin(&approval, database, false)?),
+                &approval,
+                &prepared,
+                &request,
+                Path::new(owner_key),
+            )?;
+            io::stdout().lock().write_all(&bytes)?;
+        }
         ("issue", [database, prepared, owner_key]) => {
             let approval = verify(false)?;
             let prepared = wire::read_envelope(Path::new(prepared))?;

@@ -23,6 +23,8 @@ pub const APPENDIX: &[u8] = b"\n<!-- AgentCottage native validation pilot M2-v1 
 pub enum PilotError {
     #[error("start authority unavailable")]
     Offline,
+    #[error("signed start request expired")]
+    ExpiredStartRequest,
     #[error("request denied: identity, target, grant or precondition mismatch")]
     Denied,
     #[error("invocation outcome is uncertain and requires a separate observation")]
@@ -136,6 +138,13 @@ impl<'a> Run<'a> {
             if !(anchor.valid_from..anchor.expires_at).contains(&now) {
                 return Err(PilotError::Denied);
             }
+        }
+        Ok(())
+    }
+
+    fn ensure_start_path(self) -> Result<()> {
+        if matches!(self, Self::Anchored(anchor) if anchor.start_request_required) {
+            return Err(PilotError::Denied);
         }
         Ok(())
     }
@@ -336,6 +345,7 @@ fn request_run_start(origin: Option<&mut Origin>, run: Run<'_>) -> Result<Start>
 }
 
 fn request_start_on(connection: &Connection, run: Run<'_>) -> Result<Start> {
+    run.ensure_start_path()?;
     let intent = run.intent();
     let fingerprint = run.fingerprint();
     let anchor = run.anchor();
@@ -439,6 +449,7 @@ impl Receiver {
     }
 
     fn begin(&mut self, run: Run<'_>, start: &Start) -> Result<bool> {
+        run.ensure_start_path()?;
         let intent = run.intent();
         if start.0 != run.fingerprint() {
             return Err(PilotError::Denied);

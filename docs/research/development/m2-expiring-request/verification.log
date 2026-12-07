@@ -1,0 +1,33 @@
+Local M2 request expiry qualification · 2026-12-08 KST
+Base 58ddc90ec981ae02ff7a96cb6bda7eb8d9159793
+Rust/Cargo 1.95.0; Orca 1.4.292.
+
+$ orca orchestration request-show --help
+exit=0; says pending may mean original in progress and absent does not establish non-delivery.
+$ orca terminal send --help
+exit=0; wait-submit is observation and a timeout may return queued or input accepted.
+$ orca orchestration send --help
+exit=0; the paired command exposes delivery and idempotent retry.
+Read-only help checks. No pilot request or transport cancellation was sent.
+
+$ timeout 45 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --target-dir <scratch>/target expired_signed_start_request_leaves_reservation_available
+red exit=101; required signed request field, operations and expiry error absent before implementation.
+green exit=0; one focused test.
+$ timeout 55 cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --target-dir <scratch>/target
+exit=0; 21 M2 tests including the signed-Rust and enrolled-CLI expiry checks.
+$ timeout 40 cargo fmt --check --manifest-path docs/research/m2-rehearsal/Cargo.toml
+exit=0
+$ timeout 55 cargo clippy --locked --offline --all-targets --manifest-path docs/research/m2-rehearsal/Cargo.toml --target-dir <scratch>/target -- -D warnings
+exit=0
+$ git diff --check
+exit=0
+
+The local tests use disposable signing identities and journals; no target
+on the paired host was changed and no transport terminal event was observed.
+
+Review delta from eb3b7b0e65c5ef9b061bc54e6e0b38c841cf464e.
+$ timeout 45 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --target-dir <scratch>/target request_required_anchor_refuses_nonwire_issuance_and_application
+Red exit=101; the previous non-wire API accepted the required-request anchor.
+Green exit=0; the non-wire start and apply calls are denied before durable state changes.
+Clean locked offline test, format, strict Clippy and diff whitespace passed.
+22 M2 tests, including the additional non-wire fixture.
