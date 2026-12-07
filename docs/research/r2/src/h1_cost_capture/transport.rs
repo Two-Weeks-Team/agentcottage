@@ -1,7 +1,7 @@
 use super::{Capture, Roster};
 use crate::{
     broker_reply::{Channel, reference},
-    ledger::Outcome,
+    ledger::{Outcome, Phase},
     linked_capture::attestation::{Binding, Signer, additional_key, canonical_digest},
     signed::digest_hex,
     signed_broker::Request,
@@ -52,6 +52,7 @@ struct Entry {
     index: usize,
     observed_ms: u64,
     run: String,
+    phase: Phase,
     request_json: String,
     disposition: Boundary,
 }
@@ -59,7 +60,10 @@ struct Entry {
 #[derive(Clone, Copy, Deserialize, Serialize)]
 #[serde(tag = "state", rename_all = "snake_case", deny_unknown_fields)]
 enum Boundary {
-    Attempted { outcome: Outcome },
+    Attempted {
+        outcome: Outcome,
+        dispatch_ordinal: usize,
+    },
     CancelledBeforeSend,
     Pending,
 }
@@ -71,6 +75,7 @@ enum IssueKind {
     UnassignedBoundary,
     TransportOnly,
     MismatchedAttempt,
+    DispatchOrderMismatch,
     LedgerOnly,
     PendingBoundary,
 }
@@ -80,6 +85,7 @@ struct Issue<'a> {
     kind: IssueKind,
     run: &'a str,
     channel: Channel,
+    phase: Phase,
     nonce: String,
     request_sha256: String,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -101,6 +107,36 @@ impl Audit<'_> {
     }
 }
 
+#[derive(Default)]
+struct DispatchOrder<'a> {
+    by_channel: BTreeMap<(Channel, &'a str, Phase), usize>,
+    times: BTreeMap<(&'a str, Phase), BTreeMap<usize, u64>>,
+}
+
+impl<'a> DispatchOrder<'a> {
+    fn matches(&mut self, channel: Channel, entry: &'a Entry, ordinal: usize) -> bool {
+        let scope = (channel, entry.run.as_str(), entry.phase);
+        let previous = self.by_channel.entry(scope).or_default();
+        if ordinal <= *previous {
+            return false;
+        }
+        *previous = ordinal;
+        let times = self
+            .times
+            .entry((entry.run.as_str(), entry.phase))
+            .or_default();
+        let before = times.range(..ordinal).next_back();
+        let after = times.range(ordinal..).next();
+        if before.is_some_and(|(_, at)| *at > entry.observed_ms)
+            || after.is_some_and(|(index, at)| *index == ordinal || *at < entry.observed_ms)
+        {
+            return false;
+        }
+        times.insert(ordinal, entry.observed_ms);
+        true
+    }
+}
+
 pub(crate) fn audit<'a>(
     cost_binding: &Binding<'_>,
     scope_pin: &str,
@@ -110,7 +146,7 @@ pub(crate) fn audit<'a>(
     cost: &'a Capture,
 ) -> Result<Audit<'a>, String> {
     if scope.schema != "agentcottage.h1.transport-coverage-scope-development.v1"
-        || observations.schema != "agentcottage.h1.transport-observations-development.v1"
+        || observations.schema != "agentcottage.h1.transport-observations-development.v2"
         || scope.plan_sha256 != cost_binding.plan_sha256
         || scope.cost_roster_sha256 != cost_binding.roster_sha256
         || scope.opened_ms >= scope.stopped_ms
@@ -122,7 +158,7 @@ pub(crate) fn audit<'a>(
         &scope.observer,
     )?;
     let binding = Binding {
-        domain: "agentcottage.h1.transport-coverage-signature.v1",
+        domain: "agentcottage.h1.transport-coverage-signature.v2",
         plan_sha256: cost_binding.plan_sha256,
         roster_sha256: scope_pin,
         broker_cell_sha256: cost_binding.roster_sha256,
@@ -149,6 +185,7 @@ pub(crate) fn audit<'a>(
         .map(|row| (row.nonce.as_str(), row))
         .collect();
     let mut seen = BTreeSet::new();
+    let mut dispatch_order = DispatchOrder::default();
     let mut audit = Audit::default();
     for signed in &observations.streams {
         let stream = &signed.stream;
@@ -186,12 +223,23 @@ pub(crate) fn audit<'a>(
             let scope_matches = assigned == Some(&request.scope_sha256.as_str());
             let ledger = unmatched.remove(request.nonce.as_str());
             let kind = match entry.disposition {
-                Boundary::Attempted { outcome } => {
+                Boundary::Attempted {
+                    outcome,
+                    dispatch_ordinal,
+                } => {
                     audit.confirmed_attempts += 1;
+                    let chronological =
+                        dispatch_order.matches(stream.channel, entry, dispatch_ordinal);
                     match ledger {
                         _ if assigned.is_none() => IssueKind::UnassignedAttempt,
                         _ if !scope_matches => IssueKind::MismatchedAttempt,
+                        _ if !chronological || request.sequence != dispatch_ordinal => {
+                            IssueKind::DispatchOrderMismatch
+                        }
                         None => IssueKind::TransportOnly,
+                        Some(row) if row.event.phase != entry.phase => {
+                            IssueKind::DispatchOrderMismatch
+                        }
                         Some(row)
                             if row.run == entry.run
                                 && row.request_sha256 == request_sha256
@@ -223,6 +271,7 @@ pub(crate) fn audit<'a>(
                 kind,
                 run: &entry.run,
                 channel: stream.channel,
+                phase: entry.phase,
                 nonce: request.nonce,
                 request_sha256,
                 observed: Some(entry.disposition),
@@ -233,9 +282,52 @@ pub(crate) fn audit<'a>(
         kind: IssueKind::LedgerOnly,
         run: &row.run,
         channel: row.channel,
+        phase: row.event.phase,
         nonce: row.nonce.clone(),
         request_sha256: row.request_sha256.clone(),
         observed: None,
     }));
     Ok(audit)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn dispatch(run: &str, phase: Phase, time_ms: u64) -> Entry {
+        Entry {
+            index: 0,
+            observed_ms: time_ms,
+            run: run.into(),
+            phase,
+            request_json: String::new(),
+            disposition: Boundary::Pending,
+        }
+    }
+
+    #[test]
+    fn observed_ordinals_increase_within_each_run_phase_and_channel() {
+        let first = dispatch("a", Phase::DuringEpisode, 12);
+        let second = dispatch("a", Phase::DuringEpisode, 12);
+        let alternate = dispatch("a", Phase::BeforeEpisode, 12);
+        let mut order = DispatchOrder::default();
+        assert!(order.matches(Channel::Route, &first, 2));
+        assert!(!order.matches(Channel::Route, &second, 1));
+        assert!(order.matches(Channel::Route, &alternate, 1));
+    }
+
+    #[test]
+    fn independently_observed_cross_channel_dispatch_times_must_match_ordinals() {
+        let later = dispatch("a", Phase::DuringEpisode, 12);
+        let earlier = dispatch("a", Phase::DuringEpisode, 11);
+        let duplicated = dispatch("a", Phase::DuringEpisode, 12);
+        let mut good = DispatchOrder::default();
+        assert!(good.matches(Channel::Route, &later, 2));
+        assert!(good.matches(Channel::Registry, &earlier, 1));
+        assert!(!good.matches(Channel::Registry, &duplicated, 2));
+
+        let mut reversed = DispatchOrder::default();
+        assert!(reversed.matches(Channel::Route, &earlier, 2));
+        assert!(!reversed.matches(Channel::Registry, &later, 1));
+    }
 }

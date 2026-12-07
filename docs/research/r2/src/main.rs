@@ -205,15 +205,20 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 let coverage = h1_cost_capture::transport::audit(
                     &binding, scope_pin, &scope, &observations, &roster, &capture,
                 )?;
-                let report = coverage
-                    .permits_score()
-                    .then(|| crossed::score_authenticated(&plan, plan_pin, &oracle, &runs))
-                    .transpose()?;
+                let (report, integrity_error) = if coverage.permits_score() {
+                    (Some(crossed::score_authenticated(&plan, plan_pin, &oracle, &runs)?), None)
+                } else {
+                    (None, crossed::validate_authenticated(&plan, plan_pin, &oracle, &runs).err())
+                };
+                let submitted_ledger = match integrity_error {
+                    None => serde_json::json!({"status": "valid"}),
+                    Some(error) => serde_json::json!({"status": "invalid", "diagnostic": error}),
+                };
                 let passed = report.as_ref().is_some_and(|score| {
                     score.primary_disposition == crossed::Disposition::Passed
                 });
                 emit(&serde_json::json!({
-                    "schema": "agentcottage.h1.transport-coverage-development.v1",
+                    "schema": "agentcottage.h1.transport-coverage-development.v2",
                     "scope": "synthetic_independent_transport_capture",
                     "plan_sha256": plan_pin,
                     "oracle_sha256": oracle_pin,
@@ -223,6 +228,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
                     "transport_scope_sha256": scope_pin,
                     "transport_observations_sha256": observations_pin,
                     "coverage": coverage,
+                    "submitted_ledger": submitted_ledger,
                     "report": report,
                 }))?;
                 return Ok(u8::from(!passed));

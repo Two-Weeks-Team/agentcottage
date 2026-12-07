@@ -180,13 +180,18 @@ pub(crate) fn score_authenticated(
     score_crossed(plan, pin, oracle, runs, true)
 }
 
-fn score_crossed(
-    plan: &Plan,
+struct Inputs<'a> {
+    roots: BTreeMap<&'a str, &'a Root>,
+    labels: BTreeMap<&'a str, &'a OracleRow>,
+    supplied: BTreeMap<Key, &'a Cell>,
+}
+
+fn index_inputs<'a>(
+    plan: &'a Plan,
     pin: &str,
-    oracle: &Oracle,
-    runs: &Runs,
-    authenticated: bool,
-) -> Result<Score, String> {
+    oracle: &'a Oracle,
+    runs: &'a Runs,
+) -> Result<Inputs<'a>, String> {
     if pin.len() != 64
         || !pin
             .bytes()
@@ -214,6 +219,42 @@ fn score_crossed(
             return Err(format!("duplicate profile {}", run.key.name()));
         }
     }
+    Ok(Inputs {
+        roots,
+        labels,
+        supplied,
+    })
+}
+
+pub(crate) fn validate_authenticated(
+    plan: &Plan,
+    pin: &str,
+    oracle: &Oracle,
+    runs: &Runs,
+) -> Result<(), String> {
+    let Inputs {
+        roots,
+        labels,
+        supplied,
+    } = index_inputs(plan, pin, oracle, runs)?;
+    for run in supplied.values() {
+        score_cell(run, &roots, &labels, None, true)?;
+    }
+    Ok(())
+}
+
+fn score_crossed(
+    plan: &Plan,
+    pin: &str,
+    oracle: &Oracle,
+    runs: &Runs,
+    authenticated: bool,
+) -> Result<Score, String> {
+    let Inputs {
+        roots,
+        labels,
+        supplied,
+    } = index_inputs(plan, pin, oracle, runs)?;
     let mut result = Score {
         scope: "h1_crossed_conditional_budget_development_only",
         cohort: plan.cohort.clone(),
@@ -253,7 +294,7 @@ fn score_crossed(
                 match supplied.get(&key) {
                     Some(run) => {
                         if let Err(error) =
-                            score_cell(run, &roots, &labels, &mut row, authenticated)
+                            score_cell(run, &roots, &labels, Some(&mut row), authenticated)
                         {
                             if authenticated {
                                 return Err(error);
@@ -365,7 +406,7 @@ fn score_cell(
     run: &Cell,
     roots: &BTreeMap<&str, &Root>,
     labels: &BTreeMap<&str, &OracleRow>,
-    row: &mut ScoredCell,
+    row: Option<&mut ScoredCell>,
     authenticated: bool,
 ) -> Result<(), String> {
     let observed_arms: BTreeSet<_> = run.policy.arms.iter().copied().collect();
@@ -449,6 +490,9 @@ fn score_cell(
         Some(margin) => margin,
         None if truncated_broadcast => false,
         None => return Err("missing fixed 26-contact schedule comparator".into()),
+    };
+    let Some(row) = row else {
+        return Ok(());
     };
 
     row.arms = observed_arms
