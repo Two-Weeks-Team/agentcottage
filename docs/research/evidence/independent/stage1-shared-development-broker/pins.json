@@ -20,7 +20,7 @@
     },
     "batch.tar.gz": {
       "object": "0bab6d0c6469164be4f4bfe096b54a0222084138:docs/research/development/stage1-batch-preparation/first.tar.gz",
-      "sha256": "14283f59256ae2488998c724a44a1353c13fa27f637449983bc05d3a1f8b6"
+      "sha256": "14283f59256ae2488998c724a44a1353c13fa27f637449983983bc05d3a1f8b6"
     },
     "registry.jsonl": {
       "object": "1eccf573daa611842f5748a17fe79e471c0cba69:docs/research/evidence/independent/stage1-registry-claim-reconstruction/argv-and-streams.jsonl",

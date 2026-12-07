@@ -1,0 +1,13 @@
+argv: python3 -B docs/research/evidence/independent/stage1-shared-development-broker/replay.py --repo /Users/kimsejun/orca/workspaces/agentcottage/independent-validation --modern /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 --frozen /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen --inputs /private/tmp/agentcottage-shared-broker.hbwBuTLC/inputs-first --out /private/tmp/agentcottage-shared-broker.hbwBuTLC/first
+exit: 1
+stdout (empty)
+stderr
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-shared-development-broker/replay.py", line 277, in <module>
+    replay(parser.parse_args())
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-shared-development-broker/replay.py", line 227, in replay
+    extract_pinned_inputs(args.repo, args.inputs, pins)
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-shared-development-broker/replay.py", line 31, in extract_pinned_inputs
+    assert digest(data) == pin["sha256"], name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: batch.tar.gz
