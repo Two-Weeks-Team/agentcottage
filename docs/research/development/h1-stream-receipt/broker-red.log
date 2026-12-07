@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<workspace>/docs/research/development/h1-stream-receipt/broker-probe.py", line 58, in <module>
+    main()
+  File "<workspace>/docs/research/development/h1-stream-receipt/broker-probe.py", line 43, in main
+    results[name] = broker.transact(command, child, start, fixture)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/docs/research/development/h1-stream/broker-fixture.py", line 76, in transact
+    body = private_replies[route]
+           ~~~~~~~~~~~~~~~^^^^^^^
+KeyError: 'normal-1'
+exit 1

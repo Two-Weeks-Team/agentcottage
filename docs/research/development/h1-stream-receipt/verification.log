@@ -126,3 +126,25 @@ exit 0 (first and repeat)
 $ cmp first.json <scratch>/probe-replay.json
 exit 0
 SHA-256 of first.json 90ca1e56c5088f7663c94e7106fb67e9b10429db29c85efa27d26924d986ce90
+
+Broker implementation 9441ac3d1a4be9cc2f40616ff59bb00f69303497
+
+$ sh docs/research/development/h1-stream/replay.sh <scratch>/replay --macos-sandbox
+{"scope":"h1_synthetic_two_process_transport_development_only","macos_private_file_probe":"allowed_public_denied_private","candidate_attempts":2,"candidate_source":80,"broadcast_attempts":4,"broadcast_source":81,"malformed_broadcast_attempts":3,"malformed_broadcast_exit":2,"backup_proof_attempts":2,"unavailable_source":"abstain_missing","denied_attempts":0}
+exit 0
+
+$ cmp <scratch>/replay/first.json docs/research/development/h1-stream/first.json
+exit 0
+
+$ timeout 10 python3 docs/research/development/h1-stream-receipt/broker-probe.py <scratch>/replay/rust-target/debug/agentcottage-research
+exit 0
+
+$ timeout 10 python3 docs/research/development/h1-stream-receipt/broker-probe.py <scratch>/replay/rust-target/debug/agentcottage-research
+exit 0
+
+$ cmp <scratch>/first.json <scratch>/replay.json
+exit 0
+
+$ shasum -a 256 <scratch>/first.json
+04038813808dda90caa8d521e567f1a4fb8088d0da0ee59dd0e172198bb14be8  <scratch>/first.json
+exit 0

@@ -1,0 +1,172 @@
+{
+  "bare_null_projection": {
+    "contacts": [
+      {
+        "route": "normal-1",
+        "sequence": 1
+      },
+      {
+        "route": "normal-2",
+        "sequence": 2
+      },
+      {
+        "route": "normal-3",
+        "sequence": 3
+      },
+      {
+        "route": "normal-4",
+        "sequence": 4
+      }
+    ],
+    "exit": 0,
+    "finished": {
+      "attempts": [
+        "normal-1",
+        "normal-2",
+        "normal-3",
+        "normal-4"
+      ],
+      "case_id": "late-missing-primary",
+      "checks": [],
+      "grant": "granted",
+      "relied_on_proof": false,
+      "scope": "h1_streamed_development_inquiry_only",
+      "source": {
+        "disposition": "abstain_missing"
+      },
+      "type": "finished",
+      "unavailable": [
+        "normal-1"
+      ]
+    },
+    "stderr": ""
+  },
+  "explicit_empty": {
+    "contacts": [
+      {
+        "route": "normal-1",
+        "sequence": 1
+      },
+      {
+        "route": "normal-2",
+        "sequence": 2
+      },
+      {
+        "route": "normal-3",
+        "sequence": 3
+      },
+      {
+        "route": "normal-4",
+        "sequence": 4
+      }
+    ],
+    "exit": 0,
+    "finished": {
+      "attempts": [
+        "normal-1",
+        "normal-2",
+        "normal-3",
+        "normal-4"
+      ],
+      "case_id": "late-missing-primary",
+      "checks": [],
+      "grant": "granted",
+      "relied_on_proof": false,
+      "scope": "h1_streamed_development_inquiry_only",
+      "source": {
+        "day": 80,
+        "disposition": "select"
+      },
+      "type": "finished",
+      "unavailable": []
+    },
+    "stderr": ""
+  },
+  "explicitly_unavailable": {
+    "contacts": [
+      {
+        "route": "normal-1",
+        "sequence": 1
+      },
+      {
+        "route": "normal-2",
+        "sequence": 2
+      },
+      {
+        "route": "normal-3",
+        "sequence": 3
+      },
+      {
+        "route": "normal-4",
+        "sequence": 4
+      }
+    ],
+    "exit": 0,
+    "finished": {
+      "attempts": [
+        "normal-1",
+        "normal-2",
+        "normal-3",
+        "normal-4"
+      ],
+      "case_id": "late-missing-primary",
+      "checks": [],
+      "grant": "granted",
+      "relied_on_proof": false,
+      "scope": "h1_streamed_development_inquiry_only",
+      "source": {
+        "disposition": "abstain_missing"
+      },
+      "type": "finished",
+      "unavailable": [
+        "normal-1"
+      ]
+    },
+    "stderr": ""
+  },
+  "unrecorded_route": {
+    "contacts": [
+      {
+        "route": "normal-1",
+        "sequence": 1
+      },
+      {
+        "route": "normal-2",
+        "sequence": 2
+      },
+      {
+        "route": "normal-3",
+        "sequence": 3
+      },
+      {
+        "route": "normal-4",
+        "sequence": 4
+      }
+    ],
+    "exit": 0,
+    "finished": {
+      "attempts": [
+        "normal-1",
+        "normal-2",
+        "normal-3",
+        "normal-4"
+      ],
+      "case_id": "late-missing-primary",
+      "checks": [],
+      "grant": "granted",
+      "relied_on_proof": false,
+      "scope": "h1_streamed_development_inquiry_only",
+      "source": {
+        "disposition": "abstain_missing"
+      },
+      "type": "finished",
+      "unavailable": [
+        "normal-1"
+      ]
+    },
+    "missing_reply_routes": [
+      "normal-1"
+    ],
+    "stderr": ""
+  }
+}
