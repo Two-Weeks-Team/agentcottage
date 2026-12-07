@@ -156,6 +156,120 @@ fn proof_use_with_no_upstream_capture_needs_a_specific_equal_access_inventory() 
     assert!(test.audit().unwrap_err().contains("inventory"));
 }
 
+fn root_proof_basis(test: &Inputs) -> ProofBasis {
+    ProofBasis {
+        schema: PROOF_BASIS_SCHEMA.into(),
+        profile: test.policy.profile.clone(),
+        rows: test
+            .policy
+            .rows
+            .iter()
+            .filter(|row| row.relied_on_proof)
+            .map(|row| ProofBasisRow {
+                arm: row.arm,
+                root: row.root.clone(),
+                proof_use_ref: format!("observation-{}", row.root),
+                existing: Some(ExistingProof {
+                    inventory_ref: format!("inventory-{}", row.root),
+                    equivalent_access_ref: format!("access-{}", row.root),
+                }),
+                requests: Vec::new(),
+            })
+            .collect(),
+    }
+}
+
+#[test]
+fn root_proof_basis_does_not_blanket_other_roots_with_one_charge() {
+    let mut test = inputs();
+    test.proof(Kind::Acquire, vec![Arm::Candidate]);
+    assert_eq!(
+        test.audit().unwrap().candidate_contact_margin_met,
+        Some(true)
+    );
+    let mut basis = root_proof_basis(&test);
+    let event = test.meter.requests.last_mut().unwrap();
+    event.root = Some(basis.rows[0].root.clone());
+    basis.rows[0].requests.push(event.id.clone());
+    let audit = |basis: &ProofBasis| {
+        reconcile_with_root_proof_basis(&test.policy, &test.meter, &test.plan, basis)
+    };
+    assert_eq!(
+        audit(&basis).unwrap().arms[&Arm::Candidate].standalone_contacts,
+        17
+    );
+    let mut missing = basis.clone();
+    missing.rows.pop();
+    assert!(
+        audit(&missing)
+            .unwrap_err()
+            .contains("missing root proof basis")
+    );
+
+    let mut substituted = basis.clone();
+    substituted.rows.swap(0, 1);
+    substituted.rows[0].requests = substituted.rows[1].requests.clone();
+    assert!(audit(&substituted).unwrap_err().contains("matching root"));
+
+    let mut duplicate = basis.clone();
+    duplicate.rows.push(duplicate.rows[0].clone());
+    assert!(
+        audit(&duplicate)
+            .unwrap_err()
+            .contains("duplicate root proof basis")
+    );
+
+    basis.rows[0].existing = None;
+    assert!(
+        audit(&basis)
+            .unwrap_err()
+            .contains("no authorized delivery")
+    );
+}
+
+#[test]
+fn root_proof_basis_requires_a_delivered_and_allocated_acquisition() {
+    let mut test = inputs();
+    let mut basis = root_proof_basis(&test);
+    test.proof(Kind::Acquire, vec![Arm::Candidate]);
+    let event = test.meter.requests.last_mut().unwrap();
+    event.root = Some(basis.rows[0].root.clone());
+    event.outcome = Outcome::Delivered;
+    basis.rows[0].requests.push(event.id.clone());
+    basis.rows[0].existing = None;
+    assert!(reconcile_with_root_proof_basis(&test.policy, &test.meter, &test.plan, &basis).is_ok());
+
+    let mut unallocated = test.clone();
+    unallocated.meter.requests.last_mut().unwrap().payer = Arm::ScheduleBroadcast;
+    unallocated.plan.rows.last_mut().unwrap().beneficiaries = vec![Arm::ScheduleBroadcast];
+    assert!(
+        reconcile_with_root_proof_basis(
+            &unallocated.policy,
+            &unallocated.meter,
+            &unallocated.plan,
+            &basis
+        )
+        .unwrap_err()
+        .contains("not allocated")
+    );
+
+    let mut denied = test.clone();
+    denied.meter.requests.last_mut().unwrap().authorization = Authorization::Denied;
+    assert!(
+        reconcile_with_root_proof_basis(&denied.policy, &denied.meter, &denied.plan, &basis)
+            .unwrap_err()
+            .contains("no authorized delivery")
+    );
+
+    let duplicate = basis.rows[0].requests[0].clone();
+    basis.rows[0].requests.push(duplicate);
+    assert!(
+        reconcile_with_root_proof_basis(&test.policy, &test.meter, &test.plan, &basis)
+            .unwrap_err()
+            .contains("duplicate proof request")
+    );
+}
+
 #[test]
 fn retains_retries_and_batch_members_and_counts_denied_attempts() {
     let mut test = inputs();

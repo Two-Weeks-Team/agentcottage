@@ -198,6 +198,25 @@ fn execute(args: &[String]) -> Result<u8, String> {
             }))?;
             Ok(0)
         }
+        [command, policy, policy_digest, meter, meter_digest, allocation, allocation_digest, basis, basis_digest]
+            if command == "audit-h1-root-proof-ledger-development" =>
+        {
+            let report = ledger::reconcile_with_root_proof_basis(
+                &read_pinned_private(policy, policy_digest, "policy trace")?,
+                &read_pinned_private(meter, meter_digest, "request meter")?,
+                &read_pinned_private(allocation, allocation_digest, "request allocation")?,
+                &read_pinned_private(basis, basis_digest, "root proof basis")?,
+            )?;
+            emit(&serde_json::json!({
+                "schema": "agentcottage.h1.root-proof-ledger-audit-development.v1",
+                "policy_sha256": policy_digest,
+                "meter_sha256": meter_digest,
+                "allocation_sha256": allocation_digest,
+                "proof_basis_sha256": basis_digest,
+                "report": report
+            }))?;
+            Ok(0)
+        }
         [command, records, records_digest, oracle, oracle_digest]
             if command == "score-h2-effect-development"
                 || command == "score-h2-effect-development-v2" =>
@@ -235,7 +254,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             Ok(u8::from(!report.passed))
         }
         _ => Err(
-            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | run-resilient-pinned-stream-development ARM DIRECTORY_SHA TRUST_SHA | run-resilient-preloaded-stream-development ARM DIRECTORY_SHA TRUST_SHA PRELOAD_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE | score-h1-crossed-development PLAN PLAN_SHA ORACLE ORACLE_SHA RUNS RUNS_SHA | score-h2-effect-development[-v2] RECORDS RECORDS_SHA ORACLE ORACLE_SHA | validate-broker-response-development SEQUENCE CHANNEL ENDPOINT ORIGIN SCOPE_SHA"
+            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | audit-h1-root-proof-ledger-development POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA BASIS BASIS_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | run-resilient-pinned-stream-development ARM DIRECTORY_SHA TRUST_SHA | run-resilient-preloaded-stream-development ARM DIRECTORY_SHA TRUST_SHA PRELOAD_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE | score-h1-crossed-development PLAN PLAN_SHA ORACLE ORACLE_SHA RUNS RUNS_SHA | score-h2-effect-development[-v2] RECORDS RECORDS_SHA ORACLE ORACLE_SHA | validate-broker-response-development SEQUENCE CHANNEL ENDPOINT ORIGIN SCOPE_SHA"
                 .into(),
         ),
     }

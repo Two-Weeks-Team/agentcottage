@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 pub(crate) const POLICY_SCHEMA: &str = "agentcottage.h1.policy-requests.v1";
 pub(crate) const METER_SCHEMA: &str = "agentcottage.h1.transport-meter.v1";
 pub(crate) const ALLOCATION_SCHEMA: &str = "agentcottage.h1.request-allocation.v1";
+pub(crate) const PROOF_BASIS_SCHEMA: &str = "agentcottage.h1.root-proof-basis.v1";
 
 #[derive(Clone, Copy, Debug, Deserialize, Ord, PartialOrd, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -133,6 +134,31 @@ pub(crate) struct AllocationPlan {
     pub zero_incremental_proof: Vec<ProofInventory>,
 }
 
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct ProofBasis {
+    pub schema: String,
+    pub profile: String,
+    pub rows: Vec<ProofBasisRow>,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct ProofBasisRow {
+    pub arm: Arm,
+    pub root: String,
+    pub proof_use_ref: String,
+    pub existing: Option<ExistingProof>,
+    pub requests: Vec<String>,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct ExistingProof {
+    pub inventory_ref: String,
+    pub equivalent_access_ref: String,
+}
+
 #[derive(Debug, Default, Serialize)]
 pub(crate) struct ArmTotals {
     pub physical_payer_contacts: usize,
@@ -156,10 +182,28 @@ pub(crate) struct Audit {
 
 type Pair<'a> = (Arm, &'a str);
 
+pub(crate) fn reconcile_with_root_proof_basis(
+    policy: &PolicyTraces,
+    meter: &Meter,
+    plan: &AllocationPlan,
+    basis: &ProofBasis,
+) -> Result<Audit, String> {
+    reconcile_inputs(policy, meter, plan, Some(basis))
+}
+
 pub(crate) fn reconcile(
     policy: &PolicyTraces,
     meter: &Meter,
     plan: &AllocationPlan,
+) -> Result<Audit, String> {
+    reconcile_inputs(policy, meter, plan, None)
+}
+
+fn reconcile_inputs(
+    policy: &PolicyTraces,
+    meter: &Meter,
+    plan: &AllocationPlan,
+    basis: Option<&ProofBasis>,
 ) -> Result<Audit, String> {
     if policy.schema != POLICY_SCHEMA
         || meter.schema != METER_SCHEMA
@@ -190,11 +234,11 @@ pub(crate) fn reconcile(
         .iter()
         .map(|arm| (*arm, ArmTotals::default()))
         .collect();
-    let mut captured = BTreeSet::new();
+    let mut captured = BTreeMap::new();
     let mut ordinals = BTreeMap::new();
     let mut actual: BTreeMap<Pair<'_>, Vec<Contact>> = BTreeMap::new();
     for event in &meter.requests {
-        if !captured.insert(event.id.as_str()) {
+        if captured.insert(event.id.as_str(), event).is_some() {
             return Err(format!("duplicate request ID {}", event.id));
         }
         let root = event.root.as_deref();
@@ -246,7 +290,7 @@ pub(crate) fn reconcile(
             .ok_or_else(|| format!("{}: missing allocation", event.id))?;
         accumulate(event, allocation, &mut totals)?;
     }
-    if plan_rows.keys().any(|id| !captured.contains(id)) {
+    if plan_rows.keys().any(|id| !captured.contains_key(id)) {
         return Err("allocation includes an unmetered request".into());
     }
     for (pair, row) in expected {
@@ -257,7 +301,16 @@ pub(crate) fn reconcile(
             ));
         }
     }
-    validate_proof_inventory(policy, plan, &totals)?;
+    let scope = if let Some(basis) = basis {
+        if !plan.zero_incremental_proof.is_empty() {
+            return Err("root proof basis requires an empty legacy proof inventory".into());
+        }
+        validate_root_proof_basis(policy, basis, &captured, &plan_rows)?;
+        "h1_request_accounting_with_root_proof_basis"
+    } else {
+        validate_proof_inventory(policy, plan, &totals)?;
+        "h1_request_accounting_reconciled_for_supplied_inputs"
+    };
 
     let candidate_contacts = totals[&Arm::Candidate].standalone_contacts;
     let broadcast = &totals[&Arm::ScheduleBroadcast];
@@ -266,7 +319,7 @@ pub(crate) fn reconcile(
         && broadcast.standalone_by_kind.get(&Kind::Schedule) == Some(&26))
     .then_some(candidate_contacts <= 18);
     Ok(Audit {
-        scope: "h1_request_accounting_reconciled_for_supplied_inputs",
+        scope,
         profile: policy.profile.clone(),
         evidence: meter.evidence,
         capture_ref: meter.capture_ref.clone(),
@@ -274,6 +327,71 @@ pub(crate) fn reconcile(
         arms: totals,
         candidate_contact_margin_met: margin,
     })
+}
+
+fn validate_root_proof_basis(
+    policy: &PolicyTraces,
+    basis: &ProofBasis,
+    captured: &BTreeMap<&str, &MeterEvent>,
+    allocations: &BTreeMap<&str, &Allocation>,
+) -> Result<(), String> {
+    if basis.schema != PROOF_BASIS_SCHEMA || basis.profile != policy.profile {
+        return Err("root proof basis schema or profile mismatch".into());
+    }
+    let mut missing: BTreeSet<_> = policy
+        .rows
+        .iter()
+        .filter(|row| row.relied_on_proof)
+        .map(|row| (row.arm, row.root.as_str()))
+        .collect();
+    let mut observed = BTreeSet::new();
+    let mut proof_uses = BTreeSet::new();
+    for row in &basis.rows {
+        let pair = (row.arm, row.root.as_str());
+        if !observed.insert(pair) {
+            return Err("duplicate root proof basis".into());
+        }
+        if !missing.remove(&pair) {
+            return Err("root proof basis has no matching reliant policy row".into());
+        }
+        if !reference(&row.proof_use_ref) || !proof_uses.insert((row.arm, &row.proof_use_ref)) {
+            return Err("missing or duplicate proof use reference".into());
+        }
+        if let Some(existing) = &row.existing
+            && (!reference(&existing.inventory_ref) || !reference(&existing.equivalent_access_ref))
+        {
+            return Err(
+                "existing proof requires inventory and equivalent-access references".into(),
+            );
+        }
+        let mut requests = BTreeSet::new();
+        let mut delivered = false;
+        for id in &row.requests {
+            if !requests.insert(id) {
+                return Err("duplicate proof request in a root basis".into());
+            }
+            let event = captured
+                .get(id.as_str())
+                .ok_or("root proof basis cites an unmetered request")?;
+            if event.root.as_deref() != Some(row.root.as_str())
+                || matches!(event.kind, Kind::Schedule | Kind::Advisory)
+            {
+                return Err("proof request requires a matching root and proof-capable kind".into());
+            }
+            if !allocations[id.as_str()].beneficiaries.contains(&row.arm) {
+                return Err("proof request not allocated to the proof-reliant arm".into());
+            }
+            delivered |= event.authorization == Authorization::Current
+                && event.outcome == Outcome::Delivered;
+        }
+        if row.existing.is_none() && !delivered {
+            return Err("root proof basis has no authorized delivery or existing inventory".into());
+        }
+    }
+    if !missing.is_empty() {
+        return Err("missing root proof basis for a proof-reliant policy row".into());
+    }
+    Ok(())
 }
 
 fn index_policy_rows<'a>(
