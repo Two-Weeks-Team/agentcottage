@@ -708,7 +708,6 @@ pub fn recover_handoff(
     if source_digest(&pair.handoff).as_slice() != handoff_digest
         || source_digest(&pair.accepted).as_slice() != acceptance_digest
         || delivery.nonce != observation.nonce
-        || delivery.issued_at < observation.issued_at
         || !delivery
             .evidence
             .as_ref()

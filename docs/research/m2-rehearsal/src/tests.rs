@@ -303,6 +303,14 @@ fn wire_origin_settles_only_the_independent_readback_of_its_own_start() {
     assert_eq!(pair["handoff"], serde_json::to_value(&handoff).unwrap());
     assert_eq!(pair["accepted"], serde_json::to_value(&accepted).unwrap());
     assert!(wire::recover_handoff(&f.origin(), &anchor, &other_readback).is_err());
+    let mut alternate: serde_json::Value = serde_json::from_str(&accepted.payload).unwrap();
+    alternate["issued_at"] = (alternate["issued_at"].as_u64().unwrap() + 1).into();
+    let alternate = wire::sign(&alternate.to_string(), &successor_key).unwrap();
+    assert!(wire::record_handoff(&mut f.origin(), &anchor, &handoff, &alternate).is_err());
+    assert_eq!(
+        wire::recover_handoff(&f.origin(), &anchor, &readback).unwrap(),
+        recorded
+    );
 
     // A legacy journal retains the original payload digests. The same
     // independently signed pair can fill the newly added evidence record.
