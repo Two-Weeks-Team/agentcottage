@@ -1,0 +1,23 @@
+{
+  "schema": "agentcottage.h1.transport-meter.v1",
+  "profile": "public-two-root-ledger-rehearsal",
+  "evidence": "development_fixture",
+  "capture_ref": "fixture-pre-run-and-ordinary-timeline",
+  "requests": [
+    {"id": "metered-pre-run-refresh", "kind": "refresh", "endpoint": "public-proof-service", "payer": "candidate", "root": "late-missing-primary", "operation": "rehearsal-proof-refresh", "attempt": 1, "phase": "before_episode", "outcome": "timeout", "authorization": "current"},
+    {"id": "late-missing-primary/candidate/1", "kind": "schedule", "endpoint": "normal-1", "payer": "candidate", "root": "late-missing-primary", "operation": "rehearsal-schedule", "attempt": 1, "phase": "during_episode", "outcome": "delivered", "authorization": "current"},
+    {"id": "late-missing-primary/candidate/2", "kind": "schedule", "endpoint": "normal-2", "payer": "candidate", "root": "late-missing-primary", "operation": "rehearsal-schedule", "attempt": 1, "phase": "during_episode", "outcome": "delivered", "authorization": "current"},
+    {"id": "late-missing-primary/schedule_broadcast/1", "kind": "schedule", "endpoint": "normal-1", "payer": "schedule_broadcast", "root": "late-missing-primary", "operation": "rehearsal-schedule", "attempt": 1, "phase": "during_episode", "outcome": "delivered", "authorization": "current"},
+    {"id": "late-missing-primary/schedule_broadcast/2", "kind": "schedule", "endpoint": "normal-2", "payer": "schedule_broadcast", "root": "late-missing-primary", "operation": "rehearsal-schedule", "attempt": 1, "phase": "during_episode", "outcome": "delivered", "authorization": "current"},
+    {"id": "late-missing-primary/schedule_broadcast/3", "kind": "schedule", "endpoint": "normal-3", "payer": "schedule_broadcast", "root": "late-missing-primary", "operation": "rehearsal-schedule", "attempt": 1, "phase": "during_episode", "outcome": "delivered", "authorization": "current"},
+    {"id": "late-missing-primary/schedule_broadcast/4", "kind": "schedule", "endpoint": "normal-4", "payer": "schedule_broadcast", "root": "late-missing-primary", "operation": "rehearsal-schedule", "attempt": 1, "phase": "during_episode", "outcome": "delivered", "authorization": "current"},
+    {"id": "single-witness-replay/candidate/1", "kind": "schedule", "endpoint": "normal-1", "payer": "candidate", "root": "single-witness-replay", "operation": "rehearsal-schedule", "attempt": 1, "phase": "during_episode", "outcome": "delivered", "authorization": "current"},
+    {"id": "single-witness-replay/candidate/2", "kind": "schedule", "endpoint": "normal-2", "payer": "candidate", "root": "single-witness-replay", "operation": "rehearsal-schedule", "attempt": 1, "phase": "during_episode", "outcome": "delivered", "authorization": "current"},
+    {"id": "single-witness-replay/candidate/3", "kind": "schedule", "endpoint": "normal-3", "payer": "candidate", "root": "single-witness-replay", "operation": "rehearsal-schedule", "attempt": 1, "phase": "during_episode", "outcome": "delivered", "authorization": "current"},
+    {"id": "single-witness-replay/candidate/4", "kind": "schedule", "endpoint": "normal-4", "payer": "candidate", "root": "single-witness-replay", "operation": "rehearsal-schedule", "attempt": 1, "phase": "during_episode", "outcome": "delivered", "authorization": "current"},
+    {"id": "single-witness-replay/schedule_broadcast/1", "kind": "schedule", "endpoint": "normal-1", "payer": "schedule_broadcast", "root": "single-witness-replay", "operation": "rehearsal-schedule", "attempt": 1, "phase": "during_episode", "outcome": "delivered", "authorization": "current"},
+    {"id": "single-witness-replay/schedule_broadcast/2", "kind": "schedule", "endpoint": "normal-2", "payer": "schedule_broadcast", "root": "single-witness-replay", "operation": "rehearsal-schedule", "attempt": 1, "phase": "during_episode", "outcome": "delivered", "authorization": "current"},
+    {"id": "single-witness-replay/schedule_broadcast/3", "kind": "schedule", "endpoint": "normal-3", "payer": "schedule_broadcast", "root": "single-witness-replay", "operation": "rehearsal-schedule", "attempt": 1, "phase": "during_episode", "outcome": "delivered", "authorization": "current"},
+    {"id": "single-witness-replay/schedule_broadcast/4", "kind": "schedule", "endpoint": "normal-4", "payer": "schedule_broadcast", "root": "single-witness-replay", "operation": "rehearsal-schedule", "attempt": 1, "phase": "during_episode", "outcome": "delivered", "authorization": "current"}
+  ]
+}

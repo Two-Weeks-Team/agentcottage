@@ -1,0 +1,22 @@
+{
+  "schema": "agentcottage.h1.request-allocation.v1",
+  "profile": "public-two-root-ledger-rehearsal",
+  "zero_incremental_proof": [],
+  "rows": [
+    {"request_id": "metered-pre-run-refresh", "beneficiaries": ["candidate"]},
+    {"request_id": "late-missing-primary/candidate/1", "beneficiaries": ["candidate"]},
+    {"request_id": "late-missing-primary/candidate/2", "beneficiaries": ["candidate"]},
+    {"request_id": "late-missing-primary/schedule_broadcast/1", "beneficiaries": ["schedule_broadcast"]},
+    {"request_id": "late-missing-primary/schedule_broadcast/2", "beneficiaries": ["schedule_broadcast"]},
+    {"request_id": "late-missing-primary/schedule_broadcast/3", "beneficiaries": ["schedule_broadcast"]},
+    {"request_id": "late-missing-primary/schedule_broadcast/4", "beneficiaries": ["schedule_broadcast"]},
+    {"request_id": "single-witness-replay/candidate/1", "beneficiaries": ["candidate"]},
+    {"request_id": "single-witness-replay/candidate/2", "beneficiaries": ["candidate"]},
+    {"request_id": "single-witness-replay/candidate/3", "beneficiaries": ["candidate"]},
+    {"request_id": "single-witness-replay/candidate/4", "beneficiaries": ["candidate"]},
+    {"request_id": "single-witness-replay/schedule_broadcast/1", "beneficiaries": ["schedule_broadcast"]},
+    {"request_id": "single-witness-replay/schedule_broadcast/2", "beneficiaries": ["schedule_broadcast"]},
+    {"request_id": "single-witness-replay/schedule_broadcast/3", "beneficiaries": ["schedule_broadcast"]},
+    {"request_id": "single-witness-replay/schedule_broadcast/4", "beneficiaries": ["schedule_broadcast"]}
+  ]
+}

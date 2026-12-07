@@ -6,7 +6,12 @@ mod score;
 
 use model::{Case, CaseRun, Label, Manifest, SCHEMA};
 use serde::{Serialize, de::DeserializeOwned};
-use std::{fs::File, io, process::ExitCode};
+use sha2::{Digest, Sha256};
+use std::{
+    fs::{self, File},
+    io,
+    process::ExitCode,
+};
 
 #[cfg(test)]
 mod tests;
@@ -19,6 +24,15 @@ fn read<T: DeserializeOwned>(path: &str, schema: &str) -> Result<Vec<T>, String>
         return Err(format!("{path}: expected schema {schema}"));
     }
     Ok(manifest.rows)
+}
+
+fn read_pinned<T: DeserializeOwned>(path: &str, expected: &str) -> Result<T, String> {
+    let bytes = fs::read(path).map_err(|error| format!("{path}: {error}"))?;
+    let digest = format!("{:x}", Sha256::digest(&bytes));
+    if digest != expected {
+        return Err(format!("{path}: input does not match the pinned SHA-256"));
+    }
+    serde_json::from_slice(&bytes).map_err(|error| format!("{path}: {error}"))
 }
 
 fn emit(output: &impl Serialize) -> Result<(), String> {
@@ -44,6 +58,23 @@ fn execute(args: &[String]) -> Result<u8, String> {
             emit(&resilient::run_fixtures(fixtures)?)?;
             Ok(0)
         }
+        [command, policy, policy_digest, meter, meter_digest, allocation, allocation_digest]
+            if command == "audit-h1-ledger" =>
+        {
+            let report = ledger::reconcile(
+                &read_pinned(policy, policy_digest)?,
+                &read_pinned(meter, meter_digest)?,
+                &read_pinned(allocation, allocation_digest)?,
+            )?;
+            emit(&serde_json::json!({
+                "schema": "agentcottage.h1.request-audit.v1",
+                "policy_sha256": policy_digest,
+                "meter_sha256": meter_digest,
+                "allocation_sha256": allocation_digest,
+                "report": report
+            }))?;
+            Ok(0)
+        }
         [command, cases, labels, traces]
             if command == "score" || command == "score-development" =>
         {
@@ -55,7 +86,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             Ok(u8::from(!report.passed))
         }
         _ => Err(
-            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES"
+            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA"
                 .into(),
         ),
     }

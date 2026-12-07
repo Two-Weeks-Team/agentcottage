@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 pub(crate) const POLICY_SCHEMA: &str = "agentcottage.h1.policy-requests.v1";
 pub(crate) const METER_SCHEMA: &str = "agentcottage.h1.transport-meter.v1";
@@ -34,7 +34,7 @@ pub(crate) enum Phase {
     DuringEpisode,
 }
 
-#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[derive(Clone, Copy, Debug, Deserialize, Ord, PartialOrd, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub(crate) enum Outcome {
     Delivered,
@@ -139,6 +139,8 @@ pub(crate) struct ArmTotals {
     pub standalone_contacts: usize,
     pub standalone_by_kind: BTreeMap<Kind, usize>,
     pub unauthorized_payer_contacts: usize,
+    pub standalone_pre_episode_contacts: usize,
+    pub physical_by_outcome: BTreeMap<Outcome, usize>,
 }
 
 #[derive(Debug, Serialize)]
@@ -146,15 +148,236 @@ pub(crate) struct Audit {
     pub scope: &'static str,
     pub profile: String,
     pub evidence: Evidence,
+    pub capture_ref: String,
     pub physical_contacts: usize,
     pub arms: BTreeMap<Arm, ArmTotals>,
     pub candidate_contact_margin_met: Option<bool>,
 }
 
+type Pair<'a> = (Arm, &'a str);
+
 pub(crate) fn reconcile(
-    _policy: &PolicyTraces,
-    _meter: &Meter,
-    _plan: &AllocationPlan,
+    policy: &PolicyTraces,
+    meter: &Meter,
+    plan: &AllocationPlan,
 ) -> Result<Audit, String> {
-    Err("request reconciliation not implemented".into())
+    if policy.schema != POLICY_SCHEMA
+        || meter.schema != METER_SCHEMA
+        || plan.schema != ALLOCATION_SCHEMA
+        || !reference(&policy.profile)
+        || policy.profile != meter.profile
+        || policy.profile != plan.profile
+        || !reference(&meter.capture_ref)
+    {
+        return Err("missing or inconsistent schema, profile or capture reference".into());
+    }
+
+    let arms: BTreeSet<_> = policy.arms.iter().copied().collect();
+    let roots: BTreeSet<_> = policy.roots.iter().map(String::as_str).collect();
+    if arms.len() != policy.arms.len()
+        || !arms.contains(&Arm::Candidate)
+        || !arms.contains(&Arm::ScheduleBroadcast)
+        || roots.is_empty()
+        || roots.len() != policy.roots.len()
+        || roots.iter().any(|root| !reference(root))
+    {
+        return Err("invalid or duplicate frozen root or arm inventory".into());
+    }
+    let expected = index_policy_rows(policy, &arms, &roots)?;
+
+    let plan_rows = index_allocations(plan)?;
+    let mut totals: BTreeMap<_, ArmTotals> = arms
+        .iter()
+        .map(|arm| (*arm, ArmTotals::default()))
+        .collect();
+    let mut captured = BTreeSet::new();
+    let mut ordinals = BTreeMap::new();
+    let mut actual: BTreeMap<Pair<'_>, Vec<Contact>> = BTreeMap::new();
+    for event in &meter.requests {
+        if !captured.insert(event.id.as_str()) {
+            return Err(format!("duplicate request ID {}", event.id));
+        }
+        let root = event.root.as_deref();
+        if !arms.contains(&event.payer)
+            || root.is_some_and(|root| !roots.contains(root))
+            || !reference(&event.id)
+            || !reference(&event.operation)
+            || !reference(&event.endpoint)
+        {
+            return Err(format!(
+                "{}: invalid captured request fields or scope",
+                event.id
+            ));
+        }
+        let ordinal = ordinals
+            .entry((
+                event.payer,
+                root,
+                event.kind,
+                &event.operation,
+                &event.endpoint,
+            ))
+            .or_insert(0_u32);
+        if ordinal.checked_add(1) != Some(event.attempt) {
+            return Err(format!("{}: invalid attempt ordinal", event.id));
+        }
+        *ordinal = event.attempt;
+        if event.kind.is_policy_contact() {
+            let root = root
+                .filter(|_| event.phase == Phase::DuringEpisode)
+                .ok_or_else(|| {
+                    format!(
+                        "{}: ordinary policy lookup requires an in-episode root",
+                        event.id
+                    )
+                })?;
+            actual
+                .entry((event.payer, root))
+                .or_default()
+                .push(Contact {
+                    id: event.id.clone(),
+                    kind: event.kind,
+                    endpoint: event.endpoint.clone(),
+                });
+        }
+
+        let allocation = plan_rows
+            .get(event.id.as_str())
+            .ok_or_else(|| format!("{}: missing allocation", event.id))?;
+        accumulate(event, allocation, &mut totals)?;
+    }
+    if plan_rows.keys().any(|id| !captured.contains(id)) {
+        return Err("allocation includes an unmetered request".into());
+    }
+    for (pair, row) in expected {
+        if row.attempts.as_slice() != actual.remove(&pair).as_deref().unwrap_or_default() {
+            return Err(format!(
+                "{} {:?}: ordered policy attempts differ from the meter",
+                row.root, row.arm
+            ));
+        }
+    }
+    validate_proof_inventory(policy, plan, &totals)?;
+
+    let candidate_contacts = totals[&Arm::Candidate].standalone_contacts;
+    let broadcast = &totals[&Arm::ScheduleBroadcast];
+    let margin = (roots.len() == 12
+        && broadcast.standalone_contacts == 26
+        && broadcast.standalone_by_kind.get(&Kind::Schedule) == Some(&26))
+    .then_some(candidate_contacts <= 18);
+    Ok(Audit {
+        scope: "h1_request_accounting_reconciled_for_supplied_inputs",
+        profile: policy.profile.clone(),
+        evidence: meter.evidence,
+        capture_ref: meter.capture_ref.clone(),
+        physical_contacts: meter.requests.len(),
+        arms: totals,
+        candidate_contact_margin_met: margin,
+    })
+}
+
+fn index_policy_rows<'a>(
+    policy: &'a PolicyTraces,
+    arms: &BTreeSet<Arm>,
+    roots: &BTreeSet<&str>,
+) -> Result<BTreeMap<Pair<'a>, &'a PolicyRow>, String> {
+    let mut index = BTreeMap::new();
+    for row in &policy.rows {
+        if !arms.contains(&row.arm)
+            || !roots.contains(row.root.as_str())
+            || index.insert((row.arm, row.root.as_str()), row).is_some()
+        {
+            return Err("policy traces must contain a complete root and arm matrix".into());
+        }
+    }
+    if index.len() != roots.len() * arms.len() {
+        return Err("policy traces must contain a complete root and arm matrix".into());
+    }
+    Ok(index)
+}
+
+fn index_allocations(plan: &AllocationPlan) -> Result<BTreeMap<&str, &Allocation>, String> {
+    let mut index = BTreeMap::new();
+    for row in &plan.rows {
+        if index.insert(row.request_id.as_str(), row).is_some() {
+            return Err(format!("duplicate allocation for {}", row.request_id));
+        }
+    }
+    Ok(index)
+}
+
+fn accumulate(
+    event: &MeterEvent,
+    allocation: &Allocation,
+    totals: &mut BTreeMap<Arm, ArmTotals>,
+) -> Result<(), String> {
+    let beneficiaries: BTreeSet<_> = allocation.beneficiaries.iter().copied().collect();
+    if beneficiaries.len() != allocation.beneficiaries.len() {
+        return Err(format!("{}: duplicate beneficiary", event.id));
+    }
+    if !beneficiaries.contains(&event.payer) {
+        return Err(format!("{}: allocation omits the request payer", event.id));
+    }
+    if event.kind.is_policy_contact() && beneficiaries.len() != 1 {
+        return Err(format!(
+            "{}: ordinary policy lookup cannot have a shared allocation",
+            event.id
+        ));
+    }
+    let payer = totals
+        .get_mut(&event.payer)
+        .expect("captured payer verified");
+    payer.physical_payer_contacts += 1;
+    payer.unauthorized_payer_contacts += usize::from(event.authorization == Authorization::Denied);
+    *payer.physical_by_outcome.entry(event.outcome).or_default() += 1;
+    for beneficiary in beneficiaries {
+        let arm = totals
+            .get_mut(&beneficiary)
+            .ok_or_else(|| format!("{}: unknown allocation beneficiary", event.id))?;
+        arm.standalone_contacts += 1;
+        *arm.standalone_by_kind.entry(event.kind).or_default() += 1;
+        arm.standalone_pre_episode_contacts += usize::from(event.phase == Phase::BeforeEpisode);
+    }
+    Ok(())
+}
+
+fn validate_proof_inventory(
+    policy: &PolicyTraces,
+    plan: &AllocationPlan,
+    totals: &BTreeMap<Arm, ArmTotals>,
+) -> Result<(), String> {
+    let mut inventory = BTreeSet::new();
+    for entry in &plan.zero_incremental_proof {
+        if !totals.contains_key(&entry.arm)
+            || !inventory.insert(entry.arm)
+            || !reference(&entry.inventory_ref)
+            || !reference(&entry.equivalent_access_ref)
+        {
+            return Err("invalid or duplicate proof inventory basis".into());
+        }
+    }
+    for row in policy.rows.iter().filter(|row| row.relied_on_proof) {
+        if totals[&row.arm]
+            .standalone_by_kind
+            .keys()
+            .all(|kind| kind.is_policy_contact())
+            && !inventory.contains(&row.arm)
+        {
+            return Err(format!(
+                "{:?}: zero incremental proof cost requires an explicit equivalent-access inventory",
+                row.arm
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn reference(value: &str) -> bool {
+    !value.is_empty() && value.trim() == value && !value.chars().any(char::is_control)
+}
+
+impl Kind {
+    fn is_policy_contact(self) -> bool {
+        matches!(self, Self::Schedule | Self::Advisory | Self::Registry)
+    }
 }
