@@ -1,0 +1,44 @@
+{
+  "arms": {
+    "candidate": {
+      "assigned": 12,
+      "modern_child_inputs": 17,
+      "normalized_broker_values": 17,
+      "observed_pinned": 12
+    },
+    "frozen_r21": {
+      "assigned": 12,
+      "frozen_child_inputs": 18,
+      "modern_child_inputs": 0,
+      "normalized_broker_values": 24,
+      "observed_frozen": 9,
+      "opaque_startup": 3
+    },
+    "independent_comparator": {
+      "assigned": 12,
+      "attested_comparator": 12,
+      "modern_child_inputs": 0,
+      "normalized_broker_values": 26
+    },
+    "schedule_broadcast": {
+      "assigned": 12,
+      "frozen_child_inputs": 24,
+      "modern_child_inputs": 0,
+      "normalized_broker_values": 26,
+      "observed_frozen": 12
+    }
+  },
+  "comparator_actual_executable_or_adapter_bytes_observed": 0,
+  "comparator_adapter_commitment": "fd831f9239e703d16f28bcb4728305ec329e879e937891de1fa776767a810f2e",
+  "comparator_policy_commitment": "02d8a528e2018f217c3edbad8c0ef9f004161e65d9ce27a22c3d76335b6506ab",
+  "confirmed_attempts": 98,
+  "effect_assignments": 48,
+  "input_sha256": {
+    "archive": "773dda8ace89dddf065937e7e026244c0e949707b4feabb7ad797d1fe856ae0a",
+    "author_fixture_generator": "08408f89a823a942cf80be8d7baeef68fd0d93ad09ea841f4a395278b10de8b1",
+    "source_admission": "eaa5f9cc563972a2e19b9ef0a705921164a18d86d12b3ed21992c044e01ff705"
+  },
+  "primary_profiles_inconclusive": 99,
+  "roots_with_equal_supplied_directory_bytes": 12,
+  "scope": "disclosed synthetic interface evidence inventory"
+}
