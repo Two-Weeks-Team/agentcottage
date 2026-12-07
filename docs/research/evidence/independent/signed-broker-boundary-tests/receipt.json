@@ -1,0 +1,94 @@
+{
+  "base_head": "11399d17072849504ce3c9c499000198b1b8e955",
+  "baseline_probe_exit": 1,
+  "evidence_head": "e87edf726fe9aa5dcc0261b7080036255043dd67",
+  "implementation_head": "a5e68292d42493f01f058e91942976976deed4fe",
+  "locked_rust_tests": 65,
+  "manifest_entries": 12,
+  "plan_head": "5ead28c35d99c544ea335301bc9a628c01cdbf06",
+  "replay_sha256": [
+    "72721e5a82227be0956925826069593314f773c69aa1f930d5dd30873cd1b944  /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/boundary/summary.json",
+    "9c3499f3edb419d73897388a84eeaaf3fa89471982894d1970057f1ad9d34d9d  /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/prior-probe/summary.json",
+    "ab7fa07c1566735828bb285705143f391ff069676379c480dda311a3481091dd  /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/prior-paired/summary.json"
+  ],
+  "scope": "project-internal verification of archived development controls",
+  "source_sha256": [
+    "5a48963ca945afcd13b7b7b5d7ec4afdb2dbed6c25f60b3c5656678744e7e7bf  docs/research/development/signed-broker-boundary-tests/SHA256SUMS",
+    "2051d8fe802ca3b3a2633469d137b35d1ebec7d26c7cc14c89dcb06483f2f078  docs/research/development/signed-broker-boundary-tests/first.tar.gz",
+    "adc82288881915d8bd4d4dc0fc00f4d14359f0caf487026d5dbfd857eda9bd4f  docs/research/development/signed-broker-reply/first.tar.gz"
+  ],
+  "steps": {
+    "boundary-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/reference /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/boundary",
+      "exit": 0
+    },
+    "boundary-probe": {
+      "command": "timeout 60 python3 -B docs/research/development/signed-broker-boundary-tests/probe.py /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/target/debug/agentcottage-research /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/boundary",
+      "exit": 0
+    },
+    "boundary-reference": {
+      "command": "tar -xzf docs/research/development/signed-broker-boundary-tests/first.tar.gz -C /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/reference",
+      "exit": 0
+    },
+    "exact-source": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code a5e68292d42493f01f058e91942976976deed4fe e87edf726fe9aa5dcc0261b7080036255043dd67 -- docs/research/r2",
+      "exit": 0
+    },
+    "frozen-pins": {
+      "command": "bash -c test\\ \\\"\\$\\(shasum\\ -a\\ 256\\ \\\"\\$1\\\"\\ \\|\\ cut\\ -d\\ \\\"\\ \\\"\\ -f\\ 1\\)\\\"\\ =\\ 9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83\\ \\&\\&\\ test\\ \\\"\\$\\(shasum\\ -a\\ 256\\ \\\"\\$2\\\"\\ \\|\\ cut\\ -d\\ \\\"\\ \\\"\\ -f\\ 1\\)\\\"\\ =\\ c5a959ecf2d45f0e7468644a724823a67c9937cf70f306263dadc6e92f4e2dbe _ /private/tmp/agentcottage-signed-broker-review.CpE8FK/frozen/docs/research/r2/target/release/agentcottage-research /private/tmp/agentcottage-signed-broker-review.CpE8FK/projection.py",
+      "exit": 0
+    },
+    "manifest": {
+      "command": "shasum -a 256 -c docs/research/development/signed-broker-boundary-tests/SHA256SUMS",
+      "exit": 0
+    },
+    "patch": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --check 11399d17072849504ce3c9c499000198b1b8e955 e87edf726fe9aa5dcc0261b7080036255043dd67",
+      "exit": 0
+    },
+    "prior-paired": {
+      "command": "timeout 60 python3 -B docs/research/development/signed-broker-reply/rehearse.py /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/target/debug/agentcottage-research /private/tmp/agentcottage-signed-broker-review.CpE8FK/frozen/docs/research/r2/target/release/agentcottage-research /private/tmp/agentcottage-signed-broker-review.CpE8FK/projection.py /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/prior-paired",
+      "exit": 0
+    },
+    "prior-paired-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/original/paired /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/prior-paired",
+      "exit": 0
+    },
+    "prior-probe": {
+      "command": "timeout 60 python3 -B docs/research/development/signed-broker-reply/probe.py /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/target/debug/agentcottage-research /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/prior-probe",
+      "exit": 0
+    },
+    "prior-probe-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/original/probe /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/prior-probe",
+      "exit": 0
+    },
+    "prior-reference": {
+      "command": "tar -xzf docs/research/development/signed-broker-reply/first.tar.gz -C /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/original",
+      "exit": 0
+    },
+    "r2-build": {
+      "command": "timeout 60 cargo build --locked --offline --manifest-path docs/research/r2/Cargo.toml --target-dir /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/target",
+      "exit": 0
+    },
+    "r2-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/r2/Cargo.toml --target-dir /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/target --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "r2-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "r2-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/r2/Cargo.toml --target-dir /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/target",
+      "exit": 0
+    },
+    "source-digests": {
+      "command": "shasum -a 256 docs/research/development/signed-broker-boundary-tests/SHA256SUMS docs/research/development/signed-broker-boundary-tests/first.tar.gz docs/research/development/signed-broker-reply/first.tar.gz",
+      "exit": 0
+    },
+    "summary-digests": {
+      "command": "shasum -a 256 /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/boundary/summary.json /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/prior-probe/summary.json /private/tmp/agentcottage-signed-broker-boundary-review.WPl86d/prior-paired/summary.json",
+      "exit": 0
+    }
+  }
+}
