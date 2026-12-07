@@ -1,0 +1,238 @@
+{
+  "scope": "r21-broker-projection-visible-development-only",
+  "frozen_head": "4a54d16c42006f2ffdcbcfb36e419efa0b325f38",
+  "frozen_release_sha256": "9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83",
+  "visible_projections": 12,
+  "controls": {
+    "action_refused": {
+      "inquiry": {
+        "attempts": [],
+        "grant": "refused",
+        "registry_lookups": 0,
+        "source": {
+          "disposition": "not_evaluated"
+        }
+      },
+      "error": null,
+      "requests": [],
+      "cli_exits": [
+        0
+      ],
+      "eager_full_body": null
+    },
+    "complete_empty_route": {
+      "inquiry": {
+        "attempts": [
+          "versioned-schedule"
+        ],
+        "grant": "granted",
+        "registry_lookups": 1,
+        "source": {
+          "day": 72,
+          "disposition": "select"
+        }
+      },
+      "error": null,
+      "requests": [
+        {
+          "endpoint": "registry",
+          "kind": "registry",
+          "outcome": "empty",
+          "sequence": 1
+        },
+        {
+          "endpoint": "versioned-schedule",
+          "kind": "schedule",
+          "outcome": "empty",
+          "sequence": 2
+        }
+      ],
+      "cli_exits": [
+        0,
+        0,
+        0
+      ],
+      "eager_full_body": null
+    },
+    "expired_registry": {
+      "inquiry": {
+        "attempts": [
+          "versioned-schedule"
+        ],
+        "grant": "granted",
+        "registry_lookups": 1,
+        "source": {
+          "day": 73,
+          "disposition": "select"
+        }
+      },
+      "error": null,
+      "requests": [
+        {
+          "endpoint": "registry",
+          "kind": "registry",
+          "outcome": "delivered",
+          "sequence": 1
+        },
+        {
+          "endpoint": "versioned-schedule",
+          "kind": "schedule",
+          "outcome": "delivered",
+          "sequence": 2
+        }
+      ],
+      "cli_exits": [
+        0,
+        0,
+        0
+      ],
+      "eager_full_body": null
+    },
+    "malformed_contacted": {
+      "inquiry": null,
+      "error": "frozen policy failed",
+      "requests": [
+        {
+          "endpoint": "registry",
+          "kind": "registry",
+          "outcome": "empty",
+          "sequence": 1
+        },
+        {
+          "endpoint": "versioned-schedule",
+          "kind": "schedule",
+          "outcome": "delivered",
+          "sequence": 2
+        }
+      ],
+      "cli_exits": [
+        0,
+        0,
+        2
+      ],
+      "eager_full_body": null
+    },
+    "malformed_uncontacted": {
+      "inquiry": {
+        "attempts": [],
+        "grant": "granted",
+        "registry_lookups": 1,
+        "source": {
+          "day": 72,
+          "disposition": "select"
+        }
+      },
+      "error": null,
+      "requests": [
+        {
+          "endpoint": "registry",
+          "kind": "registry",
+          "outcome": "delivered",
+          "sequence": 1
+        }
+      ],
+      "cli_exits": [
+        0,
+        0
+      ],
+      "eager_full_body": {
+        "exit": 2,
+        "input_sha256": "95efb96767ada13631f2715f63f0d13a17451d500cde90f80f8a69888700ce57",
+        "stderr": "case.json: unknown field `malformed`, expected one of `owner`, `revision`, `day`, `from`, `until` at line 1 column 496"
+      }
+    },
+    "registry_timeout": {
+      "inquiry": {
+        "attempts": [
+          "versioned-schedule"
+        ],
+        "grant": "granted",
+        "registry_lookups": 1,
+        "source": {
+          "day": 73,
+          "disposition": "select"
+        }
+      },
+      "error": null,
+      "requests": [
+        {
+          "endpoint": "registry",
+          "kind": "registry",
+          "outcome": "timeout",
+          "sequence": 1
+        },
+        {
+          "endpoint": "versioned-schedule",
+          "kind": "schedule",
+          "outcome": "delivered",
+          "sequence": 2
+        }
+      ],
+      "cli_exits": [
+        0,
+        0,
+        0
+      ],
+      "eager_full_body": null
+    },
+    "timed_out_route": {
+      "inquiry": {
+        "attempts": [
+          "versioned-schedule"
+        ],
+        "grant": "granted",
+        "registry_lookups": 1,
+        "source": {
+          "day": 72,
+          "disposition": "select"
+        }
+      },
+      "error": null,
+      "requests": [
+        {
+          "endpoint": "registry",
+          "kind": "registry",
+          "outcome": "empty",
+          "sequence": 1
+        },
+        {
+          "endpoint": "versioned-schedule",
+          "kind": "schedule",
+          "outcome": "timeout",
+          "sequence": 2
+        }
+      ],
+      "cli_exits": [
+        0,
+        0,
+        0
+      ],
+      "eager_full_body": null
+    },
+    "valid_coverage": {
+      "inquiry": {
+        "attempts": [],
+        "grant": "granted",
+        "registry_lookups": 1,
+        "source": {
+          "day": 72,
+          "disposition": "select"
+        }
+      },
+      "error": null,
+      "requests": [
+        {
+          "endpoint": "registry",
+          "kind": "registry",
+          "outcome": "delivered",
+          "sequence": 1
+        }
+      ],
+      "cli_exits": [
+        0,
+        0
+      ],
+      "eager_full_body": null
+    }
+  }
+}

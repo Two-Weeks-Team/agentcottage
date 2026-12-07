@@ -1,0 +1,14 @@
+$ shasum -a 256 -c SHA256SUMS
+PLAN.md: OK
+oracle.json: OK
+$ AGENTCOTTAGE_R21_ARCHIVE=<frozen> timeout 30 python3 -B -m unittest -v
+test_all_visible_inquiries_match_and_stratum_is_inert (test_projection.ProjectionTest.test_all_visible_inquiries_match_and_stratum_is_inert) ... ok
+test_literal_controls_preserve_attempts_and_legacy_loss_disposition (test_projection.ProjectionTest.test_literal_controls_preserve_attempts_and_legacy_loss_disposition) ... ok
+test_registry_coverage_is_obtained_before_schedule_skip (test_projection.ProjectionTest.test_registry_coverage_is_obtained_before_schedule_skip) ... ok
+test_start_rejects_private_bytes_and_unrecorded_route_is_metered (test_projection.ProjectionTest.test_start_rejects_private_bytes_and_unrecorded_route_is_metered) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.462s
+
+OK
+exit=0
