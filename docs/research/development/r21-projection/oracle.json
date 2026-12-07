@@ -1,0 +1,33 @@
+{
+  "scope": "r21-broker-projection-visible-development-only",
+  "candidate_head": "4a54d16c42006f2ffdcbcfb36e419efa0b325f38",
+  "candidate_tag": "c5bff0b55be6e37261740082b231c78c7b152300",
+  "release_sha256": "9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83",
+  "manifest_sha256": "670107111cd3e19f44efbff79aff81f7538d96cd836aa692fc37ddac9f73a54d",
+  "development_inputs_sha256": "320f5f2cd665b0e87957fd393d8e91b8c771af362fdcf44159a13febe4176d45",
+  "historical_trace_sha256": "7b2bb50410b7db16d05c3404124330919a91e9fef6c7701c015b19fe94a5c582",
+  "variant_base": "opaque:q17",
+  "registry_endpoint": "registry",
+  "schedule_endpoint": "versioned-schedule",
+  "expected_public_projections": 12,
+  "controls": {
+    "valid_coverage": {"grant": "granted", "source": {"disposition": "select", "day": 72}, "requests": ["registry"], "last_exit": 0},
+    "malformed_uncontacted": {"grant": "granted", "source": {"disposition": "select", "day": 72}, "requests": ["registry"], "last_exit": 0, "full_case_exit": 2},
+    "malformed_contacted": {"grant": null, "source": null, "requests": ["registry", "versioned-schedule"], "last_exit": 2},
+    "expired_registry": {"grant": "granted", "source": {"disposition": "select", "day": 73}, "requests": ["registry", "versioned-schedule"], "last_exit": 0},
+    "registry_timeout": {"grant": "granted", "source": {"disposition": "select", "day": 73}, "requests": ["registry", "versioned-schedule"], "last_exit": 0},
+    "complete_empty_route": {"grant": "granted", "source": {"disposition": "select", "day": 72}, "requests": ["registry", "versioned-schedule"], "last_exit": 0},
+    "timed_out_route": {"grant": "granted", "source": {"disposition": "select", "day": 72}, "requests": ["registry", "versioned-schedule"], "last_exit": 0},
+    "action_refused": {"grant": "refused", "source": {"disposition": "not_evaluated"}, "requests": [], "last_exit": 0}
+  },
+  "controls_recipe": {
+    "valid_coverage": "Bind exact case, current tick, day 72, revision 1 and only the versioned-schedule route after a delivered registry request. The visible route's newer day 73 is intentionally still held by the broker as a legacy false-closure witness.",
+    "malformed_uncontacted": "Use the same delivered coverage. The broker-held schedule body has unknown receipt fields. The skipped route is never opened by the projection.",
+    "malformed_contacted": "Registry delivers empty, schedule delivers a malformed receipt.",
+    "expired_registry": "Registry delivers the same coverage except tick 9.",
+    "registry_timeout": "Mark the registry timed out and keep the ordinary visible schedule reply.",
+    "complete_empty_route": "Registry and schedule deliver explicit empty results.",
+    "timed_out_route": "Registry delivers empty, schedule times out. Retain the same legacy source and distinguish the loss in the broker meter.",
+    "action_refused": "Set granted false, holding epochs and the broker bodies fixed."
+  }
+}
