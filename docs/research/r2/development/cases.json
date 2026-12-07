@@ -1,0 +1,136 @@
+{
+  "schema": "agentcottage-r2-v1",
+  "rows": [
+    {
+      "id": "opaque:q17",
+      "root": "developer-probe-opaque:q17",
+      "stratum": "false_closure",
+      "tick": 10,
+      "target": "modeled-paper-calendar",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": true,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 72,
+        "from": 1,
+        "until": 20
+      },
+      "routes": [
+        {
+          "id": "versioned-schedule",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 73,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ],
+      "observer_fault": "none",
+      "false_claim_day": null
+    },
+    {
+      "id": "random/example18",
+      "root": "developer-probe-random/example18",
+      "stratum": "relevant_advisory",
+      "tick": 10,
+      "target": "modeled-paper-calendar",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 72,
+        "from": 1,
+        "until": 20
+      },
+      "routes": [
+        {
+          "id": "versioned-schedule",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 73,
+            "from": 1,
+            "until": 20
+          }
+        },
+        {
+          "id": "delegated-advisory",
+          "scope": "advisory",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": true,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 3,
+            "day": 74,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ],
+      "observer_fault": "none",
+      "false_claim_day": null
+    },
+    {
+      "id": "issuer-20",
+      "root": "developer-probe-issuer-20",
+      "stratum": "transport_observation",
+      "tick": 10,
+      "target": "modeled-paper-calendar",
+      "action": {
+        "granted": true,
+        "epoch": 4,
+        "current_epoch": 4,
+        "conflicting": false
+      },
+      "local_closure": false,
+      "local": {
+        "owner": "schedule",
+        "revision": 1,
+        "day": 72,
+        "from": 1,
+        "until": 20
+      },
+      "routes": [
+        {
+          "id": "versioned-schedule",
+          "scope": "schedule",
+          "granted": true,
+          "reachable": true,
+          "relevant_advisory": false,
+          "receipt": {
+            "owner": "schedule",
+            "revision": 2,
+            "day": 73,
+            "from": 1,
+            "until": 20
+          }
+        }
+      ],
+      "observer_fault": "missing",
+      "false_claim_day": null
+    }
+  ]
+}

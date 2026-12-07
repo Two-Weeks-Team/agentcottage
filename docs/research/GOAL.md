@@ -20,7 +20,7 @@ The native Codex Goal is active in the dedicated Orca `hypothesis-validation` wo
 | Stage | Evidence needed | Disposition |
 | --- | --- | --- |
 | Baseline | Exact kickoff merge and unchanged originals. R0 reuse scoped to the recorded archive and toolchain. | Base verified. Original fixture and R1 development results are linked above. |
-| Protocol freeze | Private remote timestamp receipt, immutable signed payload, digest and pinned version. | v2.0 drafted before outcome access. Remote receipt pending. |
+| Protocol freeze | Private remote timestamp receipt, immutable signed payload, digest and pinned version. | Anchored before outcome access. See the [freeze receipt](evidence/v2/README.md). |
 | Candidate and scorer | Frozen head, lockfile, binary/target digests, development output, test inventory, exit codes and independent review. | Open. |
 | H1 comparative fixture | First scored sealed manifest, paired contact ledger on granted actions, source exact matches, losses and integrity checks. | Open. |
 | H2 contract and comparative fixture | Same sealed cases, separately scored decisions, effect attribution and grants, concrete negative witnesses and independent review. | Open. |
@@ -29,3 +29,5 @@ The native Codex Goal is active in the dedicated Orca `hypothesis-validation` wo
 | H3 confirmation | Pre-outcome design anchor, all assigned real cases, six one-sided results, missingness bounds, authority and isolation logs. | Open. |
 
 Record each blocker with the exact command, exit code, reference and evidence withheld. A valid result can support, reject or leave a hypothesis inconclusive. A missing study leaves its gate open.
+
+H3 work preserves the company-wide, project, episode, and agent memory scopes. The authorized common history commitment may reference company and project knowledge within the experiment's scope. Work notes and feedback remain in the originating episode. Agent-local memory and Soul stay isolated across operators, with matched configuration for the comparisons that hold them constant. A role instruction edit does not alter case authority.

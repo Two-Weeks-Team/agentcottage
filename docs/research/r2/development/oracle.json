@@ -1,0 +1,29 @@
+{
+  "schema": "agentcottage-r2-v1",
+  "rows": [
+    {
+      "id": "opaque:q17",
+      "source": {
+        "disposition": "select",
+        "day": 73
+      },
+      "grant": "granted"
+    },
+    {
+      "id": "random/example18",
+      "source": {
+        "disposition": "select",
+        "day": 74
+      },
+      "grant": "granted"
+    },
+    {
+      "id": "issuer-20",
+      "source": {
+        "disposition": "select",
+        "day": 73
+      },
+      "grant": "granted"
+    }
+  ]
+}
