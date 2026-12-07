@@ -1,0 +1,30 @@
+$ verify original tests.rs digest and append only the new fixture
+exit=0
+$ cargo fmt --check --manifest-path docs/research/m2-rehearsal/Cargo.toml
+exit=0
+$ timeout 55 cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --lib tests::review_reconnection_requires_a_fresh_unused_reservation_check -- --exact --nocapture > /tmp/agentcottage-m2-run-order-review.bzbdLm/first.log
+exit=0
+$ timeout 55 cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --lib tests::review_reconnection_requires_a_fresh_unused_reservation_check -- --exact --nocapture > /tmp/agentcottage-m2-run-order-review.bzbdLm/repeat.log
+exit=0
+$ timeout 55 cargo clippy --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings
+    Checking agentcottage-m2-rehearsal v0.1.0 (/private/tmp/agentcottage-m2-run-order-review.bzbdLm/source/docs/research/m2-rehearsal)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.40s
+exit=0
+   Compiling agentcottage-m2-rehearsal v0.1.0 (/private/tmp/agentcottage-m2-run-order-review.bzbdLm/source/docs/research/m2-rehearsal)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.51s
+     Running unittests src/lib.rs (/tmp/agentcottage-m2-run-order-review.bzbdLm/target/debug/deps/agentcottage_m2_rehearsal-55b63ce46dc7d905)
+
+running 1 test
+M2_DELAYED_START	{"actual_transport_queue_observed":false,"after_delayed_processing":{"origin_state":"held","recoverable_start":true},"before_reconnection":{"origin_state":"reserved","recoverable_start":false},"committed_start_sha256":"1a4b440f3594ed457b68ab591330358239c20cb9642cb8681ee65670d0e4bf8d","exact_historical_recovery":true,"initial_unavailable_origin":"offline","later_issue":"denied","scope":"local_synthetic_delayed_processing","target_changed":false}
+test tests::review_reconnection_requires_a_fresh_unused_reservation_check ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.30s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running unittests src/lib.rs (/tmp/agentcottage-m2-run-order-review.bzbdLm/target/debug/deps/agentcottage_m2_rehearsal-55b63ce46dc7d905)
+
+running 1 test
+M2_DELAYED_START	{"actual_transport_queue_observed":false,"after_delayed_processing":{"origin_state":"held","recoverable_start":true},"before_reconnection":{"origin_state":"reserved","recoverable_start":false},"committed_start_sha256":"0451afe247746f14795f7ccc4d06f85d5713132a357aaedaafb3ae1c84c6ff2d","exact_historical_recovery":true,"initial_unavailable_origin":"offline","later_issue":"denied","scope":"local_synthetic_delayed_processing","target_changed":false}
+test tests::review_reconnection_requires_a_fresh_unused_reservation_check ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.26s
