@@ -1,0 +1,7 @@
+# Historical anchors and artifact preservation recheck
+
+Read-only check of the four R2 and R2.1 preregistration and candidate references, private methods reference and kickoff `main`. Use exact references from the preserved manuscript, freeze records and methods receipt. Compare current server object IDs, local annotated tags, peeled commits, SSH signatures and tag-bound protocol or candidate manifest digests. Use the project allowed-signers file from the initial protocol commit. Its check establishes the recorded study-key signature. Existing server receipts remain the source for historical registration time and scope.
+
+Compare the two published first-result summaries in the independent and author Git heads with their cited archival Git objects. Check both manuscript v1.0 source and PDF in the author head against the original publication. Use sanitized result Markdown, versioned methods, approved manuscript files and freeze metadata only. Do not open protected original scores, traces, holdout cases or labels. No network write or action on the prior goal or paired device is part of the check.
+
+Preserve exact commands, reads, exits and any discrepancy. A current unchanged reference does not establish permission for a fresh experiment. Consult only existing project channels to determine whether any new operating reference is available. The comparison, M2 and H3 may advance only under their previously specified roles and approved scope.
