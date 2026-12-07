@@ -6,8 +6,8 @@ The [prospective plan](PLAN.md) fixes a pair of synthetic distributions
 under the existing [H3 protocol](../../PREREGISTRATION-V2.md#h3--appointments-with-measured-real-work).
 In the favorable distribution, the staffed arm costs 85 and both controls
 cost 100. In the boundary-null distribution, the staffed arm costs 85 in
-127 of 128 cases in expectation and incurs a recovery cost of 2,005 with
-probability 1/128. Its average cost is then exactly 100. Time and quality
+127 of 128 cases in expectation. With probability 1/128, its total
+staffed cost is 2,005, an increment of 1,920. Its average cost is exactly 100. Time and quality
 stay at the favorable values in both distributions.
 
 When none of the `n` matched triples contains the spike, the entire
