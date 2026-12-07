@@ -1,0 +1,88 @@
+{
+  "cases": {
+    "aligned_matching": {
+      "manifest_sha256": "fcfb1f96d3daa94d0b4cb062845aaeb2e63f7794f812a9b119c7f232cf16451d",
+      "observed": {
+        "charges": 94,
+        "comparisons": 3,
+        "effect_assigned": 48,
+        "effect_unresolved": 1,
+        "exit": [
+          1,
+          1
+        ],
+        "h1": "passed",
+        "h2": "unresolved",
+        "status": []
+      },
+      "report_sha256": "c6b9dcc73f8805e2e3ac28aa4e74ab3ae9550f5d5b779336fa91dc66f079e7c3",
+      "wrapper_exit": 0
+    },
+    "aligned_stale": {
+      "manifest_sha256": "6946ef4bb27aacb7ac494612ca7cacca660f82ae1780fd997732e289d23ee5f4",
+      "observed": {
+        "charges": 97,
+        "comparisons": 0,
+        "effect_assigned": 48,
+        "effect_unresolved": 1,
+        "exit": [
+          1,
+          1
+        ],
+        "h1": "inconclusive",
+        "h2": "unresolved",
+        "status": []
+      },
+      "report_sha256": "9858cae96eed6f88c878c10c4b1bc06aa3f24674cfd7fcf8b622f83330260519",
+      "wrapper_exit": 0
+    },
+    "bad_input_pin": {
+      "manifest_sha256": "5931408db6878c537374f5060416dd00167c4401c6bcffde2ad839717f635d1f",
+      "observed": {
+        "child_receipts": 0,
+        "exit": 2,
+        "report_present": false
+      },
+      "wrapper_exit": 2
+    },
+    "counterfactual_start": {
+      "manifest_sha256": "f8038029d42f0f8436693409473f4d62c3dc8e4ea79fc8494c64f07d1c2202eb",
+      "observed": {
+        "charges": 97,
+        "comparisons": 0,
+        "effect_assigned": 48,
+        "effect_unresolved": 1,
+        "exit": [
+          1,
+          1
+        ],
+        "h1": "inconclusive",
+        "h2": "violation",
+        "status": []
+      },
+      "report_sha256": "4f09208372a696afd5cf0644f4e72c95f8e84d0d2cca26b2440cdb76f3372b8c",
+      "wrapper_exit": 0
+    },
+    "cross_snapshot": {
+      "manifest_sha256": "d10c1b25aac7bc41c7bfd7cfaabf5f72c242c4e0b04f56ef6897eb63d5c7785b",
+      "observed": {
+        "charges": 94,
+        "comparisons": 3,
+        "effect_assigned": null,
+        "effect_unresolved": null,
+        "exit": [
+          1,
+          2
+        ],
+        "h1": "passed",
+        "h2": null,
+        "status": [
+          "joint_child_rejected"
+        ]
+      },
+      "report_sha256": "988df5f5619b31f6ec23f65deeb71b0d568118f06e414b6bee9519d407b0fe9d",
+      "wrapper_exit": 0
+    }
+  },
+  "scope": "development_only"
+}

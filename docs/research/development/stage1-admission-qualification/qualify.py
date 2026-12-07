@@ -26,6 +26,7 @@ JOINT = {
     "joint": "joint_observations_sha256",
 }
 FILES = (*COMMON, *CONDITION, *JOINT)
+SHARED_REPORTS = ("coverage", "source", "submitted_ledger")
 SCHEMAS = {
     "condition": "agentcottage.h1.condition-admitted-development.v1",
     "joint": "agentcottage.h1h2.crossed-joint-development.v1",
@@ -45,12 +46,15 @@ def digest(data):
 
 
 def bound(pins, body, kind):
-    return (
-        isinstance(body, dict)
-        and body.get("schema") == SCHEMAS[kind]
-        and all(body.get(field) == pins[name] for name, field in COMMON.items())
-        and isinstance(body.get(kind), dict)
-    )
+    if not isinstance(body, dict) or body.get("schema") != SCHEMAS[kind]:
+        return False
+    if any(body.get(field) != pins[name] for name, field in COMMON.items()):
+        return False
+    if not all(isinstance(body.get(key), dict) for key in (*SHARED_REPORTS, kind)):
+        return False
+    if kind == "condition":
+        return isinstance(body.get("report"), dict)
+    return isinstance(body["joint"].get("effect_audit"), dict)
 
 
 def unqualified(pins, body, kind):
@@ -67,11 +71,10 @@ def combine(pins, condition, joint):
     problems = [issue for issue in (condition_issue, joint_issue) if issue]
     h1 = None
     h2 = None
-    common_fields = ("coverage", "source", "submitted_ledger")
     if not condition_issue:
-        h1 = {key: condition[key] for key in (*common_fields, "condition", "report")}
+        h1 = {key: condition[key] for key in (*SHARED_REPORTS, "condition", "report")}
     if not joint_issue:
-        if h1 is not None and any(h1[key] != joint[key] for key in common_fields):
+        if h1 is not None and any(h1[key] != joint[key] for key in SHARED_REPORTS):
             problems.append("common_receipt_disagreement")
         else:
             h2 = joint["joint"]
