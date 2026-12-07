@@ -1,0 +1,39 @@
+{
+  "observed_utc": "2026-12-07T22:16:13Z",
+  "pilot": {
+    "branch": "refs/heads/AgentCottage/native-validation-pilot",
+    "displayName": "native-validation-pilot",
+    "head": "1460755873575c1ef73734065f27cad6402078ad"
+  },
+  "worktreeInventory": {
+    "ok": true,
+    "pilot": [
+      {
+        "attachedAgents": 0,
+        "displayName": "native-validation-pilot"
+      }
+    ],
+    "total": 14,
+    "truncated": false
+  },
+  "agentInventory": {
+    "matchingAgents": 0,
+    "ok": true,
+    "truncated": false
+  },
+  "worktreeReferences": {
+    "count": 36,
+    "nonProjectPrCount": 0,
+    "ok": true,
+    "types": [
+      "pr"
+    ]
+  },
+  "issues": {
+    "count": 0
+  },
+  "remoteRefs": [
+    "d54d8a9736b106cf8db53d9ca88387e7996ff225\trefs/heads/ComBba/agentcottage-stage1-methods-v0.11",
+    "1460755873575c1ef73734065f27cad6402078ad\trefs/heads/main"
+  ]
+}

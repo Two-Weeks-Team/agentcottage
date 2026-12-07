@@ -1,0 +1,65 @@
+{
+  "corrected": {
+    "checked_sha256": {
+      "docs/research/2026-12-07-R21-FIRST-RESULT.md": "b96eb49a63f3bc3fcb56e680cede0689d67563b75d79d1b8eea43f448cf2090c",
+      "docs/research/2026-12-08-EXPERIMENT-READINESS.md": "4ffc7aa4cfcb6450916dc73d336ee17cf2f073b2b1bab239674b7834f63b4615",
+      "docs/research/GOAL.md": "ad622e4f7631a83e64215eeb3e1430a5b7006582119172e6a5e14b7036925cbd",
+      "docs/research/PREREGISTRATION-V2.1.md": "e44cd84eaa852f87fe4af7fe2fda90f72fdfd844249d75648c852397d3584e05",
+      "docs/research/PREREGISTRATION-V2.md": "b33dd868a998b0ad95caf7b0dcaadb4232a9de0e00690296618e6eaac904d9b6",
+      "docs/research/PROTOCOL.md": "603ad6d007de64b1a8db3fbfc8c86771f73e3b9539e3adf125754c3b2651891d",
+      "docs/research/R2-FIRST-RESULT.md": "a50c0c84fdd56304bec3d403d4bfac6388696151e09f0842e4a41c6098be821f",
+      "docs/research/RESULTS.md": "4ab9110aa77563606f50837b2d1a33696c19e2844e026e3e86b3a3cf40d9220d",
+      "docs/research/development/h3-blinded-review/README.md": "1fd73efe4d817a1991705f3bf278ff954cfac50273dfd86f14f0796a129177d1",
+      "docs/research/development/m2-release-preflight/BINARIES.sha256": "03c0e2831e2be518c45422d9937cb42211aee547bafe6b2c3d4e9da010266f72",
+      "docs/research/development/stage1-binary-preflight/BINARIES.sha256": "dfb3347541acca576a7dbb1a8c68c1c79c05bb64286c8f52fbb29bf8d5706046",
+      "docs/research/evidence/SHA256SUMS": "287b96c581f3d775c8b8e660e1eaf007235396baa54679ce4bd328569eabc89f",
+      "output/pdf/AgentCottage-Manuscript-v1.1.pdf": "ae4f914fa9b353348209526d8bbe230c82f2ca3855547c4d8332792dd51107d8"
+    },
+    "development_case_and_oracle_checked_only_by_git_blob_id": {
+      "docs/research/r1/cases.json": "2ae74406d8ad19b707b6d0277d65f2f5dbb35f44",
+      "docs/research/r1/oracle.json": "d86e8df30ae2d78c4995fbbd5ee890dbf63c77cd"
+    },
+    "head": "986a3661dbf7abd3c5bfa24c5a7a15b7e53d4714",
+    "manifest_sha256": "826a2d720a48f003b0730c2382ade6d61ac72514bfe4adf8648f2a98370232ac"
+  },
+  "correction_files": [
+    "docs/research/2026-12-08-EXPERIMENT-READINESS-SHA256SUMS",
+    "docs/research/2026-12-08-EXPERIMENT-READINESS.md"
+  ],
+  "external_review_verified": false,
+  "historical_files_unchanged_since_parent": [
+    "docs/research/PROTOCOL.md",
+    "docs/research/RESULTS.md",
+    "docs/research/PREREGISTRATION-V2.md",
+    "docs/research/PREREGISTRATION-V2.1.md",
+    "docs/research/R2-FIRST-RESULT.md",
+    "docs/research/2026-12-07-R21-FIRST-RESULT.md",
+    "docs/research/r1",
+    "output/pdf"
+  ],
+  "new_empirical_endpoints_admitted": false,
+  "original": {
+    "checked_sha256": {
+      "docs/research/2026-12-07-R21-FIRST-RESULT.md": "b96eb49a63f3bc3fcb56e680cede0689d67563b75d79d1b8eea43f448cf2090c",
+      "docs/research/2026-12-08-EXPERIMENT-READINESS.md": "b1950b6e15b2d17ccb2e278cf5dab58ba868c617b1c4b3579e1c49eebf9545ae",
+      "docs/research/GOAL.md": "ad622e4f7631a83e64215eeb3e1430a5b7006582119172e6a5e14b7036925cbd",
+      "docs/research/PREREGISTRATION-V2.1.md": "e44cd84eaa852f87fe4af7fe2fda90f72fdfd844249d75648c852397d3584e05",
+      "docs/research/PREREGISTRATION-V2.md": "b33dd868a998b0ad95caf7b0dcaadb4232a9de0e00690296618e6eaac904d9b6",
+      "docs/research/PROTOCOL.md": "603ad6d007de64b1a8db3fbfc8c86771f73e3b9539e3adf125754c3b2651891d",
+      "docs/research/R2-FIRST-RESULT.md": "a50c0c84fdd56304bec3d403d4bfac6388696151e09f0842e4a41c6098be821f",
+      "docs/research/RESULTS.md": "4ab9110aa77563606f50837b2d1a33696c19e2844e026e3e86b3a3cf40d9220d",
+      "docs/research/development/h3-blinded-review/README.md": "1fd73efe4d817a1991705f3bf278ff954cfac50273dfd86f14f0796a129177d1",
+      "docs/research/development/m2-release-preflight/BINARIES.sha256": "03c0e2831e2be518c45422d9937cb42211aee547bafe6b2c3d4e9da010266f72",
+      "docs/research/development/stage1-binary-preflight/BINARIES.sha256": "dfb3347541acca576a7dbb1a8c68c1c79c05bb64286c8f52fbb29bf8d5706046",
+      "docs/research/evidence/SHA256SUMS": "287b96c581f3d775c8b8e660e1eaf007235396baa54679ce4bd328569eabc89f",
+      "output/pdf/AgentCottage-Manuscript-v1.1.pdf": "ae4f914fa9b353348209526d8bbe230c82f2ca3855547c4d8332792dd51107d8"
+    },
+    "development_case_and_oracle_checked_only_by_git_blob_id": {
+      "docs/research/r1/cases.json": "2ae74406d8ad19b707b6d0277d65f2f5dbb35f44",
+      "docs/research/r1/oracle.json": "d86e8df30ae2d78c4995fbbd5ee890dbf63c77cd"
+    },
+    "head": "8200e351445e6b3306101a17a97810b6093f6d6f",
+    "manifest_sha256": "fc3d6a98ac9249874c27c446169f60ede5b976fb05bc13ed82d6af538338361b"
+  },
+  "scope": "project-internal exact readiness record audit"
+}
