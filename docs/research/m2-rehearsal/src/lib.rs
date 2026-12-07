@@ -1,12 +1,16 @@
-//! Local rehearsal of the M2 receipt boundary using separate SQLite files.
-//! Caller identities and online availability are test inputs in this crate.
+//! Local M2 receipt boundary using separate SQLite authority and receiver files.
+//! The Orca transport supplies actor enrollment and authenticated cross-host delivery.
 
-use rusqlite::{Connection, OptionalExtension, params};
+pub mod anchor;
+pub use anchor::VerifiedAnchor;
+
+use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
 use sha2::{Digest, Sha256};
 use std::{
     fs,
     io::Write,
     path::{Path, PathBuf},
+    time::UNIX_EPOCH,
 };
 
 #[cfg(test)]
@@ -16,12 +20,14 @@ pub const APPENDIX: &[u8] = b"\n<!-- AgentCottage native validation pilot M2-v1 
 
 #[derive(Debug, thiserror::Error)]
 pub enum PilotError {
-    #[error("fixture authority unavailable")]
+    #[error("start authority unavailable")]
     Offline,
     #[error("request denied: identity, target, grant or precondition mismatch")]
     Denied,
     #[error("invocation outcome is uncertain and requires a separate observation")]
     Uncertain,
+    #[error("system clock is before the Unix epoch")]
+    InvalidClock,
     #[error(transparent)]
     Database(#[from] rusqlite::Error),
     #[error(transparent)]
@@ -76,6 +82,56 @@ impl Intent {
 pub struct Prepared([u8; 32]);
 pub struct Start([u8; 32]);
 
+#[derive(Clone, Copy)]
+enum Run<'a> {
+    Fixture(&'a Intent),
+    Anchored(&'a VerifiedAnchor),
+}
+
+impl<'a> Run<'a> {
+    fn intent(self) -> &'a Intent {
+        match self {
+            Self::Fixture(intent) => intent,
+            Self::Anchored(anchor) => anchor.intent(),
+        }
+    }
+
+    fn anchor(self) -> Option<&'a VerifiedAnchor> {
+        match self {
+            Self::Fixture(_) => None,
+            Self::Anchored(anchor) => Some(anchor),
+        }
+    }
+
+    fn fingerprint(self) -> [u8; 32] {
+        let intent = self.intent().fingerprint();
+        match self {
+            Self::Fixture(_) => intent,
+            Self::Anchored(anchor) => {
+                let mut sha = Sha256::new();
+                sha.update(b"agentcottage-m2-anchored-start-v1\0");
+                sha.update(intent);
+                sha.update(anchor.manifest_digest);
+                sha.update(anchor.signers_digest);
+                sha.finalize().into()
+            }
+        }
+    }
+
+    fn ensure_active(self) -> Result<()> {
+        if let Some(anchor) = self.anchor() {
+            let now = UNIX_EPOCH
+                .elapsed()
+                .map_err(|_| PilotError::InvalidClock)?
+                .as_secs();
+            if !(anchor.valid_from..anchor.expires_at).contains(&now) {
+                return Err(PilotError::Denied);
+            }
+        }
+        Ok(())
+    }
+}
+
 pub struct Observation {
     actor: String,
     target: PathBuf,
@@ -109,30 +165,73 @@ impl Origin {
                 epoch INTEGER NOT NULL,
                 started INTEGER NOT NULL DEFAULT 0,
                 settled INTEGER NOT NULL DEFAULT 0
+            );
+            CREATE TABLE IF NOT EXISTS authority_anchor (
+                id TEXT PRIMARY KEY REFERENCES authority(id),
+                manifest_digest BLOB NOT NULL,
+                signers_digest BLOB NOT NULL,
+                valid_from INTEGER NOT NULL,
+                expires_at INTEGER NOT NULL
             )",
         )?;
         Ok(Self(connection))
     }
 
     pub fn reserve(&mut self, intent: &Intent, prepared: &Prepared) -> Result<()> {
-        let fingerprint = intent.fingerprint();
+        self.reserve_run(Run::Fixture(intent), prepared)
+    }
+
+    pub fn reserve_anchored(&mut self, anchor: &VerifiedAnchor, prepared: &Prepared) -> Result<()> {
+        self.reserve_run(Run::Anchored(anchor), prepared)
+    }
+
+    fn reserve_run(&mut self, run: Run<'_>, prepared: &Prepared) -> Result<()> {
+        let intent = run.intent();
+        let fingerprint = run.fingerprint();
         if !intent.valid_roles() || prepared.0 != fingerprint {
             return Err(PilotError::Denied);
         }
-        self.0.execute(
+        let reservation = self
+            .0
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        run.ensure_active()?;
+        reservation.execute(
             "INSERT INTO authority (id, fingerprint, epoch) VALUES (?1, ?2, ?3)
              ON CONFLICT (id) DO NOTHING",
             params![intent.id, &fingerprint[..], intent.epoch],
         )?;
-        self.state(intent)?;
+        Self::query_state(&reservation, run)?;
+        if let Some(anchor) = run.anchor() {
+            let (valid_from, expires_at) = lease_for_sql(anchor)?;
+            reservation.execute(
+                "INSERT INTO authority_anchor (id, manifest_digest, signers_digest, valid_from, expires_at)
+                 VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT (id) DO NOTHING",
+                params![
+                    intent.id,
+                    &anchor.manifest_digest[..],
+                    &anchor.signers_digest[..],
+                    valid_from,
+                    expires_at
+                ],
+            )?;
+        }
+        reservation.commit()?;
         Ok(())
     }
 
     pub fn state(&self, intent: &Intent) -> Result<AuthorityState> {
-        self.0
+        Self::query_state(&self.0, Run::Fixture(intent))
+    }
+
+    pub fn anchored_state(&self, anchor: &VerifiedAnchor) -> Result<AuthorityState> {
+        Self::query_state(&self.0, Run::Anchored(anchor))
+    }
+
+    fn query_state(connection: &Connection, run: Run<'_>) -> Result<AuthorityState> {
+        connection
             .query_row(
                 "SELECT started, settled FROM authority WHERE id = ?1 AND fingerprint = ?2",
-                params![intent.id, &intent.fingerprint()[..]],
+                params![run.intent().id, &run.fingerprint()[..]],
                 |row| match (row.get(0)?, row.get(1)?) {
                     (true, true) => Ok(AuthorityState::Settled),
                     (true, false) => Ok(AuthorityState::Held),
@@ -144,10 +243,19 @@ impl Origin {
     }
 
     pub fn revoke(&mut self, intent: &Intent) -> Result<()> {
+        self.revoke_run(Run::Fixture(intent))
+    }
+
+    pub fn revoke_anchored(&mut self, anchor: &VerifiedAnchor) -> Result<()> {
+        self.revoke_run(Run::Anchored(anchor))
+    }
+
+    fn revoke_run(&mut self, run: Run<'_>) -> Result<()> {
+        let intent = run.intent();
         let changes = self.0.execute(
             "UPDATE authority SET epoch = epoch + 1
              WHERE id = ?1 AND fingerprint = ?2 AND epoch = ?3",
-            params![intent.id, &intent.fingerprint()[..], intent.epoch],
+            params![intent.id, &run.fingerprint()[..], intent.epoch],
         )?;
         require_change(changes)
     }
@@ -169,15 +277,52 @@ impl Origin {
 }
 
 pub fn request_start(origin: Option<&mut Origin>, intent: &Intent) -> Result<Start> {
+    request_run_start(origin, Run::Fixture(intent))
+}
+
+pub fn request_anchored_start(
+    origin: Option<&mut Origin>,
+    anchor: &VerifiedAnchor,
+) -> Result<Start> {
+    request_run_start(origin, Run::Anchored(anchor))
+}
+
+fn request_run_start(origin: Option<&mut Origin>, run: Run<'_>) -> Result<Start> {
     let origin = origin.ok_or(PilotError::Offline)?;
-    let fingerprint = intent.fingerprint();
+    let intent = run.intent();
+    let fingerprint = run.fingerprint();
+    let anchor = run.anchor();
+    let anchor_digest = anchor.map(|anchor| &anchor.manifest_digest[..]);
+    let signers_digest = anchor.map(|anchor| &anchor.signers_digest[..]);
+    let lease = anchor.map(lease_for_sql).transpose()?;
     let changes = origin.0.execute(
         "UPDATE authority SET started = 1
-         WHERE id = ?1 AND fingerprint = ?2 AND epoch = ?3 AND started = 0",
-        params![intent.id, &fingerprint[..], intent.epoch],
+         WHERE id = ?1 AND fingerprint = ?2 AND epoch = ?3 AND started = 0
+           AND (?4 IS NULL OR EXISTS (
+               SELECT 1 FROM authority_anchor
+               WHERE id = ?1 AND manifest_digest = ?4 AND signers_digest = ?5
+                 AND valid_from = ?6 AND expires_at = ?7
+                 AND valid_from <= unixepoch() AND expires_at > unixepoch()
+           ))",
+        params![
+            intent.id,
+            &fingerprint[..],
+            intent.epoch,
+            anchor_digest,
+            signers_digest,
+            lease.map(|(valid_from, _)| valid_from),
+            lease.map(|(_, expires_at)| expires_at)
+        ],
     )?;
     require_change(changes)?;
     Ok(Start(fingerprint))
+}
+
+fn lease_for_sql(anchor: &VerifiedAnchor) -> Result<(i64, i64)> {
+    Ok((
+        i64::try_from(anchor.valid_from).map_err(|_| PilotError::Denied)?,
+        i64::try_from(anchor.expires_at).map_err(|_| PilotError::Denied)?,
+    ))
 }
 
 pub struct Receiver(Connection);
@@ -203,44 +348,56 @@ impl Receiver {
     }
 
     pub fn prepare(&mut self, intent: &Intent) -> Result<Prepared> {
+        self.prepare_run(Run::Fixture(intent))
+    }
+
+    pub fn prepare_anchored(&mut self, anchor: &VerifiedAnchor) -> Result<Prepared> {
+        self.prepare_run(Run::Anchored(anchor))
+    }
+
+    fn prepare_run(&mut self, run: Run<'_>) -> Result<Prepared> {
+        let intent = run.intent();
         if !intent.valid_roles() {
             return Err(PilotError::Denied);
         }
+        run.ensure_active()?;
         checked_payload(intent)?;
         let target = intent.target.to_str().ok_or(PilotError::Denied)?;
-        let fingerprint = intent.fingerprint();
+        let fingerprint = run.fingerprint();
         self.0.execute(
             "INSERT INTO receiver (id, fingerprint, target) VALUES (?1, ?2, ?3)
              ON CONFLICT (id) DO NOTHING",
             params![intent.id, &fingerprint[..], target],
         )?;
-        if self.phase(intent)?.as_deref() != Some("prepared") {
+        if self.phase(run)?.as_deref() != Some("prepared") {
             return Err(PilotError::Denied);
         }
         Ok(Prepared(fingerprint))
     }
 
-    fn phase(&self, intent: &Intent) -> Result<Option<String>> {
+    fn phase(&self, run: Run<'_>) -> Result<Option<String>> {
         Ok(self
             .0
             .query_row(
                 "SELECT phase FROM receiver WHERE id = ?1 AND fingerprint = ?2",
-                params![intent.id, &intent.fingerprint()[..]],
+                params![run.intent().id, &run.fingerprint()[..]],
                 |row| row.get(0),
             )
             .optional()?)
     }
 
-    fn begin(&mut self, intent: &Intent, start: &Start) -> Result<bool> {
-        if start.0 != intent.fingerprint() {
+    fn begin(&mut self, run: Run<'_>, start: &Start) -> Result<bool> {
+        let intent = run.intent();
+        if start.0 != run.fingerprint() {
             return Err(PilotError::Denied);
         }
-        match self.phase(intent)?.as_deref() {
+        match self.phase(run)?.as_deref() {
             Some("applied") => return Ok(false),
             Some("prepared") => {}
             Some("invoking") => return Err(PilotError::Uncertain),
             _ => return Err(PilotError::Denied),
         }
+        run.ensure_active()?;
         checked_payload(intent)?;
         let changes = self.0.execute(
             "UPDATE receiver SET phase = 'invoking'
@@ -254,14 +411,26 @@ impl Receiver {
     }
 
     pub fn apply(&mut self, intent: &Intent, start: &Start) -> Result<Application> {
-        if !self.begin(intent, start)? {
+        self.apply_run(Run::Fixture(intent), start)
+    }
+
+    pub fn apply_anchored(
+        &mut self,
+        anchor: &VerifiedAnchor,
+        start: &Start,
+    ) -> Result<Application> {
+        self.apply_run(Run::Anchored(anchor), start)
+    }
+
+    fn apply_run(&mut self, run: Run<'_>, start: &Start) -> Result<Application> {
+        if !self.begin(run, start)? {
             return Ok(Application::Replay);
         }
-        replace_exact(intent)?;
+        replace_exact(run)?;
         let changes = self.0.execute(
             "UPDATE receiver SET phase = 'applied'
              WHERE id = ?1 AND fingerprint = ?2 AND phase = 'invoking'",
-            params![intent.id, &start.0[..]],
+            params![run.intent().id, &start.0[..]],
         )?;
         if changes != 1 {
             return Err(PilotError::Uncertain);
@@ -296,7 +465,8 @@ fn checked_payload(intent: &Intent) -> Result<Vec<u8>> {
     Ok(payload)
 }
 
-fn replace_exact(intent: &Intent) -> Result<()> {
+fn replace_exact(run: Run<'_>) -> Result<()> {
+    let intent = run.intent();
     let parent = intent.target.parent().ok_or(PilotError::Denied)?;
     let payload = checked_payload(intent)?;
     let mut temporary = tempfile::NamedTempFile::new_in(parent)?;
@@ -306,6 +476,7 @@ fn replace_exact(intent: &Intent) -> Result<()> {
     temporary.write_all(&payload)?;
     temporary.as_file().sync_all()?;
     checked_payload(intent)?;
+    run.ensure_active()?;
     temporary
         .persist(&intent.target)
         .map_err(|error| error.error)?;
