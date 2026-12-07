@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.11 · 2026-12-07
+Execution record v1.12 · 2026-12-07
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
@@ -41,6 +41,23 @@ fixture contact when the pinned route returned unavailable, and the arm
 held its decision. This supplies the mechanism for fixed startup inputs.
 Control and provenance of the launcher pins remain part of sealed
 enrollment.
+
+The independently reviewed reply correction is an open private
+[draft PR #16](https://github.com/Two-Weeks-Team/agentcottage/pull/16)
+at `f9fd9a2e8845dc72b027b6e2fe5fd8f3632f581d`. The remote base
+matched the submitted PR #15 head `77efc86`. GitHub reported an empty
+check rollup. The separately recorded review `f8d2b92` verified the
+13-file manifest, 36 R2 tests and byte-stable process replays at that
+exact correction head. The fetched main remained at the kickoff merge.
+
+The independent frozen R2.1 projection record
+`6a0da4f:docs/research/development/r21-projection/README.md`
+reproduced the signed historical binary and all twelve public inquiry
+projections from three roots and four legacy arms. Its broker preserves
+explicitly empty and unavailable replies separately even though the
+old binary projects them to the same input. Keep that difference in
+stress cells. Full comparison still needs an independently operated
+policy, equivalent cost capture, methods review and a fresh private seal.
 
 The [metered pinned-stream benchmark](development/h1-stream-ledger/README.md)
 ran 51 paired public cells and 204 cost profiles. Both arms resolved
