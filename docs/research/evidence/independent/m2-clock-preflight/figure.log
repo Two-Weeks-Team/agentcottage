@@ -1,0 +1,16 @@
+2026-12-07T22:33:01Z
+3.12.4 3.10.8
++zsh:1> run=first
++zsh:1> python3 -B docs/research/evidence/independent/m2-clock-preflight/check_preflight.py /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation
++zsh:1> MPLCONFIGDIR=/private/tmp/agentcottage-r21-registry-availability.XY7bpw/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/m2-clock-preflight/render.py /private/tmp/agentcottage-m2-clock-review.4tMa38/first.json /private/tmp/agentcottage-m2-clock-review.4tMa38/first.png
++zsh:1> run=repeat
++zsh:1> python3 -B docs/research/evidence/independent/m2-clock-preflight/check_preflight.py /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation
++zsh:1> MPLCONFIGDIR=/private/tmp/agentcottage-r21-registry-availability.XY7bpw/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/m2-clock-preflight/render.py /private/tmp/agentcottage-m2-clock-review.4tMa38/repeat.json /private/tmp/agentcottage-m2-clock-review.4tMa38/repeat.png
++zsh:1> cmp /private/tmp/agentcottage-m2-clock-review.4tMa38/first.json /private/tmp/agentcottage-m2-clock-review.4tMa38/repeat.json
++zsh:1> cmp /private/tmp/agentcottage-m2-clock-review.4tMa38/first.png /private/tmp/agentcottage-m2-clock-review.4tMa38/repeat.png
++zsh:1> shasum -a 256 /private/tmp/agentcottage-m2-clock-review.4tMa38/first.json /private/tmp/agentcottage-m2-clock-review.4tMa38/first.png
+119673c2f223dd7f1e610c1811609c47c0855fed0e1d956ea400103f1d5c4d09  /private/tmp/agentcottage-m2-clock-review.4tMa38/first.json
+24817ee0ed3a59a2536d3cdb71824a53c73b25547acb6548c2557b29f997b3c5  /private/tmp/agentcottage-m2-clock-review.4tMa38/first.png
++zsh:1> set +x
+2026-12-07T22:33:03Z
+exit=0

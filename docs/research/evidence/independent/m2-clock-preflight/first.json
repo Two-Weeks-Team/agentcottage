@@ -1,0 +1,54 @@
+{
+  "actual_start_or_effect_verified": false,
+  "clock_offset_interval_ns": [
+    -490202000,
+    1956733000
+  ],
+  "conditional_timing_examples": [
+    {
+      "condition": "receiver_ahead",
+      "model_delivery_ns": 25000000,
+      "offset_ns": 1956732999,
+      "origin_receipt_issue_exceeds_receiver_now": false,
+      "request_issue_exceeds_origin_now": true
+    },
+    {
+      "condition": "aligned",
+      "model_delivery_ns": 25000000,
+      "offset_ns": 0,
+      "origin_receipt_issue_exceeds_receiver_now": false,
+      "request_issue_exceeds_origin_now": false
+    },
+    {
+      "condition": "receiver_behind",
+      "model_delivery_ns": 25000000,
+      "offset_ns": -490201999,
+      "origin_receipt_issue_exceeds_receiver_now": true,
+      "request_issue_exceeds_origin_now": false
+    }
+  ],
+  "evidence_head": "aee851c8e3a3714a056a48d5325200a960f596fc",
+  "fresh_receiver_signed_window_seconds_without_lease_cap": {
+    "lower_exclusive": 29,
+    "upper_inclusive": 30
+  },
+  "interval_width_ns": 2446935000,
+  "manifest_sha256": "abfcd193bf79f2f96dfc319256dd82bd4e07805c4f737e2516e9544ce66f52ca",
+  "monotonic_duration_ns": 1446929542,
+  "observed_unix_second": 1796682107,
+  "origin_bracket_relative_to_receiver_integer_second_ns": [
+    -956733000,
+    490202000
+  ],
+  "protected_raw_transcript_accessed": false,
+  "receiver_quantization_cell_relative_ns": [
+    0,
+    1000000000
+  ],
+  "reported_checkout_head": "1460755873575c1ef73734065f27cad6402078ad",
+  "reported_checkout_status": "clean",
+  "scope": "audited sanitized single paired setup observation plus calculated timing examples",
+  "signed_request_implementation": "5a2a4e7c2dd55adeadb7509e448021c6923f308b",
+  "wall_duration_ns": 1446935000,
+  "wall_minus_monotonic_ns": 5458
+}

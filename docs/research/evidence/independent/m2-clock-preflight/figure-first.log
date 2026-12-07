@@ -1,0 +1,12 @@
+2026-12-07T22:32:14Z
+3.12.4 3.10.8
++zsh:1> run=first
++zsh:1> MPLCONFIGDIR=/private/tmp/agentcottage-r21-registry-availability.XY7bpw/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/m2-clock-preflight/render.py /private/tmp/agentcottage-m2-clock-review.4tMa38/first.json /private/tmp/agentcottage-m2-clock-review.4tMa38/first.png
++zsh:1> run=repeat
++zsh:1> MPLCONFIGDIR=/private/tmp/agentcottage-r21-registry-availability.XY7bpw/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/m2-clock-preflight/render.py /private/tmp/agentcottage-m2-clock-review.4tMa38/repeat.json /private/tmp/agentcottage-m2-clock-review.4tMa38/repeat.png
++zsh:1> cmp /private/tmp/agentcottage-m2-clock-review.4tMa38/first.png /private/tmp/agentcottage-m2-clock-review.4tMa38/repeat.png
++zsh:1> shasum -a 256 /private/tmp/agentcottage-m2-clock-review.4tMa38/first.png
+eb312e13579c29b20fa64e64b99754e0a2ed5e55420f8ac7b52a1847d90b1605  /private/tmp/agentcottage-m2-clock-review.4tMa38/first.png
++zsh:1> set +x
+2026-12-07T22:32:15Z
+exit=0
