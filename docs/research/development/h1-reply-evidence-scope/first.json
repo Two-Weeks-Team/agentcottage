@@ -1,0 +1,56 @@
+{
+  "control": {
+    "assignment_count": 144,
+    "candidate_charges": 18,
+    "candidate_exact": 12,
+    "cell_disposition": "passed",
+    "coverage": {
+      "cancelled_before_send": 1,
+      "confirmed_attempts": 96,
+      "issues": [],
+      "matched_attempts": 96,
+      "pending_boundaries": 0
+    },
+    "scorer_exit": 1,
+    "source_errors": []
+  },
+  "input_pins": {
+    "control": {
+      "cost": "6b55cd94879e618aa51b5edd7de9580acb7b6939ec7705231f05d1816b4d3c5c",
+      "observations": "65c4ce553620422f028d754a0b6440f432d65ddf6bbdc2968efc3da0f79c19cd",
+      "oracle": "7d16e176999253c59d0f9f80616d6b8080c5ceff91c3b0ef95104413b06fb35f",
+      "plan": "adc67dda941214815a709d255b5edbaa8b424d5d4e883a766f007f8e58d90339",
+      "roster": "db9273cb79874363fa70892161652da70129e7844196a27fb8b929b9779dce78",
+      "runs": "e49cb721dc28c234499d10cc68d61b6634eda58fcbed360c7a1c97c0035c9207",
+      "scope": "bc98bf8aa52c20eb5df913b33dddcb56605cc03ad396027ac2155edc3e0d71d6"
+    },
+    "variant": {
+      "cost": "7afc2bdf8679b24ccb636acb6f14ce65e6af4fbd30272b64fbcff13a1a2f21d2",
+      "observations": "65c4ce553620422f028d754a0b6440f432d65ddf6bbdc2968efc3da0f79c19cd",
+      "oracle": "7d16e176999253c59d0f9f80616d6b8080c5ceff91c3b0ef95104413b06fb35f",
+      "plan": "adc67dda941214815a709d255b5edbaa8b424d5d4e883a766f007f8e58d90339",
+      "roster": "db9273cb79874363fa70892161652da70129e7844196a27fb8b929b9779dce78",
+      "runs": "8f284a56d83e60ad0ed9c37e0ba9e480834966cb5555a64b3c22e5962bc2ad62",
+      "scope": "bc98bf8aa52c20eb5df913b33dddcb56605cc03ad396027ac2155edc3e0d71d6"
+    }
+  },
+  "observer_bytes_equal": true,
+  "scope": "fixed synthetic transport observation and submitted source comparison",
+  "variant": {
+    "assignment_count": 144,
+    "candidate_charges": 18,
+    "candidate_exact": 11,
+    "cell_disposition": "failed",
+    "coverage": {
+      "cancelled_before_send": 1,
+      "confirmed_attempts": 96,
+      "issues": [],
+      "matched_attempts": 96,
+      "pending_boundaries": 0
+    },
+    "scorer_exit": 1,
+    "source_errors": [
+      "public-ordinary-0"
+    ]
+  }
+}
