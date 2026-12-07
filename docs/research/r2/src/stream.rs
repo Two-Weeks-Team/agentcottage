@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use std::io::{BufRead, Read, Write};
 
 pub(crate) const SCHEMA: &str = "agentcottage.h1.stream-development.v1";
+pub(crate) const PINNED_SCHEMA: &str = "agentcottage.h1.pinned-stream-development.v1";
 const MAX_LINE_BYTES: usize = 1_048_576;
 
 #[derive(Deserialize)]
@@ -26,6 +27,14 @@ struct Start {
     directory: Directory,
     trust_json: String,
     trust_sha256: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PinnedStart {
+    schema: String,
+    directory_json: String,
+    trust_json: String,
 }
 
 #[derive(Deserialize)]
@@ -128,19 +137,62 @@ struct Final<'a> {
     checks: Vec<Check>,
 }
 
+pub(crate) fn serve_pinned(
+    input: &mut impl BufRead,
+    output: &mut impl Write,
+    arm: &str,
+    directory_pin: &str,
+    trust_pin: &str,
+) -> Result<(), String> {
+    let arm = match arm {
+        "candidate" => Arm::Candidate,
+        "schedule_broadcast" => Arm::ScheduleBroadcast,
+        _ => return Err("invalid launcher arm".into()),
+    };
+    let start: PinnedStart = read_frame(input, "pinned start")?;
+    if start.schema != PINNED_SCHEMA {
+        return Err("invalid pinned start schema".into());
+    }
+    let directory_bytes = start.directory_json.as_bytes();
+    if crate::signed::digest_hex(directory_bytes) != directory_pin {
+        return Err("public directory does not match the launcher pin".into());
+    }
+    let directory: Directory =
+        serde_json::from_slice(directory_bytes).map_err(|_| "invalid pinned public directory")?;
+    serve_session(input, output, arm, directory, &start.trust_json, trust_pin)
+}
+
 pub(crate) fn serve(input: &mut impl BufRead, output: &mut impl Write) -> Result<(), String> {
     let start: Start = read_frame(input, "start")?;
     if start.schema != SCHEMA {
         return Err("invalid start schema".into());
     }
-    let case = Case::from(start.directory);
+    serve_session(
+        input,
+        output,
+        start.arm,
+        start.directory,
+        &start.trust_json,
+        &start.trust_sha256,
+    )
+}
+
+fn serve_session(
+    input: &mut impl BufRead,
+    output: &mut impl Write,
+    arm: Arm,
+    directory: Directory,
+    trust_json: &str,
+    trust_pin: &str,
+) -> Result<(), String> {
+    let case = Case::from(directory);
     model::validate_cases(std::slice::from_ref(&case)).map_err(|_| "invalid start directory")?;
-    let trust = Trust::from_pinned_bytes(start.trust_json.as_bytes(), &start.trust_sha256)?;
+    let trust = Trust::from_pinned_bytes(trust_json.as_bytes(), trust_pin)?;
     let snapshot = trust.current_snapshot(&case);
     let mut statement = None;
     let mut checks = Vec::new();
     let mut sequence = 0;
-    let policy = match start.arm {
+    let policy = match arm {
         Arm::Candidate => Policy::Candidate,
         Arm::ScheduleBroadcast => Policy::ScheduleBroadcast,
     };

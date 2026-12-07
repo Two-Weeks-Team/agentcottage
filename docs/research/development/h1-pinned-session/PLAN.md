@@ -1,7 +1,8 @@
 # Pinned streamed inquiry session
 
-The [process transport review](../../evidence/independent/h1-stream-pr15/README.md)
-at `d2bb763` demonstrated that changing a start frame's reachability
+The process transport review in
+`d2bb763:docs/research/evidence/independent/h1-stream-pr15/README.md`
+demonstrated that changing a start frame's reachability
 could remove a governing route from the outcome and contact count.
 The same frame currently supplies both trust bytes and their pin.
 The receiver can verify consistency of that pair. A separate source

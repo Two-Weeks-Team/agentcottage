@@ -183,3 +183,90 @@ fn a_delivered_reply_requires_an_explicit_nullable_receipt() {
     assert_eq!(frames[0]["type"], "dispatch");
     assert_eq!(frames[0]["route"], "normal-1");
 }
+
+#[test]
+fn external_pins_bind_arm_directory_and_trust_before_any_dispatch() {
+    let legacy = start("candidate");
+    let directory = legacy["directory"].to_string();
+    let directory_pin = signed::digest_hex(directory.as_bytes());
+    let trust_pin = signed::digest_hex(TRUST.as_bytes());
+    let pinned = json!({
+        "schema":stream::PINNED_SCHEMA,"directory_json":directory,"trust_json":TRUST
+    });
+    let run = |frame: &Value, arm: &str, replies: &[Value]| {
+        let lines = std::iter::once(frame)
+            .chain(replies)
+            .map(|item| item.to_string() + "\n")
+            .collect::<String>();
+        let mut reader = Cursor::new(lines);
+        let mut output = Vec::new();
+        let result =
+            stream::serve_pinned(&mut reader, &mut output, arm, &directory_pin, &trust_pin);
+        let frames = std::str::from_utf8(&output)
+            .unwrap()
+            .lines()
+            .map(|line| serde_json::from_str::<Value>(line).unwrap())
+            .collect::<Vec<_>>();
+        (result, frames)
+    };
+
+    let mut changed = pinned.clone();
+    let mut visibility = legacy["directory"].clone();
+    visibility["routes"][2]["reachable"] = false.into();
+    changed["directory_json"] = visibility.to_string().into();
+    let (result, frames) = run(&changed, "schedule_broadcast", &[]);
+    assert_eq!(
+        result,
+        Err("public directory does not match the launcher pin".into())
+    );
+    assert!(frames.is_empty());
+
+    let mut replaced = pinned.clone();
+    replaced["trust_json"] = format!("{TRUST}\n").into();
+    let (result, frames) = run(&replaced, "candidate", &[]);
+    assert_eq!(
+        result,
+        Err("coverage trust manifest does not match its pinned SHA-256".into())
+    );
+    assert!(frames.is_empty());
+
+    for (field, claimed) in [("arm", "candidate"), ("trust_sha256", &trust_pin)] {
+        let mut forged = pinned.clone();
+        forged[field] = claimed.into();
+        let (result, frames) = run(&forged, "schedule_broadcast", &[]);
+        assert_eq!(result, Err("invalid pinned start frame".into()));
+        assert!(frames.is_empty());
+    }
+    let (result, frames) = run(&pinned, "nobody", &[]);
+    assert_eq!(result, Err("invalid launcher arm".into()));
+    assert!(frames.is_empty());
+
+    let fixtures: Value = serde_json::from_str(FIXTURES).unwrap();
+    let mut replies = vec![
+        delivered(1, "normal-1", 80, 1, json!([])),
+        delivered(
+            2,
+            "normal-2",
+            80,
+            1,
+            fixtures["rows"][0]["relays"]["normal-2"].clone(),
+        ),
+        delivered(3, "normal-3", 81, 2, json!([])),
+        delivered(4, "normal-4", 80, 1, json!([])),
+    ];
+    let (result, frames) = run(&pinned, "candidate", &replies);
+    assert_eq!(result, Ok(()));
+    assert_eq!(frames.len(), 3);
+    assert_eq!(frames[2]["source"]["day"], 80);
+
+    let (result, frames) = run(&pinned, "schedule_broadcast", &replies);
+    assert_eq!(result, Ok(()));
+    assert_eq!(frames.len(), 5);
+    assert_eq!(frames[4]["source"]["day"], 81);
+    replies[2] = json!({"sequence":3,"route":"normal-3","response":{"status":"unavailable"}});
+    let (result, frames) = run(&pinned, "schedule_broadcast", &replies);
+    assert_eq!(result, Ok(()));
+    assert_eq!(frames[2]["route"], "normal-3");
+    assert_eq!(frames[4]["source"]["disposition"], "abstain_missing");
+    assert_eq!(frames[4]["unavailable"], json!(["normal-3"]));
+}
