@@ -1,0 +1,13 @@
+9df136843c8f96916928f97b8b9ef07aaf6e42357edc5423c66fd63163cc1ed1  docs/research/development/h1-root-proof-basis/PLAN.md
+efda6dbe231da25f7a62c77a21c498c259cd26e6cc20f288439cfd0184cd1a4f  docs/research/development/h1-root-proof-basis/README.md
+2532f158561e81dd1388bbc8971a56f70501fbd7063e3634633a73aade5aeac0  docs/research/development/h1-root-proof-basis/replay.py
+cc35642d4ca1492f48de59b16265a754533618a091c5540810e66c1547d5e894  docs/research/development/h1-root-proof-basis/first.tar.gz
+60ffa53fe9740b0eec3af1b74fe45162c81229d059d939e6e9dacccfd741b518  docs/research/development/h1-root-proof-basis/summary.json
+501d6eb975736c6fa92200da2f69ab1796465c9106989b15182481da3a4fdaa5  docs/research/development/h1-root-proof-basis/verification.log
+756a8c55c01127cbe9dfb220f5d02013e62df5980a0fc974d99dfb10e3f6fcff  docs/research/development/h1-preloaded-proof/first.tar.gz
+fefab0bb0d5feb96cd67220ba2f46308e288679ae4ea0e014c8ef021327e5b4e  docs/research/development/h1-stream-ledger/fixtures.py
+55a412024092a26e9047037f733b7e29b6b3535e6cd2d359d2ae2b5e06333429  docs/research/development/h1-stream-ledger/rehearse.py
+010e48fd4b8a6562430fa736158f19bebe289c5766e154782c4ff2ffd83b79a3  docs/research/r2/Cargo.lock
+39afce6f53d8f4e395ffefe8a0a401d294da473bcc92c726a489e38df62d039a  docs/research/r2/src/ledger.rs
+c4d0d25867fff9dde26345f510de8907665d1418f789725a06da95e02ea3ad32  docs/research/r2/src/main.rs
+5aa881838dd9c196d6fa3a2e60871c6b1d98799b1854cf4ff8d143a230381433  docs/research/r2/src/tests/ledger_accounting.rs
