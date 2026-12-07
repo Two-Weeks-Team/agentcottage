@@ -5,8 +5,9 @@ use std::{
     collections::BTreeSet,
     env,
     error::Error,
-    fs::{self, File},
+    fs::{self, OpenOptions},
     io::{Read, Write},
+    os::unix::fs::OpenOptionsExt,
     path::Path,
     process::{Command, ExitCode, Stdio},
     time::{SystemTime, UNIX_EPOCH},
@@ -101,13 +102,16 @@ fn validate_anchor(anchor: &Anchor, now: u64) -> Result<()> {
 }
 
 fn read_input(path: &Path) -> Result<Vec<u8>> {
-    if !fs::symlink_metadata(path)?.is_file() {
+    let opened = OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+        .open(path)
+        .map_err(|error| format!("cannot open input: {error}"))?;
+    if !opened.metadata()?.is_file() {
         return Err("anchor, signer and signature inputs must be regular files".into());
     }
     let mut bytes = Vec::new();
-    File::open(path)?
-        .take(MAX_INPUT_BYTES + 1)
-        .read_to_end(&mut bytes)?;
+    opened.take(MAX_INPUT_BYTES + 1).read_to_end(&mut bytes)?;
     if bytes.len() as u64 > MAX_INPUT_BYTES {
         return Err("anchor, signer or signature input exceeds the size limit".into());
     }

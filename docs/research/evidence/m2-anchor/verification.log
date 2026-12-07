@@ -1,6 +1,9 @@
 M2 signed-anchor local validation
-2026-12-07T10:05:04.848793+00:00
-Initial RED: cargo test --manifest-path docs/research/m2-rehearsal/Cargo.toml --offline --test anchor exited 101 (anchor verification is unavailable).
+2026-12-07T10:13:09.236278+00:00
+Initial RED: cargo test --manifest-path docs/research/m2-rehearsal/Cargo.toml --offline --test anchor exited 101 while the verifier was unavailable.
+Follow-up RED: the expanded anchor test exited 101 because missing input returned a raw filesystem error. After opening with O_NOFOLLOW and O_NONBLOCK and checking metadata on that handle, the same test passed.
+Independent review msg_dbfe65cc8c94 at f5d8d2b693770dee1ff1e48f56cd380bc089d8c6: 0 Critical, 0 Important and 4 Minor, six tests and 23 standalone probes. Target binding evidence, reason-specific regression tests and descriptor checks were added. The current SQLite start still needs a live digest and epoch/lease integration.
+Authenticated worktree observation: orca worktree show --environment MacMiniHome --worktree identity:wt2:local:b4adfc4f-bf78-4580-9011-354d55b2b8e0 --json | jq -eS (.result.worktree // .result | {path,head,identity,environment}); pipeline exit 0 with pipefail. The filtered bytes are in orca-worktree.json.
 $ rustc -Vv
 exit=0
 rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
@@ -13,21 +16,31 @@ LLVM version: 22.1.3
 $ cargo -V
 exit=0
 cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+$ /usr/bin/ssh -V
+exit=0
+OpenSSH_10.5p1, LibreSSL 3.3.6
 $ cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
 exit=0
 
 $ cargo clippy --manifest-path docs/research/m2-rehearsal/Cargo.toml --offline --locked --all-targets -- -D warnings
 exit=0
-Checking agentcottage-m2-rehearsal v0.1.0 (<checkout>/docs/research/m2-rehearsal)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.16s
+Checking libc v0.2.191
+    Checking errno v0.3.15
+    Checking cpufeatures v0.3.1
+    Checking getrandom v0.4.3
+    Checking sha2 v0.11.1
+    Checking rustix v1.1.6
+    Checking tempfile v3.27.0
+    Checking agentcottage-m2-rehearsal v0.1.0 (<checkout>/docs/research/m2-rehearsal)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.63s
 $ cargo test --manifest-path docs/research/m2-rehearsal/Cargo.toml --offline --locked
 exit=0
 running 5 tests
 test tests::offline_and_post_revocation_requests_cannot_produce_a_start ... ok
 test tests::modified_precondition_is_never_overwritten ... ok
 test tests::changed_intent_or_wrong_actor_does_not_settle_the_held_target ... ok
-test tests::lost_ack_restart_and_independent_reconciliation_do_not_reapply ... ok
 test tests::crash_after_write_leaves_invocation_uncertain_and_replay_cannot_write ... ok
+test tests::lost_ack_restart_and_independent_reconciliation_do_not_reapply ... ok
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 
@@ -40,7 +53,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 running 1 test
 test verifies_pinned_role_signatures_and_rejects_unauthorized_anchors ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.68s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.06s
 
 
 running 0 tests
@@ -48,10 +61,10 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
    Compiling agentcottage-m2-rehearsal v0.1.0 (<checkout>/docs/research/m2-rehearsal)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.45s
-     Running unittests src/lib.rs (docs/research/m2-rehearsal/target/debug/deps/agentcottage_m2_rehearsal-99e039e4951ad7f5)
-     Running unittests src/bin/m2-verify-anchor.rs (docs/research/m2-rehearsal/target/debug/deps/m2_verify_anchor-996dacdc2aefad7c)
-     Running tests/anchor.rs (docs/research/m2-rehearsal/target/debug/deps/anchor-f95ca67a33cec92f)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.50s
+     Running unittests src/lib.rs (docs/research/m2-rehearsal/target/debug/deps/agentcottage_m2_rehearsal-3040dcc4c1af3930)
+     Running unittests src/bin/m2-verify-anchor.rs (docs/research/m2-rehearsal/target/debug/deps/m2_verify_anchor-9c842cc843d8c466)
+     Running tests/anchor.rs (docs/research/m2-rehearsal/target/debug/deps/anchor-571b87d4933a8738)
    Doc-tests agentcottage_m2_rehearsal
 $ git diff --check
 exit=0

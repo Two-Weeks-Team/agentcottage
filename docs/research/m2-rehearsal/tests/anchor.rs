@@ -27,6 +27,17 @@ fn pin_for(bytes: &[u8]) -> String {
         .collect()
 }
 
+fn assert_denied(directory: &Path, pin: &str, reason: &str) {
+    let result = verify(directory, pin);
+    let stderr = String::from_utf8_lossy(&result.stderr);
+    assert_eq!(result.status.code(), Some(2), "{stderr}");
+    assert!(
+        stderr.contains(reason),
+        "expected {reason:?}, received {stderr}"
+    );
+    assert!(result.stdout.is_empty());
+}
+
 fn sign(directory: &Path, anchor: &Value) {
     let manifest = directory.join("anchor.json");
     fs::write(&manifest, serde_json::to_vec(anchor).unwrap()).unwrap();
@@ -105,34 +116,83 @@ fn verifies_pinned_role_signatures_and_rejects_unauthorized_anchors() {
         pin_for(&fs::read(root.join("anchor.json")).unwrap())
     );
     assert_eq!(receipt["signers_sha256"], pin);
-    assert!(!verify(root, &"00".repeat(32)).status.success());
+    assert_denied(root, &"00".repeat(32), "external digest pin");
 
+    let mut bytes = fs::read(root.join("anchor.json")).unwrap();
+    bytes.push(b'\n');
+    fs::write(root.join("anchor.json"), bytes).unwrap();
+    assert_denied(root, &pin, "signature verification failed for owner");
+
+    sign(root, &anchor);
     fs::copy(root.join("owner.sig"), root.join("observer.sig")).unwrap();
-    assert!(!verify(root, &pin).status.success());
+    assert_denied(root, &pin, "signature verification failed for observer");
+    sign(root, &anchor);
+    fs::remove_file(root.join("observer.sig")).unwrap();
+    assert_denied(root, &pin, "cannot open input");
+    std::os::unix::fs::symlink("owner.sig", root.join("observer.sig")).unwrap();
+    assert_denied(root, &pin, "cannot open input");
+    fs::remove_file(root.join("observer.sig")).unwrap();
+
     let mut changed = anchor.clone();
     changed["actors"]["observer"] = changed["actors"]["executor"].clone();
     sign(root, &changed);
-    assert!(!verify(root, &pin).status.success());
-    changed = anchor.clone();
-    changed["relative_path"] = "other/README.md".into();
-    sign(root, &changed);
-    assert!(!verify(root, &pin).status.success());
-    changed = anchor.clone();
-    changed["canonical_worktree"] = "/tmp/other/native-validation-pilot".into();
-    sign(root, &changed);
-    assert!(!verify(root, &pin).status.success());
+    assert_denied(root, &pin, "distinct actor IDs");
+    for field in [
+        "environment",
+        "host_binding",
+        "worktree_id",
+        "canonical_worktree",
+        "baseline_head",
+        "relative_path",
+        "before_sha256",
+        "after_sha256",
+        "operation",
+    ] {
+        changed = anchor.clone();
+        changed[field] = "different".into();
+        sign(root, &changed);
+        assert_denied(root, &pin, "registered M2 route, target or operation");
+    }
     changed = anchor.clone();
     changed["valid_from"] = (now - 120).into();
     changed["expires_at"] = (now - 1).into();
     sign(root, &changed);
-    assert!(!verify(root, &pin).status.success());
+    assert_denied(root, &pin, "one-hour lease is invalid");
+    for (field, value) in [
+        ("grant_epoch", 0),
+        ("valid_from", now + 60),
+        ("expires_at", now + 3_600),
+    ] {
+        changed = anchor.clone();
+        changed[field] = value.into();
+        sign(root, &changed);
+        assert_denied(root, &pin, "one-hour lease is invalid");
+    }
+
     sign(root, &anchor);
+    let swapped = signers
+        .replace("owner ", "temporary ")
+        .replace("executor ", "owner ")
+        .replace("temporary ", "executor ");
+    fs::write(&allowed, &swapped).unwrap();
+    assert_denied(
+        root,
+        &pin_for(swapped.as_bytes()),
+        "signature verification failed for owner",
+    );
+    let incomplete = signers.lines().take(3).collect::<Vec<_>>().join("\n");
+    fs::write(&allowed, &incomplete).unwrap();
+    assert_denied(
+        root,
+        &pin_for(incomplete.as_bytes()),
+        "pinned key for every role",
+    );
     let same_key = signers.lines().next().unwrap().split_once(' ').unwrap().1;
     let duplicate = ROLES.map(|role| format!("{role} {same_key}\n")).concat();
     fs::write(&allowed, &duplicate).unwrap();
-    assert!(
-        !verify(root, &pin_for(duplicate.as_bytes()))
-            .status
-            .success()
+    assert_denied(
+        root,
+        &pin_for(duplicate.as_bytes()),
+        "expected four distinct pinned role keys",
     );
 }

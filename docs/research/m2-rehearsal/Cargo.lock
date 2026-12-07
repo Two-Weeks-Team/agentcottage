@@ -6,6 +6,7 @@ version = 4
 name = "agentcottage-m2-rehearsal"
 version = "0.1.0"
 dependencies = [
+ "libc",
  "rusqlite",
  "serde",
  "serde_json",
