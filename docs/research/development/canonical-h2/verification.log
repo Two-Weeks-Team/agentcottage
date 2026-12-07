@@ -1,0 +1,67 @@
+Clean Git archive 1c954fce84aff0081ce6529342b08f52b70f7ac2
+
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+cryptography 48.0.0
+$ timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml
+test result: ok. 66 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.88s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.89s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo build --offline --locked --manifest-path docs/research/r2/Cargo.toml
+exit=0
+
+$ timeout 60 python3 -B docs/research/development/canonical-h2/probe.py <scratch>/clean-target/debug/agentcottage-research <scratch>/clean-canonical
+exit=0
+
+$ diff -qr <scratch>/graded-cases <scratch>/clean-canonical
+exit=0
+
+$ tar -xzf docs/research/development/signed-linked-capture/first.tar.gz -C <scratch>/reference-signed
+exit=0
+
+$ timeout 60 python3 -B docs/research/development/signed-linked-capture/probe.py <scratch>/clean-target/debug/agentcottage-research <scratch>/replayed-signed
+exit=0
+
+$ diff -qr <scratch>/reference-signed <scratch>/replayed-signed
+exit=0
+
+$ tar -xzf docs/research/development/linked-capture-admission/first.tar.gz -C <scratch>/reference-linked
+exit=0
+
+$ timeout 60 python3 -B docs/research/development/linked-capture-admission/replay.py <scratch>/clean-target/debug/agentcottage-research <scratch>/replayed-linked
+exit=0
+
+$ diff -qr <scratch>/reference-linked <scratch>/replayed-linked
+exit=0
