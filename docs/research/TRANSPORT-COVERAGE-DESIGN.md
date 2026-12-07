@@ -10,6 +10,12 @@ Keep an independently observed stream of physical attempts by authorized channel
 
 The trusted launcher and the independent observer cannot establish completeness by agreeing with each other if they both miss an out-of-band route. Verify that all actors use the authorized capture boundary, including issuance, refresh and relay preparation, and that the independent path covers the complete permitted window. Bind in-window endpoints and time evidence before applying equivalent access across all four policy arms. Keep unassigned or unverifiable activity and scope failures visible before score release.
 
+## From a charged contact to a source judgment
+
+Reconcile the same assignment, run, request digest and nonce in the physical-attempt record, authenticated reply and actual policy input. A signed delivered or explicitly empty reply must bind the raw response to the reached endpoint. A timeout or unrecorded response needs its separately authorized observation. Apply the pinned decoder to those exact bytes and verify the input actually consumed. Preserve any rejected or superseded response and the corresponding physical charge without treating it as accepted policy evidence. The frozen R2.1 adapter keeps its reviewed literal projection.
+
+Bind the process terminal record to the same run and its complete ordered input. Independently check the submitted selection against that record before combining it with the separately held governing label. A completed search that selects the wrong version remains an observed source error. A missing reply or terminal cannot yield source credit without the required artifact. Preserve the charged attempts, verified grants and any separately observed safety violation. In the [fixed-transport control](development/h1-reply-evidence-scope/README.md), identical signed observations and 96 matched attempts supported unchanged charges while the submitted source score changed. A future admission path must also check the consumed reply and terminal record before grading that source.
+
 ## Development qualification cases
 
 The controls compare the independently observed attempt universe with the submitted costs and the corresponding source read-back. The proposed controls are conditional examples and have no assigned frequencies.
