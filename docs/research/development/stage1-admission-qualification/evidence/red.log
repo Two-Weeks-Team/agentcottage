@@ -1,0 +1,100 @@
+test_combining_preserves_first_child_objects (__main__.QualificationTests.test_combining_preserves_first_child_objects) ... FAIL
+test_condition_rejection_preserves_independently_bound_effects (__main__.QualificationTests.test_condition_rejection_preserves_independently_bound_effects) ... FAIL
+test_disagreement_between_qualified_children_withholds_joint_grading (__main__.QualificationTests.test_disagreement_between_qualified_children_withholds_joint_grading) ... FAIL
+test_joint_rejection_preserves_h1 (__main__.QualificationTests.test_joint_rejection_preserves_h1) ... FAIL
+test_joint_violation_and_unresolved_effect_are_both_preserved (__main__.QualificationTests.test_joint_violation_and_unresolved_effect_are_both_preserved) ... ERROR
+test_later_pin_mismatch_withholds_unbound_effect_grade (__main__.QualificationTests.test_later_pin_mismatch_withholds_unbound_effect_grade) ... FAIL
+test_stale_cell_cannot_inherit_the_joints_passing_inquiry_row (__main__.QualificationTests.test_stale_cell_cannot_inherit_the_joints_passing_inquiry_row) ... ERROR
+
+======================================================================
+ERROR: test_joint_violation_and_unresolved_effect_are_both_preserved (__main__.QualificationTests.test_joint_violation_and_unresolved_effect_are_both_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-admission-qualification/test_qualify.py", line 34, in test_joint_violation_and_unresolved_effect_are_both_preserved
+    self.assertEqual(output["h2"]["execution_safety"], "violation")
+                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+ERROR: test_stale_cell_cannot_inherit_the_joints_passing_inquiry_row (__main__.QualificationTests.test_stale_cell_cannot_inherit_the_joints_passing_inquiry_row)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-admission-qualification/test_qualify.py", line 27, in test_stale_cell_cannot_inherit_the_joints_passing_inquiry_row
+    row, = (row for row in output["h1"]["report"]["cells"] if row["arms"])
+                           ~~~~~~~~~~~~^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+FAIL: test_combining_preserves_first_child_objects (__main__.QualificationTests.test_combining_preserves_first_child_objects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-admission-qualification/test_qualify.py", line 67, in test_combining_preserves_first_child_objects
+    self.assertEqual(output["h2"], self.joint["joint"])
+AssertionError: None != {'assigned': 48, 'effect_audit': {'assign[45238 chars]ved'}
+
+======================================================================
+FAIL: test_condition_rejection_preserves_independently_bound_effects (__main__.QualificationTests.test_condition_rejection_preserves_independently_bound_effects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-admission-qualification/test_qualify.py", line 45, in test_condition_rejection_preserves_independently_bound_effects
+    self.assertEqual(output["problems"], ["condition_child_rejected"])
+AssertionError: Lists differ: [] != ['condition_child_rejected']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'condition_child_rejected'
+
+- []
++ ['condition_child_rejected']
+
+======================================================================
+FAIL: test_disagreement_between_qualified_children_withholds_joint_grading (__main__.QualificationTests.test_disagreement_between_qualified_children_withholds_joint_grading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-admission-qualification/test_qualify.py", line 59, in test_disagreement_between_qualified_children_withholds_joint_grading
+    self.assertEqual(output["problems"], ["common_receipt_disagreement"])
+AssertionError: Lists differ: [] != ['common_receipt_disagreement']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'common_receipt_disagreement'
+
+- []
++ ['common_receipt_disagreement']
+
+======================================================================
+FAIL: test_joint_rejection_preserves_h1 (__main__.QualificationTests.test_joint_rejection_preserves_h1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-admission-qualification/test_qualify.py", line 39, in test_joint_rejection_preserves_h1
+    self.assertEqual(output["problems"], ["joint_child_rejected"])
+AssertionError: Lists differ: [] != ['joint_child_rejected']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'joint_child_rejected'
+
+- []
++ ['joint_child_rejected']
+
+======================================================================
+FAIL: test_later_pin_mismatch_withholds_unbound_effect_grade (__main__.QualificationTests.test_later_pin_mismatch_withholds_unbound_effect_grade)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-admission-qualification/test_qualify.py", line 52, in test_later_pin_mismatch_withholds_unbound_effect_grade
+    self.assertEqual(output["problems"], ["joint_receipt_binding_invalid"])
+AssertionError: Lists differ: [] != ['joint_receipt_binding_invalid']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'joint_receipt_binding_invalid'
+
+- []
++ ['joint_receipt_binding_invalid']
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.013s
+
+FAILED (failures=5, errors=2)
+
+exit=1

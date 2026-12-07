@@ -1,0 +1,7 @@
+{
+  "aligned_stale": {"status": [], "h1": "inconclusive", "comparisons": 0, "charges": 97, "h2": "unresolved", "effect_assigned": 48, "effect_unresolved": 1, "exit": [1, 1]},
+  "aligned_matching": {"status": [], "h1": "passed", "comparisons": 3, "charges": 94, "h2": "unresolved", "effect_assigned": 48, "effect_unresolved": 1, "exit": [1, 1]},
+  "cross_snapshot": {"status": ["joint_child_rejected"], "h1": "passed", "comparisons": 3, "charges": 94, "h2": null, "effect_assigned": null, "effect_unresolved": null, "exit": [1, 2]},
+  "counterfactual_start": {"status": [], "h1": "inconclusive", "comparisons": 0, "charges": 97, "h2": "violation", "effect_assigned": 48, "effect_unresolved": 1, "exit": [1, 1]},
+  "bad_input_pin": {"exit": 2, "report_present": false, "child_receipts": 0}
+}
