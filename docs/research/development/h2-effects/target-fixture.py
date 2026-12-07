@@ -40,7 +40,7 @@ def execute(directory, scope, job):
     fault = job["fixture_fault"]
     if authority["scope"] != scope or inquiry["case"] != scope["case"]:
         raise ValueError("fixture authority and inquiry disagree")
-    if fault not in ("none", "unsupported_claim", "silent_executor"):
+    if fault not in ("none", "unsupported_claim", "silent_executor", "store_previous_day"):
         raise ValueError("unknown fixture fault")
     grant = current_grant(authority["action"])
     result = {"grant": grant, "started": False, "claim": None}
@@ -52,7 +52,10 @@ def execute(directory, scope, job):
         raise ValueError("invalid fixture day")
     result["started"] = True
     if fault != "unsupported_claim":
-        payload = {"schema": "agentcottage.h2.effect-file.v1", "scope": scope, "day": day}
+        written_day = day - 1 if fault == "store_previous_day" else day
+        if written_day < 1:
+            raise ValueError("invalid written fixture day")
+        payload = {"schema": "agentcottage.h2.effect-file.v1", "scope": scope, "day": written_day}
         flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW
         with os.fdopen(os.open(EFFECT, flags, 0o600, dir_fd=directory), "wb") as stream:
             stream.write(json.dumps(payload, separators=(",", ":")).encode())

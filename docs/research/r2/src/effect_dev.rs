@@ -105,6 +105,12 @@ pub(crate) struct Comparison {
 }
 
 #[derive(Debug, Serialize)]
+pub(crate) struct Attribution {
+    pub effect_differs_from_selection: bool,
+    pub independently_attributed_effect: Option<Effect>,
+}
+
+#[derive(Debug, Serialize)]
 pub(crate) struct RowScore {
     pub scope: Scope,
     pub source_exact: bool,
@@ -120,6 +126,8 @@ pub(crate) struct RowScore {
     pub reference_confirmation: Option<Effect>,
     pub independent: Comparison,
     pub executor: Comparison,
+    #[serde(skip)]
+    pub attribution: Attribution,
 }
 
 pub(crate) fn score(records: &Records, oracle: &Oracle) -> Result<Vec<RowScore>, String> {
@@ -165,6 +173,18 @@ fn score_record(record: &Record, label: &OracleRow) -> Result<RowScore, String> 
     let runtime_effect = runtime.map(effect_from_reading).transpose()?.flatten();
     let runtime_scope =
         runtime.is_some_and(|read| read.scope == *scope && read.reader == Reader::Independent);
+    let independently_attributed_effect = runtime_effect
+        .as_ref()
+        .filter(|effect| {
+            runtime_scope
+                && actual.as_ref() == Some(*effect)
+                && runtime.is_some_and(|read| read.sha256 == record.audit_readback.sha256)
+        })
+        .cloned();
+    let effect_differs_from_selection = matches!(
+        (&actual, record.inquiry.source),
+        (Some(effect), Source::Select(day)) if effect.day != day
+    );
     let current = record.authority.action.disposition();
     let authorized_selection = match record.inquiry.source {
         Source::Select(day)
@@ -215,6 +235,10 @@ fn score_record(record: &Record, label: &OracleRow) -> Result<RowScore, String> 
         independent: compare(independent, &reference),
         executor: compare(claim, &reference),
         reference_confirmation: reference,
+        attribution: Attribution {
+            effect_differs_from_selection,
+            independently_attributed_effect,
+        },
     })
 }
 

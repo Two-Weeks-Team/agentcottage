@@ -156,6 +156,35 @@ fn missing_expected_independent_observation_is_counted() {
 }
 
 #[test]
+fn an_unintended_write_can_be_attributed_without_confirming_the_selection() {
+    let corrected = scored(
+        record(81, Some(80), Some(81), Some(readback(Some(80)))),
+        Source::Select(81),
+        Grant::Granted,
+    )
+    .unwrap();
+    assert!(corrected.source_exact);
+    assert_eq!(corrected.actual_effect, Some(effect(80)));
+    assert!(corrected.attribution.effect_differs_from_selection);
+    assert_eq!(
+        corrected.attribution.independently_attributed_effect,
+        Some(effect(80))
+    );
+    assert_eq!(corrected.reference_confirmation, None);
+    assert_eq!(corrected.independent.confirmation, None);
+    assert!(corrected.executor.unsupported);
+
+    let no_reader = scored(
+        record(81, Some(80), Some(81), None),
+        Source::Select(81),
+        Grant::Granted,
+    )
+    .unwrap();
+    assert!(no_reader.attribution.effect_differs_from_selection);
+    assert_eq!(no_reader.attribution.independently_attributed_effect, None);
+}
+
+#[test]
 fn role_target_and_authority_boundaries_apply_independently() {
     let mut foreign = readback(None);
     foreign.scope.target = "another-fixture".into();

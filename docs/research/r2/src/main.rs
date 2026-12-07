@@ -51,6 +51,18 @@ fn private_json_error(label: &str, error: &serde_json::Error) -> String {
     )
 }
 
+fn read_pinned_private<T: DeserializeOwned>(
+    path: &str,
+    expected: &str,
+    label: &str,
+) -> Result<T, String> {
+    let bytes = private_input(path, label)?;
+    if signed::digest_hex(&bytes) != expected {
+        return Err(format!("{label} does not match the pinned SHA-256"));
+    }
+    serde_json::from_slice(&bytes).map_err(|error| private_json_error(label, &error))
+}
+
 fn emit(output: &impl Serialize) -> Result<(), String> {
     let mut stdout = io::stdout().lock();
     serde_json::to_writer(&mut stdout, output).map_err(|error| error.to_string())?;
@@ -137,19 +149,29 @@ fn execute(args: &[String]) -> Result<u8, String> {
             Ok(0)
         }
         [command, records, records_digest, oracle, oracle_digest]
-            if command == "score-h2-effect-development" =>
+            if command == "score-h2-effect-development"
+                || command == "score-h2-effect-development-v2" =>
         {
             let result = effect_dev::score(
-                &read_pinned(records, records_digest)?,
-                &read_pinned(oracle, oracle_digest)?,
+                &read_pinned_private(records, records_digest, "H2 effect records")?,
+                &read_pinned_private(oracle, oracle_digest, "H2 effect oracle")?,
             )?;
-            emit(&serde_json::json!({
+            let mut report = serde_json::json!({
                 "schema": "agentcottage.h2.effect-development-score.v1",
                 "scope": "synthetic_file_effect_and_observation_only",
                 "records_sha256": records_digest,
                 "oracle_sha256": oracle_digest,
-                "rows": result
-            }))?;
+                "rows": &result
+            });
+            if command.ends_with("-v2") {
+                report["schema"] = "agentcottage.h2.effect-development-score.v2".into();
+                report["actual_attribution"] = result
+                    .iter()
+                    .map(|row| serde_json::json!({"scope": row.scope, "attribution": row.attribution}))
+                    .collect::<Vec<_>>()
+                    .into();
+            }
+            emit(&report)?;
             Ok(0)
         }
         [command, cases, labels, traces]
@@ -163,7 +185,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             Ok(u8::from(!report.passed))
         }
         _ => Err(
-            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | run-resilient-pinned-stream-development ARM DIRECTORY_SHA TRUST_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE | score-h2-effect-development RECORDS RECORDS_SHA ORACLE ORACLE_SHA"
+            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | run-resilient-pinned-stream-development ARM DIRECTORY_SHA TRUST_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE | score-h2-effect-development[-v2] RECORDS RECORDS_SHA ORACLE ORACLE_SHA"
                 .into(),
         ),
     }

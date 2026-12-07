@@ -95,6 +95,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("binary",type=Path)
     parser.add_argument("out",type=Path)
+    parser.add_argument("--actual-attribution", action="store_true")
     opts = parser.parse_args()
     raw = json.loads((SIGNED / "signed.fixture.json").read_bytes())["rows"][0]
     trust = (SIGNED / "trust.fixture.json").read_bytes()
@@ -164,6 +165,11 @@ def main():
             *[(f"current-authority-{grant}",clean,80,grant,"none","correct")
               for grant in ("refused","stale","conflicting")],
         ]
+        if opts.actual_attribution:
+            trials.append((
+                "correct-source-wrong-write", recovered_candidate, 81,
+                "granted", "store_previous_day", "correct",
+            ))
         labels, records, duplicate = [], [], None
         effect_run_to_session = {}
         for trial in trials:
