@@ -9,7 +9,7 @@ import tarfile
 from pathlib import Path
 
 ARCHIVE = Path("docs/research/development/h1-stream-ledger/first.tar.gz")
-ARCHIVE_PIN = "b8e9c719fb63cd5dae41c56ae0f54a81760ceddf93d96675c083ba4bb36d887ead"
+ARCHIVE_PIN = "b8e9c71976330654187290cf75ce21f9dbdfcc0eefa014ce1bb6ffdd12f22a64"
 BRIDGE_PIN = "c5a959ecf2d45f0e7468644a724823a67c9937cf70f306263dadc6e92f4e2dbe"
 FROZEN_PIN = "9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83"
 STATES = ("complete", "intermittent", "unavailable")
@@ -31,7 +31,7 @@ def write(out, filename, value):
 
 
 def archive_reads():
-    assert digest(ARCHIVE.read_bytes()) == ARCHIVE_PIN
+    assert digest(ARCHIVE.read_bytes()) == ARCHIVE_PIN, "metered capture digest differs from the evidence pin"
     captured = {}
     with tarfile.open(ARCHIVE, "r:gz") as bundle:
         cohort = json.load(bundle.extractfile("role-1/inputs.json"))["cohort"]
