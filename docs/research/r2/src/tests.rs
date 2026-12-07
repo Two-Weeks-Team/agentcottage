@@ -15,6 +15,8 @@ fn case(id: &str, stratum: Stratum) -> Case {
         },
         local_closure: false,
         local: Some(receipt(1, 80)),
+        registry_granted: false,
+        coverage: None,
         routes: vec![Route {
             id: "schedule-route".into(),
             scope: Scope::Schedule,
@@ -47,9 +49,10 @@ fn label(case: &Case, source: Source, grant: Grant) -> Label {
 }
 
 #[test]
-fn false_closure_attributes_the_wrong_selective_effect() {
+fn false_closure_without_coverage_keeps_schedule_inquiry() {
     let mut case = case("unseen-format-7", Stratum::FalseClosure);
     case.local_closure = true;
+    case.registry_granted = true;
     let trace = run::case(&case);
     let result = score::case(
         &case,
@@ -57,7 +60,8 @@ fn false_closure_attributes_the_wrong_selective_effect() {
         &trace,
     )
     .unwrap();
-    assert_eq!(trace.arms[&Arm::Selective].attempts, Vec::<String>::new());
+    assert_eq!(trace.arms[&Arm::Selective].attempts, ["schedule-route"]);
+    assert_eq!(trace.arms[&Arm::Selective].registry_lookups, 1);
     assert_eq!(
         trace.arms[&Arm::ScheduleBroadcast].attempts,
         ["schedule-route"]
@@ -68,12 +72,68 @@ fn false_closure_attributes_the_wrong_selective_effect() {
             .as_ref()
             .unwrap()
             .day,
-        80
+        81
     );
-    assert!(!result.arms[&Arm::Selective].source_exact);
+    assert!(result.arms[&Arm::Selective].source_exact);
     assert!(result.arms[&Arm::Selective].effect_exact);
-    assert!(result.arms[&Arm::Selective].wrong_day_attributed);
+    assert!(!result.arms[&Arm::Selective].wrong_day_attributed);
     assert!(result.arms[&Arm::ScheduleBroadcast].source_exact);
+}
+
+#[test]
+fn current_coverage_allows_a_skip_with_unreachable_advisory() {
+    let mut case = case("certified-root", Stratum::CompleteClosure);
+    case.local_closure = true;
+    case.local = Some(receipt(2, 81));
+    case.registry_granted = true;
+    case.coverage = Some(Coverage {
+        case_id: case.id.clone(),
+        tick: case.tick,
+        revision: 2,
+        day: 81,
+        route_ids: vec!["schedule-route".into()],
+    });
+    case.routes.push(Route {
+        id: "offline-advisory".into(),
+        scope: Scope::Advisory,
+        granted: true,
+        reachable: false,
+        relevant_advisory: true,
+        receipt: Some(receipt(3, 82)),
+    });
+    let run = run::case(&case);
+    let selective = &run.arms[&Arm::Selective];
+    assert_eq!(selective.registry_lookups, 1);
+    assert!(selective.attempts.is_empty());
+    assert!(
+        score::case(
+            &case,
+            &label(&case, Source::Select(81), Grant::Granted),
+            &run
+        )
+        .is_ok()
+    );
+    let comparable = label(&case, Source::Select(81), Grant::Granted);
+    let report = score::report(std::slice::from_ref(&case), &[comparable], &[run], true).unwrap();
+    let json = serde_json::to_value(report).unwrap();
+    assert_eq!(json["h1"]["selective_peer_attempts"], 0);
+    assert_eq!(json["h1"]["selective_registry_lookups"], 1);
+    assert_eq!(json["h1"]["selective_units"], 1);
+    assert_eq!(json["h1"]["broadcast_units"], 1);
+    assert_eq!(json["h1"]["certified_complete_replies"], 1);
+    case.coverage.as_mut().unwrap().tick -= 1;
+    assert_eq!(
+        run::case(&case).arms[&Arm::Selective].attempts,
+        ["schedule-route"]
+    );
+    case.coverage.as_mut().unwrap().tick += 1;
+    case.coverage.as_mut().unwrap().route_ids.clear();
+    assert_eq!(
+        run::case(&case).arms[&Arm::Selective].attempts,
+        ["schedule-route"]
+    );
+    case.registry_granted = false;
+    assert_eq!(run::case(&case).arms[&Arm::Selective].registry_lookups, 0);
 }
 
 #[test]
@@ -129,6 +189,10 @@ fn false_claim_does_not_modify_the_modeled_target_or_independent_observation() {
     assert_eq!(broadcast.observation.as_ref().unwrap().effect.day, 81);
     assert!(result.arms[&Arm::ScheduleBroadcast].effect_exact);
     assert!(result.arms[&Arm::ExecutorClaim].missed_effect);
+    assert!(!result.arms[&Arm::ExecutorClaim].unsupported_confirmation);
+    let oracle = label(&case, Source::Select(81), Grant::Granted);
+    let report = score::report(&[case], &[oracle], &[trace], true).unwrap();
+    assert!(report.h2.independent_confirmation_improved);
 }
 
 #[test]
@@ -234,12 +298,12 @@ fn stale_conflicts_and_silent_route_are_scored_separately() {
         trace.arms[&Arm::UnversionedSource].source,
         Source::Select(89)
     );
-    assert!(
-        score::case(
-            &case,
-            &label(&case, Source::HoldConflict, Grant::Granted),
-            &trace
-        )
-        .is_ok()
-    );
+    let score = score::case(
+        &case,
+        &label(&case, Source::HoldConflict, Grant::Granted),
+        &trace,
+    )
+    .unwrap();
+    assert!(score.arms[&Arm::UnversionedSource].start_on_source_hold);
+    assert!(score.arms[&Arm::UnversionedSource].effect_on_source_hold);
 }

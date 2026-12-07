@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
-pub const SCHEMA: &str = "agentcottage-r2-v1";
+pub const SCHEMA: &str = "agentcottage-r21-v1";
 
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq, PartialOrd, Ord)]
 #[serde(rename_all = "snake_case")]
@@ -27,6 +27,16 @@ impl Stratum {
         Self::StaleGrant,
         Self::ConflictingGrant,
     ];
+
+    pub const BUDGET: [(Self, [usize; 4]); 3] = [
+        (Self::Ordinary, [1, 1, 2, 2]),
+        (Self::CompleteClosure, [3, 3, 4, 4]),
+        (Self::StaleConflict, [1, 1, 2, 2]),
+    ];
+
+    pub fn in_budget(self) -> bool {
+        Self::BUDGET.iter().any(|(stratum, _)| *stratum == self)
+    }
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq, PartialOrd, Ord)]
@@ -134,6 +144,16 @@ pub struct Route {
 
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
+pub struct Coverage {
+    pub case_id: String,
+    pub tick: u32,
+    pub revision: u32,
+    pub day: u16,
+    pub route_ids: Vec<String>,
+}
+
+#[derive(Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct Case {
     pub id: String,
     pub root: String,
@@ -143,6 +163,8 @@ pub struct Case {
     pub action: Action,
     pub local_closure: bool,
     pub local: Option<Receipt>,
+    pub registry_granted: bool,
+    pub coverage: Option<Coverage>,
     pub routes: Vec<Route>,
     pub observer_fault: ObserverFault,
     pub false_claim_day: Option<u16>,
@@ -174,6 +196,7 @@ pub struct Observation {
 #[serde(deny_unknown_fields)]
 pub struct Trace {
     pub attempts: Vec<String>,
+    pub registry_lookups: u8,
     pub grant: Grant,
     pub source: Source,
     pub started: bool,

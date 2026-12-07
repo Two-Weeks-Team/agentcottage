@@ -1,0 +1,7 @@
+# R2.1 freeze and evidence register
+
+[PR #5](https://github.com/Two-Weeks-Team/agentcottage/pull/5) was created on the protocol-only head `e94db70814c4d4a7528fbdc2307a815478bdb72f` at 2026-12-07 09:36:51 UTC. Signed object `0dd2e3a8c100f47dc9f72f20c31a1120ba19dd76` is the annotated tag `research/prereg-v2.1`. The protocol file SHA-256 is `e44cd84eaa852f87fe4af7fe2fda90f72fdfd844249d75648c852397d3584e05`. [Authenticated HTTP receipt fields and full-response digests](protocol-server-receipts.txt)
+
+The executable freeze is `research/r21-candidate-v0.2.1`. Its tag message binds `R21-SHA256SUMS` and the locked release binary. Use `git ls-remote` to pin the annotated object, verify it using the [project allowed-signers file](../v2/allowed-signers), then validate the manifest on that exact checkout using `shasum -a 256 -c docs/research/evidence/v21/R21-SHA256SUMS`. The SSH key is self-asserted in the project; the server receipt provides time and remote presence separately. Full authenticated HTTP response bytes are retained under the author's private evidence directory `agentcottage-r21-freezes-20261207`.
+
+Development checks and exit probes are recorded in `r21-development.log`. They never constitute a sealed holdout. Verify the original [R2 manifest](../v2/R2-SHA256SUMS) at `research/r2-candidate-v0.2.0`. The separately versioned [first R2 result](../../R2-FIRST-RESULT.md) remains the outcome of the earlier candidate.

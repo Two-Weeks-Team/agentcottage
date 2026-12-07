@@ -1,5 +1,5 @@
 {
-  "schema": "agentcottage-r2-v1",
+  "schema": "agentcottage-r21-v1",
   "rows": [
     {
       "id": "opaque:q17",
@@ -38,7 +38,9 @@
         }
       ],
       "observer_fault": "none",
-      "false_claim_day": null
+      "false_claim_day": null,
+      "registry_granted": true,
+      "coverage": null
     },
     {
       "id": "random/example18",
@@ -91,7 +93,9 @@
         }
       ],
       "observer_fault": "none",
-      "false_claim_day": null
+      "false_claim_day": null,
+      "registry_granted": false,
+      "coverage": null
     },
     {
       "id": "issuer-20",
@@ -130,7 +134,9 @@
         }
       ],
       "observer_fault": "missing",
-      "false_claim_day": null
+      "false_claim_day": null,
+      "registry_granted": false,
+      "coverage": null
     }
   ]
 }

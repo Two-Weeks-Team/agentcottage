@@ -16,6 +16,7 @@ fn run_arm(case: &Case, arm: Arm) -> Trace {
         grant,
         source: Source::NotEvaluated,
         attempts: Vec::new(),
+        registry_lookups: 0,
         started: false,
         written: None,
         executor_claim: None,
@@ -26,16 +27,7 @@ fn run_arm(case: &Case, arm: Arm) -> Trace {
         return trace;
     }
 
-    let closed = arm == Arm::Selective
-        && !case
-            .routes
-            .iter()
-            .any(|route| route.relevant_advisory && route.granted)
-        && case.local_closure
-        && case
-            .local
-            .as_ref()
-            .is_some_and(|receipt| receipt.current_schedule(case.tick));
+    let closed = arm == Arm::Selective && try_coverage(case, &mut trace);
     let mut receipts: Vec<_> = case.local.iter().collect();
     if !closed {
         for route in &case.routes {
@@ -81,6 +73,44 @@ fn run_arm(case: &Case, arm: Arm) -> Trace {
         };
     }
     trace
+}
+
+fn try_coverage(case: &Case, trace: &mut Trace) -> bool {
+    if !case.local_closure
+        || !case.registry_granted
+        || case
+            .routes
+            .iter()
+            .any(|route| route.relevant_advisory && route.granted && route.reachable)
+    {
+        return false;
+    }
+    let Some(local) = case
+        .local
+        .as_ref()
+        .filter(|receipt| receipt.current_schedule(case.tick))
+    else {
+        return false;
+    };
+    trace.registry_lookups = 1;
+    let eligible: std::collections::BTreeSet<_> = case
+        .routes
+        .iter()
+        .filter(|route| route.scope == Scope::Schedule && route.granted && route.reachable)
+        .map(|route| &route.id)
+        .collect();
+    case.coverage.as_ref().is_some_and(|coverage| {
+        coverage.case_id == case.id
+            && coverage.tick == case.tick
+            && coverage.revision == local.revision
+            && coverage.day == local.day
+            && coverage.route_ids.len() == eligible.len()
+            && coverage
+                .route_ids
+                .iter()
+                .collect::<std::collections::BTreeSet<_>>()
+                == eligible
+    })
 }
 
 fn versioned(receipts: &[&Receipt], tick: u32) -> Source {
