@@ -1,0 +1,20 @@
+{
+  "document_sha256": "dbb2e12cd87fc177cb0945eec0da5937462f43357f5212ef850356e93d9742fc",
+  "new_empirical_endpoint_count": 0,
+  "r21_figure_artifact_pins_verified": 7,
+  "relative_links_checked": 18,
+  "scope": "internal addendum verification of disclosed development evidence",
+  "source_sha256": {
+    "docs/research/evidence/independent/experiment-readiness/coordinator-response.json": "55b51f654ee11f870eeb6cb19d8c9a87b3b21b1e3f67445d206466420275aa1a",
+    "docs/research/evidence/independent/experiment-readiness/four-role-followup.json": "9e8b37e7386d15255f7a8eff36c42f8c2354ad103afc313a79156051a2be3cbc",
+    "docs/research/evidence/independent/h1-inline-relay/figure-values.json": "dd0d69809a78a99cec5113102dbaa19f222a5ea41e2e5218943236d9960bec3b",
+    "docs/research/evidence/independent/h3-blinded-evaluation/WORDING-FOLLOWUP.md": "f6d7c010e47ac0941776aa71e5e2374f6a6d8cbad3fbd1a918baf9a30ef4adaa",
+    "docs/research/evidence/independent/h3-blinded-evaluation/first.json": "7ac750d84ed044b5ae63fea1761a583bf6782964d55b04fb536d79e2b5fc076e",
+    "docs/research/evidence/independent/image-manifest.r21-registry-availability.json": "6cb5153c9cd1694d0e2e6a9e6e9cb2637ea0f646768ed25c206eb2266d66cd89",
+    "docs/research/evidence/independent/m2-expiring-request/first.jsonl": "84df921c8c2fcc7730fc76e031ebbbb0eece69a1b967e3a17846f823437a2168",
+    "docs/research/evidence/independent/m2-request-path-gate/first.jsonl": "b281709ed1683fafad68c49e8301b1385a1fc3347b13c1f8970536bafe317f5f",
+    "docs/research/evidence/independent/r21-registry-availability/summary.json": "ffa3553060620d98870f2c20c76e4d95b334c3cc983235d9885784fb3b6ba4a4",
+    "docs/research/evidence/independent/release-preflights/first.json": "85cb39f070cf100d34de12666df99c42d28677dd64129de92add2f42dd08fd1e",
+    "docs/research/evidence/independent/stage1-frozen-baseline-startup/first.json": "7e646082f8dbe5a16fc355f01318459dfebe49d64080439d5abbca72ccf53dea"
+  }
+}
