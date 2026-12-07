@@ -1,0 +1,34 @@
+   Compiling agentcottage-research v0.2.1 (<development-worktree>/docs/research/r2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.44s
+     Running unittests src/main.rs (docs/research/r2/target/debug/deps/agentcottage_research-6043b3c3fa932b1f)
+
+running 4 tests
+test tests::ledger_accounting::budget_uses_individually_metered_preparation_and_failed_attempts ...
+thread 'tests::ledger_accounting::budget_uses_individually_metered_preparation_and_failed_attempts' (320737600) panicked at src/tests/ledger_accounting.rs:106:30:
+called `Result::unwrap()` on an `Err` value: "request reconciliation not implemented"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test tests::ledger_accounting::proof_use_with_no_upstream_capture_needs_a_specific_equal_access_inventory ...
+thread 'tests::ledger_accounting::proof_use_with_no_upstream_capture_needs_a_specific_equal_access_inventory' (320737603) panicked at src/tests/ledger_accounting.rs:143:5:
+assertion failed: test.audit().unwrap_err().contains("zero incremental proof")
+FAILED
+test tests::ledger_accounting::rejects_fabrication_omission_and_duplicate_accounting ...
+thread 'tests::ledger_accounting::rejects_fabrication_omission_and_duplicate_accounting' (320737604) panicked at src/tests/ledger_accounting.rs:194:5:
+assertion failed: original.audit().is_ok()
+FAILED
+test tests::ledger_accounting::retains_retries_and_batch_members_and_counts_denied_attempts ...
+thread 'tests::ledger_accounting::retains_retries_and_batch_members_and_counts_denied_attempts' (320737605) panicked at src/tests/ledger_accounting.rs:180:30:
+called `Result::unwrap()` on an `Err` value: "request reconciliation not implemented"
+FAILED
+
+failures:
+
+failures:
+    tests::ledger_accounting::budget_uses_individually_metered_preparation_and_failed_attempts
+    tests::ledger_accounting::proof_use_with_no_upstream_capture_needs_a_specific_equal_access_inventory
+    tests::ledger_accounting::rejects_fabrication_omission_and_duplicate_accounting
+    tests::ledger_accounting::retains_retries_and_batch_members_and_counts_denied_attempts
+
+test result: FAILED. 0 passed; 4 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin agentcottage-research`

@@ -1,0 +1,12 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running unittests src/main.rs (docs/research/r2/target/debug/deps/agentcottage_research-1a519a5cd4a8fc7b)
+
+running 4 tests
+test tests::ledger_accounting::budget_uses_individually_metered_preparation_and_failed_attempts ... H1_LEDGER	18	26	true
+H1_LEDGER	19	26	false
+ok
+test tests::ledger_accounting::proof_use_with_no_upstream_capture_needs_a_specific_equal_access_inventory ... ok
+test tests::ledger_accounting::rejects_fabrication_omission_and_duplicate_accounting ... ok
+test tests::ledger_accounting::retains_retries_and_batch_members_and_counts_denied_attempts ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.00s

@@ -1,0 +1,112 @@
+{
+  "schema": "agentcottage.h1.policy-requests.v1",
+  "profile": "public-two-root-ledger-rehearsal",
+  "arms": [
+    "candidate",
+    "schedule_broadcast"
+  ],
+  "roots": [
+    "late-missing-primary",
+    "single-witness-replay"
+  ],
+  "rows": [
+    {
+      "arm": "candidate",
+      "root": "late-missing-primary",
+      "relied_on_proof": true,
+      "attempts": [
+        {
+          "id": "late-missing-primary/candidate/1",
+          "kind": "schedule",
+          "endpoint": "normal-1"
+        },
+        {
+          "id": "late-missing-primary/candidate/2",
+          "kind": "schedule",
+          "endpoint": "normal-2"
+        }
+      ]
+    },
+    {
+      "arm": "schedule_broadcast",
+      "root": "late-missing-primary",
+      "relied_on_proof": false,
+      "attempts": [
+        {
+          "id": "late-missing-primary/schedule_broadcast/1",
+          "kind": "schedule",
+          "endpoint": "normal-1"
+        },
+        {
+          "id": "late-missing-primary/schedule_broadcast/2",
+          "kind": "schedule",
+          "endpoint": "normal-2"
+        },
+        {
+          "id": "late-missing-primary/schedule_broadcast/3",
+          "kind": "schedule",
+          "endpoint": "normal-3"
+        },
+        {
+          "id": "late-missing-primary/schedule_broadcast/4",
+          "kind": "schedule",
+          "endpoint": "normal-4"
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "root": "single-witness-replay",
+      "relied_on_proof": false,
+      "attempts": [
+        {
+          "id": "single-witness-replay/candidate/1",
+          "kind": "schedule",
+          "endpoint": "normal-1"
+        },
+        {
+          "id": "single-witness-replay/candidate/2",
+          "kind": "schedule",
+          "endpoint": "normal-2"
+        },
+        {
+          "id": "single-witness-replay/candidate/3",
+          "kind": "schedule",
+          "endpoint": "normal-3"
+        },
+        {
+          "id": "single-witness-replay/candidate/4",
+          "kind": "schedule",
+          "endpoint": "normal-4"
+        }
+      ]
+    },
+    {
+      "arm": "schedule_broadcast",
+      "root": "single-witness-replay",
+      "relied_on_proof": false,
+      "attempts": [
+        {
+          "id": "single-witness-replay/schedule_broadcast/1",
+          "kind": "schedule",
+          "endpoint": "normal-1"
+        },
+        {
+          "id": "single-witness-replay/schedule_broadcast/2",
+          "kind": "schedule",
+          "endpoint": "normal-2"
+        },
+        {
+          "id": "single-witness-replay/schedule_broadcast/3",
+          "kind": "schedule",
+          "endpoint": "normal-3"
+        },
+        {
+          "id": "single-witness-replay/schedule_broadcast/4",
+          "kind": "schedule",
+          "endpoint": "normal-4"
+        }
+      ]
+    }
+  ]
+}
