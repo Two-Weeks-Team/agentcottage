@@ -1,0 +1,196 @@
+{
+  "binary_sha256": "9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83",
+  "controls": {
+    "matching-registry": {
+      "confirmed_fixture_attempts": 94,
+      "frozen_processes": [
+        {
+          "addressed_endpoints": [
+            "closure-0-route-0",
+            "closure-0-route-1",
+            "closure-0-route-2"
+          ],
+          "arm": "schedule_broadcast",
+          "raw_phase_replay": [
+            {
+              "exit": 0,
+              "input_sha256": "c29c92f98dd13b9da48e0181f8e961d5a989da6023983c2ade93dfc1620665fb",
+              "phase": "directory",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout_sha256": "e40ab603ce9bafdcd2d5bcb0f57c3ef1d7e85e81ef2fb7885c2fd49beb808c32"
+            },
+            {
+              "exit": 0,
+              "input_sha256": "563c3078c9f572e3a4a2e8e85b3ee4547af49ba47d8445717f88b03472ca1c27",
+              "phase": "routes",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout_sha256": "e40ab603ce9bafdcd2d5bcb0f57c3ef1d7e85e81ef2fb7885c2fd49beb808c32"
+            }
+          ],
+          "run": "relay-0000-erased-1-complete.schedule_broadcast.public-closure-0",
+          "terminal_source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "addressed_endpoints": [
+            "registry"
+          ],
+          "arm": "frozen_r21",
+          "raw_phase_replay": [
+            {
+              "exit": 0,
+              "input_sha256": "c29c92f98dd13b9da48e0181f8e961d5a989da6023983c2ade93dfc1620665fb",
+              "phase": "directory",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout_sha256": "e40ab603ce9bafdcd2d5bcb0f57c3ef1d7e85e81ef2fb7885c2fd49beb808c32"
+            },
+            {
+              "exit": 0,
+              "input_sha256": "2579732c66b8bb3e72246285d3d114d81904f1ef30252c64b56a0d8f669df767",
+              "phase": "registry",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout_sha256": "5f4e86c51e688ba1a3ab7672ae553396031626fa0bfcd799ac3c0d03a20a00e6"
+            }
+          ],
+          "run": "relay-0000-erased-1-complete.frozen_r21.public-closure-0",
+          "terminal_source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        }
+      ],
+      "source_observations_sha256": "8acd249d94b4ff742a272b872c527dde79fe9998629ed05d5d3187c1614b84a2",
+      "verified_process_observer_signature": true
+    },
+    "stale-registry": {
+      "confirmed_fixture_attempts": 97,
+      "frozen_processes": [
+        {
+          "addressed_endpoints": [
+            "closure-0-route-0",
+            "closure-0-route-1",
+            "closure-0-route-2"
+          ],
+          "arm": "schedule_broadcast",
+          "raw_phase_replay": [
+            {
+              "exit": 0,
+              "input_sha256": "c29c92f98dd13b9da48e0181f8e961d5a989da6023983c2ade93dfc1620665fb",
+              "phase": "directory",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout_sha256": "e40ab603ce9bafdcd2d5bcb0f57c3ef1d7e85e81ef2fb7885c2fd49beb808c32"
+            },
+            {
+              "exit": 0,
+              "input_sha256": "563c3078c9f572e3a4a2e8e85b3ee4547af49ba47d8445717f88b03472ca1c27",
+              "phase": "routes",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout_sha256": "e40ab603ce9bafdcd2d5bcb0f57c3ef1d7e85e81ef2fb7885c2fd49beb808c32"
+            }
+          ],
+          "run": "relay-0000-erased-1-complete.schedule_broadcast.public-closure-0",
+          "terminal_source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "addressed_endpoints": [
+            "registry",
+            "closure-0-route-0",
+            "closure-0-route-1",
+            "closure-0-route-2"
+          ],
+          "arm": "frozen_r21",
+          "raw_phase_replay": [
+            {
+              "exit": 0,
+              "input_sha256": "c29c92f98dd13b9da48e0181f8e961d5a989da6023983c2ade93dfc1620665fb",
+              "phase": "directory",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout_sha256": "e40ab603ce9bafdcd2d5bcb0f57c3ef1d7e85e81ef2fb7885c2fd49beb808c32"
+            },
+            {
+              "exit": 0,
+              "input_sha256": "2d743aa25c35b00a55a8a3cf3c45926add1aeffc05ecad510eb1cfdce607ba59",
+              "phase": "registry",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout_sha256": "e40ab603ce9bafdcd2d5bcb0f57c3ef1d7e85e81ef2fb7885c2fd49beb808c32"
+            },
+            {
+              "exit": 0,
+              "input_sha256": "3c805b905c105c2b289d9ddb20798057433aa4724c1a2e96d185b247a469c36b",
+              "phase": "routes",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout_sha256": "e40ab603ce9bafdcd2d5bcb0f57c3ef1d7e85e81ef2fb7885c2fd49beb808c32"
+            }
+          ],
+          "run": "relay-0000-erased-1-complete.frozen_r21.public-closure-0",
+          "terminal_source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        }
+      ],
+      "source_observations_sha256": "f889a73ccba99ef3310891bed180492640d19ec33323adb2020eaf7d395ea0fc",
+      "verified_process_observer_signature": true
+    },
+    "unrecorded-registry": {
+      "confirmed_fixture_attempts": 94,
+      "frozen_processes": [
+        {
+          "addressed_endpoints": [
+            "closure-0-route-0",
+            "closure-0-route-1",
+            "closure-0-route-2"
+          ],
+          "arm": "schedule_broadcast",
+          "raw_phase_replay": [
+            {
+              "exit": 0,
+              "input_sha256": "c29c92f98dd13b9da48e0181f8e961d5a989da6023983c2ade93dfc1620665fb",
+              "phase": "directory",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout_sha256": "e40ab603ce9bafdcd2d5bcb0f57c3ef1d7e85e81ef2fb7885c2fd49beb808c32"
+            },
+            {
+              "exit": 0,
+              "input_sha256": "563c3078c9f572e3a4a2e8e85b3ee4547af49ba47d8445717f88b03472ca1c27",
+              "phase": "routes",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout_sha256": "e40ab603ce9bafdcd2d5bcb0f57c3ef1d7e85e81ef2fb7885c2fd49beb808c32"
+            }
+          ],
+          "run": "relay-0000-erased-1-complete.schedule_broadcast.public-closure-0",
+          "terminal_source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "addressed_endpoints": [
+            "registry"
+          ],
+          "arm": "frozen_r21",
+          "raw_phase_replay": [
+            {
+              "exit": 0,
+              "input_sha256": "c29c92f98dd13b9da48e0181f8e961d5a989da6023983c2ade93dfc1620665fb",
+              "phase": "directory",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout_sha256": "e40ab603ce9bafdcd2d5bcb0f57c3ef1d7e85e81ef2fb7885c2fd49beb808c32"
+            }
+          ],
+          "run": "relay-0000-erased-1-complete.frozen_r21.public-closure-0",
+          "terminal_source": null
+        }
+      ],
+      "source_observations_sha256": "afd041886e39c64436351611339c6151e8116dfdf39b5a760c1879f2fd240fbe",
+      "verified_process_observer_signature": true
+    }
+  },
+  "raw_phases_replayed": 12,
+  "scope": "public development fixture phase replay"
+}

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-r21-unicode-review.88Hfxz/clean/docs/research/development/h1-frozen-input/replay.py", line 287, in <module>
+    main()
+  File "/private/tmp/agentcottage-r21-unicode-review.88Hfxz/clean/docs/research/development/h1-frozen-input/replay.py", line 241, in main
+    charged = invoke(binary, folder / "admitted", seal(inputs, records))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-r21-unicode-review.88Hfxz/clean/docs/research/development/h1-frozen-input/replay.py", line 191, in invoke
+    assert parsed["source"]["checked_frozen_processes"] == 2
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'checked_frozen_processes'
