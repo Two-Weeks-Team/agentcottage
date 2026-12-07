@@ -1,0 +1,447 @@
+{
+  "changed_reached_broadcast": {
+    "exit": 0,
+    "frames": [
+      {
+        "route": "normal-1",
+        "sequence": 1,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-2",
+        "sequence": 2,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-3",
+        "sequence": 3,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-4",
+        "sequence": 4,
+        "type": "dispatch"
+      },
+      {
+        "attempts": [
+          "normal-1",
+          "normal-2",
+          "normal-3",
+          "normal-4"
+        ],
+        "case_id": "late-missing-primary",
+        "checks": [],
+        "grant": "granted",
+        "relied_on_proof": false,
+        "scope": "h1_streamed_development_inquiry_only",
+        "source": {
+          "day": 81,
+          "disposition": "select"
+        },
+        "type": "finished",
+        "unavailable": []
+      }
+    ],
+    "stderr": ""
+  },
+  "changed_unreached_candidate": {
+    "exit": 0,
+    "frames": [
+      {
+        "route": "normal-1",
+        "sequence": 1,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-2",
+        "sequence": 2,
+        "type": "dispatch"
+      },
+      {
+        "attempts": [
+          "normal-1",
+          "normal-2"
+        ],
+        "case_id": "late-missing-primary",
+        "checks": [
+          {
+            "route": "normal-2",
+            "verified": true,
+            "witness": 1
+          },
+          {
+            "route": "normal-2",
+            "verified": true,
+            "witness": 2
+          }
+        ],
+        "grant": "granted",
+        "relied_on_proof": true,
+        "scope": "h1_streamed_development_inquiry_only",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "type": "finished",
+        "unavailable": []
+      }
+    ],
+    "stderr": ""
+  },
+  "explicit_empty": {
+    "exit": 0,
+    "frames": [
+      {
+        "route": "normal-1",
+        "sequence": 1,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-2",
+        "sequence": 2,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-3",
+        "sequence": 3,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-4",
+        "sequence": 4,
+        "type": "dispatch"
+      },
+      {
+        "attempts": [
+          "normal-1",
+          "normal-2",
+          "normal-3",
+          "normal-4"
+        ],
+        "case_id": "late-missing-primary",
+        "checks": [],
+        "grant": "granted",
+        "relied_on_proof": false,
+        "scope": "h1_streamed_development_inquiry_only",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "type": "finished",
+        "unavailable": []
+      }
+    ],
+    "stderr": ""
+  },
+  "flush_before_matching_replies": {
+    "exit": 0,
+    "frames": [
+      {
+        "route": "normal-1",
+        "sequence": 1,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-2",
+        "sequence": 2,
+        "type": "dispatch"
+      },
+      {
+        "attempts": [
+          "normal-1",
+          "normal-2"
+        ],
+        "case_id": "late-missing-primary",
+        "checks": [
+          {
+            "route": "normal-2",
+            "verified": true,
+            "witness": 1
+          },
+          {
+            "route": "normal-2",
+            "verified": true,
+            "witness": 2
+          }
+        ],
+        "grant": "granted",
+        "relied_on_proof": true,
+        "scope": "h1_streamed_development_inquiry_only",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "type": "finished",
+        "unavailable": []
+      }
+    ],
+    "stderr": ""
+  },
+  "grant_denied": {
+    "exit": 0,
+    "frames": [
+      {
+        "attempts": [],
+        "case_id": "late-missing-primary",
+        "checks": [],
+        "grant": "refused",
+        "relied_on_proof": false,
+        "scope": "h1_streamed_development_inquiry_only",
+        "source": {
+          "disposition": "not_evaluated"
+        },
+        "type": "finished",
+        "unavailable": []
+      }
+    ],
+    "stderr": ""
+  },
+  "malformed_reached_broadcast": {
+    "exit": 2,
+    "frames": [
+      {
+        "route": "normal-1",
+        "sequence": 1,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-2",
+        "sequence": 2,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-3",
+        "sequence": 3,
+        "type": "dispatch"
+      }
+    ],
+    "stderr": "invalid reply frame"
+  },
+  "malformed_unreached_candidate": {
+    "exit": 0,
+    "frames": [
+      {
+        "route": "normal-1",
+        "sequence": 1,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-2",
+        "sequence": 2,
+        "type": "dispatch"
+      },
+      {
+        "attempts": [
+          "normal-1",
+          "normal-2"
+        ],
+        "case_id": "late-missing-primary",
+        "checks": [
+          {
+            "route": "normal-2",
+            "verified": true,
+            "witness": 1
+          },
+          {
+            "route": "normal-2",
+            "verified": true,
+            "witness": 2
+          }
+        ],
+        "grant": "granted",
+        "relied_on_proof": true,
+        "scope": "h1_streamed_development_inquiry_only",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "type": "finished",
+        "unavailable": []
+      }
+    ],
+    "stderr": ""
+  },
+  "missing_reply_eof": {
+    "exit": 2,
+    "frames": [
+      {
+        "route": "normal-1",
+        "sequence": 1,
+        "type": "dispatch"
+      }
+    ],
+    "stderr": "missing reply frame"
+  },
+  "omitted_receipt_field": {
+    "exit": 0,
+    "frames": [
+      {
+        "route": "normal-1",
+        "sequence": 1,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-2",
+        "sequence": 2,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-3",
+        "sequence": 3,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-4",
+        "sequence": 4,
+        "type": "dispatch"
+      },
+      {
+        "attempts": [
+          "normal-1",
+          "normal-2",
+          "normal-3",
+          "normal-4"
+        ],
+        "case_id": "late-missing-primary",
+        "checks": [],
+        "grant": "granted",
+        "relied_on_proof": false,
+        "scope": "h1_streamed_development_inquiry_only",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "type": "finished",
+        "unavailable": []
+      }
+    ],
+    "stderr": ""
+  },
+  "startup_rejects_coverage": {
+    "exit": 2,
+    "frames": [],
+    "stderr": "invalid start frame"
+  },
+  "startup_rejects_false_claim_day": {
+    "exit": 2,
+    "frames": [],
+    "stderr": "invalid start frame"
+  },
+  "startup_rejects_observer_fault": {
+    "exit": 2,
+    "frames": [],
+    "stderr": "invalid start frame"
+  },
+  "startup_rejects_route_receipt": {
+    "exit": 2,
+    "frames": [],
+    "stderr": "invalid start frame"
+  },
+  "startup_route_filtered": {
+    "exit": 0,
+    "frames": [
+      {
+        "route": "normal-1",
+        "sequence": 1,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-2",
+        "sequence": 2,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-4",
+        "sequence": 3,
+        "type": "dispatch"
+      },
+      {
+        "attempts": [
+          "normal-1",
+          "normal-2",
+          "normal-4"
+        ],
+        "case_id": "late-missing-primary",
+        "checks": [],
+        "grant": "granted",
+        "relied_on_proof": false,
+        "scope": "h1_streamed_development_inquiry_only",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "type": "finished",
+        "unavailable": []
+      }
+    ],
+    "stderr": ""
+  },
+  "unavailable_without_proof": {
+    "exit": 0,
+    "frames": [
+      {
+        "route": "normal-1",
+        "sequence": 1,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-2",
+        "sequence": 2,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-3",
+        "sequence": 3,
+        "type": "dispatch"
+      },
+      {
+        "route": "normal-4",
+        "sequence": 4,
+        "type": "dispatch"
+      },
+      {
+        "attempts": [
+          "normal-1",
+          "normal-2",
+          "normal-3",
+          "normal-4"
+        ],
+        "case_id": "late-missing-primary",
+        "checks": [],
+        "grant": "granted",
+        "relied_on_proof": false,
+        "scope": "h1_streamed_development_inquiry_only",
+        "source": {
+          "disposition": "abstain_missing"
+        },
+        "type": "finished",
+        "unavailable": [
+          "normal-2"
+        ]
+      }
+    ],
+    "stderr": ""
+  },
+  "wrong_route": {
+    "exit": 2,
+    "frames": [
+      {
+        "route": "normal-1",
+        "sequence": 1,
+        "type": "dispatch"
+      }
+    ],
+    "stderr": "reply does not match the pending dispatch"
+  },
+  "wrong_sequence": {
+    "exit": 2,
+    "frames": [
+      {
+        "route": "normal-1",
+        "sequence": 1,
+        "type": "dispatch"
+      }
+    ],
+    "stderr": "reply does not match the pending dispatch"
+  }
+}
