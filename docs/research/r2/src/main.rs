@@ -1,3 +1,4 @@
+mod crossed;
 mod effect_dev;
 mod ledger;
 mod model;
@@ -133,6 +134,25 @@ fn execute(args: &[String]) -> Result<u8, String> {
             }))?;
             Ok(0)
         }
+        [command, plan, plan_digest, oracle, oracle_digest, runs, runs_digest]
+            if command == "score-h1-crossed-development" =>
+        {
+            let report = crossed::score(
+                &read_pinned_private(plan, plan_digest, "H1 crossed plan")?,
+                plan_digest,
+                &read_pinned_private(oracle, oracle_digest, "H1 crossed oracle")?,
+                &read_pinned_private(runs, runs_digest, "H1 crossed runs")?,
+            )?;
+            let failed = report.primary_disposition != crossed::Disposition::Passed;
+            emit(&serde_json::json!({
+                "schema": "agentcottage.h1.crossed-development-score.v1",
+                "plan_sha256": plan_digest,
+                "oracle_sha256": oracle_digest,
+                "runs_sha256": runs_digest,
+                "report": report
+            }))?;
+            Ok(u8::from(failed))
+        }
         [command, policy, policy_digest, meter, meter_digest, allocation, allocation_digest]
             if command == "audit-h1-ledger" =>
         {
@@ -187,7 +207,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             Ok(u8::from(!report.passed))
         }
         _ => Err(
-            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | run-resilient-pinned-stream-development ARM DIRECTORY_SHA TRUST_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE | score-h2-effect-development[-v2] RECORDS RECORDS_SHA ORACLE ORACLE_SHA"
+            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | run-resilient-pinned-stream-development ARM DIRECTORY_SHA TRUST_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE | score-h1-crossed-development PLAN PLAN_SHA ORACLE ORACLE_SHA RUNS RUNS_SHA | score-h2-effect-development[-v2] RECORDS RECORDS_SHA ORACLE ORACLE_SHA"
                 .into(),
         ),
     }
