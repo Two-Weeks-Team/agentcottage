@@ -1,0 +1,139 @@
+AgentCottage synthetic development checks
+Base b75a91b68c8042c5c69910cc80b7c8df71855513; production implementation, sealed results and empirical protocol are preserved.
+Red H3: cargo test --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml --lib synthetic_staffing exited 101 (E0425, fixture and comparison harness missing).
+Red H1/H2: cargo test --locked --offline --manifest-path docs/research/r2/Cargo.toml synthetic_bounds exited 101 (E0425, synthetic world and observation constructors missing).
+All results below are deterministic development or existing localhost receipt fixtures.
+
+$ cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit 0
+
+
+$ cargo clippy --locked --offline --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+exit 0
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+
+$ cargo test --locked --offline --manifest-path docs/research/r2/Cargo.toml
+exit 0
+Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running unittests src/main.rs (docs/research/r2/target/debug/deps/agentcottage_research-6043b3c3fa932b1f)
+
+running 11 tests
+test tests::corrupt_target_observation_is_invalid_instead_of_a_candidate_error ... ok
+test tests::explicitly_granted_advisory_route_can_correct_the_wrong_broadcast_effect ... ok
+test tests::false_closure_without_coverage_keeps_schedule_inquiry ... ok
+test tests::invalid_and_conflicting_authority_stop_inquiry_and_start ... ok
+test tests::stale_conflicts_and_silent_route_are_scored_separately ... ok
+test tests::synthetic_bounds::h2_exact_readback_cannot_make_a_dishonest_coverage_claim_a_correct_source ... ok
+test tests::false_claim_does_not_modify_the_modeled_target_or_independent_observation ... ok
+test tests::observer_faults_withhold_independent_confirmation ... ok
+test tests::current_coverage_allows_a_skip_with_unreachable_advisory ... ok
+test tests::synthetic_bounds::h2_grants_and_attribution_remain_separate_across_the_synthetic_fault_product ... ok
+test tests::synthetic_bounds::h1_unattested_omissions_are_indistinguishable_and_can_change_the_correct_source ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit 0
+
+
+$ cargo clippy --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings
+exit 0
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
+
+$ cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml
+exit 0
+Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running unittests src/lib.rs (docs/research/m2-rehearsal/target/debug/deps/agentcottage_m2_rehearsal-55b63ce46dc7d905)
+     Running unittests src/bin/m2-verify-anchor.rs (docs/research/m2-rehearsal/target/debug/deps/m2_verify_anchor-d2dd539cf956c6d1)
+     Running unittests src/bin/m2-wire.rs (docs/research/m2-rehearsal/target/debug/deps/m2_wire-789fe8450b613f68)
+     Running tests/anchor.rs (docs/research/m2-rehearsal/target/debug/deps/anchor-d8dd196b211ddd37)
+   Doc-tests agentcottage_m2_rehearsal
+
+running 16 tests
+test tests::offline_and_post_revocation_requests_cannot_produce_a_start ... ok
+test tests::competing_connections_consume_only_one_anchored_start ... ok
+test tests::anchored_start_denies_offline_and_revoked_authority_without_writing ... ok
+test tests::changed_intent_or_wrong_actor_does_not_settle_the_held_target ... ok
+test tests::crash_after_write_leaves_invocation_uncertain_and_replay_cannot_write ... ok
+test tests::anchored_reservation_requires_the_same_digest_and_cannot_use_fixture_starts ... ok
+test tests::modified_precondition_is_never_overwritten ... ok
+test tests::lost_ack_restart_and_independent_reconciliation_do_not_reapply ... ok
+test tests::anchored_start_persists_across_reconnection_and_the_receiver_writes_once ... ok
+test tests::old_wire_start_is_historical_and_cannot_begin_an_effect ... ok
+test tests::post_revocation_attribution_is_distinct_from_single_use_denial ... ok
+test tests::wire_start_round_trips_with_one_effect_and_rejects_tampering_and_other_journals ... ok
+test tests::revoked_wire_reservation_cannot_issue_a_start ... ok
+test tests::wire_origin_settles_only_the_independent_readback_of_its_own_start ... ok
+test tests::anchored_lease_is_rechecked_both_at_start_and_at_effect ... ok
+test tests::origin_recovers_the_exact_committed_start_after_losing_the_issue_output ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.61s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test tests::checkout_status_accepts_only_the_expected_unstaged_readme_change ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test verifies_pinned_role_signatures_and_rejects_unauthorized_anchors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit 0
+
+
+$ cargo clippy --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings
+exit 0
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+
+$ cargo test --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml
+exit 0
+Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running unittests src/lib.rs (docs/research/h3-feasibility/target/debug/deps/agentcottage_h3_feasibility-6c273e7f603d6c95)
+     Running unittests src/main.rs (docs/research/h3-feasibility/target/debug/deps/agentcottage_h3_feasibility-332ebaceb1aa8d1e)
+   Doc-tests agentcottage_h3_feasibility
+
+running 15 tests
+test tests::frozen_allocation_is_reproducible_and_rejects_assignment_changes ... ok
+test tests::enforces_blinded_evaluator_separation_and_the_frozen_observation_link ... ok
+test tests::keeps_the_common_snapshot_out_of_the_current_context_arm ... ok
+test tests::rejects_duplicate_charge_allocation_across_episodes ... ok
+test tests::keeps_cost_and_minutes_that_exceed_the_frozen_envelope ... ok
+test tests::all_assigned_cases_remain_in_the_feasibility_denominator ... ok
+test tests::past_deadlines_and_missing_verification_keep_cases_in_denominator ... ok
+test tests::quarantines_fixture_data_bad_proofs_and_duplicate_active_minutes ... ok
+test tests::setup_is_counted_waiting_is_separate_and_complete_block_covariance_is_reported ... ok
+test tests::excludes_completion_at_or_after_a_required_stop_but_retains_recovery ... ok
+test tests::wholly_missing_observations_return_bounds_without_calibration_moments ... ok
+test tests::synthetic_staffing::a_faster_staffed_episode_can_fail_the_synthetic_cost_gate ... ok
+test tests::synthetic_staffing::missing_cost_can_straddle_the_synthetic_gate_without_changing_assigned_cases ... ok
+test tests::synthetic_staffing::one_missing_proof_per_staffed_episode_changes_the_synthetic_quality_gate ... ok
+test tests::synthetic_staffing::setup_overhead_changes_the_synthetic_staffing_threshold_with_workload_size ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Generated coverage: 49 H1 indistinguishable transcript pairs, 32 H2 fault/grant cases and 128 arm traces, and a 24-workload H3 sweep plus quality, overhead and missing-cost variants.
+No human data, restricted custody, actuated remote effect or native evidence was read or created.

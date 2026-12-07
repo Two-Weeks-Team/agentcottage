@@ -1,5 +1,7 @@
 use crate::{model::*, run, score};
 
+mod synthetic_bounds;
+
 fn case(id: &str, stratum: Stratum) -> Case {
     Case {
         id: id.into(),

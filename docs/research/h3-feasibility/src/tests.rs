@@ -1,5 +1,7 @@
 use super::*;
 
+mod synthetic_staffing;
+
 const SEED: [u8; 32] = [42; 32];
 
 fn history() -> History {
