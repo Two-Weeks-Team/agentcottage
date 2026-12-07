@@ -1,0 +1,15 @@
+{
+  "scope": "project-internal read-only exact-head manuscript addendum review",
+  "reviewed_head": "d5de05cb9912ae8b31198eac2265fc85b1e6bc64",
+  "request_id": "c41a4193-af04-4b5f-8f90-3ff193443ee2",
+  "reviewer_orca_session": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+  "completion": {
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "opened_figure_utc": "2026-12-07T22:24:15Z",
+  "checked_utc": "2026-12-07T22:28:08Z",
+  "disposition": "passed",
+  "response": "**통과.** 정확한 head `d5de05cb9912ae8b31198eac2265fc85b1e6bc64`에서 수정이 필요한 불일치를 발견하지 않았습니다. PNG를 `2026-12-07T22:24:15Z`에 직접 열었고, `2026-12-07T22:28:08Z`에 대조를 마쳤습니다.\n\n- **R2.1** 그림의 16개 막대, 축, 범례, 기준선이 모두 읽혔습니다. 완전 가용 **16회**, 균형 간헐 패턴 4개 각각 **23회**, 전부 미응답 **30회**가 브로드캐스트 **26회**와 대조됩니다. **18회** 상한을 충족한 조건은 완전 가용뿐이며, Stage 1 주 프로필 **99개**는 모두 미판정입니다. [R2.1 원본](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/r21-registry-availability/README.md:5)\n- **M2** 부록은 로컬 릴리스 테스트 **22개**와 로컬 단일 쓰기 픽스처를 기록하고, 실제 역할 승인·서명 저널·운영 창·수신기 실행을 별도 미확인 항목으로 유지합니다. [M2 범위 확인](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/experiment-readiness/ROLE-AND-SCOPE-FOLLOWUP.md:5)\n- **H3** 합성 배정 **36개**를 미제출 **34**, 평가 대기 **1**, 평가 대조 완료 **1**로 직접 재집계했습니다. 실제 코호트와 최종 외부 검토는 미완료 상태로 기록돼 있습니다. [H3 분모 확인](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h3-blinded-evaluation/WORDING-FOLLOWUP.md:5) · [부록](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM.md:25)\n\n최종 검증은 종료 코드 **0**이었고, 상대 링크 **18개**, 자료 해시 **11개**, 그림 핀 **7개**가 일치했습니다. 이번 판정은 프로젝트 내부의 읽기 전용 검토에 한정합니다."
+}
