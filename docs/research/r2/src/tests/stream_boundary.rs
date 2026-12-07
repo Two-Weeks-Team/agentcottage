@@ -184,6 +184,155 @@ fn a_delivered_reply_requires_an_explicit_nullable_receipt() {
     assert_eq!(frames[0]["route"], "normal-1");
 }
 
+fn preload_world() -> (Value, Value, Value) {
+    let fixtures: Value = serde_json::from_str(FIXTURES).unwrap();
+    (
+        start("candidate")["directory"].clone(),
+        fixtures["rows"][0]["relays"]["normal-2"].clone(),
+        fixtures["rows"][1]["relays"]["normal-1"].clone(),
+    )
+}
+
+fn run_preloaded(
+    arm: &str,
+    directory: &Value,
+    proof: &Value,
+    proof_pin: Option<&str>,
+    replies: &[Value],
+) -> (Result<(), String>, Vec<Value>) {
+    let directory = directory.to_string();
+    let preload = proof.to_string();
+    let start = json!({
+        "schema": stream::PRELOADED_SCHEMA, "directory_json": directory,
+        "trust_json": TRUST, "preloaded_json": preload,
+    });
+    let mut input = Cursor::new(
+        std::iter::once(&start)
+            .chain(replies)
+            .map(|frame| frame.to_string() + "\n")
+            .collect::<String>(),
+    );
+    let mut out = Vec::new();
+    let result = stream::serve_preloaded(
+        &mut input,
+        &mut out,
+        arm,
+        &signed::digest_hex(directory.as_bytes()),
+        &signed::digest_hex(TRUST.as_bytes()),
+        proof_pin.unwrap_or(&signed::digest_hex(preload.as_bytes())),
+    );
+    let frames = String::from_utf8(out)
+        .unwrap()
+        .lines()
+        .map(|frame| serde_json::from_str(frame).unwrap())
+        .collect();
+    (result, frames)
+}
+
+#[test]
+fn preloaded_proof_avoids_dispatch_only_for_the_candidate() {
+    let (directory, proof, _) = preload_world();
+    let (result, frames) = run_preloaded("candidate", &directory, &proof, None, &[]);
+    assert_eq!(result, Ok(()));
+    assert_eq!(frames.len(), 1);
+    assert_eq!(
+        frames[0]["source"],
+        json!({"disposition":"select","day":80})
+    );
+    assert_eq!(frames[0]["attempts"], json!([]));
+    assert_eq!(frames[0]["relied_on_proof"], true);
+    assert_eq!(frames[0]["preloaded_checks"].as_array().unwrap().len(), 2);
+
+    let replies: Vec<_> = (1..=4)
+        .map(|index| delivered(index, &format!("normal-{index}"), 80, 1, json!([])))
+        .collect();
+    let (result, frames) = run_preloaded("schedule_broadcast", &directory, &proof, None, &replies);
+    assert_eq!(result, Ok(()));
+    assert_eq!(frames.len(), 5);
+    assert_eq!(frames[4]["source"]["day"], 80);
+    assert_eq!(frames[4]["relied_on_proof"], false);
+}
+
+#[test]
+fn preloaded_fallback_preserves_newer_truth_and_authority() {
+    let (mut directory, valid, foreign) = preload_world();
+    let replies: Vec<_> = (1..=4)
+        .map(|index| {
+            let (day, revision) = if index == 4 { (81, 2) } else { (80, 1) };
+            delivered(index, &format!("normal-{index}"), day, revision, json!([]))
+        })
+        .collect();
+    for rejected in [json!([]), json!([valid[0], valid[0]]), foreign] {
+        let (result, frames) = run_preloaded("candidate", &directory, &rejected, None, &replies);
+        assert_eq!(result, Ok(()));
+        assert_eq!(frames.len(), 5);
+        assert_eq!(frames[4]["source"]["day"], 81);
+        assert_eq!(frames[4]["relied_on_proof"], false);
+    }
+
+    let (result, frames) = run_preloaded("candidate", &directory, &valid, Some("wrong-pin"), &[]);
+    assert_eq!(
+        result,
+        Err("preloaded proof does not match the launcher pin".into())
+    );
+    assert!(frames.is_empty());
+
+    directory["action"]["epoch"] = json!(3);
+    let (result, frames) = run_preloaded("candidate", &directory, &valid, None, &[]);
+    assert_eq!(result, Ok(()));
+    assert_eq!(frames.len(), 1);
+    assert_ne!(frames[0]["grant"], "granted");
+    assert_eq!(frames[0]["relied_on_proof"], false);
+    assert_eq!(frames[0]["preloaded_checks"], json!([]));
+}
+
+#[test]
+fn preloaded_proof_cannot_hide_an_advisory_or_outlive_the_snapshot() {
+    let (directory, proof, _) = preload_world();
+    let mut ordinary: Vec<_> = (1..=4)
+        .map(|index| delivered(index, &format!("normal-{index}"), 80, 1, json!([])))
+        .collect();
+    ordinary[3] = delivered(4, "normal-4", 81, 2, json!([]));
+    let mut expired = directory.clone();
+    expired["tick"] = json!(directory["tick"].as_u64().unwrap() + 1);
+    let (result, frames) = run_preloaded("candidate", &expired, &proof, None, &ordinary);
+    assert_eq!(result, Ok(()));
+    assert_eq!(frames.len(), 5);
+    assert_eq!(frames[4]["source"]["day"], 81);
+    assert_eq!(frames[4]["preloaded_checks"], json!([]));
+
+    let mut advisory = directory;
+    advisory["routes"].as_array_mut().unwrap().push(json!({
+        "id":"actual-advisory", "scope":"advisory", "granted":true,
+        "reachable":true, "relevant_advisory":true,
+    }));
+    ordinary[3] = delivered(4, "normal-4", 80, 1, json!([]));
+    ordinary.push(delivered(5, "actual-advisory", 81, 2, json!([])));
+    let (result, frames) = run_preloaded("candidate", &advisory, &proof, None, &ordinary);
+    assert_eq!(result, Ok(()));
+    assert_eq!(frames.len(), 6);
+    assert_eq!(frames[5]["source"]["day"], 81);
+    assert_eq!(frames[5]["preloaded_checks"], json!([]));
+}
+
+#[test]
+fn preloaded_and_live_signatures_share_a_distinct_witness_quorum() {
+    let (directory, proof, _) = preload_world();
+    let first = delivered(1, "normal-1", 80, 1, json!([proof[0]]));
+    let second = delivered(2, "normal-2", 80, 1, json!([proof[1]]));
+    let (result, frames) = run_preloaded(
+        "candidate",
+        &directory,
+        &json!([proof[0]]),
+        None,
+        &[first, second],
+    );
+    assert_eq!(result, Ok(()));
+    assert_eq!(frames.len(), 3);
+    assert_eq!(frames[2]["source"]["day"], 80);
+    assert_eq!(frames[2]["relied_on_proof"], true);
+}
+
 #[test]
 fn external_pins_bind_arm_directory_and_trust_before_any_dispatch() {
     let legacy = start("candidate");

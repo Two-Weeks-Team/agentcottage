@@ -81,6 +81,7 @@ pub(crate) fn evaluate_with<E>(
     let inquiry = inquire(
         case,
         Policy::Candidate,
+        BTreeSet::new(),
         |route, local, eligible, witnesses| {
             if let Some(local) = local {
                 collect(&route.id, local, eligible, witnesses)?;
@@ -119,6 +120,7 @@ pub(crate) struct Inquiry {
 pub(crate) fn inquire<E>(
     case: &Case,
     policy: Policy,
+    mut witnesses: BTreeSet<u8>,
     mut dispatch: impl FnMut(
         &Route,
         Option<&Receipt>,
@@ -148,10 +150,12 @@ pub(crate) fn inquire<E>(
     };
     let eligible_ids: Vec<_> = eligible.iter().map(|route| route.id.as_str()).collect();
     let mut receipts: Vec<_> = case.local.iter().cloned().collect();
-    let mut witnesses = BTreeSet::new();
-    let mut complete = false;
+    let mut complete = closure.is_some() && witnesses.len() >= 2;
 
     for route in &eligible {
+        if complete {
+            break;
+        }
         result.attempts.push(route.id.clone());
         match dispatch(route, closure, &eligible_ids, &mut witnesses)? {
             Response::Delivered(receipt) => receipts.extend(receipt),
@@ -164,7 +168,6 @@ pub(crate) fn inquire<E>(
                 .any(|receipt| contradicts_local(receipt, local, case.tick))
         {
             complete = true;
-            break;
         }
     }
     result.relied_on_proof =

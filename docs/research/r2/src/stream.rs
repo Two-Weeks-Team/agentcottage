@@ -1,15 +1,19 @@
 //! Development transport protocol. The broker holds private route reply bytes.
 
 use crate::{
-    model::{self, Action, Case, ObserverFault, Receipt, Route, Scope, Stratum},
+    model::{self, Action, Case, Grant, ObserverFault, Receipt, Route, Scope, Stratum},
     resilient::{self, Inquiry, Policy, Response},
     signed::{Attachment, Check, Trust},
 };
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
-use std::io::{BufRead, Read, Write};
+use std::{
+    collections::BTreeSet,
+    io::{BufRead, Read, Write},
+};
 
 pub(crate) const SCHEMA: &str = "agentcottage.h1.stream-development.v1";
 pub(crate) const PINNED_SCHEMA: &str = "agentcottage.h1.pinned-stream-development.v1";
+pub(crate) const PRELOADED_SCHEMA: &str = "agentcottage.h1.preloaded-stream-development.v1";
 const MAX_LINE_BYTES: usize = 1_048_576;
 
 #[derive(Deserialize)]
@@ -19,6 +23,17 @@ enum Arm {
     ScheduleBroadcast,
     #[serde(skip_deserializing)]
     UnversionedSchedule,
+}
+
+impl Arm {
+    fn from_launcher(arm: &str) -> Result<Self, String> {
+        match arm {
+            "candidate" => Ok(Self::Candidate),
+            "schedule_broadcast" => Ok(Self::ScheduleBroadcast),
+            "unversioned_schedule" => Ok(Self::UnversionedSchedule),
+            _ => Err("invalid launcher arm".into()),
+        }
+    }
 }
 
 #[derive(Deserialize)]
@@ -37,6 +52,15 @@ struct PinnedStart {
     schema: String,
     directory_json: String,
     trust_json: String,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PreloadedStart {
+    schema: String,
+    directory_json: String,
+    trust_json: String,
+    preloaded_json: String,
 }
 
 #[derive(Deserialize)]
@@ -137,6 +161,14 @@ struct Final<'a> {
     #[serde(flatten)]
     inquiry: Inquiry,
     checks: Vec<Check>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    preloaded_checks: Option<Vec<PreloadedCheck>>,
+}
+
+#[derive(Serialize)]
+struct PreloadedCheck {
+    witness: u8,
+    verified: bool,
 }
 
 pub(crate) fn serve_pinned(
@@ -146,23 +178,28 @@ pub(crate) fn serve_pinned(
     directory_pin: &str,
     trust_pin: &str,
 ) -> Result<(), String> {
-    let arm = match arm {
-        "candidate" => Arm::Candidate,
-        "schedule_broadcast" => Arm::ScheduleBroadcast,
-        "unversioned_schedule" => Arm::UnversionedSchedule,
-        _ => return Err("invalid launcher arm".into()),
-    };
+    let arm = Arm::from_launcher(arm)?;
     let start: PinnedStart = read_frame(input, "pinned start")?;
     if start.schema != PINNED_SCHEMA {
         return Err("invalid pinned start schema".into());
     }
-    let directory_bytes = start.directory_json.as_bytes();
+    let directory = pinned_directory(start.directory_json.as_bytes(), directory_pin)?;
+    serve_session(
+        input,
+        output,
+        arm,
+        directory,
+        &start.trust_json,
+        trust_pin,
+        None,
+    )
+}
+
+fn pinned_directory(directory_bytes: &[u8], directory_pin: &str) -> Result<Directory, String> {
     if crate::signed::digest_hex(directory_bytes) != directory_pin {
         return Err("public directory does not match the launcher pin".into());
     }
-    let directory: Directory =
-        serde_json::from_slice(directory_bytes).map_err(|_| "invalid pinned public directory")?;
-    serve_session(input, output, arm, directory, &start.trust_json, trust_pin)
+    serde_json::from_slice(directory_bytes).map_err(|_| "invalid pinned public directory".into())
 }
 
 pub(crate) fn serve(input: &mut impl BufRead, output: &mut impl Write) -> Result<(), String> {
@@ -177,6 +214,38 @@ pub(crate) fn serve(input: &mut impl BufRead, output: &mut impl Write) -> Result
         start.directory,
         &start.trust_json,
         &start.trust_sha256,
+        None,
+    )
+}
+
+pub(crate) fn serve_preloaded(
+    input: &mut impl BufRead,
+    output: &mut impl Write,
+    arm: &str,
+    directory_pin: &str,
+    trust_pin: &str,
+    preload_pin: &str,
+) -> Result<(), String> {
+    let arm = Arm::from_launcher(arm)?;
+    let start: PreloadedStart = read_frame(input, "preloaded start")?;
+    if start.schema != PRELOADED_SCHEMA {
+        return Err("invalid preloaded start schema".into());
+    }
+    let directory = pinned_directory(start.directory_json.as_bytes(), directory_pin)?;
+    let preloaded_bytes = start.preloaded_json.as_bytes();
+    if crate::signed::digest_hex(preloaded_bytes) != preload_pin {
+        return Err("preloaded proof does not match the launcher pin".into());
+    }
+    let preloaded = serde_json::from_slice(preloaded_bytes)
+        .map_err(|_| "invalid preloaded proof attachments")?;
+    serve_session(
+        input,
+        output,
+        arm,
+        directory,
+        &start.trust_json,
+        trust_pin,
+        Some(preloaded),
     )
 }
 
@@ -187,6 +256,7 @@ fn serve_session(
     directory: Directory,
     trust_json: &str,
     trust_pin: &str,
+    preloaded: Option<Vec<Attachment>>,
 ) -> Result<(), String> {
     let case = Case::from(directory);
     model::validate_cases(std::slice::from_ref(&case)).map_err(|_| "invalid start directory")?;
@@ -201,9 +271,36 @@ fn serve_session(
         Arm::UnversionedSchedule => Policy::UnversionedSchedule,
     };
 
+    let mut witnesses = BTreeSet::new();
+    let mut preloaded_checks = preloaded.as_ref().map(|_| Vec::new());
+    if let (Some(attachments), Some(preloaded_checks), Some(snapshot)) =
+        (preloaded, &mut preloaded_checks, snapshot)
+        && !attachments.is_empty()
+        && policy == Policy::Candidate
+        && case.action.disposition() == Grant::Granted
+    {
+        let routes = resilient::eligible_routes(&case);
+        if let Some(local) = resilient::closure_receipt(&case, &routes) {
+            let eligible: Vec<_> = routes.iter().map(|route| route.id.as_str()).collect();
+            let message = trust.coverage_statement(&case, snapshot, local, &eligible)?;
+            for attachment in attachments {
+                let verified = trust.verify_attachment(&message, &attachment);
+                if verified {
+                    witnesses.insert(attachment.witness);
+                }
+                preloaded_checks.push(PreloadedCheck {
+                    witness: attachment.witness,
+                    verified,
+                });
+            }
+            statement = Some(Ok(message));
+        }
+    }
+
     let inquiry = resilient::inquire(
         &case,
         policy,
+        witnesses,
         |route, local, eligible, witnesses| -> Result<Response, String> {
             sequence += 1;
             write_frame(
@@ -262,6 +359,7 @@ fn serve_session(
             case_id: &case.id,
             inquiry,
             checks,
+            preloaded_checks,
         },
     )
 }

@@ -106,6 +106,19 @@ fn execute(args: &[String]) -> Result<u8, String> {
             )?;
             Ok(0)
         }
+        [command, arm, directory_pin, trust_pin, preload_pin]
+            if command == "run-resilient-preloaded-stream-development" =>
+        {
+            stream::serve_preloaded(
+                &mut io::stdin().lock(),
+                &mut io::stdout().lock(),
+                arm,
+                directory_pin,
+                trust_pin,
+                preload_pin,
+            )?;
+            Ok(0)
+        }
         [command, cases] if command == "run" => {
             let cases: Vec<Case> = read(cases, SCHEMA)?;
             model::validate_cases(&cases)?;
@@ -222,7 +235,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             Ok(u8::from(!report.passed))
         }
         _ => Err(
-            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | run-resilient-pinned-stream-development ARM DIRECTORY_SHA TRUST_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE | score-h1-crossed-development PLAN PLAN_SHA ORACLE ORACLE_SHA RUNS RUNS_SHA | score-h2-effect-development[-v2] RECORDS RECORDS_SHA ORACLE ORACLE_SHA | validate-broker-response-development SEQUENCE CHANNEL ENDPOINT ORIGIN SCOPE_SHA"
+            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | run-resilient-pinned-stream-development ARM DIRECTORY_SHA TRUST_SHA | run-resilient-preloaded-stream-development ARM DIRECTORY_SHA TRUST_SHA PRELOAD_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE | score-h1-crossed-development PLAN PLAN_SHA ORACLE ORACLE_SHA RUNS RUNS_SHA | score-h2-effect-development[-v2] RECORDS RECORDS_SHA ORACLE ORACLE_SHA | validate-broker-response-development SEQUENCE CHANNEL ENDPOINT ORIGIN SCOPE_SHA"
                 .into(),
         ),
     }
