@@ -1,0 +1,5 @@
+{
+  "duplicate_write_refused": 2,
+  "rust_inquiry_under_private_file_sandbox": true,
+  "unchanged_after_duplicate": true
+}

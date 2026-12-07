@@ -1,0 +1,2 @@
+jq: error: Could not open file <scratch>/run/first/session-capture.json: No such file or directory
+exit 2

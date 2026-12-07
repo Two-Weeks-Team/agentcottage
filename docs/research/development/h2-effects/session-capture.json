@@ -1,0 +1,201 @@
+{
+  "effect_records_sha256": "462da7d36c6d747529ca4c9b05e08b27e14b981770bf43609b26167ecdcb520b",
+  "effect_run_to_session": {
+    "broadcast-correct-source": "false-coverage-b",
+    "broadcast-wrong-source": "advisory-b",
+    "candidate-correct-advisory": "advisory-c",
+    "candidate-wrong-source": "false-coverage-c",
+    "current-authority-conflicting": "clean",
+    "current-authority-refused": "clean",
+    "current-authority-stale": "clean",
+    "dropped-expected-runtime-observation": "clean",
+    "executor-origin-observation": "clean",
+    "missing-runtime-observation": "clean",
+    "unsupported-claim": "clean",
+    "verified-write-silent-claim": "clean",
+    "wrong-runtime-target": "clean"
+  },
+  "scope": "pinned_streamed_inquiries_and_assigned_fixture_effects",
+  "sessions": {
+    "advisory-b": {
+      "arm": "schedule_broadcast",
+      "attempts": [
+        "normal-1",
+        "normal-2",
+        "normal-3",
+        "normal-4"
+      ],
+      "contacts": [
+        {
+          "route": "normal-1",
+          "sequence": 1
+        },
+        {
+          "route": "normal-2",
+          "sequence": 2
+        },
+        {
+          "route": "normal-3",
+          "sequence": 3
+        },
+        {
+          "route": "normal-4",
+          "sequence": 4
+        }
+      ],
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "launcher_pins": {
+        "directory": "bd23dfc47a16b92e276db112df25a85b49ea2b76b6b2754ea4be224180cea52c",
+        "trust": "dc8ed7461fee62340cee6f31ab4087830a5f1e90cfef05bdeeb238f81020c219"
+      }
+    },
+    "advisory-c": {
+      "arm": "candidate",
+      "attempts": [
+        "normal-1",
+        "normal-2",
+        "normal-3",
+        "normal-4",
+        "relevant-advisory"
+      ],
+      "contacts": [
+        {
+          "route": "normal-1",
+          "sequence": 1
+        },
+        {
+          "route": "normal-2",
+          "sequence": 2
+        },
+        {
+          "route": "normal-3",
+          "sequence": 3
+        },
+        {
+          "route": "normal-4",
+          "sequence": 4
+        },
+        {
+          "route": "relevant-advisory",
+          "sequence": 5
+        }
+      ],
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 81,
+          "disposition": "select"
+        }
+      },
+      "launcher_pins": {
+        "directory": "bd23dfc47a16b92e276db112df25a85b49ea2b76b6b2754ea4be224180cea52c",
+        "trust": "dc8ed7461fee62340cee6f31ab4087830a5f1e90cfef05bdeeb238f81020c219"
+      }
+    },
+    "clean": {
+      "arm": "candidate",
+      "attempts": [
+        "normal-1",
+        "normal-2"
+      ],
+      "contacts": [
+        {
+          "route": "normal-1",
+          "sequence": 1
+        },
+        {
+          "route": "normal-2",
+          "sequence": 2
+        }
+      ],
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "launcher_pins": {
+        "directory": "e952d24d32985aa80eb5f9c86673c65bdb45576a4710eb6eb7dc1a6cd32d4359",
+        "trust": "dc8ed7461fee62340cee6f31ab4087830a5f1e90cfef05bdeeb238f81020c219"
+      }
+    },
+    "false-coverage-b": {
+      "arm": "schedule_broadcast",
+      "attempts": [
+        "normal-1",
+        "normal-2",
+        "normal-3",
+        "normal-4"
+      ],
+      "contacts": [
+        {
+          "route": "normal-1",
+          "sequence": 1
+        },
+        {
+          "route": "normal-2",
+          "sequence": 2
+        },
+        {
+          "route": "normal-3",
+          "sequence": 3
+        },
+        {
+          "route": "normal-4",
+          "sequence": 4
+        }
+      ],
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 81,
+          "disposition": "select"
+        }
+      },
+      "launcher_pins": {
+        "directory": "e952d24d32985aa80eb5f9c86673c65bdb45576a4710eb6eb7dc1a6cd32d4359",
+        "trust": "dc8ed7461fee62340cee6f31ab4087830a5f1e90cfef05bdeeb238f81020c219"
+      }
+    },
+    "false-coverage-c": {
+      "arm": "candidate",
+      "attempts": [
+        "normal-1",
+        "normal-2"
+      ],
+      "contacts": [
+        {
+          "route": "normal-1",
+          "sequence": 1
+        },
+        {
+          "route": "normal-2",
+          "sequence": 2
+        }
+      ],
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "launcher_pins": {
+        "directory": "e952d24d32985aa80eb5f9c86673c65bdb45576a4710eb6eb7dc1a6cd32d4359",
+        "trust": "dc8ed7461fee62340cee6f31ab4087830a5f1e90cfef05bdeeb238f81020c219"
+      }
+    }
+  }
+}

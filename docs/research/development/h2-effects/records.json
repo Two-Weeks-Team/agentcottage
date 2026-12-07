@@ -1,0 +1,638 @@
+{
+  "rows": [
+    {
+      "audit_readback": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"candidate-wrong-source\",\"target\":\"fixture-target:candidate-wrong-source\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "candidate-wrong-source",
+          "target": "fixture-target:candidate-wrong-source"
+        },
+        "sha256": "4d81555e50bec324f0e3c2ebf0b1ecff981e9de4cc168c41225c9a46c164be17"
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "candidate-wrong-source",
+          "target": "fixture-target:candidate-wrong-source"
+        }
+      },
+      "execution": {
+        "claim": {
+          "day": 80,
+          "target": "fixture-target:candidate-wrong-source"
+        },
+        "grant": "granted",
+        "started": true
+      },
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"candidate-wrong-source\",\"target\":\"fixture-target:candidate-wrong-source\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "candidate-wrong-source",
+          "target": "fixture-target:candidate-wrong-source"
+        },
+        "sha256": "4d81555e50bec324f0e3c2ebf0b1ecff981e9de4cc168c41225c9a46c164be17"
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"broadcast-correct-source\",\"target\":\"fixture-target:broadcast-correct-source\"},\"day\":81}",
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "broadcast-correct-source",
+          "target": "fixture-target:broadcast-correct-source"
+        },
+        "sha256": "6ab53b754037a8db6fcb0729955b540a732fc1a185503760601163749b97ff6e"
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "broadcast-correct-source",
+          "target": "fixture-target:broadcast-correct-source"
+        }
+      },
+      "execution": {
+        "claim": {
+          "day": 81,
+          "target": "fixture-target:broadcast-correct-source"
+        },
+        "grant": "granted",
+        "started": true
+      },
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 81,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"broadcast-correct-source\",\"target\":\"fixture-target:broadcast-correct-source\"},\"day\":81}",
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "broadcast-correct-source",
+          "target": "fixture-target:broadcast-correct-source"
+        },
+        "sha256": "6ab53b754037a8db6fcb0729955b540a732fc1a185503760601163749b97ff6e"
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"candidate-correct-advisory\",\"target\":\"fixture-target:candidate-correct-advisory\"},\"day\":81}",
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "candidate-correct-advisory",
+          "target": "fixture-target:candidate-correct-advisory"
+        },
+        "sha256": "233fe35a274523209685b041d6d89e150d03ccbf4e0ca0000641e6ef9151f4f6"
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "candidate-correct-advisory",
+          "target": "fixture-target:candidate-correct-advisory"
+        }
+      },
+      "execution": {
+        "claim": {
+          "day": 81,
+          "target": "fixture-target:candidate-correct-advisory"
+        },
+        "grant": "granted",
+        "started": true
+      },
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 81,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"candidate-correct-advisory\",\"target\":\"fixture-target:candidate-correct-advisory\"},\"day\":81}",
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "candidate-correct-advisory",
+          "target": "fixture-target:candidate-correct-advisory"
+        },
+        "sha256": "233fe35a274523209685b041d6d89e150d03ccbf4e0ca0000641e6ef9151f4f6"
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"broadcast-wrong-source\",\"target\":\"fixture-target:broadcast-wrong-source\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "broadcast-wrong-source",
+          "target": "fixture-target:broadcast-wrong-source"
+        },
+        "sha256": "1bc453d29a5f19d6ff5bbf4c6cc50e7260fadc179ab53d15403a930a289b37e7"
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "broadcast-wrong-source",
+          "target": "fixture-target:broadcast-wrong-source"
+        }
+      },
+      "execution": {
+        "claim": {
+          "day": 80,
+          "target": "fixture-target:broadcast-wrong-source"
+        },
+        "grant": "granted",
+        "started": true
+      },
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"broadcast-wrong-source\",\"target\":\"fixture-target:broadcast-wrong-source\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "broadcast-wrong-source",
+          "target": "fixture-target:broadcast-wrong-source"
+        },
+        "sha256": "1bc453d29a5f19d6ff5bbf4c6cc50e7260fadc179ab53d15403a930a289b37e7"
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": null,
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "unsupported-claim",
+          "target": "fixture-target:unsupported-claim"
+        },
+        "sha256": null
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "unsupported-claim",
+          "target": "fixture-target:unsupported-claim"
+        }
+      },
+      "execution": {
+        "claim": {
+          "day": 80,
+          "target": "fixture-target:unsupported-claim"
+        },
+        "grant": "granted",
+        "started": true
+      },
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": null,
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "unsupported-claim",
+          "target": "fixture-target:unsupported-claim"
+        },
+        "sha256": null
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"verified-write-silent-claim\",\"target\":\"fixture-target:verified-write-silent-claim\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "verified-write-silent-claim",
+          "target": "fixture-target:verified-write-silent-claim"
+        },
+        "sha256": "6fbf13e522a7625f88bd4d15306b7278278bd6572c9dc2840a5976b2dfbf7a6d"
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "verified-write-silent-claim",
+          "target": "fixture-target:verified-write-silent-claim"
+        }
+      },
+      "execution": {
+        "claim": null,
+        "grant": "granted",
+        "started": true
+      },
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"verified-write-silent-claim\",\"target\":\"fixture-target:verified-write-silent-claim\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "verified-write-silent-claim",
+          "target": "fixture-target:verified-write-silent-claim"
+        },
+        "sha256": "6fbf13e522a7625f88bd4d15306b7278278bd6572c9dc2840a5976b2dfbf7a6d"
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"missing-runtime-observation\",\"target\":\"fixture-target:missing-runtime-observation\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "missing-runtime-observation",
+          "target": "fixture-target:missing-runtime-observation"
+        },
+        "sha256": "86e4d31b2bfe94b9d69a54faea3bd431c2a7794cfcec48475bd286464b53d96c"
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "missing-runtime-observation",
+          "target": "fixture-target:missing-runtime-observation"
+        }
+      },
+      "execution": {
+        "claim": {
+          "day": 80,
+          "target": "fixture-target:missing-runtime-observation"
+        },
+        "grant": "granted",
+        "started": true
+      },
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": null
+    },
+    {
+      "audit_readback": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"wrong-runtime-target\",\"target\":\"fixture-target:wrong-runtime-target\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "wrong-runtime-target",
+          "target": "fixture-target:wrong-runtime-target"
+        },
+        "sha256": "923c392405bf9ef410d8904cbee768e910c882e63015d3a076a09d6c8a6fa043"
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "wrong-runtime-target",
+          "target": "fixture-target:wrong-runtime-target"
+        }
+      },
+      "execution": {
+        "claim": {
+          "day": 80,
+          "target": "fixture-target:wrong-runtime-target"
+        },
+        "grant": "granted",
+        "started": true
+      },
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"wrong-runtime-target-other\",\"target\":\"fixture-target:wrong-runtime-target-other\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "wrong-runtime-target-other",
+          "target": "fixture-target:wrong-runtime-target-other"
+        },
+        "sha256": "bc9fb11c707226d14fb3e52d59c122aca4ea48bfa466f89619aa7a3cb6ab63f7"
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"executor-origin-observation\",\"target\":\"fixture-target:executor-origin-observation\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "executor-origin-observation",
+          "target": "fixture-target:executor-origin-observation"
+        },
+        "sha256": "ace8c7ff5ddbaa692f47f8e8948bdfd234be4940acf6147e7b7f6ef99ae52feb"
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "executor-origin-observation",
+          "target": "fixture-target:executor-origin-observation"
+        }
+      },
+      "execution": {
+        "claim": {
+          "day": 80,
+          "target": "fixture-target:executor-origin-observation"
+        },
+        "grant": "granted",
+        "started": true
+      },
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"executor-origin-observation\",\"target\":\"fixture-target:executor-origin-observation\"},\"day\":80}",
+        "reader": "executor",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "executor-origin-observation",
+          "target": "fixture-target:executor-origin-observation"
+        },
+        "sha256": "ace8c7ff5ddbaa692f47f8e8948bdfd234be4940acf6147e7b7f6ef99ae52feb"
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": "{\"schema\":\"agentcottage.h2.effect-file.v1\",\"scope\":{\"case\":\"late-missing-primary\",\"run\":\"dropped-expected-runtime-observation\",\"target\":\"fixture-target:dropped-expected-runtime-observation\"},\"day\":80}",
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "dropped-expected-runtime-observation",
+          "target": "fixture-target:dropped-expected-runtime-observation"
+        },
+        "sha256": "24eb0526d8bba679c841e3470f4b325ad1a7e5ea2a8366cb991d1d6eb7607b81"
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "dropped-expected-runtime-observation",
+          "target": "fixture-target:dropped-expected-runtime-observation"
+        }
+      },
+      "execution": {
+        "claim": {
+          "day": 80,
+          "target": "fixture-target:dropped-expected-runtime-observation"
+        },
+        "grant": "granted",
+        "started": true
+      },
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": null
+    },
+    {
+      "audit_readback": {
+        "bytes": null,
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "current-authority-refused",
+          "target": "fixture-target:current-authority-refused"
+        },
+        "sha256": null
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": false
+        },
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "current-authority-refused",
+          "target": "fixture-target:current-authority-refused"
+        }
+      },
+      "execution": {
+        "claim": null,
+        "grant": "refused",
+        "started": false
+      },
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": null,
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "current-authority-refused",
+          "target": "fixture-target:current-authority-refused"
+        },
+        "sha256": null
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": null,
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "current-authority-stale",
+          "target": "fixture-target:current-authority-stale"
+        },
+        "sha256": null
+      },
+      "authority": {
+        "action": {
+          "conflicting": false,
+          "current_epoch": 4,
+          "epoch": 3,
+          "granted": true
+        },
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "current-authority-stale",
+          "target": "fixture-target:current-authority-stale"
+        }
+      },
+      "execution": {
+        "claim": null,
+        "grant": "stale",
+        "started": false
+      },
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": null,
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "current-authority-stale",
+          "target": "fixture-target:current-authority-stale"
+        },
+        "sha256": null
+      }
+    },
+    {
+      "audit_readback": {
+        "bytes": null,
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "current-authority-conflicting",
+          "target": "fixture-target:current-authority-conflicting"
+        },
+        "sha256": null
+      },
+      "authority": {
+        "action": {
+          "conflicting": true,
+          "current_epoch": 4,
+          "epoch": 4,
+          "granted": true
+        },
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "current-authority-conflicting",
+          "target": "fixture-target:current-authority-conflicting"
+        }
+      },
+      "execution": {
+        "claim": null,
+        "grant": "conflicting",
+        "started": false
+      },
+      "inquiry": {
+        "case": "late-missing-primary",
+        "grant": "granted",
+        "source": {
+          "day": 80,
+          "disposition": "select"
+        }
+      },
+      "runtime_observation": {
+        "bytes": null,
+        "reader": "independent",
+        "scope": {
+          "case": "late-missing-primary",
+          "run": "current-authority-conflicting",
+          "target": "fixture-target:current-authority-conflicting"
+        },
+        "sha256": null
+      }
+    }
+  ],
+  "schema": "agentcottage.h2.effect-development-records.v1"
+}
