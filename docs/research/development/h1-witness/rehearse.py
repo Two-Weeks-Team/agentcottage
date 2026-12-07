@@ -90,7 +90,10 @@ def sign_prepared(input_path, output):
     prepared = report["prepared"]
     statement = prepared["statement"].encode()
     trust_bytes = (ROOT / "trust.fixture.json").read_bytes()
+    directory_bytes = (ROOT / "complete.directory.json").read_bytes()
     capture_bytes = (ROOT / "complete.capture.json").read_bytes()
+    if report.get("directory_sha256") != sha(directory_bytes):
+        raise SystemExit("prepared report does not bind the expected development directory")
     assert report["trust_sha256"] == sha(trust_bytes)
     assert prepared["evidence"] == "development_fixture"
     assert prepared["snapshot_sha256"] == sha(capture_bytes)

@@ -113,3 +113,14 @@ reject_without_input() {
 reject_without_input 'witness directory' "$out/invalid-directory.json" "$study/trust.fixture.json" "$study/complete.capture.json"
 reject_without_input 'coverage trust manifest' "$study/complete.directory.json" "$out/invalid-trust.json" "$study/complete.capture.json"
 reject_without_input 'snapshot capture' "$study/complete.directory.json" "$out/rebound-trust.json" "$out/invalid-capture.json"
+
+# Commit the witness preparation's authorized directory through signing as well.
+jq '.directory_sha256="wrong-review-receipt"' "$out/prepared-first.json" > "$out/invalid-receipt.json"
+sign_status=0
+timeout 60 "$python" "$study/rehearse.py" sign-prepared "$out/invalid-receipt.json" "$out/invalidly-signed.json" \
+  > "$out/invalid-signer.out" 2> "$out/invalid-signer.err" || sign_status=$?
+test "$sign_status" -eq 1
+test ! -e "$out/invalidly-signed.json"
+test ! -s "$out/invalid-signer.out"
+rg -Fxq 'prepared report does not bind the expected development directory' "$out/invalid-signer.err"
+printf 'Changed directory receipt produces no synthetic signatures (exit 1)\n'
