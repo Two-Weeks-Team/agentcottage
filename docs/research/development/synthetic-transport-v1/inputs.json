@@ -1,0 +1,13 @@
+{
+  "base_fixture_head": "cc287931594e1c33c1caa2d9cfd7ec064b6ea06c",
+  "profiles": [
+    {"id": "both_preexisting", "direct": true, "carrier": true, "paid_roots": []},
+    {"id": "direct_only", "direct": true, "carrier": false, "paid_roots": []},
+    {"id": "carrier_only", "direct": false, "carrier": true, "paid_roots": []},
+    {"id": "neither", "direct": false, "carrier": false, "paid_roots": []},
+    {"id": "two_extra_requests", "direct": true, "carrier": true, "paid_roots": ["closure-a", "closure-c"]},
+    {"id": "three_extra_requests", "direct": true, "carrier": true, "paid_roots": ["closure-a", "closure-c", "closure-d"]},
+    {"id": "four_extra_requests", "direct": true, "carrier": true, "paid_roots": ["closure-a", "closure-b", "closure-c", "closure-d"]}
+  ],
+  "dishonest_proof_roots": ["closure-a", "closure-c"]
+}

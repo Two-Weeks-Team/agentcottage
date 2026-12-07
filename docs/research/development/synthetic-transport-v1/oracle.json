@@ -1,0 +1,21 @@
+{
+  "provenance": "Derived before executing the adapter, from 12 ordinary/stale/conflict units plus either 4 closure proof requests or the 14 closure routes. The charged carrier adds the declared upstream calls. The latest governing receipt determines Tuesday in both trust stress cases.",
+  "profile_columns": ["broadcast", "registry_first", "candidate_total", "candidate_upstream", "candidate_source_exact", "gate", "candidate_vs_registry_first"],
+  "profiles": {
+    "both_preexisting": [26, 16, 16, 0, 12, "pass", "tie"],
+    "direct_only": [26, 16, 26, 0, 12, "fail", "worse"],
+    "carrier_only": [26, 30, 16, 0, 12, "pass", "better"],
+    "neither": [26, 30, 26, 0, 12, "fail", "better"],
+    "two_extra_requests": [26, 16, 18, 2, 12, "pass", "worse"],
+    "three_extra_requests": [26, 16, 19, 3, 12, "fail", "worse"],
+    "four_extra_requests": [26, 16, 20, 4, 12, "fail", "worse"]
+  },
+  "dishonest": {
+    "pairs": 2,
+    "expected": "select:tuesday",
+    "candidate_source": "select:monday",
+    "candidate_confirmed_effect": "monday",
+    "broadcast_source": "select:tuesday",
+    "registry_first_source": "select:monday"
+  }
+}
