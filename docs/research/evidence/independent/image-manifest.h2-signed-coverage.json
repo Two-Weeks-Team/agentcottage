@@ -1,0 +1,167 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "h2-reviewed-rows",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/signed-linked-capture/first.json",
+      "head": "e5e559ad2bda5e5843ab0081656be096f38455fc",
+      "sha256": "b3f4a6117d97c81ab5a8804db6b747f37d1b37bf6ace13c0812a7f91eac544fc",
+      "provenance": "Independent public-key replay and effect-coverage check of the signed fixture."
+    },
+    {
+      "id": "h2-linked-receipt",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/signed-linked-capture/receipt.json",
+      "head": "e5e559ad2bda5e5843ab0081656be096f38455fc",
+      "sha256": "374ee9a536f28c4f50760eabf103e7993325f0663b89ce472061219406267de5",
+      "provenance": "Implementation and evidence heads, signed input archive hashes, replay commands and exits."
+    },
+    {
+      "id": "h2-linked-checksums",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/signed-linked-capture/SHA256SUMS",
+      "head": "e5e559ad2bda5e5843ab0081656be096f38455fc",
+      "sha256": "c5f9f1d671b7e00e039badb8e9f725f48d8c8a4a570a69e1d925164f655ee78a",
+      "provenance": "Pins the independent review records and verifier."
+    },
+    {
+      "id": "h2-figure-record",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/signed-linked-capture/FIGURE.md",
+      "head": "e3e9ca0265fd5727f9bdc1f80f130256c4f3dc22",
+      "sha256": "edbed01c22d2442eafa58a36f6ec10df73b8eb3d4b498e7270352250afc29f42",
+      "provenance": "Rendering command and execution time, exact replay and author visual check."
+    },
+    {
+      "id": "h2-figure-renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/manuscript/render_signed_h2_coverage.py",
+      "head": "e3e9ca0265fd5727f9bdc1f80f130256c4f3dc22",
+      "sha256": "f89f40da4f7eaf64281fcb3016ac1c598f37d98df95ffeb1da717a53bed2495d",
+      "provenance": "Renderer pins the approved development replay source."
+    },
+    {
+      "id": "h2-figure-values",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "output/figures/AgentCottage-H2-Signed-Coverage.json",
+      "head": "e3e9ca0265fd5727f9bdc1f80f130256c4f3dc22",
+      "sha256": "98bb8b9b3f8d4f503afa36f589362f28b279f5f352570335a1cf8c492633aef0",
+      "provenance": "Counts, attribution values and image SHA-256 from the renderer."
+    },
+    {
+      "id": "h2-figure-image",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "output/figures/AgentCottage-H2-Signed-Coverage.png",
+      "head": "e3e9ca0265fd5727f9bdc1f80f130256c4f3dc22",
+      "sha256": "0b08ba5eaf4ae6d83d3c3f36af9f7f22694ebaa7d1cbea35e57163b373a08ec5",
+      "provenance": "PNG from the project-local development rendering."
+    }
+  ],
+  "commands": [
+    {
+      "id": "h2-replay",
+      "status": "historical_record",
+      "purpose": "score",
+      "shell": "timeout 60 python3 -B docs/research/development/signed-linked-capture/probe.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-signed-linked-review.qma2zG/first",
+      "cwd": "/private/tmp/agentcottage-signed-linked-review.qma2zG/clean",
+      "record_refs": [
+        "h2-linked-receipt"
+      ],
+      "limits": "The replay log retains the probe command and the signed command exits for each fixture. The valid signed score exited 1 because one effect observation remained unresolved."
+    },
+    {
+      "id": "h2-figure-render",
+      "status": "executed",
+      "purpose": "render",
+      "shell": "MPLCONFIGDIR=/private/tmp/agentcottage-h2-coverage-figure.hkR4QP/config timeout 60 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/manuscript/render_signed_h2_coverage.py output/figures/AgentCottage-H2-Signed-Coverage.png",
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "environment_refs": [
+        "h2-figure-record"
+      ],
+      "started_utc": "2026-12-07T17:03:36Z",
+      "finished_utc": "2026-12-07T17:03:36Z",
+      "exit_code": 0,
+      "output_refs": [
+        "h2-figure-image",
+        "h2-figure-values"
+      ],
+      "record_refs": [
+        "h2-figure-record"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "scope": "development_fixture_observation",
+      "scope_label": "Signed two-arm H2 development fixture",
+      "status": "asset_recorded",
+      "run_id": "Signed linked H1/H2 public two-arm fixture replay",
+      "exact_head": "0eb02b4f425c8629ab2fc0259d5e2c2adb0c6044",
+      "source_refs": [
+        "h2-reviewed-rows",
+        "h2-figure-values"
+      ],
+      "manifest_refs": [
+        "h2-linked-receipt",
+        "h2-linked-checksums"
+      ],
+      "command_ids": [
+        "h2-replay",
+        "h2-figure-render"
+      ],
+      "limits": "Fixture keys and development process records. Independent technical checks cover only this fixture. The render reproducibility and author visual inspection are recorded, with the separate visual review pending.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "h2-figure-image",
+        "tool_ref": "h2-figure-renderer",
+        "command_id": "h2-figure-render",
+        "created_utc": "2026-12-07T17:03:36Z",
+        "sanitization": "Aggregated development counts and day values from the public fixture review."
+      },
+      "entry_id": "h2-signed-audit-coverage",
+      "claim_id": "H2-SIGNED-DEV-AUDIT-COVERAGE",
+      "statement": "All 24 assignments retain exact source and execution-grant decisions. Effect judgments cover 23 assignments and leave one unresolved.",
+      "data_selector": "Sidecar /assigned, /source_correct, /execution_grant_correct, /effect_judgments and /effects_unresolved; left panel."
+    },
+    {
+      "scope": "development_fixture_observation",
+      "scope_label": "Signed two-arm H2 development fixture",
+      "status": "asset_recorded",
+      "run_id": "Signed linked H1/H2 public two-arm fixture replay",
+      "exact_head": "0eb02b4f425c8629ab2fc0259d5e2c2adb0c6044",
+      "source_refs": [
+        "h2-reviewed-rows",
+        "h2-figure-values"
+      ],
+      "manifest_refs": [
+        "h2-linked-receipt",
+        "h2-linked-checksums"
+      ],
+      "command_ids": [
+        "h2-replay",
+        "h2-figure-render"
+      ],
+      "limits": "Fixture keys and development process records. Independent technical checks cover only this fixture. The render reproducibility and author visual inspection are recorded, with the separate visual review pending.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "h2-figure-image",
+        "tool_ref": "h2-figure-renderer",
+        "command_id": "h2-figure-render",
+        "created_utc": "2026-12-07T17:03:36Z",
+        "sanitization": "Aggregated development counts and day values from the public fixture review."
+      },
+      "entry_id": "h2-signed-wrong-write",
+      "claim_id": "H2-SIGNED-DEV-WRONG-WRITE",
+      "statement": "Matching read-back attributed the actual day-80 write. The executor's day-81 claim remained unsupported and independent confirmation was withheld.",
+      "data_selector": "Sidecar /wrong_write; right panel."
+    }
+  ]
+}
