@@ -1,0 +1,303 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "r2-result",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/R2-FIRST-RESULT.md",
+      "head": "628699fcf3caf4bf8dc06aea52ec981fb0c5f207",
+      "sha256": "a50c0c84fdd56304bec3d403d4bfac6388696151e09f0842e4a41c6098be821f",
+      "provenance": "Custodian-approved historical summary of the R2 first score and independent review."
+    },
+    {
+      "id": "r2-build",
+      "kind": "build_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/v2/R2-SHA256SUMS",
+      "head": "73481db4a349425e095f1e1e8ff09e83b06e21ee",
+      "sha256": "cf9985469df3cc9104f8210cc3baffa372180292cbbec1eb465779d360089114",
+      "provenance": "Frozen R2 candidate build manifest."
+    },
+    {
+      "id": "r2-first-traces",
+      "kind": "first_traces",
+      "locator_type": "protected_reference",
+      "locator": "R2 custodian record / authoritative first traces",
+      "sha256": "1294e62ed06f062d48ce7b9b3fba0f4265be08c319db5ce5c40605193b7a57c7",
+      "provenance": "Commitment transcribed from the approved R2 sanitized aggregate. The original remains in custody."
+    },
+    {
+      "id": "r2-first-score",
+      "kind": "first_score",
+      "locator_type": "protected_reference",
+      "locator": "R2 custodian record / authoritative first score",
+      "sha256": "6aefbea2414a733d1f464f6c235cf6056b3cf0863ed3dc880782ffe2d8c682b3",
+      "provenance": "Commitment transcribed from the approved R2 sanitized aggregate. The original remains in custody."
+    },
+    {
+      "id": "r2-review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/R2-BASELINE-FIGURE-REVIEW.md",
+      "head": "4a93144e80e544af1c7c59ff3474e632e262a734",
+      "sha256": "6177cffcb6256580a56789e87f1c893ce65dbce50b8fb3dcd41f0dcb1799784a",
+      "provenance": "Project-internal source, render and panel review."
+    },
+    {
+      "id": "r2-renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/manuscript/render_r2_evidence.py",
+      "head": "4a93144e80e544af1c7c59ff3474e632e262a734",
+      "sha256": "d76b906c63463acb1e7e597bc6a5f5ef994f2dabcac3d1e86b3d5ab19fe0c3a5",
+      "provenance": "Renderer checks the historical source digest before plotting."
+    },
+    {
+      "id": "r2-sidecar",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "output/figures/AgentCottage-R2-Baseline.json",
+      "head": "4a93144e80e544af1c7c59ff3474e632e262a734",
+      "sha256": "9ad4c8657f344c9cd25252f0c0c7c480231f39257d5f293c810652272301ceb0",
+      "provenance": "Machine-readable projection of the authorized aggregates."
+    },
+    {
+      "id": "r2-png",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "output/figures/AgentCottage-R2-Baseline.png",
+      "head": "4a93144e80e544af1c7c59ff3474e632e262a734",
+      "sha256": "7197019281962ba067baca99e462d875974aa8cfae2b0023c90fa437224d7410",
+      "provenance": "Historical R2 plot with three scope-labeled panels."
+    },
+    {
+      "id": "r2-independent-visual-review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/R2-BASELINE-FIGURE-RESPONSE.json",
+      "head": "59f988126997aba79931f92d22eb786cdb0d7702",
+      "sha256": "f45f786b62f33bb89727d64a56b8d2eca2b5c85351a9bff9bd78d0cce2f95397",
+      "provenance": "Separate project-internal reviewer inspected all three rendered panels and matched all four sidecar rows to frozen R2 source."
+    }
+  ],
+  "commands": [
+    {
+      "id": "r2-run",
+      "status": "historical_record",
+      "purpose": "run",
+      "shell": "agentcottage-research run sealed-cases.json > first-traces.json",
+      "started_utc": "2026-12-07T09:24:49Z",
+      "exit_code": 0,
+      "output_refs": [
+        "r2-first-traces"
+      ],
+      "record_refs": [
+        "r2-result"
+      ],
+      "limits": "Recorded event time and invocation from the sanitized first result. The original working directory remains in custody."
+    },
+    {
+      "id": "r2-score",
+      "status": "historical_record",
+      "purpose": "score",
+      "shell": "agentcottage-research score sealed-cases.json sealed-oracle.json first-traces.json > first-score.json",
+      "started_utc": "2026-12-07T09:24:52Z",
+      "exit_code": 1,
+      "output_refs": [
+        "r2-first-score"
+      ],
+      "record_refs": [
+        "r2-result"
+      ],
+      "limits": "Recorded event time and invocation. Exit 1 is the authoritative first-hypothesis result."
+    },
+    {
+      "id": "r2-render",
+      "status": "historical_record",
+      "purpose": "render",
+      "argv": [
+        "/Users/kimsejun/.cache/uv/archive-v0/hWr8RFFLYBhO7chfVDYD7/bin/python",
+        "-B",
+        "docs/research/manuscript/render_r2_evidence.py",
+        "output/figures/AgentCottage-R2-Baseline.png"
+      ],
+      "cwd": "/private/tmp/agentcottage-r2-figure-review.ihOLs6/final1",
+      "environment_refs": [
+        "r2-review"
+      ],
+      "finished_utc": "2026-12-07T15:50:54Z",
+      "exit_code": 0,
+      "output_refs": [
+        "r2-sidecar",
+        "r2-png"
+      ],
+      "record_refs": [
+        "r2-review"
+      ],
+      "limits": "The reproduced PNG modification time records the asset write. Exact process start time was not preserved. Python 3.12.12, Matplotlib 3.10.8 and Agg."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "r2-h1-budget-figure",
+      "claim_id": "R2-H1-BUDGET",
+      "statement": "Selective inquiry used 29 contacts versus 36 across 24 granted pairs, with 20/24 exact and four paired source losses.",
+      "scope": "sealed_fixture_observation",
+      "scope_label": "Observed historical R2 deterministic fixture",
+      "status": "verified",
+      "run_id": "R2 first sealed result",
+      "exact_head": "73481db4a349425e095f1e1e8ff09e83b06e21ee",
+      "source_refs": [
+        "r2-result",
+        "r2-first-score",
+        "r2-first-traces",
+        "r2-sidecar"
+      ],
+      "manifest_refs": [
+        "r2-build"
+      ],
+      "command_ids": [
+        "r2-run",
+        "r2-score",
+        "r2-render"
+      ],
+      "data_selector": "Dispatch cost panel and sidecar /h1",
+      "data_rows": [
+        {
+          "granted_pairs": 24,
+          "selective_contacts": 29,
+          "broadcast_contacts": 36,
+          "selective_exact": 20,
+          "paired_losses": 4
+        }
+      ],
+      "limits": "The 25-contact reference line is derived from the 30% criterion. The paired counts describe the R2 fixture.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "r2-png",
+        "tool_ref": "r2-renderer",
+        "command_id": "r2-render",
+        "created_utc": "2026-12-07T15:50:54Z",
+        "sanitization": "Rendered from the approved sanitized aggregate."
+      },
+      "verification": {
+        "reviewer_ref": "AgentCottage research-kickoff session; request a40710e8-148d-4f87-bac3-bf836484541a",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T16:07:37Z",
+        "outcome": "passed",
+        "checks": "Visually inspected the pinned image and checked the panel values, denominators, original score rule and exact image digest against the approved R2 summary.",
+        "attestation_refs": [
+          "r2-independent-visual-review",
+          "r2-review"
+        ]
+      }
+    },
+    {
+      "entry_id": "r2-h2-source-figure",
+      "claim_id": "R2-H2-SOURCE",
+      "statement": "Versioned source matched 28/32 cases versus 20/32 for the unversioned control.",
+      "scope": "sealed_fixture_observation",
+      "scope_label": "Observed historical R2 deterministic fixture",
+      "status": "verified",
+      "run_id": "R2 first sealed result",
+      "exact_head": "73481db4a349425e095f1e1e8ff09e83b06e21ee",
+      "source_refs": [
+        "r2-result",
+        "r2-first-score",
+        "r2-first-traces",
+        "r2-sidecar"
+      ],
+      "manifest_refs": [
+        "r2-build"
+      ],
+      "command_ids": [
+        "r2-run",
+        "r2-score",
+        "r2-render"
+      ],
+      "data_selector": "Source exactness panel and sidecar /arms/Schedule broadcast and /arms/Unversioned source",
+      "data_rows": [
+        {
+          "cases": 32,
+          "versioned_exact": 28,
+          "unversioned_exact": 20
+        }
+      ],
+      "limits": "Both policies used the same schedule contacts. Finite fixture counts do not estimate a field rate.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "r2-png",
+        "tool_ref": "r2-renderer",
+        "command_id": "r2-render",
+        "created_utc": "2026-12-07T15:50:54Z",
+        "sanitization": "Rendered from the approved sanitized aggregate."
+      },
+      "verification": {
+        "reviewer_ref": "AgentCottage research-kickoff session; request a40710e8-148d-4f87-bac3-bf836484541a",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T16:07:37Z",
+        "outcome": "passed",
+        "checks": "Visually inspected the pinned image and checked the panel values, denominators, original score rule and exact image digest against the approved R2 summary.",
+        "attestation_refs": [
+          "r2-independent-visual-review",
+          "r2-review"
+        ]
+      }
+    },
+    {
+      "entry_id": "r2-h2-confirmation-figure",
+      "claim_id": "R2-H2-CONFIRMATION",
+      "statement": "The independent confirmation had no errors and the executor had three unsupported and one missed confirmation.",
+      "scope": "sealed_fixture_observation",
+      "scope_label": "Observed historical R2 deterministic fixture",
+      "status": "verified",
+      "run_id": "R2 first sealed result",
+      "exact_head": "73481db4a349425e095f1e1e8ff09e83b06e21ee",
+      "source_refs": [
+        "r2-result",
+        "r2-first-score",
+        "r2-first-traces",
+        "r2-sidecar"
+      ],
+      "manifest_refs": [
+        "r2-build"
+      ],
+      "command_ids": [
+        "r2-run",
+        "r2-score",
+        "r2-render"
+      ],
+      "data_selector": "Confirmation errors panel and sidecar /arms/Schedule broadcast and /arms/Executor claim",
+      "data_rows": [
+        {
+          "cases": 32,
+          "independent_unsupported": 0,
+          "independent_missed": 0,
+          "executor_unsupported": 3,
+          "executor_missed": 1
+        }
+      ],
+      "limits": "The panel combines unsupported and missed confirmations descriptively. The frozen gate used unsupported confirmations.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "r2-png",
+        "tool_ref": "r2-renderer",
+        "command_id": "r2-render",
+        "created_utc": "2026-12-07T15:50:54Z",
+        "sanitization": "Rendered from the approved sanitized aggregate."
+      },
+      "verification": {
+        "reviewer_ref": "AgentCottage research-kickoff session; request a40710e8-148d-4f87-bac3-bf836484541a",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T16:07:37Z",
+        "outcome": "passed",
+        "checks": "Visually inspected the pinned image and checked the panel values, denominators, original score rule and exact image digest against the approved R2 summary.",
+        "attestation_refs": [
+          "r2-independent-visual-review",
+          "r2-review"
+        ]
+      }
+    }
+  ]
+}
