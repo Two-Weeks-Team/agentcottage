@@ -1,0 +1,64 @@
+Clean Git archive c060e9b0cf856030d76e999e2a44f443dcb98859
+
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+cryptography 48.0.0
+$ timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml
+test result: ok. 67 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.29s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.86s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo build --offline --locked --manifest-path docs/research/r2/Cargo.toml
+exit=0
+
+$ timeout 60 python3 -B docs/research/development/h1-authenticated-costs/probe.py <scratch>/clean-target/debug/agentcottage-research <scratch>/clean-physical
+exit=0
+
+$ diff -qr <scratch>/stronger <scratch>/clean-physical
+exit=0
+
+$ tar -xzf docs/research/development/h1-crossed-integration/first.tar.gz -C <scratch>/legacy-h1
+exit=0
+
+$ bash -c rc=0; "$1" score-h1-crossed-development "$2/plan.json" "$(shasum -a 256 "$2/plan.json" | cut -d" " -f1)" "$2/oracle.json" "$(shasum -a 256 "$2/oracle.json" | cut -d" " -f1)" "$2/runs.json" "$(shasum -a 256 "$2/runs.json" | cut -d" " -f1)" > "$3" || rc=$?; test "$rc" -eq 1 && cmp "$2/score.json" "$3" replay <scratch>/clean-target/debug/agentcottage-research <scratch>/legacy-h1 <scratch>/legacy-h1-replayed.json
+exit=0
+
+$ tar -xzf docs/research/development/h2-confirmation-isolation/first.tar.gz -C <scratch>/legacy-h2
+exit=0
+
+$ timeout 60 python3 -B docs/research/development/h2-confirmation-isolation/probe.py <scratch>/clean-target/debug/agentcottage-research <scratch>/legacy-h2-replayed
+exit=0
+
+$ diff -qr <scratch>/legacy-h2/isolation <scratch>/legacy-h2-replayed
+exit=0
