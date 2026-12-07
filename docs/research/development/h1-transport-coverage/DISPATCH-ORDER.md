@@ -33,3 +33,46 @@ Exercise signed observer reordering, an independently stated ordinal
 that contradicts the launched sequence, and a jointly omitted charge
 bundle with invalid allocation. Preserve the matched, joint omission,
 pending and closed-empty results and replay all historical controls.
+
+## Corrected public fixture result
+
+Implementation `bed94e2088b5730acd093f1caa6a8fae71ed94be` uses v2
+transport observations and the v2 observer signature domain. The
+same closed-stream commitments now include phase and a separate
+dispatch ordinal. Dispatch timestamps can tie. The ordinal orders
+those attempts. The verifier checks each channel's stream order
+and compares neighboring observed times across channels in the
+same run and phase.
+
+The original scorer emitted a partial score when the two preparation
+contacts appeared reversed. The corrected control preserves all 96
+independently observed attempts and reports a dispatch-order conflict.
+The replaced ordinal and replaced phase also withhold the score
+with 96 observed attempts. The signed mixed control preserves its
+two omitted attempts and reports the invalid allocation independently.
+The validation-only path runs the existing structural checks without
+evaluating comparative outcomes on a transport discrepancy.
+[Legacy red result](dispatch-red.log) · [Corrected raw fixture](dispatch-first.tar.gz) ·
+[Verification](dispatch-verification.log)
+
+The first v1 evidence remains at `dd5f82e`. The v2 fixture and both
+historical sides of the check use public requests and generated keys.
+Neither ordering comparison establishes actual capture coverage or
+exclusive routing in an operational environment.
+
+## Reproduce
+
+Use Rust and Cargo 1.95.0 and Python with cryptography 48.0.0 from
+the exact corrected evidence archive.
+
+```sh
+study=docs/research/development/h1-transport-coverage
+out=$(mktemp -d)
+shasum -a 256 -c "$study/DISPATCH-SHA256SUMS"
+mkdir "$out/reference"
+tar -xzf "$study/dispatch-first.tar.gz" -C "$out/reference"
+timeout 60 cargo build --offline --locked --manifest-path docs/research/r2/Cargo.toml \
+  --target-dir "$out/target"
+timeout 50 python3 -B "$study/dispatch_replay.py" "$out/target/debug/agentcottage-research" "$out/replayed"
+diff -qr "$out/reference" "$out/replayed"
+```
