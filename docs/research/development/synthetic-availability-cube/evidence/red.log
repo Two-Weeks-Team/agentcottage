@@ -1,0 +1,33 @@
+test_additional_calls_have_separate_headroom (test_cube.AvailabilityTests.test_additional_calls_have_separate_headroom) ... ERROR
+test_all_192_candidate_and_broadcast_sources_match_the_original_labels (test_cube.AvailabilityTests.test_all_192_candidate_and_broadcast_sources_match_the_original_labels) ... FAIL
+test_only_two_three_route_omissions_and_full_coverage_pass (test_cube.AvailabilityTests.test_only_two_three_route_omissions_and_full_coverage_pass) ... FAIL
+
+======================================================================
+ERROR: test_additional_calls_have_separate_headroom (test_cube.AvailabilityTests.test_additional_calls_have_separate_headroom)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-availability-cube/test_cube.py", line 36, in test_additional_calls_have_separate_headroom
+    self.assertIsNone(rows["1110"]["additional_allowed_contacts"])
+                      ~~~~^^^^^^^^
+KeyError: '1110'
+
+======================================================================
+FAIL: test_all_192_candidate_and_broadcast_sources_match_the_original_labels (test_cube.AvailabilityTests.test_all_192_candidate_and_broadcast_sources_match_the_original_labels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-availability-cube/test_cube.py", line 28, in test_all_192_candidate_and_broadcast_sources_match_the_original_labels
+    self.assertEqual(len(cases), 192)
+AssertionError: 0 != 192
+
+======================================================================
+FAIL: test_only_two_three_route_omissions_and_full_coverage_pass (test_cube.AvailabilityTests.test_only_two_three_route_omissions_and_full_coverage_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-availability-cube/test_cube.py", line 20, in test_only_two_three_route_omissions_and_full_coverage_pass
+    self.assertEqual(len(rows), 16)
+AssertionError: 0 != 16
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+FAILED (failures=2, errors=1)

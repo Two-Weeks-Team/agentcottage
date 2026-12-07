@@ -1,0 +1,129 @@
+{
+  "verified_utc": "2026-12-07T13:35:21.109098+00:00",
+  "scope": "retained_deterministic_synthetic_development",
+  "supplied_locator": "/private/tmp/agentcottage-availability-cube.vGlaA0mu",
+  "contract_head": "7bc9ba5971462cebe280fa8e077dce4161fd894c",
+  "review_code_head": "0f2497630ec5ca0bf610a07f651118dbf9579d48",
+  "archive_argv": [
+    "git",
+    "archive",
+    "0f2497630ec5ca0bf610a07f651118dbf9579d48",
+    "docs/research/development/synthetic-availability-cube",
+    "docs/research/development/synthetic-v1/routing.py",
+    "docs/research/development/synthetic-v1/fixture_data.py",
+    "docs/research/development/synthetic-v1/fixtures"
+  ],
+  "runs": [
+    {
+      "argv": [
+        "shasum",
+        "-a",
+        "256",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-cube-replay-_jlaiy9p/docs/research/development/synthetic-availability-cube",
+      "cap_seconds": 60,
+      "exit": 0,
+      "stdout": "PLAN.md: OK\ncontract.json: OK\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-cube-replay-_jlaiy9p/docs/research/development/synthetic-availability-cube",
+      "cap_seconds": 60,
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_additional_calls_have_separate_headroom (test_cube.AvailabilityTests.test_additional_calls_have_separate_headroom) ... ok\ntest_all_192_candidate_and_broadcast_sources_match_the_original_labels (test_cube.AvailabilityTests.test_all_192_candidate_and_broadcast_sources_match_the_original_labels) ... ok\ntest_only_two_three_route_omissions_and_full_coverage_pass (test_cube.AvailabilityTests.test_only_two_three_route_omissions_and_full_coverage_pass) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.007s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "cube.py",
+        "--version",
+        "snapshot",
+        "--root",
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-cube-replay-_jlaiy9p/docs/research/development/synthetic-availability-cube/supplied-snapshot",
+        "--output",
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-cube-replay-_jlaiy9p/snapshot"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-cube-replay-_jlaiy9p/docs/research/development/synthetic-availability-cube",
+      "cap_seconds": 60,
+      "exit": 0,
+      "stdout": "{\"patterns\": 16, \"passing_patterns\": {\"0111\": 18, \"1011\": 18, \"1111\": 16}, \"decisions\": 192}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "cube.py",
+        "--version",
+        "active",
+        "--root",
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-cube-replay-_jlaiy9p/docs/research/development/synthetic-v1",
+        "--output",
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-cube-replay-_jlaiy9p/active"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-cube-replay-_jlaiy9p/docs/research/development/synthetic-availability-cube",
+      "cap_seconds": 60,
+      "exit": 0,
+      "stdout": "{\"patterns\": 16, \"passing_patterns\": {\"0111\": 18, \"1011\": 18, \"1111\": 16}, \"decisions\": 192}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python3",
+        "render.py",
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-cube-replay-_jlaiy9p/active/decision-trace.json",
+        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-availability-cube/evidence/H1-Proof-Availability-Cube.png"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-cube-replay-_jlaiy9p/docs/research/development/synthetic-availability-cube",
+      "cap_seconds": 60,
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Matplotlib is building the font cache; this may take a moment.\n"
+    },
+    {
+      "argv": [
+        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python3",
+        "render.py",
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-cube-replay-_jlaiy9p/active/decision-trace.json",
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-cube-replay-_jlaiy9p/image-replay.png"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-cube-replay-_jlaiy9p/docs/research/development/synthetic-availability-cube",
+      "cap_seconds": 60,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "observed_aggregate_sha256": "509ed9858284b942c3e0c6f8395e5d64d9055d3b23f2fab2e6ab52dab8533e1b",
+  "decision_trace_sha256": "d695eb55891e5465e87d769713c0e7d0ff2aa4cece3440b2e1b30618e94a317f",
+  "figure_sha256": "5d30254cb87f9b7784b1124b561f85e6eb5f64789477c95692c45cec619462dd",
+  "renderer_sha256": "c7c6df8138de00617eeefaafe96d8c15263d72c39bb7410fdcde96c3ad811840",
+  "python_version": "3.12.4",
+  "matplotlib_version": "3.10.8",
+  "source_selectors": {
+    "figure_dispatch_counts": "decision-trace.json /patterns/*/candidate_units",
+    "figure_headroom": "decision-trace.json /patterns/*/additional_allowed_contacts"
+  },
+  "first_and_replay_bytes_match": true,
+  "snapshot_and_active_results_match": true,
+  "artifacts": {
+    "red.log": "45f6eda750a2bd01925c715402865a2a48fdbbfb27eb04784aaf1d609b170b2f",
+    "green.log": "fa7ed97f3f4631477ac92ca0022b4517cca0bbf454542d274a7c810594288398",
+    "H1-Proof-Availability-Cube.png": "5d30254cb87f9b7784b1124b561f85e6eb5f64789477c95692c45cec619462dd",
+    "snapshot/decision-trace.json": "d695eb55891e5465e87d769713c0e7d0ff2aa4cece3440b2e1b30618e94a317f",
+    "snapshot/availability-cube.json": "509ed9858284b942c3e0c6f8395e5d64d9055d3b23f2fab2e6ab52dab8533e1b",
+    "active/decision-trace.json": "d695eb55891e5465e87d769713c0e7d0ff2aa4cece3440b2e1b30618e94a317f",
+    "active/availability-cube.json": "509ed9858284b942c3e0c6f8395e5d64d9055d3b23f2fab2e6ab52dab8533e1b"
+  }
+}

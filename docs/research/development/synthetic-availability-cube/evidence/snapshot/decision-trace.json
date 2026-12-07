@@ -1,0 +1,1906 @@
+{
+  "scope": "fixed synthetic labels and conditional nonnegative additional contact arithmetic",
+  "closure_ids": [
+    "dev-synthetic-v1/closure-a",
+    "dev-synthetic-v1/closure-b",
+    "dev-synthetic-v1/closure-c",
+    "dev-synthetic-v1/closure-d"
+  ],
+  "ordered_closure_widths": [
+    3,
+    3,
+    4,
+    4
+  ],
+  "exact_case_decisions": 192,
+  "patterns": [
+    {
+      "coverage": "0000",
+      "candidate_units": 26,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false,
+      "additional_allowed_contacts": null,
+      "cases": [
+        {
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-a",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 3,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-b",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 3,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-c",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 4,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-d",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 4,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-a",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-b",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        }
+      ]
+    },
+    {
+      "coverage": "0001",
+      "candidate_units": 23,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false,
+      "additional_allowed_contacts": null,
+      "cases": [
+        {
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-a",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 3,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-b",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 3,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-c",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 4,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-d",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-a",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-b",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        }
+      ]
+    },
+    {
+      "coverage": "0010",
+      "candidate_units": 23,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false,
+      "additional_allowed_contacts": null,
+      "cases": [
+        {
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-a",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 3,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-b",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 3,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-c",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-d",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 4,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-a",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-b",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        }
+      ]
+    },
+    {
+      "coverage": "0011",
+      "candidate_units": 20,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false,
+      "additional_allowed_contacts": null,
+      "cases": [
+        {
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-a",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 3,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-b",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 3,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-c",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-d",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-a",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-b",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        }
+      ]
+    },
+    {
+      "coverage": "0100",
+      "candidate_units": 24,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false,
+      "additional_allowed_contacts": null,
+      "cases": [
+        {
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-a",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 3,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-b",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-c",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 4,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-d",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 4,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-a",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-b",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        }
+      ]
+    },
+    {
+      "coverage": "0101",
+      "candidate_units": 21,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false,
+      "additional_allowed_contacts": null,
+      "cases": [
+        {
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-a",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 3,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-b",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-c",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 4,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-d",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-a",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-b",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        }
+      ]
+    },
+    {
+      "coverage": "0110",
+      "candidate_units": 21,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false,
+      "additional_allowed_contacts": null,
+      "cases": [
+        {
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-a",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 3,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-b",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-c",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-d",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 4,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-a",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-b",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        }
+      ]
+    },
+    {
+      "coverage": "0111",
+      "candidate_units": 18,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": true,
+      "additional_allowed_contacts": 0,
+      "cases": [
+        {
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-a",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 3,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-b",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-c",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-d",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-a",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-b",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        }
+      ]
+    },
+    {
+      "coverage": "1000",
+      "candidate_units": 24,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false,
+      "additional_allowed_contacts": null,
+      "cases": [
+        {
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-a",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-b",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 3,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-c",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 4,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-d",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 4,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-a",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-b",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        }
+      ]
+    },
+    {
+      "coverage": "1001",
+      "candidate_units": 21,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false,
+      "additional_allowed_contacts": null,
+      "cases": [
+        {
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-a",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-b",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 3,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-c",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 4,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-d",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-a",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-b",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        }
+      ]
+    },
+    {
+      "coverage": "1010",
+      "candidate_units": 21,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false,
+      "additional_allowed_contacts": null,
+      "cases": [
+        {
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-a",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-b",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 3,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-c",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-d",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 4,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-a",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-b",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        }
+      ]
+    },
+    {
+      "coverage": "1011",
+      "candidate_units": 18,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": true,
+      "additional_allowed_contacts": 0,
+      "cases": [
+        {
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-a",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-b",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 3,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-c",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-d",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-a",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-b",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        }
+      ]
+    },
+    {
+      "coverage": "1100",
+      "candidate_units": 22,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false,
+      "additional_allowed_contacts": null,
+      "cases": [
+        {
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-a",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-b",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-c",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 4,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-d",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 4,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-a",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-b",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        }
+      ]
+    },
+    {
+      "coverage": "1101",
+      "candidate_units": 19,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false,
+      "additional_allowed_contacts": null,
+      "cases": [
+        {
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-a",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-b",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-c",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 4,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-d",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-a",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-b",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        }
+      ]
+    },
+    {
+      "coverage": "1110",
+      "candidate_units": 19,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false,
+      "additional_allowed_contacts": null,
+      "cases": [
+        {
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-a",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-b",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-c",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-d",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 4,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-a",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-b",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        }
+      ]
+    },
+    {
+      "coverage": "1111",
+      "candidate_units": 16,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": true,
+      "additional_allowed_contacts": 2,
+      "cases": [
+        {
+          "case_id": "dev-synthetic-v1/ordinary-a",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-b",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-c",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/ordinary-d",
+          "stratum": "ordinary",
+          "oracle_source": "select:tuesday",
+          "candidate_source": "select:tuesday",
+          "broadcast_source": "select:tuesday",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-a",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-b",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 3
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-c",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/closure-d",
+          "stratum": "closure",
+          "oracle_source": "select:monday",
+          "candidate_source": "select:monday",
+          "broadcast_source": "select:monday",
+          "candidate_units": 1,
+          "broadcast_units": 4
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-a",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/conflict-b",
+          "stratum": "conflict",
+          "oracle_source": "hold_conflict",
+          "candidate_source": "hold_conflict",
+          "broadcast_source": "hold_conflict",
+          "candidate_units": 1,
+          "broadcast_units": 1
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-a",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        },
+        {
+          "case_id": "dev-synthetic-v1/stale-b",
+          "stratum": "stale",
+          "oracle_source": "hold_stale",
+          "candidate_source": "hold_stale",
+          "broadcast_source": "hold_stale",
+          "candidate_units": 2,
+          "broadcast_units": 2
+        }
+      ]
+    }
+  ]
+}

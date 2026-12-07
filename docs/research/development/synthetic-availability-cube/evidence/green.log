@@ -1,0 +1,8 @@
+test_additional_calls_have_separate_headroom (test_cube.AvailabilityTests.test_additional_calls_have_separate_headroom) ... ok
+test_all_192_candidate_and_broadcast_sources_match_the_original_labels (test_cube.AvailabilityTests.test_all_192_candidate_and_broadcast_sources_match_the_original_labels) ... ok
+test_only_two_three_route_omissions_and_full_coverage_pass (test_cube.AvailabilityTests.test_only_two_three_route_omissions_and_full_coverage_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.009s
+
+OK

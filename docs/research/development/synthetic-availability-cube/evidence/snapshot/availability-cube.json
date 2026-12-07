@@ -1,0 +1,118 @@
+{
+  "scope": "additional synthetic development patterns with equal analytical exposure, not an availability frequency estimate",
+  "cases_per_pattern": 12,
+  "results": [
+    {
+      "coverage": "0000",
+      "candidate_units": 26,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false
+    },
+    {
+      "coverage": "0001",
+      "candidate_units": 23,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false
+    },
+    {
+      "coverage": "0010",
+      "candidate_units": 23,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false
+    },
+    {
+      "coverage": "0011",
+      "candidate_units": 20,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false
+    },
+    {
+      "coverage": "0100",
+      "candidate_units": 24,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false
+    },
+    {
+      "coverage": "0101",
+      "candidate_units": 21,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false
+    },
+    {
+      "coverage": "0110",
+      "candidate_units": 21,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false
+    },
+    {
+      "coverage": "0111",
+      "candidate_units": 18,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": true
+    },
+    {
+      "coverage": "1000",
+      "candidate_units": 24,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false
+    },
+    {
+      "coverage": "1001",
+      "candidate_units": 21,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false
+    },
+    {
+      "coverage": "1010",
+      "candidate_units": 21,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false
+    },
+    {
+      "coverage": "1011",
+      "candidate_units": 18,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": true
+    },
+    {
+      "coverage": "1100",
+      "candidate_units": 22,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false
+    },
+    {
+      "coverage": "1101",
+      "candidate_units": 19,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false
+    },
+    {
+      "coverage": "1110",
+      "candidate_units": 19,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": false
+    },
+    {
+      "coverage": "1111",
+      "candidate_units": 16,
+      "broadcast_units": 26,
+      "source_exact": 12,
+      "threshold_met": true
+    }
+  ]
+}
