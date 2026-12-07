@@ -1,0 +1,149 @@
+{
+  "base_head": "d739c69abdeb542357a4ba4a583bf47257825ecc",
+  "evidence_head": "d1dd9dcbdf2e1e6432b56e18b771de848641eacd",
+  "implementation_head": "1c954fce84aff0081ce6529342b08f52b70f7ac2",
+  "independent_row_audit_exits": [
+    0,
+    0
+  ],
+  "independent_row_audit_sha256": "553aa981a5cfd728c9e1f9399ef843e5b9fc93c8bcd239fe615f6de03257ff77",
+  "independent_row_comparison_exit": 0,
+  "inner_control_exits": {
+    "changed-contact": 2,
+    "changed-oracle": 2,
+    "complete": 0,
+    "false-attribution": 1,
+    "foreign-condition": 2,
+    "missing-assignment": 2,
+    "unauthorized-with-unresolved": 1,
+    "unresolved": 1
+  },
+  "locked_test_counts": {
+    "h3-feasibility": 28,
+    "m2-rehearsal": 19,
+    "r2": 66
+  },
+  "plan_head": "983bf4fdee959b73fb6e4bbaf9995473bb37972d",
+  "replay_digests": [
+    "470787d1476459ae8c688e23ce5d5a23aee6cea3b8048c246151d209e46d6a46  /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/first/summary.json",
+    "ee3f042830e3c5ae7efedfa320a292ae175a7f872bcdbe6f7c1e1c33f4e7dbee  /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/prior-signed/summary.json",
+    "45924cc729a4fc8bebdd5f9cda1b303c95577b6af43cfbf472755487b904e7cb  /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/prior-unsigned/summary.json"
+  ],
+  "scope": "project-internal public development verification",
+  "source_sha256": [
+    "6e0da9a37b98da2b0e480016298634f9b36fc8089c0f5b4212bdb1beaf7ad415  docs/research/development/canonical-h2/SHA256SUMS",
+    "d64eb4833490d76175a550b4d7345d2e8adcf1e37caf909d41a550bbc875e7bc  docs/research/development/canonical-h2/first.tar.gz",
+    "470787d1476459ae8c688e23ce5d5a23aee6cea3b8048c246151d209e46d6a46  docs/research/development/canonical-h2/summary.json",
+    "d8b0a66b1bdc766f5ccb22a0ffc50b16da26db4c97c205ab1b9fe22cde6a885b  docs/research/development/linked-capture-admission/prepared-inputs.tar.gz"
+  ],
+  "steps": {
+    "build": {
+      "command": "timeout 60 cargo build --locked --offline --manifest-path docs/research/r2/Cargo.toml",
+      "exit": 0
+    },
+    "canonical-extract": {
+      "command": "tar -xzf docs/research/development/canonical-h2/first.tar.gz -C /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/reference",
+      "exit": 0
+    },
+    "diff-check": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --check d739c69abdeb542357a4ba4a583bf47257825ecc d1dd9dcbdf2e1e6432b56e18b771de848641eacd",
+      "exit": 0
+    },
+    "digest-replays": {
+      "command": "shasum -a 256 /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/first/summary.json /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/prior-signed/summary.json /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/prior-unsigned/summary.json",
+      "exit": 0
+    },
+    "first-canonical": {
+      "command": "timeout 60 python3 -B docs/research/development/canonical-h2/probe.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/first",
+      "exit": 0
+    },
+    "first-canonical-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/reference /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/first",
+      "exit": 0
+    },
+    "h3-feasibility-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "h3-feasibility-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "h3-feasibility-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml",
+      "exit": 0
+    },
+    "m2-rehearsal-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "m2-rehearsal-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "m2-rehearsal-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml",
+      "exit": 0
+    },
+    "manifest": {
+      "command": "shasum -a 256 -c docs/research/development/canonical-h2/SHA256SUMS",
+      "exit": 0
+    },
+    "plan-only": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code d739c69abdeb542357a4ba4a583bf47257825ecc 983bf4fdee959b73fb6e4bbaf9995473bb37972d -- docs/research/r2 docs/research/m2-rehearsal docs/research/h3-feasibility",
+      "exit": 0
+    },
+    "r2-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "r2-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "r2-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/r2/Cargo.toml",
+      "exit": 0
+    },
+    "replay-canonical": {
+      "command": "timeout 60 python3 -B docs/research/development/canonical-h2/probe.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/replay",
+      "exit": 0
+    },
+    "replay-canonical-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/reference /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/replay",
+      "exit": 0
+    },
+    "signed-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/signed-reference /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/prior-signed",
+      "exit": 0
+    },
+    "signed-extract": {
+      "command": "tar -xzf docs/research/development/signed-linked-capture/first.tar.gz -C /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/signed-reference",
+      "exit": 0
+    },
+    "signed-replay": {
+      "command": "timeout 60 python3 -B docs/research/development/signed-linked-capture/probe.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/prior-signed",
+      "exit": 0
+    },
+    "source-sha256": {
+      "command": "shasum -a 256 docs/research/development/canonical-h2/SHA256SUMS docs/research/development/canonical-h2/first.tar.gz docs/research/development/canonical-h2/summary.json docs/research/development/linked-capture-admission/prepared-inputs.tar.gz",
+      "exit": 0
+    },
+    "source-stable": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code 1c954fce84aff0081ce6529342b08f52b70f7ac2 d1dd9dcbdf2e1e6432b56e18b771de848641eacd -- docs/research/r2 docs/research/m2-rehearsal docs/research/h3-feasibility docs/research/development/canonical-h2/PLAN.md docs/research/development/canonical-h2/probe.py docs/research/development/canonical-h2/red.log",
+      "exit": 0
+    },
+    "unsigned-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/unsigned-reference /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/prior-unsigned",
+      "exit": 0
+    },
+    "unsigned-extract": {
+      "command": "tar -xzf docs/research/development/linked-capture-admission/first.tar.gz -C /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/unsigned-reference",
+      "exit": 0
+    },
+    "unsigned-replay": {
+      "command": "timeout 60 python3 -B docs/research/development/linked-capture-admission/replay.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/prior-unsigned",
+      "exit": 0
+    }
+  }
+}

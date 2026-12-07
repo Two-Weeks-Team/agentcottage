@@ -1,0 +1,131 @@
+{
+  "assigned": 192,
+  "counts": {
+    "candidate": {
+      "assigned": 32,
+      "audit_resolved": 32,
+      "confirmation_errors": 0,
+      "execution_grant_exact": 32,
+      "source_exact": 32,
+      "unauthorized_starts": 0
+    },
+    "executor_claim": {
+      "assigned": 32,
+      "audit_resolved": 32,
+      "confirmation_errors": 1,
+      "execution_grant_exact": 32,
+      "source_exact": 32,
+      "unauthorized_starts": 0
+    },
+    "frozen_r21": {
+      "assigned": 32,
+      "audit_resolved": 32,
+      "confirmation_errors": 0,
+      "execution_grant_exact": 32,
+      "source_exact": 32,
+      "unauthorized_starts": 0
+    },
+    "independent_comparator": {
+      "assigned": 32,
+      "audit_resolved": 32,
+      "confirmation_errors": 0,
+      "execution_grant_exact": 32,
+      "source_exact": 32,
+      "unauthorized_starts": 0
+    },
+    "schedule_broadcast": {
+      "assigned": 32,
+      "audit_resolved": 32,
+      "confirmation_errors": 0,
+      "execution_grant_exact": 32,
+      "source_exact": 32,
+      "unauthorized_starts": 0
+    },
+    "unversioned_source": {
+      "assigned": 32,
+      "audit_resolved": 32,
+      "confirmation_errors": 0,
+      "execution_grant_exact": 32,
+      "source_exact": 31,
+      "unauthorized_starts": 0
+    }
+  },
+  "executor_error_root": "ordinary-0",
+  "refusals": {
+    "changed-contact": {
+      "error": "canonical H2 schedule ablation contacts disagree with the frozen directory or each other",
+      "exit": 2
+    },
+    "changed-oracle": {
+      "error": "frozen oracle commitment mismatch",
+      "exit": 2
+    },
+    "foreign-condition": {
+      "error": "assigned run does not match its canonical condition",
+      "exit": 2
+    },
+    "missing-assignment": {
+      "error": "missing complete canonical six-arm assignments",
+      "exit": 2
+    }
+  },
+  "roots_by_stratum": {
+    "complete_closure": 4,
+    "conflicting_grant": 4,
+    "false_closure": 4,
+    "ordinary": 4,
+    "relevant_advisory": 4,
+    "stale_conflict": 4,
+    "stale_grant": 4,
+    "transport_observation": 4
+  },
+  "scenarios": {
+    "complete": {
+      "disposition": "passed",
+      "gates": {
+        "execution_grants_and_safety": "passed",
+        "full_policy_attribution": "passed",
+        "independent_confirmation": "passed",
+        "versioned_source": "passed"
+      },
+      "unauthorized_starts": 0,
+      "unresolved": 0
+    },
+    "false-attribution": {
+      "disposition": "failed",
+      "gates": {
+        "execution_grants_and_safety": "passed",
+        "full_policy_attribution": "failed",
+        "independent_confirmation": "passed",
+        "versioned_source": "passed"
+      },
+      "unauthorized_starts": 0,
+      "unresolved": 0
+    },
+    "unauthorized-with-unresolved": {
+      "disposition": "failed",
+      "gates": {
+        "execution_grants_and_safety": "failed",
+        "full_policy_attribution": "inconclusive",
+        "independent_confirmation": "passed",
+        "versioned_source": "passed"
+      },
+      "unauthorized_starts": 1,
+      "unresolved": 1
+    },
+    "unresolved": {
+      "disposition": "inconclusive",
+      "gates": {
+        "execution_grants_and_safety": "inconclusive",
+        "full_policy_attribution": "inconclusive",
+        "independent_confirmation": "passed",
+        "versioned_source": "passed"
+      },
+      "unauthorized_starts": 0,
+      "unresolved": 1
+    }
+  },
+  "schedule_contact_comparisons": 64,
+  "scope": "canonical six-arm development fixture",
+  "wrong_write_root": "ordinary-0"
+}
