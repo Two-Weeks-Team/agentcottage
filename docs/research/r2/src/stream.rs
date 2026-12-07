@@ -14,7 +14,7 @@ use std::{
 pub(crate) const SCHEMA: &str = "agentcottage.h1.stream-development.v1";
 pub(crate) const PINNED_SCHEMA: &str = "agentcottage.h1.pinned-stream-development.v1";
 pub(crate) const PRELOADED_SCHEMA: &str = "agentcottage.h1.preloaded-stream-development.v1";
-const MAX_LINE_BYTES: usize = 1_048_576;
+pub(crate) const MAX_LINE_BYTES: usize = 1_048_576;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -368,15 +368,23 @@ pub(crate) fn read_frame<T: DeserializeOwned>(
     input: &mut impl BufRead,
     name: &str,
 ) -> Result<T, String> {
+    read_frame_with_limit(input, name, MAX_LINE_BYTES)
+}
+
+pub(crate) fn read_frame_with_limit<T: DeserializeOwned>(
+    input: &mut impl BufRead,
+    name: &str,
+    max_bytes: usize,
+) -> Result<T, String> {
     let mut frame = Vec::new();
     let count = input
-        .take((MAX_LINE_BYTES + 1) as u64)
+        .take((max_bytes + 1) as u64)
         .read_until(b'\n', &mut frame)
         .map_err(|_| format!("unreadable {name} frame"))?;
     if count == 0 {
         return Err(format!("missing {name} frame"));
     }
-    if count > MAX_LINE_BYTES || frame.last() != Some(&b'\n') {
+    if count > max_bytes || frame.last() != Some(&b'\n') {
         return Err(format!("invalid {name} frame length or delimiter"));
     }
     serde_json::from_slice(&frame).map_err(|_| format!("invalid {name} frame"))

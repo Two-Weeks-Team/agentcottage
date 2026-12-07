@@ -1,0 +1,13 @@
+Baseline 11399d17072849504ce3c9c499000198b1b8e955
+$ python3 -B docs/research/development/signed-broker-boundary-tests/probe.py "$scratch/clean-target/debug/agentcottage-research" "$scratch/limits-red"
+Traceback (most recent call last):
+  File "./docs/research/development/signed-broker-boundary-tests/probe.py", line 93, in <module>
+    main()
+  File "./docs/research/development/signed-broker-boundary-tests/probe.py", line 75, in main
+    good = run("at-limit", at_limit, 0, parallel=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./docs/research/development/signed-broker-boundary-tests/probe.py", line 67, in run
+    assert old.returncode == expected and old.stdout == result.stdout, name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: at-limit
+exit=1

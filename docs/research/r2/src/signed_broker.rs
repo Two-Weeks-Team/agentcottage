@@ -1,7 +1,7 @@
 use crate::{
     broker_reply::{self, Channel, Normalized, reference},
     signed::{decode_hex, digest_hex, verifying_key},
-    stream::read_frame,
+    stream::{MAX_LINE_BYTES, read_frame_with_limit},
 };
 use ed25519_dalek::{Signature, VerifyingKey};
 use serde::{Deserialize, Serialize};
@@ -9,6 +9,10 @@ use std::{
     collections::{BTreeMap, BTreeSet},
     io::{BufRead, Cursor},
 };
+
+// A JSON string can expand each byte to six ASCII bytes. Allow the fixed
+// wrapper fields as well, then enforce the shared limit on the decoded frame.
+const MAX_ENVELOPE_BYTES: usize = 6 * MAX_LINE_BYTES + 512;
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -121,7 +125,8 @@ pub(crate) fn normalize(
     }
     let observer = roster.observer.key()?;
     let (route, route_key) = roster.enrolled_endpoint(request, &observer)?;
-    let envelope: Envelope = read_frame(input, "signed broker response")?;
+    let envelope: Envelope =
+        read_frame_with_limit(input, "signed broker response", MAX_ENVELOPE_BYTES)?;
     if envelope.schema != "agentcottage.signed-broker-reply-development.v1"
         || !input
             .fill_buf()
