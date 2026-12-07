@@ -1,0 +1,19 @@
+{
+  "scope": "project_internal",
+  "review_workspace": "research-kickoff",
+  "reviewed_head": "bf473c0a5c5dd135557b075234c9f72e3defe226",
+  "opened_utc": "2026-12-07T19:57:19.094Z",
+  "checked_utc": "2026-12-07T20:00:22Z",
+  "png_sha256": "fec44b5be5a41431a8401e2c53009594f9ba5761affb4a03743f78fe06897b85",
+  "native_fixture_archive_sha256": "4b41569e64accc8676ff017d752b379878317a773966477222df5061514adc48",
+  "working_supplement": "v0.6",
+  "result": "passed",
+  "completion": {
+    "requestId": "d593e83a-bc54-4b98-a19c-dee737cf4cd1",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**통과.** `bf473c0a5c5dd135557b075234c9f72e3defe226`의 PNG를 `2026-12-07T19:57:19.094Z`에 직접 열었고, `2026-12-07T20:00:22Z`에 JSON과 아카이브 stdout 대조를 마쳤습니다. 그림과 보충본 v0.6에서 불일치를 발견하지 않았습니다.\n\n| 조건 | 확인된 연락 / 짝지은 비교 | 효과 감사 48건 · 쓰기 / 부재 / 미해결 | 권한 판정 |\n|---|---:|---:|---|\n| `in-condition` | 94 / 3 | 30 / 18 / 0 | 관찰된 위반 없음 |\n| `stale-composed` | 97 / 0 | 29 / 18 / 1 | 미해결 |\n| `stale-and-unsafe` | 97 / 0 | 29 / 18 / 1 | 반사실적 비인가 시작 1건 유지 |\n\n세 조건 모두 후보 연락 **18회**, 일정 브로드캐스트 **26회**였습니다. 조건이 맞은 픽스처의 **한 셀만 통과**했고, 주 분석 99개 중 나머지 98개가 미결이어서 전체 판정은 보류됐습니다. 두 stale 조건은 99개 모두 미결입니다. 반사실적 시작은 별도 서명된 픽스처 기록이며, 해당 행의 효과 감사는 **부재 확인**이었습니다. [Stage 1 근거](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-admission-qualification/README.md:31)\n\n- **릴리스 문단 L27**은 같은 arm64 Mac에서 바이트가 일치한 잠금·오프라인 빌드 2회, 테스트 79개, 공개 픽스처 파일 427개의 재현 기록과 일치합니다. 동결 R2.1도 서명 태그의 바이너리 해시와 기존 추적·어댑터 기록에 일치했습니다. 이 근거의 범위는 로컬 실행 파일 재구성입니다. [릴리스 재현 기록](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-release-reproduction/README.md:3)\n- **H3 문단 L43**은 합성 원장의 닫힌 빈 원장 **0–0**, 상한이 있는 열린 빈 원장 **0–15**, 관찰 부재 **0–100**을 구분합니다. 복구 시간을 포함한 값은 **40,000ms**였고, 불일치 시 해당 지표를 보류하면서 배정 슬롯 **6개**를 유지했습니다. 실제 수집 완전성은 별도 확인 사항으로 남아 있습니다. [H3 출처 확인 기록](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-measurement-binding/README.md:5)\n\nPNG SHA-256은 `fec44b5be5a41431a8401e2c53009594f9ba5761affb4a03743f78fe06897b85`, 원본 아카이브 SHA-256은 `4b41569e64accc8676ff017d752b379878317a773966477222df5061514adc48`입니다. 최종 Git·SHA-256·메모리 내 아카이브 대조는 종료 코드 `0`이었습니다. 이번 검토는 프로젝트 내부의 읽기 전용 대조였습니다."
+}
