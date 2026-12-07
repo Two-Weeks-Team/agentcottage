@@ -24,6 +24,8 @@ The [subsequent cost and actual-attribution review](evidence/independent/h1-cost
 
 The [crossed condition audit](development/crossed-intake-audit/README.md) retained all 144 provisional cells at `c82772c`, including all 99 primary cells marked inconclusive because the independent comparator was absent. The audit also reproduced a registry-label substitution that reconciles under the development scorer. Before fresh scoring, verify the connection between independently frozen condition assignments and actual observed reply and cost records.
 
+The [common response review](evidence/independent/common-reply-boundary/README.md) verifies paired first-fault stopping at `2f72731` and an intentionally different legacy timeout disposition. Specify registry refusal rules for both claimed and empty responses before applying origin faults to comparisons. Independently authenticate delivery and bind it to the assigned run and condition before using the development transport in fresh custody.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |

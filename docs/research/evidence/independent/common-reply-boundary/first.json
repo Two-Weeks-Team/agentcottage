@@ -1,0 +1,129 @@
+{
+  "decoder_controls": {
+    "matched_origin_empty": {
+      "exit": 0,
+      "input_sha256": "dc79233d8fd3ca1d5391e26919dd9be7bd7c3c4caa36c16e07ca5e173246b8cf",
+      "normalized": {
+        "outcome": "empty",
+        "registry_coverage": null,
+        "route_reply": null,
+        "stop": false
+      },
+      "stderr": ""
+    },
+    "wrong_directory": {
+      "exit": 2,
+      "input_sha256": "42a78017f2729a4e084cf07e9cc4d11be19098d8f25d4a6af3d7d301796e77ab",
+      "normalized": null,
+      "stderr": "broker reply does not match its dispatch"
+    },
+    "wrong_origin_claim": {
+      "exit": 0,
+      "input_sha256": "b15cd1b8561fdfbafc54bd0ffbb5a915e45d1ef27543dfbc081918eaca834249",
+      "normalized": {
+        "outcome": "origin_rejected",
+        "registry_coverage": null,
+        "route_reply": null,
+        "stop": false
+      },
+      "stderr": ""
+    },
+    "wrong_origin_empty": {
+      "exit": 2,
+      "input_sha256": "d51a27c7161f9984cf9f9d3bcdd4b50f1e6a0f3233569535a5cb89ab6ab76473",
+      "normalized": null,
+      "stderr": "broker empty origin mismatch"
+    }
+  },
+  "ordinary": {
+    "complete": {
+      "charged_per_arm": 4,
+      "frozen_source": {
+        "day": 81,
+        "disposition": "select"
+      },
+      "meter_outcome": "delivered",
+      "modern_source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    "empty": {
+      "charged_per_arm": 4,
+      "frozen_source": {
+        "day": 81,
+        "disposition": "select"
+      },
+      "meter_outcome": "empty",
+      "modern_source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    "malformed": {
+      "charged_per_arm": 1,
+      "frozen_source": null,
+      "meter_outcome": "invalid",
+      "modern_source": null
+    },
+    "timeout": {
+      "charged_per_arm": 4,
+      "frozen_source": {
+        "day": 81,
+        "disposition": "select"
+      },
+      "meter_outcome": "timeout",
+      "modern_source": {
+        "disposition": "abstain_missing"
+      }
+    },
+    "unrecorded": {
+      "charged_per_arm": 1,
+      "frozen_source": null,
+      "meter_outcome": "unrecorded",
+      "modern_source": null
+    },
+    "wrong_origin": {
+      "charged_per_arm": 1,
+      "frozen_source": null,
+      "meter_outcome": "invalid",
+      "modern_source": null
+    }
+  },
+  "paired_tape_sha256": "1affca43f313da3d2e06d02b2832922bd56467a43b40bc4a5c4eb02910a3fc79",
+  "registry": {
+    "literal": {
+      "charged": 1,
+      "meter_outcome": "delivered",
+      "source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    "missing_revision": {
+      "charged": 5,
+      "meter_outcome": "unrepresentable",
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    "wrong_origin": {
+      "charged": 5,
+      "meter_outcome": "origin_rejected",
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    "wrong_tick": {
+      "charged": 5,
+      "meter_outcome": "delivered",
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    }
+  },
+  "scope": "public_common_reply_boundary_independent_review"
+}
