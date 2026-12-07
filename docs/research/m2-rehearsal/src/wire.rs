@@ -708,10 +708,10 @@ pub fn recover_handoff(
     if source_digest(&pair.handoff).as_slice() != handoff_digest
         || source_digest(&pair.accepted).as_slice() != acceptance_digest
         || delivery.nonce != observation.nonce
-        || !delivery
+        || delivery
             .evidence
             .as_ref()
-            .is_some_and(|record| record.source_digest == source_digest(observed))
+            .is_none_or(|record| record.source_digest != source_digest(observed))
         || !relates_to(&receipt, &delivery, &pair.handoff)
     {
         return Err(PilotError::Denied.into());
