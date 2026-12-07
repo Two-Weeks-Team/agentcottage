@@ -1,0 +1,227 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "summary",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-shared-development-broker/summary.json",
+      "head": "c7d7b26c94c614c7b279d17b8cb7d0b3f4c92ae6",
+      "sha256": "5113f1463fadc47ae13bd9ee36746f925dbad5da8f170344077cf34dda269678",
+      "provenance": "First successful replay totals and per-root oracle comparisons."
+    },
+    {
+      "id": "streams",
+      "kind": "first_traces",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz",
+      "head": "c7d7b26c94c614c7b279d17b8cb7d0b3f4c92ae6",
+      "sha256": "487ec4a6500d28985eca822d3e283aaae810912941ae239c0fb5de795a2625e8",
+      "provenance": "All 84 cases with reached broker offers and actual child streams for three paths."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-shared-development-broker/SHA256SUMS",
+      "head": "c7d7b26c94c614c7b279d17b8cb7d0b3f4c92ae6",
+      "sha256": "352fd93b2c3c0b92f74d245a2629094fdc33a9b8249de52d3395754ffe59e3be",
+      "provenance": "Exact review package digests, including the preserved first refusal."
+    },
+    {
+      "id": "pins",
+      "kind": "build_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-shared-development-broker/pins.json",
+      "head": "c7d7b26c94c614c7b279d17b8cb7d0b3f4c92ae6",
+      "sha256": "a8e18ea38c2f82b417447c90440a1822d692c5636f488aa702c7197e670e5b5f",
+      "provenance": "Executable, source, oracle, bridge, archived fixture and profile pins."
+    },
+    {
+      "id": "review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-shared-development-broker/README.md",
+      "head": "c7d7b26c94c614c7b279d17b8cb7d0b3f4c92ae6",
+      "sha256": "c35fb2473047cb80fbf6cace8f4f79493c038de3607d03d4bcea13f0859fb2c8",
+      "provenance": "Project-internal process and scope review."
+    },
+    {
+      "id": "commands",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-shared-development-broker/replay.log",
+      "head": "c7d7b26c94c614c7b279d17b8cb7d0b3f4c92ae6",
+      "sha256": "4f7bbfe63731752d479bee10cb3d30cea8c544805b1cf8f0e097d7e98d181a60",
+      "provenance": "First successful and repeat invocations, exits, package checks and figure commands."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-shared-development-broker/render.py",
+      "head": "c7d7b26c94c614c7b279d17b8cb7d0b3f4c92ae6",
+      "sha256": "0bd1461ae7c0db4296ace2ea14d9729eaec45868747b6af2f8e69db41c1649e4",
+      "provenance": "Deterministic source-only renderer."
+    },
+    {
+      "id": "image",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-shared-development-broker/shared-broker.png",
+      "head": "c7d7b26c94c614c7b279d17b8cb7d0b3f4c92ae6",
+      "sha256": "707b0a74296e1565b3b234f13756af8e5b533b691bea16b35301baed841f6876",
+      "provenance": "Verified chart of the seven disclosed profiles and labeled arithmetic."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "python3 -B docs/research/evidence/independent/stage1-shared-development-broker/replay.py --repo \"$PWD\" --modern \"$modern\" --frozen \"$frozen\" --inputs \"$scratch/inputs-$run\" --out \"$scratch/$run\"",
+      "record_refs": [
+        "commands",
+        "review",
+        "streams",
+        "pins"
+      ],
+      "limits": "Two local invocations on the same disclosed fixtures, using the pinned modern and frozen releases."
+    },
+    {
+      "id": "render",
+      "status": "executed",
+      "purpose": "render",
+      "argv": [
+        "env",
+        "MPLCONFIGDIR=/private/tmp/agentcottage-shared-broker.hbwBuTLC/mpl",
+        "timeout",
+        "30",
+        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python",
+        "-B",
+        "docs/research/evidence/independent/stage1-shared-development-broker/render.py",
+        "/private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified/summary.json",
+        "/private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified.final.png"
+      ],
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "environment_refs": [
+        "commands"
+      ],
+      "started_utc": "2026-12-07T23:56:49Z",
+      "finished_utc": "2026-12-07T23:56:50Z",
+      "exit_code": 0,
+      "output_refs": [
+        "image"
+      ],
+      "record_refs": [
+        "commands"
+      ],
+      "limits": "The recorded interval encloses both file renders. Their PNGs match byte for byte."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "shared-development-broker",
+      "claim_id": "H1-DEV-SHARED-THREE-PATH-CROSS",
+      "statement": "On seven disclosed 12-root profiles, all three policy paths matched the source and grant oracle. Candidate totals were 16 or 18 with distributed proofs and 26 with total proof loss. Schedule used 26. Frozen R2.1 used 16, 23 or 30 according to the modeled registry availability.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Three actual policy paths on shared disclosed synthetic offers",
+      "status": "verified",
+      "run_id": "shared-broker-seven-profiles",
+      "exact_head": "c7d7b26c94c614c7b279d17b8cb7d0b3f4c92ae6",
+      "source_refs": [
+        "summary",
+        "streams"
+      ],
+      "manifest_refs": [
+        "checksums",
+        "pins"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "data_selector": "All seven profiles in summary.json, using charges and source_and_grant_exact_per_arm.",
+      "limits": "Resident prepared attachments in a local broker. Zero additional preparation calls modeled. The independent comparator, authentic capture and fresh sealed evaluations remain due.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-07T23:56:50Z",
+        "sanitization": "Aggregate counts on disclosed synthetic fixtures."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated AgentCottage independent-validation worktree, author of the local replay",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T23:57:48Z",
+        "outcome": "passed",
+        "checks": "The first PNG was opened and visually checked against all seven source rows. The final PNG is byte-identical to the inspected PNG and the final repeat.",
+        "attestation_refs": [
+          "review",
+          "commands"
+        ]
+      }
+    },
+    {
+      "entry_id": "shared-broker-one-extra-charge",
+      "claim_id": "H1-DEV-SHARED-BROKER-ONE-EXTRA",
+      "statement": "One extra candidate-attributable contact raises the 18-contact total to 19 in each two-loss profile.",
+      "scope": "conditional_arithmetic",
+      "scope_label": "Hypothetical candidate preparation charge",
+      "status": "verified",
+      "run_id": "shared-broker-seven-profiles",
+      "exact_head": "c7d7b26c94c614c7b279d17b8cb7d0b3f4c92ae6",
+      "source_refs": [
+        "summary"
+      ],
+      "data_rows": [
+        {
+          "profile": "complete-2",
+          "observed_candidate": 18,
+          "hypothetical_added": 1,
+          "adjusted_candidate": 19,
+          "broadcast": 26,
+          "cap": 18
+        },
+        {
+          "profile": "intermittent-2",
+          "observed_candidate": 18,
+          "hypothetical_added": 1,
+          "adjusted_candidate": 19,
+          "broadcast": 26,
+          "cap": 18
+        },
+        {
+          "profile": "unavailable-2",
+          "observed_candidate": 18,
+          "hypothetical_added": 1,
+          "adjusted_candidate": 19,
+          "broadcast": 26,
+          "cap": 18
+        }
+      ],
+      "derivation": "Apply 18 + 1 = 19 and the unchanged cap floor(26 \u00d7 0.70) = 18. The adjustment fails the cost threshold.",
+      "limits": "The added contact is arithmetic. The real preparation burden remains unmeasured.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-07T23:56:50Z",
+        "sanitization": "Aggregate counts on disclosed synthetic fixtures."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated AgentCottage independent-validation worktree, author of the local replay",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T23:57:48Z",
+        "outcome": "passed",
+        "checks": "The first PNG was opened and visually checked against all seven source rows. The final PNG is byte-identical to the inspected PNG and the final repeat.",
+        "attestation_refs": [
+          "review",
+          "commands"
+        ]
+      }
+    }
+  ]
+}
