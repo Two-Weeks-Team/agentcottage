@@ -1,6 +1,7 @@
 use crate::{
+    effect_dev::Inquiry,
     ledger::{AllocationPlan, Arm, Kind, Meter, PolicyRow, PolicyTraces, ProofBasis},
-    model::Grant,
+    model::{Grant, Source},
     signed::digest_hex,
 };
 use serde::Deserialize;
@@ -52,6 +53,7 @@ struct Terminal {
     scope: String,
     case_id: String,
     grant: Grant,
+    source: Source,
     attempts: Vec<String>,
     relied_on_proof: bool,
     checks: Vec<WitnessCheck>,
@@ -127,13 +129,18 @@ fn check_policy_row(row: &PolicyRow, captured: &Trace) -> Result<(), String> {
     Ok(())
 }
 
+pub(crate) struct AdmittedCell {
+    pub cell_sha256: String,
+    pub inquiries: BTreeMap<(Arm, String), Inquiry>,
+}
+
 pub(crate) fn admit(
     policy: &PolicyTraces,
     meter: &Meter,
     allocation: &AllocationPlan,
     basis: &ProofBasis,
     capture: &Capture,
-) -> Result<(), String> {
+) -> Result<AdmittedCell, String> {
     if capture.schema != SCHEMA
         || capture.profile != policy.profile
         || policy.arms.len() != 2
@@ -181,7 +188,25 @@ pub(crate) fn admit(
     if *basis != capture.proof_basis {
         return Err("proof inventory or associated requests disagree with capture".into());
     }
-    Ok(())
+    let inquiries = broker
+        .sessions
+        .into_iter()
+        .map(|session| {
+            let terminal = session.trace.finished;
+            (
+                (session.arm, session.root),
+                Inquiry {
+                    case: terminal.case_id,
+                    source: terminal.source,
+                    grant: terminal.grant,
+                },
+            )
+        })
+        .collect();
+    Ok(AdmittedCell {
+        cell_sha256: raw_sha,
+        inquiries,
+    })
 }
 
 #[cfg(test)]
@@ -193,6 +218,7 @@ mod tests {
         let raw = r#"{
             "type":"finished","scope":"h1_streamed_development_inquiry_only",
             "case_id":"assigned-root",
+            "source":{"disposition":"select","day":80},
             "grant":"granted","attempts":["reached"],"relied_on_proof":true,
             "preloaded_checks":[{"witness":1,"verified":true}],
             "checks":[{"witness":1,"verified":true,"route":"reached"},
@@ -210,6 +236,7 @@ mod tests {
             "finished":{
                 "type":"finished","scope":"h1_streamed_development_inquiry_only",
                 "case_id":"assigned-root","grant":"granted","attempts":[],
+                "source":{"disposition":"select","day":80},
                 "relied_on_proof":true,"checks":[],
                 "preloaded_checks":[{"witness":1,"verified":true},{"witness":2,"verified":true}]
             }
