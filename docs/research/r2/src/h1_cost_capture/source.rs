@@ -12,6 +12,8 @@ use crate::{
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, io::Cursor};
 
+mod frozen;
+
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Scope {
@@ -43,6 +45,8 @@ struct Process {
     terminal_json: Option<String>,
     exit_code: i32,
     stderr: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    frozen: Option<frozen::Transcript>,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize, PartialEq, Eq)]
@@ -50,6 +54,7 @@ struct Process {
 enum Interface {
     CommonAdapter,
     ModernStream,
+    FrozenR21,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -85,6 +90,11 @@ enum IssueKind {
     ChildInputMismatch,
     TerminalMismatch,
     ForeignProcess,
+    FrozenIdentityMismatch,
+    FrozenPhaseMismatch,
+    FrozenInputMismatch,
+    FrozenOutputMismatch,
+    FrozenDispatchMismatch,
 }
 
 #[derive(Serialize)]
@@ -98,7 +108,13 @@ pub(crate) struct Audit<'a> {
     accepted_processes: usize,
     checked_policy_replies: usize,
     checked_modern_processes: usize,
+    #[serde(skip_serializing_if = "is_zero")]
+    checked_frozen_processes: usize,
     issues: Vec<Issue<'a>>,
+}
+
+fn is_zero(count: &usize) -> bool {
+    *count == 0
 }
 
 impl Audit<'_> {
@@ -158,9 +174,9 @@ fn check_process(
         return Err(IssueKind::StartupMismatch);
     }
     let modern = process.interface == Interface::ModernStream;
-    let startup_matches = match process.interface {
-        Interface::CommonAdapter => process.startup_json.is_none(),
-        Interface::ModernStream => {
+    let startup_matches = match (process.interface, process.frozen.as_ref()) {
+        (Interface::CommonAdapter, None) => process.startup_json.is_none(),
+        (Interface::ModernStream, None) => {
             matches!(assignment.arm, Arm::Candidate | Arm::ScheduleBroadcast)
                 && process.startup_json.as_deref().is_some_and(|raw| {
                     captured_pinned_start_matches(
@@ -170,6 +186,8 @@ fn check_process(
                     )
                 })
         }
+        (Interface::FrozenR21, Some(_)) => process.startup_json.is_none(),
+        _ => false,
     };
     if !startup_matches {
         return Err(IssueKind::StartupMismatch);
@@ -179,6 +197,7 @@ fn check_process(
     }
     let mut stopped = false;
     let mut endpoints = Vec::with_capacity(attempts.len());
+    let mut reached = Vec::new();
     for ((launch, metered), read) in attempts.iter().zip(&process.reads) {
         if stopped {
             return Err(IssueKind::InquiryInventoryMismatch);
@@ -223,10 +242,21 @@ fn check_process(
         if read.child_input_json != child_input {
             return Err(IssueKind::ChildInputMismatch);
         }
-        endpoints.push(request.endpoint);
+        if process.frozen.is_some() {
+            endpoints.push(request.endpoint.clone());
+            reached.push(frozen::Reached {
+                request,
+                reply: normalized,
+            });
+        } else {
+            endpoints.push(request.endpoint);
+        }
         *checked += 1;
     }
 
+    if let Some(transcript) = &process.frozen {
+        transcript.verify(assignment, &reached, outcome, stopped)?;
+    }
     match (
         stopped,
         process.terminal_json.as_deref(),
@@ -342,6 +372,8 @@ pub(crate) fn audit<'a>(
             result.accepted_processes += 1;
             result.checked_modern_processes +=
                 usize::from(process.interface == Interface::ModernStream);
+            result.checked_frozen_processes +=
+                usize::from(process.interface == Interface::FrozenR21);
         }
     }
     result.issues.extend(processes.keys().map(|&run| Issue {

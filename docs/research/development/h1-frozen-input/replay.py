@@ -33,7 +33,9 @@ def directory():
     }
 
 
-def adapt(inputs, public, closes):
+def adapt(inputs, public, condition):
+    leaves_after_registry = condition != "stale-registry"
+    stopped = condition == "unrecorded-registry"
     cost = inputs["cost"]
     cell, = inputs["runs"]["cells"]
     assignments = {row["run"]: row for row in cost["assignments"]}
@@ -45,7 +47,7 @@ def adapt(inputs, public, closes):
     scheduled = [launch for launch in cost["launches"] if launch["run"] == selective["run"]]
     row, = [row for row in cell["policy"]["rows"] if row["arm"] == "frozen_r21" and row["root"] == ROOT]
     position = cost["launches"].index(scheduled[0])
-    if closes:
+    if leaves_after_registry:
         ids = {launch["id"] for launch in scheduled}
         cost["launches"] = [launch for launch in cost["launches"] if launch["id"] not in ids]
         cost["meter"] = [item for item in cost["meter"] if item["event"]["id"] not in ids]
@@ -65,7 +67,7 @@ def adapt(inputs, public, closes):
         "nonce": request["nonce"], "request_sha256": pin(request),
         "event": {"id": ident, "kind": "registry", "endpoint": "registry", "payer": "frozen_r21",
                   "root": ROOT, "operation": "inquiry", "attempt": 1, "phase": "during_episode",
-                  "outcome": "delivered", "authorization": "current"},
+                  "outcome": "unrecorded" if stopped else "delivered", "authorization": "current"},
     })
     row["attempts"].insert(0, {"id": ident, "endpoint": "registry", "kind": "registry"})
     cell["allocation"]["rows"].append({"request_id": ident, "beneficiaries": ["frozen_r21"]})
@@ -100,6 +102,9 @@ def adapt(inputs, public, closes):
         signed["signature"] = sign(transport.OBS_KEY, "transport_observer", stream,
                                    "agentcottage.h1.transport-coverage-signature.v2",
                                    pin(inputs["plan"]), pin(inputs["scope"]), pin(inputs["roster"]))
+    if stopped:
+        cell["outcomes"] = [item for item in cell["outcomes"]
+                            if (item["root"], item["arm"]) != (ROOT, "frozen_r21")]
 
 
 class Capture:
@@ -124,6 +129,8 @@ def observed_process(bridge, frozen, public, assignment, record, launches):
         launch, read = next(pending)
         request = json.loads(launch["request_json"])
         assert request["endpoint"] == endpoint and request["channel"] == ("registry" if kind == "registry" else "route")
+        if read["consumed_json"] is None:
+            return {"status": "invalid"}
         normalized = json.loads(read["consumed_json"])
         assert not normalized["stop"]
         if kind == "registry":
@@ -133,23 +140,30 @@ def observed_process(bridge, frozen, public, assignment, record, launches):
     capture = Capture(frozen)
     bridge.subprocess = capture
     legacy = bridge.project(frozen, public, ARMS[assignment["arm"]], dispatch)
-    assert next(pending, None) is None and legacy["error"] is None
+    assert next(pending, None) is None
+    stopped = record["terminal_json"] is None
+    assert legacy["error"] == ("invalid broker reply" if stopped else None)
     phases = legacy["phases"]
     assert len(phases) == len(capture.invocations)
     for phase, invocation in zip(phases, capture.invocations):
         assert digest(invocation["input_json"].encode()) == phase["input_sha256"]
         invocation["phase"] = phase["phase"]
     inquiry = legacy["inquiry"]
+    assert (inquiry is None) == stopped
+    terminal = None if stopped else encode({
+        "type": "finished", "scope": "h1_streamed_development_inquiry_only",
+        "case_id": ROOT, "source": inquiry["source"], "grant": inquiry["grant"],
+        "attempts": [request["endpoint"] for request in legacy["requests"]],
+    }).decode() + "\n"
     record.update(
         interface="frozen_r21",
         frozen={"directory_json": encode(public).decode(), "binary_sha256": FROZEN_PIN,
                 "adapter_sha256": BRIDGE_PIN, "invocations": capture.invocations},
-        terminal_json=encode({"type": "finished", "scope": "h1_streamed_development_inquiry_only",
-                              "case_id": ROOT, "source": inquiry["source"], "grant": inquiry["grant"],
-                              "attempts": [request["endpoint"] for request in legacy["requests"]]}).decode() + "\n",
+        terminal_json=terminal,
     )
     return {"arm": assignment["arm"], "requests": [call["endpoint"] for call in legacy["requests"]],
-            "phases": [phase["phase"] for phase in phases], "serialized_source": inquiry["source"]}
+            "phases": [phase["phase"] for phase in phases],
+            "serialized_source": None if stopped else inquiry["source"]}
 
 
 def invoke(binary, dest, evidence, *, expect_rejected=None):
@@ -184,14 +198,15 @@ def main():
     dest.mkdir()
     public = directory()
     summary = {}
-    for closes in (False, True):
-        name = "matching-registry" if closes else "stale-registry"
+    for name in ("stale-registry", "matching-registry", "unrecorded-registry"):
+        stops = name == "unrecorded-registry"
+        falls_back = name == "stale-registry"
         folder = dest / name
         folder.mkdir()
-        claim = {"case_id": ROOT, "tick": 10 if closes else 9,
+        claim = {"case_id": ROOT, "tick": 9 if falls_back else 10,
                  "revision": 1, "day": 80, "route_ids": ROUTES}
         inputs, source_records, resign_cost, seal, _ = source.fixture(
-            binary, folder, archive, adapt=lambda bundle: adapt(bundle, public, closes),
+            binary, folder, archive, adapt=lambda bundle: adapt(bundle, public, name),
             registry_claim=claim,
         )
         resign_cost(inputs)
@@ -205,12 +220,14 @@ def main():
             observed.append(observed_process(bridge, legacy, public, assignment, process, launches))
         by_arm = {row["arm"]: row for row in observed}
         assert by_arm["schedule_broadcast"]["requests"] == ROUTES
-        assert by_arm["frozen_r21"]["requests"] == ["registry"] + ([] if closes else ROUTES)
-        assert all(row["serialized_source"] == {"disposition": "select", "day": 80} for row in observed)
+        assert by_arm["frozen_r21"]["requests"] == ["registry"] + (ROUTES if falls_back else [])
+        expected = {"disposition": "select", "day": 80}
+        assert by_arm["frozen_r21"]["serialized_source"] == (None if stops else expected)
+        assert by_arm["schedule_broadcast"]["serialized_source"] == expected
         charged = invoke(binary, folder / "admitted", seal(inputs, records))
-        assert charged == (94 if closes else 97)
+        assert charged == (97 if falls_back else 94)
         summary[name] = {"charged": charged, "observed": observed}
-        if not closes:
+        if falls_back:
             def mutate(label, phase, edit, issue):
                 altered = copy.deepcopy(records)
                 chosen, = [row for row in altered if row["run"].endswith(f".frozen_r21.{ROOT}")]
@@ -236,6 +253,18 @@ def main():
                    "frozen_phase_mismatch")
             summary["refusals"] = ["changed-route-input", "rewritten-registry-claim",
                                     "foreign-binary", "unexpected-phase"]
+        if stops:
+            assert by_arm["frozen_r21"]["phases"] == ["directory"]
+            report = json.loads((folder / "admitted/stdout.json").read_bytes())["report"]["cells"][0]
+            assert report["compared"] == [] and report["disposition"] == "inconclusive"
+            assert report["arms"]["frozen_r21"]["source_unresolved_ids"] == [ROOT]
+            extra = copy.deepcopy(records)
+            chosen, = [row for row in extra if row["run"].endswith(f".frozen_r21.{ROOT}")]
+            invocation, = chosen["frozen"]["invocations"]
+            chosen["frozen"]["invocations"].append({**invocation, "phase": "registry"})
+            assert invoke(binary, folder / "invocation-after-stop", seal(inputs, extra),
+                          expect_rejected="frozen_phase_mismatch") == charged
+            summary["refusals"].append("invocation-after-stop")
     (dest / "summary.json").write_bytes(encode(summary) + b"\n")
     print(encode(summary).decode())
 

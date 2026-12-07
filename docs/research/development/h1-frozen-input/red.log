@@ -1,0 +1,5 @@
+Prior reviewed source gate 79462f1, new public control b8a9b76.
+The original invocation ran both frozen arms before the source gate had a frozen phase input shape.
+scorer exit=2
+invalid H1 source observations at line 1 column 31733
+score stdout bytes=0

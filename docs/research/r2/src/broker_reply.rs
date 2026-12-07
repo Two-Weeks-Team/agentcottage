@@ -50,8 +50,8 @@ pub(crate) enum Channel {
 pub(crate) struct Normalized {
     pub(crate) outcome: &'static str,
     pub(crate) stop: bool,
-    route_reply: Option<ReplyBody>,
-    registry_coverage: Option<Coverage>,
+    pub(crate) route_reply: Option<ReplyBody>,
+    pub(crate) registry_coverage: Option<Coverage>,
 }
 
 pub(crate) fn normalize(
