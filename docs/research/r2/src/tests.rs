@@ -1,5 +1,6 @@
 use crate::{model::*, run, score};
 
+mod resilient_inquiry;
 mod synthetic_bounds;
 
 fn case(id: &str, stratum: Stratum) -> Case {

@@ -142,7 +142,7 @@ pub struct Route {
     pub receipt: Option<Receipt>,
 }
 
-#[derive(Debug, Deserialize, Serialize)]
+#[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Coverage {
     pub case_id: String,

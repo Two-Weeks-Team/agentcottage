@@ -1,4 +1,6 @@
 mod model;
+#[cfg(test)]
+mod resilient;
 mod run;
 mod score;
 
