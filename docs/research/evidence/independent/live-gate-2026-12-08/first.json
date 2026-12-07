@@ -1,0 +1,36 @@
+{
+  "scope": "read-only registration and issue metadata",
+  "checked_utc": "2026-12-07T17:14:42Z",
+  "pilot": {
+    "ok": true,
+    "worktree": {
+      "displayName": "native-validation-pilot",
+      "head": "1460755873575c1ef73734065f27cad6402078ad",
+      "branch": "refs/heads/AgentCottage/native-validation-pilot"
+    }
+  },
+  "pilot_attachment_list": {
+    "ok": true,
+    "truncated": false,
+    "pilot": [
+      {
+        "displayName": "native-validation-pilot",
+        "attachedAgents": 0
+      }
+    ]
+  },
+  "paired_host_project_agents": {
+    "ok": true,
+    "truncated": false,
+    "matchingAgents": []
+  },
+  "project_issues": {
+    "total": 0
+  },
+  "command_exits": [
+    0,
+    0,
+    0,
+    0
+  ]
+}

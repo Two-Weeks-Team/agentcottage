@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h2-confirmation-isolation/check_pairs.py", line 110, in <module>
+    print(json.dumps(verify(reports, before), indent=2, sort_keys=True))
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h2-confirmation-isolation/check_pairs.py", line 85, in verify
+    wrong, = [row for row in baseline["rows"] if row["wrong_day_attributed_independently"]]
+    ^^^^^^
+ValueError: too many values to unpack (expected 1)
+
+exit=1

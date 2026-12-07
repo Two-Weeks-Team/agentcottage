@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h2-isolation-review.n0ayoP/clean/docs/research/development/h2-confirmation-isolation/probe.py", line 137, in <module>
+    main()
+  File "/private/tmp/agentcottage-h2-isolation-review.n0ayoP/clean/docs/research/development/h2-confirmation-isolation/probe.py", line 73, in main
+    report = invoke("absence-versus-write", absent, 1)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-h2-isolation-review.n0ayoP/clean/docs/research/development/h2-confirmation-isolation/probe.py", line 43, in invoke
+    assert result.returncode == expected_exit and not result.stderr, (label, result.returncode, result.stderr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('absence-versus-write', 0, b'')
+exit=1

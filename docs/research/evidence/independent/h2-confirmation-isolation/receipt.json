@@ -1,0 +1,140 @@
+{
+  "command_steps": {
+    "build": {
+      "command": "timeout 60 cargo build --locked --offline --manifest-path docs/research/r2/Cargo.toml",
+      "exit": 0
+    },
+    "canonical-controls": {
+      "command": "timeout 60 python3 -B docs/research/development/canonical-h2/probe.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h2-isolation-review.n0ayoP/canonical",
+      "exit": 0
+    },
+    "first-isolation": {
+      "command": "timeout 60 python3 -B docs/research/development/h2-confirmation-isolation/probe.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h2-isolation-review.n0ayoP/first",
+      "exit": 0
+    },
+    "freeze-only": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code d1dd9dcbdf2e1e6432b56e18b771de848641eacd 8024bac23d64556aad8055cf2fdf3d083f7d0d75 -- docs/research/r2 docs/research/m2-rehearsal docs/research/h3-feasibility",
+      "exit": 0
+    },
+    "h3-feasibility-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "h3-feasibility-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "h3-feasibility-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml",
+      "exit": 0
+    },
+    "isolation-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-h2-isolation-review.n0ayoP/first /private/tmp/agentcottage-h2-isolation-review.n0ayoP/replay",
+      "exit": 0
+    },
+    "m2-rehearsal-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "m2-rehearsal-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "m2-rehearsal-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml",
+      "exit": 0
+    },
+    "patch": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --check d1dd9dcbdf2e1e6432b56e18b771de848641eacd 72e4bae21483f5255e3566449dfba79b73ea943d",
+      "exit": 0
+    },
+    "r2-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "r2-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "r2-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/r2/Cargo.toml",
+      "exit": 0
+    },
+    "replay-isolation": {
+      "command": "timeout 60 python3 -B docs/research/development/h2-confirmation-isolation/probe.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h2-isolation-review.n0ayoP/replay",
+      "exit": 0
+    },
+    "replay-sha256": {
+      "command": "shasum -a 256 /private/tmp/agentcottage-h2-isolation-review.n0ayoP/first/summary.json /private/tmp/agentcottage-h2-isolation-review.n0ayoP/canonical/summary.json /private/tmp/agentcottage-h2-isolation-review.n0ayoP/signed/summary.json /private/tmp/agentcottage-h2-isolation-review.n0ayoP/unsigned/summary.json",
+      "exit": 0
+    },
+    "signed-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-h2-isolation-review.n0ayoP/signed-original /private/tmp/agentcottage-h2-isolation-review.n0ayoP/signed",
+      "exit": 0
+    },
+    "signed-extract": {
+      "command": "tar -xzf docs/research/development/signed-linked-capture/first.tar.gz -C /private/tmp/agentcottage-h2-isolation-review.n0ayoP/signed-original",
+      "exit": 0
+    },
+    "signed-replay": {
+      "command": "timeout 60 python3 -B docs/research/development/signed-linked-capture/probe.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h2-isolation-review.n0ayoP/signed",
+      "exit": 0
+    },
+    "source-sha256": {
+      "command": "shasum -a 256 docs/research/development/h2-confirmation-isolation/PLAN.md docs/research/development/h2-confirmation-isolation/probe.py docs/research/development/h2-confirmation-isolation/red.log docs/research/development/canonical-h2/probe.py",
+      "exit": 0
+    },
+    "unsigned-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-h2-isolation-review.n0ayoP/unsigned-original /private/tmp/agentcottage-h2-isolation-review.n0ayoP/unsigned",
+      "exit": 0
+    },
+    "unsigned-extract": {
+      "command": "tar -xzf docs/research/development/linked-capture-admission/first.tar.gz -C /private/tmp/agentcottage-h2-isolation-review.n0ayoP/unsigned-original",
+      "exit": 0
+    },
+    "unsigned-replay": {
+      "command": "timeout 60 python3 -B docs/research/development/linked-capture-admission/replay.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-h2-isolation-review.n0ayoP/unsigned",
+      "exit": 0
+    }
+  },
+  "evidence_archive_sha256": "84836d363c6bbecc9a8e36425e734f7bd556a812471aa27e77ca8a15f305b377",
+  "evidence_manifest_files": 15,
+  "evidence_manifest_sha256": "dc863be04d6d849b0266d28cd962bddd54e272fbbab71d55869b88c3f52d3356",
+  "heads": {
+    "attribution_plan": "8024bac23d64556aad8055cf2fdf3d083f7d0d75",
+    "confirmation_plan": "1dc34edb9cac7cf8cafe1264f6e4eb4569f6f411",
+    "evidence": "eaa7202f89d381ca0f2e414d16bfeb9585927939",
+    "implementation": "72e4bae21483f5255e3566449dfba79b73ea943d",
+    "previous": "d1dd9dcbdf2e1e6432b56e18b771de848641eacd"
+  },
+  "initial_pair_checker_source_sha256": "7e518d5ecb575b04fe161c51d0aa657d08bb39e3dcd0104f7225a8a47af579ea",
+  "locked_test_counts": {
+    "h3-feasibility": 28,
+    "m2-rehearsal": 19,
+    "r2": 66
+  },
+  "replay_digests": [
+    "aad231fe01dbee4c4e402d2d139fb0b9ad538ff745d054547ae9d729e80c1470  /private/tmp/agentcottage-h2-isolation-review.n0ayoP/first/summary.json",
+    "470787d1476459ae8c688e23ce5d5a23aee6cea3b8048c246151d209e46d6a46  /private/tmp/agentcottage-h2-isolation-review.n0ayoP/canonical/summary.json",
+    "ee3f042830e3c5ae7efedfa320a292ae175a7f872bcdbe6f7c1e1c33f4e7dbee  /private/tmp/agentcottage-h2-isolation-review.n0ayoP/signed/summary.json",
+    "45924cc729a4fc8bebdd5f9cda1b303c95577b6af43cfbf472755487b904e7cb  /private/tmp/agentcottage-h2-isolation-review.n0ayoP/unsigned/summary.json"
+  ],
+  "review_exits": {
+    "archived_replay_comparisons": [
+      0,
+      0,
+      0
+    ],
+    "corrected_pair_checks": [
+      0,
+      0
+    ],
+    "corrected_pair_comparison": 0,
+    "evidence_manifest": 0,
+    "exact_source_diff": 0,
+    "initial_pair_checker": 1,
+    "prior_probe_wrapper": 1,
+    "prior_scorer_false_pass": 0
+  },
+  "scope": "project-internal review of public H2 development fixtures"
+}
