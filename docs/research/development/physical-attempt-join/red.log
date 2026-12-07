@@ -1,0 +1,126 @@
+test_first_join_retains_charge_and_observation_for_every_attempt (test_join.PhysicalAttemptOracle.test_first_join_retains_charge_and_observation_for_every_attempt) ... FAIL
+test_fresh_digest_cannot_reuse_predecessor_nonce (test_join.PhysicalAttemptOracle.test_fresh_digest_cannot_reuse_predecessor_nonce) ... FAIL
+test_independently_repinned_foreign_condition_refuses (test_join.PhysicalAttemptOracle.test_independently_repinned_foreign_condition_refuses) ... FAIL
+test_missing_meter_contact_refuses (test_join.PhysicalAttemptOracle.test_missing_meter_contact_refuses) ... FAIL
+test_missing_observation_still_requires_charge (test_join.PhysicalAttemptOracle.test_missing_observation_still_requires_charge) ... FAIL
+test_phantom_meter_contact_refuses (test_join.PhysicalAttemptOracle.test_phantom_meter_contact_refuses) ... FAIL
+test_rehashed_addressed_endpoint_mismatch_refuses (test_join.PhysicalAttemptOracle.test_rehashed_addressed_endpoint_mismatch_refuses) ... FAIL
+test_retry_of_completed_attempt_refuses (test_join.PhysicalAttemptOracle.test_retry_of_completed_attempt_refuses) ... FAIL
+test_retry_predecessor_cannot_come_from_different_assignment (test_join.PhysicalAttemptOracle.test_retry_predecessor_cannot_come_from_different_assignment) ... FAIL
+test_second_meter_disposition_for_same_attempt_refuses (test_join.PhysicalAttemptOracle.test_second_meter_disposition_for_same_attempt_refuses) ... FAIL
+test_stale_source_pin_refuses (test_join.PhysicalAttemptOracle.test_stale_source_pin_refuses) ... FAIL
+
+======================================================================
+FAIL: test_first_join_retains_charge_and_observation_for_every_attempt (test_join.PhysicalAttemptOracle.test_first_join_retains_charge_and_observation_for_every_attempt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 47, in test_first_join_retains_charge_and_observation_for_every_attempt
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : b"/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/join.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_fresh_digest_cannot_reuse_predecessor_nonce (test_join.PhysicalAttemptOracle.test_fresh_digest_cannot_reuse_predecessor_nonce)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 104, in test_fresh_digest_cannot_reuse_predecessor_nonce
+    self.refuse("reused request or nonce")
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 40, in refuse
+    self.assertIn(diagnostic, result.stderr.decode())
+AssertionError: 'reused request or nonce' not found in "/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/join.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_independently_repinned_foreign_condition_refuses (test_join.PhysicalAttemptOracle.test_independently_repinned_foreign_condition_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 65, in test_independently_repinned_foreign_condition_refuses
+    self.refuse("context disagrees with custody")
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 40, in refuse
+    self.assertIn(diagnostic, result.stderr.decode())
+AssertionError: 'context disagrees with custody' not found in "/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/join.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_missing_meter_contact_refuses (test_join.PhysicalAttemptOracle.test_missing_meter_contact_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 69, in test_missing_meter_contact_refuses
+    self.refuse("missing meter contact")
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 40, in refuse
+    self.assertIn(diagnostic, result.stderr.decode())
+AssertionError: 'missing meter contact' not found in "/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/join.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_missing_observation_still_requires_charge (test_join.PhysicalAttemptOracle.test_missing_observation_still_requires_charge)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 85, in test_missing_observation_still_requires_charge
+    self.refuse("exactly one contact")
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 40, in refuse
+    self.assertIn(diagnostic, result.stderr.decode())
+AssertionError: 'exactly one contact' not found in "/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/join.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_phantom_meter_contact_refuses (test_join.PhysicalAttemptOracle.test_phantom_meter_contact_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 73, in test_phantom_meter_contact_refuses
+    self.refuse("meter contact has no launch")
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 40, in refuse
+    self.assertIn(diagnostic, result.stderr.decode())
+AssertionError: 'meter contact has no launch' not found in "/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/join.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rehashed_addressed_endpoint_mismatch_refuses (test_join.PhysicalAttemptOracle.test_rehashed_addressed_endpoint_mismatch_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 81, in test_rehashed_addressed_endpoint_mismatch_refuses
+    self.refuse("meter identity disagrees")
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 40, in refuse
+    self.assertIn(diagnostic, result.stderr.decode())
+AssertionError: 'meter identity disagrees' not found in "/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/join.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_retry_of_completed_attempt_refuses (test_join.PhysicalAttemptOracle.test_retry_of_completed_attempt_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 89, in test_retry_of_completed_attempt_refuses
+    self.refuse("ineligible retry predecessor")
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 40, in refuse
+    self.assertIn(diagnostic, result.stderr.decode())
+AssertionError: 'ineligible retry predecessor' not found in "/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/join.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_retry_predecessor_cannot_come_from_different_assignment (test_join.PhysicalAttemptOracle.test_retry_predecessor_cannot_come_from_different_assignment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 95, in test_retry_predecessor_cannot_come_from_different_assignment
+    self.refuse("ineligible retry predecessor")
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 40, in refuse
+    self.assertIn(diagnostic, result.stderr.decode())
+AssertionError: 'ineligible retry predecessor' not found in "/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/join.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_second_meter_disposition_for_same_attempt_refuses (test_join.PhysicalAttemptOracle.test_second_meter_disposition_for_same_attempt_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 77, in test_second_meter_disposition_for_same_attempt_refuses
+    self.refuse("duplicate meter attempt")
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 40, in refuse
+    self.assertIn(diagnostic, result.stderr.decode())
+AssertionError: 'duplicate meter attempt' not found in "/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/join.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_stale_source_pin_refuses (test_join.PhysicalAttemptOracle.test_stale_source_pin_refuses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 61, in test_stale_source_pin_refuses
+    self.refuse("meter pin mismatch", bad_pin="meter")
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/test_join.py", line 40, in refuse
+    self.assertIn(diagnostic, result.stderr.decode())
+AssertionError: 'meter pin mismatch' not found in "/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/physical-attempt-join/join.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.359s
+
+FAILED (failures=11)
+
+exit=1

@@ -1,0 +1,37 @@
+{
+  "assignments": [
+    {
+      "arm": "candidate",
+      "case": "fixture-root",
+      "condition": "fixture-intermittent",
+      "id": "a-candidate",
+      "run": "fixture-study",
+      "scope_sha256": "abababababababababababababababababababababababababababababababab"
+    },
+    {
+      "arm": "schedule_broadcast",
+      "case": "fixture-root",
+      "condition": "fixture-intermittent",
+      "id": "a-broadcast",
+      "run": "fixture-study",
+      "scope_sha256": "abababababababababababababababababababababababababababababababab"
+    },
+    {
+      "arm": "frozen_r21",
+      "case": "fixture-root",
+      "condition": "fixture-intermittent",
+      "id": "a-r21",
+      "run": "fixture-study",
+      "scope_sha256": "abababababababababababababababababababababababababababababababab"
+    },
+    {
+      "arm": "independent_interface_test_double",
+      "case": "fixture-root",
+      "condition": "fixture-intermittent",
+      "id": "a-double",
+      "run": "fixture-study",
+      "scope_sha256": "abababababababababababababababababababababababababababababababab"
+    }
+  ],
+  "schema": "agentcottage.custody-physical-attempt-fixture.v1"
+}

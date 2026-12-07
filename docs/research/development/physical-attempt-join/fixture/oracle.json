@@ -1,0 +1,12 @@
+{
+  "matched_attempts": 6,
+  "recorded_contacts": 6,
+  "rows": [
+    ["p-refresh", "a-candidate", "preparation", null, "unrecorded"],
+    ["p-original", "a-candidate", "inquiry", null, "timeout"],
+    ["p-retry", "a-candidate", "inquiry", "p-original", "delivered"],
+    ["p-broadcast", "a-broadcast", "inquiry", null, "delivered"],
+    ["p-r21", "a-r21", "inquiry", null, "empty"],
+    ["p-double", "a-double", "inquiry", null, "refused"]
+  ]
+}

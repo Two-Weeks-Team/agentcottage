@@ -1,0 +1,77 @@
+{
+  "attempts": [
+    {
+      "arm": "candidate",
+      "assignment_id": "a-candidate",
+      "case": "fixture-root",
+      "condition": "fixture-intermittent",
+      "id": "p-refresh",
+      "phase": "preparation",
+      "request": "{\"channel\":\"registry\",\"endpoint\":\"fixture-registry\",\"nonce\":\"0000000000000000000000000000000000000000000000000000000000000001\",\"schema\":\"agentcottage.broker-request-development.v1\",\"scope_sha256\":\"abababababababababababababababababababababababababababababababab\",\"sequence\":1}\n",
+      "request_sha256": "eddc720696b1c24d5c36b3bde42713c6c4d5671b8195717cb0d7acd6345b6589",
+      "retry_of": null,
+      "run": "fixture-study"
+    },
+    {
+      "arm": "candidate",
+      "assignment_id": "a-candidate",
+      "case": "fixture-root",
+      "condition": "fixture-intermittent",
+      "id": "p-original",
+      "phase": "inquiry",
+      "request": "{\"channel\":\"route\",\"endpoint\":\"fixture-peer\",\"nonce\":\"0000000000000000000000000000000000000000000000000000000000000002\",\"schema\":\"agentcottage.broker-request-development.v1\",\"scope_sha256\":\"abababababababababababababababababababababababababababababababab\",\"sequence\":2}\n",
+      "request_sha256": "eb6621043cbfe58318e67e7ccb823ae366add73fb2bc7f7e0e00dd178cfffadf",
+      "retry_of": null,
+      "run": "fixture-study"
+    },
+    {
+      "arm": "candidate",
+      "assignment_id": "a-candidate",
+      "case": "fixture-root",
+      "condition": "fixture-intermittent",
+      "id": "p-retry",
+      "phase": "inquiry",
+      "request": "{\"channel\":\"route\",\"endpoint\":\"fixture-peer\",\"nonce\":\"0000000000000000000000000000000000000000000000000000000000000003\",\"schema\":\"agentcottage.broker-request-development.v1\",\"scope_sha256\":\"abababababababababababababababababababababababababababababababab\",\"sequence\":3}\n",
+      "request_sha256": "2bbfb83e1458558171ff2b7ec561147b68bbbaf334e6f7d1b61f6d57b1fb61db",
+      "retry_of": "p-original",
+      "run": "fixture-study"
+    },
+    {
+      "arm": "schedule_broadcast",
+      "assignment_id": "a-broadcast",
+      "case": "fixture-root",
+      "condition": "fixture-intermittent",
+      "id": "p-broadcast",
+      "phase": "inquiry",
+      "request": "{\"channel\":\"route\",\"endpoint\":\"fixture-peer\",\"nonce\":\"0000000000000000000000000000000000000000000000000000000000000004\",\"schema\":\"agentcottage.broker-request-development.v1\",\"scope_sha256\":\"abababababababababababababababababababababababababababababababab\",\"sequence\":1}\n",
+      "request_sha256": "a34ce0c000915798ee01125d06bbba65f92f6b2dd8fadd487d6ce6272f366a7a",
+      "retry_of": null,
+      "run": "fixture-study"
+    },
+    {
+      "arm": "frozen_r21",
+      "assignment_id": "a-r21",
+      "case": "fixture-root",
+      "condition": "fixture-intermittent",
+      "id": "p-r21",
+      "phase": "inquiry",
+      "request": "{\"channel\":\"registry\",\"endpoint\":\"fixture-registry\",\"nonce\":\"0000000000000000000000000000000000000000000000000000000000000005\",\"schema\":\"agentcottage.broker-request-development.v1\",\"scope_sha256\":\"abababababababababababababababababababababababababababababababab\",\"sequence\":1}\n",
+      "request_sha256": "924cf9d4d1d1704f4fa5b7606fbf0d910d8830b175a020c63b9ce6d19be4275b",
+      "retry_of": null,
+      "run": "fixture-study"
+    },
+    {
+      "arm": "independent_interface_test_double",
+      "assignment_id": "a-double",
+      "case": "fixture-root",
+      "condition": "fixture-intermittent",
+      "id": "p-double",
+      "phase": "inquiry",
+      "request": "{\"channel\":\"route\",\"endpoint\":\"fixture-peer\",\"nonce\":\"0000000000000000000000000000000000000000000000000000000000000006\",\"schema\":\"agentcottage.broker-request-development.v1\",\"scope_sha256\":\"abababababababababababababababababababababababababababababababab\",\"sequence\":1}\n",
+      "request_sha256": "f6ee13dfd69d9d369a1d2e2977e5cab4ef46ea1a4ff2d3b7495306cd6398003e",
+      "retry_of": null,
+      "run": "fixture-study"
+    }
+  ],
+  "schema": "agentcottage.launcher-physical-attempt-fixture.v1"
+}
