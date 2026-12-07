@@ -1,5 +1,6 @@
 use super::*;
 
+mod calibration_inputs;
 mod synthetic_staffing;
 
 const SEED: [u8; 32] = [42; 32];
