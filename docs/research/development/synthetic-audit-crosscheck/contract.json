@@ -1,0 +1,43 @@
+{
+  "scope": "shared_synthetic_conditions_only",
+  "rust_audit_head": "5905295157f83b18d205b9f451787bd84a1b15bb",
+  "python_head": "cc287931594e1c33c1caa2d9cfd7ec064b6ea06c",
+  "routing": {
+    "widths": [1, 2, 3, 4],
+    "unchanged_day": 80,
+    "newer_day": 81,
+    "false_executor_day": 82,
+    "grants": ["granted", "refused", "stale", "conflicting"],
+    "observers": ["none", "missing", "wrong_target", "executor_origin"],
+    "claim_is_false": [false, true],
+    "arms": {
+      "selective": "registry_first_model",
+      "schedule_broadcast": "broadcast",
+      "unversioned_source": "unversioned",
+      "executor_claim": "executor_claim"
+    },
+    "budget_route_widths": [1, 1, 2, 2, 3, 3, 4, 4, 1, 1, 2, 2],
+    "minimum_saving_fraction": [3, 10],
+    "oracle": {"omission_pairs": 49, "schedule_broadcast_contacts": 26, "allowed_contacts": 18,
+               "grant_effect_cases": 32, "grant_effect_arm_rows": 128, "dishonest_issuer_cases": 1}
+  },
+  "staffing": {
+    "matched_blocks": 6,
+    "case_count_min": 1,
+    "case_count_max": 24,
+    "passive_minutes_per_episode": 1,
+    "labor_minor_per_active_minute": 100,
+    "usage_minor_per_case": 25,
+    "qualification_minor_per_episode": 200,
+    "arms": {
+      "staffed": {"setup_minutes": 12, "minutes_per_case": 2, "setup_overhead_minor": 300},
+      "history_matched": {"setup_minutes": 0, "minutes_per_case": 4, "setup_overhead_minor": 0},
+      "current_context": {"setup_minutes": 0, "minutes_per_case": 6, "setup_overhead_minor": 0}
+    },
+    "extra_cost_minor": 600,
+    "overhead_case_count": 10,
+    "quality_boundary_case_counts": [19, 20, 21],
+    "oracle": {"first_joint_pass": 10, "profile_rows": 26, "known_overhead": "fail",
+               "missing_overhead": "inconclusive", "quality_margin_pass": [false, true, true]}
+  }
+}
