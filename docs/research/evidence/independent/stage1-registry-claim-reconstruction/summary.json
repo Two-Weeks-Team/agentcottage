@@ -1,0 +1,52 @@
+{
+  "actual_registry_reads_in_older_fixture": 1,
+  "bare_broker_invocations": 9,
+  "historical_missing_reads_repaired": 0,
+  "new_authenticated_deliveries": 0,
+  "pins": {
+    "binary": "ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b",
+    "inventory": "1e241035a490890660f082a02563b21c02a670dc264113fde7e8f002a62ad4c7",
+    "legacy_traces": "aee443d27ca868aa73a8c6004fa443b47749bb3b9514cdfe1f8d1eded58b612f",
+    "older_receipts": "773dda8ace89dddf065937e7e026244c0e949707b4feabb7ad797d1fe856ae0a"
+  },
+  "registry_roots": [
+    {
+      "inventory_match": true,
+      "reconstructed_claim_sha256": "9ec9793203a78f388ef43104155a9cc4b75f9edb366a987c7b41c82ae721795c",
+      "registry_read_in_older_fixture": true,
+      "root": "public-closure-0",
+      "same_normalized_bytes": true,
+      "whitespace_claim_sha256": "21604a905771938bda94e09049af1c3d69146b4d088575a2027ecae3109a4922",
+      "whitespace_inventory_match": false
+    },
+    {
+      "inventory_match": true,
+      "reconstructed_claim_sha256": "fdf94e4b67ea74b84379cd83ec6328eda4f0cdedc974839e1c60dbcfde43b6af",
+      "registry_read_in_older_fixture": false,
+      "root": "public-closure-1",
+      "same_normalized_bytes": true,
+      "whitespace_claim_sha256": "ce1b5358ae09007cfef17ef394a5c9d9fb717ae48f6823662e7a0f069296dcbb",
+      "whitespace_inventory_match": false
+    },
+    {
+      "inventory_match": true,
+      "reconstructed_claim_sha256": "a48981411a263503c719e15327dab43b9953bdf4f816e870c2ccecc5b0282d0f",
+      "registry_read_in_older_fixture": false,
+      "root": "public-closure-2",
+      "same_normalized_bytes": true,
+      "whitespace_claim_sha256": "4171e9e98a996f5075f026b68b5df4222e1355a525fa5dbf0845503b1218a323",
+      "whitespace_inventory_match": false
+    },
+    {
+      "inventory_match": true,
+      "reconstructed_claim_sha256": "cc254831052daf5902c721ff38b7f9a49344ef9e53da114c55187130627cc094",
+      "registry_read_in_older_fixture": false,
+      "root": "public-closure-3",
+      "same_normalized_bytes": true,
+      "whitespace_claim_sha256": "12ae75b928e56f63eb51970c1a5f04e813d5eae51ef30457ec1a78e284877249",
+      "whitespace_inventory_match": false
+    }
+  ],
+  "scope": "public development reconstruction of registry payload content",
+  "wrong_scope_exit": 2
+}
