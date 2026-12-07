@@ -58,7 +58,9 @@ fn read_pinned_private<T: DeserializeOwned>(
 ) -> Result<T, String> {
     let bytes = private_input(path, label)?;
     if signed::digest_hex(&bytes) != expected {
-        return Err(format!("{label} does not match the pinned SHA-256"));
+        return Err(format!(
+            "input for {label} does not match the pinned SHA-256"
+        ));
     }
     serde_json::from_slice(&bytes).map_err(|error| private_json_error(label, &error))
 }
