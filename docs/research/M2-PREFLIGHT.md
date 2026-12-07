@@ -21,6 +21,8 @@ The existing Orca `MacMiniHome` pairing can reach the remote host. The study cre
 
 Bind the above values, worktree and authenticated route to the exact enrolled identities, case grant epoch and expiry at the run anchor. The prepared target alone supplies no start receipt. Keep private actor proofs with the evidence custodian and report sanitized identifiers and digests.
 
+Use the [signed run anchor verifier](M2-RUN-ANCHOR.md) to check that each enrolled role signed the same bounded manifest before the typed start.
+
 ## Acceptance sequence
 
 1. Record the authorized owner, executor, independent observer and successor. Confirm their distinct authenticated actor identities and read/write distinctions. Verify exact worktree, clean baseline and observer access before minting a start. Put receiver journal and authority records outside the checkout. The executor may apply only the one edit above. The observer reads the pre/post digests directly from the target through its own authorized route. A receipt from the executor's terminal remains executor evidence.

@@ -1,0 +1,13 @@
+{
+  "environment": {
+    "id": "5aa91194-1ef1-484d-9cee-f493ee09cfa3",
+    "name": "MacMiniHome"
+  },
+  "head": "1460755873575c1ef73734065f27cad6402078ad",
+  "identity": {
+    "executionHostId": "local",
+    "instanceId": "b4adfc4f-bf78-4580-9011-354d55b2b8e0",
+    "key": "wt2:local:b4adfc4f-bf78-4580-9011-354d55b2b8e0"
+  },
+  "path": "/Users/centisgood/orca/workspaces/agentcottage-native-pilot/native-validation-pilot"
+}
