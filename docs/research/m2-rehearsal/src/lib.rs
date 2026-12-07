@@ -190,6 +190,11 @@ impl Origin {
                 observed_digest BLOB,
                 handoff_digest BLOB,
                 accepted_digest BLOB
+            );
+            CREATE TABLE IF NOT EXISTS authority_wire_start (
+                id TEXT PRIMARY KEY REFERENCES authority_wire(id),
+                envelope BLOB NOT NULL,
+                envelope_digest BLOB NOT NULL
             )",
         )?;
         Ok(Self(connection))

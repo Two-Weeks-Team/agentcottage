@@ -214,8 +214,7 @@ fn wire_start_round_trips_with_one_effect_and_rejects_tampering_and_other_journa
     assert_eq!(fs::read(&f.intent.target).unwrap(), BASELINE);
 
     let start = wire::issue(Some(&mut f.origin()), &anchor, &prepared, &owner).unwrap();
-    let serialized = serde_json::to_vec(&start).unwrap();
-    let decoded = serde_json::from_slice(&serialized).unwrap();
+    let decoded = serde_json::from_slice(&start).unwrap();
     let mut other = Receiver::open(&f.directory.path().join("other-receiver.sqlite")).unwrap();
     wire::prepare(&mut other, &anchor, &executor).unwrap();
     assert!(wire::apply(&mut other, &anchor, &decoded).is_err());
@@ -245,6 +244,7 @@ fn old_wire_start_is_historical_and_cannot_begin_an_effect() {
     let baseline = wire::observe_before(&anchor, &prepared, &observer).unwrap();
     wire::reserve(&mut f.origin(), &anchor, &prepared, &baseline).unwrap();
     let start = wire::issue(Some(&mut f.origin()), &anchor, &prepared, &owner).unwrap();
+    let start: wire::Envelope = serde_json::from_slice(&start).unwrap();
     let mut expired: serde_json::Value = serde_json::from_str(&start.payload).unwrap();
     expired["issued_at"] = anchor.valid_from.into();
     expired["expires_at"] = (anchor.valid_from + 1).into();
@@ -265,6 +265,7 @@ fn wire_origin_settles_only_the_independent_readback_of_its_own_start() {
     let baseline = wire::observe_before(&anchor, &prepared, &observer).unwrap();
     wire::reserve(&mut f.origin(), &anchor, &prepared, &baseline).unwrap();
     let start = wire::issue(Some(&mut f.origin()), &anchor, &prepared, &owner).unwrap();
+    let start = serde_json::from_slice(&start).unwrap();
     assert!(wire::observe_after(&anchor, &start, &observer).is_err());
     assert_eq!(
         wire::apply(&mut f.receiver(), &anchor, &start).unwrap(),
@@ -328,6 +329,57 @@ fn revoked_wire_reservation_cannot_issue_a_start() {
         .is_err()
     );
     assert_eq!(fs::read(&f.intent.target).unwrap(), BASELINE);
+}
+
+#[test]
+fn origin_recovers_the_exact_committed_start_after_losing_the_issue_output() {
+    let f = Fixture::new();
+    let anchor = wire_fixture(&f, 4);
+    let owner = f.directory.path().join("owner");
+    let executor = f.directory.path().join("executor");
+    let observer = f.directory.path().join("observer");
+    let prepared = wire::prepare(&mut f.receiver(), &anchor, &executor).unwrap();
+    let baseline = wire::observe_before(&anchor, &prepared, &observer).unwrap();
+    let mut origin = f.origin();
+    wire::reserve(&mut origin, &anchor, &prepared, &baseline).unwrap();
+    assert!(wire::recover_start(&origin, &anchor, &prepared).is_err());
+    let original = wire::issue(Some(&mut origin), &anchor, &prepared, &owner).unwrap();
+    drop(origin);
+
+    let mut reopened = f.origin();
+    let recovered = wire::recover_start(&reopened, &anchor, &prepared).unwrap();
+    assert_eq!(original, recovered);
+    assert!(wire::issue(Some(&mut reopened), &anchor, &prepared, &owner).is_err());
+    let receipt = serde_json::from_slice(&recovered).unwrap();
+    assert_eq!(
+        wire::apply(&mut f.receiver(), &anchor, &receipt).unwrap(),
+        Application::Applied
+    );
+    assert_eq!(
+        wire::apply(&mut f.receiver(), &anchor, &receipt).unwrap(),
+        Application::Replay
+    );
+    assert_eq!(
+        fs::read(&f.intent.target).unwrap(),
+        [BASELINE, APPENDIX].concat()
+    );
+    let remaining = std::time::Duration::from_secs(anchor.expires_at)
+        .saturating_sub(std::time::UNIX_EPOCH.elapsed().unwrap());
+    std::thread::sleep(remaining);
+    assert_eq!(
+        wire::recover_start(&reopened, &anchor, &prepared).unwrap(),
+        original
+    );
+    let mut altered_bytes = original;
+    altered_bytes.push(b' ');
+    reopened
+        .0
+        .execute(
+            "UPDATE authority_wire_start SET envelope = ?1 WHERE id = ?2",
+            params![altered_bytes, anchor.intent.id],
+        )
+        .unwrap();
+    assert!(wire::recover_start(&reopened, &anchor, &prepared).is_err());
 }
 
 #[test]

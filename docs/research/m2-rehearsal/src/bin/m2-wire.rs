@@ -6,6 +6,7 @@ use std::{
     env,
     error::Error,
     fs,
+    io::{self, Write},
     path::{Path, PathBuf},
     process::{Command, ExitCode},
 };
@@ -141,7 +142,7 @@ fn execute(arguments: &[std::ffi::OsString]) -> Result<()> {
         ("issue", [database, prepared, owner_key]) => {
             let approval = verify(false)?;
             let prepared = wire::read_envelope(Path::new(prepared))?;
-            let envelope = wire::issue(
+            let bytes = wire::issue(
                 Some(&mut Origin::open(&journal_path(
                     &approval,
                     Path::new(database),
@@ -151,7 +152,14 @@ fn execute(arguments: &[std::ffi::OsString]) -> Result<()> {
                 &prepared,
                 Path::new(owner_key),
             )?;
-            println!("{}", serde_json::to_string(&envelope)?);
+            io::stdout().lock().write_all(&bytes)?;
+        }
+        ("recover-start", [database, prepared]) => {
+            let approval = verify(true)?;
+            let prepared = wire::read_envelope(Path::new(prepared))?;
+            let origin = Origin::open(&journal_path(&approval, Path::new(database), false)?)?;
+            let bytes = wire::recover_start(&origin, &approval, &prepared)?;
+            io::stdout().lock().write_all(&bytes)?;
         }
         ("revoke", [database, prepared]) => {
             let approval = verify(true)?;

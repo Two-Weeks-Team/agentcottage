@@ -331,7 +331,7 @@ pub fn issue(
     anchor: &VerifiedAnchor,
     prepared: &Envelope,
     owner_key: &Path,
-) -> Result<Envelope> {
+) -> Result<Vec<u8>> {
     let origin = origin.ok_or(PilotError::Offline)?;
     let receipt = open_receipt(anchor, prepared, Kind::Prepared)?;
     let issued_at = now()?;
@@ -344,6 +344,8 @@ pub fn issue(
         new_receipt(anchor, receipt.nonce, Kind::Start, issued_at, deadline),
         owner_key,
     )?;
+    let mut envelope_bytes = serde_json::to_vec(&start)?;
+    envelope_bytes.push(b'\n');
     let transaction = origin
         .0
         .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
@@ -358,9 +360,53 @@ pub fn issue(
             &source_digest(prepared)[..]
         ],
     )?)?;
+    transaction.execute(
+        "INSERT INTO authority_wire_start (id, envelope, envelope_digest) VALUES (?1, ?2, ?3)",
+        params![
+            anchor.intent.id,
+            &envelope_bytes,
+            &digest(&envelope_bytes)[..]
+        ],
+    )?;
     check_fresh(deadline)?;
     transaction.commit()?;
-    Ok(start)
+    Ok(envelope_bytes)
+}
+
+/// Return the original signed bytes. Recovery neither mints a start nor extends its lease.
+pub fn recover_start(
+    origin: &Origin,
+    anchor: &VerifiedAnchor,
+    prepared: &Envelope,
+) -> Result<Vec<u8>> {
+    let preparation = open_receipt(anchor, prepared, Kind::Prepared)?;
+    let run = Run::Wired(anchor, &preparation.nonce);
+    let (bytes, envelope_digest, start_digest): (Vec<u8>, Vec<u8>, Vec<u8>) = origin
+        .0
+        .query_row(
+            "SELECT s.envelope, s.envelope_digest, w.start_digest
+         FROM authority_wire_start AS s
+         JOIN authority_wire AS w USING (id)
+         JOIN authority AS a USING (id)
+         WHERE a.id = ?1 AND a.fingerprint = ?2 AND a.started = 1 AND w.prepared_digest = ?3",
+            params![
+                anchor.intent.id,
+                &run.fingerprint()[..],
+                &source_digest(prepared)[..]
+            ],
+            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+        )
+        .optional()?
+        .ok_or(PilotError::Denied)?;
+    if digest(&bytes).as_slice() != envelope_digest {
+        return Err(PilotError::Denied.into());
+    }
+    let envelope = serde_json::from_slice(&bytes)?;
+    let issued = open_receipt(anchor, &envelope, Kind::Start)?;
+    if issued.nonce != preparation.nonce || source_digest(&envelope).as_slice() != start_digest {
+        return Err(PilotError::Denied.into());
+    }
+    Ok(bytes)
 }
 
 pub fn state(
