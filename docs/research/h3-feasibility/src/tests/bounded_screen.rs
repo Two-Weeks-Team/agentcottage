@@ -83,4 +83,21 @@ fn intake_screen_counts_all_missing_and_stopped_work_and_can_withhold_its_bound(
             .unwrap_err()
             .contains("outside the planning envelope")
     );
+
+    let mut stopped = observations(&plan);
+    stopped.episodes[0].status = EpisodeStatus::Stopped;
+    stopped.episodes[0].stop = Some(Stop {
+        effective_unix_ms: 1_450_000,
+        evidence_ref: "fixture-stop".into(),
+    });
+    stopped.episodes[0].incidents.push(Incident {
+        kind: IncidentKind::Authority,
+        evidence_ref: "fixture-authority-stop".into(),
+        unresolved: true,
+    });
+    let report = crate::report::build_report(&plan, &stopped).unwrap();
+    let result = screen_bounded_contrasts(&plan, &report).unwrap();
+    assert_eq!(result.assigned_cases_per_arm, 12);
+    assert_eq!(result.stopped_episodes, 1);
+    assert_eq!(result.unresolved_critical_incidents, 1);
 }
