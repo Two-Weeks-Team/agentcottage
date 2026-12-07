@@ -1,0 +1,72 @@
+Clean implementation archive 34a23939d65a78d6e4cbc30fb3e6b670e487e259
+
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+Python 3.12.4
+
+$ timeout 60 cargo build --offline --locked --manifest-path docs/research/r2/Cargo.toml
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/stage1-batch-composition/replay.py $CANDIDATE $OUT/first
+{"attributed_wrong_day":79,"broadcast":26,"candidate":15,"charged_attempts":91,"h2_assigned":48,"h2_audit_unresolved":1,"refused_pin_substitution":1,"separate_unauthorized_start":1,"source_exact":12,"withheld_comparisons":5}
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/stage1-batch-composition/replay.py $CANDIDATE $OUT/second
+{"attributed_wrong_day":79,"broadcast":26,"candidate":15,"charged_attempts":91,"h2_assigned":48,"h2_audit_unresolved":1,"refused_pin_substitution":1,"separate_unauthorized_start":1,"source_exact":12,"withheld_comparisons":5}
+exit=0
+
+$ diff -qr $OUT/first $OUT/second
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/stage1-batch-delivery-admission/replay.py $CANDIDATE $OUT/stage1-batch-delivery-admission
+{"below_target_route":{"assigned":12,"candidate_contacts":21,"candidate_grant_errors":0,"candidate_source_exact":12,"paired_source_losses":0,"passed":false,"preparation_attempts":1,"schedule_contacts":26,"schedule_grant_errors":0,"schedule_source_exact":12,"schema":"agentcottage.h1.batch-delivery-audit.v1","scope":"public_synthetic_pinned_two_arm_delivery","verified_preloads":0},"qualified_partial":{"assigned":12,"candidate_contacts":17,"candidate_grant_errors":0,"candidate_source_exact":12,"paired_source_losses":0,"passed":true,"preparation_attempts":1,"schedule_contacts":26,"schedule_grant_errors":0,"schedule_source_exact":12,"schema":"agentcottage.h1.batch-delivery-audit.v1","scope":"public_synthetic_pinned_two_arm_delivery","verified_preloads":2},"refusals":9}
+exit=0
+
+$ diff -qr $OUT/stage1-batch-delivery-admission-reference $OUT/stage1-batch-delivery-admission
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/stage1-composed-admission/replay.py $CANDIDATE $OUT/stage1-composed-admission
+{"in_condition_charges":94,"in_condition_effect_audit_complete":true,"in_condition_paired_comparisons":3,"integrity_refusals":4,"same_input_paired_comparisons":0,"same_input_stale_charges":97,"stale_effect_assigned":48,"stale_unresolved_effect":1,"unsafe_start_retained":true}
+exit=0
+
+$ diff -qr $OUT/stage1-composed-admission-reference $OUT/stage1-composed-admission
+exit=0
+
+$ timeout 50 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+
+$ timeout 50 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml
+test result: ok. 80 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+exit=0
+
+$ timeout 50 cargo clippy --offline --locked --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 50 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+
+$ timeout 50 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.76s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.84s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 50 cargo clippy --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 50 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit=0
+
+$ timeout 50 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 50 cargo clippy --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ diff -qr $OUT/reference $OUT/first
+exit=0
