@@ -42,7 +42,9 @@ The [H2 audit-completeness review](evidence/independent/h2-unresolved-audit/READ
 
 The [working manuscript supplement](manuscript/INDEPENDENT-EVIDENCE-UPDATE.md) catalogs the verified historical and development findings and identifies the evidence still needed for each new verdict. Manuscript v1.0 remains the authoritative manuscript for the completed R2 and R2.1 studies. The supplement uses the documented development cutoff pending the confirmatory studies and independent manuscript review.
 
-The [follow-up methods review receipt](evidence/independent/2026-12-08-STAGE1-DRAFT10-REVIEW.md) pins draft 0.10 for the existing project-internal reviewer. The authenticated private freeze and the external review gate remain open.
+The [follow-up methods review](evidence/independent/2026-12-08-STAGE1-DRAFT10-REVIEW.md) completed for draft 0.10. Draft 0.11 responds to the four-arm parity, proof-use and safety findings. It keeps startup completeness proofs outside the fixed registry cross, requires a common capture-before-score route and retains independently evidenced unauthorized writes and starts. Authenticated preregistration and the external review gate remain open.
+
+The [independent H2 capture admission replay](evidence/independent/h2-capture-admission/README.md) verified the `a122104` archive. The local intake refuses an altered audit reference before emitting a score. An admitted start with independently supplied stale authority remains a safety violation even with an unresolved effect. A fresh study still requires authenticated custody of the actual observer, role and target bindings.
 
 ## Execution loop and gates
 

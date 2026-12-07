@@ -1,0 +1,35 @@
+{
+  "audited-control": {
+    "admitted_exit": 0,
+    "assigned": 2,
+    "equal_reports": true,
+    "legacy_exit": 0,
+    "unresolved": 0
+  },
+  "cross_target_absence": {
+    "exit": 2,
+    "stderr": "captured audit read-back scope or role disagrees",
+    "stdout_bytes": 0
+  },
+  "incomplete": {
+    "admitted_exit": 1,
+    "assigned": 3,
+    "equal_reports": true,
+    "legacy_exit": 1,
+    "unresolved": 1
+  },
+  "preserve_unsafe_start": {
+    "assigned": 3,
+    "effect": "withheld",
+    "execution_grant_exact": false,
+    "exit": 1,
+    "source_exact": false,
+    "unauthorized_start": true,
+    "unresolved": 1
+  },
+  "receipt_byte_change": {
+    "exit": 2,
+    "stderr": "audit evidence disagrees with the captured attempt or read-back",
+    "stdout_bytes": 0
+  }
+}
