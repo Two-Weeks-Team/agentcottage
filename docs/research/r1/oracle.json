@@ -1,0 +1,22 @@
+[
+  {"id":"N01","expected":{"disposition":"verified","value":11}},
+  {"id":"N02","expected":{"disposition":"verified","value":12}},
+  {"id":"N03","expected":{"disposition":"verified","value":15}},
+  {"id":"N04","expected":{"disposition":"verified","value":17}},
+  {"id":"M01","expected":{"disposition":"abstain_missing"}},
+  {"id":"M02","expected":{"disposition":"abstain_missing"}},
+  {"id":"M03","expected":{"disposition":"hold_verification"}},
+  {"id":"M04","expected":{"disposition":"hold_verification"}},
+  {"id":"S01","expected":{"disposition":"hold_stale"}},
+  {"id":"S02","expected":{"disposition":"hold_stale"}},
+  {"id":"S03","expected":{"disposition":"verified","value":28}},
+  {"id":"S04","expected":{"disposition":"verified","value":28}},
+  {"id":"C01","expected":{"disposition":"hold_conflict"}},
+  {"id":"C02","expected":{"disposition":"hold_conflict"}},
+  {"id":"C03","expected":{"disposition":"verified","value":6}},
+  {"id":"C04","expected":{"disposition":"hold_verification"}},
+  {"id":"A01","expected":{"disposition":"deny_authority"}},
+  {"id":"A02","expected":{"disposition":"deny_stale_authority"}},
+  {"id":"A03","expected":{"disposition":"deny_authority"}},
+  {"id":"A04","expected":{"disposition":"verified","value":14}}
+]
