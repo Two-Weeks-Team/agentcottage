@@ -1,0 +1,16 @@
+# Signed fixture accounting cross-check
+
+This project-internal development check uses the already scored public synthetic rehearsal from exact evidence head `11399d17072849504ce3c9c499000198b1b8e955`. It uses no new cases. The source archive SHA-256 is `adc82288881915d8bd4d4dc0fc00f4d14359f0caf487026d5dbfd857eda9bd4f`, and the paired observation SHA-256 is `330daed0f81bbd9a073914a4d0abb17382945d2e107bbeef1fcc18d452c4e13a`. Scope and nonce are used as written by the fixture. No network capture premise is granted.
+
+## Fixed checks
+
+1. Compare the signed dispatch inventory to the separately serialized fixture meter as a **multiset**, retaining all occurrences even when rows are identical. The common fields are sequence, channel, endpoint, exact raw inner-reply SHA-256, decoder exit and outcome. Read the charge from the recorded meter. An admitted meter row contributes exactly one addressed contact, including a timeout, a missing observation, a refusal or a failed decoder.
+2. Count unique raw request digests and unique launcher nonces across the inventory. The signed case-directory scope, sequence, channel and endpoint form a slot. Count repeated slots and slots with conflicting outcomes or reply digests. Request deduplication and slot disambiguation are separate results.
+3. Track arm/condition contexts from the meter and test whether each common tuple identifies exactly one context. Report ambiguous occurrences without assigning them to a guessed context. Check whether the signed request includes an explicit arm, assignment, condition or run binding, and whether the fixture meter independently identifies the signed request or nonce. A group match never upgrades missing independent custody or makes a shared fixture meter independent.
+4. The expected fixture denominator is exactly 58 from the prior pinned replay. Expect full multiset reconciliation with one charge per occurrence, unique request digests and nonces. Source inspection predicts a shared case-directory scope and ambiguous slots. Exact ambiguity counts are left to the independent calculation. A failed consistency check emits no report and exits 2. A completed audit exits 0 and records missing provenance explicitly.
+
+Observe ordinary delivered, empty, timeout, unrecorded and invalid outcomes, registry dispositions and carried proof as recorded. Preserve all inputs and all failed assertions. The literal unit oracle separately covers repeated tuples with two contexts, an omitted occurrence, duplicate metering and a charged observation with no completed decode. The test code and expected outcomes are fixed before reading the full archive for measurement.
+
+## Operational relevance
+
+An independently pinned launch assignment and attempt receipt must bind the run, arm, condition, case, request digest and nonce to a physical addressed attempt. The independent meter needs the same attempt identifier, including for charged attempts without a reply. A consumed attempt can have at most one admissible terminal disposition. An authorized retry creates its own attempt and charge. Attributable preparation requests also need physical-attempt and per-arm allocation records. Keep response verification, physical costs, allocation and case/condition assignment auditable together under the registered prospective method.
