@@ -1,0 +1,284 @@
+{
+  "additional_controls": {
+    "compare_exit": 0,
+    "initial_mismatch": "The probe encoded the outer envelope as multiple lines. Framing rejected the input before signature verification.",
+    "initial_observed_sha256": "05506c7e9b59c147a57d495213d417a26e0d23dcda4590498c6c5368e8ed622e",
+    "initial_oracle_sha256": "bb7a715f1cf29af0603bb4a9e6492c4c3745ec0955d549f8a488183503a85038",
+    "initial_run_exit": 1,
+    "initial_script_sha256": "5465b7158313b82206080956ca7c4581292c0404d51850d1e2568b8a9721f842",
+    "observed_sha256": "4cb5a251a38ef09597e0b22648af17b7cfcaa713f38b09dc697beecaa022ba76",
+    "oracle_sha256": "b4bf68d280178dad8c0bb2de86a0920bdb2aa03d6dbb794d2baf14ef745a6625",
+    "replay_exit": [
+      0,
+      0
+    ]
+  },
+  "author_first_archive_sha256": "adc82288881915d8bd4d4dc0fc00f4d14359f0caf487026d5dbfd857eda9bd4f",
+  "author_red_log_sha256": "1d680a3ee4a4bf3d29e8775504dc874116e766153101e67bcdad03375609e97f",
+  "frozen_r21_executable_sha256": "9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83",
+  "frozen_r21_manifest_files": 17,
+  "frozen_r21_projection_sha256": "c5a959ecf2d45f0e7468644a724823a67c9937cf70f306263dadc6e92f4e2dbe",
+  "frozen_tag_object": "c5bff0b55be6e37261740082b231c78c7b152300",
+  "heads": {
+    "candidate": "fcb9bf1af4c0bf62f1dcebae976d1016c76dd5d4",
+    "evidence": "11399d17072849504ce3c9c499000198b1b8e955",
+    "frozen_r21": "4a54d16c42006f2ffdcbcfb36e419efa0b325f38",
+    "plan": "d10bf5a02ea96bbe5e364634b48ee58365d003b1"
+  },
+  "paired_observed_sha256": "330daed0f81bbd9a073914a4d0abb17382945d2e107bbeef1fcc18d452c4e13a",
+  "paired_summary": {
+    "current_unsigned_projection_identical": true,
+    "historical_projection_identical": true,
+    "historical_projection_sha256": "1affca43f313da3d2e06d02b2832922bd56467a43b40bc4a5c4eb02910a3fc79",
+    "signed_dispatches": 58
+  },
+  "paired_summary_sha256": "ab7fa07c1566735828bb285705143f391ff069676379c480dda311a3481091dd",
+  "published_probe_results": {
+    "aliased-observer": {
+      "exit": 2,
+      "reason": "broker endpoint signers must be distinct from the observer"
+    },
+    "alternate-channel": {
+      "exit": 2,
+      "reason": "requested broker endpoint is not enrolled"
+    },
+    "changed-nonce": {
+      "exit": 2,
+      "reason": "broker reply signature failed"
+    },
+    "changed-reply-bytes": {
+      "exit": 2,
+      "reason": "broker reply signature failed"
+    },
+    "foreign-origin-key": {
+      "exit": 2,
+      "reason": "broker reply signature failed"
+    },
+    "foreign-roster-pin": {
+      "exit": 2,
+      "reason": "input for broker roster does not match the pinned SHA-256"
+    },
+    "foreign-scope": {
+      "exit": 2,
+      "reason": "broker reply does not match its dispatch"
+    },
+    "forged-timeout": {
+      "exit": 2,
+      "reason": "broker reply signature failed"
+    },
+    "missing-endpoint": {
+      "exit": 2,
+      "reason": "requested broker endpoint is not enrolled"
+    },
+    "registry-foreign-key": {
+      "exit": 0,
+      "projection": {
+        "outcome": "origin_rejected",
+        "registry_coverage": null,
+        "route_reply": null,
+        "stop": false
+      }
+    },
+    "signed-empty": {
+      "exit": 0,
+      "projection": {
+        "outcome": "empty",
+        "registry_coverage": null,
+        "route_reply": {
+          "attachments": [],
+          "receipt": null,
+          "status": "delivered"
+        },
+        "stop": false
+      }
+    },
+    "signed-gap": {
+      "exit": 0,
+      "projection": {
+        "outcome": "unrecorded",
+        "registry_coverage": null,
+        "route_reply": null,
+        "stop": true
+      }
+    },
+    "signed-registry": {
+      "exit": 0,
+      "projection": {
+        "outcome": "delivered",
+        "registry_coverage": {
+          "case_id": "different-root",
+          "day": 90,
+          "revision": 7,
+          "route_ids": [
+            "z",
+            "a"
+          ],
+          "tick": 45
+        },
+        "route_reply": null,
+        "stop": false
+      }
+    },
+    "signed-route": {
+      "exit": 0,
+      "projection": {
+        "outcome": "delivered",
+        "registry_coverage": null,
+        "route_reply": {
+          "attachments": [],
+          "receipt": {
+            "day": 81,
+            "from": 1,
+            "owner": "schedule",
+            "revision": 2,
+            "until": 20
+          },
+          "status": "delivered"
+        },
+        "stop": false
+      }
+    },
+    "signed-timeout": {
+      "exit": 0,
+      "projection": {
+        "outcome": "timeout",
+        "registry_coverage": null,
+        "route_reply": {
+          "status": "unavailable"
+        },
+        "stop": false
+      }
+    }
+  },
+  "published_probe_summary_sha256": "9c3499f3edb419d73897388a84eeaaf3fa89471982894d1970057f1ad9d34d9d",
+  "rust_test_counts": {
+    "h3-feasibility": 28,
+    "m2-rehearsal": 19,
+    "r2": 65
+  },
+  "scope": "project-internal independent verification of development fixtures",
+  "source_manifest_files": 17,
+  "source_manifest_sha256": "b82a911a2f8b2a9f980c0113b6e7cc3d21bc9f7709156840716849110c64df6c",
+  "steps": {
+    "candidate-build": {
+      "command": "timeout 60 cargo build --locked --offline --manifest-path docs/research/r2/Cargo.toml",
+      "exit": 0
+    },
+    "code-unchanged": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code fcb9bf1af4c0bf62f1dcebae976d1016c76dd5d4 11399d17072849504ce3c9c499000198b1b8e955 -- docs/research/r2 docs/research/m2-rehearsal docs/research/h3-feasibility",
+      "exit": 0
+    },
+    "evidence-hashes": {
+      "command": "shasum -a 256 docs/research/development/signed-broker-reply/SHA256SUMS docs/research/development/signed-broker-reply/first.tar.gz docs/research/development/signed-broker-reply/red.log",
+      "exit": 0
+    },
+    "first-paired": {
+      "command": "timeout 60 python3 -B docs/research/development/signed-broker-reply/rehearse.py /private/tmp/agentcottage-signed-broker-review.CpE8FK/current/docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-signed-broker-review.CpE8FK/frozen/docs/research/r2/target/release/agentcottage-research /private/tmp/agentcottage-signed-broker-review.CpE8FK/projection.py /private/tmp/agentcottage-signed-broker-review.CpE8FK/first-paired",
+      "exit": 0
+    },
+    "first-paired-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-signed-broker-review.CpE8FK/first-paired /private/tmp/agentcottage-signed-broker-review.CpE8FK/reference/paired",
+      "exit": 0
+    },
+    "first-probe": {
+      "command": "timeout 60 python3 -B docs/research/development/signed-broker-reply/probe.py /private/tmp/agentcottage-signed-broker-review.CpE8FK/current/docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-signed-broker-review.CpE8FK/first-probe",
+      "exit": 0
+    },
+    "first-probe-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-signed-broker-review.CpE8FK/first-probe /private/tmp/agentcottage-signed-broker-review.CpE8FK/reference/probe",
+      "exit": 0
+    },
+    "frozen-build": {
+      "command": "timeout 60 cargo build --manifest-path docs/research/r2/Cargo.toml --release --locked --offline",
+      "exit": 0
+    },
+    "frozen-executable-pin": {
+      "command": "bash -c test\\ \\\"\\$\\(shasum\\ -a\\ 256\\ \\\"\\$1\\\"\\ \\|\\ cut\\ -d\\ \\\"\\ \\\"\\ -f\\ 1\\)\\\"\\ =\\ 9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83 _ /private/tmp/agentcottage-signed-broker-review.CpE8FK/frozen/docs/research/r2/target/release/agentcottage-research",
+      "exit": 0
+    },
+    "frozen-hashes": {
+      "command": "shasum -a 256 /private/tmp/agentcottage-signed-broker-review.CpE8FK/frozen/docs/research/r2/target/release/agentcottage-research /private/tmp/agentcottage-signed-broker-review.CpE8FK/projection.py",
+      "exit": 0
+    },
+    "frozen-manifest": {
+      "command": "shasum -a 256 -c docs/research/evidence/v21/R21-SHA256SUMS",
+      "exit": 0
+    },
+    "frozen-tag": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation -c gpg.ssh.allowedSignersFile=/private/tmp/agentcottage-signed-broker-review.CpE8FK/frozen/docs/research/evidence/v2/allowed-signers verify-tag c5bff0b55be6e37261740082b231c78c7b152300",
+      "exit": 0
+    },
+    "h3-feasibility-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "h3-feasibility-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "h3-feasibility-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml",
+      "exit": 0
+    },
+    "m2-rehearsal-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "m2-rehearsal-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "m2-rehearsal-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml",
+      "exit": 0
+    },
+    "patch": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --check d10bf5a02ea96bbe5e364634b48ee58365d003b1 11399d17072849504ce3c9c499000198b1b8e955",
+      "exit": 0
+    },
+    "projection-pin": {
+      "command": "bash -c test\\ \\\"\\$\\(shasum\\ -a\\ 256\\ \\\"\\$1\\\"\\ \\|\\ cut\\ -d\\ \\\"\\ \\\"\\ -f\\ 1\\)\\\"\\ =\\ c5a959ecf2d45f0e7468644a724823a67c9937cf70f306263dadc6e92f4e2dbe _ /private/tmp/agentcottage-signed-broker-review.CpE8FK/projection.py",
+      "exit": 0
+    },
+    "r2-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "r2-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "r2-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/r2/Cargo.toml",
+      "exit": 0
+    },
+    "reference-extract": {
+      "command": "tar -xzf docs/research/development/signed-broker-reply/first.tar.gz -C /private/tmp/agentcottage-signed-broker-review.CpE8FK/reference",
+      "exit": 0
+    },
+    "replay-hashes": {
+      "command": "shasum -a 256 /private/tmp/agentcottage-signed-broker-review.CpE8FK/first-probe/summary.json /private/tmp/agentcottage-signed-broker-review.CpE8FK/first-paired/summary.json /private/tmp/agentcottage-signed-broker-review.CpE8FK/first-paired/observed.json",
+      "exit": 0
+    },
+    "second-paired": {
+      "command": "timeout 60 python3 -B docs/research/development/signed-broker-reply/rehearse.py /private/tmp/agentcottage-signed-broker-review.CpE8FK/current/docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-signed-broker-review.CpE8FK/frozen/docs/research/r2/target/release/agentcottage-research /private/tmp/agentcottage-signed-broker-review.CpE8FK/projection.py /private/tmp/agentcottage-signed-broker-review.CpE8FK/second-paired",
+      "exit": 0
+    },
+    "second-paired-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-signed-broker-review.CpE8FK/second-paired /private/tmp/agentcottage-signed-broker-review.CpE8FK/reference/paired",
+      "exit": 0
+    },
+    "second-probe": {
+      "command": "timeout 60 python3 -B docs/research/development/signed-broker-reply/probe.py /private/tmp/agentcottage-signed-broker-review.CpE8FK/current/docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-signed-broker-review.CpE8FK/second-probe",
+      "exit": 0
+    },
+    "second-probe-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-signed-broker-review.CpE8FK/second-probe /private/tmp/agentcottage-signed-broker-review.CpE8FK/reference/probe",
+      "exit": 0
+    },
+    "source-manifest": {
+      "command": "shasum -a 256 -c docs/research/development/signed-broker-reply/SHA256SUMS",
+      "exit": 0
+    }
+  }
+}

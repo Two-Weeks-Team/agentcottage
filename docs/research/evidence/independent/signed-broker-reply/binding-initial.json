@@ -1,0 +1,32 @@
+{
+  "audit-replay": {
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "7b52907ff1466c1df0e6c0e5118758f8f5937521d3f0b8dfcd3dd3ff7963c2de"
+  },
+  "original": {
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "7b52907ff1466c1df0e6c0e5118758f8f5937521d3f0b8dfcd3dd3ff7963c2de"
+  },
+  "outer-whitespace": {
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "7b52907ff1466c1df0e6c0e5118758f8f5937521d3f0b8dfcd3dd3ff7963c2de"
+  },
+  "request-whitespace-repinned": {
+    "exit": 2,
+    "stderr": "broker reply signature failed\n",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "roster-whitespace-repinned": {
+    "exit": 2,
+    "stderr": "broker reply signature failed\n",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "signed-frame-whitespace": {
+    "exit": 2,
+    "stderr": "invalid signed broker response frame\n",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

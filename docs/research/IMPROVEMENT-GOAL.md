@@ -56,6 +56,8 @@ The [H1 case-binding review](evidence/independent/h1-case-binding/README.md) ver
 
 The [linked H1/H2 capture review](evidence/independent/linked-capture-admission/README.md) verified `b762c9d` on one shared 24-assignment public fixture. The joined report matches both separately admitted reports and refuses an arm substitution even when the two source decisions agree. Authenticated capture and the distinct four-arm crossed study remain open.
 
+The [signed broker response review](evidence/independent/signed-broker-reply/README.md) verified `11399d1` against the pinned historical R2.1 build and projection. It reproduced 58 signed fixture dispatches and confirmed that the verifier binds the raw request, roster and reply bytes. Operational nonce consumption, complete attributable transport costs, witness truth and actual role enrollment still require independent evidence.
+
 The [H3 selection-screen review](evidence/independent/h3-selection-screen/README.md) independently evaluated threshold tails across the fixed 49-size search at `8404fbf`. The two complete synthetic inputs select 12 under the nominal calculation and 13 under the adjustment. The incomplete input withholds selection. The real-study enrollment floor remains undetermined pending the pilot and coverage and power assessment.
 
 The [H3 fixed-horizon review](evidence/independent/h3-fixed-horizon/README.md) confirms that the v2 screen at `a7768d0` preserves short, overrun and missing cells. A separate pre-pinned synthetic control with all 98 cells at 12,000 draws reproduced the independent nominal and adjusted results. Actual simulation attempt provenance, model calibration and confirmatory enrollment remain open.

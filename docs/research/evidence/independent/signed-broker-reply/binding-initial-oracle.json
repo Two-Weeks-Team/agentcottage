@@ -1,0 +1,62 @@
+{
+  "audit-replay": {
+    "exit": 0,
+    "inputs": {
+      "envelope.json": "03e66a3fe00af1870e918072e5d22cf3e232484aae7ba69e84c535b64677cd38",
+      "request.json": "9c43283c38603f38a30795f12559c6aa459a26de0472c66a2ca0e1401e435618",
+      "roster.json": "43cae051a2300610574d4f466bd28bf6ed84a5aa45aa3c97352ee40a54c8476d"
+    },
+    "stderr": "",
+    "stdout_sha256": "7b52907ff1466c1df0e6c0e5118758f8f5937521d3f0b8dfcd3dd3ff7963c2de"
+  },
+  "original": {
+    "exit": 0,
+    "inputs": {
+      "envelope.json": "03e66a3fe00af1870e918072e5d22cf3e232484aae7ba69e84c535b64677cd38",
+      "request.json": "9c43283c38603f38a30795f12559c6aa459a26de0472c66a2ca0e1401e435618",
+      "roster.json": "43cae051a2300610574d4f466bd28bf6ed84a5aa45aa3c97352ee40a54c8476d"
+    },
+    "stderr": "",
+    "stdout_sha256": "7b52907ff1466c1df0e6c0e5118758f8f5937521d3f0b8dfcd3dd3ff7963c2de"
+  },
+  "outer-whitespace": {
+    "exit": 0,
+    "inputs": {
+      "envelope.json": "1a6db4e9d57a93c41ffa3535fee56d87c1270f4c819f11741be57bb07ecad7bc",
+      "request.json": "9c43283c38603f38a30795f12559c6aa459a26de0472c66a2ca0e1401e435618",
+      "roster.json": "43cae051a2300610574d4f466bd28bf6ed84a5aa45aa3c97352ee40a54c8476d"
+    },
+    "stderr": "",
+    "stdout_sha256": "7b52907ff1466c1df0e6c0e5118758f8f5937521d3f0b8dfcd3dd3ff7963c2de"
+  },
+  "request-whitespace-repinned": {
+    "exit": 2,
+    "inputs": {
+      "envelope.json": "03e66a3fe00af1870e918072e5d22cf3e232484aae7ba69e84c535b64677cd38",
+      "request.json": "ff6851544788b3b86c73e934855b2277aab5ba1fc6971b3c6e3ed30d0de93b4d",
+      "roster.json": "43cae051a2300610574d4f466bd28bf6ed84a5aa45aa3c97352ee40a54c8476d"
+    },
+    "stderr": "broker reply signature failed\n",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "roster-whitespace-repinned": {
+    "exit": 2,
+    "inputs": {
+      "envelope.json": "03e66a3fe00af1870e918072e5d22cf3e232484aae7ba69e84c535b64677cd38",
+      "request.json": "9c43283c38603f38a30795f12559c6aa459a26de0472c66a2ca0e1401e435618",
+      "roster.json": "e04b2e9016252768b49f81b97010f9230ace784f896dfa98fcfac862952ee72f"
+    },
+    "stderr": "broker reply signature failed\n",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "signed-frame-whitespace": {
+    "exit": 2,
+    "inputs": {
+      "envelope.json": "a019bfa945c909c181fbdd62ab7c64813db7dd7b6bcf87e61dac853edc947de7",
+      "request.json": "9c43283c38603f38a30795f12559c6aa459a26de0472c66a2ca0e1401e435618",
+      "roster.json": "43cae051a2300610574d4f466bd28bf6ed84a5aa45aa3c97352ee40a54c8476d"
+    },
+    "stderr": "broker reply signature failed\n",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
