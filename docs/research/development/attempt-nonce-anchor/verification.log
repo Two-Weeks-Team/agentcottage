@@ -1,0 +1,12 @@
+$ timeout 60 python3 -B -m unittest -v test_anchor
+test_common_checkpoint_cannot_select_a_fork (test_anchor.CheckpointOracle.test_common_checkpoint_cannot_select_a_fork) ... ok
+test_exact_snapshot_matches_independent_receipts_and_accepts_append (test_anchor.CheckpointOracle.test_exact_snapshot_matches_independent_receipts_and_accepts_append) ... ok
+test_known_newer_checkpoint_rejects_older_database (test_anchor.CheckpointOracle.test_known_newer_checkpoint_rejects_older_database) ... ok
+test_original_receipt_does_not_hide_changed_nonce_binding (test_anchor.CheckpointOracle.test_original_receipt_does_not_hide_changed_nonce_binding) ... ok
+test_untrusted_checkpoint_pin_is_refused (test_anchor.CheckpointOracle.test_untrusted_checkpoint_pin_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.237s
+
+OK
+exit=0

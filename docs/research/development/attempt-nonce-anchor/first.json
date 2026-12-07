@@ -1,0 +1,57 @@
+{
+  "checks": {
+    "newer_pins_original": {
+      "diagnostic": "",
+      "exit": 0,
+      "report": {
+        "current_receipts": 2,
+        "current_reservations": 2,
+        "journal_id": "synthetic-journal-a",
+        "observed_checkpoint_sha256": "dc31a226a9cda9d5b01d6c9cbe5b70bc520637aa70dbaf52eec0dadf24fef768",
+        "scope": "disposable local checkpoint comparison",
+        "witnessed_checkpoint_sha256": "dc31a226a9cda9d5b01d6c9cbe5b70bc520637aa70dbaf52eec0dadf24fef768",
+        "witnessed_receipts": 2,
+        "witnessed_reservations": 2
+      }
+    },
+    "newer_rejects_fork": {
+      "diagnostic": "checkpoint refused: witnessed reservation changed",
+      "exit": 2,
+      "report": null
+    },
+    "newer_rejects_rollback": {
+      "diagnostic": "checkpoint refused: witnessed reservation missing",
+      "exit": 2,
+      "report": null
+    },
+    "prior_pins_fork": {
+      "diagnostic": "",
+      "exit": 0,
+      "report": {
+        "current_receipts": 2,
+        "current_reservations": 2,
+        "journal_id": "synthetic-journal-a",
+        "observed_checkpoint_sha256": "77483c8c43a70753b021bf2f69393c0ebd5b7e72dd5c1d678ec39749d02c8c0f",
+        "scope": "disposable local checkpoint comparison",
+        "witnessed_checkpoint_sha256": "888fb325902eceb1f817fe66d484830dfed617dd29aaf177ed65090bfb66e068",
+        "witnessed_receipts": 1,
+        "witnessed_reservations": 1
+      }
+    },
+    "prior_pins_original": {
+      "diagnostic": "",
+      "exit": 0,
+      "report": {
+        "current_receipts": 2,
+        "current_reservations": 2,
+        "journal_id": "synthetic-journal-a",
+        "observed_checkpoint_sha256": "dc31a226a9cda9d5b01d6c9cbe5b70bc520637aa70dbaf52eec0dadf24fef768",
+        "scope": "disposable local checkpoint comparison",
+        "witnessed_checkpoint_sha256": "888fb325902eceb1f817fe66d484830dfed617dd29aaf177ed65090bfb66e068",
+        "witnessed_receipts": 1,
+        "witnessed_reservations": 1
+      }
+    }
+  },
+  "scope": "synthetic read-only checkpoint coverage"
+}
