@@ -1,0 +1,19 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running unittests src/lib.rs (docs/research/h3-feasibility/target/debug/deps/agentcottage_h3_feasibility-6c273e7f603d6c95)
+
+running 5 tests
+test tests::calibration_inputs::held_cost_bounds_enclose_t_values_even_when_both_uniform_corners_pass ... ok
+test tests::calibration_inputs::invalid_inference_ranges_cannot_produce_a_bound ... ok
+test tests::calibration_inputs::pooled_case_margin_uses_totals_when_workload_counts_differ ... ok
+test tests::calibration_inputs::rare_recovery_cost_breaks_provisional_boundary_coverage ... H3_RARE_COST	12	10000	9062	0.91017524
+H3_RARE_COST	60	10000	6144	0.62463322
+ok
+test tests::calibration_inputs::retains_missing_episodes_and_keeps_adverse_cost_and_time_bounds ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.06s
+
+     Running unittests src/main.rs (docs/research/h3-feasibility/target/debug/deps/agentcottage_h3_feasibility-332ebaceb1aa8d1e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

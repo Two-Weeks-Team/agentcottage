@@ -19,3 +19,9 @@ Use [preregistration v2.0](PREREGISTRATION-V2.md#h3--appointments-with-measured-
 The independent steward retains consent and source records in the existing authorized workspace. A versioned research manifest may record their digests and pseudonymous evidence pointers. Assignment and private evidence must stay within the approved access and spending bounds. No real case assignment, recruitment, billing or episode measurement occurred in this preflight.
 
 The [feasibility input format and tool](H3-FEASIBILITY-INPUT.md) are ready for coordinator intake and local validation. The approved roster, independently recorded evidence and real measurements remain open.
+
+The private prepared-contrast format and provisional paired-t failure
+witnesses are available for prospective analysis review. They preserve
+mixed workload denominators and missingness. Real pilot distributions are
+still required to calibrate coverage and joint power.
+[Calibration-input preparation](development/h3-contrasts/README.md)

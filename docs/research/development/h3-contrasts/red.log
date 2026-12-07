@@ -1,0 +1,41 @@
+   Compiling agentcottage-h3-feasibility v0.1.0 (<development-worktree>/docs/research/h3-feasibility)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.88s
+     Running unittests src/lib.rs (docs/research/h3-feasibility/target/debug/deps/agentcottage_h3_feasibility-6c273e7f603d6c95)
+
+running 4 tests
+test tests::calibration_inputs::held_cost_bounds_enclose_t_values_even_when_both_uniform_corners_pass ... FAILED
+test tests::calibration_inputs::invalid_inference_ranges_cannot_produce_a_bound ... ok
+test tests::calibration_inputs::pooled_case_margin_uses_totals_when_workload_counts_differ ... FAILED
+test tests::calibration_inputs::retains_missing_episodes_and_keeps_adverse_cost_and_time_bounds ... FAILED
+
+failures:
+
+---- tests::calibration_inputs::held_cost_bounds_enclose_t_values_even_when_both_uniform_corners_pass stdout ----
+
+thread 'tests::calibration_inputs::held_cost_bounds_enclose_t_values_even_when_both_uniform_corners_pass' (320690612) panicked at src/tests/calibration_inputs.rs:99:66:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::calibration_inputs::pooled_case_margin_uses_totals_when_workload_counts_differ stdout ----
+
+thread 'tests::calibration_inputs::pooled_case_margin_uses_totals_when_workload_counts_differ' (320690614) panicked at src/tests/calibration_inputs.rs:34:5:
+assertion `left == right` failed
+  left: 0
+ right: 2
+
+---- tests::calibration_inputs::retains_missing_episodes_and_keeps_adverse_cost_and_time_bounds stdout ----
+
+thread 'tests::calibration_inputs::retains_missing_episodes_and_keeps_adverse_cost_and_time_bounds' (320690615) panicked at src/tests/calibration_inputs.rs:69:5:
+assertion `left == right` failed
+  left: 0
+ right: 6
+
+
+failures:
+    tests::calibration_inputs::held_cost_bounds_enclose_t_values_even_when_both_uniform_corners_pass
+    tests::calibration_inputs::pooled_case_margin_uses_totals_when_workload_counts_differ
+    tests::calibration_inputs::retains_missing_episodes_and_keeps_adverse_cost_and_time_bounds
+
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
