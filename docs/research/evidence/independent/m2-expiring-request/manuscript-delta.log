@@ -1,0 +1,95 @@
+++ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation rev-parse 'd9a238da8c8a3dfcdc5e373917fd7d701abfdd10^'
++ test 58ddc90ec981ae02ff7a96cb6bda7eb8d9159793 = 58ddc90ec981ae02ff7a96cb6bda7eb8d9159793
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code cc68212672b6daa7d9d12aa8f1f775d2b7b62b54 d9a238da8c8a3dfcdc5e373917fd7d701abfdd10 -- docs/research/manuscript/AGENTCOTTAGE.md output/pdf/AgentCottage-Manuscript.pdf
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code 58ddc90ec981ae02ff7a96cb6bda7eb8d9159793 d9a238da8c8a3dfcdc5e373917fd7d701abfdd10 -- docs/research/PREREGISTRATION-V2.md docs/research/PREREGISTRATION-V2.1.md docs/research/R2-FIRST-RESULT.md docs/research/2026-12-07-R21-FIRST-RESULT.md docs/research/evidence/v2 docs/research/evidence/v21
++ mkdir /private/tmp/agentcottage-independent-paper-v11-delta.W0IjOf/archive /private/tmp/agentcottage-independent-paper-v11-delta.W0IjOf/pages
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation show d9a238da8c8a3dfcdc5e373917fd7d701abfdd10:docs/research/manuscript/PAPER-V1.1-SHA256SUMS
++ paths=()
++ read -r _ path
++ paths+=("$path")
++ read -r _ path
++ paths+=("$path")
++ read -r _ path
++ paths+=("$path")
++ read -r _ path
++ paths+=("$path")
++ read -r _ path
++ paths+=("$path")
++ read -r _ path
++ paths+=("$path")
++ read -r _ path
++ paths+=("$path")
++ read -r _ path
++ paths+=("$path")
++ read -r _ path
++ paths+=("$path")
++ read -r _ path
++ paths+=("$path")
++ read -r _ path
++ paths+=("$path")
++ read -r _ path
++ paths+=("$path")
++ read -r _ path
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation archive d9a238da8c8a3dfcdc5e373917fd7d701abfdd10 -- docs/research/manuscript/PAPER-V1.1-SHA256SUMS docs/research/manuscript/README.md docs/research/manuscript/AGENTCOTTAGE.md docs/research/manuscript/AGENTCOTTAGE-V1.1.md docs/research/manuscript/render.py output/pdf/AgentCottage-Manuscript.pdf output/pdf/AgentCottage-Manuscript-v1.1.pdf docs/research/development/h1-inline-relay/first.tar.gz docs/research/development/h1-inline-relay/summary.json docs/research/development/h1-inline-relay/h1-inline-relay.png docs/research/development/h3-rare-tail-witness/summary.json docs/research/evidence/m2-run-order/verification.log output/pdf/.gitattributes
++ tar -xf /private/tmp/agentcottage-independent-paper-v11-delta.W0IjOf/paper.tar -C /private/tmp/agentcottage-independent-paper-v11-delta.W0IjOf/archive
++ cd /private/tmp/agentcottage-independent-paper-v11-delta.W0IjOf/archive
++ /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -c 'import sys, markdown, reportlab, PIL; print(sys.version.split()[0], markdown.__version__, reportlab.Version, PIL.__version__)'
+3.12.4 3.10.2 4.4.7 13.0.0
++ shasum -a 256 -c docs/research/manuscript/PAPER-V1.1-SHA256SUMS
+docs/research/manuscript/README.md: OK
+docs/research/manuscript/AGENTCOTTAGE.md: OK
+docs/research/manuscript/AGENTCOTTAGE-V1.1.md: OK
+docs/research/manuscript/render.py: OK
+output/pdf/AgentCottage-Manuscript.pdf: OK
+output/pdf/AgentCottage-Manuscript-v1.1.pdf: OK
+docs/research/development/h1-inline-relay/first.tar.gz: OK
+docs/research/development/h1-inline-relay/summary.json: OK
+docs/research/development/h1-inline-relay/h1-inline-relay.png: OK
+docs/research/development/h3-rare-tail-witness/summary.json: OK
+docs/research/evidence/m2-run-order/verification.log: OK
+output/pdf/.gitattributes: OK
++ SOURCE_DATE_EPOCH=1796688000
++ /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python docs/research/manuscript/render.py /private/tmp/agentcottage-independent-paper-v11-delta.W0IjOf/v1.1.pdf --source docs/research/manuscript/AGENTCOTTAGE-V1.1.md --flow-appendix
++ cmp /private/tmp/agentcottage-independent-paper-v11-delta.W0IjOf/v1.1.pdf output/pdf/AgentCottage-Manuscript-v1.1.pdf
++ env -u SOURCE_DATE_EPOCH /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python docs/research/manuscript/render.py /private/tmp/agentcottage-independent-paper-v11-delta.W0IjOf/v1.0.pdf
++ cmp /private/tmp/agentcottage-independent-paper-v11-delta.W0IjOf/v1.0.pdf output/pdf/AgentCottage-Manuscript.pdf
++ shasum -a 256 docs/research/manuscript/PAPER-V1.1-SHA256SUMS output/pdf/AgentCottage-Manuscript-v1.1.pdf output/pdf/AgentCottage-Manuscript.pdf docs/research/development/h1-inline-relay/h1-inline-relay.png
+57997ada7a27c39c963069ef57062f1dd51660e2f39dde3a23cdfa99f96f08bb  docs/research/manuscript/PAPER-V1.1-SHA256SUMS
+ae4f914fa9b353348209526d8bbe230c82f2ca3855547c4d8332792dd51107d8  output/pdf/AgentCottage-Manuscript-v1.1.pdf
+d6830d113fe5376306694ee2c22694ab63da8be1d02e13c8db8f19a34218bab0  output/pdf/AgentCottage-Manuscript.pdf
+5c62ccb8f6861a9ec2a3f4a92f9cd379e8fe0e38b9d2cfa326b035d3e934448e  docs/research/development/h1-inline-relay/h1-inline-relay.png
++ pdfinfo output/pdf/AgentCottage-Manuscript-v1.1.pdf
+Title:           Selective Inquiry and Independent Effect Verification in AgentCottage
+Subject:         (unspecified)
+Keywords:
+Author:          AgentCottage research project
+Creator:         (unspecified)
+Producer:        ReportLab PDF Library - (opensource)
+CreationDate:    Tue Dec  8 09:00:00 2026 KST
+ModDate:         Tue Dec  8 09:00:00 2026 KST
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           10
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       243540 bytes
+Optimized:       no
+PDF version:     1.4
++ pdftotext -layout output/pdf/AgentCottage-Manuscript-v1.1.pdf /private/tmp/agentcottage-independent-paper-v11-delta.W0IjOf/manuscript.txt
++ pdftoppm -r 120 -png output/pdf/AgentCottage-Manuscript-v1.1.pdf /private/tmp/agentcottage-independent-paper-v11-delta.W0IjOf/pages/page
++ pdfimages -list output/pdf/AgentCottage-Manuscript-v1.1.pdf
+page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio
+--------------------------------------------------------------------------------------------
+   6     0 image    1392   752  rgb     3   8  image  no         8  0   214   214 92.7K 3.0%
+   6     1 smask    1392   752  gray    1   8  image  no         8  0   214   214  291B 0.0%
++ pdfimages -f 6 -l 6 -png output/pdf/AgentCottage-Manuscript-v1.1.pdf /private/tmp/agentcottage-independent-paper-v11-delta.W0IjOf/embedded
++ /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python - docs/research/development/h1-inline-relay/h1-inline-relay.png /private/tmp/agentcottage-independent-paper-v11-delta.W0IjOf/embedded-000.png /private/tmp/agentcottage-independent-paper-v11-delta.W0IjOf/embedded-001.png
+embedded image matches every RGBA pixel at 1392x752
+
+replay exit 0

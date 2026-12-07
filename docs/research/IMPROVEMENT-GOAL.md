@@ -152,6 +152,8 @@ The reviewed working supplement v0.6 is pinned at `2c2d8e771cf701e3cb58d92cf09bf
 
 The author’s manuscript v1.1 at `58ddc90ec981ae02ff7a96cb6bda7eb8d9159793` received a separate [project-internal exact-head review](evidence/independent/manuscript-v11/README.md). Both PDF versions rebuilt byte-identically. Figure 1 matched its pinned synthetic replay image pixel for pixel. The review records a caption clarification and the distinction between one independently attributed wrong-day write and the 48 assigned H2 development rows. The manuscript retains the sealed H1 gate failures, historical H2 fixture support, conditional loss-tolerant H1 development result and open primary H1/H2, live M2, real H3 and external review gates.
 
+The [M2 deadline review](evidence/independent/m2-expiring-request/README.md) verified `eb3b7b0` with 21 unchanged-archive tests and three separate local controls. An executor request that expires while waiting for the origin writer lock leaves the reservation untouched. A start committed before expiry and first delivered after expiry leaves the run held with zero effects and the same recoverable receipt. The signed stale-epoch refusal binds the preparation, with exact-request attribution still requiring authenticated request-to-response evidence. The real route disposition, paired target effect, observer read-back and successor receipt remain open. A separate [v1.1 wording review](evidence/independent/m2-expiring-request/MANUSCRIPT-DELTA.md) verified the author correction `d9a238d` and its rebuilt PDF at the original evidence cutoff.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |
