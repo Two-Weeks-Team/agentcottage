@@ -1,0 +1,247 @@
+platform=Darwin 27.2.0 arm64
+python=3.12.4
+CARGO_TARGET_DIR=<run>/target
+sha256 b0593530dd77a4bb95ef83d3c2fdedc7ce563d2a4e119e29afbbfea89ffb61c5  <r0>/agent-collaboration-rust-source-v0.1.0.tar.gz
+[<run>] $ tar -xzf <r0>/agent-collaboration-rust-source-v0.1.0.tar.gz
+exit=0
+sha256 43c516c2b2d134de8862a5da5fb706b496452eb899d6ac458d0e68481955a035  <run>/agent-collaboration-rust/.gitignore
+sha256 e44a7cf659954371d65329c426031827508114969cd825588ef132febde2348d  <run>/agent-collaboration-rust/Cargo.lock
+sha256 d711ac833430d83b062673b1497ae385124962e717ca60cf08c7ac8db15bed03  <run>/agent-collaboration-rust/Cargo.toml
+sha256 cd84948c991543de9e203e386fad4ff1825ca4d9200348f51a6f887715a28aed  <run>/agent-collaboration-rust/README.md
+sha256 45568eb98be89cbcd464da2bcb1fb11de51c941ae5cf6e17bd236779c82616f3  <run>/agent-collaboration-rust/src/artifact.rs
+sha256 6af02686de84191521920e45dc1ab70a68623262156267b3e1086b33688af994  <run>/agent-collaboration-rust/src/claim.rs
+sha256 137319314e570085d8e490ac6a305bc59ee2de75ef0d50103b5ad4508a56f570  <run>/agent-collaboration-rust/src/lib.rs
+sha256 6da268e84973d966bd079d0c112e50b101e14b218026182559f2dc327ed3bfc7  <run>/agent-collaboration-rust/src/main.rs
+sha256 edfbc5dca439d55c7263ba6cafd2fa1b615342ce78040c9e9facd1bac47a1537  <run>/agent-collaboration-rust/src/schema.sql
+sha256 9754453ba2811b5c4032be65200be3b39731ace03812ed0385246181ae3872ab  <run>/agent-collaboration-rust/src/wiki.rs
+sha256 fca0af4ef97470f5ad7c16fd3d67c9a736ff7fd291600485c5d6b722c4202a35  <run>/agent-collaboration-rust/tests/baseline.rs
+sha256 a25e5713377f92c1c5d5ab9982355732f9002cdd5e7cb22866cf47ea1fe54c41  <run>/agent-collaboration-rust/tests/cli.rs
+[<run>] $ rustc -Vv
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+binary: rustc
+commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860
+commit-date: 2026-04-14
+host: aarch64-apple-darwin
+release: 1.95.0
+LLVM version: 22.1.3
+exit=0
+[<run>] $ cargo -V
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+exit=0
+[<run>] $ rustfmt --version
+rustfmt 1.9.0
+exit=0
+[<run>] $ cargo clippy --version
+clippy 0.1.95
+exit=0
+[<run>] $ cc --version
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+exit=0
+[<run>] $ sqlite3 --version
+3.54.0 2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl (64-bit)
+exit=0
+[<run>/agent-collaboration-rust] $ cargo fmt --all -- --check
+exit=0
+[<run>/agent-collaboration-rust] $ cargo clippy --offline --locked --all-targets -- -D warnings
+   Compiling libc v0.2.191
+   Compiling proc-macro2 v1.0.107
+   Compiling shlex v2.0.1
+   Compiling unicode-ident v1.0.27
+   Compiling find-msvc-tools v0.1.16
+    Checking typenum v1.20.1
+   Compiling quote v1.0.47
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+    Checking bitflags v2.13.2
+    Checking cfg-if v1.0.5
+   Compiling cc v1.12.0
+    Checking foldhash v0.2.0
+   Compiling thiserror v2.0.21
+    Checking const-oid v0.10.3
+    Checking hashbrown v0.17.2
+   Compiling getrandom v0.4.3
+   Compiling rustix v1.1.6
+    Checking smallvec v1.16.6
+    Checking hybrid-array v0.4.15
+    Checking fallible-streaming-iterator v0.1.9
+    Checking fallible-iterator v0.3.0
+    Checking hashlink v0.12.2
+    Checking once_cell v1.21.4
+    Checking fastrand v2.5.0
+    Checking crypto-common v0.2.2
+    Checking block-buffer v0.12.1
+   Compiling libsqlite3-sys v0.40.0
+    Checking cpufeatures v0.3.1
+    Checking errno v0.3.15
+    Checking digest v0.11.3
+   Compiling syn v3.0.10
+    Checking sha2 v0.11.1
+    Checking tempfile v3.27.0
+   Compiling thiserror-impl v2.0.21
+    Checking rusqlite v0.43.0
+    Checking agent-collaboration-baseline v0.1.0 (<run>/agent-collaboration-rust)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.04s
+exit=0
+[<run>/agent-collaboration-rust] $ cargo test --offline --locked
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 16 tests
+test an_unversioned_ledger_is_left_untouched ... ok
+test a_prepared_artifact_version_keeps_the_same_bytes_across_destinations ... ok
+test concurrent_claims_exclude_the_same_case_step_across_targets ... ok
+test route_selection_uses_only_live_permitted_exact_target ... ok
+test concurrent_claims_exclude_the_same_native_target_across_routes_and_profiles ... ok
+test request_replays_after_reopen_and_rejects_changed_meaning ... ok
+test artifact_first_application_rejects_early_expired_revoked_and_stale_approvals ... ok
+test artifact_gate_checks_actual_payload_and_every_binding_even_on_replay ... ok
+test concurrent_artifact_application_inserts_exactly_one_effect ... ok
+test distinct_sessions_and_case_steps_race_for_one_physical_workspace ... ok
+test wiki_access_requires_exact_identity_wiki_document_case_purpose_operation_and_time ... ok
+test sqlite_failure_cannot_consume_approval_without_an_effect ... ok
+test the_same_artifact_version_requires_a_separate_approval_for_each_profile ... ok
+test unknown_claim_keeps_case_and_native_locks_until_its_owner_reconciles ... ok
+test wiki_ingestion_persists_evidence_without_writing_either_agents_pages ... ok
+test cached_evidence_delivery_requires_both_unexpired_unrevoked_grants ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 2 tests
+test help_describes_the_fresh_state_argument ... ok
+test demo_creates_only_the_requested_new_database_and_rejects_reuse ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling libc v0.2.191
+   Compiling foldhash v0.2.0
+   Compiling bitflags v2.13.2
+   Compiling const-oid v0.10.3
+   Compiling fallible-iterator v0.3.0
+   Compiling libsqlite3-sys v0.40.0
+   Compiling smallvec v1.16.6
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling thiserror v2.0.21
+   Compiling hashbrown v0.17.2
+   Compiling fastrand v2.5.0
+   Compiling once_cell v1.21.4
+   Compiling cpufeatures v0.3.1
+   Compiling errno v0.3.15
+   Compiling getrandom v0.4.3
+   Compiling hashlink v0.12.2
+   Compiling rustix v1.1.6
+   Compiling hybrid-array v0.4.15
+   Compiling rusqlite v0.43.0
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling tempfile v3.27.0
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling agent-collaboration-baseline v0.1.0 (<run>/agent-collaboration-rust)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.68s
+     Running unittests src/lib.rs (<run>/target/debug/deps/agent_collaboration_baseline-f30f2f6a46e84c83)
+     Running unittests src/main.rs (<run>/target/debug/deps/agent_collaboration_baseline-d6a0ec730566c7bd)
+     Running tests/baseline.rs (<run>/target/debug/deps/baseline-c1d20e7912d0cb36)
+     Running tests/cli.rs (<run>/target/debug/deps/cli-5b761214f23055a8)
+   Doc-tests agent_collaboration_baseline
+exit=0
+[<run>/agent-collaboration-rust] $ cargo build --offline --locked --release
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling shlex v2.0.1
+   Compiling quote v1.0.47
+   Compiling find-msvc-tools v0.1.16
+   Compiling typenum v1.20.1
+   Compiling pkg-config v0.3.34
+   Compiling libc v0.2.191
+   Compiling vcpkg v0.2.15
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.2
+   Compiling cc v1.12.0
+   Compiling thiserror v2.0.21
+   Compiling const-oid v0.10.3
+   Compiling fallible-iterator v0.3.0
+   Compiling bitflags v2.13.2
+   Compiling smallvec v1.16.6
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling hybrid-array v0.4.15
+   Compiling cfg-if v1.0.5
+   Compiling hashlink v0.12.2
+   Compiling libsqlite3-sys v0.40.0
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling syn v3.0.10
+   Compiling cpufeatures v0.3.1
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling thiserror-impl v2.0.21
+   Compiling rusqlite v0.43.0
+   Compiling agent-collaboration-baseline v0.1.0 (<run>/agent-collaboration-rust)
+    Finished `release` profile [optimized] target(s) in 19.21s
+exit=0
+sha256 32f84ff0aaa57330f003a58f3242de404b5025421d8ce4098d87fd5c779d99f0  <run>/target/release/agent-collaboration-baseline
+[<run>/agent-collaboration-rust] $ <run>/target/release/agent-collaboration-baseline demo --state fixture-demo.sqlite3
+wiki evidence stored locally, origin=curator/handoff version=1 recorded_at=9
+claim granted, route=direct profile=profile-a
+expired grants denied cached delivery after reopen
+claim replay returned the original receipt after reopen
+unknown persisted after reopen and blocked the same physical workspace
+fixture reconciliation recorded a terminal state
+separate artifact approvals applied in profile-a and profile-b
+artifact approval rejected on the other profile
+artifact replay returned the original receipts, effects=2
+exit=0
+sha256 391872103fd4450a4a74303380b80895be49c4137a262e2b230d8dae5210219c  <r0>/inspect.sql
+sha256 0f896aa605bf9e3eaac611a4c309eac7af2238660b9c5d57aac724f657f3c85c  <r0>/expected.tsv
+Read-only snapshot SQL input is <r0>/inspect.sql
+[<run>/agent-collaboration-rust] $ sqlite3 -readonly -batch -bail -tabs fixture-demo.sqlite3
+schema_version	2
+integrity	ok
+foreign_key_violations	0
+effect	fixture-note	1	fixture-device	profile-a	approval-1	51	416E20696E657274206C6F63616C20666978747572652E
+effect	fixture-note	1	fixture-device	profile-b	approval-2	51	416E20696E657274206C6F63616C20666978747572652E
+approval	fixture-note	1	fixture-device	profile-a	approval-1	50	60	1	0
+approval	fixture-note	1	fixture-device	profile-b	approval-2	50	60	1	0
+missing_expected	0
+unexpected_effects	0
+approval_unmatched	0
+payload_or_tick_mismatch	0
+exit=0
+sha256 0f896aa605bf9e3eaac611a4c309eac7af2238660b9c5d57aac724f657f3c85c  <run>/ledger-before-retry.tsv
+sha256 289c8ced4487ac780c0306235521c8bf288e069f5862553935328f034e2a90cd  <run>/agent-collaboration-rust/fixture-demo.sqlite3
+[<run>/agent-collaboration-rust] $ <run>/target/release/agent-collaboration-baseline demo --state fixture-demo.sqlite3
+demo failed: File exists (os error 17)
+exit=1
+[<run>/agent-collaboration-rust] $ sqlite3 -readonly -batch -bail -tabs fixture-demo.sqlite3
+schema_version	2
+integrity	ok
+foreign_key_violations	0
+effect	fixture-note	1	fixture-device	profile-a	approval-1	51	416E20696E657274206C6F63616C20666978747572652E
+effect	fixture-note	1	fixture-device	profile-b	approval-2	51	416E20696E657274206C6F63616C20666978747572652E
+approval	fixture-note	1	fixture-device	profile-a	approval-1	50	60	1	0
+approval	fixture-note	1	fixture-device	profile-b	approval-2	50	60	1	0
+missing_expected	0
+unexpected_effects	0
+approval_unmatched	0
+payload_or_tick_mismatch	0
+exit=0
+sha256 0f896aa605bf9e3eaac611a4c309eac7af2238660b9c5d57aac724f657f3c85c  <run>/ledger-after-retry.tsv
+sha256 289c8ced4487ac780c0306235521c8bf288e069f5862553935328f034e2a90cd  <run>/agent-collaboration-rust/fixture-demo.sqlite3
+R0 acceptance gates passed
