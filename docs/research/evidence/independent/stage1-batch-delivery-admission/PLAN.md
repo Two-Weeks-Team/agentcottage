@@ -1,0 +1,9 @@
+# Independent review of bounded batch-delivery admission
+
+Review implementation `a9a9d4c27cd41263aeb21d1fa754a30fe4f9e9b0` against `2001e868877f9f6b8f4b4ea41c6a7dbc07a40e8b`, with evidence `f343efef964ab83e4d30431f1b96bf865e0e55fa`. Use clean exact archives and disclosed inputs only. Verify the full published admission replay, nine re-pinned refusals and prior role-1 delivery replay. This review does not read the sibling's pending composition changes.
+
+Independently join every admitted process record and preparation input to the corresponding profile in the original disclosed delivery archive. Expect 24 inquiry processes per admitted profile and literal startup equality across arms for each case. Keep the 17/26 partial-preload pass and 21/26 route-only failure distinct from command-level admission. Retain the two verified startup proofs, both arms' 12/12 source results, and zero paired source losses or inquiry-grant errors.
+
+Check whether the partial-preload and route-only plans share identical preparation request bytes and identical transport-attempt files. If equal, use the unchanged route-only transport path and actual pin under the partial-preload plan without changing any bytes. Expect the original partial score and stdout to be indistinguishable. This tests the informational limit of the captured links, and does not imitate a live provider or create new cases. Separately re-pin mismatching request-digest, undelivered and two-unit controls while holding the partial capture fixed. Each should refuse with exit 2 and empty scoring stdout. Their outcome qualifies the bounded interface, preserving the requirement that real independently authenticated attempt IDs and complete costs be verified before a fresh study.
+
+Preserve exact commands, exits, independent reads and raw probe receipts. Review and replay use only the existing local synthetic proof records and neither touch sealed originals nor route anything to remote devices or people.
