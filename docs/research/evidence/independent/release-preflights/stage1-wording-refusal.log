@@ -1,0 +1,17 @@
++ set -eu
+++ git rev-parse --show-toplevel
++ repo=/private/tmp/agentcottage-stage1-release-wording.98ullW
++ cd /private/tmp/agentcottage-stage1-release-wording.98ullW
++ stage=docs/research/development/stage1-binary-preflight
++ shasum -a 256 -c docs/research/development/stage1-binary-preflight/SHA256SUMS
+docs/research/development/stage1-binary-preflight/README.md: OK
+docs/research/development/stage1-binary-preflight/verification.log: OK
+docs/research/development/stage1-binary-preflight/BINARIES.sha256: OK
+docs/research/development/stage1-binary-preflight/reproduce.sh: OK
+docs/research/GOAL.md: FAILED
+docs/research/2026-12-08-METHODS-ANCHOR-REGISTRATION.md: OK
+docs/research/r2/Cargo.toml: OK
+docs/research/r2/Cargo.lock: OK
+shasum: WARNING: 1 computed checksum did NOT match
+
+wrong-goal exit 1
