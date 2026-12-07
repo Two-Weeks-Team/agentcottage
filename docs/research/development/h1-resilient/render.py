@@ -28,11 +28,11 @@ colors = ["#24695f" if passed == "true" else "#a14437" for _, passed in points]
 fig, axis = plt.subplots(figsize=(8.4, 4.5), dpi=140)
 fig.patch.set_facecolor("#fbfaf6")
 axis.set_facecolor("#fbfaf6")
-axis.bar(range(5), costs, color=colors, width=0.59)
+axis.bar(range(5), costs, color=colors, width=0.74)
 axis.axhline(26, linestyle="--", color="#586c7b", linewidth=1.3, label="Broadcast benchmark: 26")
 axis.axhline(18, linestyle=":", color="#1d2d40", linewidth=1.6, label="30% gate: at most 18")
 for index, cost in enumerate(costs):
-    axis.text(index, cost - 1.4, f"{cost}\n{100 * (26 - cost) / 26:.1f}% saved",
+    axis.text(index, cost - 2.4, f"{cost}\n{100 * (26 - cost) / 26:.1f}% saved",
               ha="center", va="top", color="white", weight="bold", fontsize=9)
 axis.set_ylim(0, 32)
 axis.set_xticks(range(5))

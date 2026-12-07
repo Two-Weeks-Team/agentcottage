@@ -6,6 +6,32 @@ The native Codex Goal was activated in the dedicated Orca `hypothesis-validation
 
 `git fetch origin main` exited 0. Both the clean follow-on branch `ComBba/hypothesis-validation` and fetched `origin/main` pointed to kickoff PR #1 merge `1460755873575c1ef73734065f27cad6402078ad`. The kickoff branch, [protocol](PROTOCOL.md), original cases and oracle, [results](RESULTS.md), and [evidence checksums](evidence/SHA256SUMS) are preserved. R0’s locked Rust fixture may support the same fixture claim at the same digest. R1’s policies and revealed outcomes are development evidence.
 
+## Active follow-on milestone
+
+The original native Goal was resumed through its Orca Goal control. A native
+`get_goal` read returned `active` for thread
+`01a24fbf-70f7-7f42-a670-d7828dada6d4`. Preserve the original objective
+and historical acceptance record above as provenance. The current execution
+priority is to keep all source decisions correct and cut charged contacts by
+at least 30 percent when some proof replies are missing. Retain the original
+route mix and schedule-only broadcast comparator. Charge candidate-attributable
+acquisition, refresh and forwarding requests and keep fallback failures in
+the report. [Development protocol and exact-head evidence](development/h1-resilient/README.md)
+
+The new candidate met the dispatch threshold with as many as two missing first
+proof replies and a valid proof on the corresponding second ordinary route.
+All 48 crossed masks were 12/12 source-exact. Two first-proof misses used
+18/26 contacts with no additional acquisition, refresh or forwarding requests.
+Three or four misses exceeded the budget. A complete absence of acceptable
+proof required all 26 contacts. The new milestone is development evidence.
+An independent review, externally anchored protocol and untouched sealed
+H1/H2 follow-on still gate a fresh comparative finding.
+
+Keep source decisions, effect attribution and grants separate for H2. Carry
+forward the independently observed native effect and successor gates, and H3's
+original time, quality, fully loaded cost and safety criteria. The live
+prerequisites apply to those experiments while development and review continue.
+
 ## Execution order
 
 1. Commit and remotely anchor [preregistration v2.0](PREREGISTRATION-V2.md) before holdout access, the native effect, or H3 assignment. Record the remote ref, tag object, push and server receipt timestamps, and exact files hashed. Record changes prospectively as numbered amendments with the evidence still withheld.

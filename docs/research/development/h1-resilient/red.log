@@ -1,0 +1,51 @@
+   Compiling agentcottage-research v0.2.1 (<development-worktree>/docs/research/r2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.54s
+     Running unittests src/main.rs (docs/research/r2/target/debug/deps/agentcottage_research-6043b3c3fa932b1f)
+
+running 7 tests
+test tests::resilient_inquiry::a_quorum_cannot_override_a_current_contradiction_and_advisory_evidence ... ok
+test tests::resilient_inquiry::all_prespecified_relay_erasure_masks_preserve_exact_sources_and_charge_fallback ... 
+thread 'tests::resilient_inquiry::all_prespecified_relay_erasure_masks_preserve_exact_sources_and_charge_fallback' (320616688) panicked at src/tests/resilient_inquiry.rs:79:9:
+assertion `left == right` failed
+  left: 1
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test tests::resilient_inquiry::attributable_upstream_requests_use_the_same_budget_headroom ... 
+thread 'tests::resilient_inquiry::attributable_upstream_requests_use_the_same_budget_headroom' (320616689) panicked at src/tests/resilient_inquiry.rs:79:9:
+assertion `left == right` failed
+  left: 1
+ right: 0
+FAILED
+test tests::resilient_inquiry::counts_distinct_witnesses_across_relays_and_requires_matching_bindings ... 
+thread 'tests::resilient_inquiry::counts_distinct_witnesses_across_relays_and_requires_matching_bindings' (320616690) panicked at src/tests/resilient_inquiry.rs:124:5:
+assertion `left == right` failed
+  left: ["resilient-route-0", "resilient-route-1", "resilient-route-2", "resilient-route-3"]
+ right: ["resilient-route-0", "resilient-route-1"]
+FAILED
+test tests::resilient_inquiry::grant_and_independent_effect_confirmation_remain_separate ... 
+thread 'tests::resilient_inquiry::grant_and_independent_effect_confirmation_remain_separate' (320616691) panicked at src/tests/resilient_inquiry.rs:200:5:
+assertion `left == right` failed
+  left: Select(81)
+ right: Select(80)
+FAILED
+test tests::resilient_inquiry::no_authenticated_coverage_needs_all_twenty_six_schedule_contacts ... 
+thread 'tests::resilient_inquiry::no_authenticated_coverage_needs_all_twenty_six_schedule_contacts' (320616692) panicked at src/tests/resilient_inquiry.rs:79:9:
+assertion `left == right` failed
+  left: 1
+ right: 0
+FAILED
+test tests::resilient_inquiry::one_dishonest_witness_cannot_hide_a_late_governing_or_conflicting_receipt ... ok
+
+failures:
+
+failures:
+    tests::resilient_inquiry::all_prespecified_relay_erasure_masks_preserve_exact_sources_and_charge_fallback
+    tests::resilient_inquiry::attributable_upstream_requests_use_the_same_budget_headroom
+    tests::resilient_inquiry::counts_distinct_witnesses_across_relays_and_requires_matching_bindings
+    tests::resilient_inquiry::grant_and_independent_effect_confirmation_remain_separate
+    tests::resilient_inquiry::no_authenticated_coverage_needs_all_twenty_six_schedule_contacts
+
+test result: FAILED. 2 passed; 5 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin agentcottage-research`

@@ -1,0 +1,30 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running unittests src/main.rs (docs/research/r2/target/debug/deps/agentcottage_research-6043b3c3fa932b1f)
+
+running 7 tests
+test tests::resilient_inquiry::a_quorum_cannot_override_a_current_contradiction_and_advisory_evidence ... ok
+test tests::resilient_inquiry::all_prespecified_relay_erasure_masks_preserve_exact_sources_and_charge_fallback ... H1_MASK	0000	16	26	true
+H1_MASK	0001	17	26	true
+H1_MASK	0010	17	26	true
+H1_MASK	0011	18	26	true
+H1_MASK	0100	17	26	true
+H1_MASK	0101	18	26	true
+H1_MASK	0110	18	26	true
+H1_MASK	0111	19	26	false
+H1_MASK	1000	17	26	true
+H1_MASK	1001	18	26	true
+H1_MASK	1010	18	26	true
+H1_MASK	1011	19	26	false
+H1_MASK	1100	18	26	true
+H1_MASK	1101	19	26	false
+H1_MASK	1110	19	26	false
+H1_MASK	1111	20	26	false
+ok
+test tests::resilient_inquiry::attributable_upstream_requests_use_the_same_budget_headroom ... ok
+test tests::resilient_inquiry::counts_distinct_witnesses_across_relays_and_requires_matching_bindings ... ok
+test tests::resilient_inquiry::grant_and_independent_effect_confirmation_remain_separate ... ok
+test tests::resilient_inquiry::no_authenticated_coverage_needs_all_twenty_six_schedule_contacts ... ok
+test tests::resilient_inquiry::one_dishonest_witness_cannot_hide_a_late_governing_or_conflicting_receipt ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.01s
+
