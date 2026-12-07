@@ -4,6 +4,7 @@ mod ledger_accounting;
 mod resilient_inquiry;
 mod signed_coverage;
 mod synthetic_bounds;
+mod witness_preparation;
 
 fn case(id: &str, stratum: Stratum) -> Case {
     Case {

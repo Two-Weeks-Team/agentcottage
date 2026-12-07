@@ -4,6 +4,7 @@ mod resilient;
 mod run;
 mod score;
 mod signed;
+mod witness;
 
 use model::{Case, CaseRun, Label, Manifest, SCHEMA};
 use serde::{Serialize, de::DeserializeOwned};
