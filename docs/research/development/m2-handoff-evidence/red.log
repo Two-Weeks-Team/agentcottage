@@ -1,0 +1,13 @@
+$ timeout 55 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml wire_origin_settles_only_the_independent_readback_of_its_own_start
+error[E0425]: cannot find function `recover_handoff` in module `wire`
+   --> src/tests.rs:298:19
+    |
+298 |       assert!(wire::recover_handoff(&f.origin(), &anchor, &readback).is_err());
+    |                     ^^^^^^^^^^^^^^^
+--
+error[E0425]: cannot find function `recover_handoff` in module `wire`
+   --> src/tests.rs:301:26
+    |
+301 |       let recorded = wire::recover_handoff(&f.origin(), &anchor, &readback).unwrap();
+    |                            ^^^^^^^^^^^^^^^
+exit=101

@@ -18,9 +18,10 @@ Each command below uses the prefix `m2-wire OPERATION BUNDLE_DIR PINNED_SIGNERS_
 | Executor on Mac mini | `apply RECEIVER_DB START.json` | Rechecks the Git root, HEAD, target and deadline before the atomic append. The executor's `applied` or `replay` result reports the receiver's state. |
 | Independent observer on Mac mini | `observe-after START.json OBSERVER_KEY` | Reads the scoped target's final digest and emits the signed `OBSERVED.json` bound to that start. |
 | Owner at origin | `settle ORIGIN_DB START.json OBSERVED.json` | Requires the exact issued start and the observer's attributed read-back. Stores the read-back digest and marks the run settled atomically. |
-| Owner at origin | `handoff ORIGIN_DB OBSERVED.json APPROVED_EXCERPT OWNER_KEY` | Requires settled read-back. Sends `HANDOFF.json` to the named successor with the exact approved excerpt and its signed receipt. |
+| Owner at origin | `handoff ORIGIN_DB OBSERVED.json APPROVED_EXCERPT OWNER_KEY` | Requires settled read-back, the current origin grant epoch and an active lease. Sends `HANDOFF.json` to the named successor with the exact approved excerpt and its signed receipt. |
 | Authorized successor | `accept-handoff HANDOFF.json SUCCESSOR_KEY` | Checks the owner signature and reads the exact excerpt bytes. Returns `ACCEPTED.json` signed by the pinned successor. |
-| Owner at origin | `record-handoff ORIGIN_DB HANDOFF.json ACCEPTED.json` | Verifies that the received receipt refers to the sent handoff and the settled observation, records the pair and returns the verified status to the originating conversation. |
+| Owner at origin | `record-handoff ORIGIN_DB HANDOFF.json ACCEPTED.json` | Verifies that the received receipt refers to the sent handoff and the settled observation. Commits the signed pair and its digests together. |
+| Owner at origin | `recover-handoff ORIGIN_DB OBSERVED.json` | Returns the previously committed receipt pair after verifying its exact settled observation, digests and signature chain. The original excerpt is outside this history record. |
 
 ## Failure probes
 
