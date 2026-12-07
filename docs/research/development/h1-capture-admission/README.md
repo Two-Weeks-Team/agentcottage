@@ -14,6 +14,10 @@ cell bytes and its arm and root. The existing ledger computes the
 cost comparison only after this reconciliation. It retains every
 captured acquisition and refresh attempt, including a failure.
 
+The [terminal case binding correction](CASE-BINDING.md) also checks
+the terminal case ID against the assigned root. A rehashed terminal
+from another case is refused even when the session has no dispatch.
+
 | Retained public profile | Charged candidate / broadcast | Budget |
 | --- | --- | --- |
 | Two first losses outside the preloaded root, one acquisition timeout | 18 / 26 | Pass |
