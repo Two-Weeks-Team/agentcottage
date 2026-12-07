@@ -42,6 +42,7 @@ def adapt(inputs, public, condition):
         if label["root"] == ROOT:
             label["target"] = public["target"]
     inputs["roster"]["oracle_sha256"] = pin(inputs["oracle"])
+    inputs["scope"]["cost_roster_sha256"] = pin(inputs["roster"])
     assignments = {row["run"]: row for row in cost["assignments"]}
     directory_pin = pin(public)
     for row in assignments.values():
