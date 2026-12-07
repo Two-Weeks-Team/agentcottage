@@ -12,6 +12,7 @@ use std::{
 };
 
 pub const ROLES: [&str; 4] = ["owner", "executor", "observer", "successor"];
+pub const BASELINE_HEAD: &str = "1460755873575c1ef73734065f27cad6402078ad";
 const NAMESPACE: &str = "agentcottage-m2-anchor-v1";
 const MAX_INPUT_BYTES: u64 = 16_384;
 
@@ -22,6 +23,8 @@ pub struct VerifiedAnchor {
     pub(crate) intent: Intent,
     pub(crate) manifest_digest: [u8; 32],
     pub(crate) signers_digest: [u8; 32],
+    pub(crate) signers: Vec<u8>,
+    pub(crate) handoff_digest: [u8; 32],
     pub(crate) valid_from: u64,
     pub(crate) expires_at: u64,
 }
@@ -86,7 +89,7 @@ fn valid_digest(value: &str) -> bool {
             .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
 }
 
-fn validate_anchor(anchor: &Anchor, now: u64) -> Result<()> {
+fn validate_anchor(anchor: &Anchor, now: Option<u64>) -> Result<()> {
     if anchor.schema != NAMESPACE
         || anchor.case_id != "agentcottage-native-m2-v1"
         || anchor.environment != "MacMiniHome"
@@ -94,7 +97,7 @@ fn validate_anchor(anchor: &Anchor, now: u64) -> Result<()> {
         || anchor.worktree_id != "identity:wt2:local:b4adfc4f-bf78-4580-9011-354d55b2b8e0"
         || anchor.canonical_worktree
             != "/Users/centisgood/orca/workspaces/agentcottage-native-pilot/native-validation-pilot"
-        || anchor.baseline_head != "1460755873575c1ef73734065f27cad6402078ad"
+        || anchor.baseline_head != BASELINE_HEAD
         || anchor.relative_path != "README.md"
         || anchor.before_sha256
             != "5d960fe610b32ecfccd03304b97b6b7c178c3d7abb7db968a1d321d77f82f824"
@@ -104,8 +107,8 @@ fn validate_anchor(anchor: &Anchor, now: u64) -> Result<()> {
         return Err("anchor differs from the registered M2 route, target or operation".into());
     }
     if anchor.grant_epoch == 0
-        || anchor.valid_from > now
-        || anchor.expires_at <= now
+        || anchor.valid_from >= anchor.expires_at
+        || now.is_some_and(|now| !(anchor.valid_from..anchor.expires_at).contains(&now))
         || anchor.expires_at.saturating_sub(anchor.valid_from) > 3_600
     {
         return Err("anchor grant epoch or one-hour lease is invalid".into());
@@ -126,7 +129,7 @@ fn validate_anchor(anchor: &Anchor, now: u64) -> Result<()> {
     Ok(())
 }
 
-fn read_input(path: &Path) -> Result<Vec<u8>> {
+pub(crate) fn read_input(path: &Path) -> Result<Vec<u8>> {
     let opened = OpenOptions::new()
         .read(true)
         .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
@@ -184,10 +187,39 @@ pub fn verify(
     pin: &str,
     signatures: &Path,
 ) -> Result<VerifiedAnchor> {
+    verify_bundle(anchor_path, signers_path, pin, signatures, true)
+}
+
+/// Verify past approval for replay and reconciliation. Fresh effects still
+/// require the active lease at the authority and receiver.
+pub fn verify_historical(
+    anchor_path: &Path,
+    signers_path: &Path,
+    pin: &str,
+    signatures: &Path,
+) -> Result<VerifiedAnchor> {
+    verify_bundle(anchor_path, signers_path, pin, signatures, false)
+}
+
+fn verify_bundle(
+    anchor_path: &Path,
+    signers_path: &Path,
+    pin: &str,
+    signatures: &Path,
+    require_current: bool,
+) -> Result<VerifiedAnchor> {
     let bytes = read_input(anchor_path)?;
     let anchor = serde_json::from_slice::<Anchor>(&bytes)?;
-    let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs();
-    validate_anchor(&anchor, now)?;
+    let current_time = || -> Result<Option<u64>> {
+        if require_current {
+            Ok(Some(
+                SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs(),
+            ))
+        } else {
+            Ok(None)
+        }
+    };
+    validate_anchor(&anchor, current_time()?)?;
     let signers = read_input(signers_path)?;
     validate_signers(&signers, pin)?;
     let snapshot = tempfile::tempdir()?;
@@ -197,29 +229,11 @@ pub fn verify(
         let filename = format!("{role}.sig");
         let signature = snapshot.path().join(&filename);
         fs::write(&signature, read_input(&signatures.join(filename))?)?;
-        let mut child = Command::new("/usr/bin/ssh-keygen")
-            .args(["-Y", "verify", "-n", NAMESPACE, "-I", role, "-f"])
-            .arg(&pinned_signers)
-            .arg("-s")
-            .arg(&signature)
-            .stdin(Stdio::piped())
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .spawn()?;
-        let write = child
-            .stdin
-            .take()
-            .expect("ssh-keygen stdin is piped")
-            .write_all(&bytes);
-        let status = child.wait()?;
-        if write.is_err() || !status.success() {
+        if !signature_valid(NAMESPACE, role, &pinned_signers, &signature, &bytes)? {
             return Err(format!("anchor signature verification failed for {role}").into());
         }
     }
-    validate_anchor(
-        &anchor,
-        SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs(),
-    )?;
+    validate_anchor(&anchor, current_time()?)?;
     Ok(VerifiedAnchor {
         intent: Intent {
             id: anchor.case_id,
@@ -232,9 +246,36 @@ pub fn verify(
         },
         manifest_digest: digest(&bytes),
         signers_digest: digest(&signers),
+        signers,
+        handoff_digest: parse_digest(&anchor.handoff_excerpt_sha256)?,
         valid_from: anchor.valid_from,
         expires_at: anchor.expires_at,
     })
+}
+
+pub(crate) fn signature_valid(
+    namespace: &str,
+    role: &str,
+    signers: &Path,
+    signature: &Path,
+    bytes: &[u8],
+) -> Result<bool> {
+    let mut child = Command::new("/usr/bin/ssh-keygen")
+        .args(["-Y", "verify", "-n", namespace, "-I", role, "-f"])
+        .arg(signers)
+        .arg("-s")
+        .arg(signature)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn()?;
+    let write = child
+        .stdin
+        .take()
+        .expect("ssh-keygen stdin is piped")
+        .write_all(bytes);
+    let status = child.wait()?;
+    Ok(write.is_ok() && status.success())
 }
 
 fn parse_digest(value: &str) -> Result<[u8; 32]> {

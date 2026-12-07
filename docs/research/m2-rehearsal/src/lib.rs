@@ -2,6 +2,7 @@
 //! The Orca transport supplies actor enrollment and authenticated cross-host delivery.
 
 pub mod anchor;
+pub mod wire;
 pub use anchor::VerifiedAnchor;
 
 use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
@@ -80,26 +81,27 @@ impl Intent {
 }
 
 pub struct Prepared([u8; 32]);
-pub struct Start([u8; 32]);
+pub struct Start([u8; 32], Option<u64>);
 
 #[derive(Clone, Copy)]
 enum Run<'a> {
     Fixture(&'a Intent),
     Anchored(&'a VerifiedAnchor),
+    Wired(&'a VerifiedAnchor, &'a [u8; 32]),
 }
 
 impl<'a> Run<'a> {
     fn intent(self) -> &'a Intent {
         match self {
             Self::Fixture(intent) => intent,
-            Self::Anchored(anchor) => anchor.intent(),
+            Self::Anchored(anchor) | Self::Wired(anchor, _) => anchor.intent(),
         }
     }
 
     fn anchor(self) -> Option<&'a VerifiedAnchor> {
         match self {
             Self::Fixture(_) => None,
-            Self::Anchored(anchor) => Some(anchor),
+            Self::Anchored(anchor) | Self::Wired(anchor, _) => Some(anchor),
         }
     }
 
@@ -113,6 +115,13 @@ impl<'a> Run<'a> {
                 sha.update(intent);
                 sha.update(anchor.manifest_digest);
                 sha.update(anchor.signers_digest);
+                sha.finalize().into()
+            }
+            Self::Wired(anchor, nonce) => {
+                let mut sha = Sha256::new();
+                sha.update(b"agentcottage-m2-wire-start-v1\0");
+                sha.update(Self::Anchored(anchor).fingerprint());
+                sha.update(nonce);
                 sha.finalize().into()
             }
         }
@@ -172,6 +181,15 @@ impl Origin {
                 signers_digest BLOB NOT NULL,
                 valid_from INTEGER NOT NULL,
                 expires_at INTEGER NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS authority_wire (
+                id TEXT PRIMARY KEY REFERENCES authority(id),
+                prepared_digest BLOB NOT NULL,
+                baseline_digest BLOB NOT NULL,
+                start_digest BLOB,
+                observed_digest BLOB,
+                handoff_digest BLOB,
+                accepted_digest BLOB
             )",
         )?;
         Ok(Self(connection))
@@ -186,21 +204,27 @@ impl Origin {
     }
 
     fn reserve_run(&mut self, run: Run<'_>, prepared: &Prepared) -> Result<()> {
+        let reservation = self
+            .0
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        Self::reserve_on(&reservation, run, prepared)?;
+        reservation.commit()?;
+        Ok(())
+    }
+
+    fn reserve_on(reservation: &Connection, run: Run<'_>, prepared: &Prepared) -> Result<()> {
         let intent = run.intent();
         let fingerprint = run.fingerprint();
         if !intent.valid_roles() || prepared.0 != fingerprint {
             return Err(PilotError::Denied);
         }
-        let reservation = self
-            .0
-            .transaction_with_behavior(TransactionBehavior::Immediate)?;
         run.ensure_active()?;
         reservation.execute(
             "INSERT INTO authority (id, fingerprint, epoch) VALUES (?1, ?2, ?3)
              ON CONFLICT (id) DO NOTHING",
             params![intent.id, &fingerprint[..], intent.epoch],
         )?;
-        Self::query_state(&reservation, run)?;
+        Self::query_state(reservation, run)?;
         if let Some(anchor) = run.anchor() {
             let (valid_from, expires_at) = lease_for_sql(anchor)?;
             reservation.execute(
@@ -215,7 +239,6 @@ impl Origin {
                 ],
             )?;
         }
-        reservation.commit()?;
         Ok(())
     }
 
@@ -243,21 +266,24 @@ impl Origin {
     }
 
     pub fn revoke(&mut self, intent: &Intent) -> Result<()> {
-        self.revoke_run(Run::Fixture(intent))
+        self.revoke_run(Run::Fixture(intent)).map(|_| ())
     }
 
     pub fn revoke_anchored(&mut self, anchor: &VerifiedAnchor) -> Result<()> {
-        self.revoke_run(Run::Anchored(anchor))
+        self.revoke_run(Run::Anchored(anchor)).map(|_| ())
     }
 
-    fn revoke_run(&mut self, run: Run<'_>) -> Result<()> {
+    fn revoke_run(&mut self, run: Run<'_>) -> Result<i64> {
         let intent = run.intent();
-        let changes = self.0.execute(
-            "UPDATE authority SET epoch = epoch + 1
-             WHERE id = ?1 AND fingerprint = ?2 AND epoch = ?3",
-            params![intent.id, &run.fingerprint()[..], intent.epoch],
-        )?;
-        require_change(changes)
+        self.0
+            .query_row(
+                "UPDATE authority SET epoch = epoch + 1
+             WHERE id = ?1 AND fingerprint = ?2 AND epoch = ?3 RETURNING epoch",
+                params![intent.id, &run.fingerprint()[..], intent.epoch],
+                |row| row.get(0),
+            )
+            .optional()?
+            .ok_or(PilotError::Denied)
     }
 
     pub fn reconcile(&mut self, intent: &Intent, observation: &Observation) -> Result<()> {
@@ -289,13 +315,17 @@ pub fn request_anchored_start(
 
 fn request_run_start(origin: Option<&mut Origin>, run: Run<'_>) -> Result<Start> {
     let origin = origin.ok_or(PilotError::Offline)?;
+    request_start_on(&origin.0, run)
+}
+
+fn request_start_on(connection: &Connection, run: Run<'_>) -> Result<Start> {
     let intent = run.intent();
     let fingerprint = run.fingerprint();
     let anchor = run.anchor();
     let anchor_digest = anchor.map(|anchor| &anchor.manifest_digest[..]);
     let signers_digest = anchor.map(|anchor| &anchor.signers_digest[..]);
     let lease = anchor.map(lease_for_sql).transpose()?;
-    let changes = origin.0.execute(
+    let changes = connection.execute(
         "UPDATE authority SET started = 1
          WHERE id = ?1 AND fingerprint = ?2 AND epoch = ?3 AND started = 0
            AND (?4 IS NULL OR EXISTS (
@@ -315,7 +345,7 @@ fn request_run_start(origin: Option<&mut Origin>, run: Run<'_>) -> Result<Start>
         ],
     )?;
     require_change(changes)?;
-    Ok(Start(fingerprint))
+    Ok(Start(fingerprint, None))
 }
 
 fn lease_for_sql(anchor: &VerifiedAnchor) -> Result<(i64, i64)> {
@@ -342,6 +372,11 @@ impl Receiver {
                 fingerprint BLOB NOT NULL,
                 target TEXT NOT NULL UNIQUE,
                 phase TEXT NOT NULL DEFAULT 'prepared'
+            );
+            CREATE TABLE IF NOT EXISTS receiver_wire (
+                id TEXT PRIMARY KEY,
+                anchor_binding BLOB NOT NULL,
+                nonce BLOB NOT NULL
             )",
         )?;
         Ok(Self(connection))
@@ -398,6 +433,7 @@ impl Receiver {
             _ => return Err(PilotError::Denied),
         }
         run.ensure_active()?;
+        check_start_deadline(start.1)?;
         checked_payload(intent)?;
         let changes = self.0.execute(
             "UPDATE receiver SET phase = 'invoking'
@@ -426,7 +462,7 @@ impl Receiver {
         if !self.begin(run, start)? {
             return Ok(Application::Replay);
         }
-        replace_exact(run)?;
+        replace_exact(run, start.1)?;
         let changes = self.0.execute(
             "UPDATE receiver SET phase = 'applied'
              WHERE id = ?1 AND fingerprint = ?2 AND phase = 'invoking'",
@@ -465,7 +501,20 @@ fn checked_payload(intent: &Intent) -> Result<Vec<u8>> {
     Ok(payload)
 }
 
-fn replace_exact(run: Run<'_>) -> Result<()> {
+fn check_start_deadline(deadline: Option<u64>) -> Result<()> {
+    if let Some(deadline) = deadline {
+        let now = UNIX_EPOCH
+            .elapsed()
+            .map_err(|_| PilotError::InvalidClock)?
+            .as_secs();
+        if now >= deadline {
+            return Err(PilotError::Denied);
+        }
+    }
+    Ok(())
+}
+
+fn replace_exact(run: Run<'_>, deadline: Option<u64>) -> Result<()> {
     let intent = run.intent();
     let parent = intent.target.parent().ok_or(PilotError::Denied)?;
     let payload = checked_payload(intent)?;
@@ -477,6 +526,7 @@ fn replace_exact(run: Run<'_>) -> Result<()> {
     temporary.as_file().sync_all()?;
     checked_payload(intent)?;
     run.ensure_active()?;
+    check_start_deadline(deadline)?;
     temporary
         .persist(&intent.target)
         .map_err(|error| error.error)?;

@@ -10,7 +10,7 @@ The verifier derives the intent from the signed manifest and returns a `Verified
 4. The receiver calls `apply_anchored`. It checks the returned start against the same run, verifies the exact target bytes and repeats the expiry check immediately before the atomic replacement. A persisted applied phase permits replay after reopening the receiver database with the retained local start handle. An uncertain invocation stays held for independent observation.
 5. `revoke_anchored` advances the authority epoch and denies any fresh start with the previous epoch. The fixture observation API cannot settle an anchored run.
 
-This milestone uses local SQLite and a temporary local README for effect tests. A live acceptance run still requires real actor enrollment, authenticated preparation and start delivery through the existing Orca pairing, authenticated independent read-back, and the approved successor handoff. The opaque local start handle has no cross-host representation in this milestone. Captured local replay and offline refusal are fixture observations. Recovery across separate processes after lease expiry must use authenticated historical receipts without permitting a new invocation.
+This milestone uses local SQLite and a temporary local README for effect tests. The signed [M2 wire workflow](M2-WIRE-RECEIPTS.md) exchanges receipts across the authority and receiver interfaces and keeps the typed local handle private. Captured local replay and offline refusal are fixture observations. Live acceptance still requires actual actor enrollment and evidence from the paired Orca route.
 
 ## Evidence
 
