@@ -38,7 +38,7 @@ def route_replies(case, relays):
     }
 
 
-def transact(command, cwd, start, reply_path):
+def transact(command, cwd, start, reply_path, *, wire_start=None):
     routes = start["directory"]["routes"]
     grant = start["directory"]["action"]
     allowed = (
@@ -60,7 +60,7 @@ def transact(command, cwd, start, reply_path):
         stderr=subprocess.PIPE, text=True, close_fds=True
     ) as process:
         try:
-            process.stdin.write(json.dumps(start) + "\n")
+            process.stdin.write(json.dumps(start if wire_start is None else wire_start) + "\n")
             process.stdin.flush()
             for line in process.stdout:
                 frame = json.loads(line)
