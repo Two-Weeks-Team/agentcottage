@@ -1,0 +1,7 @@
+$ timeout 30 python3 -B docs/research/evidence/independent/stage1-batch-preparation/verify_batch.py <batch-archive> <prior-archive> <exact-candidate> <checked-first>
+exit=0
+$ timeout 30 python3 -B docs/research/evidence/independent/stage1-batch-preparation/verify_batch.py <batch-archive> <prior-archive> <exact-candidate> <checked-repeat>
+exit=0
+$ diff -qr <checked-first> <checked-repeat>
+exit=0
+0bfb3050a9d56c2bfde824c7fa06fa27a24d8977198092df1a02e307acdeb371  /tmp/agentcottage-batch-review.JqHUjI/checked-first/summary.json

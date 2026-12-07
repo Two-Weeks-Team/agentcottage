@@ -1,0 +1,10 @@
+started_utc=2026-12-07T20:12:13Z
+3.12.4 3.10.8
+$ MPLCONFIGDIR=<scratch/config> timeout 30 python -B docs/research/development/stage1-batch-preparation/render.py docs/research/development/stage1-batch-preparation/first.tar.gz docs/research/development/stage1-proof-replay/first.tar.gz <figure>
+Matplotlib is building the font cache; this may take a moment.
+exit=0
+$ cmp exact PNG and JSON with archived project evidence
+exit=0
+c72f73426f4ec8be154297464a85ffa9c06cb00d6f8b9e81884b836d119e53e8  docs/research/development/stage1-batch-preparation/h1-batch-contacts.png
+bc22bae833b37eeac6e9ad5566c333ed725bad7d18b3d7033db418fb5193a6e4  docs/research/development/stage1-batch-preparation/figure-evidence.json
+finished_utc=2026-12-07T20:12:32Z

@@ -1,0 +1,15 @@
+$ python3 - (compare regular-file sets, bytes and empty-directory sets in first/replay)
+860 regular files match byte for byte
+replay-only empty directory: one-batch/effects/unmarked-observer
+replay-only empty directory: with-refresh/effects/unmarked-observer
+exit=0
+$ cmp <evidence-head>/summary.json <batch-replay>/summary.json
+exit=0
+82d4c5eacc28a117d48ec0454d293965247919387b448b03a6cfdd5cdcf8fea4  /tmp/agentcottage-batch-review.JqHUjI/replay/summary.json
+$ timeout 55 python3 -B docs/research/development/stage1-proof-replay/replay.py <candidate> <frozen-R2.1> <projection> <prior-replay>
+{"broadcast_contact_units":26,"candidate_contact_units":22,"candidate_source_exact":12,"charged_preparation_requests":5,"different_trust_pin":"inconclusive","forged_terminal":"inconclusive","observed_workload_budget":"failed","omitted_refresh":"transport_only","replayed_candidate_runs":12,"suppressed_reliance":"inconclusive","verified_proof_use":4}
+exit=0
+$ tar -xzf docs/research/development/stage1-proof-replay/first.tar.gz -C <prior-reference>
+exit=0
+$ diff -qr <prior-reference> <prior-replay>
+exit=0

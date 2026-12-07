@@ -1,0 +1,18 @@
+$ timeout 30 python3 -B docs/research/evidence/independent/stage1-batch-preparation/verify_batch.py <batch-archive> <previous-archive> <candidate> <first-identifier-probe>
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-batch-preparation/verify_batch.py", line 253, in <module>
+    main()
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-batch-preparation/verify_batch.py", line 242, in main
+    summary = verify_archive(archive, prior)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-batch-preparation/verify_batch.py", line 182, in verify_archive
+    calls, trust, statements = joined_calls(archive, prior, scenario, score, transport)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-batch-preparation/verify_batch.py", line 111, in joined_calls
+    statements = verify_batch_rows(batch_raw, stdout, digest(trust), prior)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-batch-preparation/verify_batch.py", line 79, in verify_batch_rows
+    assert returned["root"] == root == json.loads(request["directory_json"])["root"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit=1

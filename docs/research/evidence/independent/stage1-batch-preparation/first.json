@@ -1,0 +1,165 @@
+{
+  "batch_archive_sha256": "a8958651299ed83740f37357b4a9a17bda6961f66430f9154d816c12ec026b29",
+  "binary_sha256": "bfdbd1ff6880990553e8d1fb1a54a91f6bfc9c42f3a0c66e5295165794bc39c3",
+  "omitted_refresh": {
+    "confirmed_attempts": 95,
+    "issue": "transport_only",
+    "score": null
+  },
+  "ordered_batch_probes": {
+    "reordered_old_pin": {
+      "exit": 2,
+      "request_sha256": "5c1b3e1568fab0389f4cf3c9fecc7d84badadb036271fd8a1e895772d5fe6689",
+      "returned_rows": [],
+      "stderr_sha256": "6f3eb3af4daf1e07d6143c0ded416b3d6455878f24d64f6e2edd383923bca833",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "supplied_pin": "73866e3039f93da301dcd1fcbd277e7d7728b0894bee01d9ccaf7d9bfc9235ac"
+    },
+    "reordered_repin": {
+      "exit": 0,
+      "request_sha256": "5c1b3e1568fab0389f4cf3c9fecc7d84badadb036271fd8a1e895772d5fe6689",
+      "returned_rows": [
+        {
+          "case_id": "public-closure-3",
+          "root": "public-common-public-closure-3"
+        },
+        {
+          "case_id": "public-closure-2",
+          "root": "public-common-public-closure-2"
+        },
+        {
+          "case_id": "public-closure-1",
+          "root": "public-common-public-closure-1"
+        },
+        {
+          "case_id": "public-closure-0",
+          "root": "public-common-public-closure-0"
+        }
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "8e49ab359a2c236b1b5064816b1a7a6a97ca48e4ba68cc682a0f43d4e9ab6592",
+      "supplied_pin": "5c1b3e1568fab0389f4cf3c9fecc7d84badadb036271fd8a1e895772d5fe6689"
+    },
+    "subset_repin": {
+      "exit": 0,
+      "request_sha256": "8a516392b2ae2bdc20e74a4910cea6523034eeada1f4c8d6a2fd0119ceb3bbff",
+      "returned_rows": [
+        {
+          "case_id": "public-closure-0",
+          "root": "public-common-public-closure-0"
+        },
+        {
+          "case_id": "public-closure-1",
+          "root": "public-common-public-closure-1"
+        },
+        {
+          "case_id": "public-closure-2",
+          "root": "public-common-public-closure-2"
+        }
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "1fe36318f71ed3bef575e112971f9a58f76246f13497d6e4146ec6fdbaa78cb7",
+      "supplied_pin": "8a516392b2ae2bdc20e74a4910cea6523034eeada1f4c8d6a2fd0119ceb3bbff"
+    }
+  },
+  "prior_archive_sha256": "481373a6fe971bb1c84dd1fd5cb4394a42832944fe864f3441c55879ac4ca774",
+  "profiles": {
+    "one-batch": {
+      "attempts": [
+        {
+          "batch_sha256": "73866e3039f93da301dcd1fcbd277e7d7728b0894bee01d9ccaf7d9bfc9235ac",
+          "charge": 1,
+          "covered_statements": {
+            "public-closure-0": "cb3285e24d761af40545b17d1dfe76589f896895d945ff8b7c562dd45b489135",
+            "public-closure-1": "b97ef7631178f5fd020412461889048535f904eec2ad104c13f3fb9b41535e9c",
+            "public-closure-2": "7e95f257bd05871f1e7e8471ab1e6e89e0f2d9db83e022202def530cd3a26daf",
+            "public-closure-3": "e3de567a487007319b6e80696f0c995fcd4cae097a228ec7fe675c2730b1148e"
+          },
+          "id": "public-coverage-batch-acquire-73866e3039f93da301dcd1fcbd277e7d7728b0894bee01d9ccaf7d9bfc9235ac",
+          "kind": "acquire",
+          "ordinal": 1,
+          "request_sha256": "8111809c8f7f82553925c2475b3222ca52bd0ea8554826221c9bd681c6b55241",
+          "root": "public-closure-0",
+          "run": "relay-0001-erased-1-complete.candidate.public-closure-0",
+          "stdout_sha256": "e4d93a0910e1ce8e2abd6b8ef734509df1891853a1fcc0515ef85028dfbe15fc"
+        }
+      ],
+      "budget": {
+        "broadcast": 26,
+        "candidate": 18,
+        "inquiry": 17,
+        "preparation": 1,
+        "primary_disposition": "inconclusive",
+        "profile_disposition": "passed",
+        "source_exact": 12,
+        "source_losses": 0,
+        "unprovided_primary_profiles": 98
+      },
+      "confirmed_transport": 94,
+      "proof_on_reached_ordinals": {
+        "public-closure-0": 2,
+        "public-closure-1": 1,
+        "public-closure-2": 1,
+        "public-closure-3": 1
+      }
+    },
+    "with-refresh": {
+      "attempts": [
+        {
+          "batch_sha256": "73866e3039f93da301dcd1fcbd277e7d7728b0894bee01d9ccaf7d9bfc9235ac",
+          "charge": 1,
+          "covered_statements": {
+            "public-closure-0": "cb3285e24d761af40545b17d1dfe76589f896895d945ff8b7c562dd45b489135",
+            "public-closure-1": "b97ef7631178f5fd020412461889048535f904eec2ad104c13f3fb9b41535e9c",
+            "public-closure-2": "7e95f257bd05871f1e7e8471ab1e6e89e0f2d9db83e022202def530cd3a26daf",
+            "public-closure-3": "e3de567a487007319b6e80696f0c995fcd4cae097a228ec7fe675c2730b1148e"
+          },
+          "id": "public-coverage-batch-acquire-73866e3039f93da301dcd1fcbd277e7d7728b0894bee01d9ccaf7d9bfc9235ac",
+          "kind": "acquire",
+          "ordinal": 1,
+          "request_sha256": "8111809c8f7f82553925c2475b3222ca52bd0ea8554826221c9bd681c6b55241",
+          "root": "public-closure-0",
+          "run": "relay-0001-erased-1-complete.candidate.public-closure-0",
+          "stdout_sha256": "e4d93a0910e1ce8e2abd6b8ef734509df1891853a1fcc0515ef85028dfbe15fc"
+        },
+        {
+          "batch_sha256": "73866e3039f93da301dcd1fcbd277e7d7728b0894bee01d9ccaf7d9bfc9235ac",
+          "charge": 1,
+          "covered_statements": {
+            "public-closure-0": "cb3285e24d761af40545b17d1dfe76589f896895d945ff8b7c562dd45b489135",
+            "public-closure-1": "b97ef7631178f5fd020412461889048535f904eec2ad104c13f3fb9b41535e9c",
+            "public-closure-2": "7e95f257bd05871f1e7e8471ab1e6e89e0f2d9db83e022202def530cd3a26daf",
+            "public-closure-3": "e3de567a487007319b6e80696f0c995fcd4cae097a228ec7fe675c2730b1148e"
+          },
+          "id": "public-coverage-batch-refresh-73866e3039f93da301dcd1fcbd277e7d7728b0894bee01d9ccaf7d9bfc9235ac",
+          "kind": "refresh",
+          "ordinal": 2,
+          "request_sha256": "29505797b4bee6dc6732d47f23fa574f967a49c35f655e13b73648e75a7aefe1",
+          "root": "public-closure-0",
+          "run": "relay-0001-erased-1-complete.candidate.public-closure-0",
+          "stdout_sha256": "e4d93a0910e1ce8e2abd6b8ef734509df1891853a1fcc0515ef85028dfbe15fc"
+        }
+      ],
+      "budget": {
+        "broadcast": 26,
+        "candidate": 19,
+        "inquiry": 17,
+        "preparation": 2,
+        "primary_disposition": "inconclusive",
+        "profile_disposition": "failed",
+        "source_exact": 12,
+        "source_losses": 0,
+        "unprovided_primary_profiles": 98
+      },
+      "confirmed_transport": 95,
+      "proof_on_reached_ordinals": {
+        "public-closure-0": 2,
+        "public-closure-1": 1,
+        "public-closure-2": 1,
+        "public-closure-3": 1
+      }
+    }
+  },
+  "refresh_provenance": "distinct requests with identical returned statements and stdout",
+  "scope": "public_development_fixture"
+}
