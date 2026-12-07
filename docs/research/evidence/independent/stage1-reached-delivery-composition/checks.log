@@ -1,0 +1,30 @@
+source=34a23939d65a78d6e4cbc30fb3e6b670e487e259
+evidence=6e71ac4db68131c0d287991e8e0c5009efee95a9
+$ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code 34a23939d65a78d6e4cbc30fb3e6b670e487e259 6e71ac4db68131c0d287991e8e0c5009efee95a9 -- docs/research/r2 docs/research/development/stage1-batch-composition/replay.py
+exit=0
+$ shasum -a 256 docs/research/development/stage1-batch-preparation/first.tar.gz docs/research/development/stage1-batch-delivery/first.tar.gz docs/research/development/stage1-batch-composition/replay.py
+14283f59256ae2488998c724a44a1353c13fa27f637449983983bc05d3a1f8b6  docs/research/development/stage1-batch-preparation/first.tar.gz
+fa87ce3faf766426b0e34bb792cbdb490b82467f7b89706459cde027f01c4d8e  docs/research/development/stage1-batch-delivery/first.tar.gz
+80e1a7e639ea82a1a7d0b41cb9d485ec5fe85ae8cc0866ede89b4671c3050cd1  docs/research/development/stage1-batch-composition/replay.py
+exit=0
+$ cmp ../target-release-a/release/agentcottage-research ../target-release-b/release/agentcottage-research
+exit=0
+$ shasum -a 256 ../target-release-a/release/agentcottage-research ../target-release-b/release/agentcottage-research
+f28e279c7f24016bb4c1cbc2551e61d3e94832bfe5b4b9565c14e023a8855472  ../target-release-a/release/agentcottage-research
+f28e279c7f24016bb4c1cbc2551e61d3e94832bfe5b4b9565c14e023a8855472  ../target-release-b/release/agentcottage-research
+exit=0
+$ timeout 30 python3 -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-reached-delivery-composition/replay.py ../target-release-a/release/agentcottage-research ../reached-independent-check-a
+{"scope": "disclosed_local_synthetic_reached_delivery", "inquiry_attempts": {"candidate": 17, "schedule_broadcast": 26, "candidate_reached_proofs": 4}, "verified_preloads": 0, "charged_preparations": 1, "candidate_charged": 18, "broadcast_charged": 26, "both_source_exact": 12, "physical_attempts": 94, "primary_inconclusive_cells": 98, "h2_assigned": 48, "h2_audit_unresolved": 1, "independently_attributed_day": 79}
+exit=0
+$ timeout 30 python3 -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-reached-delivery-composition/replay.py ../target-release-b/release/agentcottage-research ../reached-independent-check-b
+{"scope": "disclosed_local_synthetic_reached_delivery", "inquiry_attempts": {"candidate": 17, "schedule_broadcast": 26, "candidate_reached_proofs": 4}, "verified_preloads": 0, "charged_preparations": 1, "candidate_charged": 18, "broadcast_charged": 26, "both_source_exact": 12, "physical_attempts": 94, "primary_inconclusive_cells": 98, "h2_assigned": 48, "h2_audit_unresolved": 1, "independently_attributed_day": 79}
+exit=0
+$ cmp ../reached-independent-first/first.json ../reached-independent-check-a/first.json
+exit=0
+$ diff -qr -x command.txt ../reached-independent-check-a ../reached-independent-check-b
+exit=0
+$ shasum -a 256 ../reached-independent-check-a/first.json ../reached-independent-check-a/reached/stdout.json ../reached-independent-check-a/wrong-delivery-profile/stdout.json
+699ab9581c27f1367eece9ca3d0b2ebbf90b8e02a3ea0d51794c846a367ee7cd  ../reached-independent-check-a/first.json
+25c92f63dbbab9f2da28c4c2bdae41c97d6014a9f259d899ab0e56e518bda737  ../reached-independent-check-a/reached/stdout.json
+e9d8a309cd0386193c945b483c1ecdfa920eb80b30a653ee70b568068e81054c  ../reached-independent-check-a/wrong-delivery-profile/stdout.json
+exit=0
