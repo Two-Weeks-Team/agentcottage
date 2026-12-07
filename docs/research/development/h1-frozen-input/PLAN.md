@@ -48,3 +48,13 @@ This qualification concerns disposable public fixtures. The actual
 study still needs the enrolled operators, pinned authorized launch
 and observer evidence, independent comparator, proof inventory,
 untouched custody, native M2 receipts and live H3 measurements.
+
+## Stopped registry control
+
+Before grading the stopped path, run the frozen selective directory
+phase, capture one charged unrecorded registry attempt and stop the
+adapter without running registry or route phases. The directory
+stdout is an intermediate plan. The adapter has no terminal decision.
+The freeze should retain that unresolved assignment and reject an
+extra invocation under the same signed stopped transcript. Keep the
+broadcast arm on its original three route contacts.
