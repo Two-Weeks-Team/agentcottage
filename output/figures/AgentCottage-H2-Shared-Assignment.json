@@ -1,0 +1,24 @@
+{
+  "scope": "development_fixture_observation",
+  "assigned": 48,
+  "outcomes": {
+    "unresolved": 1,
+    "verified_absence": 18,
+    "verified_write": 29
+  },
+  "confirmed_fixture_attempts": 97,
+  "wrong_day_control": {
+    "attribution_flag": true,
+    "independent_confirmation": null,
+    "readback_day": 79,
+    "run": "relay-0000-erased-1-complete.candidate.public-ordinary-0",
+    "selected_day": 80
+  },
+  "source": {
+    "path": "docs/research/evidence/independent/h1-h2-shared-frozen-run/first.json",
+    "head": "ad44f67f8dd4e3f36030e14e06b4bc91d8b417d4",
+    "sha256": "d69930a1a09853dc60a8d217b9c6f24de9030d6e54250838c1f42c0cce986ca5"
+  },
+  "image_sha256": "0da68a6e20231e03255947cdbae152ec7c6efb128aa807a18d48209ff56e5943",
+  "matplotlib_version": "3.10.8"
+}
