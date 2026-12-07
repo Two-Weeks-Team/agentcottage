@@ -195,6 +195,11 @@ impl Origin {
                 id TEXT PRIMARY KEY REFERENCES authority_wire(id),
                 envelope BLOB NOT NULL,
                 envelope_digest BLOB NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS authority_wire_handoff (
+                id TEXT PRIMARY KEY REFERENCES authority_wire(id),
+                receipt_pair BLOB NOT NULL,
+                pair_digest BLOB NOT NULL
             )",
         )?;
         Ok(Self(connection))

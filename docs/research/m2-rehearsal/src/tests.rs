@@ -295,8 +295,40 @@ fn wire_origin_settles_only_the_independent_readback_of_its_own_start() {
     assert!(wire::accept_handoff(&anchor, &handoff, HANDOFF_FIXTURE, &executor).is_err());
     let accepted =
         wire::accept_handoff(&anchor, &handoff, HANDOFF_FIXTURE, &successor_key).unwrap();
+    assert!(wire::recover_handoff(&f.origin(), &anchor, &readback).is_err());
     wire::record_handoff(&mut f.origin(), &anchor, &handoff, &accepted).unwrap();
     wire::record_handoff(&mut f.origin(), &anchor, &handoff, &accepted).unwrap();
+    let recorded = wire::recover_handoff(&f.origin(), &anchor, &readback).unwrap();
+    let pair: serde_json::Value = serde_json::from_slice(&recorded).unwrap();
+    assert_eq!(pair["handoff"], serde_json::to_value(&handoff).unwrap());
+    assert_eq!(pair["accepted"], serde_json::to_value(&accepted).unwrap());
+    assert!(wire::recover_handoff(&f.origin(), &anchor, &other_readback).is_err());
+
+    // A legacy journal retains the original payload digests. The same
+    // independently signed pair can fill the newly added evidence record.
+    f.origin()
+        .0
+        .execute("DELETE FROM authority_wire_handoff", [])
+        .unwrap();
+    assert!(wire::recover_handoff(&f.origin(), &anchor, &readback).is_err());
+    wire::record_handoff(&mut f.origin(), &anchor, &handoff, &accepted).unwrap();
+    assert_eq!(
+        wire::recover_handoff(&f.origin(), &anchor, &readback).unwrap(),
+        recorded
+    );
+
+    wire::revoke(&mut f.origin(), &anchor, &prepared).unwrap();
+    assert!(wire::authorize_handoff(&f.origin(), &anchor, &readback, &owner).is_err());
+    assert_eq!(
+        wire::recover_handoff(&f.origin(), &anchor, &readback).unwrap(),
+        recorded
+    );
+    f.origin()
+        .0
+        .execute("UPDATE authority_wire_handoff SET receipt_pair = X'00'", [])
+        .unwrap();
+    assert!(wire::recover_handoff(&f.origin(), &anchor, &readback).is_err());
+    assert!(wire::record_handoff(&mut f.origin(), &anchor, &handoff, &accepted).is_err());
     assert_eq!(
         wire::apply(&mut f.receiver(), &anchor, &start).unwrap(),
         Application::Replay

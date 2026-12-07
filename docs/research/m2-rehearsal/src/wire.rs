@@ -7,7 +7,7 @@ use crate::{
     Application, AuthorityState, Origin, PilotError, Prepared, Receiver, Run, Start,
     VerifiedAnchor, anchor, digest, require_change,
 };
-use rusqlite::{OptionalExtension, params};
+use rusqlite::{OptionalExtension, Transaction, TransactionBehavior, params};
 use serde::{Deserialize, Serialize};
 use std::{
     error::Error,
@@ -61,6 +61,13 @@ enum RevocationKind {
 pub struct HandoffTransfer {
     pub handoff: Envelope,
     pub excerpt: String,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct HandoffEvidence {
+    handoff: Envelope,
+    accepted: Envelope,
 }
 
 #[derive(Clone, Copy, Deserialize, PartialEq, Serialize)]
@@ -541,23 +548,29 @@ pub fn authorize_handoff(
 ) -> Result<Envelope> {
     let proof = open_receipt(anchor, observed, Kind::Observed)?;
     let run = Run::Wired(anchor, &proof.nonce);
+    let transaction = Transaction::new_unchecked(&origin.0, TransactionBehavior::Immediate)?;
     run.ensure_active()?;
-    let settled: bool = origin.0.query_row(
+    let settled: bool = transaction.query_row(
         "SELECT EXISTS(
            SELECT 1 FROM authority_wire AS w JOIN authority AS a USING (id)
            WHERE a.id = ?1 AND a.fingerprint = ?2 AND a.settled = 1 AND w.observed_digest = ?3
+             AND a.epoch = ?4
          )",
         params![
             anchor.intent.id,
             &run.fingerprint()[..],
-            &source_digest(observed)[..]
+            &source_digest(observed)[..],
+            proof.grant_epoch
         ],
         |row| row.get(0),
     )?;
     if !settled {
         return Err(PilotError::Denied.into());
     }
-    handoff_receipt(anchor, proof.nonce, Kind::Handoff, observed, owner_key)
+    let handoff = handoff_receipt(anchor, proof.nonce, Kind::Handoff, observed, owner_key)?;
+    run.ensure_active()?;
+    transaction.commit()?;
+    Ok(handoff)
 }
 
 pub fn export_handoff(
@@ -625,7 +638,15 @@ pub fn record_handoff(
     }
     let run = Run::Wired(anchor, &delivery.nonce);
     let proof = delivery.evidence.as_ref().ok_or(PilotError::Denied)?;
-    require_change(origin.0.execute(
+    let mut bytes = serde_json::to_vec(&HandoffEvidence {
+        handoff: handoff.clone(),
+        accepted: accepted.clone(),
+    })?;
+    bytes.push(b'\n');
+    let transaction = origin
+        .0
+        .transaction_with_behavior(TransactionBehavior::Immediate)?;
+    require_change(transaction.execute(
         "UPDATE authority_wire SET handoff_digest = ?1, accepted_digest = ?2
          WHERE id = ?3 AND observed_digest = ?4
            AND (handoff_digest IS NULL OR (handoff_digest = ?1 AND accepted_digest = ?2))
@@ -638,7 +659,65 @@ pub fn record_handoff(
             &run.fingerprint()[..]
         ],
     )?)?;
+    require_change(transaction.execute(
+        "INSERT INTO authority_wire_handoff (id, receipt_pair, pair_digest)
+         VALUES (?1, ?2, ?3)
+         ON CONFLICT (id) DO UPDATE SET id = excluded.id
+         WHERE receipt_pair = excluded.receipt_pair AND pair_digest = excluded.pair_digest",
+        params![anchor.intent.id, &bytes, &digest(&bytes)[..]],
+    )?)?;
+    transaction.commit()?;
     Ok(())
+}
+
+pub fn recover_handoff(
+    origin: &Origin,
+    anchor: &VerifiedAnchor,
+    observed: &Envelope,
+) -> Result<Vec<u8>> {
+    let observation = open_receipt(anchor, observed, Kind::Observed)?;
+    let run = Run::Wired(anchor, &observation.nonce);
+    let (bytes, stored_digest, handoff_digest, acceptance_digest): (
+        Vec<u8>,
+        Vec<u8>,
+        Vec<u8>,
+        Vec<u8>,
+    ) = origin
+        .0
+        .query_row(
+            "SELECT h.receipt_pair, h.pair_digest, w.handoff_digest, w.accepted_digest
+             FROM authority_wire_handoff AS h
+             JOIN authority_wire AS w USING (id)
+             JOIN authority AS a USING (id)
+             WHERE a.id = ?1 AND a.fingerprint = ?2 AND a.settled = 1 AND w.observed_digest = ?3",
+            params![
+                anchor.intent.id,
+                &run.fingerprint()[..],
+                &source_digest(observed)[..]
+            ],
+            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?)),
+        )
+        .optional()?
+        .ok_or(PilotError::Denied)?;
+    if digest(&bytes).as_slice() != stored_digest {
+        return Err(PilotError::Denied.into());
+    }
+    let pair: HandoffEvidence = serde_json::from_slice(&bytes)?;
+    let delivery = open_receipt(anchor, &pair.handoff, Kind::Handoff)?;
+    let receipt = open_receipt(anchor, &pair.accepted, Kind::Accepted)?;
+    if source_digest(&pair.handoff).as_slice() != handoff_digest
+        || source_digest(&pair.accepted).as_slice() != acceptance_digest
+        || delivery.nonce != observation.nonce
+        || delivery.issued_at < observation.issued_at
+        || !delivery
+            .evidence
+            .as_ref()
+            .is_some_and(|record| record.source_digest == source_digest(observed))
+        || !relates_to(&receipt, &delivery, &pair.handoff)
+    {
+        return Err(PilotError::Denied.into());
+    }
+    Ok(bytes)
 }
 
 pub fn revoke(origin: &mut Origin, anchor: &VerifiedAnchor, prepared: &Envelope) -> Result<i64> {
