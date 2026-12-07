@@ -1,0 +1,68 @@
+{
+  "panels": {
+    "h1_h2": {
+      "columns": [
+        "Delivery and accounting condition",
+        "Confirmed / matched\nphysical attempts",
+        "H1 comparisons",
+        "H2 effect audit"
+      ],
+      "rows": [
+        [
+          "Reached proof, matching inputs",
+          "94 / 94",
+          "3",
+          "48 assigned, 1 unresolved"
+        ],
+        [
+          "Reached proof, wrong profile",
+          "94 / 94",
+          "0",
+          "48 assigned, 1 unresolved"
+        ],
+        [
+          "Partial preload, batch charge omitted",
+          "91 / 90",
+          "Withheld",
+          "Withheld"
+        ]
+      ]
+    },
+    "m2": {
+      "columns": [
+        "Local M2 command and state",
+        "Exit",
+        "Recovered historical evidence"
+      ],
+      "rows": [
+        [
+          "Recover before origin records acceptance",
+          "2",
+          "No receipt"
+        ],
+        [
+          "Recover after origin records acceptance",
+          "0",
+          "Original signed pair"
+        ],
+        [
+          "Recover after revocation and input removal",
+          "0",
+          "Same original pair"
+        ],
+        [
+          "Request a fresh release after revocation",
+          "2",
+          "No receipt"
+        ]
+      ]
+    }
+  },
+  "scope": "local_development_fixtures",
+  "source_sha256": {
+    "docs/research/evidence/independent/m2-successor-recovery/first.json": "c844fb4b13c698dee9e0c113cf911a4d26bc383737b0264863c72c631f977613",
+    "docs/research/evidence/independent/stage1-batch-composition/first.json": "01cda38afc50178ffe5676661b9656aaef54423e29cf8a46e6cca4dfa7c46e2f",
+    "docs/research/evidence/independent/stage1-reached-delivery-composition/first.json": "699ab9581c27f1367eece9ca3d0b2ebbf90b8e02a3ea0d51794c846a367ee7cd",
+    "docs/research/evidence/independent/stage1-reached-delivery-composition/receipts.tar.gz": "7478b60773ef15a925835b6235cc0b7534f51155c05d970bfd3cd5ec87dc7bc1"
+  }
+}

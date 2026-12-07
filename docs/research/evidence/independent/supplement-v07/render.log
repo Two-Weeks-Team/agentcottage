@@ -1,0 +1,14 @@
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+3.12.4 3.10.8
+start=2026-12-07T21:07:25Z
+$ /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/manuscript/render_evidence_boundaries.py docs/research/evidence/independent/stage1-reached-delivery-composition/first.json docs/research/evidence/independent/stage1-reached-delivery-composition/receipts.tar.gz docs/research/evidence/independent/stage1-batch-composition/first.json docs/research/evidence/independent/m2-successor-recovery/first.json /tmp/agentcottage-supplement-v07.as7Hmr/final-a
+exit=0
+finish=2026-12-07T21:07:26Z
+start=2026-12-07T21:07:26Z
+$ /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/manuscript/render_evidence_boundaries.py docs/research/evidence/independent/stage1-reached-delivery-composition/first.json docs/research/evidence/independent/stage1-reached-delivery-composition/receipts.tar.gz docs/research/evidence/independent/stage1-batch-composition/first.json docs/research/evidence/independent/m2-successor-recovery/first.json /tmp/agentcottage-supplement-v07.as7Hmr/final-b
+exit=0
+finish=2026-12-07T21:07:26Z
+$ diff -qr /tmp/agentcottage-supplement-v07.as7Hmr/final-a /tmp/agentcottage-supplement-v07.as7Hmr/final-b
+exit=0
+cfd796c4224c696d314951f658afd86f053d440a6b1d4ab3b59965b27aa9ca73  output/figures/AgentCottage-Evidence-Boundaries.json
+2368694b300f1c4d954d16b0000a3c3f5ef720aa8809b007a2ce72284d0c2a8a  output/figures/AgentCottage-Evidence-Boundaries.png
