@@ -72,6 +72,15 @@
       "head": "72499db7dfc8139fb0bdf10106c8db16162ee169",
       "sha256": "0da68a6e20231e03255947cdbae152ec7c6efb128aa807a18d48209ff56e5943",
       "provenance": "Two panels show effects and attribution for one shared development profile."
+    },
+    {
+      "id": "joint-figure-review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-h2-shared-frozen-run/FIGURE-REVIEW-RESPONSE.json",
+      "head": "e4747d929400a2c09c6111725749c5f24294fcef",
+      "sha256": "d09a12b8f1d4be4a6b8ebd313bba1b20cf0ed398696f9416f7935c97ffc8f74b",
+      "provenance": "Existing project reviewer opened the exact PNG and reconciled the two panels and new supplement paragraph to pinned file evidence."
     }
   ],
   "commands": [
@@ -112,7 +121,7 @@
     {
       "scope": "development_fixture_observation",
       "scope_label": "Shared public development assignment with disposable local targets",
-      "status": "asset_recorded",
+      "status": "verified",
       "run_id": "Independent H1 inquiry and H2 effect join on one public crossed profile",
       "exact_head": "d69e1222d8840679f6dd5fb28112e2d82f91c818",
       "source_refs": [
@@ -127,7 +136,7 @@
         "joint-verify",
         "joint-render"
       ],
-      "limits": "Observed disposable target files and fixture keys. One synthetic crossed condition. Separate figure review is pending.",
+      "limits": "Observed disposable target files and fixture keys for one synthetic crossed condition.",
       "asset": {
         "kind": "rendered",
         "original_ref": "joint-figure-image",
@@ -139,12 +148,22 @@
       "entry_id": "h2-shared-first-audit-coverage",
       "claim_id": "H2-DEV-SHARED-FIRST-AUDIT-COVERAGE",
       "statement": "Across 48 assigned disposable targets, the first effect audits verify 29 writes and 18 absences and keep one assignment unresolved.",
-      "data_selector": "Panel A, sidecar /assigned and /outcomes."
+      "data_selector": "Panel A, sidecar /assigned and /outcomes.",
+      "verification": {
+        "reviewer_ref": "Existing AgentCottage research-kickoff review session",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T19:15:20Z",
+        "outcome": "passed",
+        "checks": "Opened the exact PNG. Reconciled all 48 first audit assignments, actual day-79 attribution after day-80 selection, withheld confirmation, and the separate counterfactual start receipt.",
+        "attestation_refs": [
+          "joint-figure-review"
+        ]
+      }
     },
     {
       "scope": "development_fixture_observation",
       "scope_label": "Shared public development assignment with disposable local targets",
-      "status": "asset_recorded",
+      "status": "verified",
       "run_id": "Independent H1 inquiry and H2 effect join on one public crossed profile",
       "exact_head": "d69e1222d8840679f6dd5fb28112e2d82f91c818",
       "source_refs": [
@@ -159,7 +178,7 @@
         "joint-verify",
         "joint-render"
       ],
-      "limits": "Observed disposable target files and fixture keys. One synthetic crossed condition. Separate figure review is pending.",
+      "limits": "Observed disposable target files and fixture keys for one synthetic crossed condition.",
       "asset": {
         "kind": "rendered",
         "original_ref": "joint-figure-image",
@@ -171,7 +190,17 @@
       "entry_id": "h2-shared-actual-wrong-day",
       "claim_id": "H2-DEV-SHARED-ACTUAL-WRONG-DAY",
       "statement": "The policy selects day 80 and the independently read file contains day 79. Attribution identifies the day-79 write and independent confirmation of the intended effect stays absent.",
-      "data_selector": "Panel B, sidecar /wrong_day_control."
+      "data_selector": "Panel B, sidecar /wrong_day_control.",
+      "verification": {
+        "reviewer_ref": "Existing AgentCottage research-kickoff review session",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T19:15:20Z",
+        "outcome": "passed",
+        "checks": "Opened the exact PNG. Reconciled all 48 first audit assignments, actual day-79 attribution after day-80 selection, withheld confirmation, and the separate counterfactual start receipt.",
+        "attestation_refs": [
+          "joint-figure-review"
+        ]
+      }
     }
   ]
 }
