@@ -67,7 +67,7 @@ cmp "$result_dir/AgentCottage-H1-Resilience.png" output/figures/AgentCottage-H1-
 The red run exited 101 with five expected assertion failures. The final
 candidate passed 18 R2, 18 M2 local rehearsal and 15 H3 feasibility Rust
 tests, plus format, strict offline Clippy, CLI assertions and byte-identical
-figure and trace replay. Displayed temporary paths in the retained logs are
+figure and trace replay. Temporary paths and trailing whitespace in the retained transcripts are
 normalized. [Red log](red.log) · [Green log](green.log) ·
 [Exact-head transcript](verification.log) · [CLI fixture](cli-fixture.json) ·
 [Trace](cli-first.json)

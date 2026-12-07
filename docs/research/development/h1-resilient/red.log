@@ -4,32 +4,32 @@
 
 running 7 tests
 test tests::resilient_inquiry::a_quorum_cannot_override_a_current_contradiction_and_advisory_evidence ... ok
-test tests::resilient_inquiry::all_prespecified_relay_erasure_masks_preserve_exact_sources_and_charge_fallback ... 
+test tests::resilient_inquiry::all_prespecified_relay_erasure_masks_preserve_exact_sources_and_charge_fallback ...
 thread 'tests::resilient_inquiry::all_prespecified_relay_erasure_masks_preserve_exact_sources_and_charge_fallback' (320616688) panicked at src/tests/resilient_inquiry.rs:79:9:
 assertion `left == right` failed
   left: 1
  right: 0
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 FAILED
-test tests::resilient_inquiry::attributable_upstream_requests_use_the_same_budget_headroom ... 
+test tests::resilient_inquiry::attributable_upstream_requests_use_the_same_budget_headroom ...
 thread 'tests::resilient_inquiry::attributable_upstream_requests_use_the_same_budget_headroom' (320616689) panicked at src/tests/resilient_inquiry.rs:79:9:
 assertion `left == right` failed
   left: 1
  right: 0
 FAILED
-test tests::resilient_inquiry::counts_distinct_witnesses_across_relays_and_requires_matching_bindings ... 
+test tests::resilient_inquiry::counts_distinct_witnesses_across_relays_and_requires_matching_bindings ...
 thread 'tests::resilient_inquiry::counts_distinct_witnesses_across_relays_and_requires_matching_bindings' (320616690) panicked at src/tests/resilient_inquiry.rs:124:5:
 assertion `left == right` failed
   left: ["resilient-route-0", "resilient-route-1", "resilient-route-2", "resilient-route-3"]
  right: ["resilient-route-0", "resilient-route-1"]
 FAILED
-test tests::resilient_inquiry::grant_and_independent_effect_confirmation_remain_separate ... 
+test tests::resilient_inquiry::grant_and_independent_effect_confirmation_remain_separate ...
 thread 'tests::resilient_inquiry::grant_and_independent_effect_confirmation_remain_separate' (320616691) panicked at src/tests/resilient_inquiry.rs:200:5:
 assertion `left == right` failed
   left: Select(81)
  right: Select(80)
 FAILED
-test tests::resilient_inquiry::no_authenticated_coverage_needs_all_twenty_six_schedule_contacts ... 
+test tests::resilient_inquiry::no_authenticated_coverage_needs_all_twenty_six_schedule_contacts ...
 thread 'tests::resilient_inquiry::no_authenticated_coverage_needs_all_twenty_six_schedule_contacts' (320616692) panicked at src/tests/resilient_inquiry.rs:79:9:
 assertion `left == right` failed
   left: 1

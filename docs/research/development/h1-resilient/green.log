@@ -27,4 +27,3 @@ test tests::resilient_inquiry::no_authenticated_coverage_needs_all_twenty_six_sc
 test tests::resilient_inquiry::one_dishonest_witness_cannot_hide_a_late_governing_or_conflicting_receipt ... ok
 
 test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.01s
-
