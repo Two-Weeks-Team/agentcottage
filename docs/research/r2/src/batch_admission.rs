@@ -25,6 +25,14 @@ pub(crate) struct Plan {
     cases: Vec<Assigned>,
 }
 
+impl Plan {
+    pub(crate) fn matches_directory(&self, case_id: &str, pin: &str) -> bool {
+        self.cases
+            .iter()
+            .any(|row| row.case_id == case_id && row.directory_sha256 == pin)
+    }
+}
+
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Assigned {
@@ -44,6 +52,43 @@ pub(crate) struct Capture {
     preparation_stderr: String,
     preparation_exit: i32,
     cases: Vec<CaseCapture>,
+}
+
+impl Capture {
+    pub(crate) fn preparation_pin(&self) -> String {
+        digest_hex(self.preparation_request_json.as_bytes())
+    }
+
+    pub(crate) fn matches_origin(
+        &self,
+        root: &str,
+        arm: Arm,
+        terminal: &str,
+        replies: &[String],
+        reliance: Option<bool>,
+    ) -> bool {
+        let Some(case) = self.cases.iter().find(|case| case.case_id == root) else {
+            return false;
+        };
+        let process = match arm {
+            Arm::Candidate => &case.candidate,
+            Arm::ScheduleBroadcast => &case.schedule_broadcast,
+            _ => return false,
+        };
+        matches!(process.frames.last(), Some(Frame::Stdout(frame)) if frame == terminal)
+            && reliance.is_none_or(|expected| {
+                serde_json::from_str::<Terminal>(terminal)
+                    .is_ok_and(|value| value.relied_on_proof == expected)
+            })
+            && process
+                .frames
+                .iter()
+                .filter_map(|frame| match frame {
+                    Frame::Stdin(reply) => Some(reply),
+                    Frame::Stdout(_) => None,
+                })
+                .eq(replies)
+    }
 }
 
 #[derive(Deserialize)]
@@ -236,10 +281,10 @@ fn replay<'a>(
 }
 
 pub(crate) fn audit(
-    plan: Plan,
-    capture: Capture,
-    transport: Transport,
-    oracle: Oracle,
+    plan: &Plan,
+    capture: &Capture,
+    transport: &Transport,
+    oracle: &Oracle,
     oracle_pin: &str,
 ) -> Result<Report, String> {
     if plan.schema != "agentcottage.h1.batch-delivery-plan.v1"
@@ -254,7 +299,7 @@ pub(crate) fn audit(
     }
     let trust =
         Trust::from_pinned_bytes(capture.trust_json.as_bytes(), &plan.witness_trust_sha256)?;
-    let prepared = verify_preparation(&plan, &capture, &transport, &trust)?;
+    let prepared = verify_preparation(plan, capture, transport, &trust)?;
     let prepared: BTreeMap<_, _> = prepared
         .iter()
         .map(|row| (row.case_id.as_str(), row))

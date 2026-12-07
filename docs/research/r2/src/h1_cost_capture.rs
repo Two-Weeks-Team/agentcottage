@@ -87,6 +87,91 @@ pub(crate) struct Capture {
     signatures: Signatures,
 }
 
+impl Capture {
+    pub(crate) fn match_batch_delivery(
+        &self,
+        plan: &crate::batch_admission::Plan,
+        delivery: &crate::batch_admission::Capture,
+        source: &source::Observations,
+        runs: &crate::crossed::Runs,
+    ) -> Result<(), String> {
+        let [cell] = runs.cells.as_slice() else {
+            return Err("batch delivery requires one supplied crossed profile".into());
+        };
+        let attempts: Vec<_> = self
+            .meter
+            .iter()
+            .filter(|row| !row.event.kind.is_policy_contact())
+            .collect();
+        let [attempt] = attempts.as_slice() else {
+            return Err("batch delivery physical preparation inventory disagrees".into());
+        };
+        if attempt.event.id != format!("batch-preparation-{}", delivery.preparation_pin())
+            || attempt.event.payer != Arm::Candidate
+            || attempt.event.kind != Kind::Acquire
+            || attempt.event.phase != Phase::BeforeEpisode
+            || attempt.event.operation != "local-coverage-prepare"
+            || attempt.event.endpoint != "registry-fixture"
+            || attempt.event.outcome != Outcome::Delivered
+            || attempt.units != 1
+            || !cell.allocation.rows.iter().any(|row| {
+                row.request_id == attempt.event.id && row.beneficiaries == [Arm::Candidate]
+            })
+        {
+            return Err(
+                "batch delivery does not match the authenticated preparation charge".into(),
+            );
+        }
+        let processes = source.proof_processes();
+        for assignment in self
+            .assignments
+            .iter()
+            .filter(|row| matches!(row.arm, Arm::Candidate | Arm::ScheduleBroadcast))
+        {
+            if assignment.key != cell.key
+                || !plan.matches_directory(&assignment.root, &assignment.directory_sha256)
+            {
+                return Err("batch delivery assignment disagrees with the supplied profile".into());
+            }
+            let reliance = if assignment.arm == Arm::Candidate {
+                Some(
+                    cell.policy
+                        .rows
+                        .iter()
+                        .find(|row| row.arm == assignment.arm && row.root == assignment.root)
+                        .ok_or("missing candidate proof-use record")?
+                        .relied_on_proof,
+                )
+            } else {
+                None
+            };
+            let launches: Vec<_> = self
+                .launches
+                .iter()
+                .filter(|row| row.run == assignment.run && row.kind.is_policy_contact())
+                .collect();
+            let matched = processes
+                .get(assignment.run.as_str())
+                .and_then(|process| process.common_origin(&launches))
+                .is_some_and(|(terminal, replies)| {
+                    delivery.matches_origin(
+                        &assignment.root,
+                        assignment.arm,
+                        terminal,
+                        &replies,
+                        reliance,
+                    )
+                });
+            if !matched {
+                return Err(
+                    "batch delivery terminal or reply differs from the admitted source".into(),
+                );
+            }
+        }
+        Ok(())
+    }
+}
+
 #[derive(Serialize)]
 pub(crate) struct Admission {
     pub(crate) physical_attempts: usize,

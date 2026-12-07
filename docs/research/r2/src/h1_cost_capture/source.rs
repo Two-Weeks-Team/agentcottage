@@ -67,6 +67,36 @@ pub(super) struct Process {
 }
 
 impl Process {
+    pub(super) fn common_origin(&self, launches: &[&Launch]) -> Option<(&str, Vec<String>)> {
+        if self.interface != Interface::CommonAdapter || self.reads.len() != launches.len() {
+            return None;
+        }
+        let terminal = self.terminal_json.as_deref()?;
+        let replies = self
+            .reads
+            .iter()
+            .zip(launches)
+            .map(|(read, launch)| {
+                let request: Request = serde_json::from_str(&launch.request_json).ok()?;
+                let consumed: serde_json::Value =
+                    serde_json::from_str(read.consumed_json.as_deref()?).ok()?;
+                let response = consumed
+                    .get("route_reply")
+                    .filter(|reply| !reply.is_null())?;
+                Some(
+                    serde_json::json!({
+                        "sequence": request.sequence,
+                        "route": request.endpoint,
+                        "response": response
+                    })
+                    .to_string()
+                        + "\n",
+                )
+            })
+            .collect::<Option<Vec<_>>>()?;
+        Some((terminal, replies))
+    }
+
     pub(super) fn replay_modern_proof(
         &self,
         directory_pin: &str,

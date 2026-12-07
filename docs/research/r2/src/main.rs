@@ -200,7 +200,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             let capture = read_pinned_private(capture, capture_pin, "batch delivery capture")?;
             let transport = read_pinned_private(transport, transport_pin, "batch delivery transport")?;
             let oracle = read_pinned_private(oracle, oracle_pin, "batch delivery oracle")?;
-            emit(&batch_admission::audit(plan, capture, transport, oracle, oracle_pin)?)?;
+            emit(&batch_admission::audit(&plan, &capture, &transport, &oracle, oracle_pin)?)?;
             Ok(0)
         }
         [command, plan, plan_pin, oracle, oracle_pin, runs, runs_pin, roster, roster_pin, evidence, evidence_pin, transport @ ..]
@@ -209,9 +209,11 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 || (command == "score-h1-crossed-source-admitted-development" && transport.len() == 10)
                 || (command == "score-h1-crossed-condition-admitted-development" && transport.len() == 12)
                 || (command == "score-h1-h2-crossed-joint-development" && transport.len() == 16)
+                || (command == "score-h1-h2-crossed-batch-delivery-development" && transport.len() == 24)
                 || (matches!(command.as_str(), "score-h1-h2-crossed-composed-development" | "score-h1-h2-crossed-proof-replay-development") && transport.len() == 18) =>
         {
             let require_proof_replay = command == "score-h1-h2-crossed-proof-replay-development";
+            let require_batch_delivery = command == "score-h1-h2-crossed-batch-delivery-development";
             let plan = read_pinned_private(plan, plan_pin, "H1 crossed plan")?;
             let oracle = read_pinned_private(oracle, oracle_pin, "H1 crossed oracle")?;
             let runs = read_pinned_private(runs, runs_pin, "H1 crossed runs")?;
@@ -226,6 +228,11 @@ fn execute(args: &[String]) -> Result<u8, String> {
             let admission = h1_cost_capture::admit(&binding, oracle_pin, &roster, &capture, &runs)?;
             if let [scope, scope_pin, observations, observations_pin, source_inputs @ ..] = transport {
                 let extra = source_inputs.get(6..).unwrap_or_default();
+                let (extra, delivery_inputs) = if require_batch_delivery {
+                    extra.split_at(8)
+                } else {
+                    (extra, &[][..])
+                };
                 let (inventory_input, joint_inputs) = match extra {
                     [inventory, inventory_pin, joint_inputs @ ..] if matches!(extra.len(), 2 | 8) =>
                         (Some((inventory, inventory_pin)), joint_inputs),
@@ -242,6 +249,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 let mut condition_report = None;
                 let mut joint_report = None;
                 let mut proof_report = None;
+                let mut delivery_report = None;
                 if coverage.permits_score()
                     && let [source_scope, source_scope_pin, broker, broker_pin, source, source_pin, ..] = source_inputs
                 {
@@ -284,6 +292,24 @@ fn execute(args: &[String]) -> Result<u8, String> {
                         crossed::validate_authenticated(&plan, plan_pin, &oracle, &runs)?;
                         use h1_cost_capture::joint::PlanInput;
                         let joint_plan = match inventory_input {
+                            Some((_, inventory_pin)) if require_batch_delivery => {
+                                let frozen: h1_cost_capture::joint::DeliveryBoundPlan =
+                                    read_pinned_private(joint_plan, joint_plan_pin, "delivery-bound joint plan")?;
+                                let [batch_plan, batch_plan_pin, batch, batch_pin, batch_transport, batch_transport_pin] =
+                                    delivery_inputs else {
+                                    return Err("missing delivery input references".into());
+                                };
+                                frozen.verify_delivery_pins(batch_plan_pin, batch_pin, batch_transport_pin)?;
+                                delivery_report = Some((|| {
+                                    let batch_plan = read_pinned_private(batch_plan, batch_plan_pin, "bound batch delivery plan")?;
+                                    let batch = read_pinned_private(batch, batch_pin, "bound batch delivery capture")?;
+                                    let batch_transport = read_pinned_private(batch_transport, batch_transport_pin, "bound batch delivery transport")?;
+                                    let report = batch_admission::audit(&batch_plan, &batch, &batch_transport, &oracle, oracle_pin)?;
+                                    capture.match_batch_delivery(&batch_plan, &batch, &source, &runs)?;
+                                    Ok::<_, String>(report)
+                                })());
+                                PlanInput::DeliveryBound { plan: frozen, inventory_pin }
+                            }
                             Some((_, inventory_pin)) if require_proof_replay => {
                                 let frozen: h1_cost_capture::joint::ProofBoundPlan =
                                     read_pinned_private(joint_plan, joint_plan_pin, "proof-bound joint plan")?;
@@ -324,6 +350,11 @@ fn execute(args: &[String]) -> Result<u8, String> {
                         if let Some(proof) = proof_report.as_ref() {
                             for profile in proof.withheld_profiles() {
                                 withheld.entry(profile).or_insert("candidate proof replay disagrees or is unavailable");
+                            }
+                        }
+                        if delivery_report.as_ref().is_some_and(Result::is_err) {
+                            for cell in &runs.cells {
+                                withheld.entry(cell.key).or_insert("batch delivery qualification disagrees or is unavailable");
                             }
                         }
                         crossed::score_admitted_inquiry(&plan, plan_pin, &oracle, &runs, &withheld)?
@@ -390,6 +421,15 @@ fn execute(args: &[String]) -> Result<u8, String> {
                             output["schema"] = serde_json::json!("agentcottage.h1h2.crossed-proof-replay-development.v1");
                             output["scope"] = serde_json::json!("synthetic_shared_proof_replay_and_effect_capture");
                             output["proof"] = serde_json::json!(proof_report);
+                        }
+                        if require_batch_delivery {
+                            output["schema"] = serde_json::json!("agentcottage.h1h2.crossed-batch-delivery-development.v1");
+                            output["scope"] = serde_json::json!("synthetic_shared_batch_delivery_and_effect_capture");
+                            output["delivery"] = match delivery_report {
+                                Some(Ok(report)) => serde_json::json!({"audit": report}),
+                                Some(Err(reason)) => serde_json::json!({"issue": reason}),
+                                None => serde_json::Value::Null,
+                            };
                         }
                     }
                 }

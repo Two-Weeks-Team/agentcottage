@@ -38,6 +38,38 @@ pub(crate) enum PlanInput<'a> {
         plan: ProofBoundPlan,
         inventory_pin: &'a str,
     },
+    DeliveryBound {
+        plan: DeliveryBoundPlan,
+        inventory_pin: &'a str,
+    },
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct DeliveryBoundPlan {
+    schema: String,
+    delivery_plan_sha256: String,
+    delivery_capture_sha256: String,
+    delivery_transport_sha256: String,
+    conditioned: ConditionBoundPlan,
+}
+
+impl DeliveryBoundPlan {
+    pub(crate) fn verify_delivery_pins(
+        &self,
+        plan_pin: &str,
+        capture_pin: &str,
+        transport_pin: &str,
+    ) -> Result<(), String> {
+        if self.schema != "agentcottage.h1h2.crossed-batch-delivery-plan.v1"
+            || self.delivery_plan_sha256 != plan_pin
+            || self.delivery_capture_sha256 != capture_pin
+            || self.delivery_transport_sha256 != transport_pin
+        {
+            return Err("joint plan delivery pins disagree".into());
+        }
+        Ok(())
+    }
 }
 
 #[derive(Deserialize)]
@@ -156,6 +188,13 @@ pub(crate) fn admit(input: Input<'_>, inquiry: Inquiry<'_>) -> Result<Report, St
         } => (
             plan.conditioned.verify_inventory(inventory_pin)?,
             "agentcottage.h1h2.crossed-proof-replay-capture-signature.v1",
+        ),
+        PlanInput::DeliveryBound {
+            plan,
+            inventory_pin,
+        } => (
+            plan.conditioned.verify_inventory(inventory_pin)?,
+            "agentcottage.h1h2.crossed-batch-delivery-capture-signature.v1",
         ),
     };
     let observations = input.observations;
