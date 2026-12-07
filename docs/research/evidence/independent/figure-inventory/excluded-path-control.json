@@ -1,0 +1,324 @@
+{
+  "distinct_checked_git_sources": 120,
+  "distinct_verified_image_digests": 13,
+  "entry_scopes": {
+    "conditional_arithmetic": 5,
+    "development_fixture_observation": 16,
+    "sealed_fixture_observation": 6
+  },
+  "entry_statuses": {
+    "awaiting_asset": 1,
+    "verified": 26
+  },
+  "evidence_cutoff": "d2f07100e93802f9e98a1fece7937b743dd6e1bf",
+  "manifests": [
+    {
+      "checked_repository_references": 13,
+      "entries": [
+        {
+          "claim_id": "stage1-comparison-admission",
+          "entry_id": "h1_h2-v07",
+          "scope": "development_fixture_observation",
+          "status": "verified"
+        },
+        {
+          "claim_id": "native-successor-receipt-development",
+          "entry_id": "m2-v07",
+          "scope": "development_fixture_observation",
+          "status": "verified"
+        }
+      ],
+      "issues": [],
+      "manifest": "docs/research/evidence/independent/image-manifest.evidence-boundaries.json",
+      "protected_references_unopened": 0,
+      "repository_references": 13,
+      "sha256": "61f09d3cc4b15fd9aaa21249f6f4a7613c2fd7f181944e5ae985a7e622dc2205"
+    },
+    {
+      "checked_repository_references": 6,
+      "entries": [
+        {
+          "claim_id": "R21-H1-BUDGET",
+          "entry_id": "r21-h1-observed-baseline-figure",
+          "scope": "sealed_fixture_observation",
+          "status": "verified"
+        },
+        {
+          "claim_id": "R21-H1-CONDITIONAL-BUDGET",
+          "entry_id": "r21-h1-conditional-figure-draft",
+          "scope": "conditional_arithmetic",
+          "status": "awaiting_asset"
+        },
+        {
+          "claim_id": "R21-H2-SOURCE",
+          "entry_id": "r21-h2-source-baseline-figure",
+          "scope": "sealed_fixture_observation",
+          "status": "verified"
+        },
+        {
+          "claim_id": "R21-H2-CONFIRMATION",
+          "entry_id": "r21-h2-confirmation-baseline-figure",
+          "scope": "sealed_fixture_observation",
+          "status": "verified"
+        }
+      ],
+      "issues": [],
+      "manifest": "docs/research/evidence/independent/image-manifest.example.json",
+      "protected_references_unopened": 3,
+      "repository_references": 6,
+      "sha256": "5033226e2c4436c73375c190ba60386237870f629f44b513a63b62c7bd6b89f8"
+    },
+    {
+      "checked_repository_references": 10,
+      "entries": [
+        {
+          "claim_id": "H1-DEV-BATCH-DELIVERY-CROSS",
+          "entry_id": "h1-delivery-observed-profiles",
+          "scope": "development_fixture_observation",
+          "status": "verified"
+        },
+        {
+          "claim_id": "H1-CALC-DELIVERY-CONTACT-THRESHOLD",
+          "entry_id": "h1-delivery-arithmetic-threshold",
+          "scope": "conditional_arithmetic",
+          "status": "verified"
+        }
+      ],
+      "issues": [],
+      "manifest": "docs/research/evidence/independent/image-manifest.h1-batch-delivery.json",
+      "protected_references_unopened": 0,
+      "repository_references": 10,
+      "sha256": "1f0a41fc64e034fcbc50af8a4d35d7143bb68ce40893b7872ea5c1dce5e55f90"
+    },
+    {
+      "checked_repository_references": 12,
+      "entries": [
+        {
+          "claim_id": "H1-DEV-BATCH-OBSERVED-COSTS",
+          "entry_id": "h1-batch-profile-costs",
+          "scope": "development_fixture_observation",
+          "status": "verified"
+        },
+        {
+          "claim_id": "H1-CALC-THIRTY-PERCENT-REFERENCE",
+          "entry_id": "h1-batch-budget-reference",
+          "scope": "conditional_arithmetic",
+          "status": "verified"
+        }
+      ],
+      "issues": [],
+      "manifest": "docs/research/evidence/independent/image-manifest.h1-batch-preparation.json",
+      "protected_references_unopened": 0,
+      "repository_references": 12,
+      "sha256": "54b20a2c00fc13aeff4181e514597348c5cf0e5f13ba69d451bebb7eca8a240d"
+    },
+    {
+      "checked_repository_references": 11,
+      "entries": [
+        {
+          "claim_id": "H1-DEV-CAPTURE-SOURCE-SEPARATION",
+          "entry_id": "h1-transport-source-separation",
+          "scope": "development_fixture_observation",
+          "status": "verified"
+        },
+        {
+          "claim_id": "H1-DEV-DISPATCH-INTEGRITY",
+          "entry_id": "h1-dispatch-disagreement",
+          "scope": "development_fixture_observation",
+          "status": "verified"
+        }
+      ],
+      "issues": [],
+      "manifest": "docs/research/evidence/independent/image-manifest.h1-capture-controls.json",
+      "protected_references_unopened": 0,
+      "repository_references": 11,
+      "sha256": "7c00b0374542f05bec7e95f18e370f7b0ed782f39c51559b0b18560cdf7e556b"
+    },
+    {
+      "checked_repository_references": 9,
+      "entries": [
+        {
+          "claim_id": "H2-CONFIRMATION-INPUT-PARITY-DEV",
+          "entry_id": "h2-confirmation-parity-development",
+          "scope": "development_fixture_observation",
+          "status": "verified"
+        }
+      ],
+      "issues": [],
+      "manifest": "docs/research/evidence/independent/image-manifest.h2-confirmation-parity.json",
+      "protected_references_unopened": 0,
+      "repository_references": 9,
+      "sha256": "28f8931abf6bb85588e2a4157a43528f818e5ef1b779470b68311f89585c06c4"
+    },
+    {
+      "checked_repository_references": 8,
+      "entries": [
+        {
+          "claim_id": "H2-DEV-SHARED-FIRST-AUDIT-COVERAGE",
+          "entry_id": "h2-shared-first-audit-coverage",
+          "scope": "development_fixture_observation",
+          "status": "verified"
+        },
+        {
+          "claim_id": "H2-DEV-SHARED-ACTUAL-WRONG-DAY",
+          "entry_id": "h2-shared-actual-wrong-day",
+          "scope": "development_fixture_observation",
+          "status": "verified"
+        }
+      ],
+      "issues": [
+        "joint-figure-image: repository path outside the shareable inventory"
+      ],
+      "manifest": "docs/research/evidence/independent/image-manifest.h2-shared-assignment.json",
+      "protected_references_unopened": 0,
+      "repository_references": 9,
+      "sha256": "80ff15a20c5fa057cddfdb3aa2c50eecd2324599550edffc84a8d438ed6935e8"
+    },
+    {
+      "checked_repository_references": 8,
+      "entries": [
+        {
+          "claim_id": "H2-SIGNED-DEV-AUDIT-COVERAGE",
+          "entry_id": "h2-signed-audit-coverage",
+          "scope": "development_fixture_observation",
+          "status": "verified"
+        },
+        {
+          "claim_id": "H2-SIGNED-DEV-WRONG-WRITE",
+          "entry_id": "h2-signed-wrong-write",
+          "scope": "development_fixture_observation",
+          "status": "verified"
+        }
+      ],
+      "issues": [],
+      "manifest": "docs/research/evidence/independent/image-manifest.h2-signed-coverage.json",
+      "protected_references_unopened": 0,
+      "repository_references": 8,
+      "sha256": "b1c454b9fad3ad88a1f440e50d938a5e944618da8366c044ccf722992073de44"
+    },
+    {
+      "checked_repository_references": 7,
+      "entries": [
+        {
+          "claim_id": "M2-PREFLIGHT-CLOCK-INTERVAL",
+          "entry_id": "m2-paired-clock-derived-bounds",
+          "scope": "conditional_arithmetic",
+          "status": "verified"
+        }
+      ],
+      "issues": [],
+      "manifest": "docs/research/evidence/independent/image-manifest.m2-clock-preflight.json",
+      "protected_references_unopened": 0,
+      "repository_references": 7,
+      "sha256": "24cc904a4dd814292a90735f8fd6a630c04a4ac2a8c4ba989c2189f6470ce16d"
+    },
+    {
+      "checked_repository_references": 7,
+      "entries": [
+        {
+          "claim_id": "R2-H1-BUDGET",
+          "entry_id": "r2-h1-budget-figure",
+          "scope": "sealed_fixture_observation",
+          "status": "verified"
+        },
+        {
+          "claim_id": "R2-H2-SOURCE",
+          "entry_id": "r2-h2-source-figure",
+          "scope": "sealed_fixture_observation",
+          "status": "verified"
+        },
+        {
+          "claim_id": "R2-H2-CONFIRMATION",
+          "entry_id": "r2-h2-confirmation-figure",
+          "scope": "sealed_fixture_observation",
+          "status": "verified"
+        }
+      ],
+      "issues": [],
+      "manifest": "docs/research/evidence/independent/image-manifest.r2.json",
+      "protected_references_unopened": 2,
+      "repository_references": 7,
+      "sha256": "6124a795b9ccf26b210a32527a22826bda54a9c3dd721ac30307d4dfb386a721"
+    },
+    {
+      "checked_repository_references": 7,
+      "entries": [
+        {
+          "claim_id": "R21-H1-CONDITIONAL-BUDGET",
+          "entry_id": "r21-h1-conditional-figure",
+          "scope": "conditional_arithmetic",
+          "status": "verified"
+        }
+      ],
+      "issues": [],
+      "manifest": "docs/research/evidence/independent/image-manifest.r21-conditional.json",
+      "protected_references_unopened": 0,
+      "repository_references": 7,
+      "sha256": "aab6eee8cb60afe5d62ad0b240d1d742918b8ce268e5a9b8cf522bd169bdef96"
+    },
+    {
+      "checked_repository_references": 8,
+      "entries": [
+        {
+          "claim_id": "H1-DEV-R21-ADDRESSED-CONTACTS",
+          "entry_id": "frozen-r21-addressed-contacts",
+          "scope": "development_fixture_observation",
+          "status": "verified"
+        },
+        {
+          "claim_id": "H1-DEV-R21-CHILD-PHASES",
+          "entry_id": "frozen-r21-child-phases",
+          "scope": "development_fixture_observation",
+          "status": "verified"
+        }
+      ],
+      "issues": [],
+      "manifest": "docs/research/evidence/independent/image-manifest.r21-frozen-phases.json",
+      "protected_references_unopened": 0,
+      "repository_references": 8,
+      "sha256": "c6110dc09fc5e183336a676d1b0bef2ed7594447bc77495c0591677d9779d496"
+    },
+    {
+      "checked_repository_references": 7,
+      "entries": [
+        {
+          "claim_id": "H1-DEV-R21-DIRECT-REGISTRY-CONTROL",
+          "entry_id": "r21-registry-availability",
+          "scope": "development_fixture_observation",
+          "status": "verified"
+        }
+      ],
+      "issues": [],
+      "manifest": "docs/research/evidence/independent/image-manifest.r21-registry-availability.json",
+      "protected_references_unopened": 0,
+      "repository_references": 7,
+      "sha256": "6cb5153c9cd1694d0e2e6a9e6e9cb2637ea0f646768ed25c206eb2266d66cd89"
+    },
+    {
+      "checked_repository_references": 9,
+      "entries": [
+        {
+          "claim_id": "H1-DEV-COMPOSED-CONDITION",
+          "entry_id": "stage1-composed-h1",
+          "scope": "development_fixture_observation",
+          "status": "verified"
+        },
+        {
+          "claim_id": "H2-DEV-COMPOSED-EFFECTS",
+          "entry_id": "stage1-composed-h2",
+          "scope": "development_fixture_observation",
+          "status": "verified"
+        }
+      ],
+      "issues": [],
+      "manifest": "docs/research/evidence/independent/image-manifest.stage1-composed-admission.json",
+      "protected_references_unopened": 0,
+      "repository_references": 9,
+      "sha256": "48b8d24da62bbc30ddcbced8394205819b1b2f0ed9c229016dd7f316307a7ee5"
+    }
+  ],
+  "nonempty_issue_manifests": 1,
+  "protected_references_dereferenced": 0,
+  "schema_sha256": "3e3bc8d4071b2310ae264d1cc2f2b62c4109d53036838078d7b4d15c6c344d95",
+  "scope": "metadata and exact-Git audit of existing schema-based figure manifests"
+}
