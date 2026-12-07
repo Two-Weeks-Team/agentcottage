@@ -4,12 +4,12 @@ use crate::{
     model::{Grant, Source},
     signed::digest_hex,
 };
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
 const SCHEMA: &str = "agentcottage.h1.preloaded-proof-capture-development.v1";
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Capture {
     schema: String,
@@ -18,6 +18,12 @@ pub(crate) struct Capture {
     meter: Meter,
     allocation: AllocationPlan,
     proof_basis: ProofBasis,
+}
+
+impl Capture {
+    pub(crate) fn cell_sha256(&self) -> String {
+        digest_hex(self.cell_json.as_bytes())
+    }
 }
 
 #[derive(Deserialize)]
@@ -177,7 +183,7 @@ pub(crate) fn admit(
         return Err("unassigned captured policy session".into());
     }
 
-    let raw_sha = digest_hex(capture.cell_json.as_bytes());
+    let raw_sha = capture.cell_sha256();
     for row in &basis.rows {
         if row.arm != Arm::Candidate
             || row.proof_use_ref != format!("{raw_sha}/candidate/{}", row.root)

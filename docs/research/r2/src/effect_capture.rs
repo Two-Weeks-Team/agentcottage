@@ -6,7 +6,7 @@ use crate::{
     model::{Grant, Source},
     signed::digest_hex,
 };
-use serde::{Deserialize, de::DeserializeOwned};
+use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use std::collections::BTreeMap;
 
 const SCHEMA: &str = "agentcottage.h2.effect-capture-development.v1";
@@ -15,18 +15,18 @@ const SCHEMA: &str = "agentcottage.h2.effect-capture-development.v1";
 #[serde(deny_unknown_fields)]
 pub(crate) struct Capture {
     schema: String,
-    rows: Vec<CapturedRun>,
+    pub(crate) rows: Vec<CapturedRun>,
 }
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct CapturedRun {
-    scope: Scope,
-    authority: Authority,
-    inquiry_terminal_json: String,
-    execution: ProcessReceipt,
-    runtime: Option<ProcessReceipt>,
-    audit: CapturedAudit,
+pub(crate) struct CapturedRun {
+    pub(crate) scope: Scope,
+    pub(crate) authority: Authority,
+    pub(crate) inquiry_terminal_json: String,
+    pub(crate) execution: ProcessReceipt,
+    pub(crate) runtime: Option<ProcessReceipt>,
+    pub(crate) audit: CapturedAudit,
 }
 
 #[derive(Deserialize)]
@@ -39,9 +39,9 @@ struct TerminalInquiry {
     grant: Grant,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
-struct ProcessReceipt {
+pub(crate) struct ProcessReceipt {
     exit: i32,
     stdout: String,
     stderr: String,
@@ -56,9 +56,9 @@ impl ProcessReceipt {
     }
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
-struct CapturedAudit {
+pub(crate) struct CapturedAudit {
     reader: Reader,
     unresolved_reason: Option<UnresolvedReason>,
     receipt_json: String,

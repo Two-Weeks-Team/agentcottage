@@ -7,6 +7,8 @@ use crate::{
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
+pub(crate) mod attestation;
+
 const PLAN_SCHEMA: &str = "agentcottage.h1h2.linked-development-plan.v1";
 const OBSERVATION_SCHEMA: &str = "agentcottage.h1h2.linked-development-observations.v1";
 
@@ -18,7 +20,7 @@ pub(crate) struct Plan {
     rows: Vec<Assignment>,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct Assignment {
     arm: Arm,
