@@ -1,0 +1,7 @@
+independent_verifier_head=00d02164019ec922b1eddaa037ccb7ea9d2ef785
+$ git archive <head> -- <checker> <first.json> | tar -xf - -C <exact-archive>
+exit=0
+$ timeout 30 python3 -B <exact-archive>/verify_batch.py <batch-evidence> <prior-evidence> <candidate> <archived-check>
+exit=0
+$ cmp exact first.json to independently replayed summary
+exit=0

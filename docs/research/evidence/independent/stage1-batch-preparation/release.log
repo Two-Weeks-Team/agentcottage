@@ -1,0 +1,87 @@
+$ env -u CARGO_ENCODED_RUSTFLAGS RUSTFLAGS=--remap-path-prefix=/private/tmp/agentcottage-batch-review.JqHUjI/source=/source/agentcottage CARGO_TARGET_DIR=/tmp/agentcottage-batch-review.JqHUjI/release-a CARGO_BUILD_JOBS=2 timeout 60 cargo build --release --locked --offline --manifest-path docs/research/r2/Cargo.toml
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling generic-array v0.14.7
+   Compiling proc-macro2 v1.0.107
+   Compiling semver v1.0.28
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling rustc_version v0.4.1
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling serde_core v1.0.228
+   Compiling digest v0.10.7
+   Compiling curve25519-dalek v4.1.3
+   Compiling cfg-if v1.0.5
+   Compiling zmij v1.0.23
+   Compiling cpufeatures v0.2.17
+   Compiling syn v2.0.119
+   Compiling serde v1.0.228
+   Compiling subtle v2.6.1
+   Compiling serde_json v1.0.150
+   Compiling signature v2.2.0
+   Compiling zeroize v1.9.2
+   Compiling ed25519 v2.2.3
+   Compiling serde_derive v1.0.228
+   Compiling sha2 v0.10.9
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling ed25519-dalek v2.2.0
+   Compiling agentcottage-research v0.2.1 (/private/tmp/agentcottage-batch-review.JqHUjI/source/docs/research/r2)
+    Finished `release` profile [optimized] target(s) in 30.02s
+exit=0
+$ env -u CARGO_ENCODED_RUSTFLAGS RUSTFLAGS=--remap-path-prefix=/private/tmp/agentcottage-batch-review.JqHUjI/evidence=/source/agentcottage CARGO_TARGET_DIR=/tmp/agentcottage-batch-review.JqHUjI/independent-release-b CARGO_BUILD_JOBS=2 timeout 60 cargo build --release --locked --offline --manifest-path docs/research/r2/Cargo.toml
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling generic-array v0.14.7
+   Compiling proc-macro2 v1.0.107
+   Compiling semver v1.0.28
+   Compiling libc v0.2.191
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling rustc_version v0.4.1
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling serde_core v1.0.228
+   Compiling digest v0.10.7
+   Compiling curve25519-dalek v4.1.3
+   Compiling cfg-if v1.0.5
+   Compiling zmij v1.0.23
+   Compiling cpufeatures v0.2.17
+   Compiling syn v2.0.119
+   Compiling serde v1.0.228
+   Compiling subtle v2.6.1
+   Compiling serde_json v1.0.150
+   Compiling zeroize v1.9.2
+   Compiling signature v2.2.0
+   Compiling ed25519 v2.2.3
+   Compiling serde_derive v1.0.228
+   Compiling sha2 v0.10.9
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling ed25519-dalek v2.2.0
+   Compiling agentcottage-research v0.2.1 (/private/tmp/agentcottage-batch-review.JqHUjI/evidence/docs/research/r2)
+    Finished `release` profile [optimized] target(s) in 30.01s
+exit=0
+$ cmp /tmp/agentcottage-batch-review.JqHUjI/release-a/release/agentcottage-research /tmp/agentcottage-batch-review.JqHUjI/independent-release-b/release/agentcottage-research
+exit=0
+$ shasum -a 256 /tmp/agentcottage-batch-review.JqHUjI/release-a/release/agentcottage-research /tmp/agentcottage-batch-review.JqHUjI/independent-release-b/release/agentcottage-research
+24b53aae6a584f2d7e015797cfeefbb89385ee19a95cb779ef78f2ce0d4fe2d0  /tmp/agentcottage-batch-review.JqHUjI/release-a/release/agentcottage-research
+24b53aae6a584f2d7e015797cfeefbb89385ee19a95cb779ef78f2ce0d4fe2d0  /tmp/agentcottage-batch-review.JqHUjI/independent-release-b/release/agentcottage-research
+exit=0
+$ codesign --verify --strict /tmp/agentcottage-batch-review.JqHUjI/release-a/release/agentcottage-research
+exit=0
+$ codesign --verify --strict /tmp/agentcottage-batch-review.JqHUjI/independent-release-b/release/agentcottage-research
+exit=0
+$ timeout 55 python3 -B docs/research/development/stage1-batch-preparation/replay.py /tmp/agentcottage-batch-review.JqHUjI/release-a/release/agentcottage-research /tmp/agentcottage-stage1-release.tHAfVd/complete/target-frozen/release/agentcottage-research /tmp/agentcottage-batch-review.JqHUjI/projection.py /tmp/agentcottage-batch-review.JqHUjI/release-replay
+{"omitted_refresh":"transport_only","preparation_refusals":4,"prepared_roots":4,"schedule_requests":17,"separate_refresh":{"broadcast":26,"budget":"failed","candidate":19,"full_h1":"inconclusive","source_exact":12,"source_losses":0},"single_batch":{"broadcast":26,"budget":"passed","candidate":18,"full_h1":"inconclusive","source_exact":12,"source_losses":0}}
+exit=0
+$ diff -qr <debug-replay> <release-replay>
+exit=0
