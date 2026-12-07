@@ -133,6 +133,28 @@ def move_same_root_preparations(runs, evidence):
     return moved_runs, moved_evidence
 
 
+def remove_costs(cell, evidence, removed_ids):
+    cell["meter"]["requests"] = [row for row in cell["meter"]["requests"] if row["id"] not in removed_ids]
+    cell["allocation"]["rows"] = [row for row in cell["allocation"]["rows"] if row["request_id"] not in removed_ids]
+    evidence["launches"] = [row for row in evidence["launches"] if row["id"] not in removed_ids]
+    evidence["meter"] = [row for row in evidence["meter"] if row["event"]["id"] not in removed_ids]
+    row = next(row for row in evidence["allocation_pins"] if row["key"] == cell["key"])
+    row["sha256"] = pin(cell["allocation"])
+
+
+def without_assignment(runs, evidence, cell_index, predicate):
+    smaller_runs, smaller_evidence = copy.deepcopy((runs, evidence))
+    cell = smaller_runs["cells"][cell_index]
+    removed = {(row["root"], row["arm"]) for row in cell["policy"]["rows"] if predicate(row)}
+    cell["policy"]["rows"] = [row for row in cell["policy"]["rows"] if (row["root"], row["arm"]) not in removed]
+    cell["outcomes"] = [row for row in cell["outcomes"] if (row["root"], row["arm"]) not in removed]
+    removed_ids = {row["id"] for row in cell["meter"]["requests"] if (row["root"], row["payer"]) in removed}
+    remove_costs(cell, smaller_evidence, removed_ids)
+    smaller_evidence["assignments"] = [row for row in smaller_evidence["assignments"]
+                                       if row["key"] != cell["key"] or (row["root"], row["arm"]) not in removed]
+    return smaller_runs, smaller_evidence
+
+
 def main(meter_version=1, check_run_binding=False):
     binary, out = (Path(arg).resolve() for arg in sys.argv[1:])
     out.mkdir(parents=True)
@@ -243,9 +265,60 @@ def main(meter_version=1, check_run_binding=False):
         changed_run["meter"][0]["run"] = evidence["assignments"][-1]["run"]
         refusals["edited-meter-run"] = invoke("edited-meter-run", runs, changed_run, 2,
                                               reason="independent meter run disagrees")
+    admission_controls = {}
+    if meter_version == 2:
+        incomplete, corresponding = without_assignment(
+            runs, evidence, 0, lambda row: row["arm"] == "candidate" and row["root"] == "public-ordinary-0")
+        refusals["short-policy-matrix"] = invoke("short-policy-matrix", incomplete, corresponding, 2,
+                                                  reason="complete root and arm matrix")
+        malformed = copy.deepcopy(runs)
+        malformed_evidence = copy.deepcopy(evidence)
+        malformed["cells"][0]["allocation"]["rows"][0]["beneficiaries"] = ["frozen_r21"]
+        malformed_evidence["allocation_pins"][0]["sha256"] = pin(malformed["cells"][0]["allocation"])
+        refusals["omitted-cost-payer"] = invoke("omitted-cost-payer", malformed, malformed_evidence, 2,
+                                                reason="allocation omits the request payer")
+        unobserved = copy.deepcopy(runs)
+        outcomes = unobserved["cells"][1]["outcomes"]
+        unobserved["cells"][1]["outcomes"] = [row for row in outcomes
+            if (row["arm"], row["root"]) != ("candidate", "public-ordinary-0")]
+        no_terminal = invoke("unrecorded-without-terminal", unobserved, evidence, 1)["report"]["cells"][1]
+        assert no_terminal["disposition"] == "inconclusive" and no_terminal["compared"] == []
+        assert no_terminal["arms"]["candidate"]["charged"] == 17
+        assert no_terminal["arms"]["candidate"]["source_unresolved_ids"] == ["public-ordinary-0"]
+        admission_controls["unrecorded-without-terminal"] = 17
+
+        stopped, stops = copy.deepcopy((runs, evidence))
+        cell = stopped["cells"][1]
+        pair = ("schedule_broadcast", "public-closure-0")
+        policy = next(row for row in cell["policy"]["rows"] if (row["arm"], row["root"]) == pair)
+        first, *rest = policy["attempts"]
+        policy["attempts"] = [first]
+        remove_costs(cell, stops, {contact["id"] for contact in rest})
+        next(row for row in cell["meter"]["requests"] if row["id"] == first["id"])["outcome"] = "unrecorded"
+        next(row for row in stops["meter"] if row["event"]["id"] == first["id"])["event"]["outcome"] = "unrecorded"
+        cell["outcomes"] = [row for row in cell["outcomes"] if (row["arm"], row["root"]) != pair]
+        stopped_cell = invoke("stopped-broadcast", stopped, stops, 1)["report"]["cells"][1]
+        assert stopped_cell["disposition"] == "inconclusive" and stopped_cell["compared"] == []
+        assert stopped_cell["arms"]["schedule_broadcast"]["charged"] == 24
+        assert stopped_cell["arms"]["schedule_broadcast"]["source_unresolved_ids"] == ["public-closure-0"]
+        admission_controls["stopped-broadcast"] = 24
+
+        three, partial_capture = without_assignment(runs, evidence, 0, lambda row: row["arm"] == "independent_comparator")
+        three["cells"][0]["policy"]["arms"].remove("independent_comparator")
+        three_cell = invoke("comparator-unavailable", three, partial_capture, 1)["report"]["cells"][0]
+        assert three_cell["disposition"] == "inconclusive" and len(three_cell["arms"]) == 3
+        assert three_cell["reason"] == "independently operated comparator missing"
+        admission_controls["comparator-unavailable"] = 3
+
+        reordered = {**evidence, "meter": list(reversed(evidence["meter"]))}
+        ordered_row_report = invoke("reordered-meter-index", runs, reordered, 1)["report"]
+        assert ordered_row_report == partial["report"]
+        admission_controls["reordered-meter-index"] = True
     summary = {"full_profiles": 144, "full_primary_passed": 99, "full_attempts": full["physical_attempts"],
                "partial_attempts": partial["physical_attempts"], "partial_primary_inconclusive": 98,
                "charged_preparation_retry": 2, "refusals": refusals}
+    if admission_controls:
+        summary["coverage_controls"] = admission_controls
     (out / "summary.json").write_bytes(encode(summary) + b"\n")
     print(encode(summary).decode())
 

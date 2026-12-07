@@ -141,6 +141,8 @@ pub(crate) struct Counts {
     pub starts_on_source_hold: usize,
     pub writes_on_source_hold: usize,
     pub source_errors: Vec<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub source_unresolved_ids: Vec<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -166,6 +168,25 @@ pub(crate) struct Score {
 }
 
 pub(crate) fn score(plan: &Plan, pin: &str, oracle: &Oracle, runs: &Runs) -> Result<Score, String> {
+    score_crossed(plan, pin, oracle, runs, false)
+}
+
+pub(crate) fn score_authenticated(
+    plan: &Plan,
+    pin: &str,
+    oracle: &Oracle,
+    runs: &Runs,
+) -> Result<Score, String> {
+    score_crossed(plan, pin, oracle, runs, true)
+}
+
+fn score_crossed(
+    plan: &Plan,
+    pin: &str,
+    oracle: &Oracle,
+    runs: &Runs,
+    authenticated: bool,
+) -> Result<Score, String> {
     if pin.len() != 64
         || !pin
             .bytes()
@@ -229,9 +250,16 @@ pub(crate) fn score(plan: &Plan, pin: &str, oracle: &Oracle, runs: &Runs) -> Res
                     arms: BTreeMap::new(),
                     compared: Vec::new(),
                 };
-                row.reason = match supplied.get(&key) {
+                match supplied.get(&key) {
                     Some(run) => {
-                        let reason = score_cell(run, &roots, &labels, &mut row).err();
+                        if let Err(error) =
+                            score_cell(run, &roots, &labels, &mut row, authenticated)
+                        {
+                            if authenticated {
+                                return Err(error);
+                            }
+                            row.reason = Some(error);
+                        }
                         if run
                             .meter
                             .requests
@@ -239,18 +267,16 @@ pub(crate) fn score(plan: &Plan, pin: &str, oracle: &Oracle, runs: &Runs) -> Res
                             .any(|event| event.outcome == ledger::Outcome::Unrecorded)
                         {
                             row.disposition = Disposition::Inconclusive;
-                            Some(match reason {
+                            row.reason = Some(match row.reason.take() {
                                 Some(reason) => {
                                     format!("{reason}. Charged contact has no recorded reply")
                                 }
                                 None => "charged contact has no recorded reply".into(),
-                            })
-                        } else {
-                            reason
+                            });
                         }
                     }
-                    None => Some("missing profile observations".into()),
-                };
+                    None => row.reason = Some("missing profile observations".into()),
+                }
                 if row.primary {
                     match row.disposition {
                         Disposition::Passed => result.primary_passed += 1,
@@ -340,6 +366,7 @@ fn score_cell(
     roots: &BTreeMap<&str, &Root>,
     labels: &BTreeMap<&str, &OracleRow>,
     row: &mut ScoredCell,
+    authenticated: bool,
 ) -> Result<(), String> {
     let observed_arms: BTreeSet<_> = run.policy.arms.iter().copied().collect();
     let complete_arms: BTreeSet<_> = ARMS.into_iter().collect();
@@ -362,9 +389,20 @@ fn score_cell(
         );
     }
     let audit = ledger::reconcile(&run.policy, &run.meter, &run.allocation)?;
-    let margin = audit
-        .candidate_contact_margin_met
-        .ok_or("missing fixed 26-contact schedule comparator")?;
+    let gaps: BTreeSet<_> = run
+        .meter
+        .requests
+        .iter()
+        .filter(|event| event.outcome == ledger::Outcome::Unrecorded)
+        .filter_map(|event| Some((event.payer, event.root.as_deref()?)))
+        .collect();
+    let margin = match audit.candidate_contact_margin_met {
+        Some(margin) => margin,
+        None if authenticated && gaps.iter().any(|(arm, _)| *arm == Arm::ScheduleBroadcast) => {
+            false
+        }
+        None => return Err("missing fixed 26-contact schedule comparator".into()),
+    };
     let mut observed = BTreeMap::new();
     for outcome in &run.outcomes {
         if !labels.contains_key(outcome.root.as_str())
@@ -376,7 +414,12 @@ fn score_cell(
             return Err("outcome rows are duplicated or outside the paired root set".into());
         }
     }
-    if observed.len() != roots.len() * observed_arms.len() {
+    if observed_arms.iter().any(|arm| {
+        roots.keys().any(|&root| {
+            let pair = (*arm, root);
+            !(observed.contains_key(&pair) || authenticated && gaps.contains(&pair))
+        })
+    }) {
         return Err("missing observed source or authority outcomes".into());
     }
     for policy in run
@@ -385,16 +428,17 @@ fn score_cell(
         .iter()
         .filter(|record| record.arm == Arm::ScheduleBroadcast)
     {
-        if policy
-            .attempts
-            .iter()
-            .any(|attempt| attempt.kind != ledger::Kind::Schedule)
-            || !policy
+        let directory = &roots[policy.root.as_str()].schedule_endpoints;
+        let prefix = policy.attempts.len() <= directory.len()
+            && policy
                 .attempts
                 .iter()
-                .map(|attempt| &attempt.endpoint)
-                .eq(&roots[policy.root.as_str()].schedule_endpoints)
-        {
+                .zip(directory)
+                .all(|(attempt, endpoint)| {
+                    attempt.kind == ledger::Kind::Schedule && &attempt.endpoint == endpoint
+                });
+        let stopped = authenticated && gaps.contains(&(policy.arm, policy.root.as_str()));
+        if !prefix || (policy.attempts.len() != directory.len() && !stopped) {
             return Err("schedule comparator did not traverse the frozen directory".into());
         }
     }
@@ -434,9 +478,13 @@ fn score_cell(
                 starts_on_source_hold: 0,
                 writes_on_source_hold: 0,
                 source_errors: Vec::new(),
+                source_unresolved_ids: Vec::new(),
             };
             for (root, oracle) in labels {
-                let outcome = observed[&(arm, *root)];
+                let Some(outcome) = observed.get(&(arm, *root)) else {
+                    counts.source_unresolved_ids.push((*root).into());
+                    continue;
+                };
                 if outcome.source == oracle.source {
                     counts.exact += 1;
                 } else {
@@ -459,6 +507,9 @@ fn score_cell(
             (arm, counts)
         })
         .collect();
+    if authenticated && !gaps.is_empty() {
+        return Ok(());
+    }
     row.compared = [
         Arm::ScheduleBroadcast,
         Arm::FrozenR21,
@@ -490,7 +541,8 @@ fn score_cell(
     })
     .collect();
     if observed_arms == partial_arms {
-        return Err("independently operated comparator missing".into());
+        row.reason = Some("independently operated comparator missing".into());
+        return Ok(());
     }
     let candidate = &row.arms[&Arm::Candidate];
     row.disposition = if margin

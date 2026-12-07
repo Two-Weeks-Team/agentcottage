@@ -197,7 +197,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 broker_cell_sha256: runs_pin,
             };
             let admission = h1_cost_capture::admit(&binding, oracle_pin, &roster, &capture, &runs)?;
-            let report = crossed::score(&plan, plan_pin, &oracle, &runs)?;
+            let report = crossed::score_authenticated(&plan, plan_pin, &oracle, &runs)?;
             let passed = report.primary_disposition == crossed::Disposition::Passed;
             emit(&serde_json::json!({
                 "schema": "agentcottage.h1.authenticated-crossed-development-score.v2",
