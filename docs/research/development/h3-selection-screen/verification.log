@@ -1,0 +1,62 @@
+Clean Git archive 1035e74b0053ffe07b00ced2eff7574f36efa027
+
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+SciPy 1.17.0
+Matplotlib 3.10.8
+$ timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml
+test result: ok. 64 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.82s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.91s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo build --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+exit=0
+
+$ python3 -B docs/research/development/h3-selection-screen/probe.py <scratch>/clean-target/debug/agentcottage-h3-feasibility <scratch>/clean-selection
+exit=0
+
+$ diff -qr <scratch>/first <scratch>/clean-selection
+exit=0
+
+$ python3 -B docs/research/development/h3-joint-power/probe.py <scratch>/clean-target/debug/agentcottage-h3-feasibility <scratch>/clean-legacy
+exit=0
+
+$ diff -qr <scratch>/prior <scratch>/clean-legacy
+exit=0
+
+$ <plot-python> -B docs/research/development/h3-selection-screen/render.py <scratch>/clean-selection/summary.json <scratch>/clean-selection-screen.png
+exit=0
+
+$ cmp <scratch>/selection-screen.png <scratch>/clean-selection-screen.png
+exit=0
