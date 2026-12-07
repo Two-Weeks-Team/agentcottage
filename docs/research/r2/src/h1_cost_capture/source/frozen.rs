@@ -2,6 +2,7 @@ use super::{Assignment, IssueKind, Observed};
 use crate::{
     broker_reply::{Channel, Normalized},
     ledger,
+    linked_capture::attestation::canonical_digest,
     model::{self, Arm, Case, CaseRun, Grant, Manifest, Trace},
     signed::digest_hex,
     signed_broker::Request,
@@ -51,7 +52,7 @@ fn initial_case(raw: &str, assignment: &Assignment) -> Result<Case, IssueKind> {
         return Err(invalid);
     }
     let mut value: Value = serde_json::from_str(raw).map_err(|_| invalid)?;
-    if value.to_string() != raw {
+    if canonical_digest(&value).map_err(|_| invalid)? != assignment.directory_sha256 {
         return Err(invalid);
     }
     let fields = value.as_object_mut().ok_or(invalid)?;
