@@ -1,7 +1,7 @@
 use agentcottage_h3_feasibility::{
     MINIMUM_FEASIBILITY_BLOCKS, Observations, Plan, PowerSimulationDesign, PowerSimulationRuns,
-    allocation, audit_power_simulations, decode_seed, describe, hex_digest, paired_contrast_inputs,
-    screen_bounded_contrasts, validate_plan,
+    allocation, audit_power_simulations, audit_size_selection, decode_seed, describe, hex_digest,
+    paired_contrast_inputs, screen_bounded_contrasts, validate_plan,
 };
 use serde_json::json;
 use std::{
@@ -46,13 +46,27 @@ fn execute(args: &[String]) -> Result<(), Box<dyn Error>> {
                 "minimum_matched_blocks": MINIMUM_FEASIBILITY_BLOCKS
             }));
         }
-        [operation, design_path, design_sha, runs_path, runs_sha] if operation == "audit-simulation-power" => {
+        [operation, design_path, design_sha, runs_path, runs_sha]
+            if operation == "audit-simulation-power" || operation == "audit-size-selection" =>
+        {
             let design: PowerSimulationDesign = serde_json::from_slice(&pinned_file(design_path, design_sha)?)?;
             let runs: PowerSimulationRuns = serde_json::from_slice(&pinned_file(runs_path, runs_sha)?)?;
-            let audit = audit_power_simulations(&design, design_sha, &runs)?;
+            let (schema, scope, audit) = if operation == "audit-size-selection" {
+                (
+                    "agentcottage.h3.simulation-size-selection.v1",
+                    "private_monte_carlo_size_selection_only",
+                    serde_json::to_value(audit_size_selection(&design, design_sha, &runs)?)?,
+                )
+            } else {
+                (
+                    "agentcottage.h3.simulation-power-audit.v1",
+                    "private_monte_carlo_design_audit_only",
+                    serde_json::to_value(audit_power_simulations(&design, design_sha, &runs)?)?,
+                )
+            };
             println!("{}", json!({
-                "schema": "agentcottage.h3.simulation-power-audit.v1",
-                "scope": "private_monte_carlo_design_audit_only",
+                "schema": schema,
+                "scope": scope,
                 "design_sha256": design_sha,
                 "runs_sha256": runs_sha,
                 "audit": audit,
@@ -99,7 +113,7 @@ fn execute(args: &[String]) -> Result<(), Box<dyn Error>> {
             serde_json::to_writer_pretty(&mut output, &value)?;
             writeln!(output)?;
         }
-        _ => return Err("usage: agentcottage-h3-feasibility allocate SEED_FILE RAW_SEED_SHA256 BLOCK OP1 OP2 OP3 | verify-plan PLAN PLAN_SHA256 | (describe | prepare-contrasts | screen-bounded-contrasts) PLAN PLAN_SHA256 OBSERVATIONS OBSERVATION_SHA256 | audit-simulation-power DESIGN DESIGN_SHA256 RUNS RUNS_SHA256".into()),
+        _ => return Err("usage: agentcottage-h3-feasibility allocate SEED_FILE RAW_SEED_SHA256 BLOCK OP1 OP2 OP3 | verify-plan PLAN PLAN_SHA256 | (describe | prepare-contrasts | screen-bounded-contrasts) PLAN PLAN_SHA256 OBSERVATIONS OBSERVATION_SHA256 | (audit-simulation-power | audit-size-selection) DESIGN DESIGN_SHA256 RUNS RUNS_SHA256".into()),
     }
     Ok(())
 }

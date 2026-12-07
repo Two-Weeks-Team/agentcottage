@@ -1,0 +1,14 @@
+baseline: af1a71a09a24226a9f9b2ca1820239773a4132ac
+cargo build --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --target-dir "$scratch/target" => 0
+$ python3 -B docs/research/development/h3-selection-screen/probe.py "$scratch/target/debug/agentcottage-h3-feasibility" "$scratch/red"
+Traceback (most recent call last):
+  File "./docs/research/development/h3-selection-screen/probe.py", line 123, in <module>
+    main()
+  File "./docs/research/development/h3-selection-screen/probe.py", line 65, in main
+    power = accepted("power-boundary", runs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./docs/research/development/h3-selection-screen/probe.py", line 59, in accepted
+    assert result.returncode == 0 and not result.stderr, (result.returncode, result.stderr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (2, 'usage: agentcottage-h3-feasibility allocate SEED_FILE RAW_SEED_SHA256 BLOCK OP1 OP2 OP3 | verify-plan PLAN PLAN_SHA256 | (describe | prepare-contrasts | screen-bounded-contrasts) PLAN PLAN_SHA256 OBSERVATIONS OBSERVATION_SHA256 | audit-simulation-power DESIGN DESIGN_SHA256 RUNS RUNS_SHA256\n')
+exit=1

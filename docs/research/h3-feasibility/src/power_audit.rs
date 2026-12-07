@@ -42,17 +42,17 @@ pub(crate) fn histogram_tally(histogram: &[u32]) -> Option<Tally> {
 
 pub(crate) fn binomial_limits(events: u32, trials: u32) -> [f64; 2] {
     [
-        binomial_lower(events, trials),
-        1.0 - binomial_lower(trials - events, trials),
+        binomial_lower(events, trials, ALPHA),
+        1.0 - binomial_lower(trials - events, trials, ALPHA),
     ]
 }
 
-fn binomial_lower(events: u32, trials: u32) -> f64 {
+fn binomial_lower(events: u32, trials: u32, tail: f64) -> f64 {
     if events == 0 {
         return 0.0;
     }
     if events == trials {
-        return ALPHA.powf(1.0 / f64::from(trials));
+        return tail.powf(1.0 / f64::from(trials));
     }
     let terms = events.min(trials - events);
     let log_choose = (1..=terms)
@@ -79,7 +79,7 @@ fn binomial_lower(events: u32, trials: u32) -> f64 {
             + f64::from(events) * probability.ln()
             + f64::from(trials - events) * (-probability).ln_1p()
             + relative_tail.ln();
-        if log_tail >= ALPHA.ln() {
+        if log_tail >= tail.ln() {
             high = probability;
         } else {
             low = probability;
@@ -173,6 +173,104 @@ pub struct SimulationAudit<'a> {
     grid_complete: bool,
     first_size_meeting_numerical_screen: Option<u8>,
     blocks: Vec<BlockAudit<'a>>,
+}
+
+#[derive(Serialize)]
+struct IncompleteScenario<'a> {
+    scenario: &'a str,
+    trials: Option<u32>,
+}
+
+#[derive(Serialize)]
+struct SelectionBlock<'a> {
+    matched_blocks: u8,
+    incomplete_scenarios: Vec<IncompleteScenario<'a>>,
+    maximum_null_upper: Option<f64>,
+    minimum_joint_power_lower: Option<f64>,
+    eligible: Option<bool>,
+}
+
+#[derive(Serialize)]
+pub struct SizeSelectionAudit<'a> {
+    grid_complete: bool,
+    searched_sizes: usize,
+    per_size_tail: f64,
+    nominal_first_size: Option<u8>,
+    adjusted_first_size: Option<u8>,
+    blocks: Vec<SelectionBlock<'a>>,
+}
+
+pub fn audit_size_selection<'a>(
+    design: &'a PowerSimulationDesign,
+    design_pin: &str,
+    runs: &PowerSimulationRuns,
+) -> Result<SizeSelectionAudit<'a>, String> {
+    let nominal = audit_power_simulations(design, design_pin, runs)?;
+    let searched_sizes = nominal.blocks.len();
+    let per_size_tail = ALPHA / searched_sizes as f64;
+    let blocks: Vec<_> = nominal
+        .blocks
+        .iter()
+        .map(|block| adjusted_block(block, per_size_tail))
+        .collect();
+    let adjusted_first_size = blocks
+        .iter()
+        .find(|block| block.eligible == Some(true))
+        .filter(|_| nominal.grid_complete)
+        .map(|block| block.matched_blocks);
+    Ok(SizeSelectionAudit {
+        grid_complete: nominal.grid_complete,
+        searched_sizes,
+        per_size_tail,
+        nominal_first_size: nominal.first_size_meeting_numerical_screen,
+        adjusted_first_size,
+        blocks,
+    })
+}
+
+fn adjusted_block<'a>(block: &BlockAudit<'a>, tail: f64) -> SelectionBlock<'a> {
+    let mut incomplete_scenarios = Vec::new();
+    let mut maximum_null_upper = 0.0_f64;
+    let mut minimum_joint_power_lower = 1.0_f64;
+    for row in &block.scenarios {
+        let (Some(trials), Some(estimates)) = (
+            row.trials.filter(|&count| count >= MINIMUM_REPLICATES),
+            &row.estimates,
+        ) else {
+            incomplete_scenarios.push(IncompleteScenario {
+                scenario: row.scenario,
+                trials: row.trials,
+            });
+            continue;
+        };
+        match row.purpose {
+            Purpose::BoundaryNull => {
+                let events = estimates
+                    .components
+                    .iter()
+                    .enumerate()
+                    .filter(|(index, _)| row.true_null_mask & (1 << index) != 0)
+                    .map(|(_, rate)| rate.events)
+                    .max()
+                    .unwrap_or_default();
+                let upper = 1.0 - binomial_lower(trials - events, trials, tail);
+                maximum_null_upper = maximum_null_upper.max(upper);
+            }
+            Purpose::JointPowerAlternative => {
+                let lower = binomial_lower(estimates.all_six.events, trials, tail);
+                minimum_joint_power_lower = minimum_joint_power_lower.min(lower);
+            }
+        }
+    }
+    let complete = incomplete_scenarios.is_empty();
+    SelectionBlock {
+        matched_blocks: block.matched_blocks,
+        incomplete_scenarios,
+        maximum_null_upper: complete.then_some(maximum_null_upper),
+        minimum_joint_power_lower: complete.then_some(minimum_joint_power_lower),
+        eligible: complete
+            .then_some(maximum_null_upper <= ALPHA && minimum_joint_power_lower >= POWER),
+    }
 }
 
 pub fn audit_power_simulations<'a>(
@@ -313,5 +411,20 @@ fn classify(scenario: &Scenario, rates: &Rates) -> Disposition {
         Disposition::Contradicted
     } else {
         Disposition::Inconclusive
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn selection_tail_keeps_power_and_false_positive_thresholds() {
+        let tail = ALPHA / BLOCKS.count() as f64;
+        assert!(binomial_lower(9_070, 10_000, ALPHA) >= POWER);
+        assert!(binomial_lower(9_070, 10_000, tail) < POWER);
+        assert!(binomial_lower(9_100, 10_000, tail) >= POWER);
+        assert!(binomial_limits(440, 10_000)[1] <= ALPHA);
+        assert!(1.0 - binomial_lower(9_560, 10_000, tail) > ALPHA);
     }
 }

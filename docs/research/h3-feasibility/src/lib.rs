@@ -10,6 +10,7 @@ pub use bounded::{BoundedComparison, BoundedMargin, BoundedScreen, screen_bounde
 pub use contrasts::*;
 pub use plan::*;
 pub use power_audit::{
-    PowerSimulationDesign, PowerSimulationRuns, SimulationAudit, audit_power_simulations,
+    PowerSimulationDesign, PowerSimulationRuns, SimulationAudit, SizeSelectionAudit,
+    audit_power_simulations, audit_size_selection,
 };
 pub use report::*;
