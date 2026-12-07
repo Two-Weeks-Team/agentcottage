@@ -8,6 +8,58 @@ use std::collections::BTreeSet;
 
 pub(crate) const SCHEMA: &str = "agentcottage.h1.coverage-capture.v1";
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct Batch {
+    schema: String,
+    rows: Vec<BatchInput>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct BatchInput {
+    directory_json: String,
+    capture_json: String,
+}
+
+#[derive(Debug, Serialize)]
+pub(crate) struct BatchRow {
+    pub case_id: String,
+    pub root: String,
+    pub directory_sha256: String,
+    pub prepared: Prepared,
+}
+
+pub(crate) fn prepare_batch(trust: &Trust, batch: Batch) -> Result<Vec<BatchRow>, String> {
+    if batch.schema != "agentcottage.h1.coverage-batch.v1" || batch.rows.is_empty() {
+        return Err("invalid or empty witness batch".into());
+    }
+    let directories = batch
+        .rows
+        .iter()
+        .map(|row| {
+            serde_json::from_str(&row.directory_json)
+                .map_err(|error| crate::private_json_error("batch witness directory", &error))
+        })
+        .collect::<Result<Vec<Case>, _>>()?;
+    model::validate_cases(&directories)
+        .map_err(|_| "invalid or repeated witness batch directory")?;
+    batch
+        .rows
+        .into_iter()
+        .zip(directories)
+        .map(|(row, directory)| {
+            let prepared = prepare(trust, &directory, row.capture_json.as_bytes())?;
+            Ok(BatchRow {
+                case_id: directory.id,
+                root: directory.root,
+                directory_sha256: digest_hex(row.directory_json.as_bytes()),
+                prepared,
+            })
+        })
+        .collect()
+}
+
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Capture {

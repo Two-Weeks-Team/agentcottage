@@ -61,6 +61,10 @@ fn hex(bytes: &[u8]) -> String {
 }
 
 fn pinned(directory: &Case, capture_bytes: &[u8]) -> Trust {
+    pinned_snapshots(&[(directory, capture_bytes)])
+}
+
+fn pinned_snapshots(rows: &[(&Case, &[u8])]) -> Trust {
     let input = TrustManifest {
         schema: signed::TRUST_SCHEMA.into(),
         profile: "witness-controlled-development".into(),
@@ -72,14 +76,17 @@ fn pinned(directory: &Case, capture_bytes: &[u8]) -> Trust {
                 public_key_hex: hex(key(role).verifying_key().as_bytes()),
             })
             .collect(),
-        snapshots: vec![Snapshot {
-            case_id: directory.id.clone(),
-            snapshot_sha256: signed::digest_hex(capture_bytes),
-            authority_ref: "fixture-readback-authority".into(),
-            grant_epoch: directory.action.current_epoch,
-            valid_from_tick: directory.tick,
-            expires_at_tick: directory.tick + 1,
-        }],
+        snapshots: rows
+            .iter()
+            .map(|(directory, capture_bytes)| Snapshot {
+                case_id: directory.id.clone(),
+                snapshot_sha256: signed::digest_hex(capture_bytes),
+                authority_ref: "fixture-readback-authority".into(),
+                grant_epoch: directory.action.current_epoch,
+                valid_from_tick: directory.tick,
+                expires_at_tick: directory.tick + 1,
+            })
+            .collect(),
     };
     let bytes = serde_json::to_vec(&input).unwrap();
     Trust::from_pinned_bytes(&bytes, &signed::digest_hex(&bytes)).unwrap()
@@ -88,6 +95,61 @@ fn pinned(directory: &Case, capture_bytes: &[u8]) -> Trust {
 fn audit(directory: &Case, capture: &Capture) -> Result<crate::witness::Prepared, String> {
     let bytes = serde_json::to_vec(capture).unwrap();
     witness::prepare(&pinned(directory, &bytes), directory, &bytes)
+}
+
+#[test]
+fn batch_keeps_order_and_rejects_every_row_when_one_scope_is_invalid() {
+    let first = directory();
+    let mut second = directory();
+    second.id.push_str("-second");
+    second.root.push_str("-second");
+    let first_capture = serde_json::to_string(&capture(&first)).unwrap();
+    let second_capture = serde_json::to_string(&capture(&second)).unwrap();
+    let trust = pinned_snapshots(&[
+        (&first, first_capture.as_bytes()),
+        (&second, second_capture.as_bytes()),
+    ]);
+    let [first_json, second_json] =
+        [&first, &second].map(|item| serde_json::to_string(item).unwrap());
+    let row = |directory_json: &str, capture_json: &str| serde_json::json!({ "directory_json": directory_json, "capture_json": capture_json });
+    let run = |rows: Vec<serde_json::Value>| {
+        let batch = serde_json::from_value(serde_json::json!({
+            "schema": "agentcottage.h1.coverage-batch.v1",
+            "rows": rows
+        }))
+        .unwrap();
+        witness::prepare_batch(&trust, batch)
+    };
+    let prepared = run(vec![
+        row(&second_json, &second_capture),
+        row(&first_json, &first_capture),
+    ])
+    .unwrap();
+    assert_eq!(prepared[0].case_id, second.id);
+    assert_eq!(prepared[1].case_id, first.id);
+    assert_eq!(
+        prepared[0].directory_sha256,
+        signed::digest_hex(second_json.as_bytes())
+    );
+    assert_eq!(
+        prepared[0].prepared.statement,
+        witness::prepare(&trust, &second, second_capture.as_bytes())
+            .unwrap()
+            .statement
+    );
+    assert_eq!(run(vec![]).unwrap_err(), "invalid or empty witness batch");
+    assert_eq!(
+        run(vec![row(&first_json, &first_capture); 2]).unwrap_err(),
+        "invalid or repeated witness batch directory"
+    );
+    assert_eq!(
+        run(vec![
+            row(&first_json, &first_capture),
+            row(&second_json, &first_capture),
+        ])
+        .unwrap_err(),
+        "private readbacks do not match the pinned snapshot digest"
+    );
 }
 
 #[test]
