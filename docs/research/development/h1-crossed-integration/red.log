@@ -1,0 +1,25 @@
+   Compiling agentcottage-research v0.2.1 (<workspace>/docs/research/r2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.61s
+     Running unittests src/main.rs (docs/research/r2/target/debug/deps/agentcottage_research-d228dc56f0bb3140)
+
+running 1 test
+test tests::crossed_scoring::valid_three_arm_cells_keep_counts_without_passing_the_complete_comparison ... FAILED
+
+failures:
+
+---- tests::crossed_scoring::valid_three_arm_cells_keep_counts_without_passing_the_complete_comparison stdout ----
+
+thread 'tests::crossed_scoring::valid_three_arm_cells_keep_counts_without_passing_the_complete_comparison' (<pid>) panicked at src/tests/crossed_scoring.rs:233:5:
+assertion `left == right` failed
+  left: Some("profile scope, fixture provenance or paired root and arm set do not match")
+ right: Some("independently operated comparator missing")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::crossed_scoring::valid_three_arm_cells_keep_counts_without_passing_the_complete_comparison
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 48 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--bin agentcottage-research`
+exit 101

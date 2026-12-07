@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.12 · 2026-12-07
+Execution record v1.13 · 2026-12-07
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
@@ -67,6 +67,14 @@ with three. Two first-proof misses used 18/26 contacts before any
 separate preparation charge. The capture distinguishes actual local
 dispatches from assigned synthetic upstream costs.
 
+The [crossed development intake](development/h1-crossed-integration/README.md)
+reconciled 144 public profiles with the candidate, schedule broadcast
+and the exact historical R2.1 executable. Each observed arm achieved
+12/12 exact sources in each profile. Frozen R2.1 used 16, 23 and 30
+contacts in the complete, intermittent and unavailable registry
+conditions, respectively. All 99 primary comparisons remain
+inconclusive without results from an independently operated policy.
+
 Keep source decisions, effect attribution and grants separate for H2. Carry
 forward the independently observed native effect and successor gates, and H3's
 original time, quality, fully loaded cost and safety criteria. The live
@@ -110,6 +118,7 @@ exposes insufficient nominal-t coverage before any empirical calibration.
 | R2.1 prospective correction | New protocol and executable anchors, prospective budget and robustness criteria, corrected H2 confirmation gate and a fresh sealed set. | Valid first score and byte-identical replay. H1 combined gate failed (19/26 units, 26.9% reduction). False-closure fallback passed 4/4. H2 fixture support (28/32 vs 18/32 source exact, 0 vs 4 confirmation errors). [First R2.1 result](2026-12-07-R21-FIRST-RESULT.md) |
 | H1 pinned session development | Fixed launch arm, prebound roster and trust, close on mismatch, preserve eligible unavailable contact. | Six synthetic process probes replayed. Independent pin ownership, paired ledger capture and untouched holdout remain open. [Pinned session record](development/h1-pinned-session/README.md) |
 | H1 metered development budget | Paired process dispatches, exact sources, attributed costs and preserved budget failures. | 51 paired cells and 204 cost profiles replayed with two arms. The no-proof arm used all 26 contacts before upstream cost. Authentic transport capture and a fresh sealed full comparison remain open. [Metered benchmark](development/h1-stream-ledger/README.md) |
+| H1 crossed development intake | Reconcile the measured arms and preserve the full comparison denominator. | 144 profiles retained the three available arm totals. All 99 primary comparisons were inconclusive. The independent policy operator, common response boundary and fresh seal remain open. [Crossed intake](development/h1-crossed-integration/README.md) |
 | H2 pinned inquiry and effect development | Map actual fixture dispatches and captured grant and source to independently read target effects. | Five query sessions and thirteen fixture trials reconciled. Both wrong-day effects retained, thirteen grant decisions matched, and confirmation disagreements were one for the observer and five for the executor. [Pinned fixture replay](development/h2-effects/README.md) |
 | H2 actual-write development correction | Score observer attribution of a write different from the correct selection, separately from intended effect confirmation. Keep confidential-path diagnostics static. | Correct day-81 selection, observed day-80 write and absent intended confirmation replayed. The prior thirteen-case artifacts matched. [Actual-write replay](development/h2-actual-attribution/README.md) |
 | H2 paired source development | Equal ordered contacts and reply bytes for versioned and unversioned source selection. Score actual writes, attribution and grants independently. | Five paired cases and ten disposable effect records reconciled. Versioned source 5/5 versus unversioned 2/5. Both arms 5/5 on action grants. The unversioned arm had two starts and writes on source holds. [Paired ablation](development/h2-paired-source/README.md) |
