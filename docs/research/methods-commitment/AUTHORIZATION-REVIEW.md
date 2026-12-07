@@ -1,0 +1,5 @@
+# Scoped methods-registration authorization check
+
+The existing `research-kickoff` session checked the recorded authority for the exact methods-only registration of `d54d8a9736b106cf8db53d9ca88387e7996ff225` at `refs/heads/ComBba/agentcottage-stage1-methods-v0.11` in private `Two-Weeks-Team/agentcottage`. Orca request `7657c7e8-053f-4380-8344-288361cab40b` returned `done`, `turn: own`, `outcome: success`. The [retained reply](AUTHORIZATION-REVIEW.json) has SHA-256 `1e9dde7b0afd01473e869408625bcd6a4a5ee037a1e7aca721a6e1b340cd7f29`.
+
+At 2026-12-07 16:14:33 UTC the exact `git ls-remote --exit-code --heads origin refs/heads/ComBba/agentcottage-stage1-methods-v0.11` returned 2 with no match. `gh repo view Two-Weeks-Team/agentcottage --json nameWithOwner,isPrivate,viewerPermission` returned 0 and verified the existing account's `ADMIN` repository access on the private project. The recorded authorization check found that the exact methods-only registration was still awaiting coordinator approval. The signed and independently checked operating commitments remain separate. [Snapshot check](SNAPSHOT-REVIEW.md)
