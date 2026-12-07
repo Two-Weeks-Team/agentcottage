@@ -13,6 +13,8 @@ use std::{
     io::Cursor,
 };
 
+pub(crate) mod matrix;
+
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Plan {

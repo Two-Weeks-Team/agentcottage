@@ -203,6 +203,15 @@ fn execute(args: &[String]) -> Result<u8, String> {
             emit(&batch_admission::audit(&plan, &capture, &transport, &oracle, oracle_pin)?)?;
             Ok(0)
         }
+        [command, plan, plan_pin, capture, capture_pin, oracle, oracle_pin]
+            if command == "audit-h1-delivery-sensitivity-development" =>
+        {
+            let plan = read_pinned_private(plan, plan_pin, "sensitivity matrix plan")?;
+            let capture = read_pinned_private(capture, capture_pin, "sensitivity matrix capture")?;
+            let oracle = read_pinned_private(oracle, oracle_pin, "sensitivity matrix oracle")?;
+            emit(&batch_admission::matrix::audit_matrix(&plan, plan_pin, &capture, &oracle, oracle_pin)?)?;
+            Ok(0)
+        }
         [command, plan, plan_pin, oracle, oracle_pin, runs, runs_pin, roster, roster_pin, evidence, evidence_pin, transport @ ..]
             if (command == "score-h1-crossed-authenticated-costs-development" && transport.is_empty())
                 || (command == "score-h1-crossed-transport-covered-development" && transport.len() == 4)
