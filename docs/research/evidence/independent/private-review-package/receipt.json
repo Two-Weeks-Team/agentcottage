@@ -1,0 +1,20 @@
+{
+  "archive_sha256": "dcb34d99c909a3e37791d039b45f98941de9c2f9c17be74e445e78bf0aac4f7b",
+  "bytes": 5377139,
+  "compare_exit": 0,
+  "exact_git_members": 176,
+  "extracted_checksum_entries": 178,
+  "extracted_checksum_exit": 0,
+  "extraction_exit": 0,
+  "figure_manifests": 14,
+  "first_build_exit": 0,
+  "local_git_metadata_path": "agentcottage-private-review/AgentCottage-private-evidence-e2b2ef2.tar.gz",
+  "members": 179,
+  "protected_originals_included": 0,
+  "repeat_build_exit": 0,
+  "tamper_control": {
+    "exit": 1,
+    "failed_member": "repo/d2f07100e93802f9e98a1fece7937b743dd6e1bf/docs/research/evidence/independent/image-manifest.evidence-boundaries.json"
+  },
+  "transferred_externally": false
+}
