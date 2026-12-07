@@ -1,0 +1,13 @@
+Baseline 154c9b1d98f24d7e6b5d0b39adb0dbbb2b660b03. Both historical commands reproduced the exact archived receipts on ten common input files. The baseline lacked the composed command and returned exit 2 and empty stdout.
+$ timeout 55 python3 -B docs/research/development/stage1-composed-admission/replay.py "$REGISTRY_OUT/target/debug/agentcottage-research" "$OUT/baseline"
+exit=1
+Traceback (most recent call last):
+  File "$REPO/docs/research/development/stage1-composed-admission/replay.py", line 207, in <module>
+    main()
+  File "$REPO/docs/research/development/stage1-composed-admission/replay.py", line 141, in main
+    result = report(invoke(binary, dest / "stale-composed", COMPOSED,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$REPO/docs/research/development/stage1-composed-admission/replay.py", line 98, in report
+    assert receipt.returncode == 1 and not receipt.stderr, (receipt.returncode, receipt.stderr[:300])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (2, b'usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | audit-h1-root-proof-ledger-development POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA')
