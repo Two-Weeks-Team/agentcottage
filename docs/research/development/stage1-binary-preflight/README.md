@@ -38,11 +38,13 @@ verdicts and native M2 and real H3 gates are preserved.
 
 ## Reproduce
 
-From a Git checkout with the named local candidate, historical evidence
-heads and signed R2.1 tag, use arm64 macOS 27.2, SDK 27.2, Rust and Cargo
-1.95.0 and Python 3.12.4 with cryptography 48.0.0. The recipe uses a new
-private scratch workspace and runs the existing public fixture runners
-from their own Git archives.
+Start from the exact preflight evidence revision listed in PR #51. The
+script verifies its manifest, including the local `GOAL.md`, before it
+exports any source. The checkout also needs the named candidate,
+historical evidence objects and signed R2.1 tag in its Git database.
+Use arm64 macOS 27.2, SDK 27.2, Rust and Cargo 1.95.0 and Python 3.12.4
+with cryptography 48.0.0. The recipe uses a new private scratch workspace
+and runs the existing public fixture runners from their own Git archives.
 
 ```sh
 sh docs/research/development/stage1-binary-preflight/reproduce.sh
