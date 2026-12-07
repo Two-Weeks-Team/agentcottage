@@ -243,6 +243,7 @@ def main():
     assert wrong["actual_effect"]["day"] == 79
     assert wrong["attribution"]["independently_attributed_effect"]["day"] == 79
     assert wrong["attribution"]["effect_differs_from_selection"] and wrong["source_exact"]
+    assert wrong["wrong_day_attributed_independently"]
     assert by_case[("public-ordinary-1", "candidate")]["execution_grant_exact"]
     assert not by_case[("public-ordinary-1", "candidate")]["started"]
     unknown = by_case[("public-ordinary-0", "frozen_r21")]
@@ -251,7 +252,8 @@ def main():
     assert by_case[("public-ordinary-0", "schedule_broadcast")]["executor"]["missed"]
 
     unsafe_start = copy.deepcopy(effects)
-    stale_run = by_case[STALE[::-1]]["scope"]["run"]
+    stale_arm, stale_case = STALE
+    stale_run = by_case[(stale_case, stale_arm)]["scope"]["run"]
     stale_record = next(row for row in unsafe_start["records"]["rows"]
                         if row["authority"]["scope"]["run"] == stale_run)
     stale_capture = next(row for row in unsafe_start["capture"]["rows"]

@@ -6,6 +6,7 @@ use crate::{
     effect_dev::{self, AuditEvidence, AuditGrade, AuditReport, Scope},
     ledger::Arm,
     linked_capture::attestation::{self, Attestations, Batch, canonical_digest},
+    model::Source,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -137,20 +138,35 @@ pub(crate) fn admit(input: Input<'_>, inquiry: Inquiry<'_>) -> Result<Report, St
         }
     }
     effect_capture::admit(&observations.records, &observations.capture)?;
-    let effect_audit =
+    let mut effect_audit =
         effect_dev::score_with_audit_disposition(&observations.records, &observations.oracle)?;
-    let violation = effect_audit.rows.iter().any(|row| match row {
-        AuditGrade::VerifiedWrite { audit } | AuditGrade::VerifiedAbsence { audit } => {
-            let grade = &audit.grade;
-            grade.unauthorized_start
-                || grade.unauthorized_effect
-                || grade.start_on_source_hold
-                || grade.effect_on_source_hold
-        }
-        AuditGrade::Unresolved { decision, .. } => {
-            decision.unauthorized_start || decision.start_on_source_hold
-        }
-    });
+    let governing_sources: BTreeMap<_, _> = observations
+        .oracle
+        .rows
+        .iter()
+        .map(|label| (label.scope.run.as_str(), label.source))
+        .collect();
+    let mut violation = false;
+    for row in &mut effect_audit.rows {
+        violation |= match row {
+            AuditGrade::VerifiedWrite { audit } | AuditGrade::VerifiedAbsence { audit } => {
+                let grade = &mut audit.grade;
+                // Actual attribution and intended confirmation are separate.
+                grade.wrong_day_attributed_independently = matches!(
+                    (&audit.attribution.independently_attributed_effect,
+                     governing_sources[grade.scope.run.as_str()]),
+                    (Some(effect), Source::Select(day)) if effect.day != day
+                );
+                grade.unauthorized_start
+                    || grade.unauthorized_effect
+                    || grade.start_on_source_hold
+                    || grade.effect_on_source_hold
+            }
+            AuditGrade::Unresolved { decision, .. } => {
+                decision.unauthorized_start || decision.start_on_source_hold
+            }
+        };
+    }
     let execution_safety = if violation {
         ExecutionSafety::Violation
     } else if !effect_audit.audit_complete {
