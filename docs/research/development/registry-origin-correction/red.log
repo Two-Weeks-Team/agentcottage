@@ -1,0 +1,23 @@
+   Compiling agentcottage-research v0.2.1 (<workspace>/docs/research/r2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.36s
+     Running unittests src/main.rs (docs/research/r2/target/debug/deps/agentcottage_research-d228dc56f0bb3140)
+
+running 1 test
+test tests::broker_boundary::broker_registry_preserves_literal_scope_and_classifies_withholding ... FAILED
+
+failures:
+
+---- tests::broker_boundary::broker_registry_preserves_literal_scope_and_classifies_withholding stdout ----
+
+thread 'tests::broker_boundary::broker_registry_preserves_literal_scope_and_classifies_withholding' (<pid>) panicked at src/tests/broker_boundary.rs:123:60:
+called `Result::unwrap()` on an `Err` value: "broker empty origin mismatch"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::broker_boundary::broker_registry_preserves_literal_scope_and_classifies_withholding
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin agentcottage-research`
+exit 101

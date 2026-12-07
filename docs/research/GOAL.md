@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.16 · 2026-12-07
+Execution record v1.17 · 2026-12-07
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
@@ -66,6 +66,10 @@ on first-response corruption, a wrong origin reference or an unrecorded
 reply. Empty and timed-out replies retained separate meter outcomes.
 Literal legacy coverage mapping and fallback replayed. Independent
 endpoint authentication and methods acceptance remain open.
+The [registry origin follow-up](development/registry-origin-correction/README.md)
+uses the same charged fallback for a wrong-origin claim and empty
+registry reply. Valid empty, timeout and unrecorded outcomes
+remain distinct.
 The separate crossed-intake review identified a missing check
 between a cell's declared registry state and its independent raw
 observation. The [development provenance gate](development/h1-crossed-integration/PROVENANCE.md)
