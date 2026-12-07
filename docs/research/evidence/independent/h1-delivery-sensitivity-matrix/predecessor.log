@@ -1,0 +1,9 @@
+$ timeout 55 python3 -B docs/research/development/stage1-batch-composition/replay.py /tmp/agentcottage-h1-delivery-matrix-review.sCU23n/target/debug/agentcottage-research /tmp/agentcottage-h1-delivery-matrix-review.sCU23n/preceding
+{"attributed_wrong_day":79,"broadcast":26,"candidate":15,"charged_attempts":91,"h2_assigned":48,"h2_audit_unresolved":1,"refused_pin_substitution":1,"separate_unauthorized_start":1,"source_exact":12,"withheld_comparisons":5}
+exit=0
+$ mkdir /tmp/agentcottage-h1-delivery-matrix-review.sCU23n/preceding-reference
+exit=0
+$ tar -xzf docs/research/development/stage1-batch-composition/first.tar.gz -C /tmp/agentcottage-h1-delivery-matrix-review.sCU23n/preceding-reference
+exit=0
+$ diff -qr /tmp/agentcottage-h1-delivery-matrix-review.sCU23n/preceding-reference /tmp/agentcottage-h1-delivery-matrix-review.sCU23n/preceding
+exit=0

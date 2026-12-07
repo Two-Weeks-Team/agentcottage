@@ -1,0 +1,66 @@
+evidence=924bc229b43fdf1d4d8773c699e1c4c7aa191321
+$ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code b0f91807a55325963d39e67a83cdbc576e61a805 924bc229b43fdf1d4d8773c699e1c4c7aa191321 -- docs/research/r2 docs/research/development/h1-delivery-matrix/replay.py docs/research/development/h1-delivery-matrix/PLAN.md
+exit=0
+$ shasum -a 256 -c docs/research/development/h1-delivery-matrix/SHA256SUMS
+docs/research/GOAL.md: OK
+docs/research/development/h1-delivery-matrix/PLAN.md: OK
+docs/research/development/h1-delivery-matrix/README.md: OK
+docs/research/development/h1-delivery-matrix/first.tar.gz: OK
+docs/research/development/h1-delivery-matrix/replay.py: OK
+docs/research/development/h1-delivery-matrix/summary.json: OK
+docs/research/development/h1-delivery-matrix/verification.log: OK
+docs/research/development/stage1-batch-delivery/first.tar.gz: OK
+docs/research/development/stage1-batch-preparation/first.tar.gz: OK
+docs/research/r2/Cargo.lock: OK
+docs/research/r2/Cargo.toml: OK
+docs/research/r2/src/batch_admission.rs: OK
+docs/research/r2/src/batch_admission/matrix.rs: OK
+docs/research/r2/src/broker_reply.rs: OK
+docs/research/r2/src/crossed.rs: OK
+docs/research/r2/src/effect_capture.rs: OK
+docs/research/r2/src/effect_dev.rs: OK
+docs/research/r2/src/h1_cost_capture.rs: OK
+docs/research/r2/src/h1_cost_capture/condition.rs: OK
+docs/research/r2/src/h1_cost_capture/joint.rs: OK
+docs/research/r2/src/h1_cost_capture/proof.rs: OK
+docs/research/r2/src/h1_cost_capture/source.rs: OK
+docs/research/r2/src/h1_cost_capture/source/frozen.rs: OK
+docs/research/r2/src/h1_cost_capture/transport.rs: OK
+docs/research/r2/src/h2_canonical.rs: OK
+docs/research/r2/src/ledger.rs: OK
+docs/research/r2/src/linked_capture.rs: OK
+docs/research/r2/src/linked_capture/attestation.rs: OK
+docs/research/r2/src/main.rs: OK
+docs/research/r2/src/model.rs: OK
+docs/research/r2/src/proof_capture.rs: OK
+docs/research/r2/src/resilient.rs: OK
+docs/research/r2/src/run.rs: OK
+docs/research/r2/src/score.rs: OK
+docs/research/r2/src/signed.rs: OK
+docs/research/r2/src/signed_broker.rs: OK
+docs/research/r2/src/stream.rs: OK
+docs/research/r2/src/tests.rs: OK
+docs/research/r2/src/tests/broker_boundary.rs: OK
+docs/research/r2/src/tests/crossed_scoring.rs: OK
+docs/research/r2/src/tests/effect_rehearsal.rs: OK
+docs/research/r2/src/tests/ledger_accounting.rs: OK
+docs/research/r2/src/tests/resilient_inquiry.rs: OK
+docs/research/r2/src/tests/signed_coverage.rs: OK
+docs/research/r2/src/tests/stream_boundary.rs: OK
+docs/research/r2/src/tests/synthetic_bounds.rs: OK
+docs/research/r2/src/tests/witness_preparation.rs: OK
+docs/research/r2/src/witness.rs: OK
+exit=0
+$ shasum -a 256 docs/research/development/h1-delivery-matrix/SHA256SUMS docs/research/development/h1-delivery-matrix/first.tar.gz docs/research/development/h1-delivery-matrix/summary.json
+105c94dcb4c20accdbb22b698cf0a0dacc1a70e8e26d572f706b663025b1c7ec  docs/research/development/h1-delivery-matrix/SHA256SUMS
+0bcdebae5ecf1938b325d1db991390955848a4ca02214c45053fc1376ade1574  docs/research/development/h1-delivery-matrix/first.tar.gz
+d9e58f041c47b911260dff0d7322a70c07e5f13ba6d3c62f30529a156a2a7787  docs/research/development/h1-delivery-matrix/summary.json
+exit=0
+$ mkdir /tmp/agentcottage-h1-delivery-matrix-review.sCU23n/reference
+exit=0
+$ tar -xzf docs/research/development/h1-delivery-matrix/first.tar.gz -C /tmp/agentcottage-h1-delivery-matrix-review.sCU23n/reference
+exit=0
+$ diff -qr /tmp/agentcottage-h1-delivery-matrix-review.sCU23n/reference /tmp/agentcottage-h1-delivery-matrix-review.sCU23n/replay
+exit=0
+$ cmp docs/research/development/h1-delivery-matrix/summary.json /tmp/agentcottage-h1-delivery-matrix-review.sCU23n/replay/summary.json
+exit=0
