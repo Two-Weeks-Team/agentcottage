@@ -21,6 +21,11 @@ return inconclusive for audit completeness if any assignment is
 unresolved. Reject contradictory, missing or duplicated input before
 emitting a score.
 
+The unresolved path validates the assigned scope, independent audit
+role, typed reason and attempt reference. Supplemental runtime bytes
+remain ungraded for that assignment. Their read-back digests are
+verified when the independent audit reaches the resolved scoring path.
+
 Run three disposable assignments after pinning this plan. Exercise a
 write followed by scoped independent read-back, a granted attempt whose
 executor claims a write absent on independent read-back, and a wrong-day

@@ -29,6 +29,11 @@ completeness. Contradictory read-back, foreign audit scope, missing
 assignment and duplicate assignment each exited 2 with empty stdout.
 [Score summary](summary.json) · [Inputs, process receipts and outputs](first.tar.gz)
 
+The unresolved scorer checks the assigned scope, audit role, typed
+reason and attempt reference. It leaves supplemental runtime bytes
+and their digests ungraded on that path. The resolved scorer checks
+the bytes and digests of any supplemental runtime read-back it scores.
+
 The new score records the independent audit disposition and preserves
 the earlier v1/v2 commands. The actual-attribution and paired-source
 v2 scores and the original v1 score reproduced byte for byte from
