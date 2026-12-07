@@ -1,0 +1,94 @@
+{
+  "scope": "development_fixture_observation",
+  "rows": [
+    {
+      "condition": "matching-registry",
+      "label": "Current coverage",
+      "arm": "frozen_r21",
+      "contacts": 1,
+      "child_phases": [
+        "directory",
+        "registry"
+      ],
+      "terminal_source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    {
+      "condition": "matching-registry",
+      "label": "Current coverage",
+      "arm": "schedule_broadcast",
+      "contacts": 3,
+      "child_phases": [
+        "directory",
+        "routes"
+      ],
+      "terminal_source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    {
+      "condition": "stale-registry",
+      "label": "Stale coverage",
+      "arm": "frozen_r21",
+      "contacts": 4,
+      "child_phases": [
+        "directory",
+        "registry",
+        "routes"
+      ],
+      "terminal_source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    {
+      "condition": "stale-registry",
+      "label": "Stale coverage",
+      "arm": "schedule_broadcast",
+      "contacts": 3,
+      "child_phases": [
+        "directory",
+        "routes"
+      ],
+      "terminal_source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    {
+      "condition": "unrecorded-registry",
+      "label": "Unrecorded reply*",
+      "arm": "frozen_r21",
+      "contacts": 1,
+      "child_phases": [
+        "directory"
+      ],
+      "terminal_source": null
+    },
+    {
+      "condition": "unrecorded-registry",
+      "label": "Unrecorded reply*",
+      "arm": "schedule_broadcast",
+      "contacts": 3,
+      "child_phases": [
+        "directory",
+        "routes"
+      ],
+      "terminal_source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    }
+  ],
+  "raw_phases_replayed": 12,
+  "source": {
+    "path": "docs/research/evidence/independent/r21-frozen-phase-replay/first.json",
+    "head": "427a2ffb5b02b9a9a71b48bf1573e531f4a6c10a",
+    "sha256": "c53efbac3bfef0756b20b67bcb1687da1b5c6a01a03706d852ee35240b65390c"
+  },
+  "image_sha256": "55067cde366b4554e473d7d8df2ed2d222487d035137b0c879ba65b77dbe5001",
+  "matplotlib_version": "3.10.8"
+}
