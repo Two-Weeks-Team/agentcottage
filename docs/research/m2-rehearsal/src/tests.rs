@@ -1,6 +1,7 @@
 use super::*;
 
 const BASELINE: &[u8] = b"# Local rehearsal fixture\n";
+const HANDOFF_FIXTURE: &[u8] = b"Fixture result and one next obligation.";
 
 struct Fixture {
     directory: tempfile::TempDir,
@@ -117,7 +118,7 @@ fn crash_after_write_leaves_invocation_uncertain_and_replay_cannot_write() {
     origin.reserve(&f.intent, &prepared).unwrap();
     let start = request_start(Some(&mut origin), &f.intent).unwrap();
     assert!(receiver.begin(Run::Fixture(&f.intent), &start).unwrap());
-    replace_exact(Run::Fixture(&f.intent)).unwrap();
+    replace_exact(Run::Fixture(&f.intent), None).unwrap();
     drop(receiver);
     let mut receiver = f.receiver();
     assert!(matches!(
@@ -159,9 +160,226 @@ fn signed_fixture(f: &Fixture, lifetime: u64, manifest: &[u8]) -> VerifiedAnchor
         intent: f.intent.clone(),
         manifest_digest: digest(manifest),
         signers_digest: digest(b"fixture keys"),
+        signers: Vec::new(),
+        handoff_digest: digest(HANDOFF_FIXTURE),
         valid_from: now - 1,
         expires_at: now + lifetime,
     }
+}
+
+fn wire_fixture(f: &Fixture, lifetime: u64) -> VerifiedAnchor {
+    let mut anchor = signed_fixture(f, lifetime, b"wire fixture lease");
+    let mut signers = String::new();
+    for role in ["owner", "executor", "observer", "successor"] {
+        let path = f.directory.path().join(role);
+        assert!(
+            std::process::Command::new("/usr/bin/ssh-keygen")
+                .args(["-q", "-t", "ed25519", "-N", "", "-f"])
+                .arg(&path)
+                .status()
+                .unwrap()
+                .success()
+        );
+        let public = fs::read_to_string(path.with_extension("pub")).unwrap();
+        let key = public
+            .split_ascii_whitespace()
+            .take(2)
+            .collect::<Vec<_>>()
+            .join(" ");
+        signers.push_str(&format!("{role} {key}\n"));
+    }
+    anchor.signers = signers.into_bytes();
+    anchor.signers_digest = digest(&anchor.signers);
+    anchor
+}
+
+#[test]
+fn wire_start_round_trips_with_one_effect_and_rejects_tampering_and_other_journals() {
+    let f = Fixture::new();
+    let anchor = wire_fixture(&f, 60);
+    let owner = f.directory.path().join("owner");
+    let executor = f.directory.path().join("executor");
+    let observer = f.directory.path().join("observer");
+    let prepared = wire::prepare(&mut f.receiver(), &anchor, &executor).unwrap();
+    assert!(wire::issue(None, &anchor, &prepared, &owner).is_err());
+    assert!(wire::issue(Some(&mut f.origin()), &anchor, &prepared, &owner).is_err());
+    let baseline = wire::observe_before(&anchor, &prepared, &observer).unwrap();
+    wire::reserve(&mut f.origin(), &anchor, &prepared, &baseline).unwrap();
+    assert!(wire::issue(Some(&mut f.origin()), &anchor, &prepared, &executor).is_err());
+    let mut altered = prepared.clone();
+    altered.payload.push(' ');
+    assert!(wire::issue(Some(&mut f.origin()), &anchor, &altered, &owner).is_err());
+    let wrong_role = wire::sign(&prepared.payload, &owner).unwrap();
+    assert!(wire::issue(Some(&mut f.origin()), &anchor, &wrong_role, &owner).is_err());
+    assert_eq!(fs::read(&f.intent.target).unwrap(), BASELINE);
+
+    let start = wire::issue(Some(&mut f.origin()), &anchor, &prepared, &owner).unwrap();
+    let decoded = serde_json::from_slice(&start).unwrap();
+    let mut other = Receiver::open(&f.directory.path().join("other-receiver.sqlite")).unwrap();
+    wire::prepare(&mut other, &anchor, &executor).unwrap();
+    assert!(wire::apply(&mut other, &anchor, &decoded).is_err());
+    assert!(wire::issue(Some(&mut f.origin()), &anchor, &prepared, &owner).is_err());
+    assert_eq!(
+        wire::apply(&mut f.receiver(), &anchor, &decoded).unwrap(),
+        Application::Applied
+    );
+    assert_eq!(
+        wire::apply(&mut f.receiver(), &anchor, &decoded).unwrap(),
+        Application::Replay
+    );
+    assert_eq!(
+        fs::read(&f.intent.target).unwrap(),
+        [BASELINE, APPENDIX].concat()
+    );
+}
+
+#[test]
+fn old_wire_start_is_historical_and_cannot_begin_an_effect() {
+    let f = Fixture::new();
+    let anchor = wire_fixture(&f, 60);
+    let owner = f.directory.path().join("owner");
+    let executor = f.directory.path().join("executor");
+    let observer = f.directory.path().join("observer");
+    let prepared = wire::prepare(&mut f.receiver(), &anchor, &executor).unwrap();
+    let baseline = wire::observe_before(&anchor, &prepared, &observer).unwrap();
+    wire::reserve(&mut f.origin(), &anchor, &prepared, &baseline).unwrap();
+    let start = wire::issue(Some(&mut f.origin()), &anchor, &prepared, &owner).unwrap();
+    let start: wire::Envelope = serde_json::from_slice(&start).unwrap();
+    let mut expired: serde_json::Value = serde_json::from_str(&start.payload).unwrap();
+    expired["issued_at"] = anchor.valid_from.into();
+    expired["expires_at"] = (anchor.valid_from + 1).into();
+    let expired_signed = wire::sign(&expired.to_string(), &owner).unwrap();
+    assert!(wire::apply(&mut f.receiver(), &anchor, &expired_signed).is_err());
+    assert_eq!(fs::read(&f.intent.target).unwrap(), BASELINE);
+}
+
+#[test]
+fn wire_origin_settles_only_the_independent_readback_of_its_own_start() {
+    let f = Fixture::new();
+    let anchor = wire_fixture(&f, 60);
+    let owner = f.directory.path().join("owner");
+    let executor = f.directory.path().join("executor");
+    let observer = f.directory.path().join("observer");
+    let prepared = wire::prepare(&mut f.receiver(), &anchor, &executor).unwrap();
+    assert!(wire::observe_before(&anchor, &prepared, &executor).is_err());
+    let baseline = wire::observe_before(&anchor, &prepared, &observer).unwrap();
+    wire::reserve(&mut f.origin(), &anchor, &prepared, &baseline).unwrap();
+    let start = wire::issue(Some(&mut f.origin()), &anchor, &prepared, &owner).unwrap();
+    let start = serde_json::from_slice(&start).unwrap();
+    assert!(wire::observe_after(&anchor, &start, &observer).is_err());
+    assert_eq!(
+        wire::apply(&mut f.receiver(), &anchor, &start).unwrap(),
+        Application::Applied
+    );
+    // Drop the executor's acknowledgement. The observer reads the actual target independently.
+    assert!(wire::observe_after(&anchor, &start, &executor).is_err());
+    let readback = wire::observe_after(&anchor, &start, &observer).unwrap();
+    assert!(wire::authorize_handoff(&f.origin(), &anchor, &readback, &owner).is_err());
+    let mut variant: serde_json::Value = serde_json::from_str(&start.payload).unwrap();
+    let expires_at = variant["expires_at"].as_u64().unwrap();
+    variant["expires_at"] = (expires_at - 1).into();
+    let other_start = wire::sign(&variant.to_string(), &owner).unwrap();
+    let other_readback = wire::observe_after(&anchor, &other_start, &observer).unwrap();
+    assert!(wire::settle(&mut f.origin(), &anchor, &other_start, &other_readback).is_err());
+    wire::settle(&mut f.origin(), &anchor, &start, &readback).unwrap();
+    assert_eq!(
+        wire::state(&f.origin(), &anchor, &prepared).unwrap(),
+        AuthorityState::Settled
+    );
+    let handoff = wire::authorize_handoff(&f.origin(), &anchor, &readback, &owner).unwrap();
+    let successor_key = f.directory.path().join("successor");
+    assert!(
+        wire::accept_handoff(&anchor, &handoff, b"unapproved excerpt", &successor_key).is_err()
+    );
+    assert!(wire::accept_handoff(&anchor, &handoff, HANDOFF_FIXTURE, &executor).is_err());
+    let accepted =
+        wire::accept_handoff(&anchor, &handoff, HANDOFF_FIXTURE, &successor_key).unwrap();
+    wire::record_handoff(&mut f.origin(), &anchor, &handoff, &accepted).unwrap();
+    wire::record_handoff(&mut f.origin(), &anchor, &handoff, &accepted).unwrap();
+    assert_eq!(
+        wire::apply(&mut f.receiver(), &anchor, &start).unwrap(),
+        Application::Replay
+    );
+}
+
+#[test]
+fn revoked_wire_reservation_cannot_issue_a_start() {
+    let f = Fixture::new();
+    let anchor = wire_fixture(&f, 60);
+    let prepared = wire::prepare(
+        &mut f.receiver(),
+        &anchor,
+        &f.directory.path().join("executor"),
+    )
+    .unwrap();
+    let baseline =
+        wire::observe_before(&anchor, &prepared, &f.directory.path().join("observer")).unwrap();
+    wire::reserve(&mut f.origin(), &anchor, &prepared, &baseline).unwrap();
+    assert_eq!(
+        wire::revoke(&mut f.origin(), &anchor, &prepared).unwrap(),
+        i64::from(anchor.intent.epoch) + 1
+    );
+    assert!(
+        wire::issue(
+            Some(&mut f.origin()),
+            &anchor,
+            &prepared,
+            &f.directory.path().join("owner")
+        )
+        .is_err()
+    );
+    assert_eq!(fs::read(&f.intent.target).unwrap(), BASELINE);
+}
+
+#[test]
+fn origin_recovers_the_exact_committed_start_after_losing_the_issue_output() {
+    let f = Fixture::new();
+    let anchor = wire_fixture(&f, 4);
+    let owner = f.directory.path().join("owner");
+    let executor = f.directory.path().join("executor");
+    let observer = f.directory.path().join("observer");
+    let prepared = wire::prepare(&mut f.receiver(), &anchor, &executor).unwrap();
+    let baseline = wire::observe_before(&anchor, &prepared, &observer).unwrap();
+    let mut origin = f.origin();
+    wire::reserve(&mut origin, &anchor, &prepared, &baseline).unwrap();
+    assert!(wire::recover_start(&origin, &anchor, &prepared).is_err());
+    let original = wire::issue(Some(&mut origin), &anchor, &prepared, &owner).unwrap();
+    drop(origin);
+
+    let mut reopened = f.origin();
+    let recovered = wire::recover_start(&reopened, &anchor, &prepared).unwrap();
+    assert_eq!(original, recovered);
+    assert!(wire::issue(Some(&mut reopened), &anchor, &prepared, &owner).is_err());
+    let receipt = serde_json::from_slice(&recovered).unwrap();
+    assert_eq!(
+        wire::apply(&mut f.receiver(), &anchor, &receipt).unwrap(),
+        Application::Applied
+    );
+    assert_eq!(
+        wire::apply(&mut f.receiver(), &anchor, &receipt).unwrap(),
+        Application::Replay
+    );
+    assert_eq!(
+        fs::read(&f.intent.target).unwrap(),
+        [BASELINE, APPENDIX].concat()
+    );
+    let remaining = std::time::Duration::from_secs(anchor.expires_at)
+        .saturating_sub(std::time::UNIX_EPOCH.elapsed().unwrap());
+    std::thread::sleep(remaining);
+    assert_eq!(
+        wire::recover_start(&reopened, &anchor, &prepared).unwrap(),
+        original
+    );
+    let mut altered_bytes = original;
+    altered_bytes.push(b' ');
+    reopened
+        .0
+        .execute(
+            "UPDATE authority_wire_start SET envelope = ?1 WHERE id = ?2",
+            params![altered_bytes, anchor.intent.id],
+        )
+        .unwrap();
+    assert!(wire::recover_start(&reopened, &anchor, &prepared).is_err());
 }
 
 #[test]
