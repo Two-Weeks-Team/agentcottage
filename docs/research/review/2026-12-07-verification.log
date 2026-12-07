@@ -1,0 +1,110 @@
+UTC start 2026-12-07T08:51:46+00:00
+Implementation commit 963ca68787d28c13970b6e655b09269c61118407
+Inputs and evidence from clean git archive of that commit
+CARGO_TARGET_DIR=<scratch>/r1-target
+[<scratch>/export/docs/research/r1] $ rustc -Vv
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+binary: rustc
+commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860
+commit-date: 2026-04-14
+host: aarch64-apple-darwin
+release: 1.95.0
+LLVM version: 22.1.3
+exit=0
+[<scratch>/export/docs/research/r1] $ cargo -V
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+exit=0
+[<scratch>/export/docs/research/r1] $ cargo fmt --all -- --check
+exit=0
+[<scratch>/export/docs/research/r1] $ cargo test --offline --locked
+
+running 5 tests
+test tests::accepts_valid_contact_traces ... ok
+test tests::rejects_ineligible_or_duplicate_attempts ... ok
+test tests::rejects_mismatched_h2_contacts ... ok
+test tests::rejects_incomplete_broadcast ... ok
+test policy::tests::counts_silence_at_dispatch_and_excludes_unreachable_peers ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.228
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.150
+   Compiling serde v1.0.228
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling syn v2.0.119
+   Compiling serde_derive v1.0.228
+   Compiling agentcottage-research v0.1.0 (<scratch>/export/docs/research/r1)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.48s
+     Running unittests src/main.rs (<scratch>/r1-target/debug/deps/agentcottage_research-552d0bba07cf5ac8)
+exit=0
+[<scratch>/export/docs/research/r1] $ cargo clippy --offline --locked --all-targets -- -D warnings
+    Checking itoa v1.0.19
+    Checking memchr v2.8.3
+    Checking serde_core v1.0.228
+    Checking zmij v1.0.23
+    Checking serde v1.0.228
+    Checking serde_json v1.0.150
+    Checking agentcottage-research v0.1.0 (<scratch>/export/docs/research/r1)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.78s
+exit=0
+[<scratch>/export/docs/research/r1] $ cargo build --release --offline --locked
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.228
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.228
+   Compiling serde_json v1.0.150
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling syn v2.0.119
+   Compiling serde_derive v1.0.228
+   Compiling agentcottage-research v0.1.0 (<scratch>/export/docs/research/r1)
+    Finished `release` profile [optimized] target(s) in 4.88s
+exit=0
+[<scratch>/export/docs/research/r1] $ shasum -a 256 <scratch>/r1-target/release/agentcottage-research cases.json oracle.json
+ac5db8013fbacde5b377c5c3fd2711a07f4819777b23e9c14e01c86cb1dc385c  <scratch>/r1-target/release/agentcottage-research
+ba11480bacdb87ee224e7b9c7f227cae984fa98c1dddb8480543d11e6bdb2a94  cases.json
+f82269706337d66223b4bb32f309015c24ea98d168faeb2bee107e43466ff531  oracle.json
+exit=0
+[<scratch>/export/docs/research/r1] $ <scratch>/r1-target/release/agentcottage-research cases.json oracle.json > <scratch>/confirmation.ndjson
+exit=0
+[<scratch>/export/docs/research/r1] $ cmp <scratch>/confirmation.ndjson <scratch>/export/docs/research/evidence/r1-results.ndjson
+exit=0
+[<scratch>/export/docs/research/r1] $ <scratch>/r1-target/release/agentcottage-research cases.json oracle.json > <scratch>/repeat.ndjson
+exit=0
+[<scratch>/export/docs/research/r1] $ cmp <scratch>/repeat.ndjson <scratch>/export/docs/research/evidence/r1-results.ndjson
+exit=0
+[<scratch>/export/docs/research/r1] $ shasum -a 256 <scratch>/confirmation.ndjson <scratch>/repeat.ndjson
+fe288986a0bb4584f295634d4a6919ac14b041bfe9e62bf85f4e1fba4e2a64b7  <scratch>/confirmation.ndjson
+fe288986a0bb4584f295634d4a6919ac14b041bfe9e62bf85f4e1fba4e2a64b7  <scratch>/repeat.ndjson
+exit=0
+Development status probe: copy the oracle and increment the first expected day
+[<scratch>/export/docs/research/r1] $ <scratch>/r1-target/release/agentcottage-research cases.json <scratch>/different-oracle.json > <scratch>/failed-gate.ndjson
+exit=1
+Failed-gate report retained valid contact traces
+Development status probe: use an empty case manifest
+[<scratch>/export/docs/research/r1] $ <scratch>/r1-target/release/agentcottage-research <scratch>/empty-cases.json oracle.json > <scratch>/invalid.ndjson
+Expected 20 cases and oracle rows
+exit=2
+[<scratch>/export/docs/research/evidence] $ shasum -a 256 -c SHA256SUMS
+r0-commands.log: OK
+r0-ledger-before-retry.tsv: OK
+r0-ledger-after-retry.tsv: OK
+r1-commands.log: OK
+r1-confirmation.log: OK
+r1-results.ndjson: OK
+exit=0
+[<scratch>/export] $ python3 docs/research/r0/reproduce.py <scratch>/r0
+exit=0
+[<scratch>/export/docs/research/r1] $ cmp <scratch>/r0/ledger-before-retry.tsv <scratch>/export/docs/research/evidence/r0-ledger-before-retry.tsv
+exit=0
+[<scratch>/export/docs/research/r1] $ cmp <scratch>/r0/ledger-after-retry.tsv <scratch>/export/docs/research/evidence/r0-ledger-after-retry.tsv
+exit=0
+Matched 18/18 passing test names across supplied V16, original R0, and this R0 run
+SHA-256 of sorted passing test names with a final newline b34fbd1e465334450a8e214fa1d0035942ad408c5f91b68255459d7a709030e3
+UTC finish 2026-12-07T08:52:27+00:00
