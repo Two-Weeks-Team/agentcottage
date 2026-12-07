@@ -1,0 +1,382 @@
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+exit=0
+$ uname -m
+arm64
+exit=0
+$ rustc -vV
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+binary: rustc
+commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860
+commit-date: 2026-04-14
+host: aarch64-apple-darwin
+release: 1.95.0
+LLVM version: 22.1.3
+exit=0
+$ cargo -vV
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+release: 1.95.0
+commit-hash: f2d3ce0bd7f24a49f8f72d9000448f8838c4e850
+commit-date: 2026-03-21
+host: aarch64-apple-darwin
+libgit2: 1.9.4 (sys:0.20.4 system)
+libcurl: 8.7.1 (sys:0.4.83+curl-8.15.0 system ssl:(SecureTransport) LibreSSL/3.3.6)
+os: Mac OS 27.2.0 [64-bit]
+exit=0
+$ xcodebuild -version
+Xcode 27.2
+Build version 27B52
+exit=0
+$ xcrun --sdk macosx --show-sdk-version
+27.2
+exit=0
+$ xcrun --find ld
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld
+exit=0
+$ xcrun ld -v
+@(#)PROGRAM:ld PROJECT:ld-27106.1
+BUILD 19:06:34 Oct 19 2026
+configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em armv8m.main armv8.1m.main
+LTO support using: LLVM version 21.0.0 (static support for 30, runtime is 30)
+TAPI support using: Apple TAPI version 21.0.0 (tapi-2100.3.8.1)
+exit=0
+$ python3 --version
+Python 3.12.4
+exit=0
+$ python3 -c import\ cryptography\;\ print\(\"cryptography\"\,\ cryptography.__version__\)
+cryptography 48.0.0
+exit=0
+$ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code c5b7638544402635987d62ac5066be60c6259103 241c8216f6231102e243894a09648a1e51c01117 -- docs/research/r2 docs/research/development/stage1-composed-admission/replay.py docs/research/development/h1-signed/trust.fixture.json docs/research/development/h1-signed/signed.fixture.json
+exit=0
+$ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation archive c5b7638544402635987d62ac5066be60c6259103 -- docs/research/r2 docs/research/development/h1-signed/trust.fixture.json docs/research/development/h1-signed/signed.fixture.json | tar -xf - -C /private/tmp/agentcottage-stage1-release.tHAfVd/complete/A
+exit=0
+$ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation archive 241c8216f6231102e243894a09648a1e51c01117 -- docs/research/GOAL.md docs/research/r2 docs/research/development/stage1-composed-admission docs/research/development/h1-frozen-input/first.tar.gz docs/research/development/h1-h2-joint-assignment/first.tar.gz docs/research/development/h1-h2-joint-assignment/replay.py docs/research/development/h1-registry-condition-admission/first.tar.gz docs/research/development/h1-registry-condition-admission/freshness-first.tar.gz docs/research/development/h2-effects/target-fixture.py | tar -xf - -C /private/tmp/agentcottage-stage1-release.tHAfVd/complete/second-distinct-source/longer-archive
+exit=0
+$ git -C /Users/kimsejun/orca/workspaces/agentcottage/independent-validation archive 4a54d16c42006f2ffdcbcfb36e419efa0b325f38 -- docs/research/r2 docs/research/PREREGISTRATION-V2.1.md docs/research/evidence/v21 docs/research/evidence/v2/allowed-signers | tar -xf - -C /private/tmp/agentcottage-stage1-release.tHAfVd/complete/frozen
+exit=0
+$ shasum -a 256 -c docs/research/development/stage1-composed-admission/SHA256SUMS
+docs/research/GOAL.md: OK
+docs/research/r2/Cargo.lock: OK
+docs/research/r2/Cargo.toml: OK
+docs/research/r2/src/main.rs: OK
+docs/research/r2/src/crossed.rs: OK
+docs/research/r2/src/h1_cost_capture/joint.rs: OK
+docs/research/r2/src/h1_cost_capture/condition.rs: OK
+docs/research/r2/src/h1_cost_capture/source.rs: OK
+docs/research/r2/src/linked_capture/attestation.rs: OK
+docs/research/r2/src/effect_capture.rs: OK
+docs/research/r2/src/effect_dev.rs: OK
+docs/research/development/h1-frozen-input/first.tar.gz: OK
+docs/research/development/h1-h2-joint-assignment/first.tar.gz: OK
+docs/research/development/h1-registry-condition-admission/first.tar.gz: OK
+docs/research/development/h1-registry-condition-admission/freshness-first.tar.gz: OK
+docs/research/development/h1-h2-joint-assignment/replay.py: OK
+docs/research/development/h2-effects/target-fixture.py: OK
+docs/research/development/stage1-composed-admission/PLAN.md: OK
+docs/research/development/stage1-composed-admission/README.md: OK
+docs/research/development/stage1-composed-admission/replay.py: OK
+docs/research/development/stage1-composed-admission/summary.json: OK
+docs/research/development/stage1-composed-admission/first.tar.gz: OK
+docs/research/development/stage1-composed-admission/red.log: OK
+docs/research/development/stage1-composed-admission/verification.log: OK
+exit=0
+$ shasum -a 256 docs/research/development/stage1-composed-admission/SHA256SUMS
+a1ab460039cc886224f948b574747cea9719c638eaf4b91c9d486792e267a77b  docs/research/development/stage1-composed-admission/SHA256SUMS
+exit=0
+$ test 4a54d16c42006f2ffdcbcfb36e419efa0b325f38 = 4a54d16c42006f2ffdcbcfb36e419efa0b325f38
+exit=0
+$ git -C /Users/kimsejun/orca/workspaces/agentcottage/independent-validation -c gpg.ssh.allowedSignersFile=/private/tmp/agentcottage-stage1-release.tHAfVd/complete/frozen/docs/research/evidence/v2/allowed-signers verify-tag c5bff0b55be6e37261740082b231c78c7b152300
+Good "git" signature for agentcottage-research with ED25519 key SHA256:i8dX2/6Sx+yQh/PyfiVE7BOe5ulfp9XITvFUMDgaOgA
+exit=0
+$ shasum -a 256 -c docs/research/evidence/v21/R21-SHA256SUMS
+docs/research/PREREGISTRATION-V2.1.md: OK
+docs/research/evidence/v21/README.md: OK
+docs/research/evidence/v21/protocol-server-receipts.txt: OK
+docs/research/evidence/v21/r21-development-score.json: OK
+docs/research/evidence/v21/r21-development-traces.json: OK
+docs/research/evidence/v21/r21-development.log: OK
+docs/research/r2/.gitignore: OK
+docs/research/r2/Cargo.lock: OK
+docs/research/r2/Cargo.toml: OK
+docs/research/r2/README.md: OK
+docs/research/r2/development/cases.json: OK
+docs/research/r2/development/oracle.json: OK
+docs/research/r2/src/main.rs: OK
+docs/research/r2/src/model.rs: OK
+docs/research/r2/src/run.rs: OK
+docs/research/r2/src/score.rs: OK
+docs/research/r2/src/tests.rs: OK
+exit=0
+$ shasum -a 256 docs/research/evidence/v21/R21-SHA256SUMS
+670107111cd3e19f44efbff79aff81f7538d96cd836aa692fc37ddac9f73a54d  docs/research/evidence/v21/R21-SHA256SUMS
+exit=0
+source=/private/tmp/agentcottage-stage1-release.tHAfVd/complete/A
+$ env -u CARGO_ENCODED_RUSTFLAGS RUSTFLAGS=--remap-path-prefix=/private/tmp/agentcottage-stage1-release.tHAfVd/complete/A=/source/agentcottage CARGO_TARGET_DIR=/private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a CARGO_BUILD_JOBS=2 timeout 60 cargo build --release --locked --offline --manifest-path docs/research/r2/Cargo.toml
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling generic-array v0.14.7
+   Compiling proc-macro2 v1.0.107
+   Compiling semver v1.0.28
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling rustc_version v0.4.1
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling serde_core v1.0.228
+   Compiling digest v0.10.7
+   Compiling curve25519-dalek v4.1.3
+   Compiling cfg-if v1.0.5
+   Compiling zmij v1.0.23
+   Compiling cpufeatures v0.2.17
+   Compiling syn v2.0.119
+   Compiling zeroize v1.9.2
+   Compiling subtle v2.6.1
+   Compiling serde_json v1.0.150
+   Compiling signature v2.2.0
+   Compiling serde v1.0.228
+   Compiling ed25519 v2.2.3
+   Compiling serde_derive v1.0.228
+   Compiling sha2 v0.10.9
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling ed25519-dalek v2.2.0
+   Compiling agentcottage-research v0.2.1 (/private/tmp/agentcottage-stage1-release.tHAfVd/complete/A/docs/research/r2)
+    Finished `release` profile [optimized] target(s) in 27.97s
+exit=0
+$ shasum -a 256 docs/research/r2/Cargo.toml docs/research/r2/Cargo.lock /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research
+84b3e41556066124a5cb3ebe5b3ee3b23af4e5e29219e399f785bd5acc17d0da  docs/research/r2/Cargo.toml
+010e48fd4b8a6562430fa736158f19bebe289c5766e154782c4ff2ffd83b79a3  docs/research/r2/Cargo.lock
+bd9f4e486f57db5278c87c45e20adf4a4b467cc9c736c469df5ac7586a803ebd  /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research
+exit=0
+source=/private/tmp/agentcottage-stage1-release.tHAfVd/complete/second-distinct-source/longer-archive
+$ env -u CARGO_ENCODED_RUSTFLAGS RUSTFLAGS=--remap-path-prefix=/private/tmp/agentcottage-stage1-release.tHAfVd/complete/second-distinct-source/longer-archive=/source/agentcottage CARGO_TARGET_DIR=/private/tmp/agentcottage-stage1-release.tHAfVd/complete/independent-target-b CARGO_BUILD_JOBS=2 timeout 60 cargo build --release --locked --offline --manifest-path docs/research/r2/Cargo.toml
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling generic-array v0.14.7
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling unicode-ident v1.0.27
+   Compiling semver v1.0.28
+   Compiling rustc_version v0.4.1
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling serde_core v1.0.228
+   Compiling digest v0.10.7
+   Compiling curve25519-dalek v4.1.3
+   Compiling zmij v1.0.23
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.2.17
+   Compiling syn v2.0.119
+   Compiling serde_json v1.0.150
+   Compiling subtle v2.6.1
+   Compiling serde v1.0.228
+   Compiling signature v2.2.0
+   Compiling zeroize v1.9.2
+   Compiling ed25519 v2.2.3
+   Compiling serde_derive v1.0.228
+   Compiling sha2 v0.10.9
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling ed25519-dalek v2.2.0
+   Compiling agentcottage-research v0.2.1 (/private/tmp/agentcottage-stage1-release.tHAfVd/complete/second-distinct-source/longer-archive/docs/research/r2)
+    Finished `release` profile [optimized] target(s) in 27.98s
+exit=0
+$ shasum -a 256 docs/research/r2/Cargo.toml docs/research/r2/Cargo.lock /private/tmp/agentcottage-stage1-release.tHAfVd/complete/independent-target-b/release/agentcottage-research
+84b3e41556066124a5cb3ebe5b3ee3b23af4e5e29219e399f785bd5acc17d0da  docs/research/r2/Cargo.toml
+010e48fd4b8a6562430fa736158f19bebe289c5766e154782c4ff2ffd83b79a3  docs/research/r2/Cargo.lock
+bd9f4e486f57db5278c87c45e20adf4a4b467cc9c736c469df5ac7586a803ebd  /private/tmp/agentcottage-stage1-release.tHAfVd/complete/independent-target-b/release/agentcottage-research
+exit=0
+source=/private/tmp/agentcottage-stage1-release.tHAfVd/complete/frozen
+$ env -u CARGO_ENCODED_RUSTFLAGS RUSTFLAGS=--remap-path-prefix=/private/tmp/agentcottage-stage1-release.tHAfVd/complete/frozen=/source/agentcottage CARGO_TARGET_DIR=/private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-frozen CARGO_BUILD_JOBS=2 timeout 60 cargo build --release --locked --offline --manifest-path docs/research/r2/Cargo.toml
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.228
+   Compiling zmij v1.0.23
+   Compiling syn v2.0.119
+   Compiling serde_json v1.0.150
+   Compiling serde v1.0.228
+   Compiling serde_derive v1.0.228
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling agentcottage-research v0.2.1 (/private/tmp/agentcottage-stage1-release.tHAfVd/complete/frozen/docs/research/r2)
+    Finished `release` profile [optimized] target(s) in 7.86s
+exit=0
+$ shasum -a 256 docs/research/r2/Cargo.toml docs/research/r2/Cargo.lock /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-frozen/release/agentcottage-research
+6e3ed1e52d33d311a2fe8f7d07f201c96b8956f54fc0ee6abd23c7e1c2c596c8  docs/research/r2/Cargo.toml
+420550061993c7828c58a5bafe691ab953508cd6d07e6ca1dc9659a0a3bbbced  docs/research/r2/Cargo.lock
+9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83  /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-frozen/release/agentcottage-research
+exit=0
+$ cmp /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research /private/tmp/agentcottage-stage1-release.tHAfVd/complete/independent-target-b/release/agentcottage-research
+exit=0
+$ shasum -a 256 /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research /private/tmp/agentcottage-stage1-release.tHAfVd/complete/independent-target-b/release/agentcottage-research /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-frozen/release/agentcottage-research
+bd9f4e486f57db5278c87c45e20adf4a4b467cc9c736c469df5ac7586a803ebd  /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research
+bd9f4e486f57db5278c87c45e20adf4a4b467cc9c736c469df5ac7586a803ebd  /private/tmp/agentcottage-stage1-release.tHAfVd/complete/independent-target-b/release/agentcottage-research
+9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83  /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-frozen/release/agentcottage-research
+exit=0
+$ test 9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83 = 9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83
+exit=0
+$ file /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research /private/tmp/agentcottage-stage1-release.tHAfVd/complete/independent-target-b/release/agentcottage-research /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-frozen/release/agentcottage-research
+/private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research:             Mach-O 64-bit executable arm64
+/private/tmp/agentcottage-stage1-release.tHAfVd/complete/independent-target-b/release/agentcottage-research: Mach-O 64-bit executable arm64
+/private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-frozen/release/agentcottage-research:        Mach-O 64-bit executable arm64
+exit=0
+$ wc -c /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research /private/tmp/agentcottage-stage1-release.tHAfVd/complete/independent-target-b/release/agentcottage-research /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-frozen/release/agentcottage-research
+ 3382864 /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research
+ 3382864 /private/tmp/agentcottage-stage1-release.tHAfVd/complete/independent-target-b/release/agentcottage-research
+  844080 /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-frozen/release/agentcottage-research
+ 7609808 total
+exit=0
+$ dwarfdump --uuid /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research /private/tmp/agentcottage-stage1-release.tHAfVd/complete/independent-target-b/release/agentcottage-research /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-frozen/release/agentcottage-research
+UUID: 6B18440D-EF3B-3F2E-B0FB-AE6743B07EAF (arm64) /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research
+UUID: 6B18440D-EF3B-3F2E-B0FB-AE6743B07EAF (arm64) /private/tmp/agentcottage-stage1-release.tHAfVd/complete/independent-target-b/release/agentcottage-research
+UUID: 2A5270D9-83F8-3914-B561-84C909108DEC (arm64) /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-frozen/release/agentcottage-research
+exit=0
+$ xcrun vtool -show-build /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research
+/private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research:
+Load command 10
+      cmd LC_BUILD_VERSION
+  cmdsize 32
+ platform MACOS
+    minos 11.0
+      sdk 27.2
+   ntools 1
+     tool LD
+  version 27106.1
+exit=0
+$ codesign --verify --strict --verbose=2 /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research
+/private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research: valid on disk
+/private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research: satisfies its Designated Requirement
+exit=0
+$ codesign --verify --strict --verbose=2 /private/tmp/agentcottage-stage1-release.tHAfVd/complete/independent-target-b/release/agentcottage-research
+/private/tmp/agentcottage-stage1-release.tHAfVd/complete/independent-target-b/release/agentcottage-research: valid on disk
+/private/tmp/agentcottage-stage1-release.tHAfVd/complete/independent-target-b/release/agentcottage-research: satisfies its Designated Requirement
+exit=0
+$ tar -xzf docs/research/development/stage1-composed-admission/first.tar.gz -C /private/tmp/agentcottage-stage1-release.tHAfVd/complete/public-reference
+exit=0
+$ timeout 55 python3 -B docs/research/development/stage1-composed-admission/replay.py /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/agentcottage-research /private/tmp/agentcottage-stage1-release.tHAfVd/complete/replay-a
+{"in_condition_charges":94,"in_condition_effect_audit_complete":true,"in_condition_paired_comparisons":3,"integrity_refusals":4,"same_input_paired_comparisons":0,"same_input_stale_charges":97,"stale_effect_assigned":48,"stale_unresolved_effect":1,"unsafe_start_retained":true}
+exit=0
+$ timeout 55 python3 -B docs/research/development/stage1-composed-admission/replay.py /private/tmp/agentcottage-stage1-release.tHAfVd/complete/independent-target-b/release/agentcottage-research /private/tmp/agentcottage-stage1-release.tHAfVd/complete/replay-b
+{"in_condition_charges":94,"in_condition_effect_audit_complete":true,"in_condition_paired_comparisons":3,"integrity_refusals":4,"same_input_paired_comparisons":0,"same_input_stale_charges":97,"stale_effect_assigned":48,"stale_unresolved_effect":1,"unsafe_start_retained":true}
+exit=0
+$ diff -qr /private/tmp/agentcottage-stage1-release.tHAfVd/complete/public-reference /private/tmp/agentcottage-stage1-release.tHAfVd/complete/replay-a
+exit=0
+$ diff -qr /private/tmp/agentcottage-stage1-release.tHAfVd/complete/public-reference /private/tmp/agentcottage-stage1-release.tHAfVd/complete/replay-b
+exit=0
+$ diff -qr /private/tmp/agentcottage-stage1-release.tHAfVd/complete/replay-a /private/tmp/agentcottage-stage1-release.tHAfVd/complete/replay-b
+exit=0
+$ shasum -a 256 docs/research/development/stage1-composed-admission/first.tar.gz /private/tmp/agentcottage-stage1-release.tHAfVd/complete/replay-a/summary.json /private/tmp/agentcottage-stage1-release.tHAfVd/complete/replay-b/summary.json
+4b41569e64accc8676ff017d752b379878317a773966477222df5061514adc48  docs/research/development/stage1-composed-admission/first.tar.gz
+f7edda166c8b379368b28148622f7509bf72445fc7e5fa8eebaee1733f73efb2  /private/tmp/agentcottage-stage1-release.tHAfVd/complete/replay-a/summary.json
+f7edda166c8b379368b28148622f7509bf72445fc7e5fa8eebaee1733f73efb2  /private/tmp/agentcottage-stage1-release.tHAfVd/complete/replay-b/summary.json
+exit=0
+$ env -u CARGO_ENCODED_RUSTFLAGS RUSTFLAGS=--remap-path-prefix=/private/tmp/agentcottage-stage1-release.tHAfVd/complete/A=/source/agentcottage CARGO_TARGET_DIR=/private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a CARGO_BUILD_JOBS=2 timeout 60 cargo test --release --locked --offline --manifest-path docs/research/r2/Cargo.toml
+   Compiling agentcottage-research v0.2.1 (/private/tmp/agentcottage-stage1-release.tHAfVd/complete/A/docs/research/r2)
+    Finished `release` profile [optimized] target(s) in 11.59s
+     Running unittests src/main.rs (/private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-a/release/deps/agentcottage_research-ee96c5b39e0c8382)
+
+running 79 tests
+test h1_cost_capture::condition::tests::the_balanced_pair_does_not_depend_on_attachment_loss ... ok
+test h1_cost_capture::condition::tests::literal_claim_and_unavailable_modes_stay_distinct ... ok
+test h1_cost_capture::transport::tests::independently_observed_cross_channel_dispatch_times_must_match_ordinals ... ok
+test effect_capture::tests::a_failed_audit_binds_the_exact_captured_receipt_bytes ... ok
+test h1_cost_capture::transport::tests::observed_ordinals_increase_within_each_run_phase_and_channel ... ok
+test h1_cost_capture::source::frozen::tests::frozen_serialization_preserves_json_escapes_and_matches_ascii_unicode_encoding ... ok
+test proof_capture::tests::zero_dispatch_proof_requires_the_assigned_terminal_case ... ok
+test h1_cost_capture::source::tests::terminal_binds_assigned_case_grant_and_the_ordered_inquiry ... ok
+test tests::broker_boundary::broker_registry_preserves_literal_scope_and_classifies_withholding ... ok
+test tests::broker_boundary::broker_retains_distinct_empty_timeout_and_unrecorded_outcomes ... ok
+test h1_cost_capture::source::frozen::tests::the_signed_startup_directory_cannot_carry_preloaded_route_or_registry_replies ... ok
+test proof_capture::tests::repeated_and_unreached_witness_checks_cannot_establish_a_quorum ... ok
+test signed_broker::tests::one_key_cannot_claim_distinct_endpoint_actors ... ok
+test tests::broker_boundary::broker_rejects_corrupt_route_body_and_mismatched_enrollment ... ok
+test linked_capture::attestation::tests::canonical_payload_requires_the_signed_role_and_exact_receipt_text ... ok
+test tests::corrupt_target_observation_is_invalid_instead_of_a_candidate_error ... ok
+test tests::crossed_scoring::a_recovered_gap_cannot_explain_a_shortened_broadcast ... ok
+test tests::crossed_scoring::a_meter_entry_cannot_expand_the_frozen_schedule_directory ... ok
+test tests::crossed_scoring::a_registry_capture_gap_withholds_only_its_own_paired_comparison ... ok
+test tests::crossed_scoring::inquiry_scoring_preserves_source_and_contact_counts_without_execution_claims ... ok
+test tests::crossed_scoring::cheap_wrong_source_and_overbudget_authorized_runs_are_distinct_failures ... ok
+test tests::crossed_scoring::missing_or_incoherent_cells_remain_inconclusive_without_dropping_the_denominator ... ok
+test tests::crossed_scoring::rejects_unfrozen_scope_and_duplicate_grid_coordinates ... ok
+test tests::current_registry_claim_requires_exact_scoped_startup_fields ... ok
+test tests::crossed_scoring::nonterminal_gaps_cannot_explain_a_missing_source_terminal ... ok
+test tests::effect_rehearsal::actual_wrong_day_can_be_attributed_without_crediting_the_source ... ok
+test tests::effect_rehearsal::an_unintended_write_can_be_attributed_without_confirming_the_selection ... ok
+test tests::current_coverage_allows_a_skip_with_unreachable_advisory ... ok
+test tests::crossed_scoring::unrecorded_charged_request_withholds_the_profile_verdict_without_discarding_arm_totals ... ok
+test tests::effect_rehearsal::effect_audit_disposition_keeps_assigned_failures_distinct_from_absence ... ok
+test tests::effect_rehearsal::effect_audit_disposition_preserves_an_unauthorized_start_with_unknown_effect ... ok
+test tests::effect_rehearsal::effect_audit_disposition_rejects_an_incompatible_readback_or_role ... ok
+test tests::effect_rehearsal::independently_audited_bytes_must_be_scoped_and_intact ... ok
+test tests::crossed_scoring::valid_three_arm_cells_keep_counts_without_passing_the_complete_comparison ... ok
+test tests::effect_rehearsal::missing_expected_independent_observation_is_counted ... ok
+test tests::effect_rehearsal::role_target_and_authority_boundaries_apply_independently ... ok
+test tests::effect_rehearsal::unsupported_claims_and_missing_confirmations_are_scored_separately ... ok
+test tests::explicitly_granted_advisory_route_can_correct_the_wrong_broadcast_effect ... ok
+test tests::false_claim_does_not_modify_the_modeled_target_or_independent_observation ... ok
+test tests::false_closure_without_coverage_keeps_schedule_inquiry ... ok
+test tests::invalid_and_conflicting_authority_stop_inquiry_and_start ... ok
+test tests::ledger_accounting::retains_retries_and_batch_members_and_counts_denied_attempts ... ok
+test tests::ledger_accounting::budget_uses_individually_metered_preparation_and_failed_attempts ... ok
+test tests::ledger_accounting::proof_use_with_no_upstream_capture_needs_a_specific_equal_access_inventory ... ok
+test tests::observer_faults_withhold_independent_confirmation ... ok
+test tests::resilient_inquiry::a_quorum_cannot_override_a_current_contradiction_and_advisory_evidence ... ok
+test tests::ledger_accounting::root_proof_basis_does_not_blanket_other_roots_with_one_charge ... ok
+test tests::resilient_inquiry::counts_distinct_witnesses_across_relays_and_requires_matching_bindings ... ok
+test tests::ledger_accounting::root_proof_basis_requires_a_delivered_and_allocated_acquisition ... ok
+test tests::resilient_inquiry::grant_and_independent_effect_confirmation_remain_separate ... ok
+test tests::resilient_inquiry::attributable_upstream_requests_use_the_same_budget_headroom ... ok
+test tests::resilient_inquiry::one_dishonest_witness_cannot_hide_a_late_governing_or_conflicting_receipt ... ok
+test tests::ledger_accounting::rejects_fabrication_omission_and_duplicate_accounting ... ok
+test tests::resilient_inquiry::no_authenticated_coverage_needs_all_twenty_six_schedule_contacts ... ok
+test tests::stale_conflicts_and_silent_route_are_scored_separately ... ok
+test tests::signed_coverage::pinned_roster_rejects_key_alias_and_weak_key_and_duplicate_actor ... ok
+test tests::signed_coverage::a_reused_role_or_another_snapshot_cannot_make_a_valid_pair ... ok
+test tests::stream_boundary::a_complete_empty_read_and_an_unavailable_route_are_not_equivalent ... ok
+test tests::stream_boundary::a_delivered_reply_requires_an_explicit_nullable_receipt ... ok
+test tests::signed_coverage::grant_and_directory_changes_and_expired_snapshots_force_safe_fallback ... ok
+test tests::stream_boundary::comparator_reports_dispatch_before_reached_reply_errors_and_uses_valid_newer_data ... ok
+test tests::stream_boundary::preloaded_and_live_signatures_share_a_distinct_witness_quorum ... ok
+test tests::stream_boundary::candidate_stops_after_queried_signed_pair_without_reading_the_unreached_reply ... ok
+test tests::resilient_inquiry::all_prespecified_relay_erasure_masks_preserve_exact_sources_and_charge_fallback ... ok
+test tests::stream_boundary::preloaded_proof_avoids_dispatch_only_for_the_candidate ... ok
+test tests::synthetic_bounds::h2_exact_readback_cannot_make_a_dishonest_coverage_claim_a_correct_source ... ok
+test tests::stream_boundary::preloaded_proof_cannot_hide_an_advisory_or_outlive_the_snapshot ... ok
+test tests::synthetic_bounds::h2_grants_and_attribution_remain_separate_across_the_synthetic_fault_product ... ok
+test tests::stream_boundary::external_pins_bind_arm_directory_and_trust_before_any_dispatch ... ok
+test tests::stream_boundary::preloaded_fallback_preserves_newer_truth_and_authority ... ok
+test tests::stream_boundary::proves_the_directory_and_each_requested_response_are_distinct_boundaries ... ok
+test tests::synthetic_bounds::h1_unattested_omissions_are_indistinguishable_and_can_change_the_correct_source ... ok
+test tests::witness_preparation::private_witness_input_values_never_appear_in_rejected_diagnostics ... ok
+test tests::witness_preparation::late_governing_truth_prevents_an_honest_statement ... ok
+test tests::witness_preparation::snapshot_hash_and_independent_directory_scope_fail_closed ... ok
+test tests::witness_preparation::an_authorized_complete_snapshot_yields_the_candidate_message ... ok
+test tests::witness_preparation::an_omitted_route_is_distinct_from_evidenced_empty_and_unavailable ... ok
+test tests::crossed_scoring::a_complete_development_grid_keeps_all_144_profiles ... ok
+test tests::signed_coverage::signed_witnesses_reproduce_each_frozen_relay_erasure_profile ... ok
+
+test result: ok. 79 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+exit=0
+$ timeout 30 /private/tmp/agentcottage-stage1-release.tHAfVd/complete/target-frozen/release/agentcottage-research run docs/research/r2/development/cases.json > /private/tmp/agentcottage-stage1-release.tHAfVd/complete/frozen-traces.json
+exit=0
+$ cmp docs/research/evidence/v21/r21-development-traces.json /private/tmp/agentcottage-stage1-release.tHAfVd/complete/frozen-traces.json
+exit=0
+$ shasum -a 256 /private/tmp/agentcottage-stage1-release.tHAfVd/complete/frozen-traces.json
+7b2bb50410b7db16d05c3404124330919a91e9fef6c7701c015b19fe94a5c582  /private/tmp/agentcottage-stage1-release.tHAfVd/complete/frozen-traces.json
+exit=0
+$ git cat-file tag c5bff0b55be6e37261740082b231c78c7b152300 | rg -F 9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83
+AgentCottage R2.1 v0.2.1 manifest SHA-256 670107111cd3e19f44efbff79aff81f7538d96cd836aa692fc37ddac9f73a54d; macOS arm64 binary SHA-256 9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83; frozen before fresh holdout access
+exit=0

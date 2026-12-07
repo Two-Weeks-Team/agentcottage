@@ -1,0 +1,9 @@
+Previous negative control, exact head 8e4c0fd1b6af6c95966964d499b488591b92c2a2, separate unremapped debug builds
+$ python3 - (count each extraction path as literal bytes in each prior executable)
+original a351a815567747e5a5cbba32164d7c0b77f55cf8832f5bcf20a9f281af434d80 13638200 bytes
+original prefix occurrences 224
+rebuild prefix occurrences 0
+rebuild de3083a2b13791b8b27e60fead889be02910be79a38fbf93576fd927e5162529 13640792 bytes
+original prefix occurrences 0
+rebuild prefix occurrences 224
+exit=0

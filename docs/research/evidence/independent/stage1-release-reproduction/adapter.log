@@ -1,0 +1,20 @@
+$ shasum -a 256 -c docs/research/development/r21-adapter-accounting/SHA256SUMS
+docs/research/development/r21-adapter-accounting/PLAN.md: OK
+docs/research/development/r21-adapter-accounting/contract.json: OK
+docs/research/development/r21-adapter-accounting/README.md: OK
+docs/research/development/r21-adapter-accounting/first.json: OK
+docs/research/development/r21-adapter-accounting/first.tar.gz: OK
+docs/research/development/r21-adapter-accounting/verify.py: OK
+exit=0
+$ git show 6a0da4f98276dcc64c026fad01b49fcc2a5c9997:docs/research/development/r21-projection/projection.py > <pinned-projection>
+exit=0
+c5a959ecf2d45f0e7468644a724823a67c9937cf70f306263dadc6e92f4e2dbe  /tmp/agentcottage-stage1-release.tHAfVd/adapter/projection.py
+$ tar -xzf docs/research/development/r21-adapter-accounting/first.tar.gz -C <reference>
+exit=0
+$ timeout 30 python3 -B docs/research/development/r21-adapter-accounting/verify.py <signed-rebuild> <pinned-projection> <replay>
+exit=0
+$ diff -qr <reference> <replay>
+exit=0
+$ cmp docs/research/development/r21-adapter-accounting/first.json <replay>/summary.json
+exit=0
+fc2674ce687b01d6c2c71551ab1437fbc8cfae3c7f77a3f093f6b85e730081d1  /tmp/agentcottage-stage1-release.tHAfVd/adapter/replay/summary.json

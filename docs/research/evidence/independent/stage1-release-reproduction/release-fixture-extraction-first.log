@@ -1,0 +1,16 @@
+$ env -u CARGO_ENCODED_RUSTFLAGS RUSTFLAGS=--remap-path-prefix=/private/tmp/agentcottage-stage1-release.tHAfVd/verified/A=/source/agentcottage CARGO_TARGET_DIR=/private/tmp/agentcottage-stage1-release.tHAfVd/verified/target-a CARGO_BUILD_JOBS=2 timeout 60 cargo test --release --locked --offline --manifest-path docs/research/r2/Cargo.toml
+   Compiling agentcottage-research v0.2.1 (/private/tmp/agentcottage-stage1-release.tHAfVd/verified/A/docs/research/r2)
+error: couldn't read `src/tests/../../../development/h1-signed/trust.fixture.json`: No such file or directory (os error 2)
+ --> src/tests/stream_boundary.rs:5:21
+  |
+5 | const TRUST: &str = include_str!("../../../development/h1-signed/trust.fixture.json");
+  |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: couldn't read `src/tests/../../../development/h1-signed/signed.fixture.json`: No such file or directory (os error 2)
+ --> src/tests/stream_boundary.rs:6:24
+  |
+6 | const FIXTURES: &str = include_str!("../../../development/h1-signed/signed.fixture.json");
+  |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `agentcottage-research` (bin "agentcottage-research" test) due to 2 previous errors
+exit=101
