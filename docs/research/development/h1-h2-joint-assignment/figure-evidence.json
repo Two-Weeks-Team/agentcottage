@@ -1,0 +1,22 @@
+{
+  "archive_sha256": "ca06969fddadb9095899518780e48ff54426f7060c602d5f1be83808e54665e9",
+  "contacts": {
+    "candidate": 18,
+    "schedule_broadcast": 26
+  },
+  "correct_selection_day": 80,
+  "exact_evidence_head": "d69e1222d8840679f6dd5fb28112e2d82f91c818",
+  "figure_sha256": "3746c7a00ed3556da4f21cc9d67aa1c669094966d9f07144ead10159f0ab3290",
+  "independently_attributed_day": 79,
+  "matplotlib": "3.10.8",
+  "run": "relay-0000-erased-1-complete.candidate.public-ordinary-0",
+  "scope": "synthetic_shared_inquiry_and_effect_capture",
+  "scoped_readback_status": {
+    "unresolved": 1,
+    "verified_absence": 18,
+    "verified_write": 29
+  },
+  "score_sha256": "76f548a88df54f796d225c1cf24f29dd48902a8a5b67bb1274c4b4a1e017ae19",
+  "source_archive": "docs/research/development/h1-h2-joint-assignment/first.tar.gz",
+  "source_member": "joined/stdout.json"
+}
