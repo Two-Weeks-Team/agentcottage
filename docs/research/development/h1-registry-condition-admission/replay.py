@@ -57,10 +57,13 @@ def main():
     binary, source_archive, output = (Path(arg).resolve() for arg in sys.argv[1:])
     output.mkdir()
     scenarios = {}
+    historical_receipts = {}
     with tarfile.open(source_archive, "r:gz") as archive:
         for name in ("matching-registry", "stale-registry", "unrecorded-registry"):
             scenarios[name] = {label: archive.extractfile(f"{name}/admitted/{label}.json").read()
                                for label in LABELS}
+            historical_receipts[name] = tuple(archive.extractfile(f"{name}/admitted/{label}").read()
+                                              for label in ("exit.txt", "stdout.json", "stderr.log"))
 
     matching = scenarios["matching-registry"]
     directories = {row["root"]: row["directory_sha256"]
@@ -81,6 +84,8 @@ def main():
         assert seal(inputs, inventory) == signed
         historical = run(binary, folder / "source-only", LEGACY, inputs)
         assert historical.returncode == 1 and not historical.stderr
+        assert (f"{historical.returncode}\n".encode(), historical.stdout,
+                historical.stderr) == historical_receipts[name]
         old = json.loads(historical.stdout)
         expected_count = 97 if name == "stale-registry" else 94
         assert old["coverage"]["confirmed_attempts"] == expected_count
@@ -90,8 +95,7 @@ def main():
         cell = present_cell(new)
         (condition,) = new["condition"]["profiles"]
         assert new["coverage"] == old["coverage"] and new["source"] == old["source"]
-        assert condition["planned_roots"] == sorted(directories.keys() & {
-            row["root"] for row in inventory["roots"]})
+        assert condition["planned_roots"] == sorted(row["root"] for row in inventory["roots"])
         assert condition["observed_registry_attempts"] == 1
         assert condition["uncontacted_roots"] == ["public-closure-1", "public-closure-2", "public-closure-3"]
         assert cell["arms"] == present_cell(old)["arms"]
@@ -101,6 +105,8 @@ def main():
         assert cell["disposition"] == ("inconclusive" if expected_issue else "passed")
         if expected_issue:
             assert not cell["compared"]
+        else:
+            assert new["report"] == old["report"]
         overview[name] = {"charged": expected_count, "before": present_cell(old)["disposition"],
                           "after": cell["disposition"], "condition_issue": expected_issue}
 

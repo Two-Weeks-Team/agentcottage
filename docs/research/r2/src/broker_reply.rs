@@ -52,6 +52,8 @@ pub(crate) struct Normalized {
     pub(crate) stop: bool,
     pub(crate) route_reply: Option<ReplyBody>,
     pub(crate) registry_coverage: Option<Coverage>,
+    #[serde(skip)]
+    pub(crate) registry_claim_sha256: Option<String>,
 }
 
 pub(crate) fn normalize(
@@ -124,6 +126,7 @@ impl Frame {
             stop: false,
             route_reply: None,
             registry_coverage: None,
+            registry_claim_sha256: None,
         };
         match self.reply {
             Incoming::DeliveredRoute {
@@ -150,6 +153,8 @@ impl Frame {
                     result.outcome = "origin_rejected";
                 } else if let Ok(coverage) = serde_json::from_str(&claim_json) {
                     result.registry_coverage = Some(coverage);
+                    result.registry_claim_sha256 =
+                        Some(crate::signed::digest_hex(claim_json.as_bytes()));
                 } else {
                     result.outcome = "unrepresentable";
                 }
@@ -208,6 +213,7 @@ impl Normalized {
             stop: false,
             route_reply: None,
             registry_coverage: None,
+            registry_claim_sha256: None,
         }
     }
 }

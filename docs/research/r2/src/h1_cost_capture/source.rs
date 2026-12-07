@@ -1,6 +1,6 @@
 use super::{Assignment, Capture, Launch, MeterContact, Roster, transport};
 use crate::{
-    broker_reply::Normalized,
+    broker_reply::{Channel, Normalized},
     crossed::{Observed, Runs},
     ledger::{Arm, Outcome, Phase},
     linked_capture::attestation::{Binding, Signer, additional_key, canonical_digest},
@@ -120,6 +120,16 @@ pub(crate) struct Audit<'a> {
     #[serde(skip_serializing_if = "is_zero")]
     checked_frozen_processes: usize,
     issues: Vec<Issue<'a>>,
+    #[serde(skip)]
+    pub(super) registry_observations: Vec<RegistryObservation<'a>>,
+}
+
+pub(super) struct RegistryObservation<'a> {
+    pub(super) assignment: &'a Assignment,
+    pub(super) endpoint: String,
+    pub(super) request_sha256: String,
+    pub(super) outcome: &'static str,
+    pub(super) claim_sha256: Option<String>,
 }
 
 fn is_zero(count: &usize) -> bool {
@@ -195,13 +205,13 @@ fn terminal_matches(
     })
 }
 
-fn check_process(
+fn check_process<'a>(
     evidence: &Evidence<'_>,
-    assignment: &Assignment,
+    assignment: &'a Assignment,
     process: &Process,
     attempts: &[(&Launch, &MeterContact)],
     outcome: Option<&Observed>,
-    checked: &mut usize,
+    audit: &mut Audit<'a>,
 ) -> Result<(), IssueKind> {
     if process.startup_sha256 != assignment.directory_sha256 {
         return Err(IssueKind::StartupMismatch);
@@ -275,6 +285,15 @@ fn check_process(
         if read.child_input_json != child_input {
             return Err(IssueKind::ChildInputMismatch);
         }
+        if request.channel == Channel::Registry {
+            audit.registry_observations.push(RegistryObservation {
+                assignment,
+                endpoint: request.endpoint.clone(),
+                request_sha256: request_pin,
+                outcome: normalized.outcome,
+                claim_sha256: normalized.registry_claim_sha256.clone(),
+            });
+        }
         if process.frozen.is_some() {
             endpoints.push(request.endpoint.clone());
             reached.push(frozen::Reached {
@@ -284,7 +303,7 @@ fn check_process(
         } else {
             endpoints.push(request.endpoint);
         }
-        *checked += 1;
+        audit.checked_policy_replies += 1;
     }
 
     if let Some(transcript) = &process.frozen {
@@ -398,7 +417,7 @@ pub(crate) fn audit<'a>(
             process,
             by_run.get(run).map_or(&[], Vec::as_slice),
             outcome.copied(),
-            &mut result.checked_policy_replies,
+            &mut result,
         ) {
             result.issues.push(Issue { run, kind });
         } else {

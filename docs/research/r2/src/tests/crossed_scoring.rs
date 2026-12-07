@@ -168,6 +168,31 @@ fn runs(cells: Vec<Cell>) -> Runs {
 }
 
 #[test]
+fn a_registry_capture_gap_withholds_only_its_own_paired_comparison() {
+    let plan = plan();
+    let complete = key(0);
+    let unavailable = Key {
+        registry: Registry::Unavailable,
+        ..complete
+    };
+    let runs = runs(vec![cell(&plan, complete), cell(&plan, unavailable)]);
+    let report =
+        score_condition_admitted(&plan, PIN, &oracle(&plan), &runs, &[complete].into()).unwrap();
+    let held = report.cells.iter().find(|row| row.key == complete).unwrap();
+    let unaffected = report
+        .cells
+        .iter()
+        .find(|row| row.key == unavailable)
+        .unwrap();
+    assert_eq!(held.disposition, Disposition::Inconclusive);
+    assert!(held.compared.is_empty());
+    assert_eq!(held.arms[&Arm::Candidate].charged, 16);
+    assert_eq!(unaffected.disposition, Disposition::Passed);
+    assert_eq!(unaffected.compared.len(), 3);
+    assert_eq!(report.primary_passed, 1);
+}
+
+#[test]
 fn a_complete_development_grid_keeps_all_144_profiles() {
     let plan = plan();
     let cells = [

@@ -72,6 +72,12 @@ pub(crate) struct Roster {
 }
 
 impl Roster {
+    pub(crate) fn has_registry_endpoint(&self, endpoint: &str) -> bool {
+        self.endpoints
+            .iter()
+            .any(|route| route.channel == Channel::Registry && route.endpoint == endpoint)
+    }
+
     pub(crate) fn require_disjoint_roles(
         &self,
         capture_roles: &[(&str, VerifyingKey)],
