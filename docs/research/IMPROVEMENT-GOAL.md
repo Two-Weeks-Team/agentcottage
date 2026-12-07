@@ -38,6 +38,8 @@ The [H1 preloaded-proof development review](evidence/independent/h1-preloaded-pr
 
 The [H1 root-basis review](evidence/independent/h1-root-proof-basis/README.md) verified `6426f0f` and the additional synthetic refresh charge. The review reproduced the 18/26, 19/26 and 18/26 cases and found two ledger submissions whose new hashes were valid but whose claims failed capture reconciliation. [Stage 1 draft 0.9](INDEPENDENT-COMPARISON-DRAFT.md#outcomes-and-rules-proposed-for-freeze) requires independent proof-use reconciliation before accepting the charged totals for a fresh study.
 
+The [H2 audit-completeness review](evidence/independent/h2-unresolved-audit/README.md) verified `0239025`. One unresolved audit remained among three assigned cases, with source and start judgments preserved. The independently verified fixture distinguishes a completed absence read-back from a failed observation. [Stage 1 draft 0.10](INDEPENDENT-COMPARISON-DRAFT.md#outcomes-and-rules-proposed-for-freeze) requires an independently resolved attempt receipt and retains observed safety violations when effect audit coverage is incomplete.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |

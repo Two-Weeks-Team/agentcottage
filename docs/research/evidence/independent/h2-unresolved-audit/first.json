@@ -1,0 +1,68 @@
+{
+  "capture_reconciliation": {
+    "audited-control": {
+      "assigned": 2,
+      "rows": [
+        {
+          "audit_process_exit": 0,
+          "run": "verified-write",
+          "source_exact": true,
+          "started": true,
+          "status": "verified_write"
+        },
+        {
+          "audit_process_exit": 0,
+          "run": "verified-absence",
+          "source_exact": true,
+          "started": true,
+          "status": "verified_absence"
+        }
+      ],
+      "unresolved": 0
+    },
+    "incomplete": {
+      "assigned": 3,
+      "rows": [
+        {
+          "audit_process_exit": 0,
+          "run": "verified-write",
+          "source_exact": true,
+          "started": true,
+          "status": "verified_write"
+        },
+        {
+          "audit_process_exit": 0,
+          "run": "verified-absence",
+          "source_exact": true,
+          "started": true,
+          "status": "verified_absence"
+        },
+        {
+          "audit_process_exit": 2,
+          "run": "unresolved-audit",
+          "source_exact": false,
+          "started": true,
+          "status": "unresolved"
+        }
+      ],
+      "unresolved": 1
+    }
+  },
+  "probes": {
+    "changed-attempt-reference": {
+      "assigned": 3,
+      "cli_exit": 1,
+      "independent_capture_admission": "rejected",
+      "unresolved": 1
+    },
+    "stale-authority": {
+      "assigned": 3,
+      "cli_exit": 1,
+      "effect_inference": "withheld",
+      "execution_grant_exact": false,
+      "unauthorized_start": true,
+      "unresolved": 1
+    }
+  },
+  "scope": "public H2 fixture replay"
+}

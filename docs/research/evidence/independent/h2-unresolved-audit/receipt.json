@@ -1,0 +1,44 @@
+{
+  "scope": "project-internal independent review of local synthetic processes and disposable effects",
+  "head": "0239025f80fce3823ac765ae46fa272e4ecd34f1",
+  "base": "6426f0f4aab3221ae06f5ac5fad135effca097d5",
+  "implementation": "b4fc419ede5e18507a84fa6edb8cbf6049817032",
+  "registration": "9d90ab4630c1a3e082af2cc32e9eb5200feb150d",
+  "source_manifest_sha256": "98fda6571d35b0bac622a73508f3e3b552d11a373be3cb08193b054adb928d62",
+  "source_manifest_entries_verified": 19,
+  "source_archive_sha256": "8520ecdc3f717a0ebe3da66bbe27f7aefc8cb741367f8a1345bb070a5c10ff0f",
+  "source_summary_sha256": "9b9efa1c8295965195bdf2fdc2dcb58f3ec90b55222f8b5a4936fcbbc865785d",
+  "independent_summary_sha256": "9c1d87e77a1414496287cfbe2b52a586e83e1e75c7f5f22fdde22dca8a8d8985",
+  "verification": {
+    "locked_offline_tests": {"r2": 61, "m2_rehearsal": 19, "h3_feasibility": 27, "total_passed": 107, "exit": 0},
+    "format_exit_each_crate": 0,
+    "strict_clippy_exit_each_crate": 0,
+    "locked_offline_build_exit": 0,
+    "original_replay_exits": [0, 0],
+    "source_files_identical_each_replay": 26,
+    "independent_replay_exits": [0, 0],
+    "independent_probe_tree_compare_exit": 0,
+    "incomplete_score_exit": 1,
+    "audited_subset_score_exit": 0,
+    "invalid_scores": ["contradictory", "wrong scope", "missing assignment", "duplicate assignment"],
+    "invalid_score_exit_each": 2,
+    "invalid_score_stdout_bytes_each": 0
+  },
+  "older_scores": {
+    "h2-effects-v1": "ea9005e2cdce3f75cf06a7e6a45b115f4ed414a0737ee9ba99c53b72bb8c3e0c",
+    "h2-actual-attribution-v2": "3dbc97db6e1e9df6b13e32b90fc9db6b97fd3d76308a0edc4080334669951456",
+    "h2-paired-source-v2": "ed521e2ed0ad3176bf42f632548fda27d4680703ca687432c92abad07eace3ff",
+    "cli_and_byte_compare_exit_each": 0
+  },
+  "logs": {
+    "directory": "/private/tmp/agentcottage-h2-unresolved-review.3a1Ddp",
+    "sha256": {
+      "manifest.log": "c19549953d1095a4a4f64f7516f77051f815dfe81df3890f1713ec5f0b6dcec3",
+      "r2-test.log": "928bca279b89aff77e47f183c15254485fb1c05aa9907aa4a1169b322693311d",
+      "m2-rehearsal-test.log": "434b1b153be8b81e11af136936c72e605a716ccbff7119722f08d1a254599f6e",
+      "h3-feasibility-test.log": "7e61b6f6a5a6c386fdb4d9ce5c7f87f47b29f6ffa8ba056ffe4de29809923ed6",
+      "build.log": "7f082718ad91c0bd3821343e227aa14751c5f3cdf513682dfa74ff9d8d3f0f82"
+    }
+  },
+  "open": ["independently enrolled and authenticated audit capture", "four arms under equivalent granted access", "untouched holdout custody", "paired M2 and consented H3 studies", "external review"]
+}
