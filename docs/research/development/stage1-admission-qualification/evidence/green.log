@@ -1,0 +1,14 @@
+test_combining_preserves_first_child_objects (__main__.QualificationTests.test_combining_preserves_first_child_objects) ... ok
+test_condition_rejection_preserves_independently_bound_effects (__main__.QualificationTests.test_condition_rejection_preserves_independently_bound_effects) ... ok
+test_disagreement_between_qualified_children_withholds_joint_grading (__main__.QualificationTests.test_disagreement_between_qualified_children_withholds_joint_grading) ... ok
+test_joint_rejection_preserves_h1 (__main__.QualificationTests.test_joint_rejection_preserves_h1) ... ok
+test_joint_violation_and_unresolved_effect_are_both_preserved (__main__.QualificationTests.test_joint_violation_and_unresolved_effect_are_both_preserved) ... ok
+test_later_pin_mismatch_withholds_unbound_effect_grade (__main__.QualificationTests.test_later_pin_mismatch_withholds_unbound_effect_grade) ... ok
+test_stale_cell_cannot_inherit_the_joints_passing_inquiry_row (__main__.QualificationTests.test_stale_cell_cannot_inherit_the_joints_passing_inquiry_row) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.012s
+
+OK
+
+exit=0
