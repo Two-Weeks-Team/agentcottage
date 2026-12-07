@@ -1,0 +1,13 @@
+Baseline eaa7202f89d381ca0f2e414d16bfeb9585927939
+$ python3 -B docs/research/development/h1-authenticated-costs/probe.py "$baseline_binary" "$scratch/red"
+Traceback (most recent call last):
+  File "./docs/research/development/h1-authenticated-costs/probe.py", line 204, in <module>
+    main()
+  File "./docs/research/development/h1-authenticated-costs/probe.py", line 156, in main
+    full = invoke("full-grid", full_runs, full_evidence, 0, retain=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./docs/research/development/h1-authenticated-costs/probe.py", line 145, in invoke
+    assert result.returncode == expected, (name, result.returncode, result.stderr[:250])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('full-grid', 2, b'usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | audit-h1-root-proof-ledger-development POLICY PO')
+exit=1

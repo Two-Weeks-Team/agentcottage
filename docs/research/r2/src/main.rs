@@ -2,6 +2,7 @@ mod broker_reply;
 mod crossed;
 mod effect_capture;
 mod effect_dev;
+mod h1_cost_capture;
 mod h2_canonical;
 mod ledger;
 mod linked_capture;
@@ -180,6 +181,37 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 "prepared": witness::prepare(&profile, &directory, &capture_bytes)?
             }))?;
             Ok(0)
+        }
+        [command, plan, plan_pin, oracle, oracle_pin, runs, runs_pin, roster, roster_pin, evidence, evidence_pin]
+            if command == "score-h1-crossed-authenticated-costs-development" =>
+        {
+            let plan = read_pinned_private(plan, plan_pin, "H1 crossed plan")?;
+            let oracle = read_pinned_private(oracle, oracle_pin, "H1 crossed oracle")?;
+            let runs = read_pinned_private(runs, runs_pin, "H1 crossed runs")?;
+            let roster = read_pinned_private(roster, roster_pin, "H1 physical cost roster")?;
+            let capture = read_pinned_private(evidence, evidence_pin, "H1 physical cost capture")?;
+            let binding = linked_capture::attestation::Binding {
+                domain: "agentcottage.h1.physical-cost-signature.v1",
+                plan_sha256: plan_pin,
+                roster_sha256: roster_pin,
+                broker_cell_sha256: runs_pin,
+            };
+            let admission = h1_cost_capture::admit(&binding, oracle_pin, &roster, &capture, &runs)?;
+            let report = crossed::score(&plan, plan_pin, &oracle, &runs)?;
+            let passed = report.primary_disposition == crossed::Disposition::Passed;
+            emit(&serde_json::json!({
+                "schema": "agentcottage.h1.authenticated-crossed-development-score.v1",
+                "scope": "synthetic_signed_physical_cost_capture",
+                "plan_sha256": plan_pin,
+                "oracle_sha256": oracle_pin,
+                "runs_sha256": runs_pin,
+                "roster_sha256": roster_pin,
+                "evidence_sha256": evidence_pin,
+                "physical_attempts": admission.physical_attempts,
+                "unrecorded_attempts": admission.unrecorded_attempts,
+                "report": report,
+            }))?;
+            Ok(u8::from(!passed))
         }
         [command, plan, plan_digest, oracle, oracle_digest, runs, runs_digest]
             if command == "score-h1-crossed-development" =>
@@ -399,7 +431,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             Ok(u8::from(!report.passed))
         }
         _ => Err(
-            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | audit-h1-root-proof-ledger-development POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA BASIS BASIS_SHA | audit-h1-captured-root-proof-ledger-development POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA BASIS BASIS_SHA CAPTURE CAPTURE_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | run-resilient-pinned-stream-development ARM DIRECTORY_SHA TRUST_SHA | run-resilient-preloaded-stream-development ARM DIRECTORY_SHA TRUST_SHA PRELOAD_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE | score-h1-crossed-development PLAN PLAN_SHA ORACLE ORACLE_SHA RUNS RUNS_SHA | score-h2-effect-development[-v2|-v3] RECORDS RECORDS_SHA ORACLE ORACLE_SHA | score-h2-effect-capture-development RECORDS RECORDS_SHA ORACLE ORACLE_SHA CAPTURE CAPTURE_SHA | score-h1-h2-linked-development PLAN PLAN_SHA OBSERVATIONS OBSERVATIONS_SHA | score-h1-h2-signed-linked-development PLAN PLAN_SHA OBSERVATIONS OBSERVATIONS_SHA ROSTER ROSTER_SHA ATTESTATIONS ATTESTATIONS_SHA | score-h2-canonical-development PLAN PLAN_SHA OBSERVATIONS OBSERVATIONS_SHA ROSTER ROSTER_SHA ATTESTATIONS ATTESTATIONS_SHA | validate-broker-response-development SEQUENCE CHANNEL ENDPOINT ORIGIN SCOPE_SHA | validate-signed-broker-response-development REQUEST REQUEST_SHA ROSTER ROSTER_SHA"
+            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | audit-h1-root-proof-ledger-development POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA BASIS BASIS_SHA | audit-h1-captured-root-proof-ledger-development POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA BASIS BASIS_SHA CAPTURE CAPTURE_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | run-resilient-stream-development | run-resilient-pinned-stream-development ARM DIRECTORY_SHA TRUST_SHA | run-resilient-preloaded-stream-development ARM DIRECTORY_SHA TRUST_SHA PRELOAD_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE | score-h1-crossed-development PLAN PLAN_SHA ORACLE ORACLE_SHA RUNS RUNS_SHA | score-h1-crossed-authenticated-costs-development PLAN PLAN_SHA ORACLE ORACLE_SHA RUNS RUNS_SHA ROSTER ROSTER_SHA EVIDENCE EVIDENCE_SHA | score-h2-effect-development[-v2|-v3] RECORDS RECORDS_SHA ORACLE ORACLE_SHA | score-h2-effect-capture-development RECORDS RECORDS_SHA ORACLE ORACLE_SHA CAPTURE CAPTURE_SHA | score-h1-h2-linked-development PLAN PLAN_SHA OBSERVATIONS OBSERVATIONS_SHA | score-h1-h2-signed-linked-development PLAN PLAN_SHA OBSERVATIONS OBSERVATIONS_SHA ROSTER ROSTER_SHA ATTESTATIONS ATTESTATIONS_SHA | score-h2-canonical-development PLAN PLAN_SHA OBSERVATIONS OBSERVATIONS_SHA ROSTER ROSTER_SHA ATTESTATIONS ATTESTATIONS_SHA | validate-broker-response-development SEQUENCE CHANNEL ENDPOINT ORIGIN SCOPE_SHA | validate-signed-broker-response-development REQUEST REQUEST_SHA ROSTER ROSTER_SHA"
                 .into(),
         ),
     }

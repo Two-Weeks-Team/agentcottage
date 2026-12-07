@@ -18,11 +18,25 @@ const MAX_ENVELOPE_BYTES: usize = 6 * MAX_LINE_BYTES + 512;
 #[serde(deny_unknown_fields)]
 pub(crate) struct Request {
     schema: String,
-    scope_sha256: String,
-    sequence: usize,
-    channel: Channel,
-    endpoint: String,
-    nonce: String,
+    pub(crate) scope_sha256: String,
+    pub(crate) sequence: usize,
+    pub(crate) channel: Channel,
+    pub(crate) endpoint: String,
+    pub(crate) nonce: String,
+}
+
+impl Request {
+    pub(crate) fn validate(&self) -> Result<(), String> {
+        if self.schema != "agentcottage.broker-request-development.v1"
+            || self.sequence == 0
+            || !reference(&self.endpoint)
+            || decode_hex::<32>(&self.scope_sha256).is_none()
+            || decode_hex::<32>(&self.nonce).is_none()
+        {
+            return Err("invalid signed broker request".into());
+        }
+        Ok(())
+    }
 }
 
 #[derive(Deserialize)]
@@ -115,14 +129,7 @@ pub(crate) fn normalize(
     roster: &Roster,
     roster_pin: &str,
 ) -> Result<Normalized, String> {
-    if request.schema != "agentcottage.broker-request-development.v1"
-        || request.sequence == 0
-        || !reference(&request.endpoint)
-        || decode_hex::<32>(&request.scope_sha256).is_none()
-        || decode_hex::<32>(&request.nonce).is_none()
-    {
-        return Err("invalid signed broker request".into());
-    }
+    request.validate()?;
     let observer = roster.observer.key()?;
     let (route, route_key) = roster.enrolled_endpoint(request, &observer)?;
     let envelope: Envelope =

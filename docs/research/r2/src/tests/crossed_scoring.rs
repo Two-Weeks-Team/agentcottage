@@ -427,3 +427,20 @@ fn a_meter_entry_cannot_expand_the_frozen_schedule_directory() {
             .contains("frozen directory")
     );
 }
+
+#[test]
+fn unrecorded_charged_request_withholds_the_profile_verdict_without_discarding_arm_totals() {
+    let plan = plan();
+    let mut captured = cell(&plan, key(0));
+    captured.meter.requests[0].outcome = ledger::Outcome::Unrecorded;
+    let report = score(&plan, PIN, &oracle(&plan), &runs(vec![captured])).unwrap();
+    let affected = &report.cells[0];
+    assert_eq!(affected.disposition, Disposition::Inconclusive);
+    assert_eq!(
+        affected.reason.as_deref(),
+        Some("charged contact has no recorded reply")
+    );
+    assert_eq!(affected.arms[&Arm::Candidate].charged, 16);
+    assert_eq!(affected.arms[&Arm::ScheduleBroadcast].charged, 26);
+    assert_eq!(report.primary_inconclusive, 99);
+}

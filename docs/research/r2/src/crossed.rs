@@ -230,7 +230,25 @@ pub(crate) fn score(plan: &Plan, pin: &str, oracle: &Oracle, runs: &Runs) -> Res
                     compared: Vec::new(),
                 };
                 row.reason = match supplied.get(&key) {
-                    Some(run) => score_cell(run, &roots, &labels, &mut row).err(),
+                    Some(run) => {
+                        let reason = score_cell(run, &roots, &labels, &mut row).err();
+                        if run
+                            .meter
+                            .requests
+                            .iter()
+                            .any(|event| event.outcome == ledger::Outcome::Unrecorded)
+                        {
+                            row.disposition = Disposition::Inconclusive;
+                            Some(match reason {
+                                Some(reason) => {
+                                    format!("{reason}. Charged contact has no recorded reply")
+                                }
+                                None => "charged contact has no recorded reply".into(),
+                            })
+                        } else {
+                            reason
+                        }
+                    }
                     None => Some("missing profile observations".into()),
                 };
                 if row.primary {

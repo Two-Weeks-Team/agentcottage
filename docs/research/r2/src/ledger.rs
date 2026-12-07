@@ -42,6 +42,7 @@ pub(crate) enum Outcome {
     Empty,
     Timeout,
     Refused,
+    Unrecorded,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]

@@ -12,7 +12,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Signer {
+pub(crate) struct Signer {
     actor_ref: String,
     public_key_hex: String,
 }
@@ -33,24 +33,25 @@ pub(crate) struct Roster {
 
 impl Roster {
     fn keys(&self) -> Result<[VerifyingKey; 3], String> {
-        let mut actors = BTreeSet::new();
-        let mut keys = BTreeSet::new();
-        let mut verify = |signer: &Signer| {
-            let key = verifying_key(&signer.public_key_hex).ok_or("invalid capture signer key")?;
-            if !reference(&signer.actor_ref)
-                || !actors.insert(signer.actor_ref.as_str().to_owned())
-                || !keys.insert(key.to_bytes())
-            {
-                return Err("capture roles require distinct actor identities and keys");
-            }
-            Ok(key)
-        };
-        Ok([
-            verify(&self.broker)?,
-            verify(&self.launcher)?,
-            verify(&self.audit_observer)?,
-        ])
+        distinct_keys([&self.broker, &self.launcher, &self.audit_observer])
     }
+}
+
+pub(crate) fn distinct_keys(roles: [&Signer; 3]) -> Result<[VerifyingKey; 3], String> {
+    let mut actors = BTreeSet::new();
+    let mut keys = BTreeSet::new();
+    let mut verify = |signer: &Signer| {
+        let key = verifying_key(&signer.public_key_hex).ok_or("invalid capture signer key")?;
+        if !reference(&signer.actor_ref)
+            || !actors.insert(signer.actor_ref.as_str().to_owned())
+            || !keys.insert(key.to_bytes())
+        {
+            return Err("capture roles require distinct actor identities and keys");
+        }
+        Ok(key)
+    };
+    let [first, second, third] = roles;
+    Ok([verify(first)?, verify(second)?, verify(third)?])
 }
 
 #[derive(Deserialize)]
@@ -70,11 +71,11 @@ struct RunAttestation {
     observer_signature_hex: String,
 }
 
-struct Binding<'a> {
-    domain: &'static str,
-    plan_sha256: &'a str,
-    roster_sha256: &'a str,
-    broker_cell_sha256: &'a str,
+pub(crate) struct Binding<'a> {
+    pub(crate) domain: &'static str,
+    pub(crate) plan_sha256: &'a str,
+    pub(crate) roster_sha256: &'a str,
+    pub(crate) broker_cell_sha256: &'a str,
 }
 
 pub(crate) fn canonical_digest(value: &impl Serialize) -> Result<String, String> {
@@ -86,7 +87,7 @@ pub(crate) fn canonical_digest(value: &impl Serialize) -> Result<String, String>
 }
 
 impl Binding<'_> {
-    fn verify(
+    pub(crate) fn verify(
         &self,
         role: &str,
         key: &VerifyingKey,
