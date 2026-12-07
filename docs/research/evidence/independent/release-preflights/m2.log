@@ -1,0 +1,282 @@
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --check 70f653d83b5568aed0700aa311bacf484af7ca79 2901a64f8ebedb90d040389333aff178c1e21399
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code 5a2a4e7c2dd55adeadb7509e448021c6923f308b 2901a64f8ebedb90d040389333aff178c1e21399 -- docs/research/m2-rehearsal
+++ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation rev-parse 5a2a4e7c2dd55adeadb7509e448021c6923f308b:docs/research/m2-rehearsal
++ test 975d9ef55dc647cd0c7bf64f50822042c748c1c5 = 975d9ef55dc647cd0c7bf64f50822042c748c1c5
++ for exact in "$authored" "$head"
++ folder=/private/tmp/agentcottage-independent-m2-release.A3uuSq/70f653d83b5568aed0700aa311bacf484af7ca79
++ mkdir /private/tmp/agentcottage-independent-m2-release.A3uuSq/70f653d83b5568aed0700aa311bacf484af7ca79
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation archive 70f653d83b5568aed0700aa311bacf484af7ca79 -- docs/research/GOAL.md docs/research/M2-ENROLLED-JOURNALS.md docs/research/m2-rehearsal docs/research/development/m2-release-preflight
++ tar -xf /private/tmp/agentcottage-independent-m2-release.A3uuSq/70f653d83b5568aed0700aa311bacf484af7ca79/archive.tar -C /private/tmp/agentcottage-independent-m2-release.A3uuSq/70f653d83b5568aed0700aa311bacf484af7ca79
++ cd /private/tmp/agentcottage-independent-m2-release.A3uuSq/70f653d83b5568aed0700aa311bacf484af7ca79
++ shasum -a 256 -c docs/research/development/m2-release-preflight/SHA256SUMS
+docs/research/development/m2-release-preflight/README.md: OK
+docs/research/development/m2-release-preflight/BINARIES.sha256: OK
+docs/research/development/m2-release-preflight/verification.log: OK
+docs/research/GOAL.md: OK
+docs/research/M2-ENROLLED-JOURNALS.md: OK
+docs/research/m2-rehearsal/Cargo.toml: OK
+docs/research/m2-rehearsal/Cargo.lock: OK
++ shasum -a 256 docs/research/development/m2-release-preflight/SHA256SUMS
+2f6127b2a8e005c4ce319f036462b78fbf393c3972537e4c26d167669bbe7d30  docs/research/development/m2-release-preflight/SHA256SUMS
++ for exact in "$authored" "$head"
++ folder=/private/tmp/agentcottage-independent-m2-release.A3uuSq/2901a64f8ebedb90d040389333aff178c1e21399
++ mkdir /private/tmp/agentcottage-independent-m2-release.A3uuSq/2901a64f8ebedb90d040389333aff178c1e21399
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation archive 2901a64f8ebedb90d040389333aff178c1e21399 -- docs/research/GOAL.md docs/research/M2-ENROLLED-JOURNALS.md docs/research/m2-rehearsal docs/research/development/m2-release-preflight
++ tar -xf /private/tmp/agentcottage-independent-m2-release.A3uuSq/2901a64f8ebedb90d040389333aff178c1e21399/archive.tar -C /private/tmp/agentcottage-independent-m2-release.A3uuSq/2901a64f8ebedb90d040389333aff178c1e21399
++ cd /private/tmp/agentcottage-independent-m2-release.A3uuSq/2901a64f8ebedb90d040389333aff178c1e21399
++ shasum -a 256 -c docs/research/development/m2-release-preflight/SHA256SUMS
+docs/research/development/m2-release-preflight/README.md: OK
+docs/research/development/m2-release-preflight/BINARIES.sha256: OK
+docs/research/development/m2-release-preflight/verification.log: OK
+docs/research/GOAL.md: OK
+docs/research/M2-ENROLLED-JOURNALS.md: OK
+docs/research/m2-rehearsal/Cargo.toml: OK
+docs/research/m2-rehearsal/Cargo.lock: OK
++ shasum -a 256 docs/research/development/m2-release-preflight/SHA256SUMS
+a85889acbbc5e11b616bb6590f0697bdc1814975575945981123f33c77324971  docs/research/development/m2-release-preflight/SHA256SUMS
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation show 1460755873575c1ef73734065f27cad6402078ad:README.md
++ printf '%s  %s\n' 5d960fe610b32ecfccd03304b97b6b7c178c3d7abb7db968a1d321d77f82f824 /private/tmp/agentcottage-independent-m2-release.A3uuSq/kickoff.README.md
++ shasum -a 256 -c
+/private/tmp/agentcottage-independent-m2-release.A3uuSq/kickoff.README.md: OK
++ cmp /private/tmp/agentcottage-independent-m2-release.A3uuSq/70f653d83b5568aed0700aa311bacf484af7ca79/docs/research/development/m2-release-preflight/verification.log /private/tmp/agentcottage-independent-m2-release.A3uuSq/2901a64f8ebedb90d040389333aff178c1e21399/docs/research/development/m2-release-preflight/verification.log
++ for copy in a b
++ folder=/private/tmp/agentcottage-independent-m2-release.A3uuSq/a
++ mkdir /private/tmp/agentcottage-independent-m2-release.A3uuSq/a
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation archive 5a2a4e7c2dd55adeadb7509e448021c6923f308b -- docs/research/m2-rehearsal
++ tar -xf /private/tmp/agentcottage-independent-m2-release.A3uuSq/a/archive.tar -C /private/tmp/agentcottage-independent-m2-release.A3uuSq/a
++ cd /private/tmp/agentcottage-independent-m2-release.A3uuSq/a
+++ pwd -P
++ root=/private/tmp/agentcottage-independent-m2-release.A3uuSq/a
++ RUSTFLAGS=--remap-path-prefix=/private/tmp/agentcottage-independent-m2-release.A3uuSq/a=/source/agentcottage
++ timeout 55 cargo build --offline --locked --release --manifest-path docs/research/m2-rehearsal/Cargo.toml --target-dir /private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target --bin m2-wire --bin m2-verify-anchor
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling quote v1.0.47
+   Compiling typenum v1.20.1
+   Compiling find-msvc-tools v0.1.16
+   Compiling shlex v2.0.1
+   Compiling vcpkg v0.2.15
+   Compiling serde_core v1.0.228
+   Compiling pkg-config v0.3.34
+   Compiling bitflags v2.13.2
+   Compiling cc v1.12.0
+   Compiling cfg-if v1.0.5
+   Compiling foldhash v0.2.0
+   Compiling getrandom v0.4.3
+   Compiling rustix v1.1.6
+   Compiling zmij v1.0.23
+   Compiling hashbrown v0.17.2
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.228
+   Compiling const-oid v0.10.3
+   Compiling serde_json v1.0.150
+   Compiling fastrand v2.5.0
+   Compiling once_cell v1.21.4
+   Compiling memchr v2.8.3
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling itoa v1.0.19
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling fallible-iterator v0.3.0
+   Compiling smallvec v1.16.6
+   Compiling hybrid-array v0.4.15
+   Compiling errno v0.3.15
+   Compiling hashlink v0.12.2
+   Compiling cpufeatures v0.3.1
+   Compiling libsqlite3-sys v0.40.0
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling tempfile v3.27.0
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.228
+   Compiling rusqlite v0.43.0
+   Compiling agentcottage-m2-rehearsal v0.1.0 (/private/tmp/agentcottage-independent-m2-release.A3uuSq/a/docs/research/m2-rehearsal)
+    Finished `release` profile [optimized] target(s) in 31.99s
++ for copy in a b
++ folder=/private/tmp/agentcottage-independent-m2-release.A3uuSq/b
++ mkdir /private/tmp/agentcottage-independent-m2-release.A3uuSq/b
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation archive 5a2a4e7c2dd55adeadb7509e448021c6923f308b -- docs/research/m2-rehearsal
++ tar -xf /private/tmp/agentcottage-independent-m2-release.A3uuSq/b/archive.tar -C /private/tmp/agentcottage-independent-m2-release.A3uuSq/b
++ cd /private/tmp/agentcottage-independent-m2-release.A3uuSq/b
+++ pwd -P
++ root=/private/tmp/agentcottage-independent-m2-release.A3uuSq/b
++ RUSTFLAGS=--remap-path-prefix=/private/tmp/agentcottage-independent-m2-release.A3uuSq/b=/source/agentcottage
++ timeout 55 cargo build --offline --locked --release --manifest-path docs/research/m2-rehearsal/Cargo.toml --target-dir /private/tmp/agentcottage-independent-m2-release.A3uuSq/b/target --bin m2-wire --bin m2-verify-anchor
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling find-msvc-tools v0.1.16
+   Compiling typenum v1.20.1
+   Compiling shlex v2.0.1
+   Compiling pkg-config v0.3.34
+   Compiling serde_core v1.0.228
+   Compiling vcpkg v0.2.15
+   Compiling cc v1.12.0
+   Compiling zmij v1.0.23
+   Compiling cfg-if v1.0.5
+   Compiling getrandom v0.4.3
+   Compiling rustix v1.1.6
+   Compiling foldhash v0.2.0
+   Compiling bitflags v2.13.2
+   Compiling hashbrown v0.17.2
+   Compiling serde_json v1.0.150
+   Compiling thiserror v2.0.21
+   Compiling const-oid v0.10.3
+   Compiling serde v1.0.228
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling once_cell v1.21.4
+   Compiling memchr v2.8.3
+   Compiling fallible-iterator v0.3.0
+   Compiling hybrid-array v0.4.15
+   Compiling fastrand v2.5.0
+   Compiling itoa v1.0.19
+   Compiling smallvec v1.16.6
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling hashlink v0.12.2
+   Compiling errno v0.3.15
+   Compiling cpufeatures v0.3.1
+   Compiling libsqlite3-sys v0.40.0
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling tempfile v3.27.0
+   Compiling serde_derive v1.0.228
+   Compiling thiserror-impl v2.0.21
+   Compiling rusqlite v0.43.0
+   Compiling agentcottage-m2-rehearsal v0.1.0 (/private/tmp/agentcottage-independent-m2-release.A3uuSq/b/docs/research/m2-rehearsal)
+    Finished `release` profile [optimized] target(s) in 27.52s
++ cd /private/tmp/agentcottage-independent-m2-release.A3uuSq/a
+++ pwd -P
++ root=/private/tmp/agentcottage-independent-m2-release.A3uuSq/a
++ RUSTFLAGS=--remap-path-prefix=/private/tmp/agentcottage-independent-m2-release.A3uuSq/a=/source/agentcottage
++ timeout 55 cargo test --offline --locked --release --manifest-path docs/research/m2-rehearsal/Cargo.toml --target-dir /private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target
+   Compiling agentcottage-m2-rehearsal v0.1.0 (/private/tmp/agentcottage-independent-m2-release.A3uuSq/a/docs/research/m2-rehearsal)
+    Finished `release` profile [optimized] target(s) in 1.84s
+     Running unittests src/lib.rs (target/release/deps/agentcottage_m2_rehearsal-b8676b64b72c9552)
+
+running 18 tests
+test tests::modified_precondition_is_never_overwritten ... ok
+test tests::anchored_start_denies_offline_and_revoked_authority_without_writing ... ok
+test tests::changed_intent_or_wrong_actor_does_not_settle_the_held_target ... ok
+test tests::crash_after_write_leaves_invocation_uncertain_and_replay_cannot_write ... ok
+test tests::competing_connections_consume_only_one_anchored_start ... ok
+test tests::lost_ack_restart_and_independent_reconciliation_do_not_reapply ... ok
+test tests::anchored_start_persists_across_reconnection_and_the_receiver_writes_once ... ok
+test tests::anchored_reservation_requires_the_same_digest_and_cannot_use_fixture_starts ... ok
+test tests::offline_and_post_revocation_requests_cannot_produce_a_start ... ok
+test tests::request_required_anchor_refuses_nonwire_issuance_and_application ... ok
+test tests::old_wire_start_is_historical_and_cannot_begin_an_effect ... ok
+test tests::post_revocation_attribution_is_distinct_from_single_use_denial ... ok
+test tests::wire_start_round_trips_with_one_effect_and_rejects_tampering_and_other_journals ... ok
+test tests::revoked_wire_reservation_cannot_issue_a_start ... ok
+test tests::expired_signed_start_request_leaves_reservation_available ... ok
+test tests::wire_origin_settles_only_the_independent_readback_of_its_own_start ... ok
+test tests::anchored_lease_is_rechecked_both_at_start_and_at_effect ... ok
+test tests::origin_recovers_the_exact_committed_start_after_losing_the_issue_output ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.07s
+
+     Running unittests src/bin/m2-verify-anchor.rs (target/release/deps/m2_verify_anchor-e6e6e699c221e009)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/m2-wire.rs (target/release/deps/m2_wire-599054263046af0a)
+
+running 1 test
+test tests::checkout_status_accepts_only_the_expected_unstaged_readme_change ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/anchor.rs (target/release/deps/anchor-686f3457e4fc53e4)
+
+running 3 tests
+test origin_cli_persists_one_start_and_emits_a_verifiable_refusal_on_stderr ... ok
+test origin_cli_enforces_expiring_executor_request_on_enrolled_anchor ... ok
+test verifies_pinned_role_signatures_and_rejects_unauthorized_anchors ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.97s
+
+   Doc-tests agentcottage_m2_rehearsal
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
++ for bin in m2-wire m2-verify-anchor
++ path=/private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-wire
++ cmp /private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-wire /private/tmp/agentcottage-independent-m2-release.A3uuSq/b/target/release/m2-wire
++ wc -c
+ 2839200
++ file -b /private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-wire
+Mach-O 64-bit executable arm64
++ /usr/bin/vtool -show-build /private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-wire
+/private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-wire:
+Load command 10
+      cmd LC_BUILD_VERSION
+  cmdsize 32
+ platform MACOS
+    minos 11.0
+      sdk 27.2
+   ntools 1
+     tool LD
+  version 27106.1
++ /usr/bin/otool -L /private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-wire
+/private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-wire:
+	/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
++ /usr/bin/codesign --verify --strict /private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-wire
++ rc=0
++ timeout 6 /private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-wire
++ rc=2
++ printf '%s no-argument exit %s\n' m2-wire 2
+m2-wire no-argument exit 2
++ test 2 -eq 2
++ test '!' -s /private/tmp/agentcottage-independent-m2-release.A3uuSq/m2-wire.stdout
++ cat /private/tmp/agentcottage-independent-m2-release.A3uuSq/m2-wire.stderr
+usage: m2-wire OPERATION BUNDLE_DIR PINNED_SIGNERS_SHA256 INPUT…
++ for bin in m2-wire m2-verify-anchor
++ path=/private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-verify-anchor
++ cmp /private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-verify-anchor /private/tmp/agentcottage-independent-m2-release.A3uuSq/b/target/release/m2-verify-anchor
++ wc -c
+  707520
++ file -b /private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-verify-anchor
+Mach-O 64-bit executable arm64
++ /usr/bin/vtool -show-build /private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-verify-anchor
+/private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-verify-anchor:
+Load command 10
+      cmd LC_BUILD_VERSION
+  cmdsize 32
+ platform MACOS
+    minos 11.0
+      sdk 27.2
+   ntools 1
+     tool LD
+  version 27106.1
++ /usr/bin/otool -L /private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-verify-anchor
+/private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-verify-anchor:
+	/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
++ /usr/bin/codesign --verify --strict /private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-verify-anchor
++ rc=0
++ timeout 6 /private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-verify-anchor
++ rc=2
++ printf '%s no-argument exit %s\n' m2-verify-anchor 2
+m2-verify-anchor no-argument exit 2
++ test 2 -eq 2
++ test '!' -s /private/tmp/agentcottage-independent-m2-release.A3uuSq/m2-verify-anchor.stdout
++ cat /private/tmp/agentcottage-independent-m2-release.A3uuSq/m2-verify-anchor.stderr
+usage: m2-verify-anchor ANCHOR.json ALLOWED_SIGNERS PINNED_SIGNERS_SHA256 SIGNATURE_DIRECTORY
++ cd /private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release
++ shasum -a 256 -c /private/tmp/agentcottage-independent-m2-release.A3uuSq/2901a64f8ebedb90d040389333aff178c1e21399/docs/research/development/m2-release-preflight/BINARIES.sha256
+m2-wire: OK
+m2-verify-anchor: OK
+
+replay exit 0

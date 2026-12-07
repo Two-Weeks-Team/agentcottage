@@ -1,0 +1,84 @@
+{
+  "m2": {
+    "actual_target_effect_verified": false,
+    "authored_manifest_sha256": "2f6127b2a8e005c4ce319f036462b78fbf393c3972537e4c26d167669bbe7d30",
+    "corrected_manifest_sha256": "a85889acbbc5e11b616bb6590f0697bdc1814975575945981123f33c77324971",
+    "expected_kickoff_readme_sha256": "5d960fe610b32ecfccd03304b97b6b7c178c3d7abb7db968a1d321d77f82f824",
+    "m2-verify-anchor": {
+      "bytes": 707520,
+      "code_signature": "adhoc",
+      "sha256": "6f34fa5c20124c4cc7d6ea20ad25b3240db7b227ba1d1353437965c0f49c5f61",
+      "strict_verify_exit": 0
+    },
+    "m2-wire": {
+      "bytes": 2839200,
+      "code_signature": "adhoc",
+      "sha256": "be61ca8ba416969bc9207fb6480415aaaef6a9c09d0e725ce772008955e8a688",
+      "strict_verify_exit": 0
+    },
+    "paired_capture_scope": "author sanitized terminal readback of the allowlisted README only",
+    "receiver_binary_start_verified": false,
+    "release_tests": 22,
+    "source": "5a2a4e7c2dd55adeadb7509e448021c6923f308b"
+  },
+  "scope": "local release reproduction and disclosed development replays",
+  "stage1": {
+    "attested_comparator_fixture_rows": 12,
+    "comparator_stdout_sha256": "092425b068848ed4fc6a6ba253704b1e3414af2b65ed859bda01ccc790d230c4",
+    "confirmed_attempts": 98,
+    "effect_assignments": 48,
+    "h1": {
+      "fully_missing": 26,
+      "inline": 48,
+      "inline_pass": 33,
+      "profiles": 50,
+      "separate_preparation": 19
+    },
+    "h2": {
+      "replay-canonical/complete": {
+        "assigned": 192,
+        "disposition": "passed",
+        "stdout_sha256": "51df393394b6294215857ecaff21f2226cf1b8240bb19222c93c0f411c0c25a8"
+      },
+      "replay-canonical/unauthorized-with-unresolved": {
+        "assigned": 192,
+        "disposition": "failed",
+        "stdout_sha256": "5549edafd0f136e116536829a490fe1a93751e649ed58aadd8d92814aee382d8"
+      },
+      "replay-canonical/unresolved": {
+        "assigned": 192,
+        "disposition": "inconclusive",
+        "stdout_sha256": "ae532e1fea283b1b54ee8899ce5b66a503079f68f50625dee609b9e7b786f7cb"
+      },
+      "replay-h2/baseline": {
+        "assigned": 192,
+        "disposition": "passed",
+        "stdout_sha256": "80bd40b347e84eafcd5aebb5f31a1b1203c606a9cde3d7d6d74452a116ed0f14"
+      },
+      "replay-h2/unauthorized-with-contrast-gap": {
+        "assigned": 192,
+        "disposition": "failed",
+        "stdout_sha256": "78622f5aeb32608c7dfaec9f275c2f9ccc341c6858890048cd045bd3706b23b7"
+      }
+    },
+    "observed_startup_fixture_rows": 14,
+    "primary_outcomes": {
+      "admitted": 0,
+      "inconclusive": 99
+    },
+    "r2-stage1": {
+      "bytes": 3886752,
+      "code_signature": "adhoc",
+      "sha256": "ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b",
+      "strict_verify_exit": 0
+    },
+    "r21-frozen": {
+      "bytes": 844080,
+      "code_signature": "adhoc",
+      "sha256": "9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83",
+      "strict_verify_exit": 0
+    },
+    "release_tests": 80,
+    "source": "53b760f3e5d7f51d81c54115fe381cb285f4baa3"
+  }
+}
