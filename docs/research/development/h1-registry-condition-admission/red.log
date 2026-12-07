@@ -1,0 +1,10 @@
+Baseline 5efcc8c4d900eb45dfd65c0f85351231ac92ede7. Existing source-only control returned exit 1 and matched the prior inquiry result. The condition-admitted command returned exit 2 with empty stdout on the baseline.
+$ python3 -B docs/research/development/h1-registry-condition-admission/replay.py "$PREVIOUS/target/debug/agentcottage-research" docs/research/development/h1-frozen-input/first.tar.gz "$OUT/red"
+exit=1
+Traceback (most recent call last):
+  File "$REPO/docs/research/development/h1-registry-condition-admission/replay.py", line 129, in <module>
+    main()
+  File "$REPO/docs/research/development/h1-registry-condition-admission/replay.py", line 88, in main
+    assert guarded.returncode == 1 and not guarded.stderr, (name, guarded.returncode, guarded.stderr[:300])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('matching-registry', 2, b'usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | audit-h1-root-proof-ledger-development POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA')
