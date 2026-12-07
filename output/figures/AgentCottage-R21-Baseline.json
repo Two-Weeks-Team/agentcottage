@@ -1,0 +1,33 @@
+{
+  "scope": "historical_observed_deterministic_fixture",
+  "candidate": "4a54d16c42006f2ffdcbcfb36e419efa0b325f38",
+  "protocol_version": "2.1",
+  "experiment_first_score_utc": "2026-12-07T09:47:53Z",
+  "source": "2026-12-07-R21-FIRST-RESULT.md",
+  "source_commit": "911707590b25d3ef649c68aa3000960bfccb7cdc",
+  "source_sha256": "b96eb49a63f3bc3fcb56e680cede0689d67563b75d79d1b8eea43f448cf2090c",
+  "figure_generator": "docs/research/manuscript/render_r21_evidence.py",
+  "h1": {
+    "selective": 19,
+    "broadcast": 26,
+    "paired_cases": 12,
+    "selective_exact": 12,
+    "reduction_percent": 26.9,
+    "threshold_percent": 30.0,
+    "verdict": "unsupported"
+  },
+  "h2": {
+    "cases": 32,
+    "versioned_exact": 28,
+    "unversioned_exact": 18,
+    "independent_confirmation_errors": 0,
+    "executor_claim_errors": 4,
+    "unsupported_executor_claims": 3,
+    "missed_executor_claims": 1,
+    "verdict": "supported_within_fixture"
+  },
+  "image": "AgentCottage-R21-Baseline.png",
+  "image_sha256": "f5300be805d56aa270782effc9050f20b70d2a0f82da1904ae0b8c0c7990222b",
+  "render_command": "python3 docs/research/manuscript/render_r21_evidence.py output/figures/AgentCottage-R21-Baseline.png",
+  "matplotlib_version": "3.10.8"
+}
