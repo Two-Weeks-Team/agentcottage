@@ -7,7 +7,7 @@ Development evidence only. This audit ran the existing R2.1 mechanism and H3 acc
 | H1 | Pair each observable subset of one to four authorized schedule routes with two outcomes differing only at an omitted route. Check both governing decisions through the existing schedule resolver. | All 49 pairs had an identical observable transcript and different correct sources. A policy with no trusted completeness evidence cannot guarantee the same source decisions while omitting one of these potentially governing routes. |
 | H2 | Cross four grant dispositions, four read-back conditions and two executor claim conditions. Check all four arms separately on each of the 32 cases. | All 128 arm traces matched the expected admissions, modeled effect and confirmation. A separate exact-binding but dishonest-issuer witness produced a wrong source that the independent read-back correctly attributed. |
 | M2 | Rerun the prior local SQLite and signed receipt tests. | Local authority, one-start persistence, restart, offline and revocation behavior remain reproducible under the fixture assumptions. Device enrollment and independent read-back remain live endpoints. |
-| H3 | Vary workload size, one missing proof per staffed episode, additional known overhead and missing overhead. Compute all arm summaries through the allocation and report implementation. | The four new tests reproduce the conditional thresholds, adverse cases and uncertainty. The published feasibility entry point rejects every synthetic input. |
+| H3 | Vary workload size, one missing proof per staffed episode, additional known overhead and missing overhead. Compute all arm summaries through the allocation and report implementation. | The four new tests reproduce the conditional thresholds, adverse cases and uncertainty. The feasibility entry point rejects all inputs tagged as development fixtures. The evidence steward authenticates the provenance of records submitted as independently observed. |
 
 ## H1 bound when coverage is unavailable
 
@@ -23,4 +23,16 @@ The workload sweep covers one through 24 cases per episode. The conditional minu
 
 These inequalities compare deterministic fixture totals and finite missing-cost bounds. The preregistered real-work study requires actual episodes, uncertainty, confidence bounds and independent measurement. The model controls the rates and the outcome-generating assumptions; passing its tests establishes accounting and conditional behavior under those assumptions.
 
-The [H3 sensitivity figure](../../../output/figures/AgentCottage-H3-Synthetic.png) is rendered from [26 separate test output rows](synthetic-audit/profile.tsv). The [figure manifest](../../../output/figures/AgentCottage-H3-Synthetic.json) pins the data and image bytes. Rerun the [profile command](synthetic-audit/h3-profile.log) with one test thread, then render with `python3 docs/research/development/synthetic-audit/render_h3.py output/figures/AgentCottage-H3-Synthetic.png` using Matplotlib 3.10.8.
+The [H3 sensitivity figure](../../../output/figures/AgentCottage-H3-Synthetic.png) is rendered from [26 test output rows](synthetic-audit/profile.tsv). The [figure manifest](../../../output/figures/AgentCottage-H3-Synthetic.json) pins the data and image bytes. Run from the repository root with Matplotlib 3.10.8. Compare the extracted `H3_WORKLOAD` and `H3_COST` rows against the tracked profile before rendering and retain the [test transcript](synthetic-audit/h3-profile.log).
+
+```sh
+audit_log=$(mktemp)
+cargo test --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml \
+  --lib synthetic_staffing -- --nocapture --test-threads=1 > "$audit_log" 2>&1
+awk 'match($0, /H3_(WORKLOAD|COST)\t/) { print substr($0, RSTART) }' \
+  "$audit_log" > "$audit_log.tsv"
+cmp "$audit_log.tsv" docs/research/development/synthetic-audit/profile.tsv
+python3 docs/research/development/synthetic-audit/render_h3.py output/figures/AgentCottage-H3-Synthetic.png
+```
+
+Independent review of code and evidence at `5905295157f83b18d205b9f451787bd84a1b15bb` reproduced all 44 Rust tests, the profile rows and the rendered figure. Orca review record `msg_e38c1f8d2ba2` includes the original scope and reproduction findings. The replay instructions and provenance wording above reflect that review.
