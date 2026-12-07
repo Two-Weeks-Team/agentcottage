@@ -1,0 +1,19 @@
+{
+  "scope": "synthetic positive control for a fixed horizon above the minimum",
+  "candidate": "acf51135670bbb86839263ef085453971987955e",
+  "replicates_per_cell": 12000,
+  "searched_sizes": [12, 60],
+  "boundary_successes_each_component": 420,
+  "joint_successes": {"12": 10884, "13": 10980, "other": 11400},
+  "masks": "Put all successes in bitmask 63 and other draws in bitmask 0",
+  "oracle": {
+    "method": "Before running Rust, evaluate scipy.stats.binom CDF at p=0.05 for null counts and survival at p=0.90 for the joint alternative. Use 0.05 nominal and 0.05/49 adjusted.",
+    "size_12_alternative_tail": 0.0051778774465112655,
+    "size_13_alternative_tail": 1.1523844366544407e-08,
+    "boundary_tail": 1.1778341651941656e-15,
+    "expected_nominal_first_size": 12,
+    "expected_adjusted_first_size": 13,
+    "expected_complete": true
+  },
+  "interpretation": "This tests the declared-count mechanism with assigned histograms. Actual attempt provenance, Bernoulli independence and pilot calibration remain separate conditions."
+}
