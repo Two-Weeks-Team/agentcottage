@@ -1,0 +1,15 @@
+{
+  "checked_utc": "2026-12-07T23:05:11Z",
+  "completion": {
+    "outcome": "success",
+    "status": "done",
+    "turn": "own"
+  },
+  "disposition": "passed",
+  "opened_figure_utc": "2026-12-07T22:59:55Z",
+  "request_id": "f6e42c48-cc7b-49b3-b9ff-157f1ab4ee60",
+  "response": "**통과.** Exact head `0ddd095bde98880301f689f4bf749eca0c7a3066`에서 수정이 필요한 불일치를 발견하지 않았습니다. H2 PNG는 `2026-12-07T22:59:55Z`에 직접 열었고, `2026-12-07T23:05:11Z`에 대조를 마쳤습니다.\n\n- **원고 보존.** v1.0 Markdown·PDF와 R2/R2.1 첫 결과, 첫 부록은 기존 바이트를 유지합니다. v1.1의 증빙 컷오프 `aa65608`과 두 번째 부록의 컷오프 `06ea946`이 각각 확인됐습니다. [v1.1 검토 기록](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/manuscript-v11/README.md:3)\n- **H1.** 두 아카이브에서 같은 12개 루트를 50개 프로필에 걸쳐 대조한 **600건**을 재집계했습니다. 브로드캐스트 연락 **1,300건**, 후보 도달 연락 **908건**, 동결 선택 문의 실행 **204건**이 일치했습니다. 주 비교 산입은 **0건**, 주 프로필 **99개**는 모두 미판정입니다. 브로드캐스트 **26회**에서 후보 비용 **18–20회**는 30% 기준을 걸치므로 미판정이고, 확인된 비용이 **19회 이상**이면 상한이 없어도 기준 미달입니다. [아카이브 대조](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h1-cross-archive-input-parity/README.md:5) · [비용 경계](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-cost-bounds/README.md:3)\n- **H2.** 합성 PNG의 제목, 범위 표시, 네 행과 각주가 모두 읽혔습니다. 네 재현은 각각 **192개 배정**을 보존했고 표의 오류 수와 군 간 판정이 원본 stdout과 일치했습니다. 특히 실행자 측 런타임 읽기 확인이 빠진 대조에서 같은 실행자 기록의 두 규칙은 각각 **오류 1건**이었고, 기존 군 간 게이트는 **통과**했습니다. [H2 대조 기록](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h2-confirmation-input-parity/README.md:5)\n- **M2·H3.** M2의 **−0.490202초~+1.956733초**는 기록된 한 표본과 원점 시각 구간을 조건으로 한 산출값입니다. 로컬 미래 시각 요청 거부는 효과 **0건**을 유지했고, 실제 시작·쓰기·인수 영수증은 미확인입니다. H3의 **5.49%·8.00%·95.40%**는 명시된 합성 비용 꼬리 모형에서 재계산됐습니다. 실제 표본 수, 운영 승인, 최종 외부 검토는 열린 상태입니다. [M2 시각 근거](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/m2-clock-preflight/README.md:5) · [H3 조건부 계산](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h3-rare-tail-witness/README.md:19)\n\n최종 `git rev-parse`, `git show`, `git cat-file -e`, `git diff --exit-code` 및 Python의 해시·아카이브·산술 대조는 종료 코드 **0**이었습니다. 링크 **17개**, 직접 자료 핀 **15개**, 그림 자료 핀 **16개**가 일치했고 `verification.json`을 바이트 단위로 재구성했습니다. 이번 판정은 프로젝트 내부의 읽기 전용 검토에 한정합니다.",
+  "reviewed_head": "0ddd095bde98880301f689f4bf749eca0c7a3066",
+  "reviewer_orca_session": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+  "scope": "project-internal read-only exact-head manuscript addendum review"
+}
