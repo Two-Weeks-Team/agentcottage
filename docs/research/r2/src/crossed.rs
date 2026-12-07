@@ -389,19 +389,20 @@ fn score_cell(
         );
     }
     let audit = ledger::reconcile(&run.policy, &run.meter, &run.allocation)?;
-    let gaps: BTreeSet<_> = run
-        .meter
-        .requests
-        .iter()
-        .filter(|event| event.outcome == ledger::Outcome::Unrecorded)
-        .filter_map(|event| Some((event.payer, event.root.as_deref()?)))
-        .collect();
-    let margin = match audit.candidate_contact_margin_met {
-        Some(margin) => margin,
-        None if authenticated && gaps.iter().any(|(arm, _)| *arm == Arm::ScheduleBroadcast) => {
-            false
+    if !authenticated && audit.candidate_contact_margin_met.is_none() {
+        return Err("missing fixed 26-contact schedule comparator".into());
+    }
+    let mut last_episode_attempt = BTreeMap::new();
+    for event in &run.meter.requests {
+        if let (ledger::Phase::DuringEpisode, Some(root)) = (event.phase, event.root.as_deref()) {
+            last_episode_attempt.insert((event.payer, root), event);
         }
-        None => return Err("missing fixed 26-contact schedule comparator".into()),
+    }
+    let stopped = |pair| {
+        authenticated
+            && last_episode_attempt.get(&pair).is_some_and(|event| {
+                event.kind.is_policy_contact() && event.outcome == ledger::Outcome::Unrecorded
+            })
     };
     let mut observed = BTreeMap::new();
     for outcome in &run.outcomes {
@@ -417,11 +418,12 @@ fn score_cell(
     if observed_arms.iter().any(|arm| {
         roots.keys().any(|&root| {
             let pair = (*arm, root);
-            !(observed.contains_key(&pair) || authenticated && gaps.contains(&pair))
+            !(observed.contains_key(&pair) || stopped(pair))
         })
     }) {
         return Err("missing observed source or authority outcomes".into());
     }
+    let mut truncated_broadcast = false;
     for policy in run
         .policy
         .rows
@@ -437,11 +439,17 @@ fn score_cell(
                 .all(|(attempt, endpoint)| {
                     attempt.kind == ledger::Kind::Schedule && &attempt.endpoint == endpoint
                 });
-        let stopped = authenticated && gaps.contains(&(policy.arm, policy.root.as_str()));
-        if !prefix || (policy.attempts.len() != directory.len() && !stopped) {
+        let truncated = policy.attempts.len() != directory.len();
+        if !prefix || (truncated && !stopped((policy.arm, policy.root.as_str()))) {
             return Err("schedule comparator did not traverse the frozen directory".into());
         }
+        truncated_broadcast |= truncated;
     }
+    let margin = match audit.candidate_contact_margin_met {
+        Some(margin) => margin,
+        None if truncated_broadcast => false,
+        None => return Err("missing fixed 26-contact schedule comparator".into()),
+    };
 
     row.arms = observed_arms
         .iter()
@@ -507,7 +515,13 @@ fn score_cell(
             (arm, counts)
         })
         .collect();
-    if authenticated && !gaps.is_empty() {
+    if authenticated
+        && run
+            .meter
+            .requests
+            .iter()
+            .any(|event| event.outcome == ledger::Outcome::Unrecorded)
+    {
         return Ok(());
     }
     row.compared = [

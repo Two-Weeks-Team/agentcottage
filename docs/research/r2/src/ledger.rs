@@ -496,7 +496,7 @@ fn reference(value: &str) -> bool {
 }
 
 impl Kind {
-    fn is_policy_contact(self) -> bool {
+    pub(crate) fn is_policy_contact(self) -> bool {
         matches!(self, Self::Schedule | Self::Advisory | Self::Registry)
     }
 }

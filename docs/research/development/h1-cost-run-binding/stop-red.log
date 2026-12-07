@@ -1,0 +1,11 @@
+Exact development unit controls 9e2ceea
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml gap_cannot_explain
+test tests::crossed_scoring::a_recovered_gap_cannot_explain_a_shortened_broadcast ... FAILED
+called `Result::unwrap_err()` on an `Ok` value: Score { scope: "h1_crossed_conditional_budget_development_only", co [debug report omitted]
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 68 filtered out; finished in 0.01s
+exit=101
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml nonterminal_gaps_cannot_explain
+test tests::crossed_scoring::nonterminal_gaps_cannot_explain_a_missing_source_terminal ... FAILED
+called `Result::unwrap_err()` on an `Ok` value: Score { scope: "h1_crossed_conditional_budget_development_only", co [debug report omitted]
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 68 filtered out; finished in 0.00s
+exit=101
