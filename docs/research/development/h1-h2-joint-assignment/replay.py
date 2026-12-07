@@ -187,7 +187,7 @@ def main():
     old = subprocess.run(argv, capture_output=True, timeout=15, check=False)
     (prior / "stdout.json").write_bytes(old.stdout)
     assert old.returncode == 1 and not old.stderr
-    assert json.loads(old.stdout)["assigned"] == 48
+    assert json.loads(old.stdout)["report"]["assigned"] == 48
 
     def invoke(name, joint_plan=plan, records=effects, *, error=None, alias=None, replay_observer=False):
         roster, observations = seal(joint_plan, records, runtime, alias=alias)
