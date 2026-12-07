@@ -202,18 +202,18 @@ fn pinned_directory(directory_bytes: &[u8], directory_pin: &str) -> Result<Direc
     serde_json::from_slice(directory_bytes).map_err(|_| "invalid pinned public directory".into())
 }
 
-pub(crate) fn captured_pinned_start_matches(raw: &str, directory_pin: &str, case: &str) -> bool {
+pub(crate) fn captured_pinned_case(raw: &str, directory_pin: &str, case: &str) -> Option<Case> {
     let mut input = std::io::Cursor::new(raw.as_bytes());
-    let Ok(start) = read_frame::<PinnedStart>(&mut input, "pinned start") else {
-        return false;
-    };
+    let start = read_frame::<PinnedStart>(&mut input, "pinned start").ok()?;
     let initialized_case = pinned_directory(start.directory_json.as_bytes(), directory_pin)
-        .and_then(validate_directory);
+        .and_then(validate_directory)
+        .ok()?;
     let trust_bytes = start.trust_json.as_bytes();
-    start.schema == PINNED_SCHEMA
+    (start.schema == PINNED_SCHEMA
         && input.position() == raw.len() as u64
-        && initialized_case.is_ok_and(|directory| directory.id == case)
-        && Trust::from_pinned_bytes(trust_bytes, &crate::signed::digest_hex(trust_bytes)).is_ok()
+        && initialized_case.id == case
+        && Trust::from_pinned_bytes(trust_bytes, &crate::signed::digest_hex(trust_bytes)).is_ok())
+    .then_some(initialized_case)
 }
 
 pub(crate) fn serve(input: &mut impl BufRead, output: &mut impl Write) -> Result<(), String> {

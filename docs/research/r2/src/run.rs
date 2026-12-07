@@ -105,24 +105,34 @@ fn try_coverage(case: &Case, trace: &mut Trace) -> bool {
         return false;
     };
     trace.registry_lookups = 1;
+    case.coverage
+        .as_ref()
+        .is_some_and(|coverage| registry_claim_binds(case, local, coverage))
+}
+
+pub(crate) fn registry_claim_is_current(case: &Case, coverage: &Coverage) -> bool {
+    case.local.as_ref().is_some_and(|local| {
+        local.current_schedule(case.tick) && registry_claim_binds(case, local, coverage)
+    })
+}
+
+fn registry_claim_binds(case: &Case, local: &Receipt, coverage: &Coverage) -> bool {
     let eligible: std::collections::BTreeSet<_> = case
         .routes
         .iter()
         .filter(|route| route.scope == Scope::Schedule && route.granted && route.reachable)
         .map(|route| &route.id)
         .collect();
-    case.coverage.as_ref().is_some_and(|coverage| {
-        coverage.case_id == case.id
-            && coverage.tick == case.tick
-            && coverage.revision == local.revision
-            && coverage.day == local.day
-            && coverage.route_ids.len() == eligible.len()
-            && coverage
-                .route_ids
-                .iter()
-                .collect::<std::collections::BTreeSet<_>>()
-                == eligible
-    })
+    coverage.case_id == case.id
+        && coverage.tick == case.tick
+        && coverage.revision == local.revision
+        && coverage.day == local.day
+        && coverage.route_ids.len() == eligible.len()
+        && coverage
+            .route_ids
+            .iter()
+            .collect::<std::collections::BTreeSet<_>>()
+            == eligible
 }
 
 pub(crate) fn versioned(receipts: &[&Receipt], tick: u32) -> Source {

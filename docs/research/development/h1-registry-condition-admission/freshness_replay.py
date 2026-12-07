@@ -30,6 +30,7 @@ def main():
     binary, phase_archive, original_archive, output = (Path(arg).resolve() for arg in sys.argv[1:])
     output.mkdir()
     overview = {}
+    failures = []
     with tarfile.open(original_archive, "r:gz") as archive:
         inventory_template = json.load(archive.extractfile("assigned-inventory.json"))["inventory"]
     with tarfile.open(phase_archive, "r:gz") as archive:
@@ -47,7 +48,8 @@ def main():
             row, = [row for row in inventory["roots"] if row["root"] == "public-closure-0"]
             row["available_claim_sha256"] = digest(claim_bytes)
             if name == "missing-startup":
-                process.update(interface="common_adapter", frozen=None)
+                process["interface"] = "common_adapter"
+                del process["frozen"]
                 inputs["source"] = sign_source(inputs, source)
 
             group = output / name
@@ -63,11 +65,13 @@ def main():
             assert result["coverage"] == prior["coverage"] and result["source"] == prior["source"]
             cell = present_cell(result)
             assert cell["arms"] == present_cell(prior)["arms"]
-            assert cell["disposition"] == "inconclusive" and not cell["compared"], (name, cell["disposition"])
             profile, = result["condition"]["profiles"]
             assert profile["observed_registry_attempts"] == 1 and len(profile["uncontacted_roots"]) == 3
-            assert [issue["kind"] for issue in profile["issues"]] == [expected]
+            issues = [issue["kind"] for issue in profile["issues"]]
+            if cell["disposition"] != "inconclusive" or cell["compared"] or issues != [expected]:
+                failures.append((name, cell["disposition"], issues))
             overview[name] = {"retained_charges": charge, "disposition": cell["disposition"], "issue": expected}
+    assert not failures, failures
     (output / "summary.json").write_bytes(encode(overview) + b"\n")
     print(encode(overview).decode())
 

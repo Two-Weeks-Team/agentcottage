@@ -46,6 +46,8 @@ enum IssueKind {
     UnresolvedDelivery,
     RegistryEndpointMismatch,
     RegistryReplyMismatch,
+    RegistryClaimNotCurrent,
+    RegistryFreshnessUnverified,
 }
 
 #[derive(Serialize)]
@@ -222,8 +224,17 @@ fn issue(
         };
         (outcome, None)
     };
-    ((observed.outcome, observed.claim_sha256.as_deref()) != expected)
-        .then_some(IssueKind::RegistryReplyMismatch)
+    if (observed.outcome, observed.claim_sha256.as_deref()) != expected {
+        return Some(IssueKind::RegistryReplyMismatch);
+    }
+    if !proof_offered {
+        return None;
+    }
+    match observed.current_claim {
+        Some(true) => None,
+        Some(false) => Some(IssueKind::RegistryClaimNotCurrent),
+        None => Some(IssueKind::RegistryFreshnessUnverified),
+    }
 }
 
 #[cfg(test)]
@@ -269,8 +280,19 @@ mod tests {
             request_sha256: "cc".repeat(32),
             outcome: "delivered",
             claim_sha256: Some(root.available_claim_sha256.clone()),
+            current_claim: Some(true),
         };
         assert_eq!(issue(&observed, "registry", &root, true), None);
+        observed.current_claim = Some(false);
+        assert_eq!(
+            issue(&observed, "registry", &root, true),
+            Some(IssueKind::RegistryClaimNotCurrent)
+        );
+        observed.current_claim = None;
+        assert_eq!(
+            issue(&observed, "registry", &root, true),
+            Some(IssueKind::RegistryFreshnessUnverified)
+        );
         assert_eq!(
             issue(&observed, "foreign", &root, true),
             Some(IssueKind::RegistryEndpointMismatch)

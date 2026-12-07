@@ -56,6 +56,49 @@ fn label(case: &Case, source: Source, grant: Grant) -> Label {
 }
 
 #[test]
+fn current_registry_claim_requires_exact_scoped_startup_fields() {
+    let mut case = case("registry-claim-check", Stratum::CompleteClosure);
+    let current = Coverage {
+        case_id: case.id.clone(),
+        tick: case.tick,
+        revision: 1,
+        day: 80,
+        route_ids: vec!["schedule-route".into()],
+    };
+    assert!(run::registry_claim_is_current(&case, &current));
+    for claim in [
+        Coverage {
+            case_id: "foreign".into(),
+            ..current.clone()
+        },
+        Coverage {
+            tick: 9,
+            ..current.clone()
+        },
+        Coverage {
+            revision: 2,
+            ..current.clone()
+        },
+        Coverage {
+            day: 81,
+            ..current.clone()
+        },
+        Coverage {
+            route_ids: vec!["foreign-route".into()],
+            ..current.clone()
+        },
+        Coverage {
+            route_ids: vec!["schedule-route".into(), "schedule-route".into()],
+            ..current.clone()
+        },
+    ] {
+        assert!(!run::registry_claim_is_current(&case, &claim));
+    }
+    case.local.as_mut().unwrap().until = case.tick;
+    assert!(!run::registry_claim_is_current(&case, &current));
+}
+
+#[test]
 fn false_closure_without_coverage_keeps_schedule_inquiry() {
     let mut case = case("unseen-format-7", Stratum::FalseClosure);
     case.local_closure = true;

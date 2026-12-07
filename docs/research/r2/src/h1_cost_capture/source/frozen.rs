@@ -171,7 +171,7 @@ impl Transcript {
         reached: &[Reached],
         outcome: Option<&Observed>,
         stopped: bool,
-    ) -> Result<(), IssueKind> {
+    ) -> Result<Case, IssueKind> {
         if self.binary_sha256 != BINARY_SHA256 || self.adapter_sha256 != ADAPTER_SHA256 {
             return Err(IssueKind::FrozenIdentityMismatch);
         }
@@ -209,7 +209,7 @@ impl Transcript {
             }
             let reply = read_contact(&mut replies, Channel::Registry, "registry")?;
             if reply.stop {
-                return check_stop(invocations, replies, outcome, stopped);
+                return check_stop(invocations, replies, outcome, stopped).map(|()| case);
             }
             case.coverage = reply.registry_coverage.clone();
             plan = read_phase(&mut invocations, Phase::Registry, &case, arm)?;
@@ -230,7 +230,7 @@ impl Transcript {
             {
                 let reply = read_contact(&mut replies, Channel::Route, &route.id)?;
                 if reply.stop {
-                    return check_stop(invocations, replies, outcome, stopped);
+                    return check_stop(invocations, replies, outcome, stopped).map(|()| case);
                 }
                 route.receipt = match reply.route_reply.as_ref() {
                     Some(ReplyBody::Delivered { receipt, .. }) => receipt.clone(),
@@ -255,7 +255,7 @@ impl Transcript {
         }) {
             return Err(IssueKind::TerminalMismatch);
         }
-        Ok(())
+        Ok(case)
     }
 }
 

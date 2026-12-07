@@ -5,9 +5,10 @@ use crate::{
     ledger::{Arm, Outcome, Phase},
     linked_capture::attestation::{Binding, Signer, additional_key, canonical_digest},
     model::{Grant, Source},
+    run::registry_claim_is_current,
     signed::digest_hex,
     signed_broker::{self, Request},
-    stream::captured_pinned_start_matches,
+    stream::captured_pinned_case,
 };
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, io::Cursor};
@@ -130,6 +131,7 @@ pub(super) struct RegistryObservation<'a> {
     pub(super) request_sha256: String,
     pub(super) outcome: &'static str,
     pub(super) claim_sha256: Option<String>,
+    pub(super) current_claim: Option<bool>,
 }
 
 fn is_zero(count: &usize) -> bool {
@@ -217,30 +219,34 @@ fn check_process<'a>(
         return Err(IssueKind::StartupMismatch);
     }
     let modern = process.interface == Interface::ModernStream;
-    let startup_matches = match (process.interface, process.frozen.as_ref()) {
-        (Interface::CommonAdapter, None) => process.startup_json.is_none(),
-        (Interface::ModernStream, None) => {
-            matches!(assignment.arm, Arm::Candidate | Arm::ScheduleBroadcast)
-                && process.startup_json.as_deref().is_some_and(|raw| {
-                    captured_pinned_start_matches(
-                        raw,
-                        &assignment.directory_sha256,
-                        &assignment.root,
-                    )
-                })
+    let startup = match (process.interface, process.frozen.as_ref()) {
+        (Interface::CommonAdapter, None) | (Interface::FrozenR21, Some(_))
+            if process.startup_json.is_none() =>
+        {
+            None
         }
-        (Interface::FrozenR21, Some(_)) => process.startup_json.is_none(),
-        _ => false,
+        (Interface::ModernStream, None)
+            if matches!(assignment.arm, Arm::Candidate | Arm::ScheduleBroadcast) =>
+        {
+            Some(
+                process
+                    .startup_json
+                    .as_deref()
+                    .and_then(|raw| {
+                        captured_pinned_case(raw, &assignment.directory_sha256, &assignment.root)
+                    })
+                    .ok_or(IssueKind::StartupMismatch)?,
+            )
+        }
+        _ => return Err(IssueKind::StartupMismatch),
     };
-    if !startup_matches {
-        return Err(IssueKind::StartupMismatch);
-    }
     if attempts.len() != process.reads.len() {
         return Err(IssueKind::InquiryInventoryMismatch);
     }
     let mut stopped = false;
     let mut endpoints = Vec::with_capacity(attempts.len());
     let mut reached = Vec::new();
+    let mut registry_reads = Vec::new();
     for ((launch, metered), read) in attempts.iter().zip(&process.reads) {
         if stopped {
             return Err(IssueKind::InquiryInventoryMismatch);
@@ -286,13 +292,17 @@ fn check_process<'a>(
             return Err(IssueKind::ChildInputMismatch);
         }
         if request.channel == Channel::Registry {
-            audit.registry_observations.push(RegistryObservation {
-                assignment,
-                endpoint: request.endpoint.clone(),
-                request_sha256: request_pin,
-                outcome: normalized.outcome,
-                claim_sha256: normalized.registry_claim_sha256.clone(),
-            });
+            registry_reads.push((
+                RegistryObservation {
+                    assignment,
+                    endpoint: request.endpoint.clone(),
+                    request_sha256: request_pin,
+                    outcome: normalized.outcome,
+                    claim_sha256: normalized.registry_claim_sha256.clone(),
+                    current_claim: None,
+                },
+                normalized.registry_coverage.clone(),
+            ));
         }
         if process.frozen.is_some() {
             endpoints.push(request.endpoint.clone());
@@ -306,9 +316,10 @@ fn check_process<'a>(
         audit.checked_policy_replies += 1;
     }
 
-    if let Some(transcript) = &process.frozen {
-        transcript.verify(assignment, &reached, outcome, stopped)?;
-    }
+    let authenticated_case = match &process.frozen {
+        Some(transcript) => Some(transcript.verify(assignment, &reached, outcome, stopped)?),
+        None => startup,
+    };
     match (
         stopped,
         process.terminal_json.as_deref(),
@@ -323,7 +334,15 @@ fn check_process<'a>(
             Ok(())
         }
         _ => Err(IssueKind::TerminalMismatch),
+    }?;
+    for (mut observation, claim) in registry_reads {
+        observation.current_claim = authenticated_case
+            .as_ref()
+            .zip(claim.as_ref())
+            .map(|(case, claim)| registry_claim_is_current(case, claim));
+        audit.registry_observations.push(observation);
     }
+    Ok(())
 }
 
 pub(crate) fn audit<'a>(
