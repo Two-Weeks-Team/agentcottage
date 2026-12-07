@@ -1,8 +1,8 @@
 # Native M2 preflight v1
 
-2026-12-07 · Read-only native observations and proposed one-effect target
+2026-12-07 · Native setup, read-only target probes and proposed one-effect target
 
-The existing Orca `MacMiniHome` pairing can reach the remote host. The study provisioned an isolated private clone and a worktree named `native-validation-pilot`. Orca's authenticated route and a real remote terminal report a `Mac16,10` receiver on macOS 27.2.1. The origin reported `MacBookPro18,2` on macOS 27.2. These are paired machine and checkout observations. The receipt for terminal creation is distinct from typed action authority. [Command evidence](evidence/v2/native-preflight.log)
+The existing Orca `MacMiniHome` pairing can reach the remote host. The study created an isolated private clone, a worktree named `native-validation-pilot` and a remote preflight terminal. The commands inside the terminal inspected the target read-only. Orca's authenticated route and the terminal reported a `Mac16,10` receiver on macOS 27.2.1. The origin reported `MacBookPro18,2` on macOS 27.2. These are paired machine and checkout observations. The receipt for terminal creation is distinct from typed action authority. [Command evidence](evidence/v2/native-preflight.log)
 
 ## Proposed exact operation
 
