@@ -1,0 +1,8 @@
+# Manuscript v1.1 independent review criteria
+
+Review manuscript and PDF head `58ddc90ec981ae02ff7a96cb6bda7eb8d9159793` against evidence cutoff `aa65608db1d0cf4f9555a5027b1f3a995f4e25db`. The immutable v1.0 source and PDF come from `cc68212672b6daa7d9d12aa8f1f775d2b7b62b54`. This is a project-internal review separate from the v1.1 author.
+
+- Check the entire manuscript manifest in a selective exact Git archive. Rebuild both PDFs from that archive using the documented toolchain. Compare their bytes. Render all v1.1 pages and inspect pagination, table cells, figure, labels and caption. Extract the embedded figure and compare its decoded pixels with the pinned PNG.
+- Check the R2 and R2.1 claims against the already published sanitized scores. Check the H1 envelope, charged control and total loss against the independently replayed disclosed profile. Require the remaining four-arm comparison, equivalent roles and cost scope to stay open. Check H2 denominators and separation of source, observed effect and grants against the summary and shared-assignment review.
+- Check the M2 offline disposition, existing run-order evidence, successor acceptance before revocation and absence of a live effect claim. Recalculate the rare-cost example and ensure it neither selects an enrollment floor nor claims field efficacy. The operating grants, independent comparator, fresh empirical custody and external review remain open.
+- Preserve exact commands, exits, findings and manifest hashes in this checkout. Use sanitized historical summaries and disclosed development artifacts. Leave the author's checkout, remote branches, existing PRs, Claude draft, sealed cases and live actors untouched.
