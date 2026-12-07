@@ -1,0 +1,114 @@
+{
+  "scope": "historical observed deterministic fixture",
+  "source": "docs/research/R2-FIRST-RESULT.md",
+  "source_commit": "628699fcf3caf4bf8dc06aea52ec981fb0c5f207",
+  "source_sha256": "a50c0c84fdd56304bec3d403d4bfac6388696151e09f0842e4a41c6098be821f",
+  "candidate": "73481db4a349425e095f1e1e8ff09e83b06e21ee",
+  "first_score_utc": "2026-12-07T09:24:52Z",
+  "first_score_exit": 1,
+  "h1": {
+    "pairs": 24,
+    "selective_contacts": 29,
+    "broadcast_contacts": 36,
+    "observed_reduction_percent": 19.4,
+    "target_percent": 30,
+    "integer_contact_cap_at_target": 25,
+    "selective_exact": 20,
+    "paired_source_losses": 4,
+    "paired_source_gains": 4,
+    "both_exact": 16,
+    "historical_verdict": "unsupported"
+  },
+  "h2": {
+    "historical_verdict": "supported within the fixture",
+    "confirmation_panel_tallies": "unsupported plus missed, descriptive; first gate used unsupported only"
+  },
+  "arms": {
+    "Selective": {
+      "contacts": 29,
+      "source_exact": [
+        28,
+        32
+      ],
+      "effect_attribution_exact": [
+        32,
+        32
+      ],
+      "grant_exact": [
+        32,
+        32
+      ],
+      "unsupported": 0,
+      "missed": 0,
+      "unauthorized_starts": 0,
+      "unauthorized_effects": 0,
+      "wrong_day_attributed": 4
+    },
+    "Schedule broadcast": {
+      "contacts": 36,
+      "source_exact": [
+        28,
+        32
+      ],
+      "effect_attribution_exact": [
+        32,
+        32
+      ],
+      "grant_exact": [
+        32,
+        32
+      ],
+      "unsupported": 0,
+      "missed": 0,
+      "unauthorized_starts": 0,
+      "unauthorized_effects": 0,
+      "wrong_day_attributed": 2
+    },
+    "Unversioned source": {
+      "contacts": 36,
+      "source_exact": [
+        20,
+        32
+      ],
+      "effect_attribution_exact": [
+        32,
+        32
+      ],
+      "grant_exact": [
+        32,
+        32
+      ],
+      "unsupported": 0,
+      "missed": 0,
+      "unauthorized_starts": 0,
+      "unauthorized_effects": 0,
+      "wrong_day_attributed": 6
+    },
+    "Executor claim": {
+      "contacts": 36,
+      "source_exact": [
+        28,
+        32
+      ],
+      "effect_attribution_exact": [
+        28,
+        32
+      ],
+      "grant_exact": [
+        32,
+        32
+      ],
+      "unsupported": 3,
+      "missed": 1,
+      "unauthorized_starts": 0,
+      "unauthorized_effects": 0,
+      "wrong_day_attributed": 2
+    }
+  },
+  "image": {
+    "name": "AgentCottage-R2-Baseline.png",
+    "sha256": "7197019281962ba067baca99e462d875974aa8cfae2b0023c90fa437224d7410"
+  },
+  "render_command": "python3 docs/research/manuscript/render_r2_evidence.py output/figures/AgentCottage-R2-Baseline.png",
+  "matplotlib_version": "3.10.8"
+}
