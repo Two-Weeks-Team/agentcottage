@@ -1,0 +1,41 @@
+{
+  "scope": "assigned_synthetic_pre_episode_contacts",
+  "requests": [
+    {
+      "id": "prepare-acquire-1",
+      "kind": "acquire",
+      "endpoint": "fixture-proof-store",
+      "payer": "candidate",
+      "root": null,
+      "operation": "prepare-coverage",
+      "attempt": 1,
+      "phase": "before_episode",
+      "outcome": "timeout",
+      "authorization": "current"
+    },
+    {
+      "id": "prepare-acquire-2",
+      "kind": "acquire",
+      "endpoint": "fixture-proof-store",
+      "payer": "candidate",
+      "root": null,
+      "operation": "prepare-coverage",
+      "attempt": 2,
+      "phase": "before_episode",
+      "outcome": "delivered",
+      "authorization": "current"
+    },
+    {
+      "id": "prepare-relay-1",
+      "kind": "relay",
+      "endpoint": "fixture-proof-relay",
+      "payer": "candidate",
+      "root": null,
+      "operation": "distribute-coverage",
+      "attempt": 1,
+      "phase": "before_episode",
+      "outcome": "delivered",
+      "authorization": "current"
+    }
+  ]
+}
