@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-frozen-phase-review.Lq3JHc/clean/docs/research/development/h1-frozen-input/replay.py", line 273, in <module>
+    main()
+  File "/private/tmp/agentcottage-frozen-phase-review.Lq3JHc/clean/docs/research/development/h1-frozen-input/replay.py", line 227, in main
+    charged = invoke(binary, folder / "admitted", seal(inputs, records))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-frozen-phase-review.Lq3JHc/clean/docs/research/development/h1-frozen-input/replay.py", line 180, in invoke
+    assert result.returncode == 1 and not result.stderr, (dest.name, result.returncode, result.stderr[:300])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('admitted', 2, b'invalid H1 source observations at line 1 column 31733\n')
