@@ -29,11 +29,11 @@ def startup(case, trust, arm):
 
 def route_replies(case, relays):
     return {
-        route["id"]: {
+        route["id"]: ({
             "status": "delivered",
             "receipt": route["receipt"],
             "attachments": relays.get(route["id"], []),
-        }
+        } if route["receipt"] is not None else {"status": "unavailable"})
         for route in case["routes"]
     }
 
@@ -54,7 +54,7 @@ def transact(command, cwd, start, reply_path):
         else []
     )
     private_replies = json.loads(reply_path.read_bytes())
-    contacts, finished = [], None
+    contacts, missing_reply_routes, finished = [], [], None
     with subprocess.Popen(
         command, cwd=cwd, env={}, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
         stderr=subprocess.PIPE, text=True, close_fds=True
@@ -73,8 +73,13 @@ def transact(command, cwd, start, reply_path):
                 assert seq == len(contacts) + 1 and seq <= len(allowed) and route == allowed[seq - 1], (
                     "unauthorized or out-of-order broker dispatch"
                 )
-                body = private_replies[route]
                 contacts.append({"sequence": seq, "route": route})
+                if route in private_replies:
+                    body = private_replies[route]
+                else:
+                    # Preserve the attempted contact and expose incomplete broker input.
+                    missing_reply_routes.append(route)
+                    body = {"status": "unavailable"}
                 payload = body if isinstance(body, str) else json.dumps({
                     "sequence": seq,
                     "route": route,
@@ -90,7 +95,10 @@ def transact(command, cwd, start, reply_path):
             if process.poll() is None:
                 process.kill()
                 process.wait(timeout=5)
-    return {"contacts": contacts, "finished": finished, "exit": code, "stderr": stderr}
+    result = {"contacts": contacts, "finished": finished, "exit": code, "stderr": stderr}
+    if missing_reply_routes:
+        result["missing_reply_routes"] = missing_reply_routes
+    return result
 
 
 def child_sandbox(root, executable):
