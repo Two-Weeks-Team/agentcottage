@@ -1,0 +1,26 @@
+{
+  "scope": "project_internal_read_only",
+  "review_workspace": "research-kickoff",
+  "reviewed_head": "60100d9885f93b1493aab747e674b6a8822c9cd3",
+  "original_asset_head": "e3d39da93af74110d91f8e838f8b3e16cefc0648",
+  "generated_figure_opened_utc": "2026-12-07T21:13:18.114Z",
+  "checked_utc": "2026-12-07T21:14:08Z",
+  "manifest_before_verification_sha256": "edc8b7316714b5d438110aff469b4a7b3e4e8dd46dda06ac9fbd137b86a90f58",
+  "disposition": "passed",
+  "counts": {
+    "changed_manuscript_links": 16,
+    "checked_panels": 2,
+    "checked_rows": 7,
+    "direct_source_pins": 12,
+    "nested_checksums": 22,
+    "repeated_render_commands": 2
+  },
+  "completion": {
+    "requestId": "92d7216f-3072-4a5d-ba51-326e3184aa5d",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**최종 통과.** 후속 head `60100d9885f93b1493aab747e674b6a8822c9cd3`에서 L39의 도판 출처 링크가 열립니다. v0.7 변경 링크 **16/16**이 확인됐고, 원고·PNG·JSON은 이전 검토 head `e3d39da`와 바이트가 동일합니다. [보완된 매니페스트](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/image-manifest.evidence-boundaries.json)\n\n- PNG를 `2026-12-07T21:13:18.114Z`에 직접 열었습니다. H1/H2 표 3행과 M2 표 4행이 JSON과 원본 개발 기록에 일치했습니다. 자료 핀 **12/12**, 하위 체크섬 **22/22**도 일치했습니다.\n- 기존 렌더 명령 2회의 인자, 작업 디렉터리, 입력 및 출력 해시가 매니페스트와 일치했습니다. 기록된 렌더 종료 코드는 각각 **0**, 두 출력의 바이트 비교도 **0**입니다. [렌더 로그](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/supplement-v07/render.log)\n- `2026-12-07T21:14:08Z`에 대조를 마쳤습니다. `git rev-parse`, `git cat-file -e`, `git diff --exit-code`, Python 검증은 모두 종료 코드 **0**이었습니다. 매니페스트 SHA-256은 `edc8b7316714b5d438110aff469b4a7b3e4e8dd46dda06ac9fbd137b86a90f58`입니다.\n\n이번 확인은 프로젝트 내부의 읽기 전용 검토에 한정했습니다."
+}

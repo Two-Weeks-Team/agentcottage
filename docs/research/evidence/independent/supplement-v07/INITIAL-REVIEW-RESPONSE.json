@@ -1,0 +1,21 @@
+{
+  "scope": "project_internal_read_only",
+  "review_workspace": "research-kickoff",
+  "reviewed_head": "e3d39da93af74110d91f8e838f8b3e16cefc0648",
+  "reviewed_at_utc": "2026-12-07T21:12:01Z",
+  "request_id": "7b584ef4-f1cb-464a-a676-ca71ee2f6333",
+  "completion": {
+    "requestId": "7b584ef4-f1cb-464a-a676-ca71ee2f6333",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "disposition": "figure_and_claims_passed_document_link_held",
+  "missing_link": {
+    "path": "docs/research/evidence/independent/image-manifest.evidence-boundaries.json",
+    "git_exit": 128,
+    "unchanged_assets_followup_head": "60100d9885f93b1493aab747e674b6a8822c9cd3"
+  },
+  "response": "**그림의 수치와 근거 범위는 통과했습니다. 보충판 v0.7은 도판 출처 링크 1건이 누락돼 문서 검토를 보류합니다.** 정확한 검토 head는 `e3d39da93af74110d91f8e838f8b3e16cefc0648`입니다. PNG는 `2026-12-07T21:09:58.650Z`에 직접 열었고, 기록 대조는 `2026-12-07T21:12:01Z`에 마쳤습니다.\n\n- **발견 사항.** 보충판 L39의 `Panel provenance`가 가리키는 `image-manifest.evidence-boundaries.json`은 지정 커밋에 없습니다. v0.6 이후 추가된 링크 **15/16**이 해소됐고, 누락 경로의 `git cat-file -e`는 **128**을 반환했습니다. [보충판 L39](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/manuscript/INDEPENDENT-EVIDENCE-UPDATE.md:39)\n- **H1/H2 표.** 입력이 일치할 때와 잘못된 프로필을 대입했을 때 모두 확인·매칭 시도 **94/94**, H2 **48건 중 1건 미해결**이었습니다. H1 비교는 각각 **3개와 0개**였습니다. 준비 과금 누락은 **91/90**으로 두 판정이 모두 보류됐습니다. 별도 H1 민감도 분석의 합성 프로필 **144개** 중 도달 경로는 **15/48** 통과했고, 첫 경로 첨부 2개를 잃은 18개 프로필은 모두 **19/26**으로 30% 기준에 미달했습니다. 민감도 분석에서 주 비교에 산입된 프로필은 **0개**입니다. [도달 경로 대조](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-reached-delivery-composition/README.md:7) · [민감도 결과](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h1-delivery-sensitivity-matrix/README.md:13)\n- **M2 표.** 수락 기록 전 복구, 기록 후 복구, 철회·입력 삭제 후 복구, 철회 후 신규 발급의 종료 코드는 **2 / 0 / 0 / 2**였습니다. 두 성공 행은 같은 원본 서명 쌍을 복구했습니다. 증빙은 로컬 임시 저널에 한정되며, 실제 두 Mac의 효과와 영수증 전달은 확인 대기 상태입니다. [M2 복구 결과](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/m2-successor-recovery/README.md:14)\n- **H3 문단.** 합성 모형에서 12·60블록 검정력 상한 **5.49%·8.00%**와 6개 트리플에서 급등을 놓칠 확률 **95.40%**를 독립 계산으로 확인했습니다. 문단은 실제 표본이나 운영 권한이 확보됐다고 주장하지 않습니다. [H3 합성 근거](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h3-rare-tail-witness/README.md:19)\n\n| 대상 | SHA-256 |\n|---|---|\n| PNG | `2368694b300f1c4d954d16b0000a3c3f5ef720aa8809b007a2ce72284d0c2a8a` |\n| 보충판 v0.7 | `71672c63eb39542f3e86ef74d7cdc80d6ca209aabe67476206c880231175d16f` |\n\n`git rev-parse`, `git show`, `git diff` 및 Python의 해시·메모리 내 아카이브·수치 대조는 종료 코드 **0**이었습니다. 이번 검토는 프로젝트 내부의 읽기 전용 대조에 한정했습니다."
+}
