@@ -27,7 +27,27 @@ pub(crate) struct BatchRow {
     pub case_id: String,
     pub root: String,
     pub directory_sha256: String,
+    #[serde(skip)]
+    pub directory_scope_sha256: String,
     pub prepared: Prepared,
+}
+
+pub(crate) fn batch_output(
+    batch_pin: &str,
+    trust_pin: &str,
+    rows: &[BatchRow],
+) -> serde_json::Value {
+    serde_json::json!({
+        "schema": "agentcottage.h1.witness-batch-preparation.v1",
+        "batch_sha256": batch_pin,
+        "trust_sha256": trust_pin,
+        "rows": rows,
+    })
+}
+
+pub(crate) fn directory_scope_sha256(directory: &Case) -> Result<String, String> {
+    let canonical = serde_json::to_vec(directory).map_err(|_| "cannot encode witness directory")?;
+    Ok(digest_hex(&canonical))
 }
 
 pub(crate) fn prepare_batch(trust: &Trust, batch: Batch) -> Result<Vec<BatchRow>, String> {
@@ -50,10 +70,12 @@ pub(crate) fn prepare_batch(trust: &Trust, batch: Batch) -> Result<Vec<BatchRow>
         .zip(directories)
         .map(|(row, directory)| {
             let prepared = prepare(trust, &directory, row.capture_json.as_bytes())?;
+            let directory_scope_sha256 = directory_scope_sha256(&directory)?;
             Ok(BatchRow {
                 case_id: directory.id,
                 root: directory.root,
                 directory_sha256: digest_hex(row.directory_json.as_bytes()),
+                directory_scope_sha256,
                 prepared,
             })
         })

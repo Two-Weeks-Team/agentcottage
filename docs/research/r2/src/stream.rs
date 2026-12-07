@@ -218,6 +218,23 @@ pub(crate) fn captured_pinned_case(raw: &str, directory_pin: &str, case: &str) -
     .then_some(initialized_case)
 }
 
+pub(crate) fn captured_preloaded_scope(
+    raw: &str,
+    directory_pin: &str,
+    trust_pin: &str,
+    preload_pin: &str,
+) -> Result<(Case, Vec<Attachment>), String> {
+    let mut input = std::io::Cursor::new(raw.as_bytes());
+    let start = read_frame::<PreloadedStart>(&mut input, "preloaded start")?;
+    if input.position() != raw.len() as u64
+        || crate::signed::digest_hex(start.trust_json.as_bytes()) != trust_pin
+    {
+        return Err("observed startup or witness trust pin disagrees".into());
+    }
+    let (directory, attachments) = preloaded_scope(&start, directory_pin, preload_pin)?;
+    Ok((validate_directory(directory)?, attachments))
+}
+
 pub(crate) fn replay_pinned_candidate(
     input: &[u8],
     terminal: &str,
@@ -276,6 +293,23 @@ pub(crate) fn serve_preloaded(
 ) -> Result<(), String> {
     let arm = Arm::from_launcher(arm)?;
     let start: PreloadedStart = read_frame(input, "preloaded start")?;
+    let (directory, preloaded) = preloaded_scope(&start, directory_pin, preload_pin)?;
+    serve_session(
+        input,
+        output,
+        arm,
+        directory,
+        &start.trust_json,
+        trust_pin,
+        Some(preloaded),
+    )
+}
+
+fn preloaded_scope(
+    start: &PreloadedStart,
+    directory_pin: &str,
+    preload_pin: &str,
+) -> Result<(Directory, Vec<Attachment>), String> {
     if start.schema != PRELOADED_SCHEMA {
         return Err("invalid preloaded start schema".into());
     }
@@ -286,15 +320,7 @@ pub(crate) fn serve_preloaded(
     }
     let preloaded = serde_json::from_slice(preloaded_bytes)
         .map_err(|_| "invalid preloaded proof attachments")?;
-    serve_session(
-        input,
-        output,
-        arm,
-        directory,
-        &start.trust_json,
-        trust_pin,
-        Some(preloaded),
-    )
+    Ok((directory, preloaded))
 }
 
 fn validate_directory(directory: Directory) -> Result<Case, String> {
