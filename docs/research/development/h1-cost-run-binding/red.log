@@ -1,0 +1,13 @@
+Baseline c958bf3a64e6be1fd8b705a604877a634d52ead2
+$ python3 -B docs/research/development/h1-cost-run-binding/replay.py "$baseline_binary" "$scratch/run-binding-red" --old-format
+Traceback (most recent call last):
+  File "./docs/research/development/h1-cost-run-binding/replay.py", line 15, in <module>
+    fixture.main(meter_version=1 if old_format else 2, check_run_binding=True)
+  File "./docs/research/development/h1-authenticated-costs/probe.py", line 240, in main
+    refusals["relocated-preparation"] = invoke("relocated-preparation", moved_runs, moved_evidence,
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./docs/research/development/h1-authenticated-costs/probe.py", line 170, in invoke
+    assert result.returncode == expected, (name, result.returncode, result.stderr[:250])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('relocated-preparation', 1, b'')
+exit=1

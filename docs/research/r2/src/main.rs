@@ -191,7 +191,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             let roster = read_pinned_private(roster, roster_pin, "H1 physical cost roster")?;
             let capture = read_pinned_private(evidence, evidence_pin, "H1 physical cost capture")?;
             let binding = linked_capture::attestation::Binding {
-                domain: "agentcottage.h1.physical-cost-signature.v1",
+                domain: "agentcottage.h1.physical-cost-signature.v2",
                 plan_sha256: plan_pin,
                 roster_sha256: roster_pin,
                 broker_cell_sha256: runs_pin,
@@ -200,7 +200,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             let report = crossed::score(&plan, plan_pin, &oracle, &runs)?;
             let passed = report.primary_disposition == crossed::Disposition::Passed;
             emit(&serde_json::json!({
-                "schema": "agentcottage.h1.authenticated-crossed-development-score.v1",
+                "schema": "agentcottage.h1.authenticated-crossed-development-score.v2",
                 "scope": "synthetic_signed_physical_cost_capture",
                 "plan_sha256": plan_pin,
                 "oracle_sha256": oracle_pin,

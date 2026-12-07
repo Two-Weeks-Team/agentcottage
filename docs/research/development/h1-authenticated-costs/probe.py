@@ -47,11 +47,11 @@ def directory():
     return plan, oracle
 
 
-def captured(plan, oracle, profiles, *, gaps=False):
+def captured(plan, oracle, profiles, *, gaps=False, meter_version=1):
     roots = plan["ordinary"] + plan["closure"] + plan["stale_or_conflict"]
     labels = {row["root"]: row["source"] for row in oracle["rows"]}
     runs = {"schema": "agentcottage.h1.crossed-development-runs.v1", "plan_sha256": pin(plan), "cells": []}
-    evidence = {"schema": "agentcottage.h1.physical-cost-capture-development.v1",
+    evidence = {"schema": f"agentcottage.h1.physical-cost-capture-development.v{meter_version}",
                 "assignments": [], "launches": [], "meter": [], "allocation_pins": []}
     for registry, erasure, mask in profiles:
         key = {"registry": registry, "erased_witness": erasure, "mask": mask}
@@ -85,6 +85,8 @@ def captured(plan, oracle, profiles, *, gaps=False):
                                              "operation": operation, "retry_of": retry, "request_json": request})
                 evidence["meter"].append({"event": event, "channel": channel, "units": 1, "nonce": nonce,
                                            "request_sha256": digest(request.encode())})
+                if meter_version == 2:
+                    evidence["meter"][-1]["run"] = run
                 cell["meter"]["requests"].append(dict(event))
                 cell["allocation"]["rows"].append({"request_id": attempt, "beneficiaries": [arm]})
                 if kind == "schedule":
@@ -108,7 +110,30 @@ def captured(plan, oracle, profiles, *, gaps=False):
     return runs, evidence
 
 
-def main():
+def move_same_root_preparations(runs, evidence):
+    moved_runs, moved_evidence = copy.deepcopy((runs, evidence))
+    first, second = moved_runs["cells"]
+    preparations = [row for row in first["meter"]["requests"] if row["phase"] == "before_episode"]
+    ids = {row["id"] for row in preparations}
+    previous_run = next(launch["run"] for launch in moved_evidence["launches"] if launch["id"] in ids)
+    assignment = next(row for row in moved_evidence["assignments"] if row["run"] == previous_run)
+    destination = next(row["run"] for row in moved_evidence["assignments"]
+                       if row["key"] == second["key"] and row["arm"] == assignment["arm"]
+                       and row["root"] == assignment["root"])
+    for launch in moved_evidence["launches"]:
+        if launch["id"] in ids:
+            launch["run"] = destination
+    first["meter"]["requests"] = [row for row in first["meter"]["requests"] if row["id"] not in ids]
+    second["meter"]["requests"] = preparations + second["meter"]["requests"]
+    allocations = [row for row in first["allocation"]["rows"] if row["request_id"] in ids]
+    first["allocation"]["rows"] = [row for row in first["allocation"]["rows"] if row["request_id"] not in ids]
+    second["allocation"]["rows"] = allocations + second["allocation"]["rows"]
+    for commitment, cell in zip(moved_evidence["allocation_pins"], moved_runs["cells"]):
+        commitment["sha256"] = pin(cell["allocation"])
+    return moved_runs, moved_evidence
+
+
+def main(meter_version=1, check_run_binding=False):
     binary, out = (Path(arg).resolve() for arg in sys.argv[1:])
     out.mkdir(parents=True)
     plan, oracle = directory()
@@ -120,7 +145,7 @@ def main():
     def invoke(name, runs, evidence, expected, *, reason=None, key_substitution=False, retain=True):
         directory = out / name
         directory.mkdir()
-        binding = {"domain": "agentcottage.h1.physical-cost-signature.v1", "plan_sha256": pin(plan),
+        binding = {"domain": f"agentcottage.h1.physical-cost-signature.v{meter_version}", "plan_sha256": pin(plan),
                    "roster_sha256": pin(roster), "broker_cell_sha256": pin(runs)}
         meter_and_allocations = {"meter": evidence["meter"], "allocation_pins": evidence["allocation_pins"]}
         signatures = {}
@@ -150,15 +175,19 @@ def main():
             assert not result.stdout and reason in result.stderr.decode(), (name, result.stderr)
             return {"exit": expected, "error": result.stderr.decode().strip()}
         assert not result.stderr
-        return json.loads(result.stdout)
+        output = json.loads(result.stdout)
+        assert output["schema"] == f"agentcottage.h1.authenticated-crossed-development-score.v{meter_version}"
+        return output
 
-    full_runs, full_evidence = captured(plan, oracle, itertools.product(REGISTRIES, (1, 2, 3), range(16)))
+    full_runs, full_evidence = captured(plan, oracle, itertools.product(REGISTRIES, (1, 2, 3), range(16)),
+                                        meter_version=meter_version)
     full = invoke("full-grid", full_runs, full_evidence, 0, retain=False)
     assert full["report"]["primary_passed"] == 99
     assert len(full["report"]["cells"]) == 144
     assert full["physical_attempts"] == len(full_evidence["meter"])
 
-    runs, evidence = captured(plan, oracle, [("complete", 1, 0), ("complete", 1, 1)], gaps=True)
+    runs, evidence = captured(plan, oracle, [("complete", 1, 0), ("complete", 1, 1)], gaps=True,
+                              meter_version=meter_version)
     partial = invoke("partial-and-gap", runs, evidence, 1)
     passed, gap = partial["report"]["cells"][:2]
     assert passed["disposition"] == "passed" and passed["arms"]["candidate"]["charged"] == 18
@@ -206,6 +235,14 @@ def main():
         ("changed-allocation", changed_allocation, evidence, "allocation commitment"),
     )}
     refusals["foreign-key"] = invoke("foreign-key", runs, evidence, 2, reason="meter signature failed", key_substitution=True)
+    if check_run_binding:
+        moved_runs, moved_evidence = move_same_root_preparations(runs, evidence)
+        refusals["relocated-preparation"] = invoke("relocated-preparation", moved_runs, moved_evidence,
+                                                    2, reason="independent meter run disagrees")
+        changed_run = copy.deepcopy(evidence)
+        changed_run["meter"][0]["run"] = evidence["assignments"][-1]["run"]
+        refusals["edited-meter-run"] = invoke("edited-meter-run", runs, changed_run, 2,
+                                              reason="independent meter run disagrees")
     summary = {"full_profiles": 144, "full_primary_passed": 99, "full_attempts": full["physical_attempts"],
                "partial_attempts": partial["physical_attempts"], "partial_primary_inconclusive": 98,
                "charged_preparation_retry": 2, "refusals": refusals}

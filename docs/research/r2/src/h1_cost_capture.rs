@@ -48,6 +48,7 @@ struct Launch {
 #[serde(deny_unknown_fields)]
 struct MeterContact {
     event: MeterEvent,
+    run: String,
     channel: Channel,
     units: u8,
     nonce: String,
@@ -93,7 +94,7 @@ fn authenticate(
     capture: &Capture,
 ) -> Result<(), String> {
     if roster.schema != "agentcottage.h1.physical-cost-roster-development.v1"
-        || capture.schema != "agentcottage.h1.physical-cost-capture-development.v1"
+        || capture.schema != "agentcottage.h1.physical-cost-capture-development.v2"
         || roster.plan_sha256 != binding.plan_sha256
         || roster.oracle_sha256 != oracle_pin
         || decode_hex::<32>(&roster.attempt_nonce).is_none()
@@ -185,6 +186,9 @@ fn joined_attempts<'a>(
         let contact = meter
             .remove(launch.id.as_str())
             .ok_or("each launch requires one independently metered charge")?;
+        if contact.run != assignment.run {
+            return Err("independent meter run disagrees with custody assignment".into());
+        }
         let event = &contact.event;
         if contact.units != 1 {
             return Err("each physical request must have exactly one charge".into());
