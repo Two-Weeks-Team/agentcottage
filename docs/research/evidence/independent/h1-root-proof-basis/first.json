@@ -1,0 +1,78 @@
+{
+  "mask-3-refresh": {
+    "assigned_preparation": {
+      "candidate": 2
+    },
+    "charged": {
+      "candidate": 18,
+      "schedule_broadcast": 26
+    },
+    "gate": true,
+    "physical": 44,
+    "preparation_kinds": {
+      "acquire/timeout": 1,
+      "refresh/delivered": 1
+    },
+    "proof_roots": 4,
+    "schedule": {
+      "candidate": 16,
+      "schedule_broadcast": 26
+    }
+  },
+  "mask-6-acquire": {
+    "assigned_preparation": {
+      "candidate": 1
+    },
+    "charged": {
+      "candidate": 18,
+      "schedule_broadcast": 26
+    },
+    "gate": true,
+    "physical": 44,
+    "preparation_kinds": {
+      "acquire/timeout": 1
+    },
+    "proof_roots": 4,
+    "schedule": {
+      "candidate": 17,
+      "schedule_broadcast": 26
+    }
+  },
+  "mask-6-refresh": {
+    "assigned_preparation": {
+      "candidate": 2
+    },
+    "charged": {
+      "candidate": 19,
+      "schedule_broadcast": 26
+    },
+    "gate": false,
+    "physical": 45,
+    "preparation_kinds": {
+      "acquire/timeout": 1,
+      "refresh/delivered": 1
+    },
+    "proof_roots": 4,
+    "schedule": {
+      "candidate": 17,
+      "schedule_broadcast": 26
+    }
+  },
+  "scope_limits": {
+    "denied_refresh_without_inventory": {
+      "cli_exit": 2,
+      "stderr": "root proof basis has no authorized delivery or existing inventory",
+      "stdout_bytes": 0
+    },
+    "suppressed-reliance": {
+      "capture_admission": "rejected",
+      "cli_exit": 0,
+      "reason": "capture proof reliance mismatch"
+    },
+    "unresolved-reference": {
+      "capture_admission": "rejected",
+      "cli_exit": 0,
+      "reason": "unresolved proof use reference"
+    }
+  }
+}

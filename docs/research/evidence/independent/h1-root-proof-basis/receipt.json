@@ -1,0 +1,47 @@
+{
+  "scope": "project-internal review of retained public development captures and assigned costs",
+  "head": "6426f0f4aab3221ae06f5ac5fad135effca097d5",
+  "implementation": "dacd8d8cd4a802f2ab9bbc7cbe85f7cd699d3c83",
+  "registration": ["f2bff0f405abbb0149741d2434db1fe0bba87408", "cf2d1db6206c6ed6ad3236c5e62f06af41227daa"],
+  "source_manifest": {
+    "path": "docs/research/development/h1-root-proof-basis/SHA256SUMS",
+    "sha256": "49314911a6bc7cb91c1ce250d1c480ae186125bc87a3ae0429ed93b43e645acf",
+    "entries_verified": 13,
+    "exit": 0
+  },
+  "source_archive_sha256": "cc35642d4ca1492f48de59b16265a754533618a091c5540810e66c1547d5e894",
+  "upstream_public_capture_archive_sha256": "756a8c55c01127cbe9dfb220f5d02013e62df5980a0fc974d99dfb10e3f6fcff",
+  "source_summary_sha256": "60ffa53fe9740b0eec3af1b74fe45162c81229d059d939e6e9dacccfd741b518",
+  "independent_summary_sha256": "8c0e30c63f0fa1e62d360e3213860fbeaa22ebf62bf05ebc19b72ee1363483f9",
+  "verification": {
+    "locked_offline_tests": {"R2": 58, "M2_rehearsal": 19, "H3_feasibility": 27, "total_passed": 104, "exit": 0},
+    "format_exit_each_crate": 0,
+    "strict_clippy_exit_each_crate": 0,
+    "locked_offline_build_exit": 0,
+    "source_replay_exits": [0, 0],
+    "identical_files_against_original_each_replay": 67,
+    "legacy_audit_successes_each_replay": 3,
+    "root_audit_successes_each_replay": 3,
+    "root_audit_refusals_each_replay": 6,
+    "root_audit_refusal_exit": 2,
+    "root_audit_refusal_stdout_bytes": 0,
+    "independent_replay_exits": [0, 0],
+    "independent_probe_tree_compare_exit": 0,
+    "independent_summary_byte_compare_exit": 0
+  },
+  "logs": {
+    "directory": "/private/tmp/agentcottage-h1-root-basis-review.VnR7P7",
+    "sha256": {
+      "manifest.log": "2333b3975f2fed4b92b735157804a23afd5d6fcbd19b247ea922c350b0b5e582",
+      "r2-test.log": "5432b8f8cea8bedb0ad72b945bdaa8f8365547aea275821763550b120568ddff",
+      "m2-rehearsal-test.log": "6f4b6bb8e67a76b9d91c4eb764bb53758c40e164dbd87775097d8af2144f99e7",
+      "h3-feasibility-test.log": "34da78a44bde22ee638fab55c10b330cc083699e1752888e14bbaa83d6385fcf",
+      "build.log": "ea4cc0d5e52d7c94cbb21925ea7e086e16d5a119b243281627f1fb9c51b76039"
+    }
+  },
+  "admission": {
+    "status": "prospective draft only",
+    "requirement": "Independently reconcile exact observed reliance, proof bytes, current authorization, equal access, inventory and per-arm root cost to immutable capture before scoring",
+    "open": ["authenticated transport and witness evidence", "independently owned fourth arm", "untouched custody", "authorized native M2", "consented measured H3", "external review"]
+  }
+}

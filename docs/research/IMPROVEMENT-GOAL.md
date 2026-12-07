@@ -36,6 +36,8 @@ The [M2 origin CLI development review](evidence/independent/m2-cli-revocation/RE
 
 The [H1 preloaded-proof development review](evidence/independent/h1-preloaded-proof/README.md) verified `cfca075` on the fixed 12-root fixture. With exactly two missing first attachments and one assigned preparation contact, the valid preload uses 17 or 18 contacts in all 18 cells. Missing and cross-root preloads use 19. Across all 432 cost profiles the review retains 216 failures, and the earlier no-proof case still uses 26 contacts. Preloaded proof needs independently verified current common inventory, per-root provenance and complete attributable costs before inclusion in a sealed comparison. The crossed direct-registry conditions and four-arm freeze still apply.
 
+The [H1 root-basis review](evidence/independent/h1-root-proof-basis/README.md) verified `6426f0f` and the additional synthetic refresh charge. The review reproduced the 18/26, 19/26 and 18/26 cases and found two ledger submissions whose new hashes were valid but whose claims failed capture reconciliation. [Stage 1 draft 0.9](INDEPENDENT-COMPARISON-DRAFT.md#outcomes-and-rules-proposed-for-freeze) requires independent proof-use reconciliation before accepting the charged totals for a fresh study.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |
