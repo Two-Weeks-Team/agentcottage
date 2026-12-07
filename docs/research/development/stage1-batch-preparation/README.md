@@ -31,7 +31,7 @@ source losses relative to schedule broadcast.
 
 The preparation request ID incorporates the exact batch digest. Every
 actual request is charged to the candidate. The selected root anchors
-the physical ledger entry; the preparation transcript lists all four
+the physical ledger entry. The preparation transcript lists all four
 beneficiary case statements. A second invocation records a distinct
 refresh request and returns the same statement bytes. Re-signing the
 ledger with the refresh removed leaves all 95 attempts visible in the
