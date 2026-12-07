@@ -261,6 +261,15 @@ fn write_wire_input(root: &Path, name: &str, role: &str, payload: &Value) {
 
 #[test]
 fn origin_cli_persists_one_start_and_emits_a_verifiable_refusal_on_stderr() {
+    check_origin_cli(false);
+}
+
+#[test]
+fn origin_cli_enforces_expiring_executor_request_on_enrolled_anchor() {
+    check_origin_cli(true);
+}
+
+fn check_origin_cli(start_request_required: bool) {
     let directory = tempfile::tempdir().unwrap();
     let root = directory.path().canonicalize().unwrap();
     let now = fixture_time();
@@ -268,6 +277,10 @@ fn origin_cli_persists_one_start_and_emits_a_verifiable_refusal_on_stderr() {
     let database = root.join("origin.sqlite");
     let receiver = root.join("receiver.sqlite");
     manifest["journals"] = json!({"origin": database, "receiver": receiver});
+    if start_request_required {
+        manifest["start_request_required"] = json!(true);
+        manifest["valid_from"] = json!(now - 10);
+    }
     sign(&root, &manifest);
     let verified = anchor::verify(
         &root.join("anchor.json"),
@@ -307,7 +320,8 @@ fn origin_cli_persists_one_start_and_emits_a_verifiable_refusal_on_stderr() {
     let mut payload = json!({
         "kind": "prepared", "manifest_digest": verified.manifest_digest(),
         "signer_pin": verified.signers_digest(), "run_digest": run, "nonce": nonce,
-        "grant_epoch": intent.epoch, "issued_at": now, "expires_at": verified.expires_at(),
+        "grant_epoch": intent.epoch, "issued_at": if start_request_required { now - 10 } else { now },
+        "expires_at": verified.expires_at(),
         "evidence": null,
     });
     let prepared_digest = digest(serde_json::to_string(&payload).unwrap().as_bytes());
@@ -320,15 +334,53 @@ fn origin_cli_persists_one_start_and_emits_a_verifiable_refusal_on_stderr() {
     let prepared = root.join("prepared.json");
     let baseline = root.join("baseline.json");
     let owner = root.join("owner");
-    let request = [&*database, &*prepared, &*owner];
     wire_stdout(&root, &pin, "reserve", &[&database, &prepared, &baseline]);
-    let original_start = wire_stdout(&root, &pin, "issue", &request);
+    let request_path = root.join("request.json");
+    let executor = root.join("executor");
+    let (operation, request) = if start_request_required {
+        assert_wire_denied(
+            &root,
+            &pin,
+            "issue",
+            &database,
+            &[&prepared, &owner],
+            "request denied:",
+        );
+        let request = wire_stdout(&root, &pin, "sign-start-request", &[&prepared, &executor]);
+        fs::write(&request_path, &request).unwrap();
+        let request: Value = serde_json::from_slice(&request).unwrap();
+        let mut expired: Value =
+            serde_json::from_str(request["payload"].as_str().unwrap()).unwrap();
+        expired["issued_at"] = json!(now - 9);
+        expired["expires_at"] = json!(now - 8);
+        write_wire_input(&root, "expired.json", "executor", &expired);
+        assert_wire_denied(
+            &root,
+            &pin,
+            "issue-request",
+            &database,
+            &[&prepared, &root.join("expired.json"), &owner],
+            "signed start request expired",
+        );
+        let state = wire_stdout(&root, &pin, "state", &[&database, &prepared]);
+        assert_eq!(
+            serde_json::from_slice::<Value>(&state).unwrap(),
+            json!({"kind": "reserved"})
+        );
+        (
+            "issue-request",
+            vec![database.as_path(), &prepared, &request_path, &owner],
+        )
+    } else {
+        ("issue", vec![database.as_path(), &prepared, &owner])
+    };
+    let original_start = wire_stdout(&root, &pin, operation, &request);
     assert_wire_denied(
         &root,
         &pin,
-        "issue",
+        operation,
         &database,
-        &[&prepared, &owner],
+        &request[1..],
         "request denied:",
     );
 
@@ -338,7 +390,11 @@ fn origin_cli_persists_one_start_and_emits_a_verifiable_refusal_on_stderr() {
         serde_json::from_slice::<Value>(&revoke).unwrap(),
         json!({"kind": "revoked", "epoch": revoked_epoch})
     );
-    let denial = run_wire(&root, &pin, "issue", &request);
+    if start_request_required {
+        let new_request = wire_stdout(&root, &pin, "sign-start-request", &[&prepared, &executor]);
+        fs::write(&request_path, new_request).unwrap();
+    }
+    let denial = run_wire(&root, &pin, operation, &request);
     assert_eq!(denial.status.code(), Some(2), "{denial:?}");
     assert!(denial.stdout.is_empty(), "{denial:?}");
     assert_eq!(

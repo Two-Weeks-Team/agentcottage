@@ -27,6 +27,7 @@ Exit 0 emits a JSON record with the manifest and signer SHA-256 digests, roles, 
 | `baseline_head`, `relative_path`, `before_sha256`, `after_sha256`, `operation` | The fixed values in the [one-effect preflight](M2-PREFLIGHT.md), with `append_m2_v1_comment` for the operation |
 | `grant_epoch`, `valid_from`, `expires_at` | Positive integer epoch and Unix timestamps in seconds. The lease is active at verification and spans at most 3,600 seconds. |
 | `journals` | For the live wire CLI, the canonical `origin` and `receiver` file paths on their respective enrolled machines. Record both under the [journal enrollment procedure](M2-ENROLLED-JOURNALS.md) before signing. |
+| `start_request_required` | Set to `true` for the isolated pilot route. The wire authority then requires a fresh executor-signed request for the exact preparation. Earlier manifests without this field retain the historical wire behavior. |
 | `origin_conversation`, `handoff_excerpt_sha256` | The authenticated originating conversation ID and lowercase SHA-256 of the exact approved excerpt |
 | `actors` | Four distinct authenticated actor IDs in the `owner`, `executor`, `observer` and `successor` properties |
 

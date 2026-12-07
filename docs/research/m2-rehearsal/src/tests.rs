@@ -164,6 +164,7 @@ fn signed_fixture(f: &Fixture, lifetime: u64, manifest: &[u8]) -> VerifiedAnchor
         handoff_digest: digest(HANDOFF_FIXTURE),
         valid_from: now - 1,
         expires_at: now + lifetime,
+        start_request_required: false,
         journals: None,
     }
 }
@@ -226,6 +227,80 @@ fn wire_start_round_trips_with_one_effect_and_rejects_tampering_and_other_journa
     );
     assert_eq!(
         wire::apply(&mut f.receiver(), &anchor, &decoded).unwrap(),
+        Application::Replay
+    );
+    assert_eq!(
+        fs::read(&f.intent.target).unwrap(),
+        [BASELINE, APPENDIX].concat()
+    );
+}
+
+#[test]
+fn expired_signed_start_request_leaves_reservation_available() {
+    let f = Fixture::new();
+    let mut anchor = wire_fixture(&f, 60);
+    anchor.start_request_required = true;
+    anchor.valid_from -= 10;
+    let owner = f.directory.path().join("owner");
+    let executor = f.directory.path().join("executor");
+    let observer = f.directory.path().join("observer");
+    let prepared = wire::prepare(&mut f.receiver(), &anchor, &executor).unwrap();
+    let mut prepared_payload: serde_json::Value = serde_json::from_str(&prepared.payload).unwrap();
+    prepared_payload["issued_at"] = anchor.valid_from.into();
+    let prepared = wire::sign(&prepared_payload.to_string(), &executor).unwrap();
+    let baseline = wire::observe_before(&anchor, &prepared, &observer).unwrap();
+    let mut origin = f.origin();
+    wire::reserve(&mut origin, &anchor, &prepared, &baseline).unwrap();
+
+    let fresh = wire::sign_start_request(&anchor, &prepared, &executor).unwrap();
+    let mut stale_payload: serde_json::Value = serde_json::from_str(&fresh.payload).unwrap();
+    stale_payload["issued_at"] = (anchor.valid_from + 1).into();
+    stale_payload["expires_at"] = (anchor.valid_from + 2).into();
+    let stale = wire::sign(&stale_payload.to_string(), &executor).unwrap();
+    let wrong_signer = wire::sign(&fresh.payload, &observer).unwrap();
+    let mut foreign_payload: serde_json::Value = serde_json::from_str(&fresh.payload).unwrap();
+    foreign_payload["prepared_digest"] = serde_json::json!(vec![77; 32]);
+    let foreign = wire::sign(&foreign_payload.to_string(), &executor).unwrap();
+
+    assert!(wire::issue(Some(&mut origin), &anchor, &prepared, &owner).is_err());
+    assert!(
+        wire::issue_request(Some(&mut origin), &anchor, &prepared, &wrong_signer, &owner).is_err()
+    );
+    assert!(wire::issue_request(Some(&mut origin), &anchor, &prepared, &foreign, &owner).is_err());
+    let expired =
+        wire::issue_request(Some(&mut origin), &anchor, &prepared, &stale, &owner).unwrap_err();
+    assert!(matches!(
+        expired.downcast_ref::<PilotError>(),
+        Some(PilotError::ExpiredStartRequest)
+    ));
+    assert_eq!(
+        wire::state(&origin, &anchor, &prepared).unwrap(),
+        AuthorityState::Reserved
+    );
+    assert!(wire::recover_start(&origin, &anchor, &prepared).is_err());
+    assert_eq!(fs::read(&f.intent.target).unwrap(), BASELINE);
+
+    let issued =
+        wire::issue_request(Some(&mut origin), &anchor, &prepared, &fresh, &owner).unwrap();
+    let start: wire::Envelope = serde_json::from_slice(&issued).unwrap();
+    let payload: serde_json::Value = serde_json::from_str(&start.payload).unwrap();
+    let requested: serde_json::Value = serde_json::from_str(&fresh.payload).unwrap();
+    assert_eq!(
+        payload["request_digest"],
+        serde_json::json!(digest(fresh.payload.as_bytes()))
+    );
+    assert_eq!(payload["expires_at"], requested["expires_at"]);
+    assert!(wire::issue_request(Some(&mut origin), &anchor, &prepared, &fresh, &owner).is_err());
+    assert_eq!(
+        wire::recover_start(&origin, &anchor, &prepared).unwrap(),
+        issued
+    );
+    assert_eq!(
+        wire::apply(&mut f.receiver(), &anchor, &start).unwrap(),
+        Application::Applied
+    );
+    assert_eq!(
+        wire::apply(&mut f.receiver(), &anchor, &start).unwrap(),
         Application::Replay
     );
     assert_eq!(

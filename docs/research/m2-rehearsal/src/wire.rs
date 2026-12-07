@@ -103,7 +103,25 @@ struct Receipt {
     grant_epoch: u32,
     issued_at: u64,
     expires_at: u64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    request_digest: Option<[u8; 32]>,
     evidence: Option<Evidence>,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum RequestKind {
+    StartRequest,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct StartRequest {
+    kind: RequestKind,
+    prepared_digest: [u8; 32],
+    request_id: [u8; 32],
+    issued_at: u64,
+    expires_at: u64,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -181,6 +199,8 @@ fn open_receipt(anchor: &VerifiedAnchor, envelope: &Envelope, kind: Kind) -> Res
         || receipt.issued_at < anchor.valid_from
         || receipt.issued_at > now()?
         || receipt.expires_at > anchor.expires_at
+        || receipt.request_digest.is_some()
+            != (kind == Kind::Start && anchor.start_request_required)
     {
         return Err(PilotError::Denied.into());
     }
@@ -227,6 +247,7 @@ fn new_receipt(
         grant_epoch: anchor.intent.epoch,
         issued_at,
         expires_at,
+        request_digest: None,
         evidence: None,
     }
 }
@@ -364,20 +385,107 @@ pub fn reserve(
     Ok(())
 }
 
+pub fn sign_start_request(
+    anchor: &VerifiedAnchor,
+    prepared: &Envelope,
+    executor_key: &Path,
+) -> Result<Envelope> {
+    if !anchor.start_request_required {
+        return Err(PilotError::Denied.into());
+    }
+    let preparation = open_receipt(anchor, prepared, Kind::Prepared)?;
+    let issued_at = now()?;
+    let expires_at = anchor
+        .expires_at
+        .min(issued_at.saturating_add(START_SECONDS));
+    let mut request_id = [0; 32];
+    getrandom::fill(&mut request_id).map_err(|error| std::io::Error::other(error.to_string()))?;
+    let request = sign(
+        &serde_json::to_string(&StartRequest {
+            kind: RequestKind::StartRequest,
+            prepared_digest: source_digest(prepared),
+            request_id,
+            issued_at,
+            expires_at,
+        })?,
+        executor_key,
+    )?;
+    open_start_request(anchor, prepared, &preparation, &request)?;
+    Ok(request)
+}
+
+fn open_start_request(
+    anchor: &VerifiedAnchor,
+    prepared: &Envelope,
+    preparation: &Receipt,
+    envelope: &Envelope,
+) -> Result<StartRequest> {
+    verify_signature(anchor, envelope, "executor")?;
+    let request: StartRequest = serde_json::from_str(&envelope.payload)?;
+    if request.prepared_digest != source_digest(prepared)
+        || request.issued_at < preparation.issued_at
+        || request.issued_at > now()?
+        || request.expires_at > anchor.expires_at
+        || request.expires_at <= request.issued_at
+        || request.expires_at - request.issued_at > START_SECONDS
+    {
+        return Err(PilotError::Denied.into());
+    }
+    check_request_fresh(request.expires_at)?;
+    Ok(request)
+}
+
+fn check_request_fresh(deadline: u64) -> Result<()> {
+    if now()? >= deadline {
+        return Err(PilotError::ExpiredStartRequest.into());
+    }
+    Ok(())
+}
+
 pub fn issue(
     origin: Option<&mut Origin>,
     anchor: &VerifiedAnchor,
     prepared: &Envelope,
     owner_key: &Path,
 ) -> Result<Vec<u8>> {
+    issue_bound(origin, anchor, prepared, None, owner_key)
+}
+
+pub fn issue_request(
+    origin: Option<&mut Origin>,
+    anchor: &VerifiedAnchor,
+    prepared: &Envelope,
+    request: &Envelope,
+    owner_key: &Path,
+) -> Result<Vec<u8>> {
+    issue_bound(origin, anchor, prepared, Some(request), owner_key)
+}
+
+fn issue_bound(
+    origin: Option<&mut Origin>,
+    anchor: &VerifiedAnchor,
+    prepared: &Envelope,
+    request: Option<&Envelope>,
+    owner_key: &Path,
+) -> Result<Vec<u8>> {
     let origin = origin.ok_or(PilotError::Offline)?;
+    if anchor.start_request_required != request.is_some() {
+        return Err(PilotError::Denied.into());
+    }
     let receipt = open_receipt(anchor, prepared, Kind::Prepared)?;
+    let request_deadline = request
+        .map(|envelope| open_start_request(anchor, prepared, &receipt, envelope))
+        .transpose()?
+        .map(|verified| verified.expires_at);
     let run = Run::Wired(anchor, &receipt.nonce);
     let prepared_digest = source_digest(prepared);
     let transaction = origin
         .0
         .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
     run.ensure_active()?;
+    if let Some(deadline) = request_deadline {
+        check_request_fresh(deadline)?;
+    }
     let current_epoch: i64 = transaction
         .query_row(
             "SELECT a.epoch FROM authority AS a JOIN authority_wire AS w USING (id)
@@ -404,15 +512,13 @@ pub fn issue(
         return Err(RevokedStart(envelope).into());
     }
     let issued_at = now()?;
-    let deadline = anchor
-        .expires_at
+    let deadline = request_deadline
+        .unwrap_or(anchor.expires_at)
         .min(issued_at.saturating_add(START_SECONDS));
     check_fresh(deadline)?;
-    let start = make_receipt(
-        anchor,
-        new_receipt(anchor, receipt.nonce, Kind::Start, issued_at, deadline),
-        owner_key,
-    )?;
+    let mut start = new_receipt(anchor, receipt.nonce, Kind::Start, issued_at, deadline);
+    start.request_digest = request.map(source_digest);
+    let start = make_receipt(anchor, start, owner_key)?;
     let mut envelope_bytes = serde_json::to_vec(&start)?;
     envelope_bytes.push(b'\n');
     check_fresh(deadline)?;

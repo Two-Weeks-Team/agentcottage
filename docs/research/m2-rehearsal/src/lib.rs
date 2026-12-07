@@ -23,6 +23,8 @@ pub const APPENDIX: &[u8] = b"\n<!-- AgentCottage native validation pilot M2-v1 
 pub enum PilotError {
     #[error("start authority unavailable")]
     Offline,
+    #[error("signed start request expired")]
+    ExpiredStartRequest,
     #[error("request denied: identity, target, grant or precondition mismatch")]
     Denied,
     #[error("invocation outcome is uncertain and requires a separate observation")]

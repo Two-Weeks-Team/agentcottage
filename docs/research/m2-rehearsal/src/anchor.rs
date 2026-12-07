@@ -27,6 +27,7 @@ pub struct VerifiedAnchor {
     pub(crate) handoff_digest: [u8; 32],
     pub(crate) valid_from: u64,
     pub(crate) expires_at: u64,
+    pub(crate) start_request_required: bool,
     pub(crate) journals: Option<JournalPaths>,
 }
 
@@ -85,6 +86,8 @@ struct Anchor {
     grant_epoch: u32,
     valid_from: u64,
     expires_at: u64,
+    #[serde(default)]
+    start_request_required: bool,
     origin_conversation: String,
     actors: Actors,
     handoff_excerpt_sha256: String,
@@ -298,6 +301,7 @@ fn verify_bundle(
         handoff_digest: parse_digest(&anchor.handoff_excerpt_sha256)?,
         valid_from: anchor.valid_from,
         expires_at: anchor.expires_at,
+        start_request_required: anchor.start_request_required,
         journals: anchor.journals,
     })
 }

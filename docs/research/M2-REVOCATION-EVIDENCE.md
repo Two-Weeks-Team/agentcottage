@@ -9,7 +9,7 @@ Run within the signed lease on the enrolled route, after independent reconciliat
 | Probe | Evidence to retain |
 | --- | --- |
 | Revoke at origin | Run `m2-wire revoke BUNDLE PIN ORIGIN_DB PREPARED.json`. Preserve exit 0, the recorded incremented epoch and the private receipt. |
-| Reissue the stale request | Pass the identical `PREPARED.json` to `m2-wire issue BUNDLE PIN ORIGIN_DB PREPARED.json OWNER_KEY`. Retain the actual role and transport references, exit 2, empty stdout and the exact JSON envelope from stderr in `DENIED.json`. Keep any unexpected output as a failed or ambiguous probe. |
+| Submit against the stale grant | For the request-required route, sign a fresh `REQUEST.json` over the identical `PREPARED.json` and use `m2-wire issue-request BUNDLE PIN ORIGIN_DB PREPARED.json REQUEST.json OWNER_KEY` before the request deadline. The historical fixture command is `issue ORIGIN_DB PREPARED.json OWNER_KEY`. Retain the role and transport references, exit 2, empty stdout and the exact JSON envelope from stderr in `DENIED.json`. Keep any unexpected output as a failed or ambiguous probe. |
 | Verify the refusal | Run `m2-wire verify-revocation-denial BUNDLE PIN PREPARED.json DENIED.json` on the retained records. It verifies the pinned owner signature, links the exact signed preparation payload and checks the requested epoch, higher current epoch and refusal timestamp. Compare the verified current epoch to the actual revoke receipt. |
 | Confirm target continuity | The independently enrolled observer reads the same Mac mini target directly and records the unchanged after digest, scope and time. Preserve the start and effect receipts and keep the target held if any observation is ambiguous. |
 
