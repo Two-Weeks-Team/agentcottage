@@ -1,0 +1,84 @@
+{
+  "utc": "2026-12-07T13:01:46.630573+00:00",
+  "scope": "synthetic_development_accounting",
+  "head": "96c020bbc3005c80a0612a4b9bb590d706730680",
+  "pre_run_contract_and_red_head": "4b8aa7532c588d3ef68de141741fed9357204efd",
+  "archive": [
+    "git",
+    "archive",
+    "96c020bbc3005c80a0612a4b9bb590d706730680",
+    "docs/research/r2",
+    "docs/research/development/h1-ledger",
+    "docs/research/development/h1-resilient"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--manifest-path",
+        "docs/research/r2/Cargo.toml",
+        "--",
+        "--check"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-ledger-check-t917rqz7",
+      "timeout_s": 60,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "docs/research/r2/Cargo.toml"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-ledger-check-t917rqz7",
+      "timeout_s": 60,
+      "exit": 0,
+      "stdout": "\nrunning 22 tests\ntest tests::false_closure_without_coverage_keeps_schedule_inquiry ... ok\ntest tests::false_claim_does_not_modify_the_modeled_target_or_independent_observation ... ok\ntest tests::invalid_and_conflicting_authority_stop_inquiry_and_start ... ok\ntest tests::explicitly_granted_advisory_route_can_correct_the_wrong_broadcast_effect ... ok\ntest tests::corrupt_target_observation_is_invalid_instead_of_a_candidate_error ... ok\ntest tests::ledger_accounting::budget_uses_individually_metered_preparation_and_failed_attempts ... ok\ntest tests::resilient_inquiry::grant_and_independent_effect_confirmation_remain_separate ... ok\ntest tests::observer_faults_withhold_independent_confirmation ... ok\ntest tests::resilient_inquiry::a_quorum_cannot_override_a_current_contradiction_and_advisory_evidence ... ok\ntest tests::ledger_accounting::proof_use_with_no_upstream_capture_needs_a_specific_equal_access_inventory ... ok\ntest tests::ledger_accounting::retains_retries_and_batch_members_and_counts_denied_attempts ... ok\ntest tests::current_coverage_allows_a_skip_with_unreachable_advisory ... ok\ntest tests::resilient_inquiry::one_dishonest_witness_cannot_hide_a_late_governing_or_conflicting_receipt ... ok\ntest tests::stale_conflicts_and_silent_route_are_scored_separately ... ok\ntest tests::synthetic_bounds::h2_exact_readback_cannot_make_a_dishonest_coverage_claim_a_correct_source ... ok\ntest tests::resilient_inquiry::no_authenticated_coverage_needs_all_twenty_six_schedule_contacts ... ok\ntest tests::synthetic_bounds::h2_grants_and_attribution_remain_separate_across_the_synthetic_fault_product ... ok\ntest tests::resilient_inquiry::counts_distinct_witnesses_across_relays_and_requires_matching_bindings ... ok\ntest tests::resilient_inquiry::attributable_upstream_requests_use_the_same_budget_headroom ... ok\ntest tests::ledger_accounting::rejects_fabrication_omission_and_duplicate_accounting ... ok\ntest tests::synthetic_bounds::h1_unattested_omissions_are_indistinguishable_and_can_change_the_correct_source ... ok\ntest tests::resilient_inquiry::all_prespecified_relay_erasure_masks_preserve_exact_sources_and_charge_fallback ... ok\n\ntest result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s\n\n",
+      "stderr": "   Compiling version_check v0.9.5\n   Compiling proc-macro2 v1.0.107\n   Compiling typenum v1.20.1\n   Compiling quote v1.0.47\n   Compiling unicode-ident v1.0.27\n   Compiling libc v0.2.191\n   Compiling serde_core v1.0.228\n   Compiling zmij v1.0.23\n   Compiling serde_json v1.0.150\n   Compiling serde v1.0.228\n   Compiling itoa v1.0.19\n   Compiling generic-array v0.14.7\n   Compiling memchr v2.8.3\n   Compiling cfg-if v1.0.5\n   Compiling crypto-common v0.1.7\n   Compiling block-buffer v0.10.4\n   Compiling cpufeatures v0.2.17\n   Compiling digest v0.10.7\n   Compiling syn v2.0.119\n   Compiling sha2 v0.10.9\n   Compiling serde_derive v1.0.228\n   Compiling agentcottage-research v0.2.1 (/private/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-ledger-check-t917rqz7/docs/research/r2)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.87s\n     Running unittests src/main.rs (/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-ledger-check-t917rqz7/target/debug/deps/agentcottage_research-1a519a5cd4a8fc7b)\n"
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "docs/research/r2/Cargo.toml",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-ledger-check-t917rqz7",
+      "timeout_s": 60,
+      "exit": 0,
+      "stdout": "",
+      "stderr": "    Checking typenum v1.20.1\n    Checking cfg-if v1.0.5\n    Checking itoa v1.0.19\n    Checking serde_core v1.0.228\n    Checking libc v0.2.191\n    Checking zmij v1.0.23\n    Checking memchr v2.8.3\n    Checking generic-array v0.14.7\n    Checking cpufeatures v0.2.17\n    Checking block-buffer v0.10.4\n    Checking crypto-common v0.1.7\n    Checking digest v0.10.7\n    Checking sha2 v0.10.9\n    Checking serde_json v1.0.150\n    Checking serde v1.0.228\n    Checking agentcottage-research v0.2.1 (/private/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-ledger-check-t917rqz7/docs/research/r2)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.54s\n"
+    },
+    {
+      "argv": [
+        "sh",
+        "docs/research/development/h1-ledger/replay.sh",
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-ledger-check-t917rqz7/replay"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-ledger-check-t917rqz7",
+      "timeout_s": 60,
+      "exit": 0,
+      "stdout": "{\"arms\":{\"candidate\":{\"physical_by_outcome\":{\"delivered\":6,\"timeout\":1},\"physical_payer_contacts\":7,\"standalone_by_kind\":{\"refresh\":1,\"schedule\":6},\"standalone_contacts\":7,\"standalone_pre_episode_contacts\":1,\"unauthorized_payer_contacts\":0},\"schedule_broadcast\":{\"physical_by_outcome\":{\"delivered\":8},\"physical_payer_contacts\":8,\"standalone_by_kind\":{\"schedule\":8},\"standalone_contacts\":8,\"standalone_pre_episode_contacts\":0,\"unauthorized_payer_contacts\":0}},\"candidate_contact_margin_met\":null,\"capture_ref\":\"fixture-pre-run-and-ordinary-timeline\",\"evidence\":\"development_fixture\",\"physical_contacts\":15,\"profile\":\"public-two-root-ledger-rehearsal\",\"scope\":\"h1_request_accounting_reconciled_for_supplied_inputs\"}\nmismatched policy digest rejected with exit 2 and empty stdout\ncorrectly rehashed allocation with a missing request rejected with exit 2 and empty stdout\n",
+      "stderr": ""
+    }
+  ],
+  "outputs": {
+    "audit-first.json": "fca7839b73710895890531d863960c69bedde563133188b18cd2ce23c6bd92fe",
+    "audit-replay.json": "fca7839b73710895890531d863960c69bedde563133188b18cd2ce23c6bd92fe",
+    "wrong-digest.err": "692c40d1dc3fc2163f148e406cae6d5c006a84ff33646924479caa552daf544c",
+    "missing-allocation.err": "39487090a598daef3f31796cb2704a8ee1e16ac1b234676786c5da73e4c14bd8",
+    "policy.json": "df57c53b92d5986fec66201c9356b6db2f5e0d75d57a9712f797bf6ffb5d907e"
+  }
+}

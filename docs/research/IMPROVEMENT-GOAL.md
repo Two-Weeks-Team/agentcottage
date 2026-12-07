@@ -16,6 +16,8 @@ The [prior verdict matrix](GOAL.md) and [live gate checkpoint](2026-12-07-LIVE-G
 
 Use the private AgentCottage repository and the existing Orca project. Maintain the study's approved access and operating windows. Work may use existing authorized devices, routes and synthetic authority scenarios. Live work requires the actual scoped approvals and identities. Public release, PR merge, new billing or spending, deployment and external recruitment require separate authorization. Keep confidential inputs, actor details and consent records with the approved custodian. Keep research records in English and use reviewable milestones at pinned heads.
 
+H3 has a separate [paired contrast preparation checkpoint](evidence/independent/2026-12-07-H3-CONTRAST-PREPARATION.md) at development candidate `4bca61c1503f87e24d6cb08c22c6dc27e9d5f284`. The rare-cost and mixed-missingness fixtures expose limits of provisional t inference. The real six-triple feasibility pilot, pilot-calibrated coverage and joint power, and privately anchored confirmatory analysis remain open.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |

@@ -1,0 +1,50 @@
+{
+  "scope": "synthetic_sensitivity_and_conditional_arithmetic",
+  "checked_utc": "2026-12-07T12:59:07.073590+00:00",
+  "candidate_head": "4bca61c1503f87e24d6cb08c22c6dc27e9d5f284",
+  "evidence_head": "d0ce9b05248de426f832662284ae4e2b1d0e28bc",
+  "renderer": "render_stress.py",
+  "renderer_sha256": "7c02fdb7cd2c555242b37e7f6a944901b80df84ae07240cde88f2e74b206cb4d",
+  "source": "rare-cost-profile.tsv",
+  "source_sha256": "5109cdf41a8dc649718054e5b46b2aa5ef107d65aa01bff94704527675b20f9f",
+  "image": "AgentCottage-H3-Coverage-Stress.png",
+  "image_sha256": "bec17c6f1473a2db2e57500d527f20d0b460a454912d07cedc8bc3be49c07aed",
+  "environment": {
+    "python": "3.12.4",
+    "matplotlib": "3.10.8",
+    "backend": "Agg"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python3",
+        "docs/research/evidence/independent/h3-4bca61c/render_stress.py",
+        "docs/research/evidence/independent/h3-4bca61c/rare-cost-profile.tsv",
+        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h3-4bca61c/AgentCottage-H3-Coverage-Stress.png"
+      ],
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "timeout_s": 45,
+      "exit": 0,
+      "stderr": "Matplotlib is building the font cache; this may take a moment.\n",
+      "sha256": "bec17c6f1473a2db2e57500d527f20d0b460a454912d07cedc8bc3be49c07aed"
+    },
+    {
+      "argv": [
+        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python3",
+        "docs/research/evidence/independent/h3-4bca61c/render_stress.py",
+        "docs/research/evidence/independent/h3-4bca61c/rare-cost-profile.tsv",
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-h3-figure-review-kzdd0rrm/replay.png"
+      ],
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "timeout_s": 45,
+      "exit": 0,
+      "stderr": "",
+      "sha256": "bec17c6f1473a2db2e57500d527f20d0b460a454912d07cedc8bc3be49c07aed"
+    }
+  ],
+  "byte_identical_replay": true,
+  "panels": {
+    "H3-SYNTHETIC-RARE-COST": "Left. Replayed tagged rare-cost rows.",
+    "H3-SYNTHETIC-MISSINGNESS-CORNER": "Right. Conditional arithmetic using the published development-plan interval and multiplier."
+  }
+}

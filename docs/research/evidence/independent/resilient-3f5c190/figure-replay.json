@@ -1,0 +1,48 @@
+{
+  "checked_utc": "2026-12-07T12:56:22.053547+00:00",
+  "scope": "development_fixture_observation",
+  "candidate_head": "3f5c190133bd5483b0af5d4a809c100233fdfd3e",
+  "renderer_head": "0b9c6ecf8efda1e9894bab09174ff61c93761fbd",
+  "renderer_path": "docs/research/development/h1-resilient/render.py",
+  "renderer_sha256": "5abfcbda365165dee4eecaf69d7ecd26fa5b5c3522de1b4afa606e186e096af4",
+  "profile_sha256": "ff30336e66d3bf70ae4e7310f2440ec7e0f7c6c89b49d90b2606b2f5c6bb9e14",
+  "initial_failed_comparison": {
+    "attempted_renderer_head": "3f5c190133bd5483b0af5d4a809c100233fdfd3e",
+    "sha256": "d0ddd9cd90025b80d19806645d1d0a83921695650691c3a7a6fccefdee9f0d6b",
+    "reason": "Later evidence commit changed bar width and lowered labels. Profile bytes and plotted values already matched.",
+    "preserved_path": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-resilient-review-bkc3coa7/initial-3f5c190-render.png"
+  },
+  "environment": {
+    "python": "3.12.4",
+    "matplotlib": "3.10.8",
+    "backend": "Agg"
+  },
+  "runs": [
+    {
+      "argv": [
+        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python3",
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-resilient-review-bkc3coa7/render-evidence-head.py",
+        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/resilient-3f5c190/profile.tsv",
+        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/resilient-3f5c190/AgentCottage-H1-Resilience.png"
+      ],
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "exit": 0,
+      "stderr": "",
+      "sha256": "5029db0cb86d6c71bd490dd9fb70427c0e8c733f01ee10c91c4a6184a2cae1ab"
+    },
+    {
+      "argv": [
+        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python3",
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-resilient-review-bkc3coa7/render-evidence-head.py",
+        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/resilient-3f5c190/profile.tsv",
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-resilient-review-bkc3coa7/resilience-replay.png"
+      ],
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "exit": 0,
+      "stderr": "",
+      "sha256": "5029db0cb86d6c71bd490dd9fb70427c0e8c733f01ee10c91c4a6184a2cae1ab"
+    }
+  ],
+  "image_sha256": "5029db0cb86d6c71bd490dd9fb70427c0e8c733f01ee10c91c4a6184a2cae1ab",
+  "canonical_and_replay_bytes_match": true
+}

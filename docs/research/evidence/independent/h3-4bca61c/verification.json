@@ -1,0 +1,50 @@
+{
+  "utc": "2026-12-07T12:57:19.111695+00:00",
+  "candidate_head": "4bca61c1503f87e24d6cb08c22c6dc27e9d5f284",
+  "evidence_head": "d0ce9b05248de426f832662284ae4e2b1d0e28bc",
+  "scope": "development_only",
+  "commands": {
+    "archive": [
+      "git",
+      "archive",
+      "4bca61c1503f87e24d6cb08c22c6dc27e9d5f284",
+      "docs/research/h3-feasibility"
+    ],
+    "focused_replay": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "docs/research/h3-feasibility/Cargo.toml",
+        "calibration_inputs",
+        "--",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-h3-contrast-check-a6gaq39h",
+      "cap_seconds": 60,
+      "exit": 0,
+      "stdout": "\nrunning 5 tests\ntest tests::calibration_inputs::held_cost_bounds_enclose_t_values_even_when_both_uniform_corners_pass ... ok\ntest tests::calibration_inputs::invalid_inference_ranges_cannot_produce_a_bound ... ok\ntest tests::calibration_inputs::pooled_case_margin_uses_totals_when_workload_counts_differ ... ok\ntest tests::calibration_inputs::rare_recovery_cost_breaks_provisional_boundary_coverage ... H3_RARE_COST\t12\t10000\t9062\t0.91017524\nH3_RARE_COST\t60\t10000\t6144\t0.62463322\nok\ntest tests::calibration_inputs::retains_missing_episodes_and_keeps_adverse_cost_and_time_bounds ... ok\n\ntest result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.06s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s\n     Running unittests src/lib.rs (/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-h3-contrast-check-a6gaq39h/target/debug/deps/agentcottage_h3_feasibility-6c273e7f603d6c95)\n     Running unittests src/main.rs (/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-h3-contrast-check-a6gaq39h/target/debug/deps/agentcottage_h3_feasibility-332ebaceb1aa8d1e)\n"
+    }
+  },
+  "verified_source_digests": {
+    "docs/research/development/h3-contrasts/README.md": "bcef17ceb6f7007f60d10da121553624df418331b9cee3f1a4f4db70087071c3",
+    "docs/research/development/h3-contrasts/PLAN.md": "632d923b1bce9f1f579d49f323c70a2dcd012df1ff601f4e66c6d80bba1e04de",
+    "docs/research/development/h3-contrasts/red.log": "5466de8ed673e5b1739e54291e405ff11e93f99f8da3858a2024c1c5b18e5819",
+    "docs/research/development/h3-contrasts/green.log": "fd4689e74d9000a98fde9dc647bb45579e5f95e2fd996cfad2da7f2998b4e94f",
+    "docs/research/development/h3-contrasts/rare-cost-profile.tsv": "5109cdf41a8dc649718054e5b46b2aa5ef107d65aa01bff94704527675b20f9f",
+    "docs/research/development/h3-contrasts/verification.log": "f1fbd51bb6cef4df9da47a9c6ba92f9fdc402acbf633841afd69a22be2559434",
+    "docs/research/H3-READINESS.md": "1c28311cd8bff98543a32330e4eb6a8011dd9270d825f6c01beb7989f6214f98",
+    "docs/research/h3-feasibility/src/contrasts.rs": "de5600abd5ae7fe6cf1b5356d3b729bb7223d99fb2ad04d2685de6f2a37f3f78",
+    "docs/research/h3-feasibility/src/main.rs": "78bbb87e1efcc0f2e638493ecf8873f078bec07f10d4f36da012a6baa07165b6",
+    "docs/research/h3-feasibility/src/lib.rs": "5bd5f093611ab6d1510a6a94827d03ef08daaee9f17ac626695347ef39be1b88",
+    "docs/research/h3-feasibility/src/tests.rs": "380ebbbfe933bd47271943cffd589c3d1c766ae1a96a1fe8de40f46a795537f7",
+    "docs/research/h3-feasibility/src/tests/calibration_inputs.rs": "2420133d0523fa64e91310599b8f3bbda203e5f7671c5032de4eb87ddf5159d1"
+  },
+  "replay_sha256": "5109cdf41a8dc649718054e5b46b2aa5ef107d65aa01bff94704527675b20f9f",
+  "byte_match_to_reported_rows": true,
+  "initial_failed_extraction": "The replay test process exited successfully. A line-start-only filter lost the first H3_RARE_COST row preceded by the Rust test harness prefix. Re-extraction by matching the full tagged fragment reproduced the sealed development evidence."
+}
