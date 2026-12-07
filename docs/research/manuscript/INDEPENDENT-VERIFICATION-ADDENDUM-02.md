@@ -1,0 +1,32 @@
+# AgentCottage independent verification update
+
+*Working addendum 02 to manuscript v1.1 · Evidence cutoff `06ea946369b8de3eb1ef799f9b5f2a3123ce8e19` · 8 December 2026 KST*
+
+The scored R2 and R2.1 results, manuscript v1.0, and manuscript v1.1 retain their recorded versions and cutoffs. The [first working addendum](INDEPENDENT-VERIFICATION-ADDENDUM.md) records the locked releases, baseline launch differences and blinded evaluation rehearsal through `d5de05cb9912ae8b31198eac2265fc85b1e6bc64`. This update records subsequent technical verification and an admission check. The private methods reference at `d54d8a9736b106cf8db53d9ca88387e7996ff225` commits the reviewed design. The executable and operating freeze and final external review remain due. [Historical manuscript](AGENTCOTTAGE.md) · [Methods receipt](../methods-commitment/REGISTRATION-RECEIPT.md)
+
+## Scoped verdicts
+
+| Endpoint | Scored or observed result | Status of the new study at this cutoff |
+| --- | --- | --- |
+| H1 source and charged contacts | The R2 and R2.1 combined gates were unmet in their scored fixtures. R2 counted 29 versus 36 contacts and four paired source losses. R2.1 counted 19 versus 26 with 12/12 budget decisions exact. | The loss-tolerant development result is conditional on the pinned evidence and cost envelope. The development intake admitted zero of the 99 primary profiles and marked all inconclusive. Fresh four-arm evaluation and representative field efficiency are open. |
+| H2 versioned source, effect attribution and grants | Comparative support in both historical fixtures. R2.1 versioned source was 28/32 versus 18/32 and independent confirmation had zero errors versus four. | The known source, independent effect and grant findings retain separate denominators. The new authenticated H2 study is open. |
+| Native M2 effect and handoff | Local one-effect and successor recovery fixtures qualify the mechanism. A paired setup sample supports readiness. | The signed paired start, physical effect, observer reading and successor return are open. |
+| H3 staffing, operator time, quality, cost and safety | Development-only intake, evaluator exchange and synthetic sensitivity. | Real feasibility and confirmation are unrun and the field verdict is open. |
+
+[R2 first result](../R2-FIRST-RESULT.md) · [R2.1 first result](../2026-12-07-R21-FIRST-RESULT.md) · [Stage 1 release record](../evidence/independent/release-preflights/README.md) · [Current project admission](../evidence/independent/experiment-readiness/README.md)
+
+## H1 ordinary-input parity and incomplete billing
+
+The archive comparison reconciles 600 ordinary root inputs across 50 disclosed modern development profiles with frozen schedule-broadcast projections. This covers 1,300 modern broadcast contacts and 908 matching reached candidate contacts. The 204 frozen R2.1 selective launches also agree at their reached ordinary endpoints. The archives retain distinct launch, cost and condition commitments. Zero primary comparisons were admitted. The cost audit for the future field design keeps all assigned rows and uses exact interval arithmetic. Against 26 verified broadcast contacts, a candidate interval of 18–20 spans the 30% threshold. Confirmed candidate cost of at least 19 misses it even with an unbounded upper cost. The arithmetic is qualified on 1,296 constructed cells with zero observed field assignments. Representative scope, equivalent delivery, launch and cost capture, and positive field denominator remain due. [Cross-archive replay and controls](../evidence/independent/h1-cross-archive-input-parity/README.md) · [Cost bounds and oracle](../development/h1-field-cost-bounds/README.md)
+
+## H2 confirmation rule and input parity
+
+Four disclosed signed controls each retain all 192 assignments. At the targeted root, the scoped audit confirms a day-81 write on both arms. With the same wrong claim and both runtime readings available, each record has zero independent-confirmation errors and one executor-claim error. When the executor arm alone lacks runtime read-back, its same-record counts are one error for each rule and the existing cross-arm gate still passes. Matching audited effects and expected observation leaves actual runtime availability as a separate condition. The diagnostic can inform prospective fault pairing and same-record scoring for attribution to the confirmation rule. Actual comparison outcomes still require authorized runtime and audit capture and independently identified grants. [Mechanism replay and first outputs](../evidence/independent/h2-confirmation-input-parity/README.md) · [Figure provenance](../evidence/independent/image-manifest.h2-confirmation-parity.json)
+
+![Synthetic H2 confirmation rule results across four input controls](../evidence/independent/h2-confirmation-input-parity/confirmation-parity.png)
+
+## Native and H3 admission
+
+A single sanitized paired M2 setup sample implies a conservative Mac mini minus origin clock interval of −0.490202 to +1.956733 seconds at the sample, conditional on the recorded origin bracket. The distinct local future-request fixture refused a validly signed future request and left the reservation unused with zero effects. The read-only project inventory found the kickoff pilot head and zero attached agents. The sampled clock and project metadata cannot establish a live start, actual write or returned successor receipt. [Clock calculation and local probe](../evidence/independent/m2-clock-preflight/README.md) · [Clock figure provenance](../evidence/independent/image-manifest.m2-clock-preflight.json) · [Project inventory](../evidence/independent/experiment-readiness/field-admission-recheck.json)
+
+For the synthetic H3 rare-cost pair, the upper bound on level-0.05 joint power is 5.49% at 12 matched triples and 8.00% at 60. Six idealized pilot triples have a 95.40% probability of missing that model’s rare cost spike. The result makes recovery and late billing capture relevant to the planned real feasibility pilot. This model supplies neither a field cost distribution nor a sample size. The six real feasibility triples require independently reconciled measurement and blinded evaluation. Joint coverage and power, a frozen confirmatory design, and the final external check remain due. [Rare-cost calculation and verified figure](../evidence/independent/h3-rare-tail-witness/README.md) · [Canonical roadmap](../IMPROVEMENT-GOAL.md)

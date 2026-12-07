@@ -1,0 +1,77 @@
+[
+  {
+    "head": "7ecedc18bec922125d316eacadfc3e9ba96867d7",
+    "locator": "docs/research/R2-FIRST-RESULT.md",
+    "sha256": "a50c0c84fdd56304bec3d403d4bfac6388696151e09f0842e4a41c6098be821f"
+  },
+  {
+    "head": "7ecedc18bec922125d316eacadfc3e9ba96867d7",
+    "locator": "docs/research/2026-12-07-R21-FIRST-RESULT.md",
+    "sha256": "b96eb49a63f3bc3fcb56e680cede0689d67563b75d79d1b8eea43f448cf2090c"
+  },
+  {
+    "head": "06ea946369b8de3eb1ef799f9b5f2a3123ce8e19",
+    "locator": "docs/research/manuscript/AGENTCOTTAGE.md",
+    "sha256": "bc7f8784b5a8d2639117dd9804c3659309d970af30e43cbc03d58bf19fa8ca96"
+  },
+  {
+    "head": "06ea946369b8de3eb1ef799f9b5f2a3123ce8e19",
+    "locator": "docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM.md",
+    "sha256": "dbb2e12cd87fc177cb0945eec0da5937462f43357f5212ef850356e93d9742fc"
+  },
+  {
+    "head": "06ea946369b8de3eb1ef799f9b5f2a3123ce8e19",
+    "locator": "docs/research/methods-commitment/registration.json",
+    "sha256": "c6c11afafbf6da4bb9357f610800154315d6d256bbe3654df451f8edc223c97f"
+  },
+  {
+    "head": "06ea946369b8de3eb1ef799f9b5f2a3123ce8e19",
+    "locator": "docs/research/evidence/independent/release-preflights/first.json",
+    "sha256": "85cb39f070cf100d34de12666df99c42d28677dd64129de92add2f42dd08fd1e"
+  },
+  {
+    "head": "06ea946369b8de3eb1ef799f9b5f2a3123ce8e19",
+    "locator": "docs/research/evidence/independent/h1-cross-archive-input-parity/first.json",
+    "sha256": "05059187446403f31cf33d99c52466bef55ab3e5ad453cc5d3ad22b7bc693725"
+  },
+  {
+    "head": "06ea946369b8de3eb1ef799f9b5f2a3123ce8e19",
+    "locator": "docs/research/development/h1-field-cost-bounds/evidence/first.json",
+    "sha256": "d7315a9586efbe0650dadce2993d4c7b8ab1f120866d01f8190f1526df77b856"
+  },
+  {
+    "head": "06ea946369b8de3eb1ef799f9b5f2a3123ce8e19",
+    "locator": "docs/research/evidence/independent/h2-confirmation-input-parity/first.json",
+    "sha256": "ea025b981d3995ed389a4b5f02b33153af96faf4b05a43530d1c8ec34617219c"
+  },
+  {
+    "head": "06ea946369b8de3eb1ef799f9b5f2a3123ce8e19",
+    "locator": "docs/research/evidence/independent/image-manifest.h2-confirmation-parity.json",
+    "sha256": "28f8931abf6bb85588e2a4157a43528f818e5ef1b779470b68311f89585c06c4"
+  },
+  {
+    "head": "06ea946369b8de3eb1ef799f9b5f2a3123ce8e19",
+    "locator": "docs/research/evidence/independent/m2-clock-preflight/first.json",
+    "sha256": "119673c2f223dd7f1e610c1811609c47c0855fed0e1d956ea400103f1d5c4d09"
+  },
+  {
+    "head": "06ea946369b8de3eb1ef799f9b5f2a3123ce8e19",
+    "locator": "docs/research/evidence/independent/image-manifest.m2-clock-preflight.json",
+    "sha256": "24cc904a4dd814292a90735f8fd6a630c04a4ac2a8c4ba989c2189f6470ce16d"
+  },
+  {
+    "head": "06ea946369b8de3eb1ef799f9b5f2a3123ce8e19",
+    "locator": "docs/research/evidence/independent/experiment-readiness/field-admission-recheck.json",
+    "sha256": "4e45ca99570e3672ac0dc27cddb589c47bbbfff53f10c5297e14c0842b0b5cad"
+  },
+  {
+    "head": "06ea946369b8de3eb1ef799f9b5f2a3123ce8e19",
+    "locator": "docs/research/evidence/independent/h3-rare-tail-witness/first.json",
+    "sha256": "428e93800ce7ee8ab867a8bf592d51735180014c6a48602bde67ac00454b0618"
+  },
+  {
+    "head": "06ea946369b8de3eb1ef799f9b5f2a3123ce8e19",
+    "locator": "docs/research/evidence/independent/h3-rare-tail-witness/h3-rare-tail.png",
+    "sha256": "8989719b1822fb36999a891cf3e92f4a6f963a2933d728a42678401c0b267537"
+  }
+]
