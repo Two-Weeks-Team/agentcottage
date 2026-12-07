@@ -1,0 +1,168 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "r21-phase-rows",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/r21-frozen-phase-replay/first.json",
+      "head": "427a2ffb5b02b9a9a71b48bf1573e531f4a6c10a",
+      "sha256": "c53efbac3bfef0756b20b67bcb1687da1b5c6a01a03706d852ee35240b65390c",
+      "provenance": "Independent exact phase replay and charged addressed callbacks."
+    },
+    {
+      "id": "r21-phase-manifest",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/r21-frozen-phase-replay/SHA256SUMS",
+      "head": "427a2ffb5b02b9a9a71b48bf1573e531f4a6c10a",
+      "sha256": "b4673925673a945c6f05d6f1202f5870454459ab6a8ca79a2b29826244dbdd83",
+      "provenance": "Exact pins for the independent first report, verifier, red result and replay procedure."
+    },
+    {
+      "id": "r21-phase-procedure",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/r21-frozen-phase-replay/README.md",
+      "head": "427a2ffb5b02b9a9a71b48bf1573e531f4a6c10a",
+      "sha256": "53fb96d77c21b142d7e4989e1ca0ab425c4145d54d79c7958385190b24ee140b",
+      "provenance": "Exact executable phases, study heads and command dispositions."
+    },
+    {
+      "id": "r21-phase-figure-render",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/manuscript/render_r21_frozen_phases.py",
+      "head": "10de50f60a72a117a5f05e20d77da475397b4a7c",
+      "sha256": "68cdb13f47b7450b760f5023d39c513cb84ef7cac3e7d828c785ba49f59175ee",
+      "provenance": "Renderer enforces the independent source digest."
+    },
+    {
+      "id": "r21-phase-figure-record",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/r21-frozen-phase-replay/FIGURE.md",
+      "head": "10de50f60a72a117a5f05e20d77da475397b4a7c",
+      "sha256": "3b377eeef4cac53281d09678cf62c94eb565bbd5f13b3bf3577e4f265926c178",
+      "provenance": "Two identical renders, refusal of a changed data source and author visual check."
+    },
+    {
+      "id": "r21-phase-figure-values",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "output/figures/AgentCottage-R21-Frozen-Phases.json",
+      "head": "10de50f60a72a117a5f05e20d77da475397b4a7c",
+      "sha256": "612d724d47ac7f4a630ca7a4484da80349e5718744833cc452e3e1b4a08afaed",
+      "provenance": "Source rows and rendered image digest."
+    },
+    {
+      "id": "r21-phase-figure-image",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "output/figures/AgentCottage-R21-Frozen-Phases.png",
+      "head": "10de50f60a72a117a5f05e20d77da475397b4a7c",
+      "sha256": "55067cde366b4554e473d7d8df2ed2d222487d035137b0c879ba65b77dbe5001",
+      "provenance": "Two panels show counts for one three-route synthetic root."
+    }
+  ],
+  "commands": [
+    {
+      "id": "r21-phase-replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 30 python3 -B \"$review/verify.py\" \"$frozen\" \"$scratch/$run\"",
+      "record_refs": [
+        "r21-phase-procedure",
+        "r21-phase-manifest"
+      ],
+      "limits": "Replays exact recorded frozen inputs. Source record retains the full environment and exit evidence."
+    },
+    {
+      "id": "r21-phase-render",
+      "status": "executed",
+      "purpose": "render",
+      "shell": "MPLCONFIGDIR=\"$scratch/config\" timeout 45 \"$python\" -B docs/research/manuscript/render_r21_frozen_phases.py \"$scratch/$run.png\"",
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "environment_refs": [
+        "r21-phase-figure-record"
+      ],
+      "started_utc": "2026-12-07T18:42:36Z",
+      "finished_utc": "2026-12-07T18:42:54Z",
+      "exit_code": 0,
+      "output_refs": [
+        "r21-phase-figure-image",
+        "r21-phase-figure-values"
+      ],
+      "record_refs": [
+        "r21-phase-figure-record"
+      ],
+      "limits": "The recorded time interval bounds the two render invocations and their comparisons."
+    }
+  ],
+  "entries": [
+    {
+      "scope": "development_fixture_observation",
+      "scope_label": "Signed frozen R2.1, one three-route public development root",
+      "status": "asset_recorded",
+      "run_id": "Independent frozen R2.1 child input phase replay",
+      "exact_head": "4a54d16c42006f2ffdcbcfb36e419efa0b325f38",
+      "source_refs": [
+        "r21-phase-rows",
+        "r21-phase-figure-values"
+      ],
+      "manifest_refs": [
+        "r21-phase-manifest",
+        "r21-phase-procedure"
+      ],
+      "command_ids": [
+        "r21-phase-replay",
+        "r21-phase-render"
+      ],
+      "limits": "The contacts are generated development deliveries. The exact child outputs are local frozen subprocess observations. The figure collects counts for one root in each condition. Separate figure review is pending.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "r21-phase-figure-image",
+        "tool_ref": "r21-phase-figure-render",
+        "command_id": "r21-phase-render",
+        "created_utc": "2026-12-07T18:42:54Z",
+        "sanitization": "Counts and stopped state from the archived synthetic fixture."
+      },
+      "entry_id": "frozen-r21-addressed-contacts",
+      "claim_id": "H1-DEV-R21-ADDRESSED-CONTACTS",
+      "statement": "On the one-root fixture, the selective arm addresses 1, 4 and 1 contacts under current coverage, stale coverage and an unrecorded reply. The schedule broadcast arm addresses three in all three conditions.",
+      "data_selector": "Left panel, sidecar /rows/*/contacts."
+    },
+    {
+      "scope": "development_fixture_observation",
+      "scope_label": "Signed frozen R2.1, one three-route public development root",
+      "status": "asset_recorded",
+      "run_id": "Independent frozen R2.1 child input phase replay",
+      "exact_head": "4a54d16c42006f2ffdcbcfb36e419efa0b325f38",
+      "source_refs": [
+        "r21-phase-rows",
+        "r21-phase-figure-values"
+      ],
+      "manifest_refs": [
+        "r21-phase-manifest",
+        "r21-phase-procedure"
+      ],
+      "command_ids": [
+        "r21-phase-replay",
+        "r21-phase-render"
+      ],
+      "limits": "The contacts are generated development deliveries. The exact child outputs are local frozen subprocess observations. The figure collects counts for one root in each condition. Separate figure review is pending.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "r21-phase-figure-image",
+        "tool_ref": "r21-phase-figure-render",
+        "command_id": "r21-phase-render",
+        "created_utc": "2026-12-07T18:42:54Z",
+        "sanitization": "Counts and stopped state from the archived synthetic fixture."
+      },
+      "entry_id": "frozen-r21-child-phases",
+      "claim_id": "H1-DEV-R21-CHILD-PHASES",
+      "statement": "All twelve frozen child outputs replay byte for byte. In the unrecorded registry condition the selective arm ends after one child phase and leaves its source unresolved.",
+      "data_selector": "Right panel and footnote, sidecar /rows/*/child_phases, /rows/*/terminal_source and /raw_phases_replayed."
+    }
+  ]
+}
