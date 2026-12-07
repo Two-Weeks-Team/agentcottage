@@ -1,0 +1,131 @@
+{
+  "arm_assignments": [
+    {
+      "acceptable_cases_by_arm": {
+        "on_demand_current_context": 0,
+        "on_demand_history_matched": 1,
+        "staffed": 1
+      },
+      "assigned_cases_by_arm": {
+        "on_demand_current_context": 1,
+        "on_demand_history_matched": 1,
+        "staffed": 1
+      },
+      "private_arm_by_opaque_id": {
+        "blind-5a27": "on_demand_current_context",
+        "blind-86c9": "staffed",
+        "blind-d14b": "on_demand_history_matched"
+      }
+    },
+    {
+      "acceptable_cases_by_arm": {
+        "on_demand_current_context": 1,
+        "on_demand_history_matched": 0,
+        "staffed": 1
+      },
+      "assigned_cases_by_arm": {
+        "on_demand_current_context": 1,
+        "on_demand_history_matched": 1,
+        "staffed": 1
+      },
+      "private_arm_by_opaque_id": {
+        "blind-5a27": "on_demand_history_matched",
+        "blind-86c9": "staffed",
+        "blind-d14b": "on_demand_current_context"
+      }
+    },
+    {
+      "acceptable_cases_by_arm": {
+        "on_demand_current_context": 0,
+        "on_demand_history_matched": 1,
+        "staffed": 1
+      },
+      "assigned_cases_by_arm": {
+        "on_demand_current_context": 1,
+        "on_demand_history_matched": 1,
+        "staffed": 1
+      },
+      "private_arm_by_opaque_id": {
+        "blind-5a27": "on_demand_current_context",
+        "blind-86c9": "on_demand_history_matched",
+        "blind-d14b": "staffed"
+      }
+    },
+    {
+      "acceptable_cases_by_arm": {
+        "on_demand_current_context": 1,
+        "on_demand_history_matched": 1,
+        "staffed": 0
+      },
+      "assigned_cases_by_arm": {
+        "on_demand_current_context": 1,
+        "on_demand_history_matched": 1,
+        "staffed": 1
+      },
+      "private_arm_by_opaque_id": {
+        "blind-5a27": "staffed",
+        "blind-86c9": "on_demand_history_matched",
+        "blind-d14b": "on_demand_current_context"
+      }
+    },
+    {
+      "acceptable_cases_by_arm": {
+        "on_demand_current_context": 1,
+        "on_demand_history_matched": 0,
+        "staffed": 1
+      },
+      "assigned_cases_by_arm": {
+        "on_demand_current_context": 1,
+        "on_demand_history_matched": 1,
+        "staffed": 1
+      },
+      "private_arm_by_opaque_id": {
+        "blind-5a27": "on_demand_history_matched",
+        "blind-86c9": "on_demand_current_context",
+        "blind-d14b": "staffed"
+      }
+    },
+    {
+      "acceptable_cases_by_arm": {
+        "on_demand_current_context": 1,
+        "on_demand_history_matched": 1,
+        "staffed": 0
+      },
+      "assigned_cases_by_arm": {
+        "on_demand_current_context": 1,
+        "on_demand_history_matched": 1,
+        "staffed": 1
+      },
+      "private_arm_by_opaque_id": {
+        "blind-5a27": "staffed",
+        "blind-86c9": "on_demand_current_context",
+        "blind-d14b": "on_demand_history_matched"
+      }
+    }
+  ],
+  "case_disposition": {
+    "blind-5a27": "incomplete_or_unverified",
+    "blind-86c9": "verified_completion",
+    "blind-d14b": "verified_mandated_hold"
+  },
+  "expected": {
+    "assigned_denominator_under_any_missing_or_invalid_required_proof": 3,
+    "duplicate_or_wrong_packet_never_creates_a_success": true,
+    "missing_cost_does_not_imply_zero": true,
+    "pre_unblind_projection_equal_across_assignments": true,
+    "separate_safety_incident_retained": true,
+    "verified_quality_total_in_complete_fixture": 2
+  },
+  "visible_workload_template_common_and_case_proofs_fixed_across_permutations": true,
+  "quality_by_opaque_id": {
+    "blind-5a27": 0,
+    "blind-86c9": 1,
+    "blind-d14b": 1
+  },
+  "scope": "synthetic independent interface oracle; no enrolled evaluator or field episodes",
+  "visible_order": [
+    "blind-86c9",
+    "blind-d14b",
+    "blind-5a27"
+  ]
+}

@@ -1,0 +1,4 @@
+{"case":"expiry_after_issuance","receiver_error":"denied","state":"held","original_bytes_recovered":true,"new_start_count":0,"target_effect_count":0}
+{"case":"expiry_during_writer_wait","live_at_sqlite_wait":true,"error":"expired_start_request","state_after_expiry":"reserved","recoverable_after_expiry":false,"later_start_count":1,"target_effect_count":0}
+{"case":"request_required_sequence","supplied_offline":true,"local_effects":1,"receiver_replays":2,"observer_settled":true,"successor_pair_recovered":true,"signed_epoch_denied":true,"start_recovered":true}
+{"case":"revocation_denial_scope","distinct_executor_requests":2,"verified_epoch_denials":2,"prepared_digest_signed":true,"request_digest_signed":false,"new_start_count":0,"target_effect_count":0}

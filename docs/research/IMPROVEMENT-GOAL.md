@@ -154,6 +154,10 @@ The author’s manuscript v1.1 at `58ddc90ec981ae02ff7a96cb6bda7eb8d9159793` rec
 
 The [M2 deadline review](evidence/independent/m2-expiring-request/README.md) verified `eb3b7b0` with 21 unchanged-archive tests and three separate local controls. An executor request that expires while waiting for the origin writer lock leaves the reservation untouched. A start committed before expiry and first delivered after expiry leaves the run held with zero effects and the same recoverable receipt. The signed stale-epoch refusal binds the preparation, with exact-request attribution still requiring authenticated request-to-response evidence. The real route disposition, paired target effect, observer read-back and successor receipt remain open. A separate [v1.1 wording review](evidence/independent/m2-expiring-request/MANUSCRIPT-DELTA.md) verified the author correction `d9a238d` and its rebuilt PDF at the original evidence cutoff.
 
+The [M2 request-path follow-up](evidence/independent/m2-request-path-gate/README.md) verified `5a2a4e7` with 22 exact-archive tests and four separate local controls. The required-request anchor denies non-wire issuance and application. The signed path retains a single append, observer settlement, accepted successor handoff and original-receipt recovery. The request-to-refusal and live gates retain their earlier scope.
+
+The independent [H3 blinding qualification plan](evidence/independent/h3-blinded-evaluation/PLAN.md) pins a synthetic oracle across all six hidden treatment permutations, checks missing or substituted proofs and retains the full assigned denominator. It is a pre-outcome development plan. The fixed candidate review, real independent evaluator, actual unblind, field measurements and pilot remain open.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |

@@ -1,0 +1,17 @@
+   Compiling agentcottage-m2-rehearsal v0.1.0 (/private/tmp/agentcottage-m2-request-gate.Kmd41I/docs/research/m2-rehearsal)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.80s
+     Running unittests src/lib.rs (target/debug/deps/agentcottage_m2_rehearsal-55b63ce46dc7d905)
+
+running 4 tests
+{"case":"revocation_denial_scope","distinct_executor_requests":2,"verified_epoch_denials":2,"prepared_digest_signed":true,"request_digest_signed":false,"new_start_count":0,"target_effect_count":0}
+test tests::review_stale_epoch_refusal_authenticates_preparation_scope ... ok
+{"case":"request_required_sequence","supplied_offline":true,"local_effects":1,"receiver_replays":2,"observer_settled":true,"successor_pair_recovered":true,"signed_epoch_denied":true,"start_recovered":true}
+test tests::review_request_required_anchor_completes_one_effect_and_handoff ... ok
+{"case":"expiry_after_issuance","receiver_error":"denied","state":"held","original_bytes_recovered":true,"new_start_count":0,"target_effect_count":0}
+test tests::review_expired_issued_start_is_held_without_effect_or_reissue ... ok
+{"case":"expiry_during_writer_wait","live_at_sqlite_wait":true,"error":"expired_start_request","state_after_expiry":"reserved","recoverable_after_expiry":false,"later_start_count":1,"target_effect_count":0}
+test tests::review_expiration_while_waiting_for_origin_writer ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 4.05s
+
+exit=0
