@@ -1,0 +1,21 @@
+{
+  "scenarios": {
+    "stable_reuse": {"windows": [{"tick": 10, "acquire": "full"}, {"tick": 11}, {"tick": 12}, {"tick": 13}]},
+    "always_acquire": {"windows": [{"tick": 10, "acquire": "full"}, {"tick": 11, "acquire": "full"}, {"tick": 12, "acquire": "full"}, {"tick": 13, "acquire": "full"}]},
+    "expiry": {"windows": [{"tick": 10, "acquire": "full", "lifetime": 3}, {"tick": 11}, {"tick": 12}, {"tick": 13}]},
+    "renewal": {"windows": [{"tick": 10, "acquire": "full", "lifetime": 3}, {"tick": 11}, {"tick": 12}, {"tick": 13, "acquire": "full"}]},
+    "witness_revoked": {"windows": [{"tick": 10, "acquire": "full"}, {"tick": 11, "revoked_witnesses": ["two"]}]},
+    "proof_revoked": {"windows": [{"tick": 10, "acquire": "full"}, {"tick": 11, "certificate_revoked": true}]},
+    "epoch_advanced": {"windows": [{"tick": 10, "acquire": "full"}, {"tick": 11, "epoch": 2}]},
+    "late_governing_revision": {"windows": [{"tick": 10, "acquire": "full"}, {"tick": 11, "new_snapshot": true}]},
+    "replayed_status": {"windows": [{"tick": 10, "acquire": "full"}, {"tick": 11, "status": "replayed"}]},
+    "status_timeout": {"windows": [{"tick": 10, "acquire": "full"}, {"tick": 11, "status": "timeout"}]},
+    "altered_status": {"windows": [{"tick": 10, "acquire": "full"}, {"tick": 11, "status": "tampered"}]},
+    "signed_dissent": {"windows": [{"tick": 10, "acquire": "dissent"}]},
+    "duplicate_role": {"windows": [{"tick": 10, "acquire": "duplicate"}]},
+    "acquisition_timeout": {"windows": [{"tick": 10, "acquire": "timeout"}]},
+    "fully_unavailable": {"windows": [{"tick": 10}]},
+    "charged_extra_relay": {"windows": [{"tick": 10, "acquire": "full", "extra_relays": 3}]},
+    "grant_denied_after_acquisition": {"fixed_budget": false, "windows": [{"tick": 10, "acquire": "full"}, {"tick": 11, "deny_root": "closure-a"}]}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "source": "Existing labelled twelve-root source oracle, with the declared two diagnostic changes below. Costs derived from the planned addressable operations, not recorded program output.",
+  "scenarios": {
+    "stable_reuse": {"contacts": [16, 13, 13, 13], "uses": [4, 4, 4, 4], "reason": ["qualified", "qualified", "qualified", "qualified"]},
+    "always_acquire": {"contacts": [16, 16, 16, 16], "uses": [4, 4, 4, 4], "reason": ["qualified", "qualified", "qualified", "qualified"]},
+    "expiry": {"contacts": [16, 13, 13, 27], "uses": [4, 4, 4, 0], "reason": ["qualified", "qualified", "qualified", "lease"]},
+    "renewal": {"contacts": [16, 13, 13, 16], "uses": [4, 4, 4, 4], "reason": ["qualified", "qualified", "qualified", "qualified"]},
+    "witness_revoked": {"contacts": [16, 27], "uses": [4, 0], "reason": ["qualified", "quorum"]},
+    "proof_revoked": {"contacts": [16, 27], "uses": [4, 0], "reason": ["qualified", "revoked"]},
+    "epoch_advanced": {"contacts": [16, 27], "uses": [4, 0], "reason": ["qualified", "context"]},
+    "late_governing_revision": {"contacts": [16, 27], "uses": [4, 0], "reason": ["qualified", "context"], "source_override": {"11": {"closure-a": "select:tuesday"}}},
+    "replayed_status": {"contacts": [16, 27], "uses": [4, 0], "reason": ["qualified", "status"]},
+    "status_timeout": {"contacts": [16, 27], "uses": [4, 0], "reason": ["qualified", "status"]},
+    "altered_status": {"contacts": [16, 27], "uses": [4, 0], "reason": ["qualified", "status"]},
+    "signed_dissent": {"contacts": [30], "uses": [0], "reason": ["disagreement"]},
+    "duplicate_role": {"contacts": [30], "uses": [0], "reason": ["quorum"]},
+    "acquisition_timeout": {"contacts": [30], "uses": [0], "reason": ["no-proof"]},
+    "fully_unavailable": {"contacts": [26], "uses": [0], "reason": ["no-proof"]},
+    "charged_extra_relay": {"contacts": [19], "uses": [4], "reason": ["qualified"]},
+    "grant_denied_after_acquisition": {"contacts": [16, 13], "uses": [4, 3], "reason": ["qualified", "qualified"], "source_override": {"11": {"closure-a": "not_evaluated"}}, "broadcast": [26, 23]}
+  },
+  "cost_gate_facts": {"limit": 18, "stable_total": 55, "always_acquire_total": 64, "expiry_total": 69, "renewal_total": 58}
+}

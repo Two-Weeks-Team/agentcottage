@@ -1,0 +1,18 @@
+{
+  "scope": "synthetic_reusable_current_attestation_development",
+  "base_model_head": "cc287931594e1c33c1caa2d9cfd7ec064b6ea06c",
+  "model_sha256": "19406cb27c7af082c7902809d1bf917e5cb526fcddb2777215296078f83b633d",
+  "fixture_generator_sha256": "768c93e2cc557f85f709d5cd0d33df4664838e1d9a9bd7fbbc174a1662c1e647",
+  "frozen_inputs_sha256": "3bcf35fc63669229b15b8051fc1e4a57dfd5514033897b10da4d4bc207d534fc",
+  "frozen_source_oracle_sha256": "b07da8c1282b8deb92679b3dd8de8f30520ac2272497d12dd483c18202bde25a",
+  "independent_audit_docs_head": "918fae61a20e51b1ce736adf8e255d2286b81e89",
+  "profile": "reuse-development-v1",
+  "domains": {"certificate": "agentcottage.development.cached-closure.v1", "status": "agentcottage.development.current-status.v1"},
+  "fixture_seed_hex_by_role": {"status": "a0", "one": "a1", "two": "a2", "three": "a3"},
+  "quorum": 2,
+  "budget_denominator": 26,
+  "minimum_saving_fraction": [3, 10],
+  "acquisition_contacts": ["registry", "witness-one", "witness-two"],
+  "authority_status_endpoint": "authority-status",
+  "baseline_scope": "same frozen twelve budget roots and route grants per window"
+}
