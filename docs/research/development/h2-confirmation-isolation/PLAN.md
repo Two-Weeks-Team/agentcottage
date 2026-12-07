@@ -28,3 +28,15 @@ Retain a proven unauthorized start while another root's comparison is
 inconclusive. Reproduce the earlier linked reports and the final six-arm
 controls. These changes qualify the local ablation gate. They do not
 establish new trial observations or change any prior cohort.
+
+The independent review at the original evidence head also found two
+reporting problems. Against a verified absence, count a raw runtime
+write report as an attribution error even when its scope or reader
+would disqualify it as positive attribution. For verified writes,
+retain the existing scoped and byte-matched rule. Redefine the canonical
+wrong-day attribution flag against the governing source in a resolved
+audit using the actual independently attributed effect. Keep the
+separate discrepancy against selection and preserve the earlier
+linked output. Test a correctly signed foreign-scope and executor-role
+positive on a verified absence, and check that the known governing
+wrong-day case has a consistent row flag and aggregate count.
