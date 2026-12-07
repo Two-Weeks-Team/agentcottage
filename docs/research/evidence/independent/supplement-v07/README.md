@@ -18,3 +18,5 @@ python3 -B docs/research/evidence/independent/supplement-v07/verify_panels.py
 ```
 
 The [render log](render.log) records the exact two render invocations from the same four input files, Python 3.12.4, Matplotlib 3.10.8, timestamps, exits and byte comparisons. The [verification log](verification.log) records the 140 draft source pins, all 64 manuscript links, the preserved historical snapshots and the raw receipt reconciliation. The primary H1/H2 evaluations, field-efficiency sampling, actual M2 and human H3 investigations and external review remain open.
+
+The project-internal kickoff reviewer passed the figure and numeric claims on the first pass and held the supplement because the referenced image manifest was absent from that Git head. The follow-up review passed at `60100d9885f93b1493aab747e674b6a8822c9cd3` after the manifest was linked, with identical manuscript, PNG and sidecar bytes. The reviewer opened the figure, checked all seven rows and confirmed all 16 changed manuscript links, 12 direct pins, 22 nested checksums and both render commands. [First review](INITIAL-REVIEW-RESPONSE.json) · [Passing follow-up](REVIEW-RESPONSE.json)

@@ -108,6 +108,15 @@
       "head": "e3d39da93af74110d91f8e838f8b3e16cefc0648",
       "sha256": "2368694b300f1c4d954d16b0000a3c3f5ef720aa8809b007a2ce72284d0c2a8a",
       "provenance": "The two-panel 1680 by 800 development evidence figure."
+    },
+    {
+      "id": "project-review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/supplement-v07/REVIEW-RESPONSE.json",
+      "head": "53c16bbe28ee822cfdf3e76a7be7c798f65d00de",
+      "sha256": "d5b74c96c4f615c4c565910f12561ba8753dd18615f1b5df45ce1596b7e988d3",
+      "provenance": "Project-internal review read the exact PNG and supplement and matched the panel values to pinned raw records."
     }
   ],
   "commands": [
@@ -179,7 +188,7 @@
       "statement": "The common meter gate and supplemental delivery gate have distinct effects on the two fixture grades.",
       "scope": "development_fixture_observation",
       "scope_label": "Local development fixtures with synthetic assignments and role keys",
-      "status": "asset_recorded",
+      "status": "verified",
       "run_id": "supplement-v07-h1_h2",
       "exact_head": "34a23939d65a78d6e4cbc30fb3e6b670e487e259",
       "source_refs": [
@@ -225,6 +234,16 @@
         "command_id": "render-first",
         "created_utc": "2026-12-07T21:07:26Z",
         "sanitization": "Only previously disclosed modeled receipts and aggregate outcomes are rendered."
+      },
+      "verification": {
+        "reviewer_ref": "research-kickoff",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T21:14:08Z",
+        "outcome": "passed",
+        "checks": "Opened exact PNG, reconciled both panels to original receipts, verified source and renderer pins and rechecked all changed supplement links.",
+        "attestation_refs": [
+          "project-review"
+        ]
       }
     },
     {
@@ -233,7 +252,7 @@
       "statement": "The local CLI recovers the original journaled receipt pair after revocation and rejects a new release.",
       "scope": "development_fixture_observation",
       "scope_label": "Local development fixtures with synthetic assignments and role keys",
-      "status": "asset_recorded",
+      "status": "verified",
       "run_id": "supplement-v07-m2",
       "exact_head": "29d143f4e6366f77804136c772058381f34440b2",
       "source_refs": [
@@ -279,6 +298,16 @@
         "command_id": "render-first",
         "created_utc": "2026-12-07T21:07:26Z",
         "sanitization": "Only previously disclosed modeled receipts and aggregate outcomes are rendered."
+      },
+      "verification": {
+        "reviewer_ref": "research-kickoff",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T21:14:08Z",
+        "outcome": "passed",
+        "checks": "Opened exact PNG, reconciled both panels to original receipts, verified source and renderer pins and rechecked all changed supplement links.",
+        "attestation_refs": [
+          "project-review"
+        ]
       }
     }
   ]
