@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.21 · 2026-12-08
+Execution record v1.22 · 2026-12-08
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
@@ -97,6 +97,9 @@ closure root. With two first-attachment losses and one assigned extra
 contact it used 17–18 of 26 contacts, scoring 12/12 exact in each of 18
 cells. Absent or cross-root preloads used 19. Preparation and delivery
 provenance, shared Claude peer review and a new sealed evaluation remain open.
+The separate exact-head development review at
+`544b6d5:docs/research/evidence/independent/h1-preloaded-proof/README.md`
+reproduced the source tally, contact accounting and figure.
 
 The coordinator reviewed the first H1 preload candidate and evidence.
 The supplied two-charge profiles represent an acquisition timeout and
@@ -105,6 +108,7 @@ separates an assigned refresh charge in a prospective replay and requires
 one accounting basis per proof-reliant arm and root. As the extra modeled
 refresh takes two different loss masks to 18 or 19 requests, both
 results are retained. Independent receipt provenance remains open.
+Coordinator verification closed the two follow-up findings at `6426f0f`.
 
 The [crossed development intake](development/h1-crossed-integration/README.md)
 reconciled 144 public profiles with the candidate, schedule broadcast
@@ -175,6 +179,7 @@ the distributions for validation and enrollment decisions.
 | H2 pinned inquiry and effect development | Map actual fixture dispatches and captured grant and source to independently read target effects. | Five query sessions and thirteen fixture trials reconciled. Both wrong-day effects retained, thirteen grant decisions matched, and confirmation disagreements were one for the observer and five for the executor. [Pinned fixture replay](development/h2-effects/README.md) |
 | H2 actual-write development correction | Score observer attribution of a write different from the correct selection, separately from intended effect confirmation. Keep confidential-path diagnostics static. | Correct day-81 selection, observed day-80 write and absent intended confirmation replayed. The prior thirteen-case artifacts matched. [Actual-write replay](development/h2-actual-attribution/README.md) |
 | H2 paired source development | Equal ordered contacts and reply bytes for versioned and unversioned source selection. Score actual writes, attribution and grants independently. | Five paired cases and ten disposable effect records reconciled. Versioned source 5/5 versus unversioned 2/5. Both arms 5/5 on action grants. The unversioned arm had two starts and writes on source holds. [Paired ablation](development/h2-paired-source/README.md) |
+| H2 audit completeness | Verified write, verified absence and unresolved audit remain distinct over all assigned scope and grant records. | The local three-case audit retained one unresolved row with a source error and granted start. Effect outcomes for that row were withheld, and the scorer reported incomplete audit. Prior scores reproduced. Independent audit custody and new holdout remain open. [Audit completeness replay](development/h2-unresolved-audit/README.md) |
 | Native M2 | Distinct Orca identities, typed intent/start/effect, target read-back, recovery and successor receipts, bounded one-effect run. | Paired machines and clean target observed. Local fixtures cover signed preparation, start, read-back, replay, successor receipts, an attributed post-revocation denial and the signed role-specific journal pair. An origin-only process test now verifies the denial channel and byte-exact recovery after separate CLI invocations. Actor enrollment and the empirical run over the paired route remain open. [Native preflight](M2-PREFLIGHT.md) · [Signed wire workflow](M2-WIRE-RECEIPTS.md) · [Post-revocation evidence](M2-REVOCATION-EVIDENCE.md) · [Journal enrollment](M2-ENROLLED-JOURNALS.md) |
 | H3 feasibility | Independently scored real episodes, complete assignments, variance and coverage/power analysis, approved time and access. | Frozen-input validation and descriptive intake implemented and locally tested. Pending 18 already authorized and consented qualified operators, eligible real workloads, separate measurement and budget/time bounds. [H3 intake](H3-FEASIBILITY-INPUT.md) · [Latest preflight](2026-12-07-LIVE-PREREQUISITES.md) |
 | H3 estimator sensitivity | Retain missing and stopped assignments, reject envelope discrepancies, and check candidate method precision under stated assumptions. | Conditional bounded screen retained the denominator and left the deterministic design alternative unresolved at 60 triples. The provisional paired-t tail witness replayed. Actual pilot distributions and selected method remain open. [Bounded screen](development/h3-bounded-screen/README.md) |
