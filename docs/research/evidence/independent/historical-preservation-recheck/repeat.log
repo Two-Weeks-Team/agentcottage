@@ -1,0 +1,12 @@
+git -c gpg.format=ssh -c gpg.ssh.allowedSignersFile=/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-signers-8yges3ul/allowed-signers verify-tag f466027534bb62eeac4b152a44e7ce3d8210e8f0
+Good "git" signature for agentcottage-research with ED25519 key SHA256:i8dX2/6Sx+yQh/PyfiVE7BOe5ulfp9XITvFUMDgaOgA
+exit 0
+git -c gpg.format=ssh -c gpg.ssh.allowedSignersFile=/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-signers-8yges3ul/allowed-signers verify-tag 0dd2e3a8c100f47dc9f72f20c31a1120ba19dd76
+Good "git" signature for agentcottage-research with ED25519 key SHA256:i8dX2/6Sx+yQh/PyfiVE7BOe5ulfp9XITvFUMDgaOgA
+exit 0
+git -c gpg.format=ssh -c gpg.ssh.allowedSignersFile=/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-signers-8yges3ul/allowed-signers verify-tag 66a87cb7b6981aa3db5b86def52eb87687028906
+Good "git" signature for agentcottage-research with ED25519 key SHA256:i8dX2/6Sx+yQh/PyfiVE7BOe5ulfp9XITvFUMDgaOgA
+exit 0
+git -c gpg.format=ssh -c gpg.ssh.allowedSignersFile=/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/agentcottage-signers-8yges3ul/allowed-signers verify-tag c5bff0b55be6e37261740082b231c78c7b152300
+Good "git" signature for agentcottage-research with ED25519 key SHA256:i8dX2/6Sx+yQh/PyfiVE7BOe5ulfp9XITvFUMDgaOgA
+exit 0

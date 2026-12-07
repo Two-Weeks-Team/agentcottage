@@ -1,0 +1,126 @@
+{
+  "all_checks_matched": true,
+  "allowed_signers_sha256": "2a9582b305da7ff6c559d2397caeb80867e5400d2efba18251ad3b4481de2a4b",
+  "manuscript_v1_0": [
+    {
+      "checked_heads": {
+        "aee851c8e3a3714a056a48d5325200a960f596fc": "bc7f8784b5a8d2639117dd9804c3659309d970af30e43cbc03d58bf19fa8ca96"
+      },
+      "match": true,
+      "original_head": "cc68212672b6daa7d9d12aa8f1f775d2b7b62b54",
+      "path": "docs/research/manuscript/AGENTCOTTAGE.md",
+      "sha256": "bc7f8784b5a8d2639117dd9804c3659309d970af30e43cbc03d58bf19fa8ca96"
+    },
+    {
+      "checked_heads": {
+        "aee851c8e3a3714a056a48d5325200a960f596fc": "d6830d113fe5376306694ee2c22694ab63da8be1d02e13c8db8f19a34218bab0"
+      },
+      "match": true,
+      "original_head": "cc68212672b6daa7d9d12aa8f1f775d2b7b62b54",
+      "path": "output/pdf/AgentCottage-Manuscript.pdf",
+      "sha256": "d6830d113fe5376306694ee2c22694ab63da8be1d02e13c8db8f19a34218bab0"
+    }
+  ],
+  "new_experiment_authorizations_established": 0,
+  "protected_originals_accessed": 0,
+  "refs": [
+    {
+      "expected": "d54d8a9736b106cf8db53d9ca88387e7996ff225",
+      "match": true,
+      "observed": "d54d8a9736b106cf8db53d9ca88387e7996ff225",
+      "ref": "refs/heads/ComBba/agentcottage-stage1-methods-v0.11"
+    },
+    {
+      "expected": "1460755873575c1ef73734065f27cad6402078ad",
+      "match": true,
+      "observed": "1460755873575c1ef73734065f27cad6402078ad",
+      "ref": "refs/heads/main"
+    },
+    {
+      "expected": "f466027534bb62eeac4b152a44e7ce3d8210e8f0",
+      "match": true,
+      "observed": "f466027534bb62eeac4b152a44e7ce3d8210e8f0",
+      "ref": "refs/tags/research/prereg-v2.0"
+    },
+    {
+      "expected": "0dd2e3a8c100f47dc9f72f20c31a1120ba19dd76",
+      "match": true,
+      "observed": "0dd2e3a8c100f47dc9f72f20c31a1120ba19dd76",
+      "ref": "refs/tags/research/prereg-v2.1"
+    },
+    {
+      "expected": "66a87cb7b6981aa3db5b86def52eb87687028906",
+      "match": true,
+      "observed": "66a87cb7b6981aa3db5b86def52eb87687028906",
+      "ref": "refs/tags/research/r2-candidate-v0.2.0"
+    },
+    {
+      "expected": "c5bff0b55be6e37261740082b231c78c7b152300",
+      "match": true,
+      "observed": "c5bff0b55be6e37261740082b231c78c7b152300",
+      "ref": "refs/tags/research/r21-candidate-v0.2.1"
+    }
+  ],
+  "remote_refs_snapshot_sha256": "106c611a320afcc02a10074560f08b73169c3512c5dedfec290e359fe5f6f2ae",
+  "sanitized_results": [
+    {
+      "checked_heads": {
+        "388402c7776597fa8d6cb5c8ea4f88f367b092b7": "a50c0c84fdd56304bec3d403d4bfac6388696151e09f0842e4a41c6098be821f",
+        "aee851c8e3a3714a056a48d5325200a960f596fc": "a50c0c84fdd56304bec3d403d4bfac6388696151e09f0842e4a41c6098be821f"
+      },
+      "match": true,
+      "original_head": "911707590b25d3ef649c68aa3000960bfccb7cdc",
+      "path": "docs/research/R2-FIRST-RESULT.md",
+      "sha256": "a50c0c84fdd56304bec3d403d4bfac6388696151e09f0842e4a41c6098be821f"
+    },
+    {
+      "checked_heads": {
+        "388402c7776597fa8d6cb5c8ea4f88f367b092b7": "b96eb49a63f3bc3fcb56e680cede0689d67563b75d79d1b8eea43f448cf2090c",
+        "aee851c8e3a3714a056a48d5325200a960f596fc": "b96eb49a63f3bc3fcb56e680cede0689d67563b75d79d1b8eea43f448cf2090c"
+      },
+      "match": true,
+      "original_head": "911707590b25d3ef649c68aa3000960bfccb7cdc",
+      "path": "docs/research/2026-12-07-R21-FIRST-RESULT.md",
+      "sha256": "b96eb49a63f3bc3fcb56e680cede0689d67563b75d79d1b8eea43f448cf2090c"
+    }
+  ],
+  "scope": "historical reference preservation and approved artifact byte identity",
+  "signed_tags": [
+    {
+      "file": "docs/research/PREREGISTRATION-V2.md",
+      "file_sha256": "b33dd868a998b0ad95caf7b0dcaadb4232a9de0e00690296618e6eaac904d9b6",
+      "local_tag": "f466027534bb62eeac4b152a44e7ce3d8210e8f0",
+      "match": true,
+      "peeled_commit": "2c2971a5a9a429d025e0e5b3f1dbb211ff2cbb34",
+      "ref": "refs/tags/research/prereg-v2.0",
+      "signature_exit": 0
+    },
+    {
+      "file": "docs/research/PREREGISTRATION-V2.1.md",
+      "file_sha256": "e44cd84eaa852f87fe4af7fe2fda90f72fdfd844249d75648c852397d3584e05",
+      "local_tag": "0dd2e3a8c100f47dc9f72f20c31a1120ba19dd76",
+      "match": true,
+      "peeled_commit": "e94db70814c4d4a7528fbdc2307a815478bdb72f",
+      "ref": "refs/tags/research/prereg-v2.1",
+      "signature_exit": 0
+    },
+    {
+      "file": "docs/research/evidence/v2/R2-SHA256SUMS",
+      "file_sha256": "cf9985469df3cc9104f8210cc3baffa372180292cbbec1eb465779d360089114",
+      "local_tag": "66a87cb7b6981aa3db5b86def52eb87687028906",
+      "match": true,
+      "peeled_commit": "73481db4a349425e095f1e1e8ff09e83b06e21ee",
+      "ref": "refs/tags/research/r2-candidate-v0.2.0",
+      "signature_exit": 0
+    },
+    {
+      "file": "docs/research/evidence/v21/R21-SHA256SUMS",
+      "file_sha256": "670107111cd3e19f44efbff79aff81f7538d96cd836aa692fc37ddac9f73a54d",
+      "local_tag": "c5bff0b55be6e37261740082b231c78c7b152300",
+      "match": true,
+      "peeled_commit": "4a54d16c42006f2ffdcbcfb36e419efa0b325f38",
+      "ref": "refs/tags/research/r21-candidate-v0.2.1",
+      "signature_exit": 0
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "byte_comparison_exit": 0,
+  "first_verification_exit": 0,
+  "observed_end_utc": "2026-12-07T23:36:24Z",
+  "observed_start_utc": "2026-12-07T23:36:23Z",
+  "protected_originals_accessed": 0,
+  "remote_exit": 0,
+  "repeat_verification_exit": 0,
+  "source": "Git remote refs read from private project origin"
+}
