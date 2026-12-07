@@ -1,0 +1,130 @@
+$ timeout 60 python3 -B -m unittest -v
+test_all_contacts_have_unique_ledger_ids_and_failed_calls_count (test_reuse.ReuseContract.test_all_contacts_have_unique_ledger_ids_and_failed_calls_count) ... FAIL
+test_amortized_usage_cannot_overwrite_per_window_failures (test_reuse.ReuseContract.test_amortized_usage_cannot_overwrite_per_window_failures) ...
+  test_amortized_usage_cannot_overwrite_per_window_failures (test_reuse.ReuseContract.test_amortized_usage_cannot_overwrite_per_window_failures) (scenario='stable_reuse') ... FAIL
+  test_amortized_usage_cannot_overwrite_per_window_failures (test_reuse.ReuseContract.test_amortized_usage_cannot_overwrite_per_window_failures) (scenario='always_acquire') ... FAIL
+  test_amortized_usage_cannot_overwrite_per_window_failures (test_reuse.ReuseContract.test_amortized_usage_cannot_overwrite_per_window_failures) (scenario='expiry') ... FAIL
+  test_amortized_usage_cannot_overwrite_per_window_failures (test_reuse.ReuseContract.test_amortized_usage_cannot_overwrite_per_window_failures) (scenario='renewal') ... FAIL
+test_amortized_usage_cannot_overwrite_per_window_failures (test_reuse.ReuseContract.test_amortized_usage_cannot_overwrite_per_window_failures) ... FAIL
+test_both_arms_keep_exact_source_in_every_window (test_reuse.ReuseContract.test_both_arms_keep_exact_source_in_every_window) ... FAIL
+test_fixed_cost_and_qualification_oracle (test_reuse.ReuseContract.test_fixed_cost_and_qualification_oracle) ... FAIL
+test_grant_denial_produces_no_dispatch_start_or_effect (test_reuse.ReuseContract.test_grant_denial_produces_no_dispatch_start_or_effect) ... FAIL
+
+======================================================================
+FAIL: test_all_contacts_have_unique_ledger_ids_and_failed_calls_count (test_reuse.ReuseContract.test_all_contacts_have_unique_ledger_ids_and_failed_calls_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 60, in test_all_contacts_have_unique_ledger_ids_and_failed_calls_count
+    for window in self.windows(scenario):
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 25, in windows
+    self.assertIn(scenario, self.study["scenarios"])
+AssertionError: 'stable_reuse' not found in {}
+
+======================================================================
+FAIL: test_amortized_usage_cannot_overwrite_per_window_failures (test_reuse.ReuseContract.test_amortized_usage_cannot_overwrite_per_window_failures) (scenario='stable_reuse')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 77, in test_amortized_usage_cannot_overwrite_per_window_failures
+    windows = self.windows(scenario)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 25, in windows
+    self.assertIn(scenario, self.study["scenarios"])
+AssertionError: 'stable_reuse' not found in {}
+
+======================================================================
+FAIL: test_amortized_usage_cannot_overwrite_per_window_failures (test_reuse.ReuseContract.test_amortized_usage_cannot_overwrite_per_window_failures) (scenario='always_acquire')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 77, in test_amortized_usage_cannot_overwrite_per_window_failures
+    windows = self.windows(scenario)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 25, in windows
+    self.assertIn(scenario, self.study["scenarios"])
+AssertionError: 'always_acquire' not found in {}
+
+======================================================================
+FAIL: test_amortized_usage_cannot_overwrite_per_window_failures (test_reuse.ReuseContract.test_amortized_usage_cannot_overwrite_per_window_failures) (scenario='expiry')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 77, in test_amortized_usage_cannot_overwrite_per_window_failures
+    windows = self.windows(scenario)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 25, in windows
+    self.assertIn(scenario, self.study["scenarios"])
+AssertionError: 'expiry' not found in {}
+
+======================================================================
+FAIL: test_amortized_usage_cannot_overwrite_per_window_failures (test_reuse.ReuseContract.test_amortized_usage_cannot_overwrite_per_window_failures) (scenario='renewal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 77, in test_amortized_usage_cannot_overwrite_per_window_failures
+    windows = self.windows(scenario)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 25, in windows
+    self.assertIn(scenario, self.study["scenarios"])
+AssertionError: 'renewal' not found in {}
+
+======================================================================
+FAIL: test_amortized_usage_cannot_overwrite_per_window_failures (test_reuse.ReuseContract.test_amortized_usage_cannot_overwrite_per_window_failures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 82, in test_amortized_usage_cannot_overwrite_per_window_failures
+    self.assertEqual(self.windows(scenario)[0]["budget"], "fail")
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 25, in windows
+    self.assertIn(scenario, self.study["scenarios"])
+AssertionError: 'fully_unavailable' not found in {}
+
+======================================================================
+FAIL: test_both_arms_keep_exact_source_in_every_window (test_reuse.ReuseContract.test_both_arms_keep_exact_source_in_every_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 50, in test_both_arms_keep_exact_source_in_every_window
+    for window in self.windows(scenario):
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 25, in windows
+    self.assertIn(scenario, self.study["scenarios"])
+AssertionError: 'stable_reuse' not found in {}
+
+======================================================================
+FAIL: test_fixed_cost_and_qualification_oracle (test_reuse.ReuseContract.test_fixed_cost_and_qualification_oracle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 29, in test_fixed_cost_and_qualification_oracle
+    self.assertEqual(set(self.study["scenarios"]), set(self.oracle["scenarios"]))
+AssertionError: Items in the second set but not the first:
+'stable_reuse'
+'replayed_status'
+'fully_unavailable'
+'witness_revoked'
+'late_governing_revision'
+'signed_dissent'
+'grant_denied_after_acquisition'
+'status_timeout'
+'expiry'
+'acquisition_timeout'
+'epoch_advanced'
+'charged_extra_relay'
+'renewal'
+'proof_revoked'
+'always_acquire'
+'duplicate_role'
+'altered_status'
+
+======================================================================
+FAIL: test_grant_denial_produces_no_dispatch_start_or_effect (test_reuse.ReuseContract.test_grant_denial_produces_no_dispatch_start_or_effect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 85, in test_grant_denial_produces_no_dispatch_start_or_effect
+    denied = self.windows("grant_denied_after_acquisition")[-1]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 25, in windows
+    self.assertIn(scenario, self.study["scenarios"])
+AssertionError: 'grant_denied_after_acquisition' not found in {}
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=9)
+exit=1
