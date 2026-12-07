@@ -1,0 +1,21 @@
+{
+  "scope": "synthetic H3 assignment and preallocation commitment controls",
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "blocks": [
+    {"id":"development-block-0","counter":0,"first_byte":140,"sorted_arms":["history_matched","staffed","current_context"]},
+    {"id":"development-block-1","counter":0,"first_byte":131,"sorted_arms":["current_context","history_matched","staffed"]},
+    {"id":"development-block-2","counter":0,"first_byte":65,"sorted_arms":["current_context","history_matched","staffed"]},
+    {"id":"development-block-3","counter":0,"first_byte":34,"sorted_arms":["current_context","staffed","history_matched"]},
+    {"id":"development-block-4","counter":0,"first_byte":36,"sorted_arms":["staffed","history_matched","current_context"]},
+    {"id":"development-block-5","counter":1,"first_byte":204,"sorted_arms":["staffed","history_matched","current_context"]}
+  ],
+  "expected_controls": {
+    "complete":{"exit":0,"blocks":6,"episodes":18,"roster_matches":true,"seed_matches":true,"minimum_met":true},
+    "short":{"exit":0,"blocks":5,"episodes":15,"roster_matches":false,"seed_matches":true,"minimum_met":false},
+    "changed_block":{"exit":0,"blocks":6,"episodes":18,"roster_matches":false,"seed_matches":true,"minimum_met":true},
+    "changed_seed":{"exit":0,"blocks":6,"episodes":18,"roster_matches":true,"seed_matches":false,"minimum_met":true},
+    "wrong_arm":{"exit":2,"reason":"arm differs from the frozen seed"},
+    "wrong_seed_pin":{"exit":2,"reason":"assignment seed differs from its supplied commitment"},
+    "wrong_plan_pin":{"exit":2,"reason":"input bytes differ from the supplied freeze digest"}
+  }
+}
