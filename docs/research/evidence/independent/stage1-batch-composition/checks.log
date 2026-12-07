@@ -1,0 +1,19 @@
+$ timeout 35 python3 -B <independent-worktree>/docs/research/evidence/independent/stage1-batch-composition/verify_composition.py ../target/debug/agentcottage-research ../replay ../independent-repeat
+{"assessed_outputs": 8, "omitted_batch_attempt": {"cancelled_before_send": 0, "confirmed_attempts": 91, "issues": [{"channel": "registry", "kind": "transport_only", "nonce": "135aef6d9daa1b935f45d4aac036468c3470f3f333ac72858409a6b1396d6336", "observed": {"dispatch_ordinal": 1, "outcome": "delivered", "state": "attempted"}, "phase": "before_episode", "request_sha256": "8111809c8f7f82553925c2475b3222ca52bd0ea8554826221c9bd681c6b55241", "run": "relay-0001-erased-1-complete.candidate.public-closure-0"}], "matched_attempts": 90, "pending_boundaries": 0}, "admitted_stdout_sha256": "1558f3f677efa2054a44e014cfee144ded2265d6fe6417438b05bc0c373e0b55"}
+exit=0
+$ cmp ../independent-first/first.json ../independent-repeat/first.json
+exit=0
+$ cmp ../independent-check/omitted-batch-attempt/stdout.json ../independent-first/omitted-batch-attempt/stdout.json
+exit=0
+$ cmp first and repeated omitted-batch-attempt/cost.json
+exit=0
+$ cmp first and repeated omitted-batch-attempt/runs.json
+exit=0
+$ cmp first and repeated omitted-batch-attempt/joint.json
+exit=0
+$ cmp first and repeated omitted-batch-attempt/exit.txt
+exit=0
+$ cmp first and repeated omitted-batch-attempt/stdout.json
+exit=0
+$ cmp first and repeated omitted-batch-attempt/stderr.log
+exit=0
