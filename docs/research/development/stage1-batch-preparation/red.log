@@ -1,0 +1,11 @@
+$ timeout 40 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml batch_keeps_order_and_rejects_every_row_when_one_scope_is_invalid
+   Compiling agentcottage-research v0.2.1 ($CHECKOUT/docs/research/r2)
+error[E0425]: cannot find function `prepare_batch` in module `witness`
+   --> src/tests/witness_preparation.rs:122:18
+    |
+122 |         witness::prepare_batch(&trust, batch)
+    |                  ^^^^^^^^^^^^^ not found in `witness`
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `agentcottage-research` (bin "agentcottage-research" test) due to 1 previous error
+exit=101

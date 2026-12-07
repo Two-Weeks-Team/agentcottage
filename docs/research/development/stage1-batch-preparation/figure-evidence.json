@@ -1,0 +1,31 @@
+{
+  "png_sha256": "c72f73426f4ec8be154297464a85ffa9c06cb00d6f8b9e81884b836d119e53e8",
+  "pr35_individual_preparation": {
+    "broadcast": 26,
+    "candidate": 22,
+    "exact": 12,
+    "member": "proof-replayed/stdout.json",
+    "preparation": 5,
+    "profile_disposition": "failed",
+    "sha256": "f922c93f5dbd0d296834e376fe400814923d87b25c2c30e56059b627438553d0"
+  },
+  "schema": "agentcottage.h1.batch-figure.v1",
+  "separate_refresh": {
+    "broadcast": 26,
+    "candidate": 19,
+    "exact": 12,
+    "member": "with-refresh/admitted/stdout.json",
+    "preparation": 2,
+    "profile_disposition": "failed",
+    "sha256": "a090da074ce8411b7dad9558a6ffba9d2f7d56e649be2d863f8a99dcee40f7dc"
+  },
+  "single_batch": {
+    "broadcast": 26,
+    "candidate": 18,
+    "exact": 12,
+    "member": "one-batch/admitted/stdout.json",
+    "preparation": 1,
+    "profile_disposition": "passed",
+    "sha256": "4f508f44592bf785252f442ff278768375b69702b0160567db45aed1b482ffd2"
+  }
+}

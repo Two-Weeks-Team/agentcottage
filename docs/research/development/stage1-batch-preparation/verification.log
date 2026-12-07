@@ -1,0 +1,73 @@
+Clean candidate archive d9d648ffdbbd374cda25d813f3558f4277765da9
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+Python 3.12.4
+48.0.0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml
+test result: ok. 80 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.20s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.09s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo build --offline --locked --manifest-path docs/research/r2/Cargo.toml
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/stage1-batch-preparation/replay.py $CANDIDATE $FROZEN_R21 $ADAPTER $OUT/first
+{"omitted_refresh":"transport_only","preparation_refusals":4,"prepared_roots":4,"schedule_requests":17,"separate_refresh":{"broadcast":26,"budget":"failed","candidate":19,"full_h1":"inconclusive","source_exact":12,"source_losses":0},"single_batch":{"broadcast":26,"budget":"passed","candidate":18,"full_h1":"inconclusive","source_exact":12,"source_losses":0}}
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/stage1-batch-preparation/replay.py $CANDIDATE $FROZEN_R21 $ADAPTER $OUT/second
+{"omitted_refresh":"transport_only","preparation_refusals":4,"prepared_roots":4,"schedule_requests":17,"separate_refresh":{"broadcast":26,"budget":"failed","candidate":19,"full_h1":"inconclusive","source_exact":12,"source_losses":0},"single_batch":{"broadcast":26,"budget":"passed","candidate":18,"full_h1":"inconclusive","source_exact":12,"source_losses":0}}
+exit=0
+
+$ diff -qr $OUT/first $OUT/second
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/stage1-proof-replay/replay.py $CANDIDATE $FROZEN_R21 $ADAPTER $OUT/pr35-control
+{"broadcast_contact_units":26,"candidate_contact_units":22,"candidate_source_exact":12,"charged_preparation_requests":5,"different_trust_pin":"inconclusive","forged_terminal":"inconclusive","observed_workload_budget":"failed","omitted_refresh":"transport_only","replayed_candidate_runs":12,"suppressed_reliance":"inconclusive","verified_proof_use":4}
+exit=0
+
+$ diff -qr $OUT/pr35-reference $OUT/pr35-control
+exit=0
+
+Initial harness qualification exited 1 after asserting full H1 failed on the refresh profile.
+Archived result inspection showed a failed supplied profile and an inconclusive full H1 matrix with 98 absent primary profiles.
+The harness now checks those two dispositions separately. No scorer rules or observed costs changed.
+
+$ timeout 20 uv run --offline --no-project --python 3.12 --with matplotlib==3.10.8 python -B $STAGE/render.py $STAGE/first.tar.gz $PRIOR/first.tar.gz $OUT/figure-replay
+exit=0
+$ cmp $STAGE/h1-batch-contacts.png $OUT/figure-replay/h1-batch-contacts.png
+exit=0
+$ cmp $STAGE/figure-evidence.json $OUT/figure-replay/figure-evidence.json
+exit=0

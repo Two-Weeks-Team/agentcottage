@@ -1,0 +1,1 @@
+{"omitted_refresh":"transport_only","preparation_refusals":4,"prepared_roots":4,"schedule_requests":17,"separate_refresh":{"broadcast":26,"budget":"failed","candidate":19,"full_h1":"inconclusive","source_exact":12,"source_losses":0},"single_batch":{"broadcast":26,"budget":"passed","candidate":18,"full_h1":"inconclusive","source_exact":12,"source_losses":0}}
