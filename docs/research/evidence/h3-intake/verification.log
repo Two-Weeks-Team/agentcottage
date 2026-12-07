@@ -1,0 +1,78 @@
+H3 feasibility intake development verification
+Accepted inputs require independently attested real records. No actual enrollment or observed episodes were available.
+Base bb86a25f6d980d1800a9c8f26c5b25bb9a5ffa5c (PR #9).
+Red check before envelope handling: cargo test --manifest-path docs/research/h3-feasibility/Cargo.toml --offline --locked keeps_cost_and_minutes_that_exceed_the_frozen_envelope exited 101 (E0609, missing discrepancy fields).
+
+$ rustc --version
+exit 0
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+
+$ cargo --version
+exit 0
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+
+$ git diff --check
+exit 0
+
+
+$ cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit 0
+
+
+$ cargo clippy --manifest-path docs/research/h3-feasibility/Cargo.toml --locked --offline --all-targets -- -D warnings
+exit 0
+Checking agentcottage-h3-feasibility v0.1.0 (/Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation/docs/research/h3-feasibility)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.50s
+
+$ cargo test --manifest-path docs/research/h3-feasibility/Cargo.toml --locked --offline
+exit 0
+Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running unittests src/lib.rs (docs/research/h3-feasibility/target/debug/deps/agentcottage_h3_feasibility-6c273e7f603d6c95)
+
+running 8 tests
+test tests::keeps_the_common_snapshot_out_of_the_current_context_arm ... ok
+test tests::frozen_allocation_is_reproducible_and_rejects_assignment_changes ... ok
+test tests::enforces_blinded_evaluator_separation_and_the_frozen_observation_link ... ok
+test tests::keeps_cost_and_minutes_that_exceed_the_frozen_envelope ... ok
+test tests::all_assigned_cases_remain_in_the_feasibility_denominator ... ok
+test tests::past_deadlines_and_missing_verification_keep_cases_in_denominator ... ok
+test tests::setup_is_counted_waiting_is_separate_and_complete_block_covariance_is_reported ... ok
+test tests::quarantines_fixture_data_bad_proofs_and_duplicate_active_minutes ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (docs/research/h3-feasibility/target/debug/deps/agentcottage_h3_feasibility-332ebaceb1aa8d1e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agentcottage_h3_feasibility
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo build --manifest-path docs/research/h3-feasibility/Cargo.toml --locked --offline
+exit 0
+Compiling agentcottage-h3-feasibility v0.1.0 (/Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation/docs/research/h3-feasibility)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.42s
+
+$ /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation/docs/research/h3-feasibility/target/debug/agentcottage-h3-feasibility allocate fixture-seed 544e62cee8033709e389e5b2755343d0d0fa8c4850215cfb6331717e80d1aea3 fixture-block-a fixture-a fixture-b fixture-c
+exit 0
+{"assignments":[{"arm":"history_matched","operator_id":"fixture-a"},{"arm":"staffed","operator_id":"fixture-b"},{"arm":"current_context","operator_id":"fixture-c"}],"block_id":"fixture-block-a"}
+
+$ /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation/docs/research/h3-feasibility/target/debug/agentcottage-h3-feasibility verify-plan fixture-plan.json 0000000000000000000000000000000000000000000000000000000000000000
+exit 2
+input bytes differ from the supplied freeze digest
+
+$ orca worktree ps --environment MacMiniHome --limit 100 --json
+exit 0
+{"list_truncated": false, "target": "native-validation-pilot", "attached_agents": 0}
+
+$ gh issue list --repo Two-Weeks-Team/agentcottage --state all --limit 100 --json number,title,state,labels
+exit 0
+[]
+
+The fixture CLI smoke used only generated development bytes and tested allocation output and freeze-digest refusal.
+Neither live prerequisite check produced a scoped M2 role enrollment or H3 participant and evidence records.

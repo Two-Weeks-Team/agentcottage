@@ -17,3 +17,5 @@ Use [preregistration v2.0](PREREGISTRATION-V2.md#h3--appointments-with-measured-
 | Feasibility decision | Completed episodes by arm, distribution and correlation of endpoints, missingness and stopping patterns, time/billing observability, simulation code and coverage/power report, numerical enrollment floor and signed external timestamp. |
 
 The independent steward retains consent and source records in the existing authorized workspace. A versioned research manifest may record their digests and pseudonymous evidence pointers. Assignment and private evidence must stay within the approved access and spending bounds. No real case assignment, recruitment, billing or episode measurement occurred in this preflight.
+
+The [feasibility input format and tool](H3-FEASIBILITY-INPUT.md) are ready for coordinator intake and local validation. The approved roster, independently recorded evidence and real measurements remain open.
