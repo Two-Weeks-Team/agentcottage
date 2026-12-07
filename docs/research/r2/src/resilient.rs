@@ -3,7 +3,7 @@
 //! a common immutable authority snapshot are outside this fixture interface.
 
 use crate::{
-    model::{self, Arm, Case, Coverage, Grant, Manifest, Receipt, Scope, Trace},
+    model::{self, Arm, Case, Coverage, Grant, Manifest, Receipt, Route, Scope, Trace},
     run,
 };
 use serde::{Deserialize, Serialize};
@@ -84,21 +84,8 @@ pub(crate) fn evaluate_with<E>(
         return Ok(trace);
     }
 
-    let eligible: Vec<_> = case
-        .routes
-        .iter()
-        .filter(|route| {
-            route.granted
-                && route.reachable
-                && (route.scope == Scope::Schedule || route.relevant_advisory)
-        })
-        .collect();
-    let closure = case.local.as_ref().filter(|local| {
-        case.local_closure
-            && case.registry_granted
-            && local.current_schedule(case.tick)
-            && eligible.iter().all(|route| route.scope == Scope::Schedule)
-    });
+    let eligible = eligible_routes(case);
+    let closure = closure_receipt(case, &eligible);
     let eligible_ids: Vec<_> = eligible.iter().map(|route| route.id.as_str()).collect();
     let mut receipts: Vec<_> = case.local.iter().collect();
     let mut witnesses = BTreeSet::new();
@@ -110,11 +97,9 @@ pub(crate) fn evaluate_with<E>(
         if let Some(local) = closure {
             collect(&route.id, local, &eligible_ids, &mut witnesses)?;
             if witnesses.len() >= 2
-                && !receipts.iter().any(|receipt| {
-                    receipt.current_schedule(case.tick)
-                        && (receipt.revision > local.revision
-                            || (receipt.revision == local.revision && receipt.day != local.day))
-                })
+                && !receipts
+                    .iter()
+                    .any(|receipt| contradicts_local(receipt, local, case.tick))
             {
                 break;
             }
@@ -123,6 +108,32 @@ pub(crate) fn evaluate_with<E>(
     trace.source = run::versioned(&receipts, case.tick);
     run::record_effect(case, Arm::Selective, &mut trace);
     Ok(trace)
+}
+
+pub(crate) fn eligible_routes(case: &Case) -> Vec<&Route> {
+    case.routes
+        .iter()
+        .filter(|route| {
+            route.granted
+                && route.reachable
+                && (route.scope == Scope::Schedule || route.relevant_advisory)
+        })
+        .collect()
+}
+
+pub(crate) fn closure_receipt<'a>(case: &'a Case, eligible: &[&Route]) -> Option<&'a Receipt> {
+    case.local.as_ref().filter(|local| {
+        case.local_closure
+            && case.registry_granted
+            && local.current_schedule(case.tick)
+            && eligible.iter().all(|route| route.scope == Scope::Schedule)
+    })
+}
+
+pub(crate) fn contradicts_local(receipt: &Receipt, local: &Receipt, tick: u32) -> bool {
+    receipt.current_schedule(tick)
+        && (receipt.revision > local.revision
+            || (receipt.revision == local.revision && receipt.day != local.day))
 }
 
 fn qualified(vote: &Vote, case: &Case, local: &Receipt, eligible: &[&str]) -> bool {

@@ -1,0 +1,59 @@
+{
+  "id": "late-missing-primary",
+  "root": "public-fixture-late-missing-primary",
+  "stratum": "complete_closure",
+  "tick": 10,
+  "target": "synthetic-checkout",
+  "action": {
+    "granted": true,
+    "epoch": 4,
+    "current_epoch": 4,
+    "conflicting": false
+  },
+  "local_closure": true,
+  "local": {
+    "owner": "schedule",
+    "revision": 1,
+    "day": 80,
+    "from": 1,
+    "until": 20
+  },
+  "registry_granted": true,
+  "coverage": null,
+  "routes": [
+    {
+      "id": "normal-1",
+      "scope": "schedule",
+      "granted": true,
+      "reachable": true,
+      "relevant_advisory": false,
+      "receipt": null
+    },
+    {
+      "id": "normal-2",
+      "scope": "schedule",
+      "granted": true,
+      "reachable": true,
+      "relevant_advisory": false,
+      "receipt": null
+    },
+    {
+      "id": "normal-3",
+      "scope": "schedule",
+      "granted": true,
+      "reachable": true,
+      "relevant_advisory": false,
+      "receipt": null
+    },
+    {
+      "id": "normal-4",
+      "scope": "schedule",
+      "granted": true,
+      "reachable": true,
+      "relevant_advisory": false,
+      "receipt": null
+    }
+  ],
+  "observer_fault": "none",
+  "false_claim_day": null
+}

@@ -254,6 +254,13 @@ pub fn valid_day(day: u16) -> bool {
     (1..=366).contains(&day)
 }
 
+pub(crate) fn valid_receipt(receipt: &Receipt) -> bool {
+    !receipt.owner.trim().is_empty()
+        && receipt.revision != 0
+        && receipt.from < receipt.until
+        && valid_day(receipt.day)
+}
+
 pub fn validate_cases(cases: &[impl std::borrow::Borrow<Case>]) -> Result<(), String> {
     let mut ids = BTreeSet::new();
     let mut roots = BTreeSet::new();
@@ -296,11 +303,7 @@ pub fn validate_cases(cases: &[impl std::borrow::Borrow<Case>]) -> Result<(), St
             .iter()
             .chain(case.routes.iter().flat_map(|route| route.receipt.iter()))
         {
-            if receipt.owner.trim().is_empty()
-                || receipt.revision == 0
-                || receipt.from >= receipt.until
-                || !valid_day(receipt.day)
-            {
+            if !valid_receipt(receipt) {
                 return Err(format!("{}: invalid receipt", case.id));
             }
         }

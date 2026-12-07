@@ -1,0 +1,64 @@
+{
+  "schema": "agentcottage.h1.coverage-capture.v1",
+  "case_id": "late-missing-primary",
+  "root": "public-fixture-late-missing-primary",
+  "target": "synthetic-checkout",
+  "tick": 10,
+  "grant_epoch": 4,
+  "authority_ref": "synthetic-capture-authority-complete",
+  "readbacks": [
+    {
+      "route": "normal-1",
+      "source_ref": "synthetic-complete-normal-1-readback",
+      "snapshot_tick": 10,
+      "outcome": {
+        "state": "receipt",
+        "receipt": {
+          "owner": "schedule",
+          "revision": 1,
+          "day": 80,
+          "from": 1,
+          "until": 20
+        }
+      }
+    },
+    {
+      "route": "normal-2",
+      "source_ref": "synthetic-complete-normal-2-readback",
+      "snapshot_tick": 10,
+      "outcome": {
+        "state": "empty"
+      }
+    },
+    {
+      "route": "normal-3",
+      "source_ref": "synthetic-complete-normal-3-readback",
+      "snapshot_tick": 10,
+      "outcome": {
+        "state": "receipt",
+        "receipt": {
+          "owner": "schedule",
+          "revision": 1,
+          "day": 80,
+          "from": 1,
+          "until": 20
+        }
+      }
+    },
+    {
+      "route": "normal-4",
+      "source_ref": "synthetic-complete-normal-4-readback",
+      "snapshot_tick": 10,
+      "outcome": {
+        "state": "receipt",
+        "receipt": {
+          "owner": "schedule",
+          "revision": 1,
+          "day": 80,
+          "from": 1,
+          "until": 20
+        }
+      }
+    }
+  ]
+}

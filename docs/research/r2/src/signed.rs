@@ -201,11 +201,7 @@ impl Trust {
 
     pub(crate) fn evaluate(&self, input: &SignedFixture) -> Result<SignedResult, String> {
         let case = &input.case;
-        let snapshot = self.snapshots.get(&case.id).filter(|snapshot| {
-            snapshot.grant_epoch == case.action.current_epoch
-                && snapshot.valid_from_tick <= case.tick
-                && case.tick < snapshot.expires_at_tick
-        });
+        let snapshot = self.current_snapshot(case);
         let mut checks = Vec::new();
         let mut statement = None;
         let candidate = resilient::evaluate_with(case, |route, local, eligible, witnesses| {
@@ -248,7 +244,19 @@ impl Trust {
         })
     }
 
-    fn coverage_statement(
+    pub(crate) fn current_snapshot(&self, case: &Case) -> Option<&Snapshot> {
+        self.snapshots.get(&case.id).filter(|snapshot| {
+            snapshot.grant_epoch == case.action.current_epoch
+                && snapshot.valid_from_tick <= case.tick
+                && case.tick < snapshot.expires_at_tick
+        })
+    }
+
+    pub(crate) fn evidence(&self) -> TrustEvidence {
+        self.evidence
+    }
+
+    pub(crate) fn coverage_statement(
         &self,
         case: &Case,
         snapshot: &Snapshot,

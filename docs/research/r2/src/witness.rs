@@ -1,8 +1,10 @@
 use crate::{
-    model::{Case, Receipt},
-    signed::Trust,
+    model::{self, Case, Grant, Receipt},
+    resilient,
+    signed::{Trust, TrustEvidence, digest_hex},
 };
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeSet;
 
 pub(crate) const SCHEMA: &str = "agentcottage.h1.coverage-capture.v1";
 
@@ -44,6 +46,7 @@ pub(crate) enum Outcome {
 #[derive(Debug, Serialize)]
 pub(crate) struct Prepared {
     pub scope: &'static str,
+    pub evidence: TrustEvidence,
     pub authority_ref: String,
     pub snapshot_sha256: String,
     pub statement_sha256: String,
@@ -51,10 +54,78 @@ pub(crate) struct Prepared {
     pub statement: String,
 }
 
-pub(crate) fn prepare(
-    _trust: &Trust,
-    _directory: &Case,
-    _bytes: &[u8],
-) -> Result<Prepared, String> {
-    Err("witness preflight not implemented".into())
+pub(crate) fn prepare(trust: &Trust, directory: &Case, bytes: &[u8]) -> Result<Prepared, String> {
+    model::validate_cases(std::slice::from_ref(directory))?;
+    if directory.routes.iter().any(|route| route.receipt.is_some()) {
+        return Err("the independent witness directory must omit remote receipts".into());
+    }
+    let eligible = resilient::eligible_routes(directory);
+    let local = resilient::closure_receipt(directory, &eligible)
+        .filter(|_| directory.action.disposition() == Grant::Granted && !eligible.is_empty())
+        .ok_or("the directory does not admit the current closure policy")?;
+    let snapshot = trust
+        .current_snapshot(directory)
+        .ok_or("no current pinned snapshot for the directory")?;
+    if digest_hex(bytes) != snapshot.snapshot_sha256 {
+        return Err("private readbacks do not match the pinned snapshot digest".into());
+    }
+    let capture: Capture = serde_json::from_slice(bytes).map_err(|error| error.to_string())?;
+    if capture.schema != SCHEMA
+        || capture.case_id != directory.id
+        || capture.root != directory.root
+        || capture.target != directory.target
+        || capture.tick != directory.tick
+        || capture.grant_epoch != snapshot.grant_epoch
+        || capture.authority_ref != snapshot.authority_ref
+    {
+        return Err(
+            "private capture scope differs from the pinned case directory and authority".into(),
+        );
+    }
+
+    let ordered: Vec<_> = eligible.iter().map(|route| route.id.as_str()).collect();
+    let expected: BTreeSet<_> = ordered.iter().copied().collect();
+    let mut checked = BTreeSet::new();
+    for readback in &capture.readbacks {
+        if !expected.contains(readback.route.as_str()) {
+            return Err("readbacks do not match the complete eligible directory".into());
+        }
+        if !checked.insert(readback.route.as_str()) {
+            return Err("duplicate route readback".into());
+        }
+        if readback.source_ref.trim().is_empty()
+            || readback.source_ref.trim() != readback.source_ref
+            || readback.source_ref.chars().any(char::is_control)
+            || readback.snapshot_tick != capture.tick
+        {
+            return Err("missing or inconsistent readback provenance".into());
+        }
+        match &readback.outcome {
+            Outcome::Receipt(receipt) => {
+                if !model::valid_receipt(receipt) {
+                    return Err("invalid readback receipt".into());
+                }
+                if resilient::contradicts_local(receipt, local, capture.tick) {
+                    return Err("snapshot has a contradictory governing receipt".into());
+                }
+            }
+            Outcome::Unavailable => return Err("snapshot has an unavailable route".into()),
+            Outcome::Empty => {}
+        }
+    }
+    if checked != expected {
+        return Err("readbacks do not match the complete eligible directory".into());
+    }
+
+    let message = trust.coverage_statement(directory, snapshot, local, &ordered)?;
+    let statement_sha256 = digest_hex(&message);
+    Ok(Prepared {
+        scope: "h1_private_witness_preparation_only",
+        evidence: trust.evidence(),
+        authority_ref: snapshot.authority_ref.clone(),
+        snapshot_sha256: snapshot.snapshot_sha256.clone(),
+        statement_sha256,
+        checked_routes: checked.len(),
+        statement: String::from_utf8(message).map_err(|error| error.to_string())?,
+    })
 }

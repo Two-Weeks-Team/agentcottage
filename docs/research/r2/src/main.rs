@@ -69,6 +69,21 @@ fn execute(args: &[String]) -> Result<u8, String> {
             emit(&profile.run(fixtures, fixtures_digest)?)?;
             Ok(0)
         }
+        [command, directory, directory_digest, trust, trust_digest, capture]
+            if command == "prepare-h1-coverage" =>
+        {
+            let directory = read_pinned(directory, directory_digest)?;
+            let trusted_bytes = fs::read(trust).map_err(|error| format!("{trust}: {error}"))?;
+            let profile = signed::Trust::from_pinned_bytes(&trusted_bytes, trust_digest)?;
+            let capture_bytes = fs::read(capture).map_err(|error| format!("{capture}: {error}"))?;
+            emit(&serde_json::json!({
+                "schema": "agentcottage.h1.witness-preparation.v1",
+                "directory_sha256": directory_digest,
+                "trust_sha256": trust_digest,
+                "prepared": witness::prepare(&profile, &directory, &capture_bytes)?
+            }))?;
+            Ok(0)
+        }
         [command, policy, policy_digest, meter, meter_digest, allocation, allocation_digest]
             if command == "audit-h1-ledger" =>
         {
@@ -97,7 +112,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             Ok(u8::from(!report.passed))
         }
         _ => Err(
-            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA"
+            "usage: run CASES | score CASES ORACLE TRACES | score-development CASES ORACLE TRACES | run-resilient-development FIXTURES | audit-h1-ledger POLICY POLICY_SHA METER METER_SHA ALLOCATION ALLOCATION_SHA | run-resilient-signed-development FIXTURES FIXTURES_SHA TRUST TRUST_SHA | prepare-h1-coverage DIRECTORY DIRECTORY_SHA TRUST TRUST_SHA CAPTURE"
                 .into(),
         ),
     }
