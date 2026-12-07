@@ -1,0 +1,12 @@
+$ python3 -B <review>/check_inline.py <historical archive> <three replay shards> <figure values> <independent result>
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h1-inline-relay/check_inline.py", line 176, in <module>
+    main()
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h1-inline-relay/check_inline.py", line 126, in main
+    attempts, local = verify_trace(raw, root, row, offered[root], startup, carrier, statements.get(root),
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h1-inline-relay/check_inline.py", line 58, in verify_trace
+    assert {**ordinary, "attachments": []} == offered[route]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit=1

@@ -1,0 +1,50 @@
+$ shasum -a 256 -c docs/research/development/h1-inline-relay/SHA256SUMS
+docs/research/development/h1-inline-relay/PLAN.md: OK
+docs/research/development/h1-inline-relay/README.md: OK
+docs/research/development/h1-inline-relay/replay.py: OK
+docs/research/development/h1-inline-relay/render.py: OK
+docs/research/development/h1-inline-relay/verification.log: OK
+docs/research/development/h1-inline-relay/summary.json: OK
+docs/research/development/h1-inline-relay/first.tar.gz: OK
+docs/research/development/h1-inline-relay/h1-inline-relay.png: OK
+docs/research/GOAL.md: OK
+docs/research/development/stage1-batch-delivery/replay.py: OK
+docs/research/development/stage1-batch-delivery/first.tar.gz: OK
+docs/research/development/stage1-batch-preparation/first.tar.gz: OK
+shasum: docs/research/r2/Cargo.lock: No such file or directory
+docs/research/r2/Cargo.lock: FAILED open or read
+shasum: docs/research/r2/Cargo.toml: No such file or directory
+docs/research/r2/Cargo.toml: FAILED open or read
+shasum: docs/research/r2/src/stream.rs: No such file or directory
+docs/research/r2/src/stream.rs: FAILED open or read
+shasum: docs/research/r2/src/witness.rs: No such file or directory
+docs/research/r2/src/witness.rs: FAILED open or read
+shasum: docs/research/r2/src/resilient.rs: No such file or directory
+docs/research/r2/src/resilient.rs: FAILED open or read
+shasum: docs/research/r2/src/signed.rs: No such file or directory
+docs/research/r2/src/signed.rs: FAILED open or read
+shasum: WARNING: 6 listed files could not be read
+First check exit=1. The initial extraction excluded the six listed Rust files.
+$ git archive 0bab6d0c6469164be4f4bfe096b54a0222084138 -- docs/research/r2 | tar -xf -
+exit=0
+$ shasum -a 256 -c docs/research/development/h1-inline-relay/SHA256SUMS
+docs/research/development/h1-inline-relay/PLAN.md: OK
+docs/research/development/h1-inline-relay/README.md: OK
+docs/research/development/h1-inline-relay/replay.py: OK
+docs/research/development/h1-inline-relay/render.py: OK
+docs/research/development/h1-inline-relay/verification.log: OK
+docs/research/development/h1-inline-relay/summary.json: OK
+docs/research/development/h1-inline-relay/first.tar.gz: OK
+docs/research/development/h1-inline-relay/h1-inline-relay.png: OK
+docs/research/GOAL.md: OK
+docs/research/development/stage1-batch-delivery/replay.py: OK
+docs/research/development/stage1-batch-delivery/first.tar.gz: OK
+docs/research/development/stage1-batch-preparation/first.tar.gz: OK
+docs/research/r2/Cargo.lock: OK
+docs/research/r2/Cargo.toml: OK
+docs/research/r2/src/stream.rs: OK
+docs/research/r2/src/witness.rs: OK
+docs/research/r2/src/resilient.rs: OK
+docs/research/r2/src/signed.rs: OK
+exit=0
+e74951612a4043c6e37c5d7bc16bb158cf326588fe5a5eec63577f89709077d5  docs/research/development/h1-inline-relay/SHA256SUMS

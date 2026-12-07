@@ -1,0 +1,14 @@
+$ python3 -c import\ sys,cryptography\;\ print\(sys.version.split\(\)\[0\],cryptography.__version__\)
+3.12.4 48.0.0
+exit=0
+$ timeout 35 python3 -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h1-inline-relay/check_inline.py docs/research/development/stage1-batch-preparation/first.tar.gz /tmp/agentcottage-inline-relay-review.ziyzJL/replay /tmp/agentcottage-inline-relay-review.ziyzJL/render-first/summary.json /tmp/agentcottage-inline-relay-review.ziyzJL/check-first.json
+Reconciled 1,200 processes, 392 local witness preparations, 784 signatures and 50 profiles. Headroom: {'0': 33, '1': 15, '2': 3, '4': 0}.
+exit=0
+$ timeout 35 python3 -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h1-inline-relay/check_inline.py docs/research/development/stage1-batch-preparation/first.tar.gz /tmp/agentcottage-inline-relay-review.ziyzJL/reference /tmp/agentcottage-inline-relay-review.ziyzJL/render-repeat/summary.json /tmp/agentcottage-inline-relay-review.ziyzJL/check-repeat.json
+Reconciled 1,200 processes, 392 local witness preparations, 784 signatures and 50 profiles. Headroom: {'0': 33, '1': 15, '2': 3, '4': 0}.
+exit=0
+$ cmp /tmp/agentcottage-inline-relay-review.ziyzJL/check-first.json /tmp/agentcottage-inline-relay-review.ziyzJL/check-repeat.json
+exit=0
+$ shasum -a 256 /tmp/agentcottage-inline-relay-review.ziyzJL/check-first.json
+4087f53bc67dfe1a863bb55983bd8935fd760ca7b4bb524e7caf280c36a933c6  /tmp/agentcottage-inline-relay-review.ziyzJL/check-first.json
+exit=0

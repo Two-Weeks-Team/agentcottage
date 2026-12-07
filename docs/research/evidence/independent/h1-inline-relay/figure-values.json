@@ -1,0 +1,44 @@
+{
+  "all_attachments_missing_control": 26,
+  "broadcast_contacts": 26,
+  "by_missing_first_attachment": [
+    {
+      "inline": 16,
+      "lost": 0,
+      "profiles": 3,
+      "separate": 17
+    },
+    {
+      "inline": 17,
+      "lost": 1,
+      "profiles": 12,
+      "separate": 18
+    },
+    {
+      "inline": 18,
+      "lost": 2,
+      "profiles": 18,
+      "separate": 19
+    },
+    {
+      "inline": 19,
+      "lost": 3,
+      "profiles": 12,
+      "separate": 20
+    },
+    {
+      "inline": 20,
+      "lost": 4,
+      "profiles": 3,
+      "separate": 21
+    }
+  ],
+  "case_pairs": 600,
+  "in_envelope_passed": 33,
+  "in_envelope_total": 33,
+  "local_witness_operations": 392,
+  "png_sha256": "5c62ccb8f6861a9ec2a3f4a92f9cd379e8fe0e38b9d2cfa326b035d3e934448e",
+  "primary_profiles_qualified": 0,
+  "separately_addressed_control": 19,
+  "stress_profiles": 15
+}
