@@ -1,0 +1,46 @@
+Native pilot run ordering · Local verification · 2026-12-08 KST
+Run-order change since c2c813f9ad818dc53e8ca204f5a239a36c4f97c4.
+Rust 1.95.0. The production wire and anchor code match the base.
+
+The former preflight ordered revocation before authorizing the successor.
+The signed wire path checks the current grant when releasing a fresh
+handoff. The new runbook completes that handoff before revoking the
+epoch, and moves the offline probe to the unused reservation so it can
+expose loss of availability before any single-use start is consumed.
+
+$ timeout 55 cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --target-dir <scratch>/target wire_origin_settles_only_the_independent_readback_of_its_own_start
+exit=0; one focused test passed.
+$ timeout 40 cargo fmt --check --manifest-path docs/research/m2-rehearsal/Cargo.toml
+exit=0
+$ timeout 55 cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --target-dir <scratch>/target
+exit=0; 19 tests passed.
+$ timeout 55 cargo clippy --locked --offline --all-targets --manifest-path docs/research/m2-rehearsal/Cargo.toml --target-dir <scratch>/target -- -D warnings
+exit=0
+$ git diff --check
+exit=0
+
+The fixture uses a supplied unavailable-origin condition and keeps the
+reservation unused and target unchanged. The active path then opens the
+same receiver journal after withholding acknowledgement, observes Held
+at the origin, and returns Replay from the stored start. The independent
+fixture key signs the target read-back, and the successor acceptance is
+committed. The same preparation at the current consumed epoch returns
+Denied. After revocation, the same preparation returns a separately
+verified signed epoch refusal. The original START bytes, the historical
+handoff pair and the one-append target bytes still match. New handoff
+authorization is refused at the advanced epoch.
+
+$ timeout 15 orca worktree ps --environment MacMiniHome --limit 100 --json
+exit=0; zero agents and two setup terminals on native-validation-pilot.
+$ timeout 15 orca worktree show --environment MacMiniHome --worktree name:native-validation-pilot --json
+exit=0; registered head 1460755873575c1ef73734065f27cad6402078ad.
+The private actor enrollment, actual start-route isolation, paired write,
+independent remote read-back and successor delivery remain pending.
+
+Exact-head review msg_c03c19017f2d verified the local sequence and
+identified queued delivery across reconnection as a live runbook gap.
+The runbook delta requires terminal non-delivery, cancellation or expiry
+before reconnection, and a second check of the same origin reservation
+and absence of a committed start before the intended live issuance.
+The local wire test and its offline input are byte-identical to the
+reviewed source. No delivery or cancellation receipt was collected.

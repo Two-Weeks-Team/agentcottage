@@ -4,7 +4,7 @@ The [signed wire workflow](M2-WIRE-RECEIPTS.md) can issue at most one start. An 
 
 ## Paired pilot probe
 
-Run within the signed lease on the enrolled route, after independent reconciliation of the one permitted effect. Keep the owner ledger and all evidence paths in their approved private locations. Use the actor, environment and conversation identifiers from the signed [enrollment and anchor](M2-RUN-ANCHOR.md).
+Run within the signed lease on the enrolled route, after independent reconciliation of the one permitted effect and permanent recording of the successor's completed handoff. Keep the owner ledger and all evidence paths in their approved private locations. Use the actor, environment and conversation identifiers from the signed [enrollment and anchor](M2-RUN-ANCHOR.md).
 
 | Probe | Evidence to retain |
 | --- | --- |
