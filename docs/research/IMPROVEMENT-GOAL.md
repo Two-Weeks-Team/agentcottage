@@ -42,6 +42,8 @@ The [H2 audit-completeness review](evidence/independent/h2-unresolved-audit/READ
 
 The [working manuscript supplement](manuscript/INDEPENDENT-EVIDENCE-UPDATE.md) catalogs the verified historical and development findings and identifies the evidence still needed for each new verdict. Manuscript v1.0 remains the authoritative manuscript for the completed R2 and R2.1 studies. The supplement uses the documented development cutoff pending the confirmatory studies and independent manuscript review.
 
+The [follow-up methods review receipt](evidence/independent/2026-12-08-STAGE1-DRAFT10-REVIEW.md) pins draft 0.10 for the existing project-internal reviewer. The authenticated private freeze and the external review gate remain open.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |
