@@ -17,9 +17,10 @@ M2 release-mode tests passed from the same source and remapped build path.
 | `m2-verify-anchor` | 707,520 | `6f34fa5c20124c4cc7d6ea20ad25b3240db7b227ba1d1353437965c0f49c5f61` |
 
 A fresh command in the existing paired preflight shell reported arm64,
-macOS 27.2.1 and the unchanged kickoff checkout. The actual README digest
+macOS 27.2.1 and the pinned kickoff HEAD. The actual README digest
 matched the [allowlisted baseline](../../M2-PREFLIGHT.md) and the path had
-no Git status entries. Orca accepted the read-only input. A readback
+no Git status entries. The full checkout status remains a separate run
+precondition. Orca accepted the read-only input. A readback
 using the prior cursor captured the command's complete marked output, and
 the mutation lookup returned `terminal.send` in state `completed`. The
 transport receipt and observed command output are recorded separately.
