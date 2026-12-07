@@ -1,10 +1,15 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.53 · 2026-12-08
+Execution record v1.54 · 2026-12-08
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
 `git fetch origin main` exited 0. Both the clean follow-on branch `ComBba/hypothesis-validation` and fetched `origin/main` pointed to kickoff PR #1 merge `1460755873575c1ef73734065f27cad6402078ad`. The kickoff branch, [protocol](PROTOCOL.md), original cases and oracle, [results](RESULTS.md), and [evidence checksums](evidence/SHA256SUMS) are preserved. R0’s locked Rust fixture may support the same fixture claim at the same digest. R1’s policies and revealed outcomes are development evidence.
+
+The [manuscript version index](manuscript/README.md) links v1.0 and the
+v1.1 update with their source, PDFs and evidence cutoffs. The revised
+manuscript keeps the sealed verdicts alongside conditional development
+results, the native run order and the outstanding real H3 study.
 
 ## Active follow-on milestone
 
