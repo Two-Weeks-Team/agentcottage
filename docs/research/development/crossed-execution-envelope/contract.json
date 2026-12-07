@@ -1,0 +1,15 @@
+{
+  "scope": "finite arithmetic on a retained three-arm public development grid",
+  "source_head": "6616ab38299370fffebc54593db11694a288a920",
+  "archive_path": "docs/research/development/h1-crossed-integration/first.tar.gz",
+  "archive_sha256": "2640a33f6965cd879e978f50cdd6d63aa4e40685e38c1c7a832c63aabb608ce3",
+  "arms": ["candidate", "schedule_broadcast", "frozen_r21"],
+  "registry_states": ["complete", "intermittent", "unavailable"],
+  "max_first_attachment_losses_in_primary": 2,
+  "expected_cells": 144,
+  "expected_primary_cells": 99,
+  "examined_integer_caps": [18, 26, 29, 30],
+  "recount_rule": "One request ID counts once physically and once for each distinct standalone beneficiary. Reconcile all meter IDs, allocations, charged arms and score rows before using any count.",
+  "cap_interpretation": "A complete retained arm trace exceeds a hypothetical cap if its reconciled standalone total is greater than the cap. This is arithmetic on retained attempts, not a simulated response to a runtime stop rule.",
+  "authority_scope": "The independent comparator and actual preparation, retry, renewal and field budgets are outside this archive. The final common execution ceiling and experiment authority remain open."
+}
