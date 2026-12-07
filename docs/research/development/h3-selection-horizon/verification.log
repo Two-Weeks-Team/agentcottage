@@ -1,0 +1,55 @@
+Clean Git archive acf51135670bbb86839263ef085453971987955e
+
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+SciPy 1.17.0
+$ timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml
+test result: ok. 64 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.88s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.88s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo build --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+exit=0
+
+$ python3 -B docs/research/development/h3-selection-horizon/probe.py <scratch>/horizon-target/debug/agentcottage-h3-feasibility docs/research/development/h3-selection-screen/first.tar.gz <scratch>/horizon-clean
+exit=0
+
+$ diff -qr <scratch>/horizon-first <scratch>/horizon-clean
+exit=0
+
+$ python3 -B docs/research/development/h3-joint-power/probe.py <scratch>/horizon-target/debug/agentcottage-h3-feasibility <scratch>/horizon-legacy
+exit=0
+
+$ diff -qr <scratch>/prior <scratch>/horizon-legacy
+exit=0
