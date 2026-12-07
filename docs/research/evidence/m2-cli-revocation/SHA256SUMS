@@ -1,0 +1,6 @@
+8d0a450cbfe02210bf84592a3663369876f8add07a17f982b3ce1be0899bde2d  docs/research/GOAL.md
+2ae8887d3fe2256520635ba673a1b5ab51fed7562ac9e5b92007212714ae7e5d  docs/research/M2-REVOCATION-EVIDENCE.md
+5876d0cbc47469440f5934ce6ae898708f2f2680f3b824a1a3c83353e7513fd5  docs/research/m2-rehearsal/Cargo.lock
+d8a3f661202648b761e698f96017f9d9fb97c64eee153f0010c4775f50f05093  docs/research/m2-rehearsal/tests/anchor.rs
+2bdcc5c1cb5bf5e83a57f9b0879ab523b893528bd1198f26739b59dfc63ee662  docs/research/m2-rehearsal/src/bin/m2-wire.rs
+f40c7d99ff7a3bbac200e6b9b290978f7716c7c400ed31080f64de81ffac0846  docs/research/evidence/m2-cli-revocation/verification.log

@@ -1,5 +1,6 @@
-use agentcottage_m2_rehearsal::digest;
+use agentcottage_m2_rehearsal::{APPENDIX, anchor, digest};
 use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
 use std::{
     fs,
     path::Path,
@@ -65,14 +66,9 @@ fn assert_wire_denied(
     inputs: &[&Path],
     reason: &str,
 ) {
-    let result = Command::new(env!("CARGO_BIN_EXE_m2-wire"))
-        .arg(operation)
-        .arg(directory)
-        .arg(pin)
-        .arg(database)
-        .args(inputs)
-        .output()
-        .unwrap();
+    let mut arguments = vec![database];
+    arguments.extend_from_slice(inputs);
+    let result = run_wire(directory, pin, operation, &arguments);
     let stderr = String::from_utf8_lossy(&result.stderr);
     assert_eq!(result.status.code(), Some(2), "{stderr}");
     assert!(
@@ -80,6 +76,23 @@ fn assert_wire_denied(
         "expected {reason:?}, received {stderr}"
     );
     assert!(result.stdout.is_empty());
+}
+
+fn run_wire(directory: &Path, pin: &str, operation: &str, inputs: &[&Path]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_m2-wire"))
+        .arg(operation)
+        .arg(directory)
+        .arg(pin)
+        .args(inputs)
+        .output()
+        .unwrap()
+}
+
+fn wire_stdout(directory: &Path, pin: &str, operation: &str, inputs: &[&Path]) -> Vec<u8> {
+    let result = run_wire(directory, pin, operation, inputs);
+    assert!(result.status.success(), "{operation}: {result:?}");
+    assert!(result.stderr.is_empty());
+    result.stdout
 }
 
 fn check_signed_journal_pair(root: &Path, pin: &str, legacy: &Value) {
@@ -160,10 +173,7 @@ fn check_signed_journal_pair(root: &Path, pin: &str, legacy: &Value) {
     sign(&root, legacy);
 }
 
-#[test]
-fn verifies_pinned_role_signatures_and_rejects_unauthorized_anchors() {
-    let directory = tempfile::tempdir().unwrap();
-    let root = directory.path();
+fn fixture(root: &Path, now: u64) -> (String, Value) {
     let mut signers = String::new();
     for role in ROLES {
         let result = Command::new("/usr/bin/ssh-keygen")
@@ -183,10 +193,6 @@ fn verifies_pinned_role_signatures_and_rejects_unauthorized_anchors() {
     let allowed = root.join("allowed_signers");
     fs::write(&allowed, &signers).unwrap();
     let pin = pin_for(signers.as_bytes());
-    let now = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .unwrap()
-        .as_secs();
     let anchor = json!({
         "schema": NAMESPACE,
         "case_id": "agentcottage-native-m2-v1",
@@ -207,6 +213,155 @@ fn verifies_pinned_role_signatures_and_rejects_unauthorized_anchors() {
         "handoff_excerpt_sha256": "00".repeat(32)
     });
     sign(root, &anchor);
+    (pin, anchor)
+}
+
+fn fixture_time() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_secs()
+}
+
+// This origin-only fixture supplies signed inputs without reading the enrolled target.
+fn write_wire_input(root: &Path, name: &str, role: &str, payload: &Value) {
+    let path = root.join(name);
+    let payload = serde_json::to_string(payload).unwrap();
+    fs::write(&path, payload.as_bytes()).unwrap();
+    let result = Command::new("/usr/bin/ssh-keygen")
+        .args([
+            "-Y",
+            "sign",
+            "-q",
+            "-n",
+            "agentcottage-m2-start-wire-v1",
+            "-f",
+        ])
+        .arg(root.join(role))
+        .arg(&path)
+        .output()
+        .unwrap();
+    assert!(result.status.success(), "{result:?}");
+    let signature = fs::read_to_string(root.join(format!("{name}.sig"))).unwrap();
+    fs::write(
+        path,
+        serde_json::to_vec(&json!({"payload": payload, "signature": signature})).unwrap(),
+    )
+    .unwrap();
+}
+
+#[test]
+fn origin_cli_persists_one_start_and_emits_a_verifiable_refusal_on_stderr() {
+    let directory = tempfile::tempdir().unwrap();
+    let root = directory.path().canonicalize().unwrap();
+    let now = fixture_time();
+    let (pin, mut manifest) = fixture(&root, now);
+    let database = root.join("origin.sqlite");
+    let receiver = root.join("receiver.sqlite");
+    manifest["journals"] = json!({"origin": database, "receiver": receiver});
+    sign(&root, &manifest);
+    let verified = anchor::verify(
+        &root.join("anchor.json"),
+        &root.join("allowed_signers"),
+        &pin,
+        &root,
+    )
+    .unwrap();
+    let intent = verified.intent();
+    let mut hash = Sha256::new();
+    for field in [
+        intent.id.as_bytes(),
+        intent.target.as_os_str().as_encoded_bytes(),
+        &intent.before,
+        &intent.after,
+        intent.executor.as_bytes(),
+        intent.observer.as_bytes(),
+        &intent.epoch.to_be_bytes(),
+        APPENDIX,
+    ] {
+        hash.update((field.len() as u64).to_be_bytes());
+        hash.update(field);
+    }
+    let anchored = Sha256::new()
+        .chain_update(b"agentcottage-m2-anchored-start-v1\0")
+        .chain_update(hash.finalize())
+        .chain_update(verified.manifest_digest())
+        .chain_update(verified.signers_digest())
+        .finalize();
+    let nonce = [17_u8; 32];
+    let run: [u8; 32] = Sha256::new()
+        .chain_update(b"agentcottage-m2-wire-start-v1\0")
+        .chain_update(anchored)
+        .chain_update(nonce)
+        .finalize()
+        .into();
+    let mut payload = json!({
+        "kind": "prepared", "manifest_digest": verified.manifest_digest(),
+        "signer_pin": verified.signers_digest(), "run_digest": run, "nonce": nonce,
+        "grant_epoch": intent.epoch, "issued_at": now, "expires_at": verified.expires_at(),
+        "evidence": null,
+    });
+    let prepared_digest = digest(serde_json::to_string(&payload).unwrap().as_bytes());
+    write_wire_input(&root, "prepared.json", "executor", &payload);
+    payload["kind"] = json!("baseline");
+    payload["evidence"] =
+        json!({"source_digest": prepared_digest, "content_digest": intent.before});
+    write_wire_input(&root, "baseline.json", "observer", &payload);
+
+    let prepared = root.join("prepared.json");
+    let baseline = root.join("baseline.json");
+    let owner = root.join("owner");
+    let request = [&*database, &*prepared, &*owner];
+    wire_stdout(&root, &pin, "reserve", &[&database, &prepared, &baseline]);
+    let original_start = wire_stdout(&root, &pin, "issue", &request);
+    assert_wire_denied(
+        &root,
+        &pin,
+        "issue",
+        &database,
+        &[&prepared, &owner],
+        "request denied:",
+    );
+
+    let revoke = wire_stdout(&root, &pin, "revoke", &[&database, &prepared]);
+    let revoked_epoch = intent.epoch + 1;
+    assert_eq!(
+        serde_json::from_slice::<Value>(&revoke).unwrap(),
+        json!({"kind": "revoked", "epoch": revoked_epoch})
+    );
+    let denial = run_wire(&root, &pin, "issue", &request);
+    assert_eq!(denial.status.code(), Some(2), "{denial:?}");
+    assert!(denial.stdout.is_empty(), "{denial:?}");
+    assert_eq!(
+        denial.stderr.iter().filter(|&&byte| byte == b'\n').count(),
+        1
+    );
+    let denial_path = root.join("denied.json");
+    fs::write(&denial_path, &denial.stderr).unwrap();
+    let reported = wire_stdout(
+        &root,
+        &pin,
+        "verify-revocation-denial",
+        &[&prepared, &denial_path],
+    );
+    let reported: Value = serde_json::from_slice(&reported).unwrap();
+    assert_eq!(reported["kind"], "start_denied_by_revocation");
+    assert_eq!(reported["requested_epoch"], intent.epoch);
+    assert_eq!(reported["current_epoch"], revoked_epoch);
+    assert_eq!(reported["prepared_digest"], json!(prepared_digest));
+    let recovered = wire_stdout(&root, &pin, "recover-start", &[&database, &prepared]);
+    assert_eq!(recovered, original_start);
+    assert!(!receiver.exists());
+}
+
+#[test]
+fn verifies_pinned_role_signatures_and_rejects_unauthorized_anchors() {
+    let directory = tempfile::tempdir().unwrap();
+    let root = directory.path();
+    let now = fixture_time();
+    let (pin, anchor) = fixture(root, now);
+    let allowed = root.join("allowed_signers");
+    let signers = fs::read_to_string(&allowed).unwrap();
     let result = verify(root, &pin);
     assert!(
         result.status.success(),

@@ -16,3 +16,19 @@ Run within the signed lease on the enrolled route, after independent reconciliat
 The refusal covers a fresh start request at an older grant epoch. The receiver's handling of a previously issued start still follows its original lease and persistent journal. An offline route, malformed request, expired run or same-epoch consumed start has no signed revocation receipt. Record the offline route and no-effect evidence separately. The authority's refusal statement depends on the independently enrolled owner and controlled origin journal. Authentication and delivery on the paired route require their own observed records.
 
 The local tests use ephemeral role keys and temporary journals. They distinguish a consumed request from a revoked request, check an unused revoked reservation, reject tampering and a different preparation, and verify that retry keeps the original committed start. The paired effect, transport, independent read-back and refusal remain unobserved. [Verification log](evidence/m2-revocation/verification.log)
+
+## Origin CLI contract
+
+An integration test signs a disposable preparation and modeled baseline with
+temporary role keys. It launches the actual CLI separately for reservation,
+issuance, revocation, refusal verification and recovery. The stale issue exits
+2, leaves stdout empty and writes one signed JSON envelope to stderr. The
+verifier matches the original preparation digest and both epochs. Recovery
+returns the original start bytes after revocation. Only the local temporary
+origin journal is used. The receiver and enrolled Mac mini target are outside
+this test. [Verification record](evidence/m2-cli-revocation/verification.log)
+
+```sh
+cargo test --manifest-path docs/research/m2-rehearsal/Cargo.toml --offline --locked \
+  --test anchor origin_cli_persists_one_start_and_emits_a_verifiable_refusal_on_stderr
+```
