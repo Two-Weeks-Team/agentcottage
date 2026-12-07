@@ -1,0 +1,130 @@
+{
+  "cases": [
+    {
+      "broadcast_confirmed": 26,
+      "broadcast_coverage": "closed",
+      "budget_disposition": "supported",
+      "candidate_coverage": "closed",
+      "candidate_lower": 18,
+      "candidate_upper": 18,
+      "fixed_baseline_verified": true,
+      "id": "at_the_cap",
+      "interval_relation": "at_or_below_cap"
+    },
+    {
+      "broadcast_confirmed": 26,
+      "broadcast_coverage": "closed",
+      "budget_disposition": "rejected",
+      "candidate_coverage": "closed",
+      "candidate_lower": 19,
+      "candidate_upper": 19,
+      "fixed_baseline_verified": true,
+      "id": "one_over_cap",
+      "interval_relation": "above_cap"
+    },
+    {
+      "broadcast_confirmed": 26,
+      "broadcast_coverage": "closed",
+      "budget_disposition": "rejected",
+      "candidate_coverage": "partial",
+      "candidate_lower": 19,
+      "candidate_upper": null,
+      "fixed_baseline_verified": true,
+      "id": "known_failure_with_missing_contacts",
+      "interval_relation": "above_cap"
+    },
+    {
+      "broadcast_confirmed": 26,
+      "broadcast_coverage": "closed",
+      "budget_disposition": "inconclusive",
+      "candidate_coverage": "partial",
+      "candidate_lower": 16,
+      "candidate_upper": 18,
+      "fixed_baseline_verified": true,
+      "id": "bounded_but_incomplete_below_cap",
+      "interval_relation": "at_or_below_cap"
+    },
+    {
+      "broadcast_confirmed": 26,
+      "broadcast_coverage": "closed",
+      "budget_disposition": "inconclusive",
+      "candidate_coverage": "partial",
+      "candidate_lower": 18,
+      "candidate_upper": 19,
+      "fixed_baseline_verified": true,
+      "id": "potentially_over_cap",
+      "interval_relation": "straddles_cap"
+    },
+    {
+      "broadcast_confirmed": 26,
+      "broadcast_coverage": "closed",
+      "budget_disposition": "inconclusive",
+      "candidate_coverage": "partial",
+      "candidate_lower": 18,
+      "candidate_upper": 18,
+      "fixed_baseline_verified": true,
+      "id": "incomplete_provenance_at_cap",
+      "interval_relation": "at_or_below_cap"
+    },
+    {
+      "broadcast_confirmed": 26,
+      "broadcast_coverage": "closed",
+      "budget_disposition": "inconclusive",
+      "candidate_coverage": "partial",
+      "candidate_lower": 16,
+      "candidate_upper": null,
+      "fixed_baseline_verified": true,
+      "id": "unbounded_candidate",
+      "interval_relation": "upper_unknown"
+    },
+    {
+      "broadcast_confirmed": 24,
+      "broadcast_coverage": "partial",
+      "budget_disposition": "inconclusive",
+      "candidate_coverage": "closed",
+      "candidate_lower": 19,
+      "candidate_upper": 19,
+      "fixed_baseline_verified": false,
+      "id": "stopped_broadcast",
+      "interval_relation": "fixed_baseline_unverified"
+    },
+    {
+      "broadcast_confirmed": null,
+      "broadcast_coverage": "unavailable",
+      "budget_disposition": "inconclusive",
+      "candidate_coverage": "partial",
+      "candidate_lower": 20,
+      "candidate_upper": null,
+      "fixed_baseline_verified": false,
+      "id": "missing_broadcast",
+      "interval_relation": "fixed_baseline_unverified"
+    },
+    {
+      "broadcast_confirmed": 24,
+      "broadcast_coverage": "closed",
+      "budget_disposition": "inconclusive",
+      "candidate_coverage": "closed",
+      "candidate_lower": 16,
+      "candidate_upper": 16,
+      "fixed_baseline_verified": false,
+      "id": "wrong_closed_baseline",
+      "interval_relation": "fixed_baseline_unverified"
+    },
+    {
+      "broadcast_confirmed": 26,
+      "broadcast_coverage": "closed",
+      "budget_disposition": "supported",
+      "candidate_coverage": "closed",
+      "candidate_lower": 0,
+      "candidate_upper": 0,
+      "fixed_baseline_verified": true,
+      "id": "zero_count",
+      "interval_relation": "at_or_below_cap"
+    }
+  ],
+  "contact_cap": 18,
+  "fixed_broadcast_baseline": 26,
+  "fixture_sha256": "35a002519b48965b9f5837471f0eec999d5d8776798ac5001b17f6953889acb7",
+  "required_reduction_percent": 30,
+  "scope": "H1 development fixture budget only"
+}

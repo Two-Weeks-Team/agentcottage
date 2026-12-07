@@ -1,0 +1,14 @@
+$ timeout 60 python3 -B -m unittest -v test_budget
+test_boolean_is_not_a_contact_count (test_budget.BudgetOracle.test_boolean_is_not_a_contact_count) ... ok
+test_closed_candidate_cannot_have_pending_contacts (test_budget.BudgetOracle.test_closed_candidate_cannot_have_pending_contacts) ... ok
+test_frozen_cases_match_literal_profile_oracle (test_budget.BudgetOracle.test_frozen_cases_match_literal_profile_oracle) ... ok
+test_negative_bound_refuses (test_budget.BudgetOracle.test_negative_bound_refuses) ... ok
+test_repeated_id_cannot_hide_a_profile (test_budget.BudgetOracle.test_repeated_id_cannot_hide_a_profile) ... ok
+test_unavailable_broadcast_cannot_claim_an_exact_count (test_budget.BudgetOracle.test_unavailable_broadcast_cannot_claim_an_exact_count) ... ok
+test_wrong_pin_refuses_before_calculation (test_budget.BudgetOracle.test_wrong_pin_refuses_before_calculation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.309s
+
+OK
+exit=0
