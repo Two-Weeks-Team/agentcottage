@@ -1,0 +1,19 @@
+$ timeout 60 python3 -B -m unittest -v test_reuse.ReuseContract.test_current_signed_binding_disagreement_even_when_two_match
+test_current_signed_binding_disagreement_even_when_two_match (test_reuse.ReuseContract.test_current_signed_binding_disagreement_even_when_two_match) ... FAIL
+
+======================================================================
+FAIL: test_current_signed_binding_disagreement_even_when_two_match (test_reuse.ReuseContract.test_current_signed_binding_disagreement_even_when_two_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/synthetic-attestation-reuse/test_reuse.py", line 110, in test_current_signed_binding_disagreement_even_when_two_match
+    self.assertEqual(qualify(self.contract, public, votes, status, context=context, tick=11,
+AssertionError: 'qualified' != 'disagreement'
+- qualified
++ disagreement
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.052s
+
+FAILED (failures=1)
+exit=1

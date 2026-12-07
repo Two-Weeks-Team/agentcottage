@@ -3,7 +3,10 @@ import json
 from pathlib import Path
 import unittest
 
-from reuse import run_study
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+from attestation import qualify
+from reuse import run_study, sign
 
 
 HERE = Path(__file__).resolve().parent
@@ -90,3 +93,18 @@ class ReuseContract(unittest.TestCase):
             self.assertEqual(result["attempts"], [])
             self.assertFalse(result["started"])
             self.assertIsNone(result["effect"])
+
+    def test_current_signed_binding_disagreement_even_when_two_match(self):
+        keys = {role: Ed25519PrivateKey.from_private_bytes(bytes.fromhex(seed) * 32)
+                for role, seed in self.contract["fixture_seed_hex_by_role"].items()}
+        public = {role: key.public_key().public_bytes_raw() for role, key in keys.items()}
+        context = {"profile": self.contract["profile"], "epoch": 1, "snapshot": "synthetic-pin"}
+        bindings = [{"id": "closure-a", "routes": ["route-one", "route-two"]}]
+        claim = {**context, "domain": self.contract["domains"]["certificate"], "bindings": bindings,
+                 "issued_at": 10, "until": 14}
+        conflicting = {**claim, "bindings": [{"id": "closure-a", "routes": ["route-one"]}]}
+        votes = [sign(keys, "one", claim), sign(keys, "two", claim), sign(keys, "three", conflicting)]
+        status = sign(keys, "status", {**context, "domain": self.contract["domains"]["status"], "tick": 11,
+                                      "revoked_witnesses": [], "revoked_certificates": []})
+        self.assertEqual(qualify(self.contract, public, votes, status, context=context, tick=11,
+                                 bindings=bindings), "disagreement")
