@@ -1,0 +1,83 @@
+Clean Git archive e323c92fce823060d366195d3eb92d2bf7eb476e
+
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+cryptography 48.0.0
+
+$ git -c gpg.ssh.allowedSignersFile=/tmp/agentcottage-h1-frozen.o65oRR/frozen-pin/docs/research/evidence/v2/allowed-signers verify-tag c5bff0b55be6e37261740082b231c78c7b152300
+exit=0
+
+$ shasum -a 256 -c docs/research/evidence/v21/R21-SHA256SUMS
+exit=0
+
+Verified frozen release and adapter bytes
+9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83  /private/tmp/agentcottage-r21-projection.u5zqee/frozen/docs/research/r2/target/release/agentcottage-research
+c5a959ecf2d45f0e7468644a724823a67c9937cf70f306263dadc6e92f4e2dbe  /tmp/agentcottage-h1-frozen.o65oRR/projection.py
+
+$ timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/r2/Cargo.toml
+test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.06s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.91s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit=0
+
+$ timeout 60 cargo test --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+
+$ timeout 60 cargo clippy --offline --locked --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings
+exit=0
+
+$ timeout 60 cargo build --offline --locked --manifest-path docs/research/r2/Cargo.toml
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h1-frozen-input/replay.py /tmp/agentcottage-h1-frozen.o65oRR/clean-canonical-target/debug/agentcottage-research /private/tmp/agentcottage-r21-projection.u5zqee/frozen/docs/research/r2/target/release/agentcottage-research /tmp/agentcottage-h1-frozen.o65oRR/projection.py docs/research/development/h1-transport-coverage/dispatch-first.tar.gz /tmp/agentcottage-h1-frozen.o65oRR/first
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h1-frozen-input/replay.py /tmp/agentcottage-h1-frozen.o65oRR/clean-canonical-target/debug/agentcottage-research /private/tmp/agentcottage-r21-projection.u5zqee/frozen/docs/research/r2/target/release/agentcottage-research /tmp/agentcottage-h1-frozen.o65oRR/projection.py docs/research/development/h1-transport-coverage/dispatch-first.tar.gz /tmp/agentcottage-h1-frozen.o65oRR/replay
+exit=0
+
+$ diff -qr /tmp/agentcottage-h1-frozen.o65oRR/first /tmp/agentcottage-h1-frozen.o65oRR/replay
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h1-source-admission/replay.py /tmp/agentcottage-h1-frozen.o65oRR/clean-canonical-target/debug/agentcottage-research /tmp/agentcottage-h1-frozen.o65oRR/source-control docs/research/development/h1-transport-coverage/dispatch-first.tar.gz
+exit=0
+
+$ diff -qr /tmp/agentcottage-h1-source.4lWrsu/inquiry-source-first /tmp/agentcottage-h1-frozen.o65oRR/source-control
+exit=0
+
+$ timeout 55 python3 -B docs/research/development/h1-source-admission/process_replay.py /tmp/agentcottage-h1-frozen.o65oRR/clean-canonical-target/debug/agentcottage-research /tmp/agentcottage-h1-frozen.o65oRR/modern-control docs/research/development/h1-transport-coverage/dispatch-first.tar.gz
+exit=0
+
+$ diff -qr /tmp/agentcottage-h1-source.4lWrsu/inquiry-actual-first /tmp/agentcottage-h1-frozen.o65oRR/modern-control
+exit=0
+
+$ timeout 60 python3 -B docs/research/development/h2-confirmation-isolation/probe.py /tmp/agentcottage-h1-frozen.o65oRR/clean-canonical-target/debug/agentcottage-research /tmp/agentcottage-h1-frozen.o65oRR/h2
+exit=0
+
+$ diff -qr /tmp/agentcottage-h1-costs.BWyABh/legacy-h2/isolation /tmp/agentcottage-h1-frozen.o65oRR/h2
+exit=0
+
+Earlier 6f56b2a strict Clippy exited 101 for cmp_owned on the canonical startup check. The corrected archive uses its canonical digest for that check.
