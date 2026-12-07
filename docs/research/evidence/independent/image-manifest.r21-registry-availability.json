@@ -1,0 +1,144 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "summary",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/r21-registry-availability/summary.json",
+      "head": "5b961836eed12b362b4a0a1686736c9cd9bb05b0",
+      "sha256": "ffa3553060620d98870f2c20c76e4d95b334c3cc983235d9885784fb3b6ba4a4",
+      "provenance": "Per-profile observed synthetic contact totals and exact source counts."
+    },
+    {
+      "id": "traces",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/r21-registry-availability/traces.jsonl.gz",
+      "head": "5b961836eed12b362b4a0a1686736c9cd9bb05b0",
+      "sha256": "aee443d27ca868aa73a8c6004fa443b47749bb3b9514cdfe1f8d1eded58b612f",
+      "provenance": "408 arm traces with reached replies, phase inputs, grants and contact records."
+    },
+    {
+      "id": "manifest",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/r21-registry-availability/SHA256SUMS",
+      "head": "5b961836eed12b362b4a0a1686736c9cd9bb05b0",
+      "sha256": "3dddfb93f62e88e81b180879cab083d939657945ecf31e2b64aa1b717259f343",
+      "provenance": "Exact package source and replay pins."
+    },
+    {
+      "id": "image",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/r21-registry-availability/r21-availability.png",
+      "head": "5b961836eed12b362b4a0a1686736c9cd9bb05b0",
+      "sha256": "257091c79188fe02211179aa2bef60fbc31cf9c31af778136f04da06fa3d6745",
+      "provenance": "Verified second render from the recorded first and replay summaries."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/r21-registry-availability/render.py",
+      "head": "5b961836eed12b362b4a0a1686736c9cd9bb05b0",
+      "sha256": "f5a67299a77e55076d35a303454e81a75e3450fd9ac4b205f8e10e6f14c65655",
+      "provenance": "Reads only the pinned summary and draws all 16 timeout patterns."
+    },
+    {
+      "id": "figure-log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/r21-registry-availability/figure.log",
+      "head": "5b961836eed12b362b4a0a1686736c9cd9bb05b0",
+      "sha256": "14057d07b80f59eebbd12b68ea78524d77598f09a71175be04d5ef3f471d9b32",
+      "provenance": "Exact command, Python and Matplotlib versions, time and PNG digest."
+    },
+    {
+      "id": "review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/r21-registry-availability/README.md",
+      "head": "5b961836eed12b362b4a0a1686736c9cd9bb05b0",
+      "sha256": "706d5606c3a2c50a91a768bcae339e5534737e78763384f6e007b5f5cb549f8d",
+      "provenance": "Internal visual review and scoped exact reproduction with documented commands."
+    }
+  ],
+  "commands": [
+    {
+      "id": "registry-replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 55 python3 -B \"$review/replay.py\" \"$frozen\" \"$scratch/projection.py\" \"$prior/receipts.tar.gz\" \"$scratch/$run\"",
+      "record_refs": [
+        "review",
+        "traces"
+      ],
+      "limits": "Two invocations using the historically signed binary on the same disclosed fixed mix."
+    },
+    {
+      "id": "registry-render",
+      "status": "executed",
+      "purpose": "render",
+      "shell": "MPLCONFIGDIR=\"$scratch/mpl\" timeout 30 \"$python\" -B \"$review/render.py\" \"$scratch/$run/summary.json\" \"$scratch/$run/r21-availability.png\"",
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "environment_refs": [
+        "figure-log"
+      ],
+      "started_utc": "2026-12-07T22:02:43Z",
+      "finished_utc": "2026-12-07T22:02:44Z",
+      "exit_code": 0,
+      "output_refs": [
+        "image"
+      ],
+      "record_refs": [
+        "figure-log"
+      ],
+      "limits": "PNG plotted from first and repeat summaries. Both renders have identical SHA-256."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "r21-registry-availability",
+      "claim_id": "H1-DEV-R21-DIRECT-REGISTRY-CONTROL",
+      "statement": "On the disclosed fixed 12-root mix, frozen R2.1 used 16 contacts with full registry availability, 23 in each of four balanced intermittent patterns and 30 with all registry replies missing. Schedule broadcast used 26 and each arm matched 12/12 source decisions in all 16 timeout profiles.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Disclosed direct-registry sensitivity of the frozen control",
+      "status": "verified",
+      "run_id": "r21-registry-availability-16-masks-and-explicit-empty",
+      "exact_head": "5b961836eed12b362b4a0a1686736c9cd9bb05b0",
+      "source_refs": [
+        "summary",
+        "traces"
+      ],
+      "manifest_refs": [
+        "manifest"
+      ],
+      "command_ids": [
+        "registry-replay",
+        "registry-render"
+      ],
+      "data_selector": "summary.json profiles where missing_registry_outcome equals timeout, with one explicit-empty contrast retained in the evidence.",
+      "limits": "Synthetic fixed-route results. Separate comparator operation, authentic capture, real availability and fresh custody remain open.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "registry-render",
+        "created_utc": "2026-12-07T22:02:44Z",
+        "sanitization": "Aggregate counts only from disclosed synthetic cases."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree, same reviewer as the sensitivity driver",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T22:05:15Z",
+        "outcome": "passed",
+        "checks": "Opened the reproduced PNG and checked all displayed counts and both reference lines against source rows. PNG replay matched byte for byte.",
+        "attestation_refs": [
+          "review"
+        ]
+      }
+    }
+  ]
+}
