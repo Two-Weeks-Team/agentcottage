@@ -1,0 +1,29 @@
++zsh:6> mkdir /private/tmp/agentcottage-field-admission.Cy3utT/red /private/tmp/agentcottage-field-admission.Cy3utT/verified
++zsh:7> git archive d04508c8c32f27f90939e364500bc16afd361c4b -- docs/research/development/h1-field-cost-bounds
++zsh:8> git archive 3f8aee23a64c35434873751e2915db955465e431 -- docs/research/development/h1-field-cost-bounds
++zsh:9> tar -xf /private/tmp/agentcottage-field-admission.Cy3utT/red.tar -C /private/tmp/agentcottage-field-admission.Cy3utT/red
++zsh:10> tar -xf /private/tmp/agentcottage-field-admission.Cy3utT/verified.tar -C /private/tmp/agentcottage-field-admission.Cy3utT/verified
++zsh:11> code=0
++zsh:12> python3 -B /private/tmp/agentcottage-field-admission.Cy3utT/red/docs/research/development/h1-field-cost-bounds/test_audit.py -v
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-admission.Cy3utT/red/docs/research/development/h1-field-cost-bounds/test_audit.py", line 5, in <module>
+    from traffic import assess
+ModuleNotFoundError: No module named 'traffic'
++zsh:12> code=1
++zsh:13> test 1 -eq 1
++zsh:14> python3 -B /private/tmp/agentcottage-field-admission.Cy3utT/verified/docs/research/development/h1-field-cost-bounds/test_audit.py -v
+test_finite_sweep_matches_every_completed_world_range (__main__.FieldCostBounds.test_finite_sweep_matches_every_completed_world_range) ... ok
+test_frozen_literal_cases (__main__.FieldCostBounds.test_frozen_literal_cases) ... ok
+test_missing_capture_does_not_certify_threshold (__main__.FieldCostBounds.test_missing_capture_does_not_certify_threshold) ... ok
+test_rejects_invalid_assignment_weight_or_range (__main__.FieldCostBounds.test_rejects_invalid_assignment_weight_or_range) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.095s
+
+OK
++zsh:15> python3 -B /private/tmp/agentcottage-field-admission.Cy3utT/verified/docs/research/development/h1-field-cost-bounds/test_audit.py --report
++zsh:16> cmp /private/tmp/agentcottage-field-admission.Cy3utT/archive-replay.json docs/research/development/h1-field-cost-bounds/evidence/first.json
++zsh:17> shasum -a 256 /private/tmp/agentcottage-field-admission.Cy3utT/archive-replay.json
+d7315a9586efbe0650dadce2993d4c7b8ab1f120866d01f8190f1526df77b856  /private/tmp/agentcottage-field-admission.Cy3utT/archive-replay.json
++zsh:18> set +x
+archive verification exit 0

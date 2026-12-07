@@ -1,0 +1,63 @@
+{
+  "agents": {
+    "matchingAgents": 0,
+    "ok": true,
+    "truncated": false
+  },
+  "commands": [
+    {
+      "exit": 0,
+      "script_sha256": "bbc51147fcb709da33cb3f041e663dc5674d02432b9902b19bf59dec11a92e95",
+      "shell": "bash -x docs/research/evidence/independent/experiment-readiness/read_live_metadata.sh \"$scratch\""
+    },
+    {
+      "exit": 0,
+      "shell": "gh pr view 53 --repo Two-Weeks-Team/agentcottage --json number,title,state,isDraft,headRefOid,baseRefName"
+    }
+  ],
+  "end_utc": "2026-12-07T22:51:19Z",
+  "git_refs": [
+    "d54d8a9736b106cf8db53d9ca88387e7996ff225\trefs/heads/ComBba/agentcottage-stage1-methods-v0.11",
+    "1460755873575c1ef73734065f27cad6402078ad\trefs/heads/main"
+  ],
+  "inventory": {
+    "ok": true,
+    "pilot": [
+      {
+        "attachedAgents": 0,
+        "displayName": "native-validation-pilot"
+      }
+    ],
+    "total": 14,
+    "truncated": false
+  },
+  "issues": {
+    "count": 0
+  },
+  "new_reference": {
+    "baseRefName": "ComBba/agentcottage-experiment-readiness",
+    "headRefOid": "aee851c8e3a3714a056a48d5325200a960f596fc",
+    "isDraft": true,
+    "number": 53,
+    "state": "OPEN",
+    "title": "Record paired M2 clock and checkout preflight"
+  },
+  "pilot": {
+    "ok": true,
+    "pilot": {
+      "branch": "refs/heads/AgentCottage/native-validation-pilot",
+      "displayName": "native-validation-pilot",
+      "head": "1460755873575c1ef73734065f27cad6402078ad"
+    }
+  },
+  "references": {
+    "count": 37,
+    "nonProjectPrCount": 0,
+    "ok": true,
+    "types": [
+      "pr"
+    ]
+  },
+  "scope": "Read-only project registration metadata. This does not verify the existence or absence of authority outside the consulted records.",
+  "start_utc": "2026-12-07T22:51:15Z"
+}

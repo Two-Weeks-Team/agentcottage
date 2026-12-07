@@ -1,0 +1,12 @@
+dc2bf3c90dc1f338ce45b71e4a90077bb4ca4ac82cdde4207b0a9f9cf7954adc  docs/research/development/h1-field-cost-bounds/PLAN.md
+5a32380f5aaf5e3f038147f560bf3e4662b9caad319ed0404ae076d8b94dad79  docs/research/development/h1-field-cost-bounds/oracle.json
+c0ddc15fbc66dda1e0cff3f4b130153721bc152774c1e8f5fd6df81f2e958cb7  docs/research/development/h1-field-cost-bounds/README.md
+df47a65e0021ef54eea382029fdb09918a8cff090f2d21462284b5008cf16c70  docs/research/development/h1-field-cost-bounds/traffic.py
+e32c9c5087a901308328ad5864831f0f5c16f169c20962f4a63b11119ce99bb1  docs/research/development/h1-field-cost-bounds/test_audit.py
+8147f2dab9bec70c185a6ebec6054406220d8f7f6f51cb008dceba53de4d34df  docs/research/development/h1-field-cost-bounds/evidence/archive.log
+d7315a9586efbe0650dadce2993d4c7b8ab1f120866d01f8190f1526df77b856  docs/research/development/h1-field-cost-bounds/evidence/first.json
+84227a24a7f9b4d99474b9aa656a7f992765df2e9069be737fd823b7425c3159  docs/research/development/h1-field-cost-bounds/evidence/red.log
+5a0cea71b3a0d285fc23f5c6354c548d677821b77ea248ec23b0dd23118fce2d  docs/research/development/h1-field-cost-bounds/evidence/green-tracer.log
+c19489f827023eb3feb9b000e6fad205f0abd701bd55f59d77373d0bad1e7c26  docs/research/development/h1-field-cost-bounds/evidence/green.log
+e578c2a6d78209ee99694e76bbaff4596d0157d1d19eab56e066ed81c529b1d6  docs/research/development/h1-field-cost-bounds/evidence/refactor.log
+4e45ca99570e3672ac0dc27cddb589c47bbbfff53f10c5297e14c0842b0b5cad  docs/research/evidence/independent/experiment-readiness/field-admission-recheck.json
