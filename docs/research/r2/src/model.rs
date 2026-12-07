@@ -254,13 +254,14 @@ pub fn valid_day(day: u16) -> bool {
     (1..=366).contains(&day)
 }
 
-pub fn validate_cases(cases: &[Case]) -> Result<(), String> {
+pub fn validate_cases(cases: &[impl std::borrow::Borrow<Case>]) -> Result<(), String> {
     let mut ids = BTreeSet::new();
     let mut roots = BTreeSet::new();
     if cases.is_empty() {
         return Err("case manifest is empty".into());
     }
     for case in cases {
+        let case = case.borrow();
         if case.id.trim().is_empty() || !ids.insert(&case.id) {
             return Err(format!("empty or repeated case ID {:?}", case.id));
         }

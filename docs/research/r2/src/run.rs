@@ -10,9 +10,8 @@ pub fn case(case: &Case) -> CaseRun {
     }
 }
 
-fn run_arm(case: &Case, arm: Arm) -> Trace {
-    let grant = case.action.disposition();
-    let mut trace = Trace {
+pub(crate) fn empty_trace(grant: Grant) -> Trace {
+    Trace {
         grant,
         source: Source::NotEvaluated,
         attempts: Vec::new(),
@@ -22,7 +21,12 @@ fn run_arm(case: &Case, arm: Arm) -> Trace {
         executor_claim: None,
         observation: None,
         confirmation: None,
-    };
+    }
+}
+
+pub(crate) fn run_arm(case: &Case, arm: Arm) -> Trace {
+    let grant = case.action.disposition();
+    let mut trace = empty_trace(grant);
     if grant != Grant::Granted {
         return trace;
     }
@@ -46,6 +50,11 @@ fn run_arm(case: &Case, arm: Arm) -> Trace {
     } else {
         versioned(&receipts, case.tick)
     };
+    record_effect(case, arm, &mut trace);
+    trace
+}
+
+pub(crate) fn record_effect(case: &Case, arm: Arm, trace: &mut Trace) {
     if let Source::Select(day) = trace.source {
         let selected = Effect {
             target: case.target.clone(),
@@ -72,7 +81,6 @@ fn run_arm(case: &Case, arm: Arm) -> Trace {
             })
         };
     }
-    trace
 }
 
 fn try_coverage(case: &Case, trace: &mut Trace) -> bool {
@@ -113,7 +121,7 @@ fn try_coverage(case: &Case, trace: &mut Trace) -> bool {
     })
 }
 
-fn versioned(receipts: &[&Receipt], tick: u32) -> Source {
+pub(crate) fn versioned(receipts: &[&Receipt], tick: u32) -> Source {
     let mut schedule = receipts
         .iter()
         .filter(|receipt| receipt.owner == "schedule")

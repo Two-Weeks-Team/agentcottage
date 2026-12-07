@@ -47,11 +47,13 @@ fn workload(mask: u8, omitted_witness: u8, upstream: usize) -> (usize, usize) {
         let mut relays = BTreeMap::new();
         let expected = match index {
             0..=3 => {
+                input.stratum = Stratum::Ordinary;
                 input.local_closure = false;
                 input.routes[0].receipt = Some(receipt(2, 81));
                 Source::Select(81)
             }
             4..=7 => {
+                input.stratum = Stratum::StaleConflict;
                 input.local_closure = false;
                 input.routes[0].receipt = Some(receipt(1, 81));
                 Source::HoldConflict
