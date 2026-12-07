@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.0 · 2026-12-07
+Execution record v1.1 · 2026-12-07
 
 The native Codex Goal is active in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference.
 
@@ -21,9 +21,9 @@ The native Codex Goal is active in the dedicated Orca `hypothesis-validation` wo
 | --- | --- | --- |
 | Baseline | Exact kickoff merge and unchanged originals. R0 reuse scoped to the recorded archive and toolchain. | Base verified. Original fixture and R1 development results are linked above. |
 | Protocol freeze | Private remote timestamp receipt, immutable signed payload, digest and pinned version. | Anchored before outcome access. See the [freeze receipt](evidence/v2/README.md). |
-| Candidate and scorer | Frozen head, lockfile, binary/target digests, development output, test inventory, exit codes and independent review. | Developer checks passed on pinned head. Independent review requested. [Candidate freeze](evidence/v2/README.md#r2-candidate-freeze) |
-| H1 comparative fixture | First scored sealed manifest, paired contact ledger on granted actions, source exact matches, losses and integrity checks. | Open. |
-| H2 contract and comparative fixture | Same sealed cases, separately scored decisions, effect attribution and grants, concrete negative witnesses and independent review. | Open. |
+| Candidate and scorer | Frozen head, lockfile, binary/target digests, development output, test inventory, exit codes and independent review. | Pinned R2 built reproducibly and independently reviewed. The review found two Important methods issues. [Candidate freeze](evidence/v2/README.md#r2-candidate-freeze) · [Custody and review evidence](R2-FIRST-RESULT.md) |
+| H1 comparative fixture | First scored sealed manifest, paired contact ledger on granted actions, source exact matches, losses and integrity checks. | R2 gate failed on a valid sealed run. Observed requests 29 vs 36, four false-closure losses, and 20/24 selective exact. [First result](R2-FIRST-RESULT.md#results) |
+| H2 contract and comparative fixture | Same sealed cases, separately scored decisions, effect attribution and grants, concrete negative witnesses and independent review. | R2 comparative fixture support. Versioned source 28/32 vs 20/32; independent attribution 32/32 vs 28/32; grants 32/32 per arm. Each versioned arm had four absolute source errors. [First result](R2-FIRST-RESULT.md#results) |
 | Native M2 | Distinct Orca identities, typed intent/start/effect, target read-back, recovery and successor receipts, bounded one-effect run. | Paired machines and clean target observed. Five local rehearsal tests passed. Live actor enrollment and typed start/effect gates open. [Native preflight](M2-PREFLIGHT.md) · [Local rehearsal](evidence/v2/m2-rehearsal.log) |
 | H3 feasibility | Independently scored real episodes, complete assignments, variance and coverage/power analysis, approved time and access. | Awaiting authorized participants, real workloads and qualified measurement. [H3 readiness](H3-READINESS.md) |
 | H3 confirmation | Pre-outcome design anchor, all assigned real cases, six one-sided results, missingness bounds, authority and isolation logs. | Open. |
