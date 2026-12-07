@@ -1,0 +1,217 @@
+Linked H1 and H2 capture admission, 2026-12-08 KST
+Protocol 3ac5f1f; prepared inputs cc538df8bed7b479a5703c4be39a32987b45f6c4; candidate a6210420e3671f9fb0daf96599f6eb11262eab21.
+The first replay before implementation exited 1 because the binary did not expose the new entry point. The binary printed usage and exited 2.
+$ rustc --version
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+exit=0
+$ cargo --version
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+exit=0
+$ python3 --version
+Python 3.12.4
+exit=0
+$ timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check
+exit=0
+$ timeout 60 cargo test --manifest-path docs/research/r2/Cargo.toml --offline --locked
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.52s
+     Running unittests src/main.rs (docs/research/r2/target/debug/deps/agentcottage_research-d228dc56f0bb3140)
+
+running 64 tests
+test effect_capture::tests::a_failed_audit_binds_the_exact_captured_receipt_bytes ... ok
+test proof_capture::tests::zero_dispatch_proof_requires_the_assigned_terminal_case ... ok
+test tests::corrupt_target_observation_is_invalid_instead_of_a_candidate_error ... ok
+test tests::broker_boundary::broker_retains_distinct_empty_timeout_and_unrecorded_outcomes ... ok
+test proof_capture::tests::repeated_and_unreached_witness_checks_cannot_establish_a_quorum ... ok
+test tests::broker_boundary::broker_registry_preserves_literal_scope_and_classifies_withholding ... ok
+test tests::broker_boundary::broker_rejects_corrupt_route_body_and_mismatched_enrollment ... ok
+test tests::effect_rehearsal::actual_wrong_day_can_be_attributed_without_crediting_the_source ... ok
+test tests::effect_rehearsal::effect_audit_disposition_keeps_assigned_failures_distinct_from_absence ... ok
+test tests::effect_rehearsal::an_unintended_write_can_be_attributed_without_confirming_the_selection ... ok
+test tests::current_coverage_allows_a_skip_with_unreachable_advisory ... ok
+test tests::crossed_scoring::rejects_unfrozen_scope_and_duplicate_grid_coordinates ... ok
+test tests::effect_rehearsal::effect_audit_disposition_rejects_an_incompatible_readback_or_role ... ok
+test tests::effect_rehearsal::independently_audited_bytes_must_be_scoped_and_intact ... ok
+test tests::effect_rehearsal::effect_audit_disposition_preserves_an_unauthorized_start_with_unknown_effect ... ok
+test tests::effect_rehearsal::missing_expected_independent_observation_is_counted ... ok
+test tests::explicitly_granted_advisory_route_can_correct_the_wrong_broadcast_effect ... ok
+test tests::effect_rehearsal::role_target_and_authority_boundaries_apply_independently ... ok
+test tests::false_claim_does_not_modify_the_modeled_target_or_independent_observation ... ok
+test tests::effect_rehearsal::unsupported_claims_and_missing_confirmations_are_scored_separately ... ok
+test tests::false_closure_without_coverage_keeps_schedule_inquiry ... ok
+test tests::invalid_and_conflicting_authority_stop_inquiry_and_start ... ok
+test tests::crossed_scoring::valid_three_arm_cells_keep_counts_without_passing_the_complete_comparison ... ok
+test tests::ledger_accounting::proof_use_with_no_upstream_capture_needs_a_specific_equal_access_inventory ... ok
+test tests::ledger_accounting::retains_retries_and_batch_members_and_counts_denied_attempts ... ok
+test tests::crossed_scoring::cheap_wrong_source_and_overbudget_authorized_runs_are_distinct_failures ... ok
+test tests::crossed_scoring::missing_or_incoherent_cells_remain_inconclusive_without_dropping_the_denominator ... ok
+test tests::resilient_inquiry::a_quorum_cannot_override_a_current_contradiction_and_advisory_evidence ... ok
+test tests::observer_faults_withhold_independent_confirmation ... ok
+test tests::crossed_scoring::a_meter_entry_cannot_expand_the_frozen_schedule_directory ... ok
+test tests::ledger_accounting::budget_uses_individually_metered_preparation_and_failed_attempts ... ok
+test tests::resilient_inquiry::grant_and_independent_effect_confirmation_remain_separate ... ok
+test tests::resilient_inquiry::counts_distinct_witnesses_across_relays_and_requires_matching_bindings ... ok
+test tests::resilient_inquiry::one_dishonest_witness_cannot_hide_a_late_governing_or_conflicting_receipt ... ok
+test tests::ledger_accounting::rejects_fabrication_omission_and_duplicate_accounting ... ok
+test tests::resilient_inquiry::no_authenticated_coverage_needs_all_twenty_six_schedule_contacts ... ok
+test tests::ledger_accounting::root_proof_basis_requires_a_delivered_and_allocated_acquisition ... ok
+test tests::ledger_accounting::root_proof_basis_does_not_blanket_other_roots_with_one_charge ... ok
+test tests::resilient_inquiry::attributable_upstream_requests_use_the_same_budget_headroom ... ok
+test tests::stale_conflicts_and_silent_route_are_scored_separately ... ok
+test tests::stream_boundary::a_complete_empty_read_and_an_unavailable_route_are_not_equivalent ... ok
+test tests::signed_coverage::pinned_roster_rejects_key_alias_and_weak_key_and_duplicate_actor ... ok
+test tests::signed_coverage::a_reused_role_or_another_snapshot_cannot_make_a_valid_pair ... ok
+test tests::signed_coverage::grant_and_directory_changes_and_expired_snapshots_force_safe_fallback ... ok
+test tests::stream_boundary::comparator_reports_dispatch_before_reached_reply_errors_and_uses_valid_newer_data ... ok
+test tests::stream_boundary::a_delivered_reply_requires_an_explicit_nullable_receipt ... ok
+test tests::stream_boundary::candidate_stops_after_queried_signed_pair_without_reading_the_unreached_reply ... ok
+test tests::stream_boundary::preloaded_and_live_signatures_share_a_distinct_witness_quorum ... ok
+test tests::resilient_inquiry::all_prespecified_relay_erasure_masks_preserve_exact_sources_and_charge_fallback ... ok
+test tests::synthetic_bounds::h2_exact_readback_cannot_make_a_dishonest_coverage_claim_a_correct_source ... ok
+test tests::stream_boundary::preloaded_proof_cannot_hide_an_advisory_or_outlive_the_snapshot ... ok
+test tests::synthetic_bounds::h2_grants_and_attribution_remain_separate_across_the_synthetic_fault_product ... ok
+test tests::stream_boundary::proves_the_directory_and_each_requested_response_are_distinct_boundaries ... ok
+test tests::witness_preparation::an_authorized_complete_snapshot_yields_the_candidate_message ... ok
+test tests::synthetic_bounds::h1_unattested_omissions_are_indistinguishable_and_can_change_the_correct_source ... ok
+test tests::stream_boundary::preloaded_proof_avoids_dispatch_only_for_the_candidate ... ok
+test tests::stream_boundary::external_pins_bind_arm_directory_and_trust_before_any_dispatch ... ok
+test tests::witness_preparation::private_witness_input_values_never_appear_in_rejected_diagnostics ... ok
+test tests::witness_preparation::snapshot_hash_and_independent_directory_scope_fail_closed ... ok
+test tests::stream_boundary::preloaded_fallback_preserves_newer_truth_and_authority ... ok
+test tests::witness_preparation::late_governing_truth_prevents_an_honest_statement ... ok
+test tests::witness_preparation::an_omitted_route_is_distinct_from_evidenced_empty_and_unavailable ... ok
+test tests::crossed_scoring::a_complete_development_grid_keeps_all_144_profiles ... ok
+test tests::signed_coverage::signed_witnesses_reproduce_each_frozen_relay_erasure_profile ... ok
+
+test result: ok. 64 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+exit=0
+$ timeout 60 cargo clippy --manifest-path docs/research/r2/Cargo.toml --offline --locked --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.17s
+exit=0
+$ timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check
+exit=0
+$ timeout 60 cargo test --manifest-path docs/research/m2-rehearsal/Cargo.toml --offline --locked
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.53s
+     Running unittests src/lib.rs (docs/research/m2-rehearsal/target/debug/deps/agentcottage_m2_rehearsal-55b63ce46dc7d905)
+
+running 16 tests
+test tests::anchored_start_denies_offline_and_revoked_authority_without_writing ... ok
+test tests::offline_and_post_revocation_requests_cannot_produce_a_start ... ok
+test tests::modified_precondition_is_never_overwritten ... ok
+test tests::crash_after_write_leaves_invocation_uncertain_and_replay_cannot_write ... ok
+test tests::competing_connections_consume_only_one_anchored_start ... ok
+test tests::anchored_reservation_requires_the_same_digest_and_cannot_use_fixture_starts ... ok
+test tests::lost_ack_restart_and_independent_reconciliation_do_not_reapply ... ok
+test tests::anchored_start_persists_across_reconnection_and_the_receiver_writes_once ... ok
+test tests::changed_intent_or_wrong_actor_does_not_settle_the_held_target ... ok
+test tests::old_wire_start_is_historical_and_cannot_begin_an_effect ... ok
+test tests::post_revocation_attribution_is_distinct_from_single_use_denial ... ok
+test tests::wire_start_round_trips_with_one_effect_and_rejects_tampering_and_other_journals ... ok
+test tests::revoked_wire_reservation_cannot_issue_a_start ... ok
+test tests::wire_origin_settles_only_the_independent_readback_of_its_own_start ... ok
+test tests::anchored_lease_is_rechecked_both_at_start_and_at_effect ... ok
+test tests::origin_recovers_the_exact_committed_start_after_losing_the_issue_output ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.81s
+
+     Running unittests src/bin/m2-verify-anchor.rs (docs/research/m2-rehearsal/target/debug/deps/m2_verify_anchor-d2dd539cf956c6d1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/m2-wire.rs (docs/research/m2-rehearsal/target/debug/deps/m2_wire-789fe8450b613f68)
+
+running 1 test
+test tests::checkout_status_accepts_only_the_expected_unstaged_readme_change ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/anchor.rs (docs/research/m2-rehearsal/target/debug/deps/anchor-d8dd196b211ddd37)
+
+running 2 tests
+test origin_cli_persists_one_start_and_emits_a_verifiable_refusal_on_stderr ... ok
+test verifies_pinned_role_signatures_and_rejects_unauthorized_anchors ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s
+
+   Doc-tests agentcottage_m2_rehearsal
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit=0
+$ timeout 60 cargo clippy --manifest-path docs/research/m2-rehearsal/Cargo.toml --offline --locked --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.62s
+exit=0
+$ timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check
+exit=0
+$ timeout 60 cargo test --manifest-path docs/research/h3-feasibility/Cargo.toml --offline --locked
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.77s
+     Running unittests src/lib.rs (docs/research/h3-feasibility/target/debug/deps/agentcottage_h3_feasibility-6c273e7f603d6c95)
+
+running 27 tests
+test tests::bounded_screen::bounded_screen_preserves_pooled_denominator_and_adverse_observed_endpoints ... ok
+test tests::bounded_screen::invalid_support_or_observation_is_rejected ... ok
+test tests::bounded_screen::hard_cap_screen_is_unfavorable_at_both_synthetic_design_sizes ... ok
+test tests::calibration_inputs::invalid_inference_ranges_cannot_produce_a_bound ... ok
+test tests::calibration_inputs::pooled_case_margin_uses_totals_when_workload_counts_differ ... ok
+test tests::frozen_allocation_is_reproducible_and_rejects_assignment_changes ... ok
+test tests::all_assigned_cases_remain_in_the_feasibility_denominator ... ok
+test tests::calibration_inputs::retains_missing_episodes_and_keeps_adverse_cost_and_time_bounds ... ok
+test tests::joint_power::histogram_shape_and_overflow_are_rejected ... ok
+test tests::bounded_screen::intake_screen_counts_all_missing_and_stopped_work_and_can_withhold_its_bound ... ok
+test tests::enforces_blinded_evaluator_separation_and_the_frozen_observation_link ... ok
+test tests::keeps_the_common_snapshot_out_of_the_current_context_arm ... ok
+test tests::keeps_cost_and_minutes_that_exceed_the_frozen_envelope ... ok
+test tests::rejects_duplicate_charge_allocation_across_episodes ... ok
+test tests::past_deadlines_and_missing_verification_keep_cases_in_denominator ... ok
+test tests::calibration_inputs::held_cost_bounds_enclose_t_values_even_when_both_uniform_corners_pass ... ok
+test tests::excludes_completion_at_or_after_a_required_stop_but_retains_recovery ... ok
+test tests::quarantines_fixture_data_bad_proofs_and_duplicate_active_minutes ... ok
+test tests::setup_is_counted_waiting_is_separate_and_complete_block_covariance_is_reported ... ok
+test tests::synthetic_staffing::a_faster_staffed_episode_can_fail_the_synthetic_cost_gate ... ok
+test tests::synthetic_staffing::missing_cost_can_straddle_the_synthetic_gate_without_changing_assigned_cases ... ok
+test tests::wholly_missing_observations_return_bounds_without_calibration_moments ... ok
+test tests::joint_power::exact_tail_inversion_matches_closed_form_cases_and_flags_excess_false_positives ... ok
+test tests::synthetic_staffing::one_missing_proof_per_staffed_episode_changes_the_synthetic_quality_gate ... ok
+test tests::joint_power::joint_power_uses_joint_replicates_instead_of_six_marginal_rates ... ok
+test tests::synthetic_staffing::setup_overhead_changes_the_synthetic_staffing_threshold_with_workload_size ... ok
+test tests::calibration_inputs::rare_recovery_cost_breaks_provisional_boundary_coverage ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running unittests src/main.rs (docs/research/h3-feasibility/target/debug/deps/agentcottage_h3_feasibility-332ebaceb1aa8d1e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests agentcottage_h3_feasibility
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit=0
+$ timeout 60 cargo clippy --manifest-path docs/research/h3-feasibility/Cargo.toml --offline --locked --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.50s
+exit=0
+$ timeout 60 cargo build --offline --locked --manifest-path docs/research/r2/Cargo.toml
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.41s
+exit=0
+$ timeout 60 python3 -B docs/research/development/linked-capture-admission/replay.py docs/research/r2/target/debug/agentcottage-research linked-replayed
+exit=0
+$ diff -qr <first>/first linked-replayed
+exit=0
+$ timeout 60 python3 -B docs/research/development/h1-capture-admission/replay.py docs/research/r2/target/debug/agentcottage-research h1-replayed
+exit=0
+$ diff -qr h1-reference h1-replayed
+exit=0
+$ timeout 60 python3 -B docs/research/development/h2-capture-admission/replay.py docs/research/r2/target/debug/agentcottage-research h2-replayed
+exit=0
+$ diff -qr h2-reference h2-replayed
+exit=0
+The admitted fixture retained 24 H2 assignments, one unresolved audit, and H1 totals of 18 and 26. Joined score exit=1.
+Six rehashed substitutions exited 2 with empty stdout, including different-arm origins for identical source decisions and an internally matching H2 capture that disagreed with the H1 terminal.
