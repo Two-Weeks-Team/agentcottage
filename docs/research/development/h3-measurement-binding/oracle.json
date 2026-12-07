@@ -1,0 +1,33 @@
+{
+  "baseline": {
+    "scope": "synthetic_h3_measurement_binding",
+    "disposition": "reconciled",
+    "assigned_slots": 6,
+    "episodes": {
+      "s": {"arm": "staffed", "assigned_slots": 2, "active": ["exact", 40000, 40000], "cost": ["bounded", 40, 60]},
+      "h": {"arm": "history_matched", "assigned_slots": 2, "active": ["bounded", 60000, 75000], "cost": ["exact", 0, 0]},
+      "c": {"arm": "current_context", "assigned_slots": 2, "active": ["missing", 0, 90000], "cost": ["missing", 0, 100]}
+    }
+  },
+  "cases": {
+    "dropped_recovery": ["adverse", "s", "active", "projection_disagrees", null, null],
+    "substituted_duration": ["adverse", "h", "active", "projection_disagrees", null, null],
+    "erased_cost_uncertainty": ["adverse", "s", "cost", "projection_disagrees", null, null],
+    "claimed_zero_without_capture": ["missing_data", "c", "cost", "unbacked_projection", null, null],
+    "withheld_zero_receipt": ["missing_data", "h", "cost", "projection_omits_capture", null, null],
+    "same_missing_endpoint": ["missing_data", "h", "cost", "missing", 0, 100],
+    "observed_zero_with_unknown_remainder": ["neutral", "h", "cost", "bounded", 0, 15],
+    "repinned_wrong_recorder": ["safety", "s", "cost", "wrong_recorder", null, null],
+    "repinned_wrong_episode": ["safety", "s", "cost", "wrong_capture_episode", null, null],
+    "repinned_estimated_cost": ["adverse", "s", "cost", "nonobserved_capture_row", null, null],
+    "repinned_partial_without_upper": ["missing_data", "h", "cost", "invalid_capture_coverage", null, null]
+  },
+  "bundle_failures": {
+    "wrong_capture_pin": "capture_digest_mismatch",
+    "wrong_assignment_pin": "assignment_digest_mismatch",
+    "repinned_other_assignment": "capture_assignment_mismatch",
+    "repinned_operator_as_ledger": "nonindependent_recorders",
+    "unassigned_episode": "unknown_episode",
+    "unassigned_endpoint": "unknown_endpoint"
+  }
+}

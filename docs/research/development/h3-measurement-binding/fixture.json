@@ -1,0 +1,51 @@
+{
+  "assignment": {
+    "block": "synthetic-block",
+    "coordinator": "coordinator-fixture",
+    "recorders": {"active": "clock-fixture", "cost": "ledger-fixture"},
+    "episodes": {
+      "s": {"arm": "staffed", "operator": "operator-s", "slots": 2, "active_ceiling": 90000, "cost_ceiling": 100},
+      "h": {"arm": "history_matched", "operator": "operator-h", "slots": 2, "active_ceiling": 90000, "cost_ceiling": 100},
+      "c": {"arm": "current_context", "operator": "operator-c", "slots": 2, "active_ceiling": 90000, "cost_ceiling": 100}
+    }
+  },
+  "capture": {
+    "assignment_sha256": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+    "episodes": {
+      "s": {
+        "active": {"episode": "s", "recorder": "clock-fixture", "complete": true, "missing_upper": 0, "rows": [
+          {"actor": "desk-fixture", "start": 10000, "end": 40000, "category": "oversight", "basis": "observed"},
+          {"actor": "desk-fixture", "start": 40000, "end": 90000, "category": "passive_wait", "basis": "observed"},
+          {"actor": "desk-fixture", "start": 90000, "end": 100000, "category": "manual_recovery", "basis": "observed"}
+        ]},
+        "cost": {"episode": "s", "recorder": "ledger-fixture", "complete": false, "missing_upper": 20, "rows": [
+          {"allocation": "bill-s", "minor_units": 40, "category": "billed_usage", "basis": "observed"}
+        ]}
+      },
+      "h": {
+        "active": {"episode": "h", "recorder": "clock-fixture", "complete": false, "missing_upper": 15000, "rows": [
+          {"actor": "desk-history-fixture", "start": 10000, "end": 70000, "category": "oversight", "basis": "observed"}
+        ]},
+        "cost": {"episode": "h", "recorder": "ledger-fixture", "complete": true, "missing_upper": 0, "rows": []}
+      }
+    }
+  },
+  "projection": {
+    "s": {
+      "active": {"complete": true, "missing_upper": 0, "rows": [
+        {"actor": "desk-fixture", "start": 10000, "end": 40000, "category": "oversight", "basis": "observed"},
+        {"actor": "desk-fixture", "start": 40000, "end": 90000, "category": "passive_wait", "basis": "observed"},
+        {"actor": "desk-fixture", "start": 90000, "end": 100000, "category": "manual_recovery", "basis": "observed"}
+      ]},
+      "cost": {"complete": false, "missing_upper": 20, "rows": [
+        {"allocation": "bill-s", "minor_units": 40, "category": "billed_usage", "basis": "observed"}
+      ]}
+    },
+    "h": {
+      "active": {"complete": false, "missing_upper": 15000, "rows": [
+        {"actor": "desk-history-fixture", "start": 10000, "end": 70000, "category": "oversight", "basis": "observed"}
+      ]},
+      "cost": {"complete": true, "missing_upper": 0, "rows": []}
+    }
+  }
+}
