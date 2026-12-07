@@ -34,6 +34,26 @@ without prior inventory all exit 2 before a result is emitted.
 Keep the existing audit output reproducible. Stop each verification
 command after 60 seconds.
 
+## Prospective refresh case
+
+The coordinator's review of `cfca075` found that its two additional
+charges were a timed-out acquisition and its successful retry. Retain
+those results under that interpretation. The test supplied equivalent
+directory, trust and preload bytes and identical eligible replies
+to both arms. A synthetic snapshot commitment does not verify the
+origin of real shared history.
+
+In a separate replay, add one assigned delivered refresh contact after
+the assigned timed-out acquisition. Pin the refresh as a distinct
+operation, request and kind. Attribute it to the preloaded root and
+retain both attempted contacts. Replay mask 6, where both first
+attachments are missing on other roots, and mask 3, where one missing
+attachment belongs to the preloaded root. All original ordinary source
+and attempt rows stay fixed. Expect 19/26 and a missed budget in mask
+6, and 18/26 with a passing budget in mask 3. Require one acquire and
+one refresh in the candidate's standalone charge breakdown. An
+unallocated refresh must be refused even if its transport is captured.
+
 The auditor verifies supplied references and ledger relations. Before
 promoting an audit to sealed study evidence, require an independent
 capture source to resolve the references to the real immutable
