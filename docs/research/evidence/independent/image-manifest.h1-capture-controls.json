@@ -90,6 +90,15 @@
       "head": "3b33fee6ab249b2849f9f2f6f7b9d129a0f97189",
       "sha256": "f6f2290d9b8d10113244a1204ed9e95cbf338f6aa4d13ec3bf0c2b11616306fa",
       "provenance": "Two synthetic H1 control panels."
+    },
+    {
+      "id": "figure-independent-review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-dispatch-order/FIGURE-REVIEW-RESPONSE.json",
+      "head": "2a800fc189aba8503de3d820c033a155385576c2",
+      "sha256": "c025f141a6534faa671bbeedf4c76f3b8d931014f7b3eb67c912521521c64e3b",
+      "provenance": "Existing project kickoff reviewer opened the exact archived PNG and reconciled both panels to the source rows and the new supplement paragraph."
     }
   ],
   "commands": [
@@ -141,7 +150,7 @@
     {
       "scope": "development_fixture_observation",
       "scope_label": "Public synthetic H1 development controls",
-      "status": "asset_recorded",
+      "status": "verified",
       "asset": {
         "kind": "rendered",
         "original_ref": "figure-image",
@@ -168,12 +177,22 @@
         "figure-render"
       ],
       "data_selector": "Panel A: sidecar /source_rows and /observer_bytes_equal.",
-      "limits": "One supplied 12-root public cell. Source is the submitted judgment. The rendered artifact has an author check and awaits a separately recorded figure review."
+      "limits": "One supplied 12-root public cell. Source is the submitted judgment. Separate project-internal verification covered the exact figure and its matching supplement paragraph.",
+      "verification": {
+        "reviewer_ref": "Existing AgentCottage research-kickoff review session",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T18:13:16Z",
+        "outcome": "passed",
+        "checks": "Opened the exact PNG. Reconciled both source JSON files, sidecar, renderer and manuscript paragraph. Checked both exact-decision counts, fixed signed observation and charges, the four score-withheld rows and the two distinct mixed-path findings.",
+        "attestation_refs": [
+          "figure-independent-review"
+        ]
+      }
     },
     {
       "scope": "development_fixture_observation",
       "scope_label": "Public synthetic H1 development controls",
-      "status": "asset_recorded",
+      "status": "verified",
       "asset": {
         "kind": "rendered",
         "original_ref": "figure-image",
@@ -200,7 +219,17 @@
         "figure-render"
       ],
       "data_selector": "Panel B: sidecar /order_rows and the two reversal report fields.",
-      "limits": "Generated transport streams and synthetic signing roles. The rendered artifact has an author check and awaits a separately recorded figure review."
+      "limits": "Generated transport streams and synthetic signing roles. Separate project-internal verification covered the exact figure and its matching supplement paragraph.",
+      "verification": {
+        "reviewer_ref": "Existing AgentCottage research-kickoff review session",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T18:13:16Z",
+        "outcome": "passed",
+        "checks": "Opened the exact PNG. Reconciled both source JSON files, sidecar, renderer and manuscript paragraph. Checked both exact-decision counts, fixed signed observation and charges, the four score-withheld rows and the two distinct mixed-path findings.",
+        "attestation_refs": [
+          "figure-independent-review"
+        ]
+      }
     }
   ]
 }
