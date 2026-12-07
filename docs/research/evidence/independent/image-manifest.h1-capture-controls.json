@@ -1,0 +1,206 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "fixed-rows",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-reply-evidence-scope/first.json",
+      "head": "7c75c035cdc546c3b9d15bfc6b4df516c1e21748",
+      "sha256": "44f73d5de7ddb43662257e0c9d715aa6acc17c2699637ffd80a94db8fb9cd6b1",
+      "provenance": "Independent replay of a single changed submitted source with fixed signed transport."
+    },
+    {
+      "id": "fixed-contract",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-reply-evidence-scope/contract.json",
+      "head": "7c75c035cdc546c3b9d15bfc6b4df516c1e21748",
+      "sha256": "93788fb7604bf5aab23834bf9203fe754fb09c4fec96cda7b4ea95a3a6cfcdea",
+      "provenance": "Prospectively pinned control assumptions, fixture archive and oracle."
+    },
+    {
+      "id": "fixed-replay-record",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-reply-evidence-scope/README.md",
+      "head": "7c75c035cdc546c3b9d15bfc6b4df516c1e21748",
+      "sha256": "4cb0a5f5b49d62a5ec16cf314a19caf5c88e546c7f05969de9cbf0a86ccae560",
+      "provenance": "Replay steps, scorer disposition and result provenance."
+    },
+    {
+      "id": "order-rows",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-dispatch-order/first.json",
+      "head": "08cf23197ee55c6c0c69a877fdc12921a3c86644",
+      "sha256": "852aa43c83b91d8e0936a78fe127d1469aa7721f507fdf35be8de645b7a527f4",
+      "provenance": "Independent dispatch order and concurrent ledger diagnostic results."
+    },
+    {
+      "id": "order-receipt",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-dispatch-order/receipt.json",
+      "head": "08cf23197ee55c6c0c69a877fdc12921a3c86644",
+      "sha256": "5b83b29f3fdbe94fb353db39db9777f617a81a991976911babe346a2ce81f5ec",
+      "provenance": "Implementation and evidence heads, locked commands, replay exits and digests."
+    },
+    {
+      "id": "order-checksums",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-dispatch-order/SHA256SUMS",
+      "head": "08cf23197ee55c6c0c69a877fdc12921a3c86644",
+      "sha256": "43ab6be494d2495c15856638cebad764e61c763779211f557223c2148f992dc2",
+      "provenance": "Pins the exact original independent review and first result."
+    },
+    {
+      "id": "figure-record",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-dispatch-order/FIGURE.md",
+      "head": "3b33fee6ab249b2849f9f2f6f7b9d129a0f97189",
+      "sha256": "67376df242bc91e4d53bfe0c3c34ea23abb49a5eeb67e9de234b8c1a6efdd6ec",
+      "provenance": "Two byte-equal renderer invocations, input refusal and author visual check."
+    },
+    {
+      "id": "figure-renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/manuscript/render_h1_capture_controls.py",
+      "head": "3b33fee6ab249b2849f9f2f6f7b9d129a0f97189",
+      "sha256": "cbcf529a38cc5ef546283949af56d90bbd7ebe481bad1efafdca41a3f0ba77e1",
+      "provenance": "Matplotlib renderer pins both independently reproduced source results."
+    },
+    {
+      "id": "figure-values",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "output/figures/AgentCottage-H1-Capture-Controls.json",
+      "head": "3b33fee6ab249b2849f9f2f6f7b9d129a0f97189",
+      "sha256": "e32acbd343f13ecce68cb651ae77185e2b86edd0bafd1dd836c2df405821b80b",
+      "provenance": "Extracted panel values and the matching PNG digest."
+    },
+    {
+      "id": "figure-image",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "output/figures/AgentCottage-H1-Capture-Controls.png",
+      "head": "3b33fee6ab249b2849f9f2f6f7b9d129a0f97189",
+      "sha256": "f6f2290d9b8d10113244a1204ed9e95cbf338f6aa4d13ec3bf0c2b11616306fa",
+      "provenance": "Two synthetic H1 control panels."
+    }
+  ],
+  "commands": [
+    {
+      "id": "fixed-replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 45 python3 -B docs/research/development/h1-reply-evidence-scope/replay.py \"$bin\" \"$scratch/reference.tar.gz\" \"$scratch/$run\"",
+      "record_refs": [
+        "fixed-replay-record",
+        "fixed-contract"
+      ],
+      "limits": "Public signed fixtures. The command verifies the complete assigned grid and the two different supplied-cell outcomes."
+    },
+    {
+      "id": "order-replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "bash \"$scratch/replay.sh\"",
+      "record_refs": [
+        "order-receipt",
+        "order-checksums"
+      ],
+      "limits": "The extracted script runs only clean public development replays and checks the prior authenticated cost fixture."
+    },
+    {
+      "id": "figure-render",
+      "status": "executed",
+      "purpose": "render",
+      "shell": "MPLCONFIGDIR=\"$scratch/config-$pass\" timeout 30 \"$python\" -B docs/research/manuscript/render_h1_capture_controls.py \"$scratch/$pass.png\"",
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "environment_refs": [
+        "figure-record"
+      ],
+      "started_utc": "2026-12-07T18:09:04Z",
+      "finished_utc": "2026-12-07T18:09:38Z",
+      "exit_code": 0,
+      "output_refs": [
+        "figure-image",
+        "figure-values"
+      ],
+      "record_refs": [
+        "figure-record"
+      ],
+      "limits": "The start and finish bound the two-render loop and byte comparisons."
+    }
+  ],
+  "entries": [
+    {
+      "scope": "development_fixture_observation",
+      "scope_label": "Public synthetic H1 development controls",
+      "status": "asset_recorded",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "figure-image",
+        "tool_ref": "figure-renderer",
+        "command_id": "figure-render",
+        "created_utc": "2026-12-07T18:09:38Z",
+        "sanitization": "Aggregate counts and result dispositions from already public synthetic fixtures."
+      },
+      "entry_id": "h1-transport-source-separation",
+      "claim_id": "H1-DEV-CAPTURE-SOURCE-SEPARATION",
+      "statement": "With identical signed observer bytes, 96 confirmed attempts and 18 candidate charges, one changed submitted source reduced the exact candidate result from 12/12 to 11/12.",
+      "run_id": "Independent fixed-transport public replay",
+      "exact_head": "137fe8700295c20bf3e1a634105e3d772423725d",
+      "source_refs": [
+        "fixed-rows",
+        "figure-values"
+      ],
+      "manifest_refs": [
+        "fixed-contract",
+        "fixed-replay-record"
+      ],
+      "command_ids": [
+        "fixed-replay",
+        "figure-render"
+      ],
+      "data_selector": "Panel A: sidecar /source_rows and /observer_bytes_equal.",
+      "limits": "One supplied 12-root public cell. Source is the submitted judgment. The rendered artifact has an author check and awaits a separately recorded figure review."
+    },
+    {
+      "scope": "development_fixture_observation",
+      "scope_label": "Public synthetic H1 development controls",
+      "status": "asset_recorded",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "figure-image",
+        "tool_ref": "figure-renderer",
+        "command_id": "figure-render",
+        "created_utc": "2026-12-07T18:09:38Z",
+        "sanitization": "Aggregate counts and result dispositions from already public synthetic fixtures."
+      },
+      "entry_id": "h1-dispatch-disagreement",
+      "claim_id": "H1-DEV-DISPATCH-INTEGRITY",
+      "statement": "Reversed preparations, conflicting ordinals, conflicting phases and simultaneous omissions with invalid allocation each retained 96 confirmed attempts and withheld comparison.",
+      "run_id": "Independent dispatch-order public replay",
+      "exact_head": "bed94e2088b5730acd093f1caa6a8fae71ed94be",
+      "source_refs": [
+        "order-rows",
+        "figure-values"
+      ],
+      "manifest_refs": [
+        "order-receipt",
+        "order-checksums"
+      ],
+      "command_ids": [
+        "order-replay",
+        "figure-render"
+      ],
+      "data_selector": "Panel B: sidecar /order_rows and the two reversal report fields.",
+      "limits": "Generated transport streams and synthetic signing roles. The rendered artifact has an author check and awaits a separately recorded figure review."
+    }
+  ]
+}
