@@ -1,0 +1,25 @@
+{
+  "scope": "registry-condition-ledger-development-v1",
+  "plan": "public-registry-coverage-control",
+  "profile": {"mask": 0, "erased_witness": 1},
+  "roots": {"closure-0": 3, "closure-1": 3, "closure-2": 4, "closure-3": 4},
+  "intermittent_offered": ["closure-0", "closure-2"],
+  "role_fixture_seeds": {"custodian": 21, "meter": 22, "observer": 23},
+  "cases": {
+    "complete_with_skips": {"state": "complete", "expected": ["condition_consistent", 1, [], 3]},
+    "complete_all_reached": {"state": "complete", "expected": ["condition_consistent", 4, [], 0]},
+    "balanced_intermittent": {"state": "intermittent", "expected": ["condition_consistent", 2, [], 2]},
+    "unavailable_timeout": {"state": "unavailable", "expected": ["condition_consistent", 1, [], 3]},
+    "all_roots_skipped": {"state": "complete", "expected": ["assignment_only", 0, [], 4]},
+    "unrecorded": {"state": "unavailable", "expected": ["withheld", 1, ["unresolved_delivery"], 3]},
+    "observer_omission": {"state": "complete", "expected": ["withheld", 1, ["missing_delivery_receipt"], 3]},
+    "stale_or_conflicting_proof": {"state": "complete", "expected": ["withheld", 1, ["registry_proof_mismatch"], 3]},
+    "different_bound_run": {"state": "complete", "expected": ["withheld", 1, ["receipt_scope_mismatch"], 3]},
+    "reregistered_balanced_pair": {"state": "intermittent", "expected": ["withheld", 1, ["inventory_condition_mismatch"], 3]},
+    "duplicate_delivery": {"state": "complete", "expected": ["withheld", 1, ["duplicate_delivery_receipt"], 3]},
+    "changed_inventory_pin": {"state": "complete", "expected": ["withheld", 1, ["inventory_pin_mismatch"], 3]},
+    "bad_observer_signature": {"state": "complete", "expected": ["withheld", 1, ["observer_signature_invalid"], 3]},
+    "roles_share_key": {"state": "complete", "expected": ["withheld", null, ["capture_roles_not_distinct"], null]}
+  },
+  "oracle_fields": ["disposition", "confirmed_registry_attempts", "issues", "uncontacted_roots"]
+}

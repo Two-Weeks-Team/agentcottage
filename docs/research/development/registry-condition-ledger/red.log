@@ -1,0 +1,229 @@
+test_all_roots_skipped (test_registry_condition.RegistryConditionTests.test_all_roots_skipped) ... FAIL
+test_bad_observer_signature (test_registry_condition.RegistryConditionTests.test_bad_observer_signature) ... FAIL
+test_balanced_intermittent (test_registry_condition.RegistryConditionTests.test_balanced_intermittent) ... FAIL
+test_changed_inventory_pin (test_registry_condition.RegistryConditionTests.test_changed_inventory_pin) ... FAIL
+test_complete_all_reached (test_registry_condition.RegistryConditionTests.test_complete_all_reached) ... FAIL
+test_complete_with_skips (test_registry_condition.RegistryConditionTests.test_complete_with_skips) ... FAIL
+test_different_bound_run (test_registry_condition.RegistryConditionTests.test_different_bound_run) ... FAIL
+test_duplicate_delivery (test_registry_condition.RegistryConditionTests.test_duplicate_delivery) ... FAIL
+test_observer_omission (test_registry_condition.RegistryConditionTests.test_observer_omission) ... FAIL
+test_reregistered_balanced_pair (test_registry_condition.RegistryConditionTests.test_reregistered_balanced_pair) ... FAIL
+test_roles_share_key (test_registry_condition.RegistryConditionTests.test_roles_share_key) ... FAIL
+test_stale_or_conflicting_proof (test_registry_condition.RegistryConditionTests.test_stale_or_conflicting_proof) ... FAIL
+test_unavailable_timeout (test_registry_condition.RegistryConditionTests.test_unavailable_timeout) ... FAIL
+test_unrecorded (test_registry_condition.RegistryConditionTests.test_unrecorded) ... FAIL
+
+======================================================================
+FAIL: test_all_roots_skipped (test_registry_condition.RegistryConditionTests.test_all_roots_skipped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/registry-condition-ledger/test_registry_condition.py", line 94, in run
+    self.assertEqual([observed.get(field) for field in CONTRACT["oracle_fields"]], spec["expected"])
+AssertionError: Lists differ: ['unimplemented', None, None, None] != ['assignment_only', 0, [], 4]
+
+First differing element 0:
+'unimplemented'
+'assignment_only'
+
+- ['unimplemented', None, None, None]
++ ['assignment_only', 0, [], 4]
+
+======================================================================
+FAIL: test_bad_observer_signature (test_registry_condition.RegistryConditionTests.test_bad_observer_signature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/registry-condition-ledger/test_registry_condition.py", line 94, in run
+    self.assertEqual([observed.get(field) for field in CONTRACT["oracle_fields"]], spec["expected"])
+AssertionError: Lists differ: ['unimplemented', None, None, None] != ['withheld', 1, ['observer_signature_invalid'], 3]
+
+First differing element 0:
+'unimplemented'
+'withheld'
+
+- ['unimplemented', None, None, None]
++ ['withheld', 1, ['observer_signature_invalid'], 3]
+
+======================================================================
+FAIL: test_balanced_intermittent (test_registry_condition.RegistryConditionTests.test_balanced_intermittent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/registry-condition-ledger/test_registry_condition.py", line 94, in run
+    self.assertEqual([observed.get(field) for field in CONTRACT["oracle_fields"]], spec["expected"])
+AssertionError: Lists differ: ['unimplemented', None, None, None] != ['condition_consistent', 2, [], 2]
+
+First differing element 0:
+'unimplemented'
+'condition_consistent'
+
+- ['unimplemented', None, None, None]
++ ['condition_consistent', 2, [], 2]
+
+======================================================================
+FAIL: test_changed_inventory_pin (test_registry_condition.RegistryConditionTests.test_changed_inventory_pin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/registry-condition-ledger/test_registry_condition.py", line 94, in run
+    self.assertEqual([observed.get(field) for field in CONTRACT["oracle_fields"]], spec["expected"])
+AssertionError: Lists differ: ['unimplemented', None, None, None] != ['withheld', 1, ['inventory_pin_mismatch'], 3]
+
+First differing element 0:
+'unimplemented'
+'withheld'
+
+- ['unimplemented', None, None, None]
++ ['withheld', 1, ['inventory_pin_mismatch'], 3]
+
+======================================================================
+FAIL: test_complete_all_reached (test_registry_condition.RegistryConditionTests.test_complete_all_reached)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/registry-condition-ledger/test_registry_condition.py", line 94, in run
+    self.assertEqual([observed.get(field) for field in CONTRACT["oracle_fields"]], spec["expected"])
+AssertionError: Lists differ: ['unimplemented', None, None, None] != ['condition_consistent', 4, [], 0]
+
+First differing element 0:
+'unimplemented'
+'condition_consistent'
+
+- ['unimplemented', None, None, None]
++ ['condition_consistent', 4, [], 0]
+
+======================================================================
+FAIL: test_complete_with_skips (test_registry_condition.RegistryConditionTests.test_complete_with_skips)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/registry-condition-ledger/test_registry_condition.py", line 94, in run
+    self.assertEqual([observed.get(field) for field in CONTRACT["oracle_fields"]], spec["expected"])
+AssertionError: Lists differ: ['unimplemented', None, None, None] != ['condition_consistent', 1, [], 3]
+
+First differing element 0:
+'unimplemented'
+'condition_consistent'
+
+- ['unimplemented', None, None, None]
++ ['condition_consistent', 1, [], 3]
+
+======================================================================
+FAIL: test_different_bound_run (test_registry_condition.RegistryConditionTests.test_different_bound_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/registry-condition-ledger/test_registry_condition.py", line 94, in run
+    self.assertEqual([observed.get(field) for field in CONTRACT["oracle_fields"]], spec["expected"])
+AssertionError: Lists differ: ['unimplemented', None, None, None] != ['withheld', 1, ['receipt_scope_mismatch'], 3]
+
+First differing element 0:
+'unimplemented'
+'withheld'
+
+- ['unimplemented', None, None, None]
++ ['withheld', 1, ['receipt_scope_mismatch'], 3]
+
+======================================================================
+FAIL: test_duplicate_delivery (test_registry_condition.RegistryConditionTests.test_duplicate_delivery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/registry-condition-ledger/test_registry_condition.py", line 94, in run
+    self.assertEqual([observed.get(field) for field in CONTRACT["oracle_fields"]], spec["expected"])
+AssertionError: Lists differ: ['unimplemented', None, None, None] != ['withheld', 1, ['duplicate_delivery_receipt'], 3]
+
+First differing element 0:
+'unimplemented'
+'withheld'
+
+- ['unimplemented', None, None, None]
++ ['withheld', 1, ['duplicate_delivery_receipt'], 3]
+
+======================================================================
+FAIL: test_observer_omission (test_registry_condition.RegistryConditionTests.test_observer_omission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/registry-condition-ledger/test_registry_condition.py", line 94, in run
+    self.assertEqual([observed.get(field) for field in CONTRACT["oracle_fields"]], spec["expected"])
+AssertionError: Lists differ: ['unimplemented', None, None, None] != ['withheld', 1, ['missing_delivery_receipt'], 3]
+
+First differing element 0:
+'unimplemented'
+'withheld'
+
+- ['unimplemented', None, None, None]
++ ['withheld', 1, ['missing_delivery_receipt'], 3]
+
+======================================================================
+FAIL: test_reregistered_balanced_pair (test_registry_condition.RegistryConditionTests.test_reregistered_balanced_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/registry-condition-ledger/test_registry_condition.py", line 94, in run
+    self.assertEqual([observed.get(field) for field in CONTRACT["oracle_fields"]], spec["expected"])
+AssertionError: Lists differ: ['unimplemented', None, None, None] != ['withheld', 1, ['inventory_condition_mismatch'], 3]
+
+First differing element 0:
+'unimplemented'
+'withheld'
+
+- ['unimplemented', None, None, None]
++ ['withheld', 1, ['inventory_condition_mismatch'], 3]
+
+======================================================================
+FAIL: test_roles_share_key (test_registry_condition.RegistryConditionTests.test_roles_share_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/registry-condition-ledger/test_registry_condition.py", line 94, in run
+    self.assertEqual([observed.get(field) for field in CONTRACT["oracle_fields"]], spec["expected"])
+AssertionError: Lists differ: ['unimplemented', None, None, None] != ['withheld', None, ['capture_roles_not_distinct'], None]
+
+First differing element 0:
+'unimplemented'
+'withheld'
+
+- ['unimplemented', None, None, None]
++ ['withheld', None, ['capture_roles_not_distinct'], None]
+
+======================================================================
+FAIL: test_stale_or_conflicting_proof (test_registry_condition.RegistryConditionTests.test_stale_or_conflicting_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/registry-condition-ledger/test_registry_condition.py", line 94, in run
+    self.assertEqual([observed.get(field) for field in CONTRACT["oracle_fields"]], spec["expected"])
+AssertionError: Lists differ: ['unimplemented', None, None, None] != ['withheld', 1, ['registry_proof_mismatch'], 3]
+
+First differing element 0:
+'unimplemented'
+'withheld'
+
+- ['unimplemented', None, None, None]
++ ['withheld', 1, ['registry_proof_mismatch'], 3]
+
+======================================================================
+FAIL: test_unavailable_timeout (test_registry_condition.RegistryConditionTests.test_unavailable_timeout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/registry-condition-ledger/test_registry_condition.py", line 94, in run
+    self.assertEqual([observed.get(field) for field in CONTRACT["oracle_fields"]], spec["expected"])
+AssertionError: Lists differ: ['unimplemented', None, None, None] != ['condition_consistent', 1, [], 3]
+
+First differing element 0:
+'unimplemented'
+'condition_consistent'
+
+- ['unimplemented', None, None, None]
++ ['condition_consistent', 1, [], 3]
+
+======================================================================
+FAIL: test_unrecorded (test_registry_condition.RegistryConditionTests.test_unrecorded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/registry-condition-ledger/test_registry_condition.py", line 94, in run
+    self.assertEqual([observed.get(field) for field in CONTRACT["oracle_fields"]], spec["expected"])
+AssertionError: Lists differ: ['unimplemented', None, None, None] != ['withheld', 1, ['unresolved_delivery'], 3]
+
+First differing element 0:
+'unimplemented'
+'withheld'
+
+- ['unimplemented', None, None, None]
++ ['withheld', 1, ['unresolved_delivery'], 3]
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.018s
+
+FAILED (failures=14)
