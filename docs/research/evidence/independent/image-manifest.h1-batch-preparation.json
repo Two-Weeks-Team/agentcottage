@@ -1,0 +1,246 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "batch-archive",
+      "kind": "first_score",
+      "locator_type": "repository",
+      "locator": "docs/research/development/stage1-batch-preparation/first.tar.gz",
+      "head": "1f005bf560ba05000f2016e3a9ab88afbed29b31",
+      "sha256": "a8958651299ed83740f37357b4a9a17bda6961f66430f9154d816c12ec026b29",
+      "provenance": "Disclosed original batch and refreshed fixture archives."
+    },
+    {
+      "id": "prior-archive",
+      "kind": "first_score",
+      "locator_type": "repository",
+      "locator": "docs/research/development/stage1-proof-replay/first.tar.gz",
+      "head": "f923a247ecb2df637fab5f0dd4f0973725ccd8f4",
+      "sha256": "481373a6fe971bb1c84dd1fd5cb4394a42832944fe864f3441c55879ac4ca774",
+      "provenance": "Disclosed five-preparation fixture archives."
+    },
+    {
+      "id": "batch-manifest",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/development/stage1-batch-preparation/SHA256SUMS",
+      "head": "1f005bf560ba05000f2016e3a9ab88afbed29b31",
+      "sha256": "9cbd66d412670763f191836dc0c2fb710ccbc2215b52873227b74f25c7ae97ae",
+      "provenance": "Publisher's exact preparation, fixture and image pins."
+    },
+    {
+      "id": "batch-renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/development/stage1-batch-preparation/render.py",
+      "head": "1f005bf560ba05000f2016e3a9ab88afbed29b31",
+      "sha256": "9dd702cf304e9df9bba40794fa1cda464b77c28ffdd49d0baf4e0df6fd0b85ab",
+      "provenance": "Renders the three original fixtures and the arithmetic threshold."
+    },
+    {
+      "id": "batch-image-original",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "docs/research/development/stage1-batch-preparation/h1-batch-contacts.png",
+      "head": "1f005bf560ba05000f2016e3a9ab88afbed29b31",
+      "sha256": "c72f73426f4ec8be154297464a85ffa9c06cb00d6f8b9e81884b836d119e53e8",
+      "provenance": "Pinned PNG produced by the candidate evidence lane."
+    },
+    {
+      "id": "batch-image-shared",
+      "kind": "shared_image",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-batch-preparation/h1-batch-contacts.png",
+      "head": "00d02164019ec922b1eddaa037ccb7ea9d2ef785",
+      "sha256": "c72f73426f4ec8be154297464a85ffa9c06cb00d6f8b9e81884b836d119e53e8",
+      "provenance": "Byte-identical local reproduction opened for internal review."
+    },
+    {
+      "id": "batch-values",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-batch-preparation/figure-evidence.json",
+      "head": "00d02164019ec922b1eddaa037ccb7ea9d2ef785",
+      "sha256": "bc22bae833b37eeac6e9ad5566c333ed725bad7d18b3d7033db418fb5193a6e4",
+      "provenance": "PNG digest, source member digests and plotted totals."
+    },
+    {
+      "id": "batch-source-join",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-batch-preparation/first.json",
+      "head": "00d02164019ec922b1eddaa037ccb7ea9d2ef785",
+      "sha256": "0bfb3050a9d56c2bfde824c7fa06fa27a24d8977198092df1a02e307acdeb371",
+      "provenance": "Independent joins binding preparation outputs, charge and request scope."
+    },
+    {
+      "id": "batch-render-log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-batch-preparation/figure.log",
+      "head": "00d02164019ec922b1eddaa037ccb7ea9d2ef785",
+      "sha256": "f9de96fe1b61253c6d0762b6d497393d647252f2796eb07c466dd5ce2534c0eb",
+      "provenance": "Source-scoped PNG and JSON reproduction with exit codes."
+    },
+    {
+      "id": "batch-runtime-log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-batch-preparation/verification.log",
+      "head": "00d02164019ec922b1eddaa037ccb7ea9d2ef785",
+      "sha256": "3bb605dd95e23a2d481544ec1688d99090cb02b94ec76f4f849ab47459ad566f",
+      "provenance": "Clean build and fixture replay commands and exits."
+    },
+    {
+      "id": "batch-files-log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-batch-preparation/replay-reconciliation.log",
+      "head": "00d02164019ec922b1eddaa037ccb7ea9d2ef785",
+      "sha256": "030bace598617095cbaf4e88a66e8538b144a4b53a4e38053106f15703051403",
+      "provenance": "Exact regular-file and empty-directory comparison and previous cohort replay."
+    },
+    {
+      "id": "batch-visual-review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-batch-preparation/FIGURE-REVIEW.json",
+      "head": "86f95636a2da9f5e388720761c97eaa82263c2df",
+      "sha256": "13b61a18611f7778f9d2bf32b31663609eec9658b72a1e7699339da3474332bc",
+      "provenance": "Independent visual inspection of the exact reproduced PNG and direct source review."
+    }
+  ],
+  "commands": [
+    {
+      "id": "batch-public-replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 55 python3 -B docs/research/development/stage1-batch-preparation/replay.py \"$binary\" \"$frozen\" \"$projection\" \"$out\"",
+      "record_refs": [
+        "batch-runtime-log",
+        "batch-files-log"
+      ],
+      "limits": "Disclosed fixtures from one profile in each preparation condition."
+    },
+    {
+      "id": "batch-render",
+      "status": "executed",
+      "purpose": "render",
+      "shell": "MPLCONFIGDIR=\"$scratch/config\" timeout 30 \"$python\" -B docs/research/development/stage1-batch-preparation/render.py \"$batch_archive\" \"$prior_archive\" \"$figure\"",
+      "cwd": "/tmp/agentcottage-batch-review.JqHUjI/evidence",
+      "environment_refs": [
+        "batch-render-log"
+      ],
+      "started_utc": "2026-12-07T20:12:13Z",
+      "finished_utc": "2026-12-07T20:12:32Z",
+      "exit_code": 0,
+      "output_refs": [
+        "batch-image-shared",
+        "batch-values"
+      ],
+      "record_refs": [
+        "batch-render-log"
+      ],
+      "limits": "Independent local rerender of the original pinned image from disclosed receipts."
+    }
+  ],
+  "entries": [
+    {
+      "status": "verified",
+      "run_id": "H1 batch preparation at the disclosed mask-1 profile",
+      "exact_head": "d9d648ffdbbd374cda25d813f3558f4277765da9",
+      "scope_label": "Disclosed synthetic profile with pre-positioned snapshots",
+      "source_refs": [
+        "batch-archive",
+        "prior-archive",
+        "batch-values",
+        "batch-source-join"
+      ],
+      "manifest_refs": [
+        "batch-manifest"
+      ],
+      "command_ids": [
+        "batch-public-replay",
+        "batch-render"
+      ],
+      "limits": "Observed local fixture accounting for one profile. Independent operation, downstream synthesis and field efficiency remain separate gates.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "batch-image-original",
+        "shared_ref": "batch-image-shared",
+        "tool_ref": "batch-renderer",
+        "command_id": "batch-render",
+        "created_utc": "2026-12-07T20:12:32Z",
+        "sanitization": "Aggregate contact counts and source exactness from disclosed development fixtures."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T20:18:14Z",
+        "outcome": "passed",
+        "checks": "Opened the exact reproduced PNG, confirmed both color series, and reconciled all printed quantities and the 30% reference to the three pinned source members.",
+        "attestation_refs": [
+          "batch-visual-review"
+        ]
+      },
+      "entry_id": "h1-batch-profile-costs",
+      "claim_id": "H1-DEV-BATCH-OBSERVED-COSTS",
+      "scope": "development_fixture_observation",
+      "statement": "Candidate contacts total 18 for one batch, 19 after a charged refresh and 22 in the prior individually addressed fixture. All three preserve 12/12 source decisions against 26 schedule-broadcast contacts.",
+      "data_selector": "Bars with candidate totals 18, 19 and 22 against the bar at 26, sidecar keys single_batch, separate_refresh and pr35_individual_preparation."
+    },
+    {
+      "status": "verified",
+      "run_id": "H1 batch preparation at the disclosed mask-1 profile",
+      "exact_head": "d9d648ffdbbd374cda25d813f3558f4277765da9",
+      "scope_label": "Disclosed synthetic profile with pre-positioned snapshots",
+      "source_refs": [
+        "batch-archive",
+        "prior-archive",
+        "batch-values",
+        "batch-source-join"
+      ],
+      "manifest_refs": [
+        "batch-manifest"
+      ],
+      "command_ids": [
+        "batch-public-replay",
+        "batch-render"
+      ],
+      "limits": "Observed local fixture accounting for one profile. Independent operation, downstream synthesis and field efficiency remain separate gates.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "batch-image-original",
+        "shared_ref": "batch-image-shared",
+        "tool_ref": "batch-renderer",
+        "command_id": "batch-render",
+        "created_utc": "2026-12-07T20:12:32Z",
+        "sanitization": "Aggregate contact counts and source exactness from disclosed development fixtures."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-07T20:18:14Z",
+        "outcome": "passed",
+        "checks": "Opened the exact reproduced PNG, confirmed both color series, and reconciled all printed quantities and the 30% reference to the three pinned source members.",
+        "attestation_refs": [
+          "batch-visual-review"
+        ]
+      },
+      "entry_id": "h1-batch-budget-reference",
+      "claim_id": "H1-CALC-THIRTY-PERCENT-REFERENCE",
+      "scope": "conditional_arithmetic",
+      "statement": "Against the fixed broadcast total of 26, the 30% reference lies at 18.2 charged contacts and the largest passing integer is 18.",
+      "data_selector": "Dashed 30% reduction threshold in the shared figure.",
+      "data_rows": [
+        {
+          "broadcast": 26,
+          "reduction_percent": 30,
+          "reference_contacts": 18.2,
+          "passing_integer_max": 18
+        }
+      ],
+      "derivation": "26 multiplied by 0.70 equals 18.2. The greatest integer no greater than 18.2 is 18."
+    }
+  ]
+}
