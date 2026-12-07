@@ -51,7 +51,7 @@ over the launched binary, independent operators and observers,
 capture completeness, the independent comparison arm, fresh case
 custody, paired M2 and human H3 remain open.
 
-## Reproduce the original ASCII archive
+## Reproduce
 
 The original 17-entry manifest applies to
 `1372510e013da41a6d3d30dbada404a51b79396a`. The commands extract that
