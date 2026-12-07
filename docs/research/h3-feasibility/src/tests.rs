@@ -390,3 +390,4 @@ fn keeps_the_common_snapshot_out_of_the_current_context_arm() {
     );
 }
 mod bounded_screen;
+mod joint_power;
