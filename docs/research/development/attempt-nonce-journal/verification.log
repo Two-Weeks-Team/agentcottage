@@ -1,0 +1,15 @@
+$ timeout 60 python3 -B -m unittest -v test_journal
+test_concurrent_conflicting_processes_yield_one_reservation (test_journal.NonceJournalOracle.test_concurrent_conflicting_processes_yield_one_reservation) ... ok
+test_existing_journal_cannot_be_reset_by_initialize (test_journal.NonceJournalOracle.test_existing_journal_cannot_be_reset_by_initialize) ... ok
+test_missing_journal_refuses_without_creating_database (test_journal.NonceJournalOracle.test_missing_journal_refuses_without_creating_database) ... ok
+test_partial_conflict_rolls_back_first_row_and_receipt (test_journal.NonceJournalOracle.test_partial_conflict_rolls_back_first_row_and_receipt) ... ok
+test_rehashed_request_in_foreign_cohort_cannot_consume_original_nonce (test_journal.NonceJournalOracle.test_rehashed_request_in_foreign_cohort_cannot_consume_original_nonce) ... ok
+test_restarted_audit_recovers_original_receipt_without_reserving_again (test_journal.NonceJournalOracle.test_restarted_audit_recovers_original_receipt_without_reserving_again) ... ok
+test_wrong_batch_pin_leaves_nonce_available (test_journal.NonceJournalOracle.test_wrong_batch_pin_leaves_nonce_available) ... ok
+test_wrong_journal_refuses_valid_batch (test_journal.NonceJournalOracle.test_wrong_journal_refuses_valid_batch) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.280s
+
+OK
+exit=0

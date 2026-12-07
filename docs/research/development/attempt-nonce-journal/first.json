@@ -1,0 +1,95 @@
+{
+  "alpha_audit_matches_reservation": true,
+  "beta_audit_matches_reservation": true,
+  "commands": {
+    "audit_alpha": {
+      "diagnostic": "",
+      "exit": 0,
+      "receipt": {
+        "attempts": [
+          {
+            "attempt_id": "initial",
+            "nonce": "9191919191919191919191919191919191919191919191919191919191919191",
+            "request_sha256": "9c324c32374247b37e8b33af23102b2a143cf296e0faecb034702601ccc861c3"
+          }
+        ],
+        "batch_sha256": "f71af537c83b01d50e7383e3a8a102fd7cd66a9d7dd9298dea129c84ac63ebbe",
+        "cohort": "cohort-a",
+        "journal_id": "synthetic-journal-a",
+        "scope": "synthetic pre-dispatch reservation"
+      }
+    },
+    "audit_beta": {
+      "diagnostic": "",
+      "exit": 0,
+      "receipt": {
+        "attempts": [
+          {
+            "attempt_id": "fresh-retry",
+            "nonce": "9292929292929292929292929292929292929292929292929292929292929292",
+            "request_sha256": "11854a9ea799486f28b642d877325d0d57b738f2b4efb3f56e515cf6d2eb2fe1"
+          }
+        ],
+        "batch_sha256": "c26cf10f17fa6ab5a78ebf26b6c740045b260e2cae9950e74579a604f9650d95",
+        "cohort": "cohort-b",
+        "journal_id": "synthetic-journal-a",
+        "scope": "synthetic pre-dispatch reservation"
+      }
+    },
+    "audit_rolled_back": {
+      "diagnostic": "nonce journal refused: no committed receipt for that batch",
+      "exit": 2,
+      "receipt": null
+    },
+    "conflict_batch": {
+      "diagnostic": "nonce journal refused: request nonce, digest or attempt already reserved",
+      "exit": 2,
+      "receipt": null
+    },
+    "cross_cohort": {
+      "diagnostic": "nonce journal refused: request nonce, digest or attempt already reserved",
+      "exit": 2,
+      "receipt": null
+    },
+    "repeat_alpha": {
+      "diagnostic": "nonce journal refused: request nonce, digest or attempt already reserved",
+      "exit": 2,
+      "receipt": null
+    },
+    "reserve_alpha": {
+      "diagnostic": "",
+      "exit": 0,
+      "receipt": {
+        "attempts": [
+          {
+            "attempt_id": "initial",
+            "nonce": "9191919191919191919191919191919191919191919191919191919191919191",
+            "request_sha256": "9c324c32374247b37e8b33af23102b2a143cf296e0faecb034702601ccc861c3"
+          }
+        ],
+        "batch_sha256": "f71af537c83b01d50e7383e3a8a102fd7cd66a9d7dd9298dea129c84ac63ebbe",
+        "cohort": "cohort-a",
+        "journal_id": "synthetic-journal-a",
+        "scope": "synthetic pre-dispatch reservation"
+      }
+    },
+    "reserve_beta": {
+      "diagnostic": "",
+      "exit": 0,
+      "receipt": {
+        "attempts": [
+          {
+            "attempt_id": "fresh-retry",
+            "nonce": "9292929292929292929292929292929292929292929292929292929292929292",
+            "request_sha256": "11854a9ea799486f28b642d877325d0d57b738f2b4efb3f56e515cf6d2eb2fe1"
+          }
+        ],
+        "batch_sha256": "c26cf10f17fa6ab5a78ebf26b6c740045b260e2cae9950e74579a604f9650d95",
+        "cohort": "cohort-b",
+        "journal_id": "synthetic-journal-a",
+        "scope": "synthetic pre-dispatch reservation"
+      }
+    }
+  },
+  "scope": "disposable local synthetic reservation journal"
+}
