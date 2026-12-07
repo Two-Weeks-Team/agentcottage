@@ -1,0 +1,1577 @@
+{
+  "budget_cap": 18,
+  "frozen_invocations": 184,
+  "frozen_sha256": "9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83",
+  "modeled_extra_addressed_preparation": 0,
+  "modern_sha256": "ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b",
+  "oracle_sha256": "7d16e176999253c59d0f9f80616d6b8080c5ceff91c3b0ef95104413b06fb35f",
+  "primary_profiles_credited": 0,
+  "profiles": [
+    {
+      "arithmetic_one_extra_budget_pass": true,
+      "arithmetic_one_extra_candidate_charge": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 16,
+        "frozen_r21": 16,
+        "schedule_broadcast": 26
+      },
+      "frozen_budget_pass": true,
+      "profile": {
+        "archive_profile": "00-inline",
+        "candidate": 16,
+        "first_loss_mask": 0,
+        "frozen": 16,
+        "id": "complete-0",
+        "registry": "complete",
+        "timeout_mask": 0
+      },
+      "rows": [
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "4b7912f16bdc40869deb429b238380b75e4f020f82c6d2a78b948dba7f7238a2",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-0",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "84fa1c7b864cde9ca858b9af6ee2b31149c1c62bf520a17456805f8ffb1881ff",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-1",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "9c9b158d72a7b15998f7583261cf1318f816e19608eceeb4a92a2e8accb3adb0",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-2",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "c8c86e466cbd95bf8bf46a1e244a48123d8ca7b8027406bcb8455cd5000597a1",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-3",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 3
+          },
+          "directory_sha256": "e05536a232696110bf5dc4227ceb78424af79108458575c1c37a6f0118cdb18b",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-closure-0",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 3
+          },
+          "directory_sha256": "bf2eaa1063ad41af3404f609983e67e7b17f6ddb75614be3b6abaedc7b2fedd1",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-closure-1",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 4
+          },
+          "directory_sha256": "dc7af1311f057e294a04a440878d4dd3dad15bb646928761c4006946dbf5d059",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-closure-2",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 4
+          },
+          "directory_sha256": "3ead03288bd4ad45b9e8b59de308bb7cfe88af689f5ff752161e99bc5a36f87d",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-closure-3",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "296647b4dab15f0e29b75765195c9be31964b50c9573825a0fb17ba771f6eb6b",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-0",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "167c2844aedf76b270d95f11da45a316c39b38cecd77fd1bd4a26db1870bab68",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-1",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "a5b8ffe02402bbfdcc709d01c8f68e80980fee173033d583c82f6a867df2bd10",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-2",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "eb35740b70a43c93f768502f9865cec299291520e1b09e392119a2e96682d458",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-3",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        }
+      ],
+      "source_and_grant_exact_per_arm": 12
+    },
+    {
+      "arithmetic_one_extra_budget_pass": false,
+      "arithmetic_one_extra_candidate_charge": 19,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "schedule_broadcast": 26
+      },
+      "frozen_budget_pass": true,
+      "profile": {
+        "archive_profile": "05-inline",
+        "candidate": 18,
+        "first_loss_mask": 5,
+        "frozen": 16,
+        "id": "complete-2",
+        "registry": "complete",
+        "timeout_mask": 0
+      },
+      "rows": [
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "4b7912f16bdc40869deb429b238380b75e4f020f82c6d2a78b948dba7f7238a2",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-0",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "84fa1c7b864cde9ca858b9af6ee2b31149c1c62bf520a17456805f8ffb1881ff",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-1",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "9c9b158d72a7b15998f7583261cf1318f816e19608eceeb4a92a2e8accb3adb0",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-2",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "c8c86e466cbd95bf8bf46a1e244a48123d8ca7b8027406bcb8455cd5000597a1",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-3",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 2,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 1,
+            "schedule_broadcast": 3
+          },
+          "directory_sha256": "e05536a232696110bf5dc4227ceb78424af79108458575c1c37a6f0118cdb18b",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-closure-0",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 3
+          },
+          "directory_sha256": "bf2eaa1063ad41af3404f609983e67e7b17f6ddb75614be3b6abaedc7b2fedd1",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-closure-1",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 2,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 1,
+            "schedule_broadcast": 4
+          },
+          "directory_sha256": "dc7af1311f057e294a04a440878d4dd3dad15bb646928761c4006946dbf5d059",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-closure-2",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 4
+          },
+          "directory_sha256": "3ead03288bd4ad45b9e8b59de308bb7cfe88af689f5ff752161e99bc5a36f87d",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-closure-3",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "296647b4dab15f0e29b75765195c9be31964b50c9573825a0fb17ba771f6eb6b",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-0",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "167c2844aedf76b270d95f11da45a316c39b38cecd77fd1bd4a26db1870bab68",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-1",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "a5b8ffe02402bbfdcc709d01c8f68e80980fee173033d583c82f6a867df2bd10",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-2",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "eb35740b70a43c93f768502f9865cec299291520e1b09e392119a2e96682d458",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-3",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        }
+      ],
+      "source_and_grant_exact_per_arm": 12
+    },
+    {
+      "arithmetic_one_extra_budget_pass": true,
+      "arithmetic_one_extra_candidate_charge": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 16,
+        "frozen_r21": 23,
+        "schedule_broadcast": 26
+      },
+      "frozen_budget_pass": false,
+      "profile": {
+        "archive_profile": "00-inline",
+        "candidate": 16,
+        "first_loss_mask": 0,
+        "frozen": 23,
+        "id": "intermittent-0",
+        "registry": "intermittent",
+        "timeout_mask": 5
+      },
+      "rows": [
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "4b7912f16bdc40869deb429b238380b75e4f020f82c6d2a78b948dba7f7238a2",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-0",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "84fa1c7b864cde9ca858b9af6ee2b31149c1c62bf520a17456805f8ffb1881ff",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-1",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "9c9b158d72a7b15998f7583261cf1318f816e19608eceeb4a92a2e8accb3adb0",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-2",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "c8c86e466cbd95bf8bf46a1e244a48123d8ca7b8027406bcb8455cd5000597a1",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-3",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 4,
+            "schedule_broadcast": 3
+          },
+          "directory_sha256": "e05536a232696110bf5dc4227ceb78424af79108458575c1c37a6f0118cdb18b",
+          "frozen_invocations": 3,
+          "frozen_registry_timeout": true,
+          "grant": "granted",
+          "root": "public-closure-0",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 3
+          },
+          "directory_sha256": "bf2eaa1063ad41af3404f609983e67e7b17f6ddb75614be3b6abaedc7b2fedd1",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-closure-1",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 5,
+            "schedule_broadcast": 4
+          },
+          "directory_sha256": "dc7af1311f057e294a04a440878d4dd3dad15bb646928761c4006946dbf5d059",
+          "frozen_invocations": 3,
+          "frozen_registry_timeout": true,
+          "grant": "granted",
+          "root": "public-closure-2",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 4
+          },
+          "directory_sha256": "3ead03288bd4ad45b9e8b59de308bb7cfe88af689f5ff752161e99bc5a36f87d",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-closure-3",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "296647b4dab15f0e29b75765195c9be31964b50c9573825a0fb17ba771f6eb6b",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-0",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "167c2844aedf76b270d95f11da45a316c39b38cecd77fd1bd4a26db1870bab68",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-1",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "a5b8ffe02402bbfdcc709d01c8f68e80980fee173033d583c82f6a867df2bd10",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-2",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "eb35740b70a43c93f768502f9865cec299291520e1b09e392119a2e96682d458",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-3",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        }
+      ],
+      "source_and_grant_exact_per_arm": 12
+    },
+    {
+      "arithmetic_one_extra_budget_pass": false,
+      "arithmetic_one_extra_candidate_charge": 19,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "schedule_broadcast": 26
+      },
+      "frozen_budget_pass": false,
+      "profile": {
+        "archive_profile": "05-inline",
+        "candidate": 18,
+        "first_loss_mask": 5,
+        "frozen": 23,
+        "id": "intermittent-2",
+        "registry": "intermittent",
+        "timeout_mask": 5
+      },
+      "rows": [
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "4b7912f16bdc40869deb429b238380b75e4f020f82c6d2a78b948dba7f7238a2",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-0",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "84fa1c7b864cde9ca858b9af6ee2b31149c1c62bf520a17456805f8ffb1881ff",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-1",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "9c9b158d72a7b15998f7583261cf1318f816e19608eceeb4a92a2e8accb3adb0",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-2",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "c8c86e466cbd95bf8bf46a1e244a48123d8ca7b8027406bcb8455cd5000597a1",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-3",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 2,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 4,
+            "schedule_broadcast": 3
+          },
+          "directory_sha256": "e05536a232696110bf5dc4227ceb78424af79108458575c1c37a6f0118cdb18b",
+          "frozen_invocations": 3,
+          "frozen_registry_timeout": true,
+          "grant": "granted",
+          "root": "public-closure-0",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 3
+          },
+          "directory_sha256": "bf2eaa1063ad41af3404f609983e67e7b17f6ddb75614be3b6abaedc7b2fedd1",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-closure-1",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 2,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 5,
+            "schedule_broadcast": 4
+          },
+          "directory_sha256": "dc7af1311f057e294a04a440878d4dd3dad15bb646928761c4006946dbf5d059",
+          "frozen_invocations": 3,
+          "frozen_registry_timeout": true,
+          "grant": "granted",
+          "root": "public-closure-2",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 4
+          },
+          "directory_sha256": "3ead03288bd4ad45b9e8b59de308bb7cfe88af689f5ff752161e99bc5a36f87d",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-closure-3",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "296647b4dab15f0e29b75765195c9be31964b50c9573825a0fb17ba771f6eb6b",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-0",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "167c2844aedf76b270d95f11da45a316c39b38cecd77fd1bd4a26db1870bab68",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-1",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "a5b8ffe02402bbfdcc709d01c8f68e80980fee173033d583c82f6a867df2bd10",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-2",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "eb35740b70a43c93f768502f9865cec299291520e1b09e392119a2e96682d458",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-3",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        }
+      ],
+      "source_and_grant_exact_per_arm": 12
+    },
+    {
+      "arithmetic_one_extra_budget_pass": true,
+      "arithmetic_one_extra_candidate_charge": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 16,
+        "frozen_r21": 30,
+        "schedule_broadcast": 26
+      },
+      "frozen_budget_pass": false,
+      "profile": {
+        "archive_profile": "00-inline",
+        "candidate": 16,
+        "first_loss_mask": 0,
+        "frozen": 30,
+        "id": "unavailable-0",
+        "registry": "unavailable",
+        "timeout_mask": 15
+      },
+      "rows": [
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "4b7912f16bdc40869deb429b238380b75e4f020f82c6d2a78b948dba7f7238a2",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-0",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "84fa1c7b864cde9ca858b9af6ee2b31149c1c62bf520a17456805f8ffb1881ff",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-1",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "9c9b158d72a7b15998f7583261cf1318f816e19608eceeb4a92a2e8accb3adb0",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-2",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "c8c86e466cbd95bf8bf46a1e244a48123d8ca7b8027406bcb8455cd5000597a1",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-3",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 4,
+            "schedule_broadcast": 3
+          },
+          "directory_sha256": "e05536a232696110bf5dc4227ceb78424af79108458575c1c37a6f0118cdb18b",
+          "frozen_invocations": 3,
+          "frozen_registry_timeout": true,
+          "grant": "granted",
+          "root": "public-closure-0",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 4,
+            "schedule_broadcast": 3
+          },
+          "directory_sha256": "bf2eaa1063ad41af3404f609983e67e7b17f6ddb75614be3b6abaedc7b2fedd1",
+          "frozen_invocations": 3,
+          "frozen_registry_timeout": true,
+          "grant": "granted",
+          "root": "public-closure-1",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 5,
+            "schedule_broadcast": 4
+          },
+          "directory_sha256": "dc7af1311f057e294a04a440878d4dd3dad15bb646928761c4006946dbf5d059",
+          "frozen_invocations": 3,
+          "frozen_registry_timeout": true,
+          "grant": "granted",
+          "root": "public-closure-2",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 5,
+            "schedule_broadcast": 4
+          },
+          "directory_sha256": "3ead03288bd4ad45b9e8b59de308bb7cfe88af689f5ff752161e99bc5a36f87d",
+          "frozen_invocations": 3,
+          "frozen_registry_timeout": true,
+          "grant": "granted",
+          "root": "public-closure-3",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "296647b4dab15f0e29b75765195c9be31964b50c9573825a0fb17ba771f6eb6b",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-0",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "167c2844aedf76b270d95f11da45a316c39b38cecd77fd1bd4a26db1870bab68",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-1",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "a5b8ffe02402bbfdcc709d01c8f68e80980fee173033d583c82f6a867df2bd10",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-2",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "eb35740b70a43c93f768502f9865cec299291520e1b09e392119a2e96682d458",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-3",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        }
+      ],
+      "source_and_grant_exact_per_arm": 12
+    },
+    {
+      "arithmetic_one_extra_budget_pass": false,
+      "arithmetic_one_extra_candidate_charge": 19,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "schedule_broadcast": 26
+      },
+      "frozen_budget_pass": false,
+      "profile": {
+        "archive_profile": "05-inline",
+        "candidate": 18,
+        "first_loss_mask": 5,
+        "frozen": 30,
+        "id": "unavailable-2",
+        "registry": "unavailable",
+        "timeout_mask": 15
+      },
+      "rows": [
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "4b7912f16bdc40869deb429b238380b75e4f020f82c6d2a78b948dba7f7238a2",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-0",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "84fa1c7b864cde9ca858b9af6ee2b31149c1c62bf520a17456805f8ffb1881ff",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-1",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "9c9b158d72a7b15998f7583261cf1318f816e19608eceeb4a92a2e8accb3adb0",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-2",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "c8c86e466cbd95bf8bf46a1e244a48123d8ca7b8027406bcb8455cd5000597a1",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-3",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 2,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 4,
+            "schedule_broadcast": 3
+          },
+          "directory_sha256": "e05536a232696110bf5dc4227ceb78424af79108458575c1c37a6f0118cdb18b",
+          "frozen_invocations": 3,
+          "frozen_registry_timeout": true,
+          "grant": "granted",
+          "root": "public-closure-0",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 4,
+            "schedule_broadcast": 3
+          },
+          "directory_sha256": "bf2eaa1063ad41af3404f609983e67e7b17f6ddb75614be3b6abaedc7b2fedd1",
+          "frozen_invocations": 3,
+          "frozen_registry_timeout": true,
+          "grant": "granted",
+          "root": "public-closure-1",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 2,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 5,
+            "schedule_broadcast": 4
+          },
+          "directory_sha256": "dc7af1311f057e294a04a440878d4dd3dad15bb646928761c4006946dbf5d059",
+          "frozen_invocations": 3,
+          "frozen_registry_timeout": true,
+          "grant": "granted",
+          "root": "public-closure-2",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": 1,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 5,
+            "schedule_broadcast": 4
+          },
+          "directory_sha256": "3ead03288bd4ad45b9e8b59de308bb7cfe88af689f5ff752161e99bc5a36f87d",
+          "frozen_invocations": 3,
+          "frozen_registry_timeout": true,
+          "grant": "granted",
+          "root": "public-closure-3",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "296647b4dab15f0e29b75765195c9be31964b50c9573825a0fb17ba771f6eb6b",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-0",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "167c2844aedf76b270d95f11da45a316c39b38cecd77fd1bd4a26db1870bab68",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-1",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "a5b8ffe02402bbfdcc709d01c8f68e80980fee173033d583c82f6a867df2bd10",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-2",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "eb35740b70a43c93f768502f9865cec299291520e1b09e392119a2e96682d458",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-3",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        }
+      ],
+      "source_and_grant_exact_per_arm": 12
+    },
+    {
+      "arithmetic_one_extra_budget_pass": false,
+      "arithmetic_one_extra_candidate_charge": 27,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 26,
+        "frozen_r21": 30,
+        "schedule_broadcast": 26
+      },
+      "frozen_budget_pass": false,
+      "profile": {
+        "archive_profile": "03-undistributed",
+        "candidate": 26,
+        "first_loss_mask": null,
+        "frozen": 30,
+        "id": "total-proof-loss",
+        "registry": "unavailable",
+        "timeout_mask": 15
+      },
+      "rows": [
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "4b7912f16bdc40869deb429b238380b75e4f020f82c6d2a78b948dba7f7238a2",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-0",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "84fa1c7b864cde9ca858b9af6ee2b31149c1c62bf520a17456805f8ffb1881ff",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-1",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "9c9b158d72a7b15998f7583261cf1318f816e19608eceeb4a92a2e8accb3adb0",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-2",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "c8c86e466cbd95bf8bf46a1e244a48123d8ca7b8027406bcb8455cd5000597a1",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-ordinary-3",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 3,
+            "frozen_r21": 4,
+            "schedule_broadcast": 3
+          },
+          "directory_sha256": "e05536a232696110bf5dc4227ceb78424af79108458575c1c37a6f0118cdb18b",
+          "frozen_invocations": 3,
+          "frozen_registry_timeout": true,
+          "grant": "granted",
+          "root": "public-closure-0",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 3,
+            "frozen_r21": 4,
+            "schedule_broadcast": 3
+          },
+          "directory_sha256": "bf2eaa1063ad41af3404f609983e67e7b17f6ddb75614be3b6abaedc7b2fedd1",
+          "frozen_invocations": 3,
+          "frozen_registry_timeout": true,
+          "grant": "granted",
+          "root": "public-closure-1",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 4,
+            "frozen_r21": 5,
+            "schedule_broadcast": 4
+          },
+          "directory_sha256": "dc7af1311f057e294a04a440878d4dd3dad15bb646928761c4006946dbf5d059",
+          "frozen_invocations": 3,
+          "frozen_registry_timeout": true,
+          "grant": "granted",
+          "root": "public-closure-2",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 4,
+            "frozen_r21": 5,
+            "schedule_broadcast": 4
+          },
+          "directory_sha256": "3ead03288bd4ad45b9e8b59de308bb7cfe88af689f5ff752161e99bc5a36f87d",
+          "frozen_invocations": 3,
+          "frozen_registry_timeout": true,
+          "grant": "granted",
+          "root": "public-closure-3",
+          "source": {
+            "day": 80,
+            "disposition": "select"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "296647b4dab15f0e29b75765195c9be31964b50c9573825a0fb17ba771f6eb6b",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-0",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 1,
+            "frozen_r21": 1,
+            "schedule_broadcast": 1
+          },
+          "directory_sha256": "167c2844aedf76b270d95f11da45a316c39b38cecd77fd1bd4a26db1870bab68",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-1",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "a5b8ffe02402bbfdcc709d01c8f68e80980fee173033d583c82f6a867df2bd10",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-2",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        },
+        {
+          "candidate_carrier": null,
+          "charges": {
+            "candidate": 2,
+            "frozen_r21": 2,
+            "schedule_broadcast": 2
+          },
+          "directory_sha256": "eb35740b70a43c93f768502f9865cec299291520e1b09e392119a2e96682d458",
+          "frozen_invocations": 2,
+          "frozen_registry_timeout": false,
+          "grant": "granted",
+          "root": "public-held-3",
+          "source": {
+            "disposition": "hold_conflict"
+          }
+        }
+      ],
+      "source_and_grant_exact_per_arm": 12
+    }
+  ],
+  "roots_per_profile": 12,
+  "route_units_per_profile": 26,
+  "schema": "agentcottage.stage1.shared-development-broker.result.v1",
+  "scope": "disclosed_synthetic_three_policy_paths",
+  "three_arm_source_and_grant_decisions": 252
+}

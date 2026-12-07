@@ -1,0 +1,40 @@
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+macOS-27.2-arm64-arm-64bit Python 3.12.4 cryptography 48.0.0
+argv: python3 -B docs/research/evidence/independent/stage1-shared-development-broker/replay.py --repo /Users/kimsejun/orca/workspaces/agentcottage/independent-validation --modern /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 --frozen /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen --inputs /private/tmp/agentcottage-shared-broker.hbwBuTLC/inputs-qualified --out /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified
+exit: 0
+{"budget_cap": 18, "frozen_invocations": 184, "frozen_sha256": "9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83", "modeled_extra_addressed_preparation": 0, "modern_sha256": "ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b", "oracle_sha256": "7d16e176999253c59d0f9f80616d6b8080c5ceff91c3b0ef95104413b06fb35f", "primary_profiles_credited": 0, "roots_per_profile": 12, "route_units_per_profile": 26, "schema": "agentcottage.stage1.shared-development-broker.result.v1", "scope": "disclosed_synthetic_three_policy_paths", "three_arm_source_and_grant_decisions": 252}
+argv: python3 -B docs/research/evidence/independent/stage1-shared-development-broker/replay.py --repo /Users/kimsejun/orca/workspaces/agentcottage/independent-validation --modern /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 --frozen /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen --inputs /private/tmp/agentcottage-shared-broker.hbwBuTLC/inputs-repeat --out /private/tmp/agentcottage-shared-broker.hbwBuTLC/repeat
+exit: 0
+{"budget_cap": 18, "frozen_invocations": 184, "frozen_sha256": "9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83", "modeled_extra_addressed_preparation": 0, "modern_sha256": "ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b", "oracle_sha256": "7d16e176999253c59d0f9f80616d6b8080c5ceff91c3b0ef95104413b06fb35f", "primary_profiles_credited": 0, "roots_per_profile": 12, "route_units_per_profile": 26, "schema": "agentcottage.stage1.shared-development-broker.result.v1", "scope": "disclosed_synthetic_three_policy_paths", "three_arm_source_and_grant_decisions": 252}
++zsh:16> cmp /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified.stdout /private/tmp/agentcottage-shared-broker.hbwBuTLC/repeat.stdout
++zsh:17> diff -qr /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified /private/tmp/agentcottage-shared-broker.hbwBuTLC/repeat
++zsh:18> python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified.final.tar.gz
++zsh:19> python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /private/tmp/agentcottage-shared-broker.hbwBuTLC/repeat /private/tmp/agentcottage-shared-broker.hbwBuTLC/repeat.final.tar.gz
++zsh:20> cmp /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified.tar.gz /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified.final.tar.gz
++zsh:21> cmp /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified.final.tar.gz /private/tmp/agentcottage-shared-broker.hbwBuTLC/repeat.final.tar.gz
++zsh:22> mkdir /private/tmp/agentcottage-shared-broker.hbwBuTLC/final-roundtrip
++zsh:23> tar -xzf /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified.final.tar.gz -C /private/tmp/agentcottage-shared-broker.hbwBuTLC/final-roundtrip
++zsh:24> diff -qr /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified /private/tmp/agentcottage-shared-broker.hbwBuTLC/final-roundtrip
++zsh:25> /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -c 'import platform,matplotlib,PIL; print("Python",platform.python_version(),"Matplotlib",matplotlib.__version__,"Pillow",PIL.__version__)'
+Python 3.12.4 Matplotlib 3.10.8 Pillow 13.0.0
++zsh:26> set +x
++zsh:30> MPLCONFIGDIR=/private/tmp/agentcottage-shared-broker.hbwBuTLC/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/stage1-shared-development-broker/render.py /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified/summary.json /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified.final.png
++zsh:31> set +x
++zsh:30> MPLCONFIGDIR=/private/tmp/agentcottage-shared-broker.hbwBuTLC/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/stage1-shared-development-broker/render.py /private/tmp/agentcottage-shared-broker.hbwBuTLC/repeat/summary.json /private/tmp/agentcottage-shared-broker.hbwBuTLC/repeat.final.png
++zsh:31> set +x
++zsh:35> cmp /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified.png /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified.final.png
++zsh:36> cmp /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified.final.png /private/tmp/agentcottage-shared-broker.hbwBuTLC/repeat.final.png
++zsh:37> file /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified.final.png
+/private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified.final.png: PNG image data, 1600 x 1056, 8-bit/color RGBA, non-interlaced
++zsh:38> cp /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified.final.png docs/research/evidence/independent/stage1-shared-development-broker/shared-broker.png
++zsh:39> cp /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified.final.tar.gz docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz
++zsh:40> cp /private/tmp/agentcottage-shared-broker.hbwBuTLC/qualified/summary.json docs/research/evidence/independent/stage1-shared-development-broker/summary.json
++zsh:41> shasum -a 256 docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz docs/research/evidence/independent/stage1-shared-development-broker/summary.json docs/research/evidence/independent/stage1-shared-development-broker/shared-broker.png
+487ec4a6500d28985eca822d3e283aaae810912941ae239c0fb5de795a2625e8  docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz
+5113f1463fadc47ae13bd9ee36746f925dbad5da8f170344077cf34dda269678  docs/research/evidence/independent/stage1-shared-development-broker/summary.json
+707b0a74296e1565b3b234f13756af8e5b533b691bea16b35301baed841f6876  docs/research/evidence/independent/stage1-shared-development-broker/shared-broker.png
++zsh:42> set +x
+Final render UTC interval
+2026-12-07T23:56:49Z
+2026-12-07T23:56:50Z
+Reconciliation, package, archive round-trip and render exits 0
