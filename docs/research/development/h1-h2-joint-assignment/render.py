@@ -10,9 +10,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 archive, output = (Path(arg) for arg in sys.argv[1:])
+archive_digest = sha256(archive.read_bytes()).hexdigest()
+assert archive_digest == "ca06969fddadb9095899518780e48ff54426f7060c602d5f1be83808e54665e9"
 with tarfile.open(archive, "r:gz") as container:
     with container.extractfile("joined/stdout.json") as entry:
         score_bytes = entry.read()
+    with container.extractfile("joined/source.json") as entry:
+        source_capture = json.load(entry)
 score = json.loads(score_bytes)
 assert score["scope"] == "synthetic_shared_inquiry_and_effect_capture"
 cell, = (cell for cell in score["report"]["cells"] if cell["arms"])
@@ -22,7 +26,11 @@ rows = score["joint"]["effect_audit"]["rows"]
 counts = Counter(row["status"] for row in rows)
 wrong, = (row for row in rows if row.get("wrong_day_attributed_independently"))
 assert wrong["source_exact"] and wrong["actual_effect"] == wrong["attribution"]["independently_attributed_effect"]
-source_day = wrong["executor"]["confirmation"]["day"]
+terminal_text, = (process["terminal_json"] for process in source_capture["processes"]
+                  if process["run"] == wrong["scope"]["run"])
+terminal = json.loads(terminal_text)
+assert terminal["case_id"] == wrong["scope"]["case"]
+source_day = terminal["source"]["day"]
 written_day = wrong["actual_effect"]["day"]
 states = ("verified_write", "verified_absence", "unresolved")
 colors = ("#206357", "#93a4b2", "#af601f")
@@ -70,8 +78,9 @@ fig.savefig(image, facecolor=fig.get_facecolor(), metadata={"Software": "Matplot
 receipt = {
     "scope": score["scope"], "exact_evidence_head": head,
     "source_archive": "docs/research/development/h1-h2-joint-assignment/first.tar.gz",
-    "archive_sha256": sha256(archive.read_bytes()).hexdigest(),
+    "archive_sha256": archive_digest,
     "source_member": "joined/stdout.json", "score_sha256": sha256(score_bytes).hexdigest(),
+    "originating_terminal_sha256": sha256(terminal_text.encode()).hexdigest(),
     "figure_sha256": sha256(image.read_bytes()).hexdigest(),
     "contacts": dict(zip(("candidate", "schedule_broadcast"), costs)),
     "scoped_readback_status": dict(counts), "correct_selection_day": source_day,

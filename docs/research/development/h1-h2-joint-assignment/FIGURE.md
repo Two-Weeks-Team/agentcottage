@@ -3,8 +3,9 @@
 The figure summarizes the original public synthetic score at evidence
 head `d69e1222d8840679f6dd5fb28112e2d82f91c818` in [draft PR #32](https://github.com/Two-Weeks-Team/agentcottage/pull/32).
 The [figure receipt](figure-evidence.json) pins the archived
-`joined/stdout.json` member and the output PNG, and identifies the
-wrong-day run. Its bars use the recorded charge totals from the one
+`joined/stdout.json` member, the exact originating terminal from
+`joined/source.json`, and the output PNG. The selected day comes from
+that terminal. Its bars use the recorded charge totals from the one
 admitted profile and the independently classified read-backs across
 all four fixture arms. The read-back bar keeps the unresolved case in
 the assigned denominator.
