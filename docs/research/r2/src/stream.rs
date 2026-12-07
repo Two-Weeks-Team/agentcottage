@@ -204,6 +204,12 @@ fn pinned_directory(directory_bytes: &[u8], directory_pin: &str) -> Result<Direc
     serde_json::from_slice(directory_bytes).map_err(|_| "invalid pinned public directory".into())
 }
 
+pub(crate) fn captured_neutral_directory(raw: &str, directory_pin: &str, case_id: &str) -> bool {
+    pinned_directory(raw.as_bytes(), directory_pin)
+        .and_then(validate_directory)
+        .is_ok_and(|case| case.id == case_id)
+}
+
 pub(crate) fn captured_pinned_case(raw: &str, directory_pin: &str, case: &str) -> Option<Case> {
     captured_pinned_case_with_trust(raw, directory_pin, case, None)
 }

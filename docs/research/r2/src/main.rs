@@ -218,11 +218,13 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 || (command == "score-h1-crossed-source-admitted-development" && transport.len() == 10)
                 || (command == "score-h1-crossed-condition-admitted-development" && transport.len() == 12)
                 || (command == "score-h1-h2-crossed-joint-development" && transport.len() == 16)
+                || (command == "score-h1-h2-crossed-comparator-startup-development" && transport.len() == 20)
                 || (command == "score-h1-h2-crossed-batch-delivery-development" && transport.len() == 24)
                 || (matches!(command.as_str(), "score-h1-h2-crossed-composed-development" | "score-h1-h2-crossed-proof-replay-development" | "score-h1-h2-crossed-cold-start-development") && transport.len() == 18) =>
         {
             let require_proof_replay = command == "score-h1-h2-crossed-proof-replay-development";
             let require_cold_start = command == "score-h1-h2-crossed-cold-start-development";
+            let require_comparator = command == "score-h1-h2-crossed-comparator-startup-development";
             let require_batch_delivery = command == "score-h1-h2-crossed-batch-delivery-development";
             let plan = read_pinned_private(plan, plan_pin, "H1 crossed plan")?;
             let oracle = read_pinned_private(oracle, oracle_pin, "H1 crossed oracle")?;
@@ -238,7 +240,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             let admission = h1_cost_capture::admit(&binding, oracle_pin, &roster, &capture, &runs)?;
             if let [scope, scope_pin, observations, observations_pin, source_inputs @ ..] = transport {
                 let extra = source_inputs.get(6..).unwrap_or_default();
-                let (extra, delivery_inputs) = if require_batch_delivery {
+                let (extra, supplemental_inputs) = if require_batch_delivery || require_comparator {
                     extra.split_at(8)
                 } else {
                     (extra, &[][..])
@@ -261,6 +263,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 let mut proof_report = None;
                 let mut cold_start_report = None;
                 let mut delivery_report = None;
+                let mut comparator_report = None;
                 if coverage.permits_score()
                     && let [source_scope, source_scope_pin, broker, broker_pin, source, source_pin, ..] = source_inputs
                 {
@@ -302,7 +305,35 @@ fn execute(args: &[String]) -> Result<u8, String> {
                     {
                         crossed::validate_authenticated(&plan, plan_pin, &oracle, &runs)?;
                         use h1_cost_capture::joint::PlanInput;
+                        let effect_roster = read_pinned_private(joint_roster, joint_roster_pin, "joint effect roster")?;
                         let joint_plan = match inventory_input {
+                            Some((_, inventory_pin)) if require_comparator => {
+                                let frozen: h1_cost_capture::joint::ComparatorBoundPlan =
+                                    read_pinned_private(joint_plan, joint_plan_pin, "comparator-bound joint plan")?;
+                                let [observations, comparator_pin] = supplemental_inputs else {
+                                    return Err("missing comparator input references".into());
+                                };
+                                let (trust_pin, freeze) = frozen.comparator_inputs(comparator_pin)?;
+                                comparator_report = Some((|| {
+                                    h1_cost_capture::comparator::audit(
+                                        freeze,
+                                        &read_pinned_private(observations, comparator_pin, "bound comparator startup")?,
+                                        &source_evidence,
+                                        source_pin,
+                                        &roster,
+                                        &effect_roster,
+                                        &capture,
+                                    )
+                                })());
+                                let admitted = comparator_report.as_ref()
+                                    .and_then(|report| report.as_ref().ok())
+                                    .map(h1_cost_capture::comparator::Report::admitted_runs);
+                                cold_start_report = Some(h1_cost_capture::cold_start::reconcile_with_comparator(
+                                    &capture, &source, trust_pin, admitted,
+                                ));
+                                proof_report = Some(h1_cost_capture::proof::reconcile(trust_pin, &capture, &runs, &source));
+                                PlanInput::ComparatorBound { plan: frozen, inventory_pin }
+                            }
                             Some((_, inventory_pin)) if require_cold_start => {
                                 let frozen: h1_cost_capture::joint::ProofBoundPlan =
                                     read_pinned_private(joint_plan, joint_plan_pin, "cold-start joint plan")?;
@@ -319,7 +350,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
                                 let frozen: h1_cost_capture::joint::DeliveryBoundPlan =
                                     read_pinned_private(joint_plan, joint_plan_pin, "delivery-bound joint plan")?;
                                 let [batch_plan, batch_plan_pin, batch, batch_pin, batch_transport, batch_transport_pin] =
-                                    delivery_inputs else {
+                                    supplemental_inputs else {
                                     return Err("missing delivery input references".into());
                                 };
                                 frozen.verify_delivery_pins(batch_plan_pin, batch_pin, batch_transport_pin)?;
@@ -351,7 +382,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
                             h1_cost_capture::joint::Input {
                                 plan: joint_plan,
                                 plan_pin: joint_plan_pin,
-                                roster: &read_pinned_private(joint_roster, joint_roster_pin, "joint effect roster")?,
+                                roster: &effect_roster,
                                 roster_pin: joint_roster_pin,
                                 observations: &read_pinned_private(joint, joint_pin, "joint effect observations")?,
                             },
@@ -455,6 +486,17 @@ fn execute(args: &[String]) -> Result<u8, String> {
                             output["scope"] = serde_json::json!("synthetic_observed_cold_start_and_effect_capture");
                             output["cold_start"] = serde_json::json!(cold_start_report);
                             output["proof"] = serde_json::json!(proof_report);
+                        }
+                        if require_comparator {
+                            output["schema"] = serde_json::json!("agentcottage.h1h2.crossed-comparator-startup-development.v1");
+                            output["scope"] = serde_json::json!("synthetic_signed_startup_and_effect_capture");
+                            output["cold_start"] = serde_json::json!(cold_start_report);
+                            output["proof"] = serde_json::json!(proof_report);
+                            output["comparator"] = match comparator_report {
+                                Some(Ok(report)) => serde_json::json!({"audit": report}),
+                                Some(Err(issue)) => serde_json::json!({"issue": issue}),
+                                None => serde_json::Value::Null,
+                            };
                         }
                         if require_batch_delivery {
                             output["schema"] = serde_json::json!("agentcottage.h1h2.crossed-batch-delivery-development.v1");

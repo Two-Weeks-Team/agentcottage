@@ -42,10 +42,39 @@ pub(crate) enum PlanInput<'a> {
         plan: ProofBoundPlan,
         inventory_pin: &'a str,
     },
+    ComparatorBound {
+        plan: ComparatorBoundPlan,
+        inventory_pin: &'a str,
+    },
     DeliveryBound {
         plan: DeliveryBoundPlan,
         inventory_pin: &'a str,
     },
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct ComparatorBoundPlan {
+    schema: String,
+    comparator_capture_sha256: String,
+    freeze: super::comparator::Freeze,
+    witness_trust_sha256: String,
+    conditioned: ConditionBoundPlan,
+}
+
+impl ComparatorBoundPlan {
+    pub(crate) fn comparator_inputs(
+        &self,
+        pin: &str,
+    ) -> Result<(&str, &super::comparator::Freeze), String> {
+        if self.schema != "agentcottage.h1h2.crossed-comparator-startup-development-plan.v1"
+            || self.comparator_capture_sha256 != pin
+            || crate::signed::decode_hex::<32>(&self.witness_trust_sha256).is_none()
+        {
+            return Err("joint plan comparator capture pin disagrees".into());
+        }
+        Ok((&self.witness_trust_sha256, &self.freeze))
+    }
 }
 
 #[derive(Deserialize)]
@@ -207,6 +236,13 @@ pub(crate) fn admit(input: Input<'_>, inquiry: Inquiry<'_>) -> Result<Report, St
         } => (
             plan.conditioned.verify_inventory(inventory_pin)?,
             "agentcottage.h1h2.crossed-cold-start-capture-signature.v1",
+        ),
+        PlanInput::ComparatorBound {
+            plan,
+            inventory_pin,
+        } => (
+            plan.conditioned.verify_inventory(inventory_pin)?,
+            "agentcottage.h1h2.crossed-comparator-startup-capture-signature.v1",
         ),
         PlanInput::DeliveryBound {
             plan,

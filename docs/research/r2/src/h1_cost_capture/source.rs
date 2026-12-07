@@ -67,6 +67,13 @@ pub(super) struct Process {
 }
 
 impl Process {
+    pub(super) fn uses_preload_interface(&self) -> bool {
+        self.terminal_json.as_deref().is_some_and(|terminal| {
+            serde_json::from_str::<serde_json::Value>(terminal)
+                .is_ok_and(|frame| frame.get("preloaded_checks").is_some())
+        })
+    }
+
     // The caller has already authenticated and admitted the underlying source row.
     pub(super) fn cold_start(
         &self,
@@ -74,11 +81,7 @@ impl Process {
         trust_pin: &str,
     ) -> super::cold_start::Boundary {
         use super::cold_start::Boundary;
-        let preload_interface = self.terminal_json.as_deref().is_some_and(|terminal| {
-            serde_json::from_str::<serde_json::Value>(terminal)
-                .is_ok_and(|frame| frame.get("preloaded_checks").is_some())
-        });
-        if preload_interface {
+        if self.uses_preload_interface() {
             return Boundary::PreloadInterface;
         }
         match (assignment.arm, self.interface) {

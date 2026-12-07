@@ -11,6 +11,7 @@ use serde_json::json;
 use std::collections::{BTreeMap, BTreeSet};
 
 pub(crate) mod cold_start;
+pub(crate) mod comparator;
 pub(crate) mod condition;
 pub(crate) mod joint;
 pub(crate) mod proof;

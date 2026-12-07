@@ -10,6 +10,7 @@ use std::collections::BTreeSet;
 pub(super) enum Boundary {
     ObservedPinned,
     ObservedFrozen,
+    AttestedComparator,
     PinnedStartupDisagrees,
     PreloadInterface,
     OpaqueStartup,
@@ -17,7 +18,10 @@ pub(super) enum Boundary {
 
 impl Boundary {
     fn qualified(self) -> bool {
-        matches!(self, Self::ObservedPinned | Self::ObservedFrozen)
+        matches!(
+            self,
+            Self::ObservedPinned | Self::ObservedFrozen | Self::AttestedComparator
+        )
     }
 }
 
@@ -35,8 +39,14 @@ pub(crate) struct Report<'a> {
     scope: &'static str,
     assigned: usize,
     observed_proof_free_startups: usize,
+    #[serde(skip_serializing_if = "is_zero")]
+    attested_comparator_startups: usize,
     runs: Vec<Run<'a>>,
     withheld_profiles: BTreeSet<Key>,
+}
+
+fn is_zero(value: &usize) -> bool {
+    *value == 0
 }
 
 impl Report<'_> {
@@ -50,6 +60,15 @@ pub(crate) fn reconcile<'a>(
     observations: &Observations,
     trust_pin: &str,
 ) -> Report<'a> {
+    reconcile_with_comparator(capture, observations, trust_pin, None)
+}
+
+pub(crate) fn reconcile_with_comparator<'a>(
+    capture: &'a Capture,
+    observations: &Observations,
+    trust_pin: &str,
+    admitted_comparator_runs: Option<&BTreeSet<&str>>,
+) -> Report<'a> {
     let processes = observations.proof_processes();
     let runs: Vec<_> = capture
         .assignments
@@ -60,6 +79,14 @@ pub(crate) fn reconcile<'a>(
                 .map_or(Boundary::OpaqueStartup, |process| {
                     process.cold_start(assigned, trust_pin)
                 });
+            let boundary = if matches!(boundary, Boundary::OpaqueStartup)
+                && assigned.arm == Arm::IndependentComparator
+                && admitted_comparator_runs.is_some_and(|runs| runs.contains(assigned.run.as_str()))
+            {
+                Boundary::AttestedComparator
+            } else {
+                boundary
+            };
             Run {
                 profile: assigned.key,
                 arm: assigned.arm,
@@ -77,7 +104,19 @@ pub(crate) fn reconcile<'a>(
     Report {
         scope: "observed_startup_input_only",
         assigned: runs.len(),
-        observed_proof_free_startups: runs.iter().filter(|row| row.boundary.qualified()).count(),
+        observed_proof_free_startups: runs
+            .iter()
+            .filter(|row| {
+                matches!(
+                    row.boundary,
+                    Boundary::ObservedPinned | Boundary::ObservedFrozen
+                )
+            })
+            .count(),
+        attested_comparator_startups: runs
+            .iter()
+            .filter(|row| matches!(row.boundary, Boundary::AttestedComparator))
+            .count(),
         runs,
         withheld_profiles,
     }
