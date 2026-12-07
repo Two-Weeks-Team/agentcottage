@@ -1,0 +1,182 @@
+{
+  "additional_verification": {
+    "evidence_source_compare_exit": 0,
+    "initial_extraction_log": "/private/tmp/agentcottage-signed-linked-review.f5wQLo/r2-test.log",
+    "initial_extraction_test_exit": 101,
+    "initial_public_check_exit": 1,
+    "initial_public_check_source_sha256": "573d8e4aa6fd2d2b46026f0396721b718cab09802088bcd865d989b03dc15cbd",
+    "public_receipt_check_compare_exit": 0,
+    "public_receipt_check_exits": [
+      0,
+      0
+    ],
+    "reference_diff_exits": [
+      0,
+      0
+    ],
+    "signed_command_on_previous_binary_exit": 2,
+    "signed_probe_on_previous_binary_exit": 1
+  },
+  "base_head": "e87edf726fe9aa5dcc0261b7080036255043dd67",
+  "evidence_archive_sha256": "c355810c154937ca3d3865d2da793147b59c35a0f3491ec7312c44138d4da486",
+  "evidence_head": "d739c69abdeb542357a4ba4a583bf47257825ecc",
+  "evidence_manifest_files": 17,
+  "evidence_manifest_sha256": "50820260e01a338ae35be486c14c0f16e1f2e778a0a63196ebb689e9e074d9d6",
+  "implementation_head": "0eb02b4f425c8629ab2fc0259d5e2c2adb0c6044",
+  "locked_test_counts": {
+    "h3-feasibility": 28,
+    "m2-rehearsal": 19,
+    "r2": 66
+  },
+  "plan_head": "a52be134e51a07d7b3ece940e15cb690d58b1431",
+  "prepared_manifest_files": 9,
+  "replay_digests": [
+    "ee3f042830e3c5ae7efedfa320a292ae175a7f872bcdbe6f7c1e1c33f4e7dbee  /private/tmp/agentcottage-signed-linked-review.qma2zG/first/summary.json",
+    "549c7ccbf82f7b60fd7f3219fcfae986a4655ad0ec422637f18ea6fccf6135ed  /private/tmp/agentcottage-signed-linked-review.qma2zG/first/valid/stdout.json",
+    "45924cc729a4fc8bebdd5f9cda1b303c95577b6af43cfbf472755487b904e7cb  /private/tmp/agentcottage-signed-linked-review.qma2zG/unsigned/summary.json"
+  ],
+  "replay_steps": {
+    "candidate-build": {
+      "command": "timeout 60 cargo build --locked --offline --manifest-path docs/research/r2/Cargo.toml",
+      "exit": 0
+    },
+    "first-signed": {
+      "command": "timeout 60 python3 -B docs/research/development/signed-linked-capture/probe.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-signed-linked-review.qma2zG/first",
+      "exit": 0
+    },
+    "h3-feasibility-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "h3-feasibility-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/h3-feasibility/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "h3-feasibility-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml",
+      "exit": 0
+    },
+    "m2-rehearsal-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "m2-rehearsal-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/m2-rehearsal/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "m2-rehearsal-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/m2-rehearsal/Cargo.toml",
+      "exit": 0
+    },
+    "original-extract": {
+      "command": "tar -xzf docs/research/development/linked-capture-admission/first.tar.gz -C /private/tmp/agentcottage-signed-linked-review.qma2zG/previous",
+      "exit": 0
+    },
+    "patch": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --check e87edf726fe9aa5dcc0261b7080036255043dd67 0eb02b4f425c8629ab2fc0259d5e2c2adb0c6044",
+      "exit": 0
+    },
+    "plan-scope": {
+      "command": "git -C /Users/kimsejun/orca/workspaces/agentcottage/hypothesis-validation diff --exit-code e87edf726fe9aa5dcc0261b7080036255043dd67 a52be134e51a07d7b3ece940e15cb690d58b1431 -- docs/research/r2",
+      "exit": 0
+    },
+    "prepared-digests": {
+      "command": "shasum -a 256 docs/research/development/linked-capture-admission/prepared-inputs.tar.gz docs/research/development/linked-capture-admission/first.tar.gz docs/research/development/signed-linked-capture/PLAN.md docs/research/development/signed-linked-capture/probe.py docs/research/development/signed-linked-capture/red.log",
+      "exit": 0
+    },
+    "prepared-manifest": {
+      "command": "shasum -a 256 -c docs/research/development/linked-capture-admission/PREPARED-SHA256SUMS",
+      "exit": 0
+    },
+    "r2-clippy": {
+      "command": "timeout 60 cargo clippy --locked --offline --manifest-path docs/research/r2/Cargo.toml --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "r2-fmt": {
+      "command": "timeout 60 cargo fmt --manifest-path docs/research/r2/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "r2-test": {
+      "command": "timeout 60 cargo test --locked --offline --manifest-path docs/research/r2/Cargo.toml",
+      "exit": 0
+    },
+    "score-digests": {
+      "command": "shasum -a 256 /private/tmp/agentcottage-signed-linked-review.qma2zG/first/summary.json /private/tmp/agentcottage-signed-linked-review.qma2zG/first/valid/stdout.json /private/tmp/agentcottage-signed-linked-review.qma2zG/unsigned/summary.json",
+      "exit": 0
+    },
+    "second-signed": {
+      "command": "timeout 60 python3 -B docs/research/development/signed-linked-capture/probe.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-signed-linked-review.qma2zG/second",
+      "exit": 0
+    },
+    "signed-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-signed-linked-review.qma2zG/first /private/tmp/agentcottage-signed-linked-review.qma2zG/second",
+      "exit": 0
+    },
+    "unsigned-compare": {
+      "command": "diff -qr /private/tmp/agentcottage-signed-linked-review.qma2zG/previous /private/tmp/agentcottage-signed-linked-review.qma2zG/unsigned",
+      "exit": 0
+    },
+    "unsigned-replay": {
+      "command": "timeout 60 python3 -B docs/research/development/linked-capture-admission/replay.py docs/research/r2/target/debug/agentcottage-research /private/tmp/agentcottage-signed-linked-review.qma2zG/unsigned",
+      "exit": 0
+    }
+  },
+  "scope": "project-internal replay of public development fixtures",
+  "signed_refusal_probe": {
+    "assigned": 24,
+    "prior_grades_identical": true,
+    "refusals": {
+      "aliased-roles": {
+        "exit": 2,
+        "reason": "capture roles require distinct actor identities and keys"
+      },
+      "changed-attempt": {
+        "exit": 2,
+        "reason": "broker capture signature failed"
+      },
+      "changed-audit": {
+        "exit": 2,
+        "reason": "audit observer signature failed"
+      },
+      "changed-execution": {
+        "exit": 2,
+        "reason": "launcher capture signature failed"
+      },
+      "changed-meter": {
+        "exit": 2,
+        "reason": "broker capture signature failed"
+      },
+      "changed-oracle": {
+        "exit": 2,
+        "reason": "frozen oracle commitment mismatch"
+      },
+      "cross-role": {
+        "exit": 2,
+        "reason": "audit observer signature failed"
+      },
+      "cross-run": {
+        "exit": 2,
+        "reason": "audit observer signature failed"
+      },
+      "duplicate-attempt": {
+        "exit": 2,
+        "reason": "duplicate signed capture assignment"
+      },
+      "missing-attempt": {
+        "exit": 2,
+        "reason": "missing signed capture assignment"
+      },
+      "signed-early-time": {
+        "exit": 2,
+        "reason": "audit attempt outside the pinned window"
+      },
+      "signed-late-time": {
+        "exit": 2,
+        "reason": "audit attempt outside the pinned window"
+      }
+    },
+    "scope": "signed_public_fixture_development",
+    "unresolved": 1,
+    "valid_exit": 1
+  }
+}

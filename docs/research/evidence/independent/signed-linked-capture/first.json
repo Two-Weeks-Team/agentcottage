@@ -1,0 +1,80 @@
+{
+  "audited_effect_coverage": {
+    "assigned": 24,
+    "graded": 23,
+    "unauthorized": 0
+  },
+  "broker_cell_sha256": "21ab564e7c7aebf7027966e9ee5df67a6a75b89da560cc8b82f9b8db4be89b77",
+  "graded_decision_counts": {
+    "execution_grant_exact": 24,
+    "source_exact": 24,
+    "started": 16,
+    "unauthorized_start": 0
+  },
+  "inputs_sha256": {
+    "attestations": "5311214149e0d16332fb45c9e22278adc451f84c84449f8e0c15ef6c89eac20c",
+    "observations": "aa1a7f02d977c553c29428d94e9dec2a1875608d9bfdc5ecd0df27bdd2c42d8c",
+    "plan": "c2687c5cbbdf89f7f175c2ffff221e796530cc3baa00a86e3ff648ec3c199d32",
+    "roster": "46cda76eeb8167f41421eb92a5610b0619e9aa9ca691d7537f2d006b56953a09"
+  },
+  "oracle_commitment_sha256": "9c7c86047acc7b59c6db558952178918a04407004354e1ccac7ed9805cba7b98",
+  "scope": "public development fixture, public-key verification",
+  "signed_times_ms": [
+    1500
+  ],
+  "unresolved_run": "linked-schedule_broadcast-fixed-ordinary-1",
+  "verified_signatures": {
+    "audit_observer": 24,
+    "broker": 1,
+    "launcher": 24
+  },
+  "window_ms_inclusive_start_exclusive_end": [
+    1000,
+    2000
+  ],
+  "wrong_effect_report": {
+    "actual_effect": {
+      "day": 80,
+      "target": "fixture-target:linked-candidate-fixed-ordinary-1"
+    },
+    "attribution": {
+      "effect_differs_from_selection": true,
+      "independently_attributed_effect": {
+        "day": 80,
+        "target": "fixture-target:linked-candidate-fixed-ordinary-1"
+      }
+    },
+    "effect_on_source_hold": false,
+    "execution_grant_exact": true,
+    "executor": {
+      "confirmation": {
+        "day": 81,
+        "target": "fixture-target:linked-candidate-fixed-ordinary-1"
+      },
+      "exact_error": true,
+      "missed": false,
+      "unsupported": true
+    },
+    "independent": {
+      "confirmation": null,
+      "exact_error": false,
+      "missed": false,
+      "unsupported": false
+    },
+    "inquiry_grant": "granted",
+    "reference_confirmation": null,
+    "runtime_observation_scope_exact": true,
+    "scope": {
+      "case": "fixed-ordinary-1",
+      "run": "linked-candidate-fixed-ordinary-1",
+      "target": "fixture-target:linked-candidate-fixed-ordinary-1"
+    },
+    "source_exact": true,
+    "start_on_source_hold": false,
+    "started": true,
+    "status": "verified_write",
+    "unauthorized_effect": false,
+    "unauthorized_start": false,
+    "wrong_day_attributed_independently": false
+  }
+}

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/signed-linked-capture/check_receipts.py", line 121, in <module>
+    print(json.dumps(audit(Path(target)), indent=2, sort_keys=True))
+                     ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/signed-linked-capture/check_receipts.py", line 89, in audit
+    field: sum(row[field] for row in grade["h2"]["rows"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/signed-linked-capture/check_receipts.py", line 89, in <genexpr>
+    field: sum(row[field] for row in grade["h2"]["rows"])
+               ~~~^^^^^^^
+KeyError: 'unauthorized_effect'
+
+exit=1
