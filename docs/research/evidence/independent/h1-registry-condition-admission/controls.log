@@ -1,0 +1,7 @@
+$ timeout 45 python3 -B docs/research/evidence/independent/h1-registry-condition-admission/check_commitments.py <candidate-binary> <reference> <control-first>
+exit=0
+$ timeout 45 python3 -B docs/research/evidence/independent/h1-registry-condition-admission/check_commitments.py <candidate-binary> <reference> <control-replay>
+exit=0
+$ diff -qr <control-first> <control-replay>
+exit=0
+127996b22f894a60b5408d0cd6a6f36b1a57e3d0137b0da08bfa75e1000d34dc  /tmp/agentcottage-condition-review.SZ7Fiy/control-first/controls.json
