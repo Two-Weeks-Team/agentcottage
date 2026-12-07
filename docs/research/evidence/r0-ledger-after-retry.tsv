@@ -1,0 +1,11 @@
+schema_version	2
+integrity	ok
+foreign_key_violations	0
+effect	fixture-note	1	fixture-device	profile-a	approval-1	51	416E20696E657274206C6F63616C20666978747572652E
+effect	fixture-note	1	fixture-device	profile-b	approval-2	51	416E20696E657274206C6F63616C20666978747572652E
+approval	fixture-note	1	fixture-device	profile-a	approval-1	50	60	1	0
+approval	fixture-note	1	fixture-device	profile-b	approval-2	50	60	1	0
+missing_expected	0
+unexpected_effects	0
+approval_unmatched	0
+payload_or_tick_mismatch	0

@@ -1,0 +1,7 @@
+Follow-up launch using the original locked release binary
+$ <run>/r1/target/release/agentcottage-research cases.json oracle.json > <run>/r1/confirmed.ndjson
+exit=0
+$ cmp <run>/r1/primary.ndjson <run>/r1/confirmed.ndjson
+exit=0
+$ shasum -a 256 <run>/r1/confirmed.ndjson
+fe288986a0bb4584f295634d4a6919ac14b041bfe9e62bf85f4e1fba4e2a64b7  <run>/r1/confirmed.ndjson
