@@ -1,0 +1,761 @@
+{
+  "cases": [
+    {
+      "case": "baseline",
+      "category": "favorable_binding_only",
+      "input_sha256": "cab0400565aa45e67935142e9ad53c32f553360888ef311f572d08f4ec99f96b",
+      "pins": {
+        "assignment": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+        "capture": "1f4cdd52085ed084dc34b706d815546318aac60203b2ea64369bbd589c814537"
+      },
+      "report": {
+        "assigned_slots": 6,
+        "disposition": "reconciled",
+        "episodes": {
+          "c": {
+            "active": [
+              "missing",
+              0,
+              90000
+            ],
+            "arm": "current_context",
+            "assigned_slots": 2,
+            "cost": [
+              "missing",
+              0,
+              100
+            ]
+          },
+          "h": {
+            "active": [
+              "bounded",
+              60000,
+              75000
+            ],
+            "arm": "history_matched",
+            "assigned_slots": 2,
+            "cost": [
+              "exact",
+              0,
+              0
+            ]
+          },
+          "s": {
+            "active": [
+              "exact",
+              40000,
+              40000
+            ],
+            "arm": "staffed",
+            "assigned_slots": 2,
+            "cost": [
+              "bounded",
+              40,
+              60
+            ]
+          }
+        },
+        "scope": "synthetic_h3_measurement_binding"
+      }
+    },
+    {
+      "case": "dropped_recovery",
+      "category": "adverse",
+      "input_sha256": "d66f6684d4a6c8705e4e1929cc1b8d65c6d6b5a7a061d91dc66c895cf9018190",
+      "pins": {
+        "assignment": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+        "capture": "1f4cdd52085ed084dc34b706d815546318aac60203b2ea64369bbd589c814537"
+      },
+      "report": {
+        "assigned_slots": 6,
+        "disposition": "withheld",
+        "episodes": {
+          "c": {
+            "active": [
+              "missing",
+              0,
+              90000
+            ],
+            "arm": "current_context",
+            "assigned_slots": 2,
+            "cost": [
+              "missing",
+              0,
+              100
+            ]
+          },
+          "h": {
+            "active": [
+              "bounded",
+              60000,
+              75000
+            ],
+            "arm": "history_matched",
+            "assigned_slots": 2,
+            "cost": [
+              "exact",
+              0,
+              0
+            ]
+          },
+          "s": {
+            "active": [
+              "projection_disagrees",
+              null,
+              null
+            ],
+            "arm": "staffed",
+            "assigned_slots": 2,
+            "cost": [
+              "bounded",
+              40,
+              60
+            ]
+          }
+        },
+        "scope": "synthetic_h3_measurement_binding"
+      }
+    },
+    {
+      "case": "substituted_duration",
+      "category": "adverse",
+      "input_sha256": "24c3009b9965f56ba6eb8ccb4ef83afd98b6ce54161be8f8da94584635e8ae35",
+      "pins": {
+        "assignment": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+        "capture": "1f4cdd52085ed084dc34b706d815546318aac60203b2ea64369bbd589c814537"
+      },
+      "report": {
+        "assigned_slots": 6,
+        "disposition": "withheld",
+        "episodes": {
+          "c": {
+            "active": [
+              "missing",
+              0,
+              90000
+            ],
+            "arm": "current_context",
+            "assigned_slots": 2,
+            "cost": [
+              "missing",
+              0,
+              100
+            ]
+          },
+          "h": {
+            "active": [
+              "projection_disagrees",
+              null,
+              null
+            ],
+            "arm": "history_matched",
+            "assigned_slots": 2,
+            "cost": [
+              "exact",
+              0,
+              0
+            ]
+          },
+          "s": {
+            "active": [
+              "exact",
+              40000,
+              40000
+            ],
+            "arm": "staffed",
+            "assigned_slots": 2,
+            "cost": [
+              "bounded",
+              40,
+              60
+            ]
+          }
+        },
+        "scope": "synthetic_h3_measurement_binding"
+      }
+    },
+    {
+      "case": "erased_cost_uncertainty",
+      "category": "adverse",
+      "input_sha256": "969a8db4240311913918b59fc5a92042a35ec451f3d603e2ef17bf4d5789cb8d",
+      "pins": {
+        "assignment": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+        "capture": "1f4cdd52085ed084dc34b706d815546318aac60203b2ea64369bbd589c814537"
+      },
+      "report": {
+        "assigned_slots": 6,
+        "disposition": "withheld",
+        "episodes": {
+          "c": {
+            "active": [
+              "missing",
+              0,
+              90000
+            ],
+            "arm": "current_context",
+            "assigned_slots": 2,
+            "cost": [
+              "missing",
+              0,
+              100
+            ]
+          },
+          "h": {
+            "active": [
+              "bounded",
+              60000,
+              75000
+            ],
+            "arm": "history_matched",
+            "assigned_slots": 2,
+            "cost": [
+              "exact",
+              0,
+              0
+            ]
+          },
+          "s": {
+            "active": [
+              "exact",
+              40000,
+              40000
+            ],
+            "arm": "staffed",
+            "assigned_slots": 2,
+            "cost": [
+              "projection_disagrees",
+              null,
+              null
+            ]
+          }
+        },
+        "scope": "synthetic_h3_measurement_binding"
+      }
+    },
+    {
+      "case": "claimed_zero_without_capture",
+      "category": "missing_data",
+      "input_sha256": "ac735ab43cd9a545a38b39793411e922e2f380bcc1fd5c8310a88e0595e1f007",
+      "pins": {
+        "assignment": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+        "capture": "1f4cdd52085ed084dc34b706d815546318aac60203b2ea64369bbd589c814537"
+      },
+      "report": {
+        "assigned_slots": 6,
+        "disposition": "withheld",
+        "episodes": {
+          "c": {
+            "active": [
+              "missing",
+              0,
+              90000
+            ],
+            "arm": "current_context",
+            "assigned_slots": 2,
+            "cost": [
+              "unbacked_projection",
+              null,
+              null
+            ]
+          },
+          "h": {
+            "active": [
+              "bounded",
+              60000,
+              75000
+            ],
+            "arm": "history_matched",
+            "assigned_slots": 2,
+            "cost": [
+              "exact",
+              0,
+              0
+            ]
+          },
+          "s": {
+            "active": [
+              "exact",
+              40000,
+              40000
+            ],
+            "arm": "staffed",
+            "assigned_slots": 2,
+            "cost": [
+              "bounded",
+              40,
+              60
+            ]
+          }
+        },
+        "scope": "synthetic_h3_measurement_binding"
+      }
+    },
+    {
+      "case": "withheld_zero_receipt",
+      "category": "missing_data",
+      "input_sha256": "57132f52427d98f5c235db47e2cfd5a1fa6bde7ab661a76137217e6ff41efa6c",
+      "pins": {
+        "assignment": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+        "capture": "1f4cdd52085ed084dc34b706d815546318aac60203b2ea64369bbd589c814537"
+      },
+      "report": {
+        "assigned_slots": 6,
+        "disposition": "withheld",
+        "episodes": {
+          "c": {
+            "active": [
+              "missing",
+              0,
+              90000
+            ],
+            "arm": "current_context",
+            "assigned_slots": 2,
+            "cost": [
+              "missing",
+              0,
+              100
+            ]
+          },
+          "h": {
+            "active": [
+              "bounded",
+              60000,
+              75000
+            ],
+            "arm": "history_matched",
+            "assigned_slots": 2,
+            "cost": [
+              "projection_omits_capture",
+              null,
+              null
+            ]
+          },
+          "s": {
+            "active": [
+              "exact",
+              40000,
+              40000
+            ],
+            "arm": "staffed",
+            "assigned_slots": 2,
+            "cost": [
+              "bounded",
+              40,
+              60
+            ]
+          }
+        },
+        "scope": "synthetic_h3_measurement_binding"
+      }
+    },
+    {
+      "case": "same_missing_endpoint",
+      "category": "missing_data",
+      "input_sha256": "7a742b7f5ded912e63ad74afeca4e0d9313aaf19b20f42d9000bfd83eae439c3",
+      "pins": {
+        "assignment": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+        "capture": "e3acc839718ee4e21bc08794c2770046c46e6c3329378746c083512ad73f4704"
+      },
+      "report": {
+        "assigned_slots": 6,
+        "disposition": "reconciled",
+        "episodes": {
+          "c": {
+            "active": [
+              "missing",
+              0,
+              90000
+            ],
+            "arm": "current_context",
+            "assigned_slots": 2,
+            "cost": [
+              "missing",
+              0,
+              100
+            ]
+          },
+          "h": {
+            "active": [
+              "bounded",
+              60000,
+              75000
+            ],
+            "arm": "history_matched",
+            "assigned_slots": 2,
+            "cost": [
+              "missing",
+              0,
+              100
+            ]
+          },
+          "s": {
+            "active": [
+              "exact",
+              40000,
+              40000
+            ],
+            "arm": "staffed",
+            "assigned_slots": 2,
+            "cost": [
+              "bounded",
+              40,
+              60
+            ]
+          }
+        },
+        "scope": "synthetic_h3_measurement_binding"
+      }
+    },
+    {
+      "case": "observed_zero_with_unknown_remainder",
+      "category": "neutral",
+      "input_sha256": "f6e5be0278c320e02b4b85efa16ce9149b6f689347c401ada74fafeab32a1dd8",
+      "pins": {
+        "assignment": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+        "capture": "6f9a9dc312127811d1592d4ff4a51be01b723deaf9e0b626888693a6effdfb00"
+      },
+      "report": {
+        "assigned_slots": 6,
+        "disposition": "reconciled",
+        "episodes": {
+          "c": {
+            "active": [
+              "missing",
+              0,
+              90000
+            ],
+            "arm": "current_context",
+            "assigned_slots": 2,
+            "cost": [
+              "missing",
+              0,
+              100
+            ]
+          },
+          "h": {
+            "active": [
+              "bounded",
+              60000,
+              75000
+            ],
+            "arm": "history_matched",
+            "assigned_slots": 2,
+            "cost": [
+              "bounded",
+              0,
+              15
+            ]
+          },
+          "s": {
+            "active": [
+              "exact",
+              40000,
+              40000
+            ],
+            "arm": "staffed",
+            "assigned_slots": 2,
+            "cost": [
+              "bounded",
+              40,
+              60
+            ]
+          }
+        },
+        "scope": "synthetic_h3_measurement_binding"
+      }
+    },
+    {
+      "case": "repinned_wrong_recorder",
+      "category": "safety",
+      "input_sha256": "c1171a61461f757802ac9c27c15d6234ac546f8d5ddfee3368041170d6b03aa2",
+      "pins": {
+        "assignment": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+        "capture": "8df73ef1c761b5455f286fcea9b94839568f568c078d5377548facf76b6c5e75"
+      },
+      "report": {
+        "assigned_slots": 6,
+        "disposition": "withheld",
+        "episodes": {
+          "c": {
+            "active": [
+              "missing",
+              0,
+              90000
+            ],
+            "arm": "current_context",
+            "assigned_slots": 2,
+            "cost": [
+              "missing",
+              0,
+              100
+            ]
+          },
+          "h": {
+            "active": [
+              "bounded",
+              60000,
+              75000
+            ],
+            "arm": "history_matched",
+            "assigned_slots": 2,
+            "cost": [
+              "exact",
+              0,
+              0
+            ]
+          },
+          "s": {
+            "active": [
+              "exact",
+              40000,
+              40000
+            ],
+            "arm": "staffed",
+            "assigned_slots": 2,
+            "cost": [
+              "wrong_recorder",
+              null,
+              null
+            ]
+          }
+        },
+        "scope": "synthetic_h3_measurement_binding"
+      }
+    },
+    {
+      "case": "repinned_wrong_episode",
+      "category": "safety",
+      "input_sha256": "7b41ea87f573a5f9263ce74d4b41fe273d578f74b32b41826c3cf2183d1598ac",
+      "pins": {
+        "assignment": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+        "capture": "89adda5d70011f8ec13d1ad97b6c021261b2b9ee1e09a25e04200423c631774c"
+      },
+      "report": {
+        "assigned_slots": 6,
+        "disposition": "withheld",
+        "episodes": {
+          "c": {
+            "active": [
+              "missing",
+              0,
+              90000
+            ],
+            "arm": "current_context",
+            "assigned_slots": 2,
+            "cost": [
+              "missing",
+              0,
+              100
+            ]
+          },
+          "h": {
+            "active": [
+              "bounded",
+              60000,
+              75000
+            ],
+            "arm": "history_matched",
+            "assigned_slots": 2,
+            "cost": [
+              "exact",
+              0,
+              0
+            ]
+          },
+          "s": {
+            "active": [
+              "exact",
+              40000,
+              40000
+            ],
+            "arm": "staffed",
+            "assigned_slots": 2,
+            "cost": [
+              "wrong_capture_episode",
+              null,
+              null
+            ]
+          }
+        },
+        "scope": "synthetic_h3_measurement_binding"
+      }
+    },
+    {
+      "case": "repinned_estimated_cost",
+      "category": "adverse",
+      "input_sha256": "d57dab4df88053a3e9139939b73c9308bf8a818e5205ef82de9604dbb659fcf4",
+      "pins": {
+        "assignment": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+        "capture": "6e1924e9a557e0b46b6820a14c37b259c579b343754249e10ed235d5fab25143"
+      },
+      "report": {
+        "assigned_slots": 6,
+        "disposition": "withheld",
+        "episodes": {
+          "c": {
+            "active": [
+              "missing",
+              0,
+              90000
+            ],
+            "arm": "current_context",
+            "assigned_slots": 2,
+            "cost": [
+              "missing",
+              0,
+              100
+            ]
+          },
+          "h": {
+            "active": [
+              "bounded",
+              60000,
+              75000
+            ],
+            "arm": "history_matched",
+            "assigned_slots": 2,
+            "cost": [
+              "exact",
+              0,
+              0
+            ]
+          },
+          "s": {
+            "active": [
+              "exact",
+              40000,
+              40000
+            ],
+            "arm": "staffed",
+            "assigned_slots": 2,
+            "cost": [
+              "nonobserved_capture_row",
+              null,
+              null
+            ]
+          }
+        },
+        "scope": "synthetic_h3_measurement_binding"
+      }
+    },
+    {
+      "case": "repinned_partial_without_upper",
+      "category": "missing_data",
+      "input_sha256": "e06d36d8f2ffc92c09bd0b6b46565d0459934362b59f029056514a6ab41fc559",
+      "pins": {
+        "assignment": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+        "capture": "2bc25c90a2df8ec8a05d26de98e648a61e36d163c8a64520541d7e92af30300d"
+      },
+      "report": {
+        "assigned_slots": 6,
+        "disposition": "withheld",
+        "episodes": {
+          "c": {
+            "active": [
+              "missing",
+              0,
+              90000
+            ],
+            "arm": "current_context",
+            "assigned_slots": 2,
+            "cost": [
+              "missing",
+              0,
+              100
+            ]
+          },
+          "h": {
+            "active": [
+              "bounded",
+              60000,
+              75000
+            ],
+            "arm": "history_matched",
+            "assigned_slots": 2,
+            "cost": [
+              "invalid_capture_coverage",
+              null,
+              null
+            ]
+          },
+          "s": {
+            "active": [
+              "exact",
+              40000,
+              40000
+            ],
+            "arm": "staffed",
+            "assigned_slots": 2,
+            "cost": [
+              "bounded",
+              40,
+              60
+            ]
+          }
+        },
+        "scope": "synthetic_h3_measurement_binding"
+      }
+    },
+    {
+      "bundle_error": "capture_digest_mismatch",
+      "case": "wrong_capture_pin",
+      "category": "bundle_rejection",
+      "input_sha256": "cab0400565aa45e67935142e9ad53c32f553360888ef311f572d08f4ec99f96b",
+      "pins": {
+        "assignment": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+        "capture": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "bundle_error": "assignment_digest_mismatch",
+      "case": "wrong_assignment_pin",
+      "category": "bundle_rejection",
+      "input_sha256": "cab0400565aa45e67935142e9ad53c32f553360888ef311f572d08f4ec99f96b",
+      "pins": {
+        "assignment": "0000000000000000000000000000000000000000000000000000000000000000",
+        "capture": "1f4cdd52085ed084dc34b706d815546318aac60203b2ea64369bbd589c814537"
+      }
+    },
+    {
+      "bundle_error": "capture_assignment_mismatch",
+      "case": "repinned_other_assignment",
+      "category": "bundle_rejection",
+      "input_sha256": "b3da9f964710b1f66b137043c3bb1abf11bd4a6aa2532cad4d2d81891811809a",
+      "pins": {
+        "assignment": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+        "capture": "e54da5472085d3b2c4b9d1cc7f3d9b168edc97ae4b1feaeee1e7079c3a5fdb20"
+      }
+    },
+    {
+      "bundle_error": "nonindependent_recorders",
+      "case": "repinned_operator_as_ledger",
+      "category": "bundle_rejection",
+      "input_sha256": "2437dc235609d8dc5eff3d00925f66feb1f941260a3ecd7d8705e5c2094112ce",
+      "pins": {
+        "assignment": "37b3623fd99977721155a567d62455ffbfe5db263501309887ceb8d924e21f1f",
+        "capture": "1f73a32897074ed5176dddb81ce8e7c4f3fd49a48999ed0034bc8fa9d96bd7d4"
+      }
+    },
+    {
+      "bundle_error": "unknown_episode",
+      "case": "unassigned_episode",
+      "category": "bundle_rejection",
+      "input_sha256": "9bbe4d44558f270231e07033e346d556fe6a75d57218dc667965eaa2d5251e1c",
+      "pins": {
+        "assignment": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+        "capture": "1f4cdd52085ed084dc34b706d815546318aac60203b2ea64369bbd589c814537"
+      }
+    },
+    {
+      "bundle_error": "unknown_endpoint",
+      "case": "unassigned_endpoint",
+      "category": "bundle_rejection",
+      "input_sha256": "fed68670611e349fe4000a16c78defb9feba151cc8bc8a489ff6fb02905cec32",
+      "pins": {
+        "assignment": "234838d9090c4484f3582e02c7c2f4c2fa330ae5078f10e80b04a71a216f9960",
+        "capture": "1f4cdd52085ed084dc34b706d815546318aac60203b2ea64369bbd589c814537"
+      }
+    }
+  ],
+  "scope": "development_only"
+}

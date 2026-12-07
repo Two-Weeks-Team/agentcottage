@@ -3,6 +3,8 @@ import hashlib
 import json
 
 ENDPOINTS = ("active", "cost")
+ENDPOINT_FIELDS = frozenset(ENDPOINTS)
+MEASUREMENT_FIELDS = ("complete", "missing_upper", "rows")
 ABSENT = object()
 
 
@@ -49,7 +51,7 @@ def reconcile(endpoint, episode, recorder, ceiling, source, submitted):
         return blocked("nonobserved_capture_row")
     if submitted is ABSENT:
         return blocked("projection_omits_capture")
-    selected = {key: source[key] for key in ("complete", "missing_upper", "rows")}
+    selected = {key: source[key] for key in MEASUREMENT_FIELDS}
     if canonical(selected) != canonical(submitted):
         return blocked("projection_disagrees")
 
@@ -71,9 +73,10 @@ def audit(bundle, pins):
         raise AuditError("capture_assignment_mismatch")
     episodes = assignment["episodes"]
     recorders = assignment["recorders"]
-    ineligible = {assignment["coordinator"], *(episode["operator"] for episode in episodes.values())}
+    ineligible = {episode["operator"] for episode in episodes.values()}
+    ineligible.add(assignment["coordinator"])
     if (
-        set(recorders) != set(ENDPOINTS)
+        recorders.keys() != ENDPOINT_FIELDS
         or len(set(recorders.values())) != len(ENDPOINTS)
         or ineligible.intersection(recorders.values())
     ):
@@ -81,10 +84,10 @@ def audit(bundle, pins):
 
     sources = capture["episodes"]
     projection = bundle["projection"]
-    for untrusted in (sources, projection):
-        if untrusted.keys() - episodes.keys():
+    for records in (sources, projection):
+        if records.keys() - episodes.keys():
             raise AuditError("unknown_episode")
-        if any(fields.keys() - set(ENDPOINTS) for fields in untrusted.values()):
+        if any(fields.keys() - ENDPOINT_FIELDS for fields in records.values()):
             raise AuditError("unknown_endpoint")
 
     result = {
@@ -95,14 +98,16 @@ def audit(bundle, pins):
     }
     for episode_id, episode in episodes.items():
         summary = {"arm": episode["arm"], "assigned_slots": episode["slots"]}
+        receipts = sources.get(episode_id, {})
+        submitted = projection.get(episode_id, {})
         for endpoint in ENDPOINTS:
             verdict = reconcile(
                 endpoint,
                 episode_id,
                 recorders[endpoint],
                 episode[f"{endpoint}_ceiling"],
-                sources.get(episode_id, {}).get(endpoint, ABSENT),
-                projection.get(episode_id, {}).get(endpoint, ABSENT),
+                receipts.get(endpoint, ABSENT),
+                submitted.get(endpoint, ABSENT),
             )
             summary[endpoint] = verdict
             if verdict[1] is None:
