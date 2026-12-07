@@ -1,0 +1,381 @@
+{
+  "changed_day_control_differences": [
+    "/responses/2/receipt/day"
+  ],
+  "changed_grant_control_differences": [
+    "/directory/registry_granted"
+  ],
+  "counts": {
+    "modern_broadcast_contacts": 1300,
+    "modern_broadcast_fixture_attachments_excluded_from_ordinary_compare": 392,
+    "modern_broadcast_root_comparisons": 600,
+    "modern_candidate_contact_prefixes": 908,
+    "profiles_with_matching_complete_ordinary_input": 50
+  },
+  "frozen_broadcast_contacts_per_profile": 26,
+  "frozen_broadcast_roots": 12,
+  "frozen_profiles_with_full_broadcast_input": 17,
+  "frozen_selective_broadcast_input_check": {
+    "ordinary_contacts": 323,
+    "roots": 204,
+    "separately_charged_registry_contacts": 68
+  },
+  "frozen_trace_package_sha256": "aee443d27ca868aa73a8c6004fa443b47749bb3b9514cdfe1f8d1eded58b612f",
+  "inline_archive_sha256": "889a1e36165d5327421c522eeece02bbdeb048208de4f40ab6ceaa8763af5b9f",
+  "modern_profiles": [
+    {
+      "candidate_charged_in_its_fixture": 16,
+      "ordinary_comparisons": 12,
+      "profile": "1/00-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 17,
+      "ordinary_comparisons": 12,
+      "profile": "1/01-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 17,
+      "ordinary_comparisons": 12,
+      "profile": "1/02-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "1/03-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 17,
+      "ordinary_comparisons": 12,
+      "profile": "1/04-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "1/05-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "1/06-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 19,
+      "ordinary_comparisons": 12,
+      "profile": "1/07-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 17,
+      "ordinary_comparisons": 12,
+      "profile": "1/08-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "1/09-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "1/10-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 19,
+      "ordinary_comparisons": 12,
+      "profile": "1/11-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "1/12-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 19,
+      "ordinary_comparisons": 12,
+      "profile": "1/13-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 19,
+      "ordinary_comparisons": 12,
+      "profile": "1/14-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 20,
+      "ordinary_comparisons": 12,
+      "profile": "1/15-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 19,
+      "ordinary_comparisons": 12,
+      "profile": "1/03-separate",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 1
+    },
+    {
+      "candidate_charged_in_its_fixture": 26,
+      "ordinary_comparisons": 12,
+      "profile": "1/03-undistributed",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 16,
+      "ordinary_comparisons": 12,
+      "profile": "2/00-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 17,
+      "ordinary_comparisons": 12,
+      "profile": "2/01-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 17,
+      "ordinary_comparisons": 12,
+      "profile": "2/02-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "2/03-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 17,
+      "ordinary_comparisons": 12,
+      "profile": "2/04-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "2/05-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "2/06-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 19,
+      "ordinary_comparisons": 12,
+      "profile": "2/07-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 17,
+      "ordinary_comparisons": 12,
+      "profile": "2/08-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "2/09-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "2/10-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 19,
+      "ordinary_comparisons": 12,
+      "profile": "2/11-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "2/12-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 19,
+      "ordinary_comparisons": 12,
+      "profile": "2/13-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 19,
+      "ordinary_comparisons": 12,
+      "profile": "2/14-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 20,
+      "ordinary_comparisons": 12,
+      "profile": "2/15-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 16,
+      "ordinary_comparisons": 12,
+      "profile": "3/00-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 17,
+      "ordinary_comparisons": 12,
+      "profile": "3/01-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 17,
+      "ordinary_comparisons": 12,
+      "profile": "3/02-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "3/03-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 17,
+      "ordinary_comparisons": 12,
+      "profile": "3/04-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "3/05-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "3/06-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 19,
+      "ordinary_comparisons": 12,
+      "profile": "3/07-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 17,
+      "ordinary_comparisons": 12,
+      "profile": "3/08-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "3/09-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "3/10-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 19,
+      "ordinary_comparisons": 12,
+      "profile": "3/11-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 18,
+      "ordinary_comparisons": 12,
+      "profile": "3/12-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 19,
+      "ordinary_comparisons": 12,
+      "profile": "3/13-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 19,
+      "ordinary_comparisons": 12,
+      "profile": "3/14-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    },
+    {
+      "candidate_charged_in_its_fixture": 20,
+      "ordinary_comparisons": 12,
+      "profile": "3/15-inline",
+      "root_mismatches": 0,
+      "separately_addressed_in_its_fixture": 0
+    }
+  ],
+  "primary_comparisons_admitted": 0,
+  "root_mismatches": [],
+  "scope": "ordinary input parity on disclosed, separately archived broadcasts",
+  "shared_assigned_primary_run_witnessed": false
+}
