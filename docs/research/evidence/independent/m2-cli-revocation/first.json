@@ -1,0 +1,73 @@
+{
+  "scope": "project-internal independent review of a local development fixture",
+  "head": "6a5ca33b02d02b231d2c3745c1d190cc08154b80",
+  "base": "f5e74db6b3038fa35f385e110372c04b4fc3953e",
+  "source_manifest": {
+    "path": "docs/research/evidence/m2-cli-revocation/SHA256SUMS",
+    "sha256": "814d8b94c7e0b15bd20561dba36bce2820b23f43d8fb84f37b0746651f226664",
+    "verified_entries": 6,
+    "exit": 0
+  },
+  "cargo_lock_sha256": "5876d0cbc47469440f5934ce6ae898708f2f2680f3b824a1a3c83353e7513fd5",
+  "fixture_outcomes": {
+    "origin_starts": 1,
+    "duplicate_issue_exit": 2,
+    "revocation_epoch_advance": 1,
+    "stale_issue_exit": 2,
+    "stale_issue_stdout_bytes": 0,
+    "stale_issue_stderr_json_envelopes": 1,
+    "verify_refusal_exit": 0,
+    "verify_refusal_kind": "start_denied_by_revocation",
+    "verified_binding": ["pinned owner signature", "exact preparation digest", "requested epoch", "current epoch"],
+    "recover_start_exit": 0,
+    "recovered_bytes_equal_original": true,
+    "receiver_journal_created": false
+  },
+  "checks": {
+    "diff_check_exit": 0,
+    "cargo_test": {"exit": 0, "passed": 19, "failed": 0},
+    "format_exit": 0,
+    "strict_clippy_exit": 0,
+    "focused_test": {"exit": 0, "passed": 1, "failed": 0},
+    "focused_replay": {"exit": 0, "passed": 1, "failed": 0},
+    "negative_control": {
+      "mutation": "Send only the signed refusal to stdout instead of stderr in a separate archive",
+      "expected_exit": 101,
+      "actual_exit": 101,
+      "passed": 0,
+      "failed": 1,
+      "failed_assertion": "tests/anchor.rs:334:5 denial.stdout.is_empty()"
+    }
+  },
+  "build": {
+    "toolchain": "rustc 1.95.0 59807616e1fa2540724bfbac14d7976d7e4a3860; cargo 1.95.0 f2d3ce0bd",
+    "host": "aarch64-apple-darwin, macOS 27.2 build 26B123",
+    "binary": "m2-wire",
+    "profile": "release",
+    "independent_archive_build_exits": [0, 0],
+    "byte_compare_exit": 0,
+    "sha256": "a2be85011a2b73126abc0a68d81cf2378e925b1fb4b4cf2a8f094b516136872a",
+    "format": "Mach-O 64-bit executable arm64",
+    "minimum_macos": "11.0",
+    "signature_kind": "ad hoc",
+    "strict_local_signature_verification_exit": 0
+  },
+  "local_logs": {
+    "directory": "/private/tmp/agentcottage-m2-cli-review.o0hW6d",
+    "sha256": {
+      "test.log": "aeff207bf18358bcd4bb479af8330f6bffd72d24aaba216d2d3f2c78955bb656",
+      "first.log": "77d228c7f3fa8160982cdb91b6da91db26387f4b4f33a4b989071554e02a395c",
+      "replay.log": "b8a68535464e9c33766e0b4bf8661c692788e89c384ff8757ce31d42b82f80dc",
+      "negative.log": "322930931ac3d966076833d1b94a1662d5618a9328afe66bb480265fd91211a4",
+      "clippy.log": "370d4aa644c3ab75859538fb83be40484e693ab9a5a645b07ef1a6c6232f791b",
+      "source-release.log": "954f7aa0dffec5d68af6e973b071414d0a8c4402e650ce9f9bff5739c32023ec",
+      "release-replay-release.log": "7263cadf374e318b5b72d81a3a5688daf8115ecbee29dea61b13979c02e31401"
+    }
+  },
+  "live_pilot": {
+    "status": "open",
+    "last_documented_preflight": "2026-12-07T11:27:00Z",
+    "observed_real_effects_in_this_review": 0,
+    "required": ["current scoped signed role enrollment", "paired host, checkout, route and journal bindings", "pinned binary receipt and verification at receiver", "independent actual-effect read-back", "live receipt, restart, offline and revocation probes", "accepted authorized successor handoff"]
+  }
+}

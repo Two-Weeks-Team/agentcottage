@@ -32,6 +32,8 @@ The [registry-origin and H3 development review](evidence/independent/registry-or
 
 The [H3 joint-power development review](evidence/independent/h3-joint-power/README.md) reproduced six-bit simulation aggregation and exact one-sided binomial limits at `f5e74db`. It confirmed that all assigned cells remain visible when a condition is short or missing. Model calibration, real coverage, joint power and final sample-size selection still require the independently observed pilot and prospective methods review.
 
+The [M2 origin CLI development review](evidence/independent/m2-cli-revocation/README.md) verified the signed refusal and original receipt recovery at `6a5ca33`. Two locked archive builds produced identical arm64 executables. The [paired-pilot prerequisites](2026-12-07-LIVE-GATE-CHECKPOINT.md#inputs-that-allow-resumption) still govern the authorized route, target, actor enrollment, observer read-back and successor evidence.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |
