@@ -1,0 +1,19 @@
+test_all_roots_skipped (test_registry_condition.RegistryConditionTests.test_all_roots_skipped) ... ok
+test_bad_observer_signature (test_registry_condition.RegistryConditionTests.test_bad_observer_signature) ... ok
+test_balanced_intermittent (test_registry_condition.RegistryConditionTests.test_balanced_intermittent) ... ok
+test_changed_inventory_pin (test_registry_condition.RegistryConditionTests.test_changed_inventory_pin) ... ok
+test_complete_all_reached (test_registry_condition.RegistryConditionTests.test_complete_all_reached) ... ok
+test_complete_with_skips (test_registry_condition.RegistryConditionTests.test_complete_with_skips) ... ok
+test_different_bound_run (test_registry_condition.RegistryConditionTests.test_different_bound_run) ... ok
+test_duplicate_delivery (test_registry_condition.RegistryConditionTests.test_duplicate_delivery) ... ok
+test_observer_omission (test_registry_condition.RegistryConditionTests.test_observer_omission) ... ok
+test_reregistered_balanced_pair (test_registry_condition.RegistryConditionTests.test_reregistered_balanced_pair) ... ok
+test_roles_share_key (test_registry_condition.RegistryConditionTests.test_roles_share_key) ... ok
+test_stale_or_conflicting_proof (test_registry_condition.RegistryConditionTests.test_stale_or_conflicting_proof) ... ok
+test_unavailable_timeout (test_registry_condition.RegistryConditionTests.test_unavailable_timeout) ... ok
+test_unrecorded (test_registry_condition.RegistryConditionTests.test_unrecorded) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.023s
+
+OK

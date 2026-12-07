@@ -1,0 +1,221 @@
+{
+  "cases": {
+    "all_roots_skipped": {
+      "assigned_state": "complete",
+      "custody_sha256": "c83b7226d0181e847ff03d564282c1b27f110144c44f8f27196d0e5a25e3bd42",
+      "expected_inventory_sha256": "5402f40133997b14be4d1459d3afe0f8af1e1b72df246b61e50bfadd3d83a486",
+      "meter_sha256": "bac9427892a052ad4ab4d716968b6054345891509577fc4eac478f138a4cb0c8",
+      "observer_sha256": "76153f99278941ecce0cfdb4e3536047db94e479a5ce4e9dffa62587fa7e4b4d",
+      "result": {
+        "confirmed_registry_attempts": 0,
+        "disposition": "assignment_only",
+        "issues": [],
+        "uncontacted_roots": 4
+      },
+      "role_roster_sha256": "b5f4038fa422d86f87976bc8f744bd23e297b1bf7f5f9351109994ddb87c9800"
+    },
+    "bad_observer_signature": {
+      "assigned_state": "complete",
+      "custody_sha256": "c83b7226d0181e847ff03d564282c1b27f110144c44f8f27196d0e5a25e3bd42",
+      "expected_inventory_sha256": "5402f40133997b14be4d1459d3afe0f8af1e1b72df246b61e50bfadd3d83a486",
+      "meter_sha256": "d137fe337a0cfd80066a78cbbbb89b684228951a5866fd2e97dd046c4e1fd21c",
+      "observer_sha256": "ba6145da42f34b633f0e58d5925ca284c3b60ccf716b2887dcfae1a80356c4af",
+      "result": {
+        "confirmed_registry_attempts": 1,
+        "disposition": "withheld",
+        "issues": [
+          "observer_signature_invalid"
+        ],
+        "uncontacted_roots": 3
+      },
+      "role_roster_sha256": "b5f4038fa422d86f87976bc8f744bd23e297b1bf7f5f9351109994ddb87c9800"
+    },
+    "balanced_intermittent": {
+      "assigned_state": "intermittent",
+      "custody_sha256": "7640f4bdf5bbcbc7c63a9e1157697eda33e9310185bd8a8c6957d46e8fa03e6d",
+      "expected_inventory_sha256": "c2ec1cbb21b6dee419b4b7b7c8bef5ca12d6760f6d82eb6d9b12a1ab9959b221",
+      "meter_sha256": "030a0b2f33cd40b3a74cc98fb77ffc00336a2ed64cfbcd51e6d65eab3e8cafef",
+      "observer_sha256": "2787f07ff6e95fdfc69566eed5c43ddd7c378f3081ba11226f6ad97e61aebf8c",
+      "result": {
+        "confirmed_registry_attempts": 2,
+        "disposition": "condition_consistent",
+        "issues": [],
+        "uncontacted_roots": 2
+      },
+      "role_roster_sha256": "b5f4038fa422d86f87976bc8f744bd23e297b1bf7f5f9351109994ddb87c9800"
+    },
+    "changed_inventory_pin": {
+      "assigned_state": "complete",
+      "custody_sha256": "237b227e87c6f1b278ed6461d00df8ef4688b62d3120e8d35b9561fc1ff93cfb",
+      "expected_inventory_sha256": "5402f40133997b14be4d1459d3afe0f8af1e1b72df246b61e50bfadd3d83a486",
+      "meter_sha256": "d137fe337a0cfd80066a78cbbbb89b684228951a5866fd2e97dd046c4e1fd21c",
+      "observer_sha256": "d4f8ac8c3e2555ea9921635850f750a91ebb352c67b4b2ad17b7a910a190e12a",
+      "result": {
+        "confirmed_registry_attempts": 1,
+        "disposition": "withheld",
+        "issues": [
+          "inventory_pin_mismatch"
+        ],
+        "uncontacted_roots": 3
+      },
+      "role_roster_sha256": "b5f4038fa422d86f87976bc8f744bd23e297b1bf7f5f9351109994ddb87c9800"
+    },
+    "complete_all_reached": {
+      "assigned_state": "complete",
+      "custody_sha256": "c83b7226d0181e847ff03d564282c1b27f110144c44f8f27196d0e5a25e3bd42",
+      "expected_inventory_sha256": "5402f40133997b14be4d1459d3afe0f8af1e1b72df246b61e50bfadd3d83a486",
+      "meter_sha256": "1fdb5566d30547f0a9d3d461eb19aa0747ef49f1ade9fe94772be3aedb3bdf18",
+      "observer_sha256": "129d7be640fe3e612feb1b5506b1015e171de5d6fdc192dcde7efc3d8bb8d988",
+      "result": {
+        "confirmed_registry_attempts": 4,
+        "disposition": "condition_consistent",
+        "issues": [],
+        "uncontacted_roots": 0
+      },
+      "role_roster_sha256": "b5f4038fa422d86f87976bc8f744bd23e297b1bf7f5f9351109994ddb87c9800"
+    },
+    "complete_with_skips": {
+      "assigned_state": "complete",
+      "custody_sha256": "c83b7226d0181e847ff03d564282c1b27f110144c44f8f27196d0e5a25e3bd42",
+      "expected_inventory_sha256": "5402f40133997b14be4d1459d3afe0f8af1e1b72df246b61e50bfadd3d83a486",
+      "meter_sha256": "d137fe337a0cfd80066a78cbbbb89b684228951a5866fd2e97dd046c4e1fd21c",
+      "observer_sha256": "d4f8ac8c3e2555ea9921635850f750a91ebb352c67b4b2ad17b7a910a190e12a",
+      "result": {
+        "confirmed_registry_attempts": 1,
+        "disposition": "condition_consistent",
+        "issues": [],
+        "uncontacted_roots": 3
+      },
+      "role_roster_sha256": "b5f4038fa422d86f87976bc8f744bd23e297b1bf7f5f9351109994ddb87c9800"
+    },
+    "different_bound_run": {
+      "assigned_state": "complete",
+      "custody_sha256": "c83b7226d0181e847ff03d564282c1b27f110144c44f8f27196d0e5a25e3bd42",
+      "expected_inventory_sha256": "5402f40133997b14be4d1459d3afe0f8af1e1b72df246b61e50bfadd3d83a486",
+      "meter_sha256": "d137fe337a0cfd80066a78cbbbb89b684228951a5866fd2e97dd046c4e1fd21c",
+      "observer_sha256": "7e1ee82b8534a3268c045fbe66e67a3f445706c03c812c48110612097dd56a2d",
+      "result": {
+        "confirmed_registry_attempts": 1,
+        "disposition": "withheld",
+        "issues": [
+          "receipt_scope_mismatch"
+        ],
+        "uncontacted_roots": 3
+      },
+      "role_roster_sha256": "b5f4038fa422d86f87976bc8f744bd23e297b1bf7f5f9351109994ddb87c9800"
+    },
+    "duplicate_delivery": {
+      "assigned_state": "complete",
+      "custody_sha256": "c83b7226d0181e847ff03d564282c1b27f110144c44f8f27196d0e5a25e3bd42",
+      "expected_inventory_sha256": "5402f40133997b14be4d1459d3afe0f8af1e1b72df246b61e50bfadd3d83a486",
+      "meter_sha256": "d137fe337a0cfd80066a78cbbbb89b684228951a5866fd2e97dd046c4e1fd21c",
+      "observer_sha256": "5a64c1ad0554d83ee352be625a648f003ddae51476da1266e546fbed4fdc4f57",
+      "result": {
+        "confirmed_registry_attempts": 1,
+        "disposition": "withheld",
+        "issues": [
+          "duplicate_delivery_receipt"
+        ],
+        "uncontacted_roots": 3
+      },
+      "role_roster_sha256": "b5f4038fa422d86f87976bc8f744bd23e297b1bf7f5f9351109994ddb87c9800"
+    },
+    "observer_omission": {
+      "assigned_state": "complete",
+      "custody_sha256": "c83b7226d0181e847ff03d564282c1b27f110144c44f8f27196d0e5a25e3bd42",
+      "expected_inventory_sha256": "5402f40133997b14be4d1459d3afe0f8af1e1b72df246b61e50bfadd3d83a486",
+      "meter_sha256": "d137fe337a0cfd80066a78cbbbb89b684228951a5866fd2e97dd046c4e1fd21c",
+      "observer_sha256": "76153f99278941ecce0cfdb4e3536047db94e479a5ce4e9dffa62587fa7e4b4d",
+      "result": {
+        "confirmed_registry_attempts": 1,
+        "disposition": "withheld",
+        "issues": [
+          "missing_delivery_receipt"
+        ],
+        "uncontacted_roots": 3
+      },
+      "role_roster_sha256": "b5f4038fa422d86f87976bc8f744bd23e297b1bf7f5f9351109994ddb87c9800"
+    },
+    "reregistered_balanced_pair": {
+      "assigned_state": "intermittent",
+      "custody_sha256": "4b386fccfce4ae9b31b4ff21744b11aaebddf69b7f9eaab78ec1b6cbb4061762",
+      "expected_inventory_sha256": "c2bc055a9e4677f464ce8d8cde7d0e63cfc4d0a7a4deac80ded5a89a807db345",
+      "meter_sha256": "fa9fd2f49448d8297aa4875e27a61bf2967d2a15fc0364affad631deb70b4704",
+      "observer_sha256": "9c78f51743e2e8005d22c18edbaee2f6ce528e18f2cf672bd09537c459bf8465",
+      "result": {
+        "confirmed_registry_attempts": 1,
+        "disposition": "withheld",
+        "issues": [
+          "inventory_condition_mismatch"
+        ],
+        "uncontacted_roots": 3
+      },
+      "role_roster_sha256": "b5f4038fa422d86f87976bc8f744bd23e297b1bf7f5f9351109994ddb87c9800"
+    },
+    "roles_share_key": {
+      "assigned_state": "complete",
+      "custody_sha256": "c83b7226d0181e847ff03d564282c1b27f110144c44f8f27196d0e5a25e3bd42",
+      "expected_inventory_sha256": "5402f40133997b14be4d1459d3afe0f8af1e1b72df246b61e50bfadd3d83a486",
+      "meter_sha256": "d137fe337a0cfd80066a78cbbbb89b684228951a5866fd2e97dd046c4e1fd21c",
+      "observer_sha256": "ba6145da42f34b633f0e58d5925ca284c3b60ccf716b2887dcfae1a80356c4af",
+      "result": {
+        "confirmed_registry_attempts": null,
+        "disposition": "withheld",
+        "issues": [
+          "capture_roles_not_distinct"
+        ],
+        "uncontacted_roots": null
+      },
+      "role_roster_sha256": "d6517b264388c4cd4842429a8c0eff30f2d967889b820b62f304fc2b84fa7b57"
+    },
+    "stale_or_conflicting_proof": {
+      "assigned_state": "complete",
+      "custody_sha256": "c83b7226d0181e847ff03d564282c1b27f110144c44f8f27196d0e5a25e3bd42",
+      "expected_inventory_sha256": "5402f40133997b14be4d1459d3afe0f8af1e1b72df246b61e50bfadd3d83a486",
+      "meter_sha256": "d137fe337a0cfd80066a78cbbbb89b684228951a5866fd2e97dd046c4e1fd21c",
+      "observer_sha256": "67b47ed214572412eb66381fdf33d6063fda7c999eee1556f822164bd09471d5",
+      "result": {
+        "confirmed_registry_attempts": 1,
+        "disposition": "withheld",
+        "issues": [
+          "registry_proof_mismatch"
+        ],
+        "uncontacted_roots": 3
+      },
+      "role_roster_sha256": "b5f4038fa422d86f87976bc8f744bd23e297b1bf7f5f9351109994ddb87c9800"
+    },
+    "unavailable_timeout": {
+      "assigned_state": "unavailable",
+      "custody_sha256": "e7db403393c530b2486a6df1d982508a46f82b76cd1b02ef2253ef361f50b8ea",
+      "expected_inventory_sha256": "e98e34851d058be7df0090fda1b8521621d61c512b6e10b21c07289a4c24d035",
+      "meter_sha256": "c9ccc69e962ebfb087e189ca06a0539354c81ce6b0f73961a72e9811d6ed2369",
+      "observer_sha256": "5000c19f4729ab787bfa5df40a955724105ded02e79092a992757af3b066f96c",
+      "result": {
+        "confirmed_registry_attempts": 1,
+        "disposition": "condition_consistent",
+        "issues": [],
+        "uncontacted_roots": 3
+      },
+      "role_roster_sha256": "b5f4038fa422d86f87976bc8f744bd23e297b1bf7f5f9351109994ddb87c9800"
+    },
+    "unrecorded": {
+      "assigned_state": "unavailable",
+      "custody_sha256": "e7db403393c530b2486a6df1d982508a46f82b76cd1b02ef2253ef361f50b8ea",
+      "expected_inventory_sha256": "e98e34851d058be7df0090fda1b8521621d61c512b6e10b21c07289a4c24d035",
+      "meter_sha256": "c9ccc69e962ebfb087e189ca06a0539354c81ce6b0f73961a72e9811d6ed2369",
+      "observer_sha256": "fbe632bca606a444f78d557229662132f67a9e2745638765781970d24a23a9b2",
+      "result": {
+        "confirmed_registry_attempts": 1,
+        "disposition": "withheld",
+        "issues": [
+          "unresolved_delivery"
+        ],
+        "uncontacted_roots": 3
+      },
+      "role_roster_sha256": "b5f4038fa422d86f87976bc8f744bd23e297b1bf7f5f9351109994ddb87c9800"
+    }
+  },
+  "contract_sha256": "5b6035b538b656e63f0f2e32ffefd176806ae4a77be8dd160f7a068ad5ecc686",
+  "fixture_count": 14,
+  "scope": "registry-condition-ledger-development-v1"
+}
