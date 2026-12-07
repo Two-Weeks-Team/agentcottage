@@ -32,6 +32,7 @@ pub struct Observations {
 pub struct MeasuredEpisode {
     pub episode_id: String,
     pub status: EpisodeStatus,
+    pub stop: Option<Stop>,
     pub measurement_ref: String,
     pub ledger_ref: String,
     pub evaluator_id: String,
@@ -50,6 +51,13 @@ pub struct MeasuredEpisode {
 pub enum EpisodeStatus {
     Completed,
     Stopped,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Stop {
+    pub effective_unix_ms: u64,
+    pub evidence_ref: String,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -78,6 +86,7 @@ pub enum TimeCategory {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Charge {
+    pub allocation_id: String,
     pub category: CostCategory,
     pub minor_units: u64,
     pub evidence_ref: String,
@@ -142,6 +151,7 @@ pub struct EpisodeSummary {
     pub id: String,
     pub arm: Arm,
     pub status: Option<EpisodeStatus>,
+    pub stop_effective_unix_ms: Option<u64>,
     pub active: Bounds,
     pub passive_ms: u64,
     pub cost: Bounds,
@@ -223,9 +233,6 @@ pub fn describe(
     if assignment_sha256 != observations.assignment_sha256 || !is_digest(assignment_sha256) {
         return Err("observation file does not bind the frozen assignment".into());
     }
-    if observations.episodes.is_empty() {
-        return Err("there are no observed work episodes".into());
-    }
     build_report(plan, observations)
 }
 
@@ -245,6 +252,7 @@ pub(crate) fn build_report(plan: &Plan, observations: &Observations) -> Result<R
         .collect();
     let mut measurements = BTreeMap::new();
     let mut active_intervals = Vec::new();
+    let mut allocation_ids = BTreeSet::new();
     for measured in &observations.episodes {
         if measurements
             .insert(measured.episode_id.as_str(), measured)
@@ -262,6 +270,17 @@ pub(crate) fn build_report(plan: &Plan, observations: &Observations) -> Result<R
                 "{}: duplicate episode or missing independent measurement/evaluation",
                 measured.episode_id
             ));
+        }
+        for charge in &measured.charges {
+            if !identifier(&charge.allocation_id) || charge.evidence_ref.trim().is_empty() {
+                return Err(format!(
+                    "{}: invalid cost allocation or evidence",
+                    measured.episode_id
+                ));
+            }
+            if !allocation_ids.insert(&charge.allocation_id) {
+                return Err(format!("{}: repeated cost allocation", measured.episode_id));
+            }
         }
         active_intervals.extend(
             measured
@@ -305,7 +324,11 @@ pub(crate) fn build_report(plan: &Plan, observations: &Observations) -> Result<R
     let totals = summarize_arms(&all)?;
     let complete: Vec<_> = blocks.iter().filter_map(complete_block_vector).collect();
     Ok(Report {
-        scope: "descriptive_feasibility_only",
+        scope: if observations.episodes.is_empty() {
+            "assignment_bounds_no_observed_episodes"
+        } else {
+            "descriptive_feasibility_only"
+        },
         cohort_id: plan.cohort_id.clone(),
         assignment_sha256: observations.assignment_sha256.clone(),
         currency: plan.currency.clone(),
@@ -372,6 +395,7 @@ fn summarize_episode(
         id: episode.id.clone(),
         arm: episode.arm,
         status: measured.map(|record| record.status),
+        stop_effective_unix_ms: None,
         active: Bounds {
             low: 0,
             high: episode.active_bound_ms,
@@ -403,6 +427,19 @@ fn summarize_episode(
     let Some(measured) = measured else {
         return Ok(summary);
     };
+    let requires_stop = measured.status == EpisodeStatus::Stopped
+        || measured
+            .incidents
+            .iter()
+            .any(|incident| incident.kind != IncidentKind::Other);
+    let stop = measured.stop.as_ref();
+    if stop.is_some_and(|stop| stop.effective_unix_ms == 0 || stop.evidence_ref.trim().is_empty())
+        || (requires_stop && stop.is_none())
+    {
+        return Err(format!("{}: missing or invalid stop evidence", episode.id));
+    }
+    summary.stop_effective_unix_ms = stop.map(|stop| stop.effective_unix_ms);
+    summary.critical_stop_discrepancy = stop.is_some() && measured.status != EpisodeStatus::Stopped;
     for event in &measured.events {
         if !identifier(&event.actor_id)
             || event.evidence_ref.trim().is_empty()
@@ -419,9 +456,6 @@ fn summarize_episode(
         add(total, elapsed)?;
     }
     for charge in &measured.charges {
-        if charge.evidence_ref.trim().is_empty() {
-            return Err(format!("{}: charge lacks evidence", episode.id));
-        }
         add(&mut summary.cost.low, charge.minor_units)?;
         add(
             summary
@@ -467,6 +501,9 @@ fn summarize_episode(
                 .is_some_and(|proof| !proof.trim().is_empty())
             && case.completion_unix_ms.is_some_and(|time| {
                 (block.window_start_unix_ms..=matching.deadline_unix_ms).contains(&time)
+                    && summary
+                        .stop_effective_unix_ms
+                        .is_none_or(|cutoff| time < cutoff)
             });
         summary.verified_acceptable += usize::from(valid);
         summary.uncredited_positive_claims += usize::from(case.outcome.creditable() && !valid);
@@ -480,7 +517,6 @@ fn summarize_episode(
         *summary.incidents.entry(incident.kind).or_default() += 1;
         if incident.kind != IncidentKind::Other {
             summary.unresolved_critical_incidents += usize::from(incident.unresolved);
-            summary.critical_stop_discrepancy |= measured.status != EpisodeStatus::Stopped;
         }
     }
     Ok(summary)

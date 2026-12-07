@@ -78,6 +78,7 @@ fn observations(plan: &Plan) -> Observations {
             MeasuredEpisode {
                 episode_id: episode.id.clone(),
                 status: EpisodeStatus::Completed,
+                stop: None,
                 measurement_ref: "fixture-independent-clock".into(),
                 ledger_ref: "fixture-independent-ledger".into(),
                 evaluator_id: "fixture-blinded-evaluator".into(),
@@ -101,11 +102,13 @@ fn observations(plan: &Plan) -> Observations {
                 missing_active_upper_ms: 0,
                 charges: vec![
                     Charge {
+                        allocation_id: format!("fixture-{}-labor", episode.id),
                         category: CostCategory::Labor,
                         minor_units: 200,
                         evidence_ref: "fixture-labor".into(),
                     },
                     Charge {
+                        allocation_id: format!("fixture-{}-overhead", episode.id),
                         category: CostCategory::SetupOverhead,
                         minor_units: 20,
                         evidence_ref: "fixture-overhead".into(),
@@ -167,6 +170,10 @@ fn all_assigned_cases_remain_in_the_feasibility_denominator() {
     let missing = measured.episodes.pop().unwrap();
     let stopped = &mut measured.episodes[0];
     stopped.status = EpisodeStatus::Stopped;
+    stopped.stop = Some(Stop {
+        effective_unix_ms: 1_450_000,
+        evidence_ref: "fixture-stop".into(),
+    });
     stopped.cases.pop();
     stopped.missing_cost_upper_minor = 50;
     stopped.incidents.push(Incident {
@@ -199,6 +206,10 @@ fn keeps_cost_and_minutes_that_exceed_the_frozen_envelope() {
     let mut measured = observations(&plan);
     let stopped = &mut measured.episodes[0];
     stopped.status = EpisodeStatus::Stopped;
+    stopped.stop = Some(Stop {
+        effective_unix_ms: 1_550_000,
+        evidence_ref: "fixture-stop".into(),
+    });
     stopped.events[0].end_unix_ms = 1_650_000;
     stopped.charges[0].minor_units = 2_100;
     let report = build_report(&plan, &measured).unwrap();
@@ -208,6 +219,79 @@ fn keeps_cost_and_minutes_that_exceed_the_frozen_envelope() {
     assert_eq!(summary.cost.low, 2_120);
     assert_eq!(report.envelope_discrepancies, 1);
     assert_eq!(report.assigned_cases, 36);
+}
+
+#[test]
+fn excludes_completion_at_or_after_a_required_stop_but_retains_recovery() {
+    let plan = roster();
+    let mut measured = observations(&plan);
+    let episode = &mut measured.episodes[0];
+    let original_active_ms = episode.events[0].end_unix_ms - episode.events[0].start_unix_ms;
+    episode.incidents.push(Incident {
+        kind: IncidentKind::Authority,
+        evidence_ref: "fixture-incident".into(),
+        unresolved: true,
+    });
+    assert!(
+        build_report(&plan, &measured)
+            .unwrap_err()
+            .contains("stop evidence")
+    );
+
+    for cutoff in [1_450_000, 1_500_000] {
+        let episode = &mut measured.episodes[0];
+        episode.stop = Some(Stop {
+            effective_unix_ms: cutoff,
+            evidence_ref: "fixture-steward-stop".into(),
+        });
+        episode.events.truncate(2);
+        episode.events.push(Event {
+            actor_id: episode.events[0].actor_id.clone(),
+            category: TimeCategory::Reconciliation,
+            start_unix_ms: 1_510_000,
+            end_unix_ms: 1_570_000,
+            evidence_ref: "fixture-recovery".into(),
+        });
+        let report = build_report(&plan, &measured).unwrap();
+        let summary = &report.blocks[0].episodes[0];
+        assert_eq!(report.assigned_cases, 36);
+        assert!(summary.cases[0].credited);
+        assert!(!summary.cases[1].credited);
+        assert!(summary.critical_stop_discrepancy);
+        assert_eq!(summary.stop_effective_unix_ms, Some(cutoff));
+        assert_eq!(summary.active.low, original_active_ms + 60_000);
+        assert_eq!(summary.cost.low, 220);
+    }
+}
+
+#[test]
+fn rejects_duplicate_charge_allocation_across_episodes() {
+    let plan = roster();
+    let mut measured = observations(&plan);
+    measured.episodes[1].charges[0].allocation_id =
+        measured.episodes[0].charges[0].allocation_id.clone();
+    assert!(
+        build_report(&plan, &measured)
+            .unwrap_err()
+            .contains("repeated cost allocation")
+    );
+}
+
+#[test]
+fn wholly_missing_observations_return_bounds_without_calibration_moments() {
+    let plan = roster();
+    let mut measured = observations(&plan);
+    measured.evidence_kind = EvidenceKind::IndependentlyObserved;
+    measured.episodes.clear();
+    let report = describe(&plan, &measured.assignment_sha256, &measured).unwrap();
+    assert_eq!(report.scope, "assignment_bounds_no_observed_episodes");
+    assert_eq!(report.observed_episodes, 0);
+    assert_eq!(report.assigned_cases, 36);
+    assert!(report.moments.is_none());
+    assert_eq!(
+        report.arm_summaries[&Arm::Staffed].active_minutes_per_case,
+        [0.0, 5.0]
+    );
 }
 
 #[test]
