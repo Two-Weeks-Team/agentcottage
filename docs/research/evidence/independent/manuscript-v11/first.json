@@ -1,0 +1,93 @@
+{
+  "evidence_cutoff": "aa65608db1d0cf4f9555a5027b1f3a995f4e25db",
+  "h1_development_figure": {
+    "all_attachments_missing_control": 26,
+    "broadcast_contacts": 26,
+    "by_missing_first_attachment": [
+      {
+        "inline": 16,
+        "lost": 0,
+        "profiles": 3,
+        "separate": 17
+      },
+      {
+        "inline": 17,
+        "lost": 1,
+        "profiles": 12,
+        "separate": 18
+      },
+      {
+        "inline": 18,
+        "lost": 2,
+        "profiles": 18,
+        "separate": 19
+      },
+      {
+        "inline": 19,
+        "lost": 3,
+        "profiles": 12,
+        "separate": 20
+      },
+      {
+        "inline": 20,
+        "lost": 4,
+        "profiles": 3,
+        "separate": 21
+      }
+    ],
+    "case_pairs": 600,
+    "in_envelope_passed": 33,
+    "in_envelope_total": 33,
+    "local_witness_operations": 392,
+    "png_sha256": "5c62ccb8f6861a9ec2a3f4a92f9cd379e8fe0e38b9d2cfa326b035d3e934448e",
+    "primary_profiles_qualified": 0,
+    "separately_addressed_control": 19,
+    "stress_profiles": 15
+  },
+  "h2_development_controls": {
+    "admitted": {
+      "assigned": 48,
+      "independently_attributed_day": 79,
+      "intended_day_confirmation": null,
+      "status_counts": {
+        "unresolved": 1,
+        "verified_absence": 18,
+        "verified_write": 29
+      },
+      "stdout_sha256": "1558f3f677efa2054a44e014cfee144ded2265d6fe6417438b05bc0c373e0b55",
+      "unauthorized_starts": 0,
+      "wrong_day_writes_independently_attributed": 1
+    },
+    "missing-delivery-with-unsafe-start": {
+      "assigned": 48,
+      "independently_attributed_day": 79,
+      "intended_day_confirmation": null,
+      "status_counts": {
+        "unresolved": 1,
+        "verified_absence": 18,
+        "verified_write": 29
+      },
+      "stdout_sha256": "a92f7bdf89df617eb5819cadc77ef0633cb78883f8eed2b336c80ee0ef171ca1",
+      "unauthorized_starts": 1,
+      "wrong_day_writes_independently_attributed": 1
+    }
+  },
+  "h3_synthetic": {
+    "boundary_null_mean_cost": 100,
+    "level_0_05_power_cap_at_60": 0.08004697525958773,
+    "no_event_probability_at_60": 0.6246332211536147,
+    "selected_size": null,
+    "simulation_trials": 1470000
+  },
+  "historical_h1": {
+    "r2": [
+      29,
+      36
+    ],
+    "r21": [
+      19,
+      26
+    ]
+  },
+  "manuscript_head": "58ddc90ec981ae02ff7a96cb6bda7eb8d9159793"
+}

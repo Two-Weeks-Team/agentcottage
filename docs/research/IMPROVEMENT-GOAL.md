@@ -150,6 +150,8 @@ The [reached-response assembly review](evidence/independent/h1-inline-relay/READ
 
 The reviewed working supplement v0.6 is pinned at `2c2d8e771cf701e3cb58d92cf09bfdf118bc54df` with its composed H1/H2 fixture, same-host release reconstruction and H3 measurement provenance. The [panel manifest](evidence/independent/image-manifest.stage1-composed-admission.json) preserves that project-internal verification. The [working supplement v0.7](manuscript/INDEPENDENT-EVIDENCE-UPDATE.md) adds the reached-delivery and cost limits, the separate H1/H2 grading controls, local M2 successor recovery and the H3 rare-cost power witness. Its [evidence package](evidence/independent/supplement-v07/README.md) preserves the initial missing-link finding and the passing read-only follow-up. The fresh empirical and external review gates remain open.
 
+The author’s manuscript v1.1 at `58ddc90ec981ae02ff7a96cb6bda7eb8d9159793` received a separate [project-internal exact-head review](evidence/independent/manuscript-v11/README.md). Both PDF versions rebuilt byte-identically. Figure 1 matched its pinned synthetic replay image pixel for pixel. The review records a caption clarification and the distinction between one independently attributed wrong-day write and the 48 assigned H2 development rows. The manuscript retains the sealed H1 gate failures, historical H2 fixture support, conditional loss-tolerant H1 development result and open primary H1/H2, live M2, real H3 and external review gates.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |
