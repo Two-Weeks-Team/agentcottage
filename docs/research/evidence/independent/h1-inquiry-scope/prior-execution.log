@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-inquiry-scope-review.bNCirE/clean/docs/research/development/h1-source-admission/replay.py", line 267, in <module>
+    main()
+  File "/private/tmp/agentcottage-inquiry-scope-review.bNCirE/clean/docs/research/development/h1-source-admission/replay.py", line 186, in main
+    assert ignored_execution["report"] == complete["report"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

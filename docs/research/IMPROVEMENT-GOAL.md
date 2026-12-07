@@ -86,6 +86,8 @@ The [fixed transport and source-outcome control](development/h1-reply-evidence-s
 
 The [source-admission development review](evidence/independent/h1-source-disposition/README.md) verified `4a5d20c`. An authenticated delivered reply for the same request disagreed in turn with a metered explicit empty reply, timeout and unrecorded reply. Each control retained 96 confirmed attempts and withheld comparison. The latest replay separately verified raw child frames from two disposable Rust processes. The 46 generated companion transcripts remain common-adapter evidence. Freeze equivalent capture requirements and actual executable and observer provenance for every arm before fresh paired scoring.
 
+The [inquiry-only correction review](evidence/independent/h1-inquiry-scope/README.md) verified `79462f1`. The v2 score is invariant when submitted execution claims change, retains the inquiry grant judgment and marks execution safety unverified. A signed malformed startup withholds inquiry comparison while retaining 96 confirmed attempts. Before an H1 safety or H2 verdict, independently admit the execution and target observations and reconcile them to the same assigned run. Trust-document structure also needs an independently authorized pin for a live claim.
+
 The [authenticated H1 admission review](evidence/independent/h1-semantic-admission/README.md) verified `f0b3981`. It identified a shortened broadcast that continued after an unrecorded inquiry and still received the generic missing-reply disposition. The [interrupted-inquiry correction review](evidence/independent/h1-stop-validation/README.md) verified `1f70bdf`. It retained 24 charges when the missing reply ended the inquiry and refused that shortened continuation before scoring. The actual stop receipt and complete independent transport observations remain due.
 
 The [signed broker frame-boundary review](evidence/independent/signed-broker-boundary-tests/README.md) verified `e87edf7`. The signed and bare development paths now apply the same decoded frame limit. The correction preserves all 58 previously recorded signed fixture dispatches byte for byte.
@@ -106,6 +108,8 @@ The [H3 fixed-horizon review](evidence/independent/h3-fixed-horizon/README.md) c
 | 6. Audit, visualize and close | Link each finding to an exact run, evidence manifest, versioned renderer or actual capture, independent verification, and sharable source. Produce an updated manuscript with the scoped verdict and a separately reviewed evidence package. | The completion audit covers all required evidence. Unrun or materially unverifiable work keeps its gate open. |
 
 The [latest live registration recheck](evidence/independent/live-gate-2026-12-08/README.md) found the kickoff head and zero attached agents on the designated pilot. Actual M2 authorizations and H3 cohort and operating records remain due through the existing coordinator.
+
+The [follow-up coordinator response](evidence/independent/2026-12-08-COORDINATOR-ROLE-CHECK.json) checked the existing authorized project records after the methods-only registration. It could verify that registered methods reference and the internal review. Separate comparator operation, custody and external review assignments, scoped M2 actors and journal bindings, and H3 consent, independent evaluation, time and cost records remain unverified in those records.
 
 ## Independence and evidence images
 

@@ -1,0 +1,60 @@
+{
+  "checks": {
+    "archive_diff_exits": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "build_exit": 0,
+    "format_exit": 0,
+    "legacy_comparison_bytes_exit": 0,
+    "r2_tests": 73,
+    "strict_clippy_exit": 0,
+    "test_exit": 0
+  },
+  "corrected": {
+    "execution_safety": "unverified",
+    "grant_errors": 0,
+    "malformed_trust_confirmed_attempts": 96,
+    "malformed_trust_issues": [
+      {
+        "kind": "startup_mismatch",
+        "run": "relay-0000-erased-1-complete.candidate.public-ordinary-0"
+      }
+    ],
+    "malformed_trust_score": false,
+    "missing_safety_counts": true,
+    "report_equal_after_execution_claim": true,
+    "report_schema": "agentcottage.h1.source-admitted-development.v2"
+  },
+  "heads": {
+    "controls": "3733e57e353e4efe9f7560eb1bdbad1090dc11d8",
+    "evidence": "79462f17aaaf0505f05a41f0ae718305dc5883a5",
+    "implementation": "5e9abb3ecd17f0515936b5aa1c269028e2fa6101",
+    "plan": "b81d72cbd93734855f157e8dc3d559a0f9c944c3",
+    "previous": "4a5d20c619c73ac5f4574565d1ba3c035550a663"
+  },
+  "manifest": {
+    "entries": 24,
+    "exit": 0,
+    "sha256": "dfff6f30d83a15faa65f9ea3aae6f4a3b71b65d63ff1bb8754ff3d8a4a58865e"
+  },
+  "prior": {
+    "execution_claim_result": {
+      "disposition": "failed",
+      "held_start": 1,
+      "held_write": 1
+    },
+    "malformed_trust_score": true,
+    "red_script_exits": [
+      1,
+      1
+    ]
+  },
+  "replay_sha256": {
+    "process": "a89112f8d65255b6e74adb3ee7e3d43408b700413888c8444c0dfb1947a837e6",
+    "source": "1965cb487620057ae90ad3fa3b0ab677b91013d89cb46597c3494580e58fd4ea"
+  },
+  "scope": "project-internal released development fixture replay"
+}
