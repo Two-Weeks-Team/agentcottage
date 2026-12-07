@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.9 · 2026-12-07
+Execution record v1.10 · 2026-12-07
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
@@ -58,6 +58,10 @@ In [pinned inquiry and effect development](development/h2-effects/README.md),
 five streamed inquiry captures matched their ordered policy attempts and
 mapped to all thirteen disposable effect trials. The earlier four H2
 artifacts replayed byte-for-byte.
+The [actual-write attribution replay](development/h2-actual-attribution/README.md)
+adds a correct day-81 source followed by an intentionally incorrect
+day-80 fixture write. The reader attributed the day-80 bytes, the day-81
+confirmation stayed absent, and the executor's claim was unsupported.
 The H3 calibration-input preparation preserves
 unequal workload weights and missing costs, and retains a stress case that
 exposes insufficient nominal-t coverage before any empirical calibration.
@@ -85,6 +89,7 @@ exposes insufficient nominal-t coverage before any empirical calibration.
 | H1 pinned session development | Fixed launch arm, prebound roster and trust, close on mismatch, preserve eligible unavailable contact. | Six synthetic process probes replayed. Independent pin ownership, paired ledger capture and untouched holdout remain open. [Pinned session record](development/h1-pinned-session/README.md) |
 | H1 metered development budget | Paired process dispatches, exact sources, attributed costs and preserved budget failures. | 51 paired cells and 204 cost profiles replayed with two arms. The no-proof arm used all 26 contacts before upstream cost. Authentic transport capture and a fresh sealed full comparison remain open. [Metered benchmark](development/h1-stream-ledger/README.md) |
 | H2 pinned inquiry and effect development | Map actual fixture dispatches and captured grant and source to independently read target effects. | Five query sessions and thirteen fixture trials reconciled. Both wrong-day effects retained, thirteen grant decisions matched, and confirmation disagreements were one for the observer and five for the executor. [Pinned fixture replay](development/h2-effects/README.md) |
+| H2 actual-write development correction | Score observer attribution of a write different from the correct selection, separately from intended effect confirmation. Keep confidential-path diagnostics static. | Correct day-81 selection, observed day-80 write and absent intended confirmation replayed. The prior thirteen-case artifacts matched. [Actual-write replay](development/h2-actual-attribution/README.md) |
 | Native M2 | Distinct Orca identities, typed intent/start/effect, target read-back, recovery and successor receipts, bounded one-effect run. | Paired machines and clean target observed. Local fixtures cover signed preparation, start, read-back, replay, successor receipts, an attributed post-revocation denial and the signed role-specific journal pair. Actor enrollment and the empirical run over the paired route remain open. [Native preflight](M2-PREFLIGHT.md) · [Signed wire workflow](M2-WIRE-RECEIPTS.md) · [Post-revocation evidence](M2-REVOCATION-EVIDENCE.md) · [Journal enrollment](M2-ENROLLED-JOURNALS.md) |
 | H3 feasibility | Independently scored real episodes, complete assignments, variance and coverage/power analysis, approved time and access. | Frozen-input validation and descriptive intake implemented and locally tested. Pending 18 already authorized and consented qualified operators, eligible real workloads, separate measurement and budget/time bounds. [H3 intake](H3-FEASIBILITY-INPUT.md) · [Latest preflight](2026-12-07-LIVE-PREREQUISITES.md) |
 | H3 confirmation | Pre-outcome design anchor, all assigned real cases, six one-sided results, missingness bounds, authority and isolation logs. | Open. |

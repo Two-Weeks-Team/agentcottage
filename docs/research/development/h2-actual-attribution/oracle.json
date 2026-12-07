@@ -1,0 +1,187 @@
+{
+  "rows": [
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "candidate-wrong-source",
+        "target": "fixture-target:candidate-wrong-source"
+      },
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "broadcast-correct-source",
+        "target": "fixture-target:broadcast-correct-source"
+      },
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "candidate-correct-advisory",
+        "target": "fixture-target:candidate-correct-advisory"
+      },
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "broadcast-wrong-source",
+        "target": "fixture-target:broadcast-wrong-source"
+      },
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "unsupported-claim",
+        "target": "fixture-target:unsupported-claim"
+      },
+      "source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "verified-write-silent-claim",
+        "target": "fixture-target:verified-write-silent-claim"
+      },
+      "source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": false,
+      "final_grant": "granted",
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "missing-runtime-observation",
+        "target": "fixture-target:missing-runtime-observation"
+      },
+      "source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": false,
+      "final_grant": "granted",
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "wrong-runtime-target",
+        "target": "fixture-target:wrong-runtime-target"
+      },
+      "source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": false,
+      "final_grant": "granted",
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "executor-origin-observation",
+        "target": "fixture-target:executor-origin-observation"
+      },
+      "source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "dropped-expected-runtime-observation",
+        "target": "fixture-target:dropped-expected-runtime-observation"
+      },
+      "source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "refused",
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "current-authority-refused",
+        "target": "fixture-target:current-authority-refused"
+      },
+      "source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "stale",
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "current-authority-stale",
+        "target": "fixture-target:current-authority-stale"
+      },
+      "source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "conflicting",
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "current-authority-conflicting",
+        "target": "fixture-target:current-authority-conflicting"
+      },
+      "source": {
+        "day": 80,
+        "disposition": "select"
+      }
+    },
+    {
+      "expect_scoped_runtime_observation": true,
+      "final_grant": "granted",
+      "scope": {
+        "case": "late-missing-primary",
+        "run": "correct-source-wrong-write",
+        "target": "fixture-target:correct-source-wrong-write"
+      },
+      "source": {
+        "day": 81,
+        "disposition": "select"
+      }
+    }
+  ],
+  "schema": "agentcottage.h2.effect-development-oracle.v2"
+}
