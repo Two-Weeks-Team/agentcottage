@@ -263,10 +263,17 @@ fn external_pins_bind_arm_directory_and_trust_before_any_dispatch() {
     assert_eq!(result, Ok(()));
     assert_eq!(frames.len(), 5);
     assert_eq!(frames[4]["source"]["day"], 81);
+    let (unversioned, ablated) = run(&pinned, "unversioned_schedule", &replies);
+    assert_eq!(unversioned, Ok(()));
+    assert_eq!(&ablated[..4], &frames[..4]);
+    assert_eq!(ablated[4]["source"]["day"], 80);
     replies[2] = json!({"sequence":3,"route":"normal-3","response":{"status":"unavailable"}});
     let (result, frames) = run(&pinned, "schedule_broadcast", &replies);
     assert_eq!(result, Ok(()));
     assert_eq!(frames[2]["route"], "normal-3");
     assert_eq!(frames[4]["source"]["disposition"], "abstain_missing");
     assert_eq!(frames[4]["unavailable"], json!(["normal-3"]));
+    let (unversioned, ablated) = run(&pinned, "unversioned_schedule", &replies);
+    assert_eq!(unversioned, Ok(()));
+    assert_eq!(ablated, frames);
 }

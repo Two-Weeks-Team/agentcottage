@@ -99,6 +99,7 @@ pub(crate) fn evaluate_with<E>(
 pub(crate) enum Policy {
     Candidate,
     ScheduleBroadcast,
+    UnversionedSchedule,
 }
 
 pub(crate) enum Response {
@@ -170,6 +171,8 @@ pub(crate) fn inquire<E>(
         complete && (!result.unavailable.is_empty() || result.attempts.len() < eligible.len());
     result.source = if !complete && !result.unavailable.is_empty() {
         model::Source::AbstainMissing
+    } else if policy == Policy::UnversionedSchedule {
+        run::unversioned(receipts.last())
     } else {
         run::versioned(&receipts.iter().collect::<Vec<_>>(), case.tick)
     };

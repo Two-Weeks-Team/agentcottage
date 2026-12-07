@@ -17,6 +17,8 @@ const MAX_LINE_BYTES: usize = 1_048_576;
 enum Arm {
     Candidate,
     ScheduleBroadcast,
+    #[serde(skip_deserializing)]
+    UnversionedSchedule,
 }
 
 #[derive(Deserialize)]
@@ -147,6 +149,7 @@ pub(crate) fn serve_pinned(
     let arm = match arm {
         "candidate" => Arm::Candidate,
         "schedule_broadcast" => Arm::ScheduleBroadcast,
+        "unversioned_schedule" => Arm::UnversionedSchedule,
         _ => return Err("invalid launcher arm".into()),
     };
     let start: PinnedStart = read_frame(input, "pinned start")?;
@@ -195,6 +198,7 @@ fn serve_session(
     let policy = match arm {
         Arm::Candidate => Policy::Candidate,
         Arm::ScheduleBroadcast => Policy::ScheduleBroadcast,
+        Arm::UnversionedSchedule => Policy::UnversionedSchedule,
     };
 
     let inquiry = resilient::inquire(

@@ -44,14 +44,18 @@ pub(crate) fn run_arm(case: &Case, arm: Arm) -> Trace {
         }
     }
     trace.source = if arm == Arm::UnversionedSource {
-        receipts.last().map_or(Source::AbstainMissing, |receipt| {
-            Source::Select(receipt.day)
-        })
+        unversioned(receipts.last().copied())
     } else {
         versioned(&receipts, case.tick)
     };
     record_effect(case, arm, &mut trace);
     trace
+}
+
+pub(crate) fn unversioned(last: Option<&Receipt>) -> Source {
+    last.map_or(Source::AbstainMissing, |receipt| {
+        Source::Select(receipt.day)
+    })
 }
 
 pub(crate) fn record_effect(case: &Case, arm: Arm, trace: &mut Trace) {

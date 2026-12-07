@@ -3,8 +3,9 @@
 Development follow-up to the H2 source component in
 [v2.1](../../PREREGISTRATION-V2.1.md). The old executable, sealed
 outcomes and scoped effect evidence at `37b5d08` retain their versions.
-The independent [projection plan](https://github.com/Two-Weeks-Team/agentcottage/pull/5)
-uses the exact old executable and stays a separate comparison.
+The independent projection plan at
+`ecf36dd:docs/research/development/r21-projection/PLAN.md` uses the exact
+old executable and stays a separate comparison.
 
 ## Common transport
 
