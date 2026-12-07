@@ -1,0 +1,12 @@
+Python 3.12.4
+$ python3 -B docs/research/development/h1-field-cost-bounds/test_audit.py -v
+test_finite_sweep_matches_every_completed_world_range (__main__.FieldCostBounds.test_finite_sweep_matches_every_completed_world_range) ... ok
+test_frozen_literal_cases (__main__.FieldCostBounds.test_frozen_literal_cases) ... ok
+test_missing_capture_does_not_certify_threshold (__main__.FieldCostBounds.test_missing_capture_does_not_certify_threshold) ... ok
+test_rejects_invalid_assignment_weight_or_range (__main__.FieldCostBounds.test_rejects_invalid_assignment_weight_or_range) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.095s
+
+OK
+exit 0

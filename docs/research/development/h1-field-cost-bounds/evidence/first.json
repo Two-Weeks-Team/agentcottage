@@ -1,0 +1,105 @@
+{
+  "finite_cells": 1296,
+  "finite_dispositions": {
+    "inconclusive": 498,
+    "meets": 169,
+    "misses": 305,
+    "positive_broadcast_unverified": 288,
+    "zero_broadcast": 36
+  },
+  "literal": [
+    {
+      "assigned": 1,
+      "case": "favorable",
+      "lower": "22",
+      "traffic": "meets",
+      "upper": "22"
+    },
+    {
+      "assigned": 1,
+      "case": "boundary",
+      "lower": "0",
+      "traffic": "meets",
+      "upper": "0"
+    },
+    {
+      "assigned": 1,
+      "case": "adverse",
+      "lower": "-8",
+      "traffic": "misses",
+      "upper": "-8"
+    },
+    {
+      "assigned": 1,
+      "case": "no_proof",
+      "lower": "-78",
+      "traffic": "misses",
+      "upper": "-78"
+    },
+    {
+      "assigned": 1,
+      "case": "uncertain_preparation",
+      "lower": "-18",
+      "traffic": "inconclusive",
+      "upper": "2"
+    },
+    {
+      "assigned": 1,
+      "case": "bounded_preparation",
+      "lower": "2",
+      "traffic": "meets",
+      "upper": "22"
+    },
+    {
+      "assigned": 1,
+      "case": "missing_candidate_upper",
+      "lower": null,
+      "traffic": "inconclusive",
+      "upper": "22"
+    },
+    {
+      "assigned": 1,
+      "case": "missing_broadcast_lower",
+      "lower": "0",
+      "traffic": "positive_broadcast_unverified",
+      "upper": "182"
+    },
+    {
+      "assigned": 1,
+      "case": "zero_denominator",
+      "lower": "0",
+      "traffic": "zero_broadcast",
+      "upper": "0"
+    },
+    {
+      "assigned": 2,
+      "case": "unequal_weights",
+      "lower": "25",
+      "traffic": "meets",
+      "upper": "25"
+    },
+    {
+      "assigned": 1,
+      "case": "missing_broadcast_upper",
+      "lower": "2",
+      "traffic": "meets",
+      "upper": null
+    },
+    {
+      "assigned": 1,
+      "case": "adverse_known_charges",
+      "lower": null,
+      "traffic": "misses",
+      "upper": "-8"
+    },
+    {
+      "assigned": 2,
+      "case": "absent_assignment_costs_retained",
+      "lower": null,
+      "traffic": "inconclusive",
+      "upper": null
+    }
+  ],
+  "observed_field_assignments": 0,
+  "scope": "conditional arithmetic on synthetic costs"
+}

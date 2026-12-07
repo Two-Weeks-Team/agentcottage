@@ -1,0 +1,8 @@
+$ python3 -B docs/research/development/h1-field-cost-bounds/test_audit.py -v
+test_missing_capture_does_not_certify_threshold (__main__.FieldCostBounds.test_missing_capture_does_not_certify_threshold) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+exit 0
