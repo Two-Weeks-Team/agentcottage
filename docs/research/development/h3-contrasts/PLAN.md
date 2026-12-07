@@ -40,3 +40,17 @@ and later statistics reviewer still need to verify scope and choose the
 estimator, simulation model and analysis method, validate coverage and joint
 power from real feasibility distributions, and freeze before confirmation.
 Use no new accounts, billed services, or external data.
+
+## Rare-cost stress witness
+
+Probe the provisional statistic at 12 and 60 blocks with 10,000 replicates
+at each size. A paired cost contrast is -10 plus independent symmetric
+one-unit jitter, with a 1/128 chance of adding 1,280 units. Its true mean is
+zero. This models costly reconciliation that is rare but within the
+declared hypothetical envelope. Any replicate without a spike wrongly
+supports the cost margin. The analytical probability of no spike is
+(127/128)^n, a lower bound on the false-positive probability. Require the
+deterministic probe to retain a distinct false positive count and confirm
+that increasing the number of blocks to 60 does not rescue this deliberately
+adverse fixture. This is a model counterexample to assuming normal-theory
+coverage. It does not characterize the real cohort or select a method.

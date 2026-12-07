@@ -68,6 +68,10 @@ fn retains_missing_episodes_and_keeps_adverse_cost_and_time_bounds() {
     let blocks = paired_contrast_inputs(&report).unwrap();
     assert_eq!(blocks.len(), 6);
     assert_eq!(blocks[0].assigned_per_arm, 2);
+    assert_eq!(blocks[0].arms[0].status, Some(EpisodeStatus::Completed));
+    assert_eq!(blocks[0].arms[1].status, None);
+    assert_eq!(blocks[0].arms[1].cost_minor, [0, 2_000]);
+    assert_eq!(blocks[0].arms[1].verified_acceptable, 0);
     let history = &blocks[0].components[0];
     assert_eq!(history.control, Arm::HistoryMatched);
     assert_eq!(history.control_time_low_ms, 0);
@@ -124,4 +128,45 @@ fn invalid_inference_ranges_cannot_produce_a_bound() {
     );
     assert_eq!(enclose_provisional_upper(&[[0.0, 1.0]; 3], f64::NAN), None);
     assert_eq!(enclose_provisional_upper(&[[0.0, 1.0]; 3], -1.0), None);
+}
+
+#[test]
+fn rare_recovery_cost_breaks_provisional_boundary_coverage() {
+    fn sample(seed: &mut u64) -> (f64, bool) {
+        *seed = seed.wrapping_add(0x9E3779B97F4A7C15);
+        let mut bits = *seed;
+        bits = (bits ^ (bits >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        bits = (bits ^ (bits >> 27)).wrapping_mul(0x94D049BB133111EB);
+        bits ^= bits >> 31;
+        let spike = bits & 127 == 0;
+        let jitter = if bits & 128 == 0 { -1.0 } else { 1.0 };
+        (-10.0 + 1280.0 * f64::from(spike) + jitter, spike)
+    }
+
+    for (n, critical) in [(12, 1.796), (60, 1.671)] {
+        let mut seed = 0xB292_6D72_D86C_24AF;
+        let mut false_positives = 0;
+        let mut no_spikes = 0;
+        let mut costs = vec![[0.0; 2]; n];
+        for _ in 0..10_000 {
+            let mut spike_seen = false;
+            for limit in &mut costs {
+                let (contrast, spike) = sample(&mut seed);
+                *limit = [contrast, contrast];
+                spike_seen |= spike;
+            }
+            let passes = enclose_provisional_upper(&costs, critical).unwrap() <= 0.0;
+            assert!(
+                spike_seen || passes,
+                "no-spike samples are wrongly favorable"
+            );
+            false_positives += u32::from(passes);
+            no_spikes += u32::from(!spike_seen);
+        }
+        let analytical_floor = (127.0_f64 / 128.0).powf(n as f64);
+        assert_eq!(false_positives, no_spikes);
+        assert!((f64::from(no_spikes) / 10_000.0 - analytical_floor).abs() < 0.015);
+        assert!(analytical_floor > 0.60);
+        println!("H3_RARE_COST\t{n}\t10000\t{false_positives}\t{analytical_floor:.8}");
+    }
 }

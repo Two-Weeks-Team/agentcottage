@@ -1,6 +1,6 @@
 use agentcottage_h3_feasibility::{
     MINIMUM_FEASIBILITY_BLOCKS, Observations, Plan, allocation, decode_seed, describe, hex_digest,
-    validate_plan,
+    paired_contrast_inputs, validate_plan,
 };
 use serde_json::json;
 use std::{
@@ -45,18 +45,38 @@ fn execute(args: &[String]) -> Result<(), Box<dyn Error>> {
                 "minimum_matched_blocks": MINIMUM_FEASIBILITY_BLOCKS
             }));
         }
-        [operation, plan_path, plan_sha, observation_path, observation_sha] if operation == "describe" => {
+        [operation, plan_path, plan_sha, observation_path, observation_sha]
+            if operation == "describe" || operation == "prepare-contrasts" =>
+        {
             let plan: Plan = serde_json::from_slice(&pinned_file(plan_path, plan_sha)?)?;
             let observations: Observations = serde_json::from_slice(&pinned_file(observation_path, observation_sha)?)?;
             let report = describe(&plan, plan_sha, &observations)?;
+            let value = if operation == "describe" {
+                json!({"observation_sha256": observation_sha, "descriptive_report": report})
+            } else {
+                json!({
+                    "schema": "agentcottage.h3.feasibility-contrast-inputs.v1",
+                    "scope": "private_h3_feasibility_contrast_inputs_only",
+                    "cohort_id": report.cohort_id,
+                    "assignment_sha256": plan_sha,
+                    "observation_sha256": observation_sha,
+                    "observed_episodes": report.observed_episodes,
+                    "stopped_episodes": report.stopped_episodes,
+                    "incident_count": report.incident_count,
+                    "unresolved_critical_incidents": report.unresolved_critical_incidents,
+                    "critical_stop_discrepancies": report.critical_stop_discrepancies,
+                    "envelope_discrepancies": report.envelope_discrepancies,
+                    "isolation_record_supplied": report.isolation_record_supplied,
+                    "evaluator_agreement_record_supplied": report.evaluator_agreement_record_supplied,
+                    "numerator_denominators": {"time": 5, "cost": 1, "quality": 20},
+                    "paired_blocks": paired_contrast_inputs(&report)?,
+                })
+            };
             let mut output = io::stdout().lock();
-            serde_json::to_writer_pretty(
-                &mut output,
-                &json!({"observation_sha256": observation_sha, "descriptive_report": report}),
-            )?;
+            serde_json::to_writer_pretty(&mut output, &value)?;
             writeln!(output)?;
         }
-        _ => return Err("usage: agentcottage-h3-feasibility allocate SEED_FILE RAW_SEED_SHA256 BLOCK OP1 OP2 OP3 | verify-plan PLAN PLAN_SHA256 | describe PLAN PLAN_SHA256 OBSERVATIONS OBSERVATION_SHA256".into()),
+        _ => return Err("usage: agentcottage-h3-feasibility allocate SEED_FILE RAW_SEED_SHA256 BLOCK OP1 OP2 OP3 | verify-plan PLAN PLAN_SHA256 | (describe | prepare-contrasts) PLAN PLAN_SHA256 OBSERVATIONS OBSERVATION_SHA256".into()),
     }
     Ok(())
 }
