@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentCottage claim-to-evidence image manifest draft 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format_version", "sources", "commands", "entries"],
+  "properties": {
+    "format_version": {"const": "0.1-draft"},
+    "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source"}},
+    "commands": {"type": "array", "items": {"$ref": "#/$defs/command"}},
+    "entries": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/entry"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "head": {"type": "string", "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "locator_type", "locator", "sha256", "provenance"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "kind": {"enum": ["source_data", "first_traces", "first_score", "run_manifest", "seal_manifest", "build_manifest", "command_log", "receipt", "attestation", "renderer", "original_image", "shared_image", "design"]},
+        "locator_type": {"enum": ["repository", "protected_reference"]},
+        "locator": {"$ref": "#/$defs/text"},
+        "head": {"$ref": "#/$defs/head"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "provenance": {"$ref": "#/$defs/text"}
+      },
+      "if": {"properties": {"locator_type": {"const": "repository"}}},
+      "then": {"required": ["head"]},
+      "else": {"not": {"required": ["head"]}}
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "purpose"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "status": {"enum": ["planned", "historical_record", "executed"]},
+        "purpose": {"enum": ["build", "run", "score", "replay", "analyze", "render", "capture", "verify"]},
+        "argv": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "shell": {"$ref": "#/$defs/text"},
+        "cwd": {"$ref": "#/$defs/text"},
+        "environment_refs": {"$ref": "#/$defs/ids"},
+        "started_utc": {"$ref": "#/$defs/timestamp"},
+        "finished_utc": {"$ref": "#/$defs/timestamp"},
+        "exit_code": {"type": "integer"},
+        "output_refs": {"$ref": "#/$defs/ids"},
+        "record_refs": {"$ref": "#/$defs/ids"},
+        "limits": {"$ref": "#/$defs/text"}
+      },
+      "oneOf": [{"required": ["argv"]}, {"required": ["shell"]}],
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "executed"}}}, "then": {"required": ["cwd", "environment_refs", "started_utc", "finished_utc", "exit_code", "output_refs", "record_refs"]}},
+        {"if": {"properties": {"status": {"const": "historical_record"}}}, "then": {"required": ["record_refs", "limits"]}},
+        {"if": {"properties": {"status": {"const": "planned"}}}, "then": {"not": {"anyOf": [{"required": ["started_utc"]}, {"required": ["finished_utc"]}, {"required": ["exit_code"]}, {"required": ["output_refs"]}]}}}
+      ]
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entry_id", "claim_id", "statement", "scope", "scope_label", "status", "run_id", "exact_head", "source_refs", "limits"],
+      "properties": {
+        "entry_id": {"$ref": "#/$defs/text"},
+        "claim_id": {"$ref": "#/$defs/text"},
+        "statement": {"$ref": "#/$defs/text"},
+        "scope": {"enum": ["sealed_fixture_observation", "development_fixture_observation", "conditional_arithmetic", "design_diagram", "native_device_capture", "observed_field_result"]},
+        "scope_label": {"$ref": "#/$defs/text"},
+        "status": {"enum": ["awaiting_asset", "asset_recorded", "verified", "failed_verification"]},
+        "run_id": {"$ref": "#/$defs/text"},
+        "exact_head": {"$ref": "#/$defs/head"},
+        "source_refs": {"$ref": "#/$defs/ids"},
+        "manifest_refs": {"$ref": "#/$defs/ids"},
+        "command_ids": {"$ref": "#/$defs/ids"},
+        "data_selector": {"$ref": "#/$defs/text"},
+        "data_rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["string", "number", "boolean", "null"]}}
+        },
+        "derivation": {"$ref": "#/$defs/text"},
+        "native_context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["device_ref", "actor_role", "receipt_refs", "observation_refs"],
+          "properties": {
+            "device_ref": {"$ref": "#/$defs/text"},
+            "actor_role": {"$ref": "#/$defs/text"},
+            "receipt_refs": {"$ref": "#/$defs/ids"},
+            "observation_refs": {"$ref": "#/$defs/ids"}
+          }
+        },
+        "limits": {"$ref": "#/$defs/text"},
+        "asset": {"$ref": "#/$defs/asset"},
+        "verification": {"$ref": "#/$defs/verification"}
+      },
+      "allOf": [
+        {"if": {"properties": {"scope": {"enum": ["sealed_fixture_observation", "development_fixture_observation", "native_device_capture", "observed_field_result"]}}}, "then": {"required": ["manifest_refs", "command_ids", "data_selector"]}},
+        {"if": {"properties": {"scope": {"const": "conditional_arithmetic"}}}, "then": {"required": ["data_rows", "derivation"]}},
+        {"if": {"properties": {"scope": {"const": "native_device_capture"}}}, "then": {"required": ["native_context"]}},
+        {"if": {"properties": {"status": {"const": "awaiting_asset"}}}, "then": {"not": {"anyOf": [{"required": ["asset"]}, {"required": ["verification"]}]}}, "else": {"required": ["asset"]}},
+        {"if": {"properties": {"status": {"const": "verified"}}}, "then": {"required": ["verification"], "properties": {"verification": {"properties": {"outcome": {"const": "passed"}}}}}},
+        {"if": {"properties": {"status": {"const": "failed_verification"}}}, "then": {"required": ["verification"], "properties": {"verification": {"properties": {"outcome": {"const": "failed"}}}}}}
+      ]
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "original_ref", "tool_ref", "command_id", "created_utc", "sanitization"],
+      "properties": {
+        "kind": {"enum": ["rendered", "captured"]},
+        "original_ref": {"$ref": "#/$defs/text"},
+        "shared_ref": {"$ref": "#/$defs/text"},
+        "tool_ref": {"$ref": "#/$defs/text"},
+        "command_id": {"$ref": "#/$defs/text"},
+        "created_utc": {"$ref": "#/$defs/timestamp"},
+        "sanitization": {"$ref": "#/$defs/text"}
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer_ref", "independence_scope", "checked_utc", "outcome", "checks", "attestation_refs"],
+      "properties": {
+        "reviewer_ref": {"$ref": "#/$defs/text"},
+        "independence_scope": {"enum": ["project_internal", "external"]},
+        "checked_utc": {"$ref": "#/$defs/timestamp"},
+        "outcome": {"enum": ["passed", "failed"]},
+        "checks": {"$ref": "#/$defs/text"},
+        "attestation_refs": {"$ref": "#/$defs/ids"}
+      }
+    }
+  }
+}

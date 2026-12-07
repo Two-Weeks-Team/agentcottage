@@ -1,0 +1,107 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "r21-result",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/2026-12-07-R21-FIRST-RESULT.md",
+      "head": "cc68212672b6daa7d9d12aa8f1f775d2b7b62b54",
+      "sha256": "b96eb49a63f3bc3fcb56e680cede0689d67563b75d79d1b8eea43f448cf2090c",
+      "provenance": "Approved aggregate in the checked-out starting head. It reports the first-score and seal-manifest commitments."
+    },
+    {
+      "id": "r21-protocol",
+      "kind": "design",
+      "locator_type": "repository",
+      "locator": "docs/research/PREREGISTRATION-V2.1.md",
+      "head": "e94db70814c4d4a7528fbdc2307a815478bdb72f",
+      "sha256": "e44cd84eaa852f87fe4af7fe2fda90f72fdfd844249d75648c852397d3584e05",
+      "provenance": "Frozen R2.1 method and route-count multisets."
+    },
+    {
+      "id": "r21-seal",
+      "kind": "seal_manifest",
+      "locator_type": "protected_reference",
+      "locator": "R2.1 custodian record / seal manifest",
+      "sha256": "ad7c8855bfa2ec50c6a89d0341003fe7e4042d510957be081d7d0e003b1329ab",
+      "provenance": "Commitment transcribed from r21-result. Custodian access required."
+    },
+    {
+      "id": "r21-first-traces",
+      "kind": "first_traces",
+      "locator_type": "protected_reference",
+      "locator": "R2.1 custodian record / authoritative first traces",
+      "sha256": "a406d3af426fce57aff0459481a77367d507755d461329d80ef052542ce86beb",
+      "provenance": "Commitment transcribed from r21-result. Custodian access required."
+    },
+    {
+      "id": "r21-first-score",
+      "kind": "first_score",
+      "locator_type": "protected_reference",
+      "locator": "R2.1 custodian record / authoritative first score",
+      "sha256": "02544c5ef01ff7d8e282625468df4b8e5023caceb8f500efb058d56fed1e482c",
+      "provenance": "Commitment transcribed from r21-result. Custodian access required."
+    }
+  ],
+  "commands": [
+    {
+      "id": "r21-run",
+      "status": "historical_record",
+      "purpose": "run",
+      "shell": "agentcottage-research run sealed-cases.json > first-traces.json",
+      "started_utc": "2026-12-07T09:47:52Z",
+      "exit_code": 0,
+      "output_refs": ["r21-first-traces"],
+      "record_refs": ["r21-result"],
+      "limits": "Invocation and recorded time are from the sanitized result. The original absolute paths and command log remain in custody."
+    },
+    {
+      "id": "r21-score",
+      "status": "historical_record",
+      "purpose": "score",
+      "shell": "agentcottage-research score sealed-cases.json sealed-oracle.json first-traces.json > first-score.json",
+      "started_utc": "2026-12-07T09:47:53Z",
+      "exit_code": 1,
+      "output_refs": ["r21-first-score"],
+      "record_refs": ["r21-result"],
+      "limits": "Exit 1 was a valid unmet hypothesis gate. The original absolute paths and command log remain in custody."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "r21-h1-observed-figure-draft",
+      "claim_id": "R21-H1-BUDGET",
+      "statement": "R2.1 selective used 19 dispatch units versus 26 for schedule broadcast in the 12-case budget subset, with 12 exact selective source decisions and zero losses.",
+      "scope": "sealed_fixture_observation",
+      "scope_label": "Observed deterministic R2.1 fixture, 12 paired budget cases",
+      "status": "awaiting_asset",
+      "run_id": "R2.1 first sealed result",
+      "exact_head": "4a54d16c42006f2ffdcbcfb36e419efa0b325f38",
+      "source_refs": ["r21-result", "r21-first-score", "r21-first-traces"],
+      "manifest_refs": ["r21-seal"],
+      "command_ids": ["r21-run", "r21-score"],
+      "data_selector": "R2.1 result / H1 verdict and budget component table",
+      "data_rows": [{"case_pairs": 12, "candidate_units": 19, "peer_dispatches": 15, "registry_lookups": 4, "broadcast_units": 26, "candidate_source_exact": 12, "paired_source_losses": 0}],
+      "limits": "Typed transcription of approved aggregates. Custody was not opened to populate this example. Dispatch units on the constructed route mix have no field weight."
+    },
+    {
+      "entry_id": "r21-h1-conditional-figure-draft",
+      "claim_id": "R21-H1-CONDITIONAL-BUDGET",
+      "statement": "On the fixed R2.1 route mix, four valid replies imply 16 units. A missing reply adds the number of eligible schedule routes on that closure case.",
+      "scope": "conditional_arithmetic",
+      "scope_label": "Conditional accounting on the prescribed R2.1 route mix",
+      "status": "awaiting_asset",
+      "run_id": "R2.1 fixed route mix derivation",
+      "exact_head": "4a54d16c42006f2ffdcbcfb36e419efa0b325f38",
+      "source_refs": ["r21-protocol", "r21-result"],
+      "data_rows": [
+        {"scenario": "all four replies valid", "selective_units": 16, "broadcast_units": 26, "reduction_percent_rounded": 38.5, "observed_in_first_run": false},
+        {"scenario": "one missing reply on a three-route case", "selective_units": 19, "broadcast_units": 26, "reduction_percent_rounded": 26.9, "observed_in_first_run": true},
+        {"scenario": "one missing reply on a four-route case", "selective_units": 20, "broadcast_units": 26, "reduction_percent_rounded": 23.1, "observed_in_first_run": false}
+      ],
+      "derivation": "Ordinary and stale cases cost 12 units and four registry lookups cost 4. For one missing reply add its 3 or 4 eligible schedule calls. Reduction is 100 times (26 minus selective units) divided by 26, rounded to one decimal place.",
+      "limits": "Only the three-route missing-reply state was observed. The two other rows should be marked conditional in any figure."
+    }
+  ]
+}
