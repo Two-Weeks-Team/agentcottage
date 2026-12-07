@@ -41,7 +41,11 @@ authority or snapshot endpoint in this fixture. Their exact inputs and
 outputs remain available for auditing the boundary.
 
 The prior [separate preparation study](../stage1-batch-delivery/README.md)
-retains its archived results. This experiment changes the delivery and
+retains its archived results. Its no-loss profile had 16 inquiry contacts
+and one separately addressed preparation contact, for 17 total. With two
+first-attachment losses, 18 inquiry contacts and one preparation contact
+gave 19 total. The historical column above includes that preparation
+in each row. This experiment changes the delivery and
 cost model while holding the public cases and route ordering fixed. The
 broker's Rust witness helper reads a full archived witness directory and
 snapshot capture, while the inquiry process receives the corresponding
