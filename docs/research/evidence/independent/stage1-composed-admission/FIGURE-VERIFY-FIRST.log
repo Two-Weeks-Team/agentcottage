@@ -1,0 +1,17 @@
+$ python3 -B docs/research/evidence/independent/stage1-composed-admission/verify_figure.py
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-composed-admission/verify_figure.py", line 96, in <module>
+    main()
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-composed-admission/verify_figure.py", line 90, in main
+    width, height = check_values(sources)
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-composed-admission/verify_figure.py", line 57, in check_values
+    assert (width, height) == (2040, 952)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit=1
+$ sips -g pixelWidth -g pixelHeight output/figures/AgentCottage-Stage1-Composed-Admission.png
+/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/output/figures/AgentCottage-Stage1-Composed-Admission.png
+  pixelWidth: 2040
+  pixelHeight: 951
+exit=0

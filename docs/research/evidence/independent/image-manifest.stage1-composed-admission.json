@@ -1,0 +1,177 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "stage1-composed-archive",
+      "kind": "first_score",
+      "locator_type": "repository",
+      "locator": "docs/research/development/stage1-admission-qualification/evidence/native-first.tar.gz",
+      "head": "c8091c55486f8112c8b741126f1da136f9eb48fd",
+      "sha256": "4b41569e64accc8676ff017d752b379878317a773966477222df5061514adc48",
+      "provenance": "Independently replayed raw structured receipts for the composed development command."
+    },
+    {
+      "id": "stage1-composed-run-manifest",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/development/stage1-admission-qualification/SHA256SUMS",
+      "head": "c8091c55486f8112c8b741126f1da136f9eb48fd",
+      "sha256": "ad72ab5fa437089eb148455da651fd99aff42b49c19877cb6845aca0deb01a59",
+      "provenance": "Pins the composed command replay and the separate qualification artifacts."
+    },
+    {
+      "id": "stage1-composed-log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/development/stage1-admission-qualification/evidence/native.log",
+      "head": "c8091c55486f8112c8b741126f1da136f9eb48fd",
+      "sha256": "a5ba1731fce3a962bc3ef27241ba95bf4f9dbcc932b47abd6d5900e8acc6c918",
+      "provenance": "Exact composed Rust build and replay commands with exits."
+    },
+    {
+      "id": "stage1-build",
+      "kind": "build_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-release-reproduction/first.json",
+      "head": "074b1396e8dfc8c28a86935801604087cabcd9ac",
+      "sha256": "3ff7fd9c9760679e5f804fad1ffdd761833e3da8238ed3962c1b367655736d78",
+      "provenance": "Reproduced development executable and 427 disclosed file digests."
+    },
+    {
+      "id": "stage1-figure-renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/manuscript/render_stage1_composed_admission.py",
+      "head": "bf473c0a5c5dd135557b075234c9f72e3defe226",
+      "sha256": "6a762638334b6fa47390b953c5b8fdd3928059998cedf4b825d2c3416f805de7",
+      "provenance": "Checks the original archive pin and projects three composed receipts."
+    },
+    {
+      "id": "stage1-figure-log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-composed-admission/FIGURE.log",
+      "head": "bf473c0a5c5dd135557b075234c9f72e3defe226",
+      "sha256": "f9302b96d6eca895d04af0eec702ddbf83d9ed3f7e9e4bf329cf5cdea370df7e",
+      "provenance": "Two matching renders and a refusal for altered source bytes."
+    },
+    {
+      "id": "stage1-figure-values",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "output/figures/AgentCottage-Stage1-Composed-Admission.json",
+      "head": "bf473c0a5c5dd135557b075234c9f72e3defe226",
+      "sha256": "d207aeac8259816126bb8abce02b69d345ddccba2588bdee1a1cdfc26b8bed5b",
+      "provenance": "All plotted values indexed by exact archive member and its digest."
+    },
+    {
+      "id": "stage1-figure-image",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "output/figures/AgentCottage-Stage1-Composed-Admission.png",
+      "head": "bf473c0a5c5dd135557b075234c9f72e3defe226",
+      "sha256": "fec44b5be5a41431a8401e2c53009594f9ba5761affb4a03743f78fe06897b85",
+      "provenance": "Two panels for public development controls."
+    }
+  ],
+  "commands": [
+    {
+      "id": "stage1-replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 60 python3 -B docs/research/development/stage1-composed-admission/replay.py \"$binary\" \"$public_output\"",
+      "record_refs": [
+        "stage1-composed-log",
+        "stage1-build"
+      ],
+      "limits": "Disclosed development work using fixture keys and disposable targets."
+    },
+    {
+      "id": "stage1-render",
+      "status": "executed",
+      "purpose": "render",
+      "shell": "MPLCONFIGDIR=/tmp/agentcottage-stage1-figure.Rwa5wr/config timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/manuscript/render_stage1_composed_admission.py /tmp/agentcottage-stage1-figure.Rwa5wr/first.png\nMPLCONFIGDIR=/tmp/agentcottage-stage1-figure.Rwa5wr/config timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/manuscript/render_stage1_composed_admission.py /tmp/agentcottage-stage1-figure.Rwa5wr/replay.png",
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "environment_refs": [
+        "stage1-figure-log"
+      ],
+      "started_utc": "2026-12-07T19:54:40Z",
+      "finished_utc": "2026-12-07T19:54:41Z",
+      "exit_code": 0,
+      "output_refs": [
+        "stage1-figure-image",
+        "stage1-figure-values"
+      ],
+      "record_refs": [
+        "stage1-figure-log"
+      ],
+      "limits": "Two completed renders used the same pinned development archive and matched byte for byte."
+    }
+  ],
+  "entries": [
+    {
+      "scope": "development_fixture_observation",
+      "scope_label": "Disclosed development controls with modeled inquiry arms and disposable effect targets",
+      "status": "asset_recorded",
+      "run_id": "Composed Stage 1 qualification at one supplied crossed profile per fixture",
+      "exact_head": "c5b7638544402635987d62ac5066be60c6259103",
+      "source_refs": [
+        "stage1-composed-archive",
+        "stage1-figure-values"
+      ],
+      "manifest_refs": [
+        "stage1-composed-run-manifest",
+        "stage1-build"
+      ],
+      "command_ids": [
+        "stage1-replay",
+        "stage1-render"
+      ],
+      "limits": "One supplied synthetic profile per row. Independent operating roles, protected custody and actual device and field evidence remain separate gates.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "stage1-figure-image",
+        "tool_ref": "stage1-figure-renderer",
+        "command_id": "stage1-render",
+        "created_utc": "2026-12-07T19:54:41Z",
+        "sanitization": "Projected aggregate fixture contacts, comparisons and target outcomes from the disclosed receipts."
+      },
+      "entry_id": "stage1-composed-h1",
+      "claim_id": "H1-DEV-COMPOSED-CONDITION",
+      "statement": "Matching registry evidence retains 94 aggregate attempts and three fixture comparisons. Stale controls each retain 97 attempts and zero comparisons. The 99-profile primary grid remains inconclusive.",
+      "data_selector": "Panel A and sidecar /rows fields confirmed_attempts, paired_comparisons, cell_disposition and primary_disposition."
+    },
+    {
+      "scope": "development_fixture_observation",
+      "scope_label": "Disclosed development controls with modeled inquiry arms and disposable effect targets",
+      "status": "asset_recorded",
+      "run_id": "Composed Stage 1 qualification at one supplied crossed profile per fixture",
+      "exact_head": "c5b7638544402635987d62ac5066be60c6259103",
+      "source_refs": [
+        "stage1-composed-archive",
+        "stage1-figure-values"
+      ],
+      "manifest_refs": [
+        "stage1-composed-run-manifest",
+        "stage1-build"
+      ],
+      "command_ids": [
+        "stage1-replay",
+        "stage1-render"
+      ],
+      "limits": "One supplied synthetic profile per row. Independent operating roles, protected custody and actual device and field evidence remain separate gates.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "stage1-figure-image",
+        "tool_ref": "stage1-figure-renderer",
+        "command_id": "stage1-render",
+        "created_utc": "2026-12-07T19:54:41Z",
+        "sanitization": "Projected aggregate fixture contacts, comparisons and target outcomes from the disclosed receipts."
+      },
+      "entry_id": "stage1-composed-h2",
+      "claim_id": "H2-DEV-COMPOSED-EFFECTS",
+      "statement": "Across 48 assigned targets per fixture, matching evidence retains 30 writes and 18 absences. Each stale control retains 29 writes, 18 absences and one unresolved audit. A separately signed counterfactual preserves one unauthorized start.",
+      "data_selector": "Panel B and sidecar /rows fields assigned_audits, outcomes, execution_safety and unauthorized_starts."
+    }
+  ]
+}

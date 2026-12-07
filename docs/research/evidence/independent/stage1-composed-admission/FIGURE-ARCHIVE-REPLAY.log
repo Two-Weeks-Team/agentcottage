@@ -1,0 +1,10 @@
+figure_draft_head=bf473c0a5c5dd135557b075234c9f72e3defe226
+$ git archive <head> -- <renderer> <pinned-archive> <png> <sidecar> | tar -xf - -C <scratch-archive>
+exit=0
+$ MPLCONFIGDIR=/tmp/agentcottage-stage1-figure.Rwa5wr/archive-config timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/manuscript/render_stage1_composed_admission.py /tmp/agentcottage-stage1-figure.Rwa5wr/archive-render.png
+Matplotlib is building the font cache; this may take a moment.
+exit=0
+$ cmp exact archive PNG and sidecar to fresh output
+exit=0
+fec44b5be5a41431a8401e2c53009594f9ba5761affb4a03743f78fe06897b85  output/figures/AgentCottage-Stage1-Composed-Admission.png
+d207aeac8259816126bb8abce02b69d345ddccba2588bdee1a1cdfc26b8bed5b  output/figures/AgentCottage-Stage1-Composed-Admission.json
