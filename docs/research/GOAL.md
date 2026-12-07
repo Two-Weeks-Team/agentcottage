@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.8 · 2026-12-07
+Execution record v1.9 · 2026-12-07
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
@@ -42,6 +42,14 @@ held its decision. This supplies the mechanism for fixed startup inputs.
 Control and provenance of the launcher pins remain part of sealed
 enrollment.
 
+The [metered pinned-stream benchmark](development/h1-stream-ledger/README.md)
+ran 51 paired public cells and 204 cost profiles. Both arms resolved
+all twelve sources exactly in each cell. The margin passed 33 cells
+with zero preparation charges, 15 with one, three with two, and zero
+with three. Two first-proof misses used 18/26 contacts before any
+separate preparation charge. The capture distinguishes actual local
+dispatches from assigned synthetic upstream costs.
+
 Keep source decisions, effect attribution and grants separate for H2. Carry
 forward the independently observed native effect and successor gates, and H3's
 original time, quality, fully loaded cost and safety criteria. The live
@@ -75,6 +83,7 @@ exposes insufficient nominal-t coverage before any empirical calibration.
 | H2 contract and comparative fixture | Same sealed cases, separately scored decisions, effect attribution and grants, concrete negative witnesses and independent review. | R2 comparative fixture support. Versioned source 28/32 vs 20/32; independent attribution 32/32 vs 28/32; grants 32/32 per arm. Each versioned arm had four absolute source errors. [First result](R2-FIRST-RESULT.md#results) |
 | R2.1 prospective correction | New protocol and executable anchors, prospective budget and robustness criteria, corrected H2 confirmation gate and a fresh sealed set. | Valid first score and byte-identical replay. H1 combined gate failed (19/26 units, 26.9% reduction). False-closure fallback passed 4/4. H2 fixture support (28/32 vs 18/32 source exact, 0 vs 4 confirmation errors). [First R2.1 result](2026-12-07-R21-FIRST-RESULT.md) |
 | H1 pinned session development | Fixed launch arm, prebound roster and trust, close on mismatch, preserve eligible unavailable contact. | Six synthetic process probes replayed. Independent pin ownership, paired ledger capture and untouched holdout remain open. [Pinned session record](development/h1-pinned-session/README.md) |
+| H1 metered development budget | Paired process dispatches, exact sources, attributed costs and preserved budget failures. | 51 paired cells and 204 cost profiles replayed with two arms. The no-proof arm used all 26 contacts before upstream cost. Authentic transport capture and a fresh sealed full comparison remain open. [Metered benchmark](development/h1-stream-ledger/README.md) |
 | H2 pinned inquiry and effect development | Map actual fixture dispatches and captured grant and source to independently read target effects. | Five query sessions and thirteen fixture trials reconciled. Both wrong-day effects retained, thirteen grant decisions matched, and confirmation disagreements were one for the observer and five for the executor. [Pinned fixture replay](development/h2-effects/README.md) |
 | Native M2 | Distinct Orca identities, typed intent/start/effect, target read-back, recovery and successor receipts, bounded one-effect run. | Paired machines and clean target observed. Local fixtures cover signed preparation, start, read-back, replay, successor receipts, an attributed post-revocation denial and the signed role-specific journal pair. Actor enrollment and the empirical run over the paired route remain open. [Native preflight](M2-PREFLIGHT.md) · [Signed wire workflow](M2-WIRE-RECEIPTS.md) · [Post-revocation evidence](M2-REVOCATION-EVIDENCE.md) · [Journal enrollment](M2-ENROLLED-JOURNALS.md) |
 | H3 feasibility | Independently scored real episodes, complete assignments, variance and coverage/power analysis, approved time and access. | Frozen-input validation and descriptive intake implemented and locally tested. Pending 18 already authorized and consented qualified operators, eligible real workloads, separate measurement and budget/time bounds. [H3 intake](H3-FEASIBILITY-INPUT.md) · [Latest preflight](2026-12-07-LIVE-PREREQUISITES.md) |
