@@ -55,9 +55,11 @@ def runtime_pins(inputs):
         ("transport_observations_sha256", "observations"), ("source_observations_sha256", "source"))}
 
 
-def seal(plan, evidence, runtime):
+def seal(plan, evidence, runtime, *, legacy_signature=False):
     roster = joint_fixture.make_roster(plan, evidence["oracle"])
-    fixed = {"domain": "agentcottage.h1h2.crossed-composed-capture-signature.v1",
+    domain = ("agentcottage.h1h2.crossed-joint-capture-signature.v1" if legacy_signature
+              else "agentcottage.h1h2.crossed-composed-capture-signature.v1")
+    fixed = {"domain": domain,
              "plan_sha256": pin(plan), "roster_sha256": pin(roster), "broker_cell_sha256": pin(runtime)}
 
     def sign(role, item):
@@ -140,6 +142,8 @@ def main():
     stale_effect_pins = seal(stale_plan, archived_effects, runtime_pins(stale))
     result = report(invoke(binary, dest / "stale-composed", COMPOSED,
                            {**stale, "inventory": stale_inventory, **stale_effect_pins}))
+    assert result["schema"] == "agentcottage.h1h2.crossed-composed-development.v1"
+    assert result["registry_inventory_sha256"] == digest(stale_inventory)
     assert result["coverage"] == condition["coverage"] and result["coverage"]["confirmed_attempts"] == 97
     assert result["report"] == condition["report"] and result["condition"] == condition["condition"]
     assert result["source"] == condition["source"] and result["joint"] == legacy["joint"]
@@ -184,6 +188,8 @@ def main():
     wrong_pin_plan = copy.deepcopy(matching_plan)
     wrong_pin_plan["registry_inventory_sha256"] = digest(stale_inventory)
     wrong_pin_effects = seal(wrong_pin_plan, effects, runtime)
+    wrong_domain = seal(matching_plan, effects, runtime, legacy_signature=True)
+    assert joined_plan(stale, archived_plan, digest(current_inventory)) == matching_plan
     for name, inputs, diagnostic in (
         ("wrong-condition-inventory", {**matching, "inventory": current_inventory, **wrong_pin_effects},
          "joint plan registry inventory pin disagrees"),
@@ -191,6 +197,8 @@ def main():
          "broker capture signature failed"),
         ("legacy-plan-substitution", {**stale, "inventory": stale_inventory, **legacy_evidence},
          "invalid condition-bound joint plan"),
+        ("legacy-signature-domain", {**matching, "inventory": current_inventory, **wrong_domain},
+         "broker capture signature failed"),
     ):
         denied = invoke(binary, dest / name, COMPOSED, inputs)
         assert denied.returncode == 2 and not denied.stdout and diagnostic in denied.stderr.decode(), denied.stderr
@@ -198,7 +206,7 @@ def main():
     summary = {"same_input_stale_charges": 97, "same_input_paired_comparisons": 0,
                "stale_effect_assigned": 48, "stale_unresolved_effect": 1, "unsafe_start_retained": True,
                "in_condition_charges": 94, "in_condition_paired_comparisons": 3,
-               "in_condition_effect_audit_complete": True, "integrity_refusals": 3}
+               "in_condition_effect_audit_complete": True, "integrity_refusals": 4}
     write(dest / "summary.json", encode(summary) + b"\n")
     print(encode(summary).decode())
 

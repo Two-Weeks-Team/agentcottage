@@ -22,6 +22,22 @@ pub(crate) struct Plan {
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
+pub(crate) struct ConditionBoundPlan {
+    schema: String,
+    registry_inventory_sha256: String,
+    joint: Plan,
+}
+
+pub(crate) enum PlanInput<'a> {
+    Joint(Plan),
+    ConditionBound {
+        plan: ConditionBoundPlan,
+        inventory_pin: &'a str,
+    },
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct FrozenInquiryPins {
     plan_sha256: String,
     oracle_sha256: String,
@@ -52,7 +68,7 @@ pub(crate) struct Observations {
 }
 
 pub(crate) struct Input<'a> {
-    pub(crate) plan: &'a Plan,
+    pub(crate) plan: PlanInput<'a>,
     pub(crate) plan_pin: &'a str,
     pub(crate) roster: &'a attestation::Roster,
     pub(crate) roster_pin: &'a str,
@@ -91,7 +107,23 @@ impl Report {
 }
 
 pub(crate) fn admit(input: Input<'_>, inquiry: Inquiry<'_>) -> Result<Report, String> {
-    let plan = input.plan;
+    let (plan, domain) = match &input.plan {
+        PlanInput::Joint(plan) => (plan, "agentcottage.h1h2.crossed-joint-capture-signature.v1"),
+        PlanInput::ConditionBound {
+            plan,
+            inventory_pin,
+        } => {
+            if plan.schema != "agentcottage.h1h2.crossed-composed-development-plan.v1"
+                || plan.registry_inventory_sha256 != *inventory_pin
+            {
+                return Err("joint plan registry inventory pin disagrees".into());
+            }
+            (
+                &plan.joint,
+                "agentcottage.h1h2.crossed-composed-capture-signature.v1",
+            )
+        }
+    };
     let observations = input.observations;
     let source = inquiry.source;
     let pinned = &plan.h1;
@@ -116,7 +148,7 @@ pub(crate) fn admit(input: Input<'_>, inquiry: Inquiry<'_>) -> Result<Report, St
     });
     attestation::admit_batch(
         Batch {
-            domain: "agentcottage.h1h2.crossed-joint-capture-signature.v1",
+            domain,
             plan_pin: input.plan_pin,
             oracle: &observations.oracle,
             captures: &observations.capture,

@@ -187,7 +187,8 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 || (command == "score-h1-crossed-transport-covered-development" && transport.len() == 4)
                 || (command == "score-h1-crossed-source-admitted-development" && transport.len() == 10)
                 || (command == "score-h1-crossed-condition-admitted-development" && transport.len() == 12)
-                || (command == "score-h1-h2-crossed-joint-development" && transport.len() == 16) =>
+                || (command == "score-h1-h2-crossed-joint-development" && transport.len() == 16)
+                || (command == "score-h1-h2-crossed-composed-development" && transport.len() == 18) =>
         {
             let plan = read_pinned_private(plan, plan_pin, "H1 crossed plan")?;
             let oracle = read_pinned_private(oracle, oracle_pin, "H1 crossed oracle")?;
@@ -202,6 +203,12 @@ fn execute(args: &[String]) -> Result<u8, String> {
             };
             let admission = h1_cost_capture::admit(&binding, oracle_pin, &roster, &capture, &runs)?;
             if let [scope, scope_pin, observations, observations_pin, source_inputs @ ..] = transport {
+                let extra = source_inputs.get(6..).unwrap_or_default();
+                let (inventory_input, joint_inputs) = match extra {
+                    [inventory, inventory_pin, joint_inputs @ ..] if matches!(extra.len(), 2 | 8) =>
+                        (Some((inventory, inventory_pin)), joint_inputs),
+                    joint_inputs => (None, joint_inputs),
+                };
                 let scope = read_pinned_private(scope, scope_pin, "H1 transport scope")?;
                 let observations =
                     read_pinned_private(observations, observations_pin, "H1 transport observations")?;
@@ -213,7 +220,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
                 let mut condition_report = None;
                 let mut joint_report = None;
                 if coverage.permits_score()
-                    && let [source_scope, source_scope_pin, broker, broker_pin, source, source_pin, extra @ ..] = source_inputs
+                    && let [source_scope, source_scope_pin, broker, broker_pin, source, source_pin, ..] = source_inputs
                 {
                     let source_scope = read_pinned_private(source_scope, source_scope_pin, "H1 source scope")?;
                     let broker = read_pinned_private(broker, broker_pin, "H1 broker roster")?;
@@ -232,7 +239,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
                     let source_audit =
                         h1_cost_capture::source::audit(&source_evidence, &roster, &capture, &runs)?;
                     source_verified = source_audit.permits_score();
-                    if source_verified && let [inventory, inventory_pin] = extra {
+                    if source_verified && let Some((inventory, inventory_pin)) = inventory_input {
                         condition_report = Some(h1_cost_capture::condition::reconcile(
                             &read_pinned_private(inventory, inventory_pin, "registry inventory")?,
                             h1_cost_capture::condition::CaptureScope {
@@ -249,12 +256,21 @@ fn execute(args: &[String]) -> Result<u8, String> {
                     source_output =
                         serde_json::to_value(source_audit).map_err(|error| error.to_string())?;
                     if source_verified
-                        && let [joint_plan, joint_plan_pin, joint_roster, joint_roster_pin, joint, joint_pin] = extra
+                        && let [joint_plan, joint_plan_pin, joint_roster, joint_roster_pin, joint, joint_pin] = joint_inputs
                     {
                         crossed::validate_authenticated(&plan, plan_pin, &oracle, &runs)?;
+                        use h1_cost_capture::joint::PlanInput;
+                        let joint_plan = if let Some((_, inventory_pin)) = inventory_input {
+                            PlanInput::ConditionBound {
+                                plan: read_pinned_private(joint_plan, joint_plan_pin, "condition-bound joint plan")?,
+                                inventory_pin,
+                            }
+                        } else {
+                            PlanInput::Joint(read_pinned_private(joint_plan, joint_plan_pin, "joint plan")?)
+                        };
                         joint_report = Some(h1_cost_capture::joint::admit(
                             h1_cost_capture::joint::Input {
-                                plan: &read_pinned_private(joint_plan, joint_plan_pin, "joint plan")?,
+                                plan: joint_plan,
                                 plan_pin: joint_plan_pin,
                                 roster: &read_pinned_private(joint_roster, joint_roster_pin, "joint effect roster")?,
                                 roster_pin: joint_roster_pin,
@@ -307,7 +323,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
                     "submitted_ledger": submitted_ledger,
                     "report": report,
                 });
-                if let [_, source_scope_pin, _, broker_pin, _, source_pin, extra @ ..] = source_inputs {
+                if let [_, source_scope_pin, _, broker_pin, _, source_pin, ..] = source_inputs {
                     output["schema"] = serde_json::json!("agentcottage.h1.source-admitted-development.v2");
                     output["scope"] = serde_json::json!("synthetic_transport_and_inquiry_capture");
                     output["execution_safety"] = serde_json::json!("unverified");
@@ -315,13 +331,13 @@ fn execute(args: &[String]) -> Result<u8, String> {
                     output["source_scope_sha256"] = serde_json::json!(source_scope_pin);
                     output["broker_roster_sha256"] = serde_json::json!(broker_pin);
                     output["source_observations_sha256"] = serde_json::json!(source_pin);
-                    if let [_, inventory_pin] = extra {
+                    if let Some((_, inventory_pin)) = inventory_input {
                         output["schema"] = serde_json::json!("agentcottage.h1.condition-admitted-development.v1");
                         output["scope"] = serde_json::json!("synthetic_transport_inquiry_and_registry_condition");
                         output["registry_inventory_sha256"] = serde_json::json!(inventory_pin);
                         output["condition"] = serde_json::json!(condition_report);
                     }
-                    if let [_, joint_plan_pin, _, joint_roster_pin, _, joint_pin] = extra {
+                    if let [_, joint_plan_pin, _, joint_roster_pin, _, joint_pin] = joint_inputs {
                         output["schema"] = serde_json::json!("agentcottage.h1h2.crossed-joint-development.v1");
                         output["scope"] = serde_json::json!("synthetic_shared_inquiry_and_effect_capture");
                         output["joint_plan_sha256"] = serde_json::json!(joint_plan_pin);
@@ -332,6 +348,10 @@ fn execute(args: &[String]) -> Result<u8, String> {
                         }
                         passed &= joint_report.as_ref().is_some_and(h1_cost_capture::joint::Report::permits_pass);
                         output["joint"] = serde_json::json!(joint_report);
+                        if inventory_input.is_some() {
+                            output["schema"] = serde_json::json!("agentcottage.h1h2.crossed-composed-development.v1");
+                            output["scope"] = serde_json::json!("synthetic_shared_condition_inquiry_and_effect_capture");
+                        }
                     }
                 }
                 emit(&output)?;
