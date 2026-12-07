@@ -51,34 +51,47 @@ over the launched binary, independent operators and observers,
 capture completeness, the independent comparison arm, fresh case
 custody, paired M2 and human H3 remain open.
 
-## Reproduce
+## Reproduce the original ASCII archive
 
-Use macOS, Rust/Cargo 1.95.0, Python with cryptography 48.0.0 and the
-tracked historical objects. A retained signed local release can be
-used after checking its exact digest.
+The original 17-entry manifest applies to
+`1372510e013da41a6d3d30dbada404a51b79396a`. The commands extract that
+exact source into a disposable directory. Use the
+[Unicode recipe and manifest](UNICODE.md) for the corrected evidence
+head. Both recipes use macOS, Rust and Cargo 1.95.0, and Python with
+cryptography 48.0.0. Set `AGENTCOTTAGE_FROZEN_R21` to use an existing
+release. The replay checks its exact digest.
 
 ```sh
-study=docs/research/development/h1-frozen-input
+set -eu
+set -o pipefail
+repo=$(git rev-parse --show-toplevel)
 out=$(mktemp -d)
-shasum -a 256 -c "$study/SHA256SUMS"
-mkdir "$out/reference" "$out/frozen"
-git archive 4a54d16 -- docs/research/r2 docs/research/PREREGISTRATION-V2.1.md \
+historic=1372510e013da41a6d3d30dbada404a51b79396a
+mkdir "$out/reference" "$out/frozen" "$out/historic"
+git -C "$repo" archive "$historic" | tar -xf - -C "$out/historic"
+git -C "$repo" archive 4a54d16 -- docs/research/r2 docs/research/PREREGISTRATION-V2.1.md \
   docs/research/evidence/v21 docs/research/evidence/v2/allowed-signers | tar -xf - -C "$out/frozen"
 tag=c5bff0b55be6e37261740082b231c78c7b152300
-test "$(git rev-parse "$tag^{}")" = 4a54d16c42006f2ffdcbcfb36e419efa0b325f38
-git -c "gpg.ssh.allowedSignersFile=$out/frozen/docs/research/evidence/v2/allowed-signers" verify-tag "$tag"
+test "$(git -C "$repo" rev-parse "$tag^{}")" = 4a54d16c42006f2ffdcbcfb36e419efa0b325f38
+git -C "$repo" -c "gpg.ssh.allowedSignersFile=$out/frozen/docs/research/evidence/v2/allowed-signers" verify-tag "$tag"
 (
   cd "$out/frozen"
   shasum -a 256 -c docs/research/evidence/v21/R21-SHA256SUMS
-  RUSTFLAGS="--remap-path-prefix=$(pwd -P)=/source/agentcottage" \
-    timeout 60 cargo build --locked --offline --release --manifest-path docs/research/r2/Cargo.toml
+  if [ -z "${AGENTCOTTAGE_FROZEN_R21:-}" ]; then
+    RUSTFLAGS="--remap-path-prefix=$(pwd -P)=/source/agentcottage" \
+      timeout 60 cargo build --locked --offline --release --manifest-path docs/research/r2/Cargo.toml
+  fi
 )
-git show 6a0da4f:docs/research/development/r21-projection/projection.py > "$out/projection.py"
+git -C "$repo" show 6a0da4f:docs/research/development/r21-projection/projection.py > "$out/projection.py"
+cd "$out/historic"
+study=docs/research/development/h1-frozen-input
+shasum -a 256 -c "$study/SHA256SUMS"
 timeout 60 cargo build --locked --offline --manifest-path docs/research/r2/Cargo.toml \
   --target-dir "$out/target"
 tar -xzf "$study/first.tar.gz" -C "$out/reference"
+frozen=${AGENTCOTTAGE_FROZEN_R21:-"$out/frozen/docs/research/r2/target/release/agentcottage-research"}
 timeout 55 python3 -B "$study/replay.py" "$out/target/debug/agentcottage-research" \
-  "$out/frozen/docs/research/r2/target/release/agentcottage-research" "$out/projection.py" \
-  docs/research/development/h1-transport-coverage/dispatch-first.tar.gz "$out/replayed"
+  "$frozen" "$out/projection.py" docs/research/development/h1-transport-coverage/dispatch-first.tar.gz \
+  "$out/replayed"
 diff -qr "$out/reference" "$out/replayed"
 ```
