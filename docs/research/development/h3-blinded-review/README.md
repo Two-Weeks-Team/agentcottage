@@ -21,6 +21,15 @@ for private intake. Scoring still requires independent completion time
 and the other frozen feasibility rules. Missing or unreviewed assignments
 stay in the denominator.
 
+The steward's `pending_assessments` count covers submitted artifacts
+awaiting evaluation. An unsubmitted slot has no entry in the evaluator
+queue. Recover unsubmitted slots by enumerating each
+`(episode_id, slot)` in the frozen plan and subtracting the matching keys
+from the retained private export. In the fixture, the 36 assigned slots
+comprise 34 unsubmitted slots, one submitted slot awaiting assessment
+and one joined assessment. Apply this reconciliation in the steward's
+private workspace.
+
 ## Private commands
 
 The digest arguments pin the exact plan and redacted export files. The
