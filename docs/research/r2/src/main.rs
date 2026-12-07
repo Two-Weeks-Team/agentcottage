@@ -65,7 +65,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
             let fixtures = read_pinned(fixtures, fixtures_digest)?;
             let trust_bytes = fs::read(trust).map_err(|error| format!("{trust}: {error}"))?;
             let profile = signed::Trust::from_pinned_bytes(&trust_bytes, trust_digest)?;
-            emit(&profile.run(fixtures)?)?;
+            emit(&profile.run(fixtures, fixtures_digest)?)?;
             Ok(0)
         }
         [command, policy, policy_digest, meter, meter_digest, allocation, allocation_digest]

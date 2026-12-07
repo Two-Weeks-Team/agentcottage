@@ -80,6 +80,7 @@ pub(crate) struct SignedRun {
     schema: &'static str,
     scope: &'static str,
     trust_sha256: String,
+    fixtures_sha256: String,
     profile: String,
     evidence: TrustEvidence,
     rows: Vec<SignedResult>,
@@ -170,7 +171,11 @@ impl Trust {
         })
     }
 
-    pub(crate) fn run(&self, fixtures: Manifest<SignedFixture>) -> Result<SignedRun, String> {
+    pub(crate) fn run(
+        &self,
+        fixtures: Manifest<SignedFixture>,
+        verified_fixture_pin: &str,
+    ) -> Result<SignedRun, String> {
         if fixtures.schema != FIXTURE_SCHEMA {
             return Err(format!(
                 "expected signed development schema {FIXTURE_SCHEMA}"
@@ -187,6 +192,7 @@ impl Trust {
             schema: "agentcottage.h1.signed-coverage-traces.v1",
             scope: "signed_snapshot_development_inquiry",
             trust_sha256: self.pin.clone(),
+            fixtures_sha256: verified_fixture_pin.into(),
             profile: self.profile.clone(),
             evidence: self.evidence,
             rows,

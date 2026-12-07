@@ -20,6 +20,8 @@ for execution in first replay; do
   run run-resilient-signed-development "$fixtures" "$(sha "$fixtures")" "$trust" "$(sha "$trust")" > "$out/$execution.json"
 done
 cmp "$out/first.json" "$out/replay.json"
+jq -e --arg fixtures "$(sha "$fixtures")" --arg trust "$(sha "$trust")" \
+  '.fixtures_sha256 == $fixtures and .trust_sha256 == $trust' "$out/first.json"
 jq -e '.rows[0] | .relied_on_proof
   and .candidate.attempts == ["normal-1","normal-2"]
   and .candidate.source.day == 80 and .schedule_broadcast.source.day == 80
