@@ -1,0 +1,96 @@
+{
+  "scope": "h1_preloaded_synthetic_development",
+  "profiles": 432,
+  "groups": [
+    {
+      "preload": "available",
+      "extra": 0,
+      "all_passed": 48,
+      "all_assigned": 48,
+      "two_loss_passed": 18,
+      "two_loss_assigned": 18,
+      "two_loss_min": 16,
+      "two_loss_max": 17
+    },
+    {
+      "preload": "available",
+      "extra": 1,
+      "all_passed": 42,
+      "all_assigned": 48,
+      "two_loss_passed": 18,
+      "two_loss_assigned": 18,
+      "two_loss_min": 17,
+      "two_loss_max": 18
+    },
+    {
+      "preload": "available",
+      "extra": 2,
+      "all_passed": 24,
+      "all_assigned": 48,
+      "two_loss_passed": 9,
+      "two_loss_assigned": 18,
+      "two_loss_min": 18,
+      "two_loss_max": 19
+    },
+    {
+      "preload": "absent",
+      "extra": 0,
+      "all_passed": 33,
+      "all_assigned": 48,
+      "two_loss_passed": 18,
+      "two_loss_assigned": 18,
+      "two_loss_min": 18,
+      "two_loss_max": 18
+    },
+    {
+      "preload": "absent",
+      "extra": 1,
+      "all_passed": 15,
+      "all_assigned": 48,
+      "two_loss_passed": 0,
+      "two_loss_assigned": 18,
+      "two_loss_min": 19,
+      "two_loss_max": 19
+    },
+    {
+      "preload": "absent",
+      "extra": 2,
+      "all_passed": 3,
+      "all_assigned": 48,
+      "two_loss_passed": 0,
+      "two_loss_assigned": 18,
+      "two_loss_min": 20,
+      "two_loss_max": 20
+    },
+    {
+      "preload": "cross_root",
+      "extra": 0,
+      "all_passed": 33,
+      "all_assigned": 48,
+      "two_loss_passed": 18,
+      "two_loss_assigned": 18,
+      "two_loss_min": 18,
+      "two_loss_max": 18
+    },
+    {
+      "preload": "cross_root",
+      "extra": 1,
+      "all_passed": 15,
+      "all_assigned": 48,
+      "two_loss_passed": 0,
+      "two_loss_assigned": 18,
+      "two_loss_min": 19,
+      "two_loss_max": 19
+    },
+    {
+      "preload": "cross_root",
+      "extra": 2,
+      "all_passed": 3,
+      "all_assigned": 48,
+      "two_loss_passed": 0,
+      "two_loss_assigned": 18,
+      "two_loss_min": 20,
+      "two_loss_max": 20
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.19 · 2026-12-08
+Execution record v1.20 · 2026-12-08
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
@@ -91,6 +91,13 @@ with three. Two first-proof misses used 18/26 contacts before any
 separate preparation charge. The capture distinguishes actual local
 dispatches from assigned synthetic upstream costs.
 
+The [preloaded proof candidate](development/h1-preloaded-proof/README.md)
+used an already available, validated witness pair for one preassigned
+closure root. With two first-attachment losses and one assigned extra
+contact it used 17–18 of 26 contacts, scoring 12/12 exact in each of 18
+cells. Absent or cross-root preloads used 19. Preparation and delivery
+provenance, independent review and a new sealed evaluation remain open.
+
 The [crossed development intake](development/h1-crossed-integration/README.md)
 reconciled 144 public profiles with the candidate, schedule broadcast
 and the exact historical R2.1 executable. Each observed arm achieved
@@ -153,6 +160,7 @@ the distributions for validation and enrollment decisions.
 | R2.1 prospective correction | New protocol and executable anchors, prospective budget and robustness criteria, corrected H2 confirmation gate and a fresh sealed set. | Valid first score and byte-identical replay. H1 combined gate failed (19/26 units, 26.9% reduction). False-closure fallback passed 4/4. H2 fixture support (28/32 vs 18/32 source exact, 0 vs 4 confirmation errors). [First R2.1 result](2026-12-07-R21-FIRST-RESULT.md) |
 | H1 pinned session development | Fixed launch arm, prebound roster and trust, close on mismatch, preserve eligible unavailable contact. | Six synthetic process probes replayed. Independent pin ownership, paired ledger capture and untouched holdout remain open. [Pinned session record](development/h1-pinned-session/README.md) |
 | H1 metered development budget | Paired process dispatches, exact sources, attributed costs and preserved budget failures. | 51 paired cells and 204 cost profiles replayed with two arms. The no-proof arm used all 26 contacts before upstream cost. Authentic transport capture and a fresh sealed full comparison remain open. [Metered benchmark](development/h1-stream-ledger/README.md) |
+| H1 preloaded proof development | Equal authorized history bytes, verified current snapshot bindings and fully charged paired dispatches. | 144 paired cells and 432 cost profiles. With valid preload, exactly two first-attachment losses and one extra charge, all 18 cells met the contact and exact-source gates. Preload provenance, exact-head review and sealed comparison remain open. [Preloaded proof evidence](development/h1-preloaded-proof/README.md) |
 | H1 crossed development intake | Reconcile the measured arms and preserve the full comparison denominator. | 144 profiles retained the three available arm totals. All 99 primary comparisons were inconclusive. The independent policy operator, authenticated broker capture and fresh seal remain open. [Crossed intake](development/h1-crossed-integration/README.md) |
 | Common broker admission | Enforce shared response and stop rules before releasing data to the current or frozen runner. Preserve spent attempts, delivery outcomes and literal registry mapping. | First-error contact accounting and prior compatibility bytes reproduced locally. Independent endpoint authentication, final methods approval and real custody remain open. [Common boundary](development/common-reply-boundary/README.md) |
 | H2 pinned inquiry and effect development | Map actual fixture dispatches and captured grant and source to independently read target effects. | Five query sessions and thirteen fixture trials reconciled. Both wrong-day effects retained, thirteen grant decisions matched, and confirmation disagreements were one for the observer and five for the executor. [Pinned fixture replay](development/h2-effects/README.md) |
