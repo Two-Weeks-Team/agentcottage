@@ -60,6 +60,8 @@ The [signed broker response review](evidence/independent/signed-broker-reply/REA
 
 The [signed fixture accounting audit](development/signed-broker-accounting/README.md) reconciled those 58 signed records with 58 fixture charges. The fields shared by the meter and signed trace leave 51 occurrences compatible with multiple arm or condition contexts. Before scoring, require a custody-pinned launch assignment and an independently recorded physical attempt linked by the request digest and nonce, including attempts without a verifiable reply.
 
+The [physical attempt join development check](development/physical-attempt-join/README.md) linked six separately pinned synthetic launch and meter records to custody assignments. It retained the preparation gap, timed-out original and charged retry, and refused the changed-condition, accounting and nonce controls. Trusted pin issuance, complete independent capture and cross-cohort nonce consumption remain open.
+
 The [signed broker frame-boundary review](evidence/independent/signed-broker-boundary-tests/README.md) verified `e87edf7`. The signed and bare development paths now apply the same decoded frame limit. The correction preserves all 58 previously recorded signed fixture dispatches byte for byte.
 
 The [H3 selection-screen review](evidence/independent/h3-selection-screen/README.md) independently evaluated threshold tails across the fixed 49-size search at `8404fbf`. The two complete synthetic inputs select 12 under the nominal calculation and 13 under the adjustment. The incomplete input withholds selection. The real-study enrollment floor remains undetermined pending the pilot and coverage and power assessment.

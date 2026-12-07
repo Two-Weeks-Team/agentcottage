@@ -1,0 +1,37 @@
++ set -eu
++ cd docs/research/development/physical-attempt-join
++ shasum -a 256 -c FREEZE-SHA256SUMS
+PLAN.md: OK
+fixture/custody.json: OK
+fixture/launcher.json: OK
+fixture/meter.json: OK
+fixture/oracle.json: OK
+test_join.py: OK
+red.log: OK
++ timeout 60 python3 -B -m unittest -v test_join
+test_first_join_retains_charge_and_observation_for_every_attempt (test_join.PhysicalAttemptOracle.test_first_join_retains_charge_and_observation_for_every_attempt) ... ok
+test_fresh_digest_cannot_reuse_predecessor_nonce (test_join.PhysicalAttemptOracle.test_fresh_digest_cannot_reuse_predecessor_nonce) ... ok
+test_independently_repinned_foreign_condition_refuses (test_join.PhysicalAttemptOracle.test_independently_repinned_foreign_condition_refuses) ... ok
+test_missing_meter_contact_refuses (test_join.PhysicalAttemptOracle.test_missing_meter_contact_refuses) ... ok
+test_missing_observation_still_requires_charge (test_join.PhysicalAttemptOracle.test_missing_observation_still_requires_charge) ... ok
+test_phantom_meter_contact_refuses (test_join.PhysicalAttemptOracle.test_phantom_meter_contact_refuses) ... ok
+test_rehashed_addressed_endpoint_mismatch_refuses (test_join.PhysicalAttemptOracle.test_rehashed_addressed_endpoint_mismatch_refuses) ... ok
+test_retry_of_completed_attempt_refuses (test_join.PhysicalAttemptOracle.test_retry_of_completed_attempt_refuses) ... ok
+test_retry_predecessor_cannot_come_from_different_assignment (test_join.PhysicalAttemptOracle.test_retry_predecessor_cannot_come_from_different_assignment) ... ok
+test_second_meter_disposition_for_same_attempt_refuses (test_join.PhysicalAttemptOracle.test_second_meter_disposition_for_same_attempt_refuses) ... ok
+test_stale_source_pin_refuses (test_join.PhysicalAttemptOracle.test_stale_source_pin_refuses) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.590s
+
+OK
+++ mktemp -d
++ scratch=/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.wOYgltRB1y
++ for result in first replay
++ timeout 10 python3 -B join.py fixture/custody.json 711fbe32ff6bd20ce0c470faa3cb1a461127ad32f915b83c83c9b090a8d52cff fixture/launcher.json b12bf3b79191f36c80182ba8b12c21fb797b468e3820abf8267c462b594bef08 fixture/meter.json 534666044e0cf16b8c1307a2c584690ebd34ad339cf28eb531dcdcda1dfd3514
++ cmp first.json /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.wOYgltRB1y/first.json
++ for result in first replay
++ timeout 10 python3 -B join.py fixture/custody.json 711fbe32ff6bd20ce0c470faa3cb1a461127ad32f915b83c83c9b090a8d52cff fixture/launcher.json b12bf3b79191f36c80182ba8b12c21fb797b468e3820abf8267c462b594bef08 fixture/meter.json 534666044e0cf16b8c1307a2c584690ebd34ad339cf28eb531dcdcda1dfd3514
++ cmp first.json /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.wOYgltRB1y/replay.json
+
+exit=0
