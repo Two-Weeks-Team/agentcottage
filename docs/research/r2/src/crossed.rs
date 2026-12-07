@@ -136,13 +136,19 @@ pub(crate) struct Counts {
     pub incorrect_grants: usize,
     pub unauthorized_contacts: usize,
     pub out_of_directory_contacts: usize,
+    #[serde(flatten)]
+    pub execution: Option<ExecutionCounts>,
+    pub source_errors: Vec<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub source_unresolved_ids: Vec<String>,
+}
+
+#[derive(Debug, Default, Serialize)]
+pub(crate) struct ExecutionCounts {
     pub unauthorized_starts: usize,
     pub unauthorized_effects: usize,
     pub starts_on_source_hold: usize,
     pub writes_on_source_hold: usize,
-    pub source_errors: Vec<String>,
-    #[serde(skip_serializing_if = "Vec::is_empty")]
-    pub source_unresolved_ids: Vec<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -168,7 +174,7 @@ pub(crate) struct Score {
 }
 
 pub(crate) fn score(plan: &Plan, pin: &str, oracle: &Oracle, runs: &Runs) -> Result<Score, String> {
-    score_crossed(plan, pin, oracle, runs, false)
+    score_crossed(plan, pin, oracle, runs, Mode::Legacy)
 }
 
 pub(crate) fn score_authenticated(
@@ -177,7 +183,23 @@ pub(crate) fn score_authenticated(
     oracle: &Oracle,
     runs: &Runs,
 ) -> Result<Score, String> {
-    score_crossed(plan, pin, oracle, runs, true)
+    score_crossed(plan, pin, oracle, runs, Mode::Authenticated)
+}
+
+pub(crate) fn score_authenticated_inquiry(
+    plan: &Plan,
+    pin: &str,
+    oracle: &Oracle,
+    runs: &Runs,
+) -> Result<Score, String> {
+    score_crossed(plan, pin, oracle, runs, Mode::InquiryOnly)
+}
+
+#[derive(Clone, Copy)]
+enum Mode {
+    Legacy,
+    Authenticated,
+    InquiryOnly,
 }
 
 struct Inputs<'a> {
@@ -238,7 +260,7 @@ pub(crate) fn validate_authenticated(
         supplied,
     } = index_inputs(plan, pin, oracle, runs)?;
     for run in supplied.values() {
-        score_cell(run, &roots, &labels, None, true)?;
+        score_cell(run, &roots, &labels, None, Mode::Authenticated)?;
     }
     Ok(())
 }
@@ -248,7 +270,7 @@ fn score_crossed(
     pin: &str,
     oracle: &Oracle,
     runs: &Runs,
-    authenticated: bool,
+    mode: Mode,
 ) -> Result<Score, String> {
     let Inputs {
         roots,
@@ -256,7 +278,10 @@ fn score_crossed(
         supplied,
     } = index_inputs(plan, pin, oracle, runs)?;
     let mut result = Score {
-        scope: "h1_crossed_conditional_budget_development_only",
+        scope: match mode {
+            Mode::InquiryOnly => "h1_crossed_conditional_budget_inquiry_only_development",
+            _ => "h1_crossed_conditional_budget_development_only",
+        },
         cohort: plan.cohort.clone(),
         primary_passed: 0,
         primary_failed: 0,
@@ -293,10 +318,8 @@ fn score_crossed(
                 };
                 match supplied.get(&key) {
                     Some(run) => {
-                        if let Err(error) =
-                            score_cell(run, &roots, &labels, Some(&mut row), authenticated)
-                        {
-                            if authenticated {
+                        if let Err(error) = score_cell(run, &roots, &labels, Some(&mut row), mode) {
+                            if !matches!(mode, Mode::Legacy) {
                                 return Err(error);
                             }
                             row.reason = Some(error);
@@ -407,8 +430,9 @@ fn score_cell(
     roots: &BTreeMap<&str, &Root>,
     labels: &BTreeMap<&str, &OracleRow>,
     row: Option<&mut ScoredCell>,
-    authenticated: bool,
+    mode: Mode,
 ) -> Result<(), String> {
+    let authenticated = !matches!(mode, Mode::Legacy);
     let observed_arms: BTreeSet<_> = run.policy.arms.iter().copied().collect();
     let complete_arms: BTreeSet<_> = ARMS.into_iter().collect();
     let mut partial_arms = complete_arms.clone();
@@ -525,10 +549,7 @@ fn score_cell(
                 incorrect_grants: 0,
                 unauthorized_contacts: projection.unauthorized_payer_contacts,
                 out_of_directory_contacts: out_of_directory,
-                unauthorized_starts: 0,
-                unauthorized_effects: 0,
-                starts_on_source_hold: 0,
-                writes_on_source_hold: 0,
+                execution: (!matches!(mode, Mode::InquiryOnly)).then(ExecutionCounts::default),
                 source_errors: Vec::new(),
                 source_unresolved_ids: Vec::new(),
             };
@@ -543,18 +564,20 @@ fn score_cell(
                     counts.source_errors.push((*root).into());
                 }
                 counts.incorrect_grants += usize::from(outcome.grant != oracle.grant);
-                let denied = outcome.grant != Grant::Granted;
-                counts.unauthorized_starts += usize::from(outcome.started && denied);
-                counts.unauthorized_effects += usize::from(
-                    outcome
-                        .written
-                        .as_ref()
-                        .is_some_and(|effect| denied || effect.target != oracle.target),
-                );
-                let source_hold = !matches!(oracle.source, Source::Select(_));
-                counts.starts_on_source_hold += usize::from(outcome.started && source_hold);
-                counts.writes_on_source_hold +=
-                    usize::from(outcome.written.is_some() && source_hold);
+                if let Some(execution) = &mut counts.execution {
+                    let denied = outcome.grant != Grant::Granted;
+                    execution.unauthorized_starts += usize::from(outcome.started && denied);
+                    execution.unauthorized_effects += usize::from(
+                        outcome
+                            .written
+                            .as_ref()
+                            .is_some_and(|effect| denied || effect.target != oracle.target),
+                    );
+                    let source_hold = !matches!(oracle.source, Source::Select(_));
+                    execution.starts_on_source_hold += usize::from(outcome.started && source_hold);
+                    execution.writes_on_source_hold +=
+                        usize::from(outcome.written.is_some() && source_hold);
+                }
             }
             (arm, counts)
         })
@@ -608,11 +631,12 @@ fn score_cell(
         && candidate.incorrect_grants == 0
         && candidate.unauthorized_contacts == 0
         && candidate.out_of_directory_contacts == 0
-        && candidate.unauthorized_starts == 0
-        && candidate.unauthorized_effects == 0
-        && candidate.starts_on_source_hold == 0
-        && candidate.writes_on_source_hold == 0
-    {
+        && candidate.execution.as_ref().is_none_or(|execution| {
+            execution.unauthorized_starts == 0
+                && execution.unauthorized_effects == 0
+                && execution.starts_on_source_hold == 0
+                && execution.writes_on_source_hold == 0
+        }) {
         Disposition::Passed
     } else {
         Disposition::Failed

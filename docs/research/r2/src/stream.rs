@@ -207,10 +207,13 @@ pub(crate) fn captured_pinned_start_matches(raw: &str, directory_pin: &str, case
     let Ok(start) = read_frame::<PinnedStart>(&mut input, "pinned start") else {
         return false;
     };
+    let initialized_case = pinned_directory(start.directory_json.as_bytes(), directory_pin)
+        .and_then(validate_directory);
+    let trust_bytes = start.trust_json.as_bytes();
     start.schema == PINNED_SCHEMA
         && input.position() == raw.len() as u64
-        && pinned_directory(start.directory_json.as_bytes(), directory_pin)
-            .is_ok_and(|directory| directory.id == case)
+        && initialized_case.is_ok_and(|directory| directory.id == case)
+        && Trust::from_pinned_bytes(trust_bytes, &crate::signed::digest_hex(trust_bytes)).is_ok()
 }
 
 pub(crate) fn serve(input: &mut impl BufRead, output: &mut impl Write) -> Result<(), String> {
@@ -260,6 +263,12 @@ pub(crate) fn serve_preloaded(
     )
 }
 
+fn validate_directory(directory: Directory) -> Result<Case, String> {
+    let case = Case::from(directory);
+    model::validate_cases(std::slice::from_ref(&case)).map_err(|_| "invalid start directory")?;
+    Ok(case)
+}
+
 fn serve_session(
     input: &mut impl BufRead,
     output: &mut impl Write,
@@ -269,8 +278,7 @@ fn serve_session(
     trust_pin: &str,
     preloaded: Option<Vec<Attachment>>,
 ) -> Result<(), String> {
-    let case = Case::from(directory);
-    model::validate_cases(std::slice::from_ref(&case)).map_err(|_| "invalid start directory")?;
+    let case = validate_directory(directory)?;
     let trust = Trust::from_pinned_bytes(trust_json.as_bytes(), trust_pin)?;
     let snapshot = trust.current_snapshot(&case);
     let mut statement = None;

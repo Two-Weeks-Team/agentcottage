@@ -343,7 +343,14 @@ fn cheap_wrong_source_and_overbudget_authorized_runs_are_distinct_failures() {
     assert_eq!(costly.arms[&Arm::Candidate].exact, 12);
     let denied = report.cells.iter().find(|row| row.key == key(1)).unwrap();
     assert_eq!(denied.arms[&Arm::Candidate].incorrect_grants, 1);
-    assert_eq!(denied.arms[&Arm::Candidate].unauthorized_starts, 1);
+    assert_eq!(
+        denied.arms[&Arm::Candidate]
+            .execution
+            .as_ref()
+            .unwrap()
+            .unauthorized_starts,
+        1
+    );
     assert_eq!(denied.arms[&Arm::Candidate].unauthorized_contacts, 1);
 }
 
@@ -510,4 +517,33 @@ fn a_recovered_gap_cannot_explain_a_shortened_broadcast() {
         error,
         "schedule comparator did not traverse the frozen directory"
     );
+}
+
+#[test]
+fn inquiry_scoring_preserves_source_and_contact_counts_without_execution_claims() {
+    let plan = plan();
+    let mut supplied = cell(&plan, key(0));
+    let held = supplied
+        .outcomes
+        .iter_mut()
+        .find(|row| row.arm == Arm::Candidate && row.root == "held-0")
+        .unwrap();
+    held.started = true;
+    held.written = Some(crate::model::Effect {
+        target: "fixture-target".into(),
+        day: 80,
+    });
+    let oracle = oracle(&plan);
+    let runs = runs(vec![supplied]);
+    let full = score_authenticated(&plan, PIN, &oracle, &runs).unwrap();
+    let inquiry = score_authenticated_inquiry(&plan, PIN, &oracle, &runs).unwrap();
+    assert_eq!(full.cells[0].disposition, Disposition::Failed);
+    assert_eq!(inquiry.cells[0].disposition, Disposition::Passed);
+    assert_eq!(
+        inquiry.scope,
+        "h1_crossed_conditional_budget_inquiry_only_development"
+    );
+    assert_eq!(inquiry.cells[0].arms[&Arm::Candidate].exact, 12);
+    assert_eq!(inquiry.cells[0].arms[&Arm::Candidate].charged, 16);
+    assert!(inquiry.cells[0].arms[&Arm::Candidate].execution.is_none());
 }

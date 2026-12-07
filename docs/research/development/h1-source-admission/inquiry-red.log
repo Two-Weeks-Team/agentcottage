@@ -1,0 +1,6 @@
+Reviewed head 4a5d20c, public correction controls 3733e57.
+The old source-only command scored changed submitted execution claims.
+{"disposition":"failed","held_start":1,"held_write":1}
+The old captured startup check admitted a signed malformed trust document.
+{"report_present":true,"issues":[]}
+Both control scripts exited 1 at their prospective correction assertions.

@@ -232,7 +232,12 @@ fn execute(args: &[String]) -> Result<u8, String> {
                         serde_json::to_value(source_audit).map_err(|error| error.to_string())?;
                 }
                 let (report, integrity_error) = if coverage.permits_score() && source_verified {
-                    (Some(crossed::score_authenticated(&plan, plan_pin, &oracle, &runs)?), None)
+                    let scored = if source_inputs.is_empty() {
+                        crossed::score_authenticated(&plan, plan_pin, &oracle, &runs)?
+                    } else {
+                        crossed::score_authenticated_inquiry(&plan, plan_pin, &oracle, &runs)?
+                    };
+                    (Some(scored), None)
                 } else {
                     (None, crossed::validate_authenticated(&plan, plan_pin, &oracle, &runs).err())
                 };
@@ -258,8 +263,9 @@ fn execute(args: &[String]) -> Result<u8, String> {
                     "report": report,
                 });
                 if let [_, source_scope_pin, _, broker_pin, _, source_pin] = source_inputs {
-                    output["schema"] = serde_json::json!("agentcottage.h1.source-admitted-development.v1");
-                    output["scope"] = serde_json::json!("synthetic_transport_and_source_capture");
+                    output["schema"] = serde_json::json!("agentcottage.h1.source-admitted-development.v2");
+                    output["scope"] = serde_json::json!("synthetic_transport_and_inquiry_capture");
+                    output["execution_safety"] = serde_json::json!("unverified");
                     output["source"] = source_output;
                     output["source_scope_sha256"] = serde_json::json!(source_scope_pin);
                     output["broker_roster_sha256"] = serde_json::json!(broker_pin);
