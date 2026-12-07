@@ -1,0 +1,33 @@
+{
+  "scope": "project-internal public development replay",
+  "heads": {
+    "frozen_independent_plan": "8697b8e692f254a4fc13e6381475ba220b9d6e58",
+    "prior_transport": "243eefdf685aa60286eedc59ba8f45d40f1b287b",
+    "initial_implementation": "8df7e079ebfeda144b7f8cc4381b99b30ffac040",
+    "modern_child_implementation": "f6b3b69b5f45b1e0b01bae5126b89b63317d4c81",
+    "evidence": "4a5d20c619c73ac5f4574565d1ba3c035550a663"
+  },
+  "source_manifest": {
+    "sha256": "2575094c98a5f487b047ec779437df27b71aa0d9b2b27abcdc13e2040111a83f",
+    "verified_entries": 26,
+    "exit": 0
+  },
+  "initial_archive_test_exit_before_dependency_fix": 101,
+  "locked_tests_each_head": {"r2": 72, "m2-rehearsal": 19, "h3-feasibility": 28},
+  "commands": {
+    "latest_reproduction": {"script": "replay.sh", "exit": 0},
+    "latest_reference_source_diffs": [0, 0],
+    "latest_reference_process_diffs": [0, 0],
+    "independent_first_and_replay_diff": 0,
+    "independent_retained_archive_diff": 0,
+    "format_check": 0,
+    "locked_offline_test": 0,
+    "strict_clippy": 0,
+    "locked_offline_build": 0
+  },
+  "raw_policy_subprocesses": {"candidate_exit": 0, "schedule_broadcast_exit": 0},
+  "modern_process_source_gate": {
+    "matching": {"accepted": 48, "confirmed_attempts": 96, "modern": 2, "report_present": true, "exit": 1},
+    "different_child_input": {"accepted": 47, "confirmed_attempts": 96, "modern": 1, "report_present": false, "exit": 1, "issue": "child_input_mismatch"}
+  }
+}
