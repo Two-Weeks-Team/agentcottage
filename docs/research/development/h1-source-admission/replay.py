@@ -77,9 +77,9 @@ def fixture(binary, dest, archive):
         frame = encode({"schema": "agentcottage.broker-response-development.v1",
                         "scope_sha256": request["scope_sha256"], "sequence": request["sequence"],
                         "endpoint": request["endpoint"], "reply": reply}) + b"\n"
-        statement = encode({"domain": "agentcottage.broker-reply-signature.v1",
-                            "request_sha256": digest(raw), "roster_sha256": broker_pin,
-                            "reply_sha256": digest(frame)})
+        statement = json.dumps({"domain": "agentcottage.broker-reply-signature.v1",
+                                "request_sha256": digest(raw), "roster_sha256": broker_pin,
+                                "reply_sha256": digest(frame)}, separators=(",", ":")).encode()
         envelope = encode({"schema": "agentcottage.signed-broker-reply-development.v1",
                            "frame_json": frame.decode(), "signature_hex": key(origin).sign(statement).hex()}) + b"\n"
         request_path = dest / "current-request.json"
