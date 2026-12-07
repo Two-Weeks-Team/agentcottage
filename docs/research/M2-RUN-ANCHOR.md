@@ -5,7 +5,7 @@ The local `m2-verify-anchor` command checks four Ed25519 signatures over the sam
 ## Enroll and verify
 
 1. Establish each approved Orca identity and role through the existing authenticated route. Independently verify the actor-to-key association and the exact read, execution or handoff authority. The custodian pins a private list of the four public keys. The operator obtains the list's SHA-256 through that trusted record. A hash supplied alongside an untrusted key list cannot establish enrollment.
-2. Record the anchor fields below and check the host and checkout against Orca. Each actor signs the identical `anchor.json` bytes in the `agentcottage-m2-anchor-v1` namespace using their own key. The custodian stores the four detached signatures as `owner.sig`, `executor.sig`, `observer.sig` and `successor.sig`. Use a signer file with exactly four lines of the form `ROLE ssh-ed25519 BASE64_PUBLIC_KEY`, one for each role.
+2. Record the anchor fields below, check the host and checkout against Orca, and enroll the [origin and receiver journal paths](M2-ENROLLED-JOURNALS.md). Each actor signs the identical `anchor.json` bytes, including the journal pair, in the `agentcottage-m2-anchor-v1` namespace using their own key. The custodian stores the four detached signatures as `owner.sig`, `executor.sig`, `observer.sig` and `successor.sig`. Use a signer file with exactly four lines of the form `ROLE ssh-ed25519 BASE64_PUBLIC_KEY`, one for each role.
 3. From the repository root, verify the signed anchor before the local authority prepares the live case.
 
 ```sh
@@ -26,6 +26,7 @@ Exit 0 emits a JSON record with the manifest and signer SHA-256 digests, roles, 
 | `worktree_id`, `canonical_worktree` | Registered pilot selector `identity:wt2:local:b4adfc4f-bf78-4580-9011-354d55b2b8e0` and the Mac mini's canonical path from Orca |
 | `baseline_head`, `relative_path`, `before_sha256`, `after_sha256`, `operation` | The fixed values in the [one-effect preflight](M2-PREFLIGHT.md), with `append_m2_v1_comment` for the operation |
 | `grant_epoch`, `valid_from`, `expires_at` | Positive integer epoch and Unix timestamps in seconds. The lease is active at verification and spans at most 3,600 seconds. |
+| `journals` | For the live wire CLI, the canonical `origin` and `receiver` file paths on their respective enrolled machines. Record both under the [journal enrollment procedure](M2-ENROLLED-JOURNALS.md) before signing. |
 | `origin_conversation`, `handoff_excerpt_sha256` | The authenticated originating conversation ID and lowercase SHA-256 of the exact approved excerpt |
 | `actors` | Four distinct authenticated actor IDs in the `owner`, `executor`, `observer` and `successor` properties |
 

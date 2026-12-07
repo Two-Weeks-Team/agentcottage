@@ -1,0 +1,39 @@
+M2 receiver toolchain preflight
+Read-only commands in the existing Orca MacMiniHome preflight terminal. This shell is an operator setup route, with no enrolled executor, independent observer or successor.
+
+$ orca terminal send --environment MacMiniHome --terminal term_1aa49fd9-7004-4065-bd23-c2a265a6aca4 --text '<literal shell body below>' --enter --wait-submit 2 --json
+exit 0
+Orca reply ok=true.
+printf '%s\n' 'm2-toolchain-preflight-begin'; printf 'architecture='; /usr/bin/uname -m; printf 'openssh='; /usr/bin/ssh -V 2>&1; if [ -x /usr/bin/ssh-keygen ]; then printf '%s\n' 'ssh-keygen=present'; else printf '%s\n' 'ssh-keygen=missing'; fi; if command -v cargo >/dev/null 2>&1; then printf '%s\n' 'cargo-on-shell-path=yes'; else printf '%s\n' 'cargo-on-shell-path=no'; fi; if command -v rustc >/dev/null 2>&1; then printf '%s\n' 'rustc-on-shell-path=yes'; else printf '%s\n' 'rustc-on-shell-path=no'; fi; if /usr/bin/xcode-select -p >/dev/null 2>&1; then printf '%s\n' 'developer-tools-selected=yes'; else printf '%s\n' 'developer-tools-selected=no'; fi; printf '%s\n' 'm2-toolchain-preflight-end'
+
+$ orca terminal read --environment MacMiniHome --terminal term_1aa49fd9-7004-4065-bd23-c2a265a6aca4 --limit 50 --json
+exit 0
+Matched output between sentinels.
+m2-toolchain-preflight-begin
+architecture=arm64
+openssh=OpenSSH_10.5p1, LibreSSL 3.3.6
+ssh-keygen=present
+cargo-on-shell-path=no
+rustc-on-shell-path=no
+developer-tools-selected=yes
+m2-toolchain-preflight-end
+
+The local clean source archive was c4ab15c935579b0f919b0b4a95de9a2ca51d8903. The exact local asset path for the commands below was /private/tmp/agentcottage-m2-journals.DlBNkdIV/docs/research/m2-rehearsal/target/debug/m2-wire.
+
+$ file "$m2_binary"
+exit 0
+Mach-O 64-bit executable arm64
+$ /usr/bin/otool -L "$m2_binary"
+exit 0
+/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)
+/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+$ /usr/bin/vtool -show-build "$m2_binary"
+exit 0
+platform MACOS, minos 11.0, sdk 27.2, LD 27106.1
+$ shasum -a 256 "$m2_binary"
+exit 0
+bfe4ce0c846b45170ffb89f5b1c13ada43381f3ae0656e9435a3259f1c584501
+$ /usr/bin/codesign --verify "$m2_binary"
+exit 0
+
+The shell lookup establishes the tool availability of this route. Remote receipt, executable startup, role and journal enrollment and real effects remain unobserved.
