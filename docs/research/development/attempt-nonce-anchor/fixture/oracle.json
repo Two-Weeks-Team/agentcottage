@@ -1,0 +1,12 @@
+{
+  "changed_nonce_binding_refused": 2,
+  "common_pin_admits_both_forks": [
+    0,
+    0
+  ],
+  "expected_full_checkpoint": 0,
+  "newer_canonical_pin_refuses_alternate_fork": 2,
+  "older_restore_refused": 2,
+  "prior_pin_admits_extension": 0,
+  "wrong_anchor_pin_refused": 2
+}

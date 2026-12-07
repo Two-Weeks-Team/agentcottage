@@ -1,0 +1,12 @@
+{
+  "cohort": "cohort-fork",
+  "journal_id": "synthetic-journal-a",
+  "rows": [
+    {
+      "attempt_id": "fork-claim",
+      "request_json": "{\"channel\":\"route\",\"endpoint\":\"synthetic-relay\",\"nonce\":\"9292929292929292929292929292929292929292929292929292929292929292\",\"schema\":\"agentcottage.broker-request-development.v1\",\"scope_sha256\":\"abababababababababababababababababababababababababababababababab\",\"sequence\":9}\n",
+      "request_sha256": "ec43ceed8235a864db4145e247693be3e1eff36994bd9dd9111fb03063715e1a"
+    }
+  ],
+  "schema": "agentcottage.attempt-nonce-development.v1"
+}

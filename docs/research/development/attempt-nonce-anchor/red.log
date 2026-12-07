@@ -1,0 +1,75 @@
+test_common_checkpoint_cannot_select_a_fork (test_anchor.CheckpointOracle.test_common_checkpoint_cannot_select_a_fork) ... FAIL
+test_exact_snapshot_matches_independent_receipts_and_accepts_append (test_anchor.CheckpointOracle.test_exact_snapshot_matches_independent_receipts_and_accepts_append) ... FAIL
+test_known_newer_checkpoint_rejects_older_database (test_anchor.CheckpointOracle.test_known_newer_checkpoint_rejects_older_database) ... FAIL
+test_original_receipt_does_not_hide_changed_nonce_binding (test_anchor.CheckpointOracle.test_original_receipt_does_not_hide_changed_nonce_binding) ... FAIL
+test_untrusted_checkpoint_pin_is_refused (test_anchor.CheckpointOracle.test_untrusted_checkpoint_pin_is_refused) ... FAIL
+
+======================================================================
+FAIL: test_common_checkpoint_cannot_select_a_fork (test_anchor.CheckpointOracle.test_common_checkpoint_cannot_select_a_fork)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/test_anchor.py", line 90, in test_common_checkpoint_cannot_select_a_fork
+    self.verify(database, "alpha", "prior_pin_admits_extension")
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/test_anchor.py", line 52, in verify
+    return self.execute(
+           ^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/test_anchor.py", line 39, in execute
+    self.assertEqual(result.returncode, expected, result.stderr)
+AssertionError: 2 != 0 : b"/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/anchor.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_exact_snapshot_matches_independent_receipts_and_accepts_append (test_anchor.CheckpointOracle.test_exact_snapshot_matches_independent_receipts_and_accepts_append)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/test_anchor.py", line 59, in test_exact_snapshot_matches_independent_receipts_and_accepts_append
+    sealed = self.execute(HERE / "anchor.py", "capture", self.database)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/test_anchor.py", line 39, in execute
+    self.assertEqual(result.returncode, expected, result.stderr)
+AssertionError: 2 != 0 : b"/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/anchor.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_known_newer_checkpoint_rejects_older_database (test_anchor.CheckpointOracle.test_known_newer_checkpoint_rejects_older_database)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/test_anchor.py", line 67, in test_known_newer_checkpoint_rejects_older_database
+    self.verify(
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/test_anchor.py", line 52, in verify
+    return self.execute(
+           ^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/test_anchor.py", line 42, in execute
+    self.assertIn(diagnostic, result.stderr.decode())
+AssertionError: 'witnessed reservation missing' not found in "/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/anchor.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_original_receipt_does_not_hide_changed_nonce_binding (test_anchor.CheckpointOracle.test_original_receipt_does_not_hide_changed_nonce_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/test_anchor.py", line 79, in test_original_receipt_does_not_hide_changed_nonce_binding
+    self.verify(
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/test_anchor.py", line 52, in verify
+    return self.execute(
+           ^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/test_anchor.py", line 42, in execute
+    self.assertIn(diagnostic, result.stderr.decode())
+AssertionError: 'witnessed reservation changed' not found in "/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/anchor.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_untrusted_checkpoint_pin_is_refused (test_anchor.CheckpointOracle.test_untrusted_checkpoint_pin_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/test_anchor.py", line 72, in test_untrusted_checkpoint_pin_is_refused
+    self.verify(self.database, "alpha", "wrong_anchor_pin_refused",
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/test_anchor.py", line 52, in verify
+    return self.execute(
+           ^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/test_anchor.py", line 42, in execute
+    self.assertIn(diagnostic, result.stderr.decode())
+AssertionError: 'checkpoint digest mismatch' not found in "/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/attempt-nonce-anchor/anchor.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.831s
+
+FAILED (failures=5)
+
+exit=1

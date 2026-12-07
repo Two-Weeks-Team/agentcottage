@@ -1,0 +1,20 @@
+{
+  "journal_id": "synthetic-journal-a",
+  "receipts": {
+    "c26cf10f17fa6ab5a78ebf26b6c740045b260e2cae9950e74579a604f9650d95": "ea784cecd31a3f8d271045b03447bb42595f827e272b29110a4c8cda6bc7d49e",
+    "f71af537c83b01d50e7383e3a8a102fd7cd66a9d7dd9298dea129c84ac63ebbe": "593012ac0d46f7bda6b77adbf7ed61d3e6a85a94b9863638fa098463493935ff"
+  },
+  "reservations": {
+    "9191919191919191919191919191919191919191919191919191919191919191": {
+      "attempt_id": "initial",
+      "cohort": "cohort-a",
+      "request_sha256": "9c324c32374247b37e8b33af23102b2a143cf296e0faecb034702601ccc861c3"
+    },
+    "9292929292929292929292929292929292929292929292929292929292929292": {
+      "attempt_id": "fresh-retry",
+      "cohort": "cohort-b",
+      "request_sha256": "11854a9ea799486f28b642d877325d0d57b738f2b4efb3f56e515cf6d2eb2fe1"
+    }
+  },
+  "schema": "agentcottage.attempt-nonce-checkpoint-development.v1"
+}
