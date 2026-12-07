@@ -1,6 +1,6 @@
 # AgentCottage hypothesis validation
 
-Execution record v1.27 · 2026-12-08
+Execution record v1.28 · 2026-12-08
 
 The native Codex Goal was activated in the dedicated Orca `hypothesis-validation` worktree. The initial `get_goal` returned null, `create_goal` returned active without a token budget, and a second `get_goal` verified active. The first Orca task note carries the exact local workspace and thread reference. The native tracker records execution status. The [live gate checkpoint](2026-12-07-LIVE-GATE-CHECKPOINT.md) records the missing inputs needed to resume the empirical work.
 
@@ -186,6 +186,11 @@ separate authorization. Sealed comparison, paired execution and real
 staffed-work measurement continue to use the acceptance conditions below.
 
 ## Execution order
+
+The reviewed Stage 1 methods package has a verified local snapshot
+and a concrete proposed private reference. Its authenticated remote
+receipt and independent observation remain pending. This commitment
+has methods-only scope. [Anchor preparation](2026-12-08-METHODS-ANCHOR-PREPARATION.md)
 
 1. Commit and remotely anchor [preregistration v2.0](PREREGISTRATION-V2.md) before holdout access, the native effect, or H3 assignment. Record the remote ref, tag object, push and server receipt timestamps, and exact files hashed. Record changes prospectively as numbered amendments with the evidence still withheld.
 2. Implement and locally verify the versioned Rust R2 candidate, modeled target and separate scorer under `docs/research/r2`. Add explicit development tests for unseen IDs, false closure, authorized advisory evidence, wrong selections through both arms, observer faults, and stale/conflicting authority. Retain failing probes and capture deterministic replay with locked dependencies. Push the exact PR head with an externally anchored executable and scorer manifest, then request independent sealed custody and review through the coordinator.
