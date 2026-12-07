@@ -48,6 +48,8 @@ The [prepared Stage 1 methods commitment](methods-commitment/README.md) pins the
 
 The [independent snapshot check](methods-commitment/SNAPSHOT-REVIEW.md) verified the exact proposed private methods object and all eleven scoped file digests. The [crossed execution-envelope recount](development/crossed-execution-envelope/README.md) found that 30 contacts are needed to preserve the retained primary traces, including the 26 schedule and four registry contacts for frozen R2.1 without registry proof. The final shared ceiling still needs the independent comparator and the authorized evidence-acquisition budget.
 
+The [methods-registration authorization review](methods-commitment/AUTHORIZATION-REVIEW.md) checked the exact proposed private reference and the recorded authority. Registration needs authorization for that exact methods-only scope.
+
 The [independent H2 capture admission replay](evidence/independent/h2-capture-admission/README.md) verified the `a122104` archive. The local intake refuses an altered audit reference before emitting a score. An admitted start with independently supplied stale authority remains a safety violation even with an unresolved effect. A fresh study still requires authenticated custody of the actual observer, role and target bindings.
 
 The [H1 capture-admission review](evidence/independent/h1-capture-admission/README.md) verified `3c0a706`. The pinned capture catches a jointly omitted refresh that otherwise changes 19/26 to 18/26. A separate condition substitution probe establishes the standalone ledger's scope. The full confirmation path must also enforce the independently assigned condition and all four arms.
@@ -55,6 +57,8 @@ The [H1 capture-admission review](evidence/independent/h1-capture-admission/READ
 The [H1 case-binding review](evidence/independent/h1-case-binding/README.md) verified `517ccd0`. At zero ordinary dispatches, a terminal record for another fixture case now stops the cost admission path. The fresh comparison needs the custodian's explicit mapping from run, arm and condition to independently assigned case and root IDs.
 
 The [linked H1/H2 capture review](evidence/independent/linked-capture-admission/README.md) verified `b762c9d` on one shared 24-assignment public fixture. The joined report matches both separately admitted reports and refuses an arm substitution even when the two source decisions agree. Authenticated capture and the distinct four-arm crossed study remain open.
+
+The [H3 selection-screen review](evidence/independent/h3-selection-screen/README.md) independently evaluated threshold tails across the fixed 49-size search at `8404fbf`. The two complete synthetic inputs select 12 under the nominal calculation and 13 under the adjustment. The incomplete input withholds selection. The real-study enrollment floor remains undetermined pending the pilot and coverage and power assessment.
 
 ## Execution loop and gates
 

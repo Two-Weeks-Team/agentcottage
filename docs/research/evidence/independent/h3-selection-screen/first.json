@@ -1,0 +1,23 @@
+{
+  "adjusted_per_size_tail": 0.0010204081632653062,
+  "by_grid": {
+    "incomplete": {
+      "adjusted": null,
+      "grid_complete": false,
+      "nominal": null
+    },
+    "null-boundary": {
+      "adjusted": 13,
+      "grid_complete": true,
+      "nominal": 12
+    },
+    "power-boundary": {
+      "adjusted": 13,
+      "grid_complete": true,
+      "nominal": 12
+    }
+  },
+  "criteria_checked_at_thresholds": 1022,
+  "max_worst_bound_tail_residual": "3.15806408802e-15",
+  "scope": "fixed public synthetic binomial selection screen"
+}

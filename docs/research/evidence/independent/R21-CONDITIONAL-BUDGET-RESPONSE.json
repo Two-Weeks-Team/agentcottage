@@ -1,0 +1,8 @@
+{
+  "scope": "independent project-internal visual review of conditional R2.1 arithmetic",
+  "session": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+  "request_id": "2d737948-8e2d-4cd4-a540-048c43f6df03",
+  "checked_utc": "2026-12-07T16:19:27Z",
+  "state": "done",
+  "response": "Visually inspected `AgentCottage-R21-Conditional-Budget.png` at commit `85a7ae2fb9d209e6e53cf685358147e1a0f0a5e7`, blob `630eb32ce9ee86183bcdce8a6a036491cd67732b`, at **`2026-12-07T16:19:27Z`**. The PNG SHA-256 matched `33eebcd308a8c813edd91d39b21d8ae1fbc3433ee0daed5d804c734b1d2f98fb`.\n\nThe image and sidecar match the frozen result. Against **26 broadcast contacts**, the conditional totals are **16** with all replies valid (**38.5% fewer**), **19** with three fallback contacts (**26.9% fewer**), and **20** with four fallback contacts (**23.1% fewer**). The dashed line correctly marks **18**, the largest integer that meets the 30% reduction target.\n\nThe chart labels the bars as fixed-mix conditional arithmetic and separately identifies **19/26 as the sole historical observation**. That run exceeded the cap. **No discrepancies found.** [Figure](https://github.com/Two-Weeks-Team/agentcottage/blob/85a7ae2fb9d209e6e53cf685358147e1a0f0a5e7/output/figures/AgentCottage-R21-Conditional-Budget.png) · [Frozen result](https://github.com/Two-Weeks-Team/agentcottage/blob/911707590b25d3ef649c68aa3000960bfccb7cdc/docs/research/2026-12-07-R21-FIRST-RESULT.md#L25-L37)"
+}
