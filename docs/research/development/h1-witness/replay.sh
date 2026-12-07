@@ -86,3 +86,30 @@ run audit-h1-ledger "$out/policy.json" "$(sha "$out/policy.json")" \
   "$ledger/allocation.fixture.json" "$(sha "$ledger/allocation.fixture.json")" > "$out/audit.json"
 cmp "$out/audit.json" "$ledger/audit-first.json"
 printf 'Witness preparation, candidate trace and metered accounting replayed\n'
+
+# Exercise each private parser with an otherwise correctly pinned input.
+private=NONPUBLIC-READBACK-TEST-SENTINEL
+jq --arg value "$private" '.routes[0].scope=$value' "$study/complete.directory.json" > "$out/invalid-directory.json"
+jq --arg value "$private" '.[$value]=true' "$study/trust.fixture.json" > "$out/invalid-trust.json"
+jq --arg value "$private" '.readbacks[0].outcome.state=$value' "$study/complete.capture.json" > "$out/invalid-capture.json"
+jq --arg sha "$(sha "$out/invalid-capture.json")" '.snapshots[0].snapshot_sha256=$sha' "$study/trust.fixture.json" > "$out/rebound-trust.json"
+reject_without_input() {
+  category=$1
+  directory=$2
+  trusted=$3
+  captured=$4
+  code=0
+  run prepare-h1-coverage "$directory" "$(sha "$directory")" "$trusted" "$(sha "$trusted")" "$captured" \
+    > "$out/private-error.out" 2> "$out/private-error.err" || code=$?
+  test "$code" -eq 2
+  test ! -s "$out/private-error.out"
+  rg -Fq "invalid $category at line " "$out/private-error.err"
+  if rg -Fq "$private" "$out/private-error.err"; then
+    printf 'private sentinel leaked in %s diagnostic\n' "$category" >&2
+    return 1
+  fi
+  printf '%s rejection omits input values (exit 2)\n' "$category"
+}
+reject_without_input 'witness directory' "$out/invalid-directory.json" "$study/trust.fixture.json" "$study/complete.capture.json"
+reject_without_input 'coverage trust manifest' "$study/complete.directory.json" "$out/invalid-trust.json" "$study/complete.capture.json"
+reject_without_input 'snapshot capture' "$study/complete.directory.json" "$out/rebound-trust.json" "$out/invalid-capture.json"

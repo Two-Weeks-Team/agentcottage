@@ -124,8 +124,8 @@ impl Trust {
         if digest_hex(bytes) != pin {
             return Err("coverage trust manifest does not match its pinned SHA-256".into());
         }
-        let input: TrustManifest =
-            serde_json::from_slice(bytes).map_err(|error| error.to_string())?;
+        let input: TrustManifest = serde_json::from_slice(bytes)
+            .map_err(|error| crate::private_json_error("coverage trust manifest", &error))?;
         if input.schema != TRUST_SCHEMA || !reference(&input.profile) || input.witnesses.len() != 3
         {
             return Err(

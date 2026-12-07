@@ -55,7 +55,8 @@ pub(crate) struct Prepared {
 }
 
 pub(crate) fn prepare(trust: &Trust, directory: &Case, bytes: &[u8]) -> Result<Prepared, String> {
-    model::validate_cases(std::slice::from_ref(directory))?;
+    model::validate_cases(std::slice::from_ref(directory))
+        .map_err(|_| "invalid witness directory scope or receipt fields")?;
     if directory.routes.iter().any(|route| route.receipt.is_some()) {
         return Err("the independent witness directory must omit remote receipts".into());
     }
@@ -69,7 +70,8 @@ pub(crate) fn prepare(trust: &Trust, directory: &Case, bytes: &[u8]) -> Result<P
     if digest_hex(bytes) != snapshot.snapshot_sha256 {
         return Err("private readbacks do not match the pinned snapshot digest".into());
     }
-    let capture: Capture = serde_json::from_slice(bytes).map_err(|error| error.to_string())?;
+    let capture: Capture = serde_json::from_slice(bytes)
+        .map_err(|error| crate::private_json_error("snapshot capture", &error))?;
     if capture.schema != SCHEMA
         || capture.case_id != directory.id
         || capture.root != directory.root

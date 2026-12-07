@@ -261,3 +261,36 @@ fn late_governing_truth_prevents_an_honest_statement() {
             .contains("invalid readback receipt")
     );
 }
+
+#[test]
+fn private_witness_input_values_never_appear_in_rejected_diagnostics() {
+    let private = "NONPUBLIC-READBACK-TEST-SENTINEL";
+    let mut input = directory();
+    input.id = private.into();
+    let captured = capture(&input);
+    let capture_bytes = serde_json::to_vec(&captured).unwrap();
+    let trust = pinned(&input, &capture_bytes);
+    input.routes[0].id.clear();
+    let directory_error = witness::prepare(&trust, &input, &capture_bytes).unwrap_err();
+    assert!(directory_error.contains("invalid witness directory"));
+    assert!(!directory_error.contains(private));
+    input.routes[0].id = "authorized-0".into();
+
+    let mut invalid_capture = serde_json::to_value(&captured).unwrap();
+    invalid_capture["readbacks"][0]["outcome"]["state"] = private.into();
+    let bytes = serde_json::to_vec(&invalid_capture).unwrap();
+    let trust = pinned(&input, &bytes);
+    let capture_error = witness::prepare(&trust, &input, &bytes).unwrap_err();
+    assert!(capture_error.contains("invalid snapshot capture"));
+    assert!(!capture_error.contains(private));
+
+    let invalid_trust = format!("{{\"{private}\":true}}");
+    let trust_error = Trust::from_pinned_bytes(
+        invalid_trust.as_bytes(),
+        &signed::digest_hex(invalid_trust.as_bytes()),
+    )
+    .err()
+    .unwrap();
+    assert!(trust_error.contains("invalid coverage trust manifest"));
+    assert!(!trust_error.contains(private));
+}

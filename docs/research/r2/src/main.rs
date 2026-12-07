@@ -37,6 +37,18 @@ fn read_pinned<T: DeserializeOwned>(path: &str, expected: &str) -> Result<T, Str
     serde_json::from_slice(&bytes).map_err(|error| format!("{path}: {error}"))
 }
 
+fn private_input(path: &str, label: &str) -> Result<Vec<u8>, String> {
+    fs::read(path).map_err(|error| format!("cannot read {label}: {}", error.kind()))
+}
+
+fn private_json_error(label: &str, error: &serde_json::Error) -> String {
+    format!(
+        "invalid {label} at line {} column {}",
+        error.line(),
+        error.column()
+    )
+}
+
 fn emit(output: &impl Serialize) -> Result<(), String> {
     let mut stdout = io::stdout().lock();
     serde_json::to_writer(&mut stdout, output).map_err(|error| error.to_string())?;
@@ -72,10 +84,15 @@ fn execute(args: &[String]) -> Result<u8, String> {
         [command, directory, directory_digest, trust, trust_digest, capture]
             if command == "prepare-h1-coverage" =>
         {
-            let directory = read_pinned(directory, directory_digest)?;
-            let trusted_bytes = fs::read(trust).map_err(|error| format!("{trust}: {error}"))?;
+            let directory_bytes = private_input(directory, "witness directory")?;
+            if signed::digest_hex(&directory_bytes) != *directory_digest {
+                return Err("witness directory does not match its pinned SHA-256".into());
+            }
+            let directory = serde_json::from_slice(&directory_bytes)
+                .map_err(|error| private_json_error("witness directory", &error))?;
+            let trusted_bytes = private_input(trust, "coverage trust manifest")?;
             let profile = signed::Trust::from_pinned_bytes(&trusted_bytes, trust_digest)?;
-            let capture_bytes = fs::read(capture).map_err(|error| format!("{capture}: {error}"))?;
+            let capture_bytes = private_input(capture, "snapshot capture")?;
             emit(&serde_json::json!({
                 "schema": "agentcottage.h1.witness-preparation.v1",
                 "directory_sha256": directory_digest,
