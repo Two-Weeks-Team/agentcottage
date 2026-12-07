@@ -31,10 +31,12 @@ def signer(actor, private_key):
     return {"actor_ref": actor, "public_key_hex": private_key.public_key().public_bytes_raw().hex()}
 
 
-def fixture(binary, dest, archive):
+def fixture(binary, dest, archive, *, adapt=None, registry_claim=None):
     labels = ("plan", "oracle", "runs", "roster", "cost", "scope", "observations")
     with tarfile.open(archive, "r:gz") as source:
         inputs = {name: json.load(source.extractfile(f"complete/{name}.json")) for name in labels}
+    if adapt is not None:
+        adapt(inputs)
     plan_pin, roster_pin = pin(inputs["plan"]), pin(inputs["roster"])
     all_endpoints = {(row["channel"], row["event"]["endpoint"]) for row in inputs["cost"]["meter"]}
     prefix = "source-fixture"
@@ -70,6 +72,10 @@ def fixture(binary, dest, archive):
             origin = observer
         elif outcome == "empty":
             reply = {"status": "empty", "origin_ref": origin}
+        elif request["channel"] == "registry":
+            assert outcome == "delivered" and registry_claim is not None
+            reply = {"status": "delivered_registry", "origin_ref": origin,
+                     "claim_json": encode(registry_claim).decode()}
         else:
             assert outcome == "delivered" and request["channel"] == "route"
             reply = {"status": "delivered_route", "origin_ref": origin, "attachments": [],
