@@ -71,3 +71,6 @@ $ cmp $STAGE/h1-batch-contacts.png $OUT/figure-replay/h1-batch-contacts.png
 exit=0
 $ cmp $STAGE/figure-evidence.json $OUT/figure-replay/figure-evidence.json
 exit=0
+
+A clean README replay exposed missing empty observer directories in the first packaging attempt.
+The corrected archive preserves those directories and every original file byte. Extraction and diff against the first run exited 0.
