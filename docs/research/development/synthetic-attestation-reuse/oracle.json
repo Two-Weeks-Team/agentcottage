@@ -12,7 +12,7 @@
     "replayed_status": {"contacts": [16, 27], "uses": [4, 0], "reason": ["qualified", "status"]},
     "status_timeout": {"contacts": [16, 27], "uses": [4, 0], "reason": ["qualified", "status"]},
     "altered_status": {"contacts": [16, 27], "uses": [4, 0], "reason": ["qualified", "status"]},
-    "signed_dissent": {"contacts": [30], "uses": [0], "reason": ["disagreement"]},
+    "signed_dissent": {"contacts": [31], "uses": [0], "reason": ["disagreement"]},
     "duplicate_role": {"contacts": [30], "uses": [0], "reason": ["quorum"]},
     "acquisition_timeout": {"contacts": [30], "uses": [0], "reason": ["no-proof"]},
     "fully_unavailable": {"contacts": [26], "uses": [0], "reason": ["no-proof"]},
