@@ -28,6 +28,8 @@ The [common response review](evidence/independent/common-reply-boundary/README.m
 
 The [follow-up exact-head review](evidence/independent/common-crossed-wrapper/README.md) reproduced the audit-before-score wrapper at `6616ab3`. The valid crossed score retains all 99 primary inconclusive cells. A relabeled input and an unpinned auditor both stopped before invoking the scorer. This supports the public development admission workflow. The actual comparison needs custody-controlled condition commitments and an authorized independent fourth arm.
 
+The [registry-origin and H3 development review](evidence/independent/registry-origin-h3-bounds/README.md) closed the claim-versus-empty registry response discrepancy at `a59ee2b`, while retaining the ordinary-route stops. It also independently reproduced the conditional H3 hard-support calculation at `25ea61d`, including the all-assigned denominators and the missing and stopped controls. Real hard-support certification, enrollment, feasibility and confirmatory H3 inference remain open.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |

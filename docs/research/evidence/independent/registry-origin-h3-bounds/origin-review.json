@@ -1,0 +1,60 @@
+{
+  "direct_decoder": {
+    "registry_claim": {
+      "diagnostic": "",
+      "exit": 0,
+      "normalized": {
+        "outcome": "origin_rejected",
+        "registry_coverage": null,
+        "route_reply": null,
+        "stop": false
+      }
+    },
+    "registry_empty": {
+      "diagnostic": "",
+      "exit": 0,
+      "normalized": {
+        "outcome": "origin_rejected",
+        "registry_coverage": null,
+        "route_reply": null,
+        "stop": false
+      }
+    },
+    "route_empty": {
+      "diagnostic": "broker empty origin mismatch",
+      "exit": 2,
+      "normalized": null
+    },
+    "route_receipt": {
+      "diagnostic": "broker route origin mismatch",
+      "exit": 2,
+      "normalized": null
+    }
+  },
+  "original_controls_preserved": true,
+  "registry_profiles": {
+    "empty_wrong_origin": {
+      "coverage": null,
+      "day": 81,
+      "registry": 1,
+      "routes": 4,
+      "status": "origin_rejected"
+    },
+    "explicit_empty": {
+      "coverage": null,
+      "day": 81,
+      "registry": 1,
+      "routes": 4,
+      "status": "empty"
+    },
+    "wrong_origin": {
+      "coverage": null,
+      "day": 81,
+      "registry": 1,
+      "routes": 4,
+      "status": "origin_rejected"
+    }
+  },
+  "replay_sha256": "330daed0f81bbd9a073914a4d0abb17382945d2e107bbeef1fcc18d452c4e13a",
+  "scope": "registry_origin_public_development_review"
+}

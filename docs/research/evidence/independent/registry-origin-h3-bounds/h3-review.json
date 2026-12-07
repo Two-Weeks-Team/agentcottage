@@ -1,0 +1,59 @@
+{
+  "bounds": {
+    "12": {
+      "cost": {
+        "assigned_per_arm": 12,
+        "conditional_upper": 631.603645801,
+        "scaled_denominator": 12,
+        "width_per_block": 2000
+      },
+      "quality": {
+        "assigned_per_arm": 12,
+        "conditional_upper": 0.656603646,
+        "scaled_denominator": 240,
+        "width_per_block": 40
+      },
+      "time": {
+        "assigned_per_arm": 12,
+        "conditional_upper": 560.943281221,
+        "scaled_denominator": 60,
+        "width_per_block": 9000
+      }
+    },
+    "60": {
+      "cost": {
+        "assigned_per_arm": 60,
+        "conditional_upper": 241.002757032,
+        "scaled_denominator": 60,
+        "width_per_block": 2000
+      },
+      "quality": {
+        "assigned_per_arm": 60,
+        "conditional_upper": 0.266002757,
+        "scaled_denominator": 1200,
+        "width_per_block": 40
+      },
+      "time": {
+        "assigned_per_arm": 60,
+        "conditional_upper": 209.402481329,
+        "scaled_denominator": 300,
+        "width_per_block": 9000
+      }
+    }
+  },
+  "heterogeneous_example": {
+    "observed_pooled_interval": [
+      0.6,
+      0.78
+    ],
+    "radius": 5.11104543370442
+  },
+  "missing_and_stopped_fixture_assertions_passed": true,
+  "quality_crossing_for_this_fixture": 2397,
+  "scope": "hypothetical_h3_hard_support_only",
+  "synthetic_intake_refusal": {
+    "diagnostic": "descriptive feasibility requires independently observed work episodes",
+    "exit": 2,
+    "stdout_empty": true
+  }
+}
