@@ -1,0 +1,17 @@
+{
+  "crate_head": "aee851c8e3a3714a056a48d5325200a960f596fc",
+  "crate_tree": "f8302431b3fece456e556f51b4af8511df66f835",
+  "release_sha256": "c438bb831d89e9554c568cd6062006c186504084e881088d3fd90717182b28d9",
+  "archive_head": "cae77dbbce9d6ae8cb92c32c3ec32f59cec968a7",
+  "archive_path": "docs/research/development/h3-blinded-review/first.tar.gz",
+  "archive_sha256": "a04af95da3b7a0918a8a3363e1e9894fd4e86afe4c95a4983fe389f2d7bd2ae3",
+  "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+  "authority": {
+    "scope": "development_fixture",
+    "cohort_id": "fixture-cohort",
+    "role_public_keys": {
+      "enrollment_steward": "9ae22ca75caf86f4371354cfc99b08cfc895db8605842ef655dfe5889e853aa7",
+      "scope_approver": "712702a62a36a0d4ff5569b1e688387f8f9dce46c237e16c4c679448ebe3aa5a"
+    }
+  }
+}

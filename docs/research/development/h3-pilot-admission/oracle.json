@@ -1,0 +1,21 @@
+{
+  "columns": ["admission", "blocks", "episodes", "slots", "issues"],
+  "cases": {
+    "complete_synthetic_scope": {"expected": ["qualified_fixture", 6, 18, 36, []]},
+    "missing_one_operator_consent": {"omit_enrollment": true, "expected": ["withheld", 6, 18, 36, ["missing_enrollment"]]},
+    "different_alias_same_subject": {"duplicate_subject": true, "expected": ["withheld", 6, 18, 36, ["duplicate_subject"]]},
+    "mismatched_qualification_record": {"wrong_qualification": true, "expected": ["withheld", 6, 18, 36, ["enrollment_reference_mismatch"]]},
+    "consent_expires_during_work": {"early_expiry": true, "expected": ["withheld", 6, 18, 36, ["enrollment_window_uncovered"]]},
+    "withdrawn_before_assigned_start": {"withdrawal": true, "expected": ["withheld", 6, 18, 36, ["known_withdrawal"]]},
+    "evaluator_aliases_coordinator": {"evaluator_coordinator": true, "expected": ["withheld", 6, 18, 36, ["role_subject_collision"]]},
+    "measurement_aliases_operator": {"measurement_operator": true, "expected": ["withheld", 6, 18, 36, ["role_subject_collision"]]},
+    "wrong_history_allowed": {"wrong_history": true, "expected": ["withheld", 6, 18, 36, ["history_or_currency_mismatch"]]},
+    "scope_budget_below_frozen_bounds": {"narrow_budget": true, "expected": ["withheld", 6, 18, 36, ["plan_exceeds_scope_budget"]]},
+    "scope_window_closes_early": {"narrow_window": true, "expected": ["withheld", 6, 18, 36, ["scope_window_uncovered"]]},
+    "scope_approver_frozen_at_work_open": {"late_scope": true, "expected": ["withheld", 6, 18, 36, ["late_scope_commitment"]]},
+    "mismatched_confirmation_phase": {"wrong_phase": true, "expected": ["withheld", 6, 18, 36, ["scope_binding_mismatch"]]},
+    "valid_roster_shape_invalid_enrollment_signature": {"bad_signature": true, "expected": ["withheld", 6, 18, 36, ["enrollment_signature_invalid"]]},
+    "missing_independent_cost_reference": {"missing_cost_reference": true, "expected": ["withheld", 6, 18, 36, ["missing_independent_evidence_ref"]]},
+    "grants_operating_scope_withdrawn_one_operator": {"withdrawal": true, "narrow_budget": true, "expected": ["withheld", 6, 18, 36, ["known_withdrawal", "plan_exceeds_scope_budget"]]}
+  }
+}
