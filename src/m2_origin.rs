@@ -1,12 +1,21 @@
 mod anchor;
+mod disposition;
+mod evidence;
+mod readback;
+mod receiver;
+mod target;
 
 pub use anchor::*;
+pub use disposition::*;
+pub use evidence::*;
+pub use readback::*;
+pub use receiver::M2Receiver;
 
 use crate::{
     Error, ExecutionIntent, ExecutionRequest, FixtureCaller, Ledger, StartAttempt, TargetSnapshot,
     appointment, execution, sha256,
 };
-use ed25519_dalek::{Signer, SigningKey};
+use ed25519_dalek::SigningKey;
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
@@ -59,6 +68,8 @@ pub struct M2StartReceipt {
     pub signer_pin: [u8; 32],
     pub preparation_digest: [u8; 32],
     pub baseline_digest: [u8; 32],
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub route_digest: Option<[u8; 32]>,
     pub request_digest: [u8; 32],
     pub request_id: [u8; 32],
     pub receiver_nonce: [u8; 32],
@@ -73,6 +84,8 @@ pub enum M2StartAttempt {
     Issued(Vec<u8>),
     /// Exact historical bytes. A replay cannot authorize another start.
     Replay(Vec<u8>),
+    /// Original owner-signed stale epoch refusal.
+    Revoked(Vec<u8>),
 }
 
 impl Ledger {
@@ -90,14 +103,8 @@ impl Ledger {
         let scope = &anchor.scope;
         let tx = self.write_transaction()?;
         require_origin(&tx, anchor, connection)?;
-        let now = clock()?;
-        require_lease(anchor, now)?;
         let preparation_digest = preparation.digest();
         let baseline_digest = baseline.digest();
-        if observed.observed_at > now {
-            return Err(Error::M2PreparationMismatch);
-        }
-
         if let Some(existing) = load_preparation(&tx, &scope.execution.id)? {
             existing.verify_evidence(anchor)?;
             if existing.preparation_digest != preparation_digest
@@ -105,7 +112,17 @@ impl Ledger {
             {
                 return Err(Error::M2PreparationMismatch);
             }
-            return Ok(execution::require_execution(&tx, &scope.execution.id)?.intent);
+            let execution = execution::require_execution(&tx, &scope.execution.id)?;
+            if execution.cancelled_at.is_some() {
+                return Err(Error::M2PreparationCancelled);
+            }
+            require_lease(anchor, clock()?)?;
+            return Ok(execution.intent);
+        }
+        let now = clock()?;
+        require_lease(anchor, now)?;
+        if observed.observed_at > now {
+            return Err(Error::M2PreparationMismatch);
         }
         if execution::load_execution(&tx, &scope.execution.id)?.is_some() {
             return Err(Error::M2PreparationMismatch);
@@ -165,6 +182,7 @@ impl Ledger {
         connection: &M2Connection,
         envelope: &M2Envelope,
         owner_key: &SigningKey,
+        route_proof: &M2Envelope,
         clock: impl Fn() -> Result<i64, Error>,
     ) -> Result<M2StartAttempt, Error> {
         if owner_key.verifying_key().to_bytes() != anchor.keys.owner {
@@ -177,11 +195,53 @@ impl Ledger {
         let prepared = require_preparation(&tx, anchor)?;
         validate_request(anchor, &prepared, &request)?;
 
-        if let Some(bytes) = recover_on(&tx, anchor, &prepared, &request, envelope)? {
+        if let Some(stored) = disposition::load_denial(&tx, &request, envelope)? {
+            if stored.kind == "offline" {
+                return Err(Error::M2OfflineFinal);
+            }
+            let route = anchor::decode_envelope(&stored.route_evidence)?;
+            disposition::verify_revocation(anchor, envelope, &request, &route, &stored.receipt)?;
+            return Ok(M2StartAttempt::Revoked(stored.receipt));
+        }
+        let cutoff = disposition::current_cutoff(&tx, anchor)?;
+        let historical = recover_on(&tx, anchor, &prepared, &request, envelope)?;
+        if cutoff.is_none()
+            && let Some(bytes) = historical
+        {
             return Ok(M2StartAttempt::Replay(bytes));
         }
         let now = clock()?;
         require_fresh(&request, now)?;
+        let request_digest = envelope.digest();
+        evidence::verify_route(anchor, connection, route_proof, request_digest, true, now)?;
+        if let Some((current_epoch, cutoff_at)) = cutoff {
+            if cutoff_at > now {
+                return Err(Error::M2RequestExpired);
+            }
+            let denial = M2RevocationDenial {
+                anchor_digest: anchor.digest(),
+                preparation_digest: prepared.preparation_digest,
+                request_id: request.request_id,
+                request_digest,
+                requested_epoch: request.epoch,
+                current_epoch,
+                cutoff_at,
+                refused_at: now,
+                route_digest: route_proof.digest(),
+            };
+            let bytes = anchor::encode(&evidence::sign(M2_REVOCATION_DOMAIN, &denial, owner_key)?)?;
+            disposition::store_denial(
+                &tx,
+                anchor,
+                &request,
+                envelope,
+                "revoked",
+                &bytes,
+                route_proof,
+            )?;
+            tx.commit()?;
+            return Ok(M2StartAttempt::Revoked(bytes));
+        }
         let scope = &anchor.scope;
         let outcome = execution::consume_execution_start_on(
             &tx,
@@ -197,12 +257,12 @@ impl Ledger {
             return Err(Error::M2RequestConflict);
         }
 
-        let request_digest = envelope.digest();
         let receipt = M2StartReceipt {
             anchor_digest: anchor.digest(),
             signer_pin: anchor.pin,
             preparation_digest: prepared.preparation_digest,
             baseline_digest: prepared.baseline_digest,
+            route_digest: Some(route_proof.digest()),
             request_digest,
             request_id: request.request_id,
             receiver_nonce: prepared.receiver_nonce,
@@ -211,24 +271,27 @@ impl Ledger {
             issued_at: start.started_at,
             expires_at: request.expires_at,
         };
-        let payload = anchor::encode(&receipt)?;
-        let signature = owner_key
-            .sign(&m2_signature_message(M2_RECEIPT_DOMAIN, &payload))
-            .to_bytes()
-            .to_vec();
-        let bytes = anchor::encode(&M2Envelope { payload, signature })?;
+        let bytes = anchor::encode(&evidence::sign(M2_RECEIPT_DOMAIN, &receipt, owner_key)?)?;
         tx.execute(
             "INSERT INTO m2_origin_starts
-                (execution_id, request_id, request_digest, request_envelope, receipt, receipt_digest)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+                (execution_id, request_id, request_digest, request_envelope, receipt, receipt_digest, route_evidence)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
             params![scope.execution.id, request.request_id, request_digest,
-                anchor::encode(envelope)?, bytes, sha256(&bytes)],
+                anchor::encode(envelope)?, bytes, sha256(&bytes), anchor::encode(route_proof)?],
         )?;
         let commit_time = clock()?;
         if commit_time < now {
             return Err(Error::M2RequestExpired);
         }
         require_fresh(&request, commit_time)?;
+        evidence::verify_route(
+            anchor,
+            connection,
+            route_proof,
+            request_digest,
+            true,
+            commit_time,
+        )?;
         tx.commit()?;
         Ok(M2StartAttempt::Issued(bytes))
     }
@@ -336,15 +399,32 @@ fn validate_request(
     prepared: &StoredPreparation,
     request: &M2StartRequest,
 ) -> Result<(), Error> {
+    validate_request_binding(anchor, prepared.preparation_digest, request)?;
+    validate_request_window(anchor, prepared.ready_at, request)
+}
+
+fn validate_request_binding(
+    anchor: &VerifiedM2Anchor,
+    preparation_digest: [u8; 32],
+    request: &M2StartRequest,
+) -> Result<(), Error> {
     if request.anchor_digest != anchor.digest()
-        || request.preparation_digest != prepared.preparation_digest
+        || request.preparation_digest != preparation_digest
         || request.request_id == [0; 32]
         || request.epoch != anchor.scope.authority.epoch
         || !matches_checkout(anchor, &request.checkout)
     {
         return Err(Error::M2RequestConflict);
     }
-    if request.issued_at < prepared.ready_at
+    Ok(())
+}
+
+fn validate_request_window(
+    anchor: &VerifiedM2Anchor,
+    ready_at: i64,
+    request: &M2StartRequest,
+) -> Result<(), Error> {
+    if request.issued_at < ready_at
         || request.issued_at < anchor.scope.lease.from
         || request.expires_at > anchor.scope.lease.until
         || request.expires_at <= request.issued_at
@@ -426,6 +506,7 @@ struct StoredStart {
     request_envelope: Vec<u8>,
     bytes: Vec<u8>,
     digest: [u8; 32],
+    route_evidence: Option<Vec<u8>>,
 }
 
 fn recover_on(
@@ -436,13 +517,15 @@ fn recover_on(
     envelope: &M2Envelope,
 ) -> Result<Option<Vec<u8>>, Error> {
     let stored = connection.query_row(
-        "SELECT s.execution_id, e.started_at, s.request_digest, s.request_envelope, s.receipt, s.receipt_digest
+        "SELECT s.execution_id, e.started_at, s.request_digest, s.request_envelope, s.receipt, s.receipt_digest,
+                s.route_evidence
          FROM m2_origin_starts s JOIN execution_outbox e ON e.id = s.execution_id
          WHERE s.request_id = ?1",
         [request.request_id],
         |row| Ok(StoredStart {
             id: row.get(0)?, started_at: row.get(1)?, request_digest: row.get(2)?,
             request_envelope: row.get(3)?, bytes: row.get(4)?, digest: row.get(5)?,
+            route_evidence: row.get(6)?,
         }),
     ).optional()?;
     let Some(stored) = stored else {
@@ -458,11 +541,28 @@ fn recover_on(
     }
     let signed = anchor::decode_envelope(&stored.bytes)?;
     let receipt: M2StartReceipt = anchor::open(M2_RECEIPT_DOMAIN, &signed, &anchor.keys.owner)?;
+    let route_digest = stored
+        .route_evidence
+        .as_deref()
+        .map(|bytes| {
+            let proof = anchor::decode_envelope(bytes)?;
+            evidence::verify_route(
+                anchor,
+                &anchor.scope.connection,
+                &proof,
+                stored.request_digest,
+                true,
+                stored.started_at,
+            )?;
+            Ok::<_, Error>(proof.digest())
+        })
+        .transpose()?;
     let expected = M2StartReceipt {
         anchor_digest: anchor.digest(),
         signer_pin: anchor.pin,
         preparation_digest: prepared.preparation_digest,
         baseline_digest: prepared.baseline_digest,
+        route_digest,
         request_digest: stored.request_digest,
         request_id: request.request_id,
         receiver_nonce: prepared.receiver_nonce,
