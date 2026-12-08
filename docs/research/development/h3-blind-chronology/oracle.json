@@ -1,0 +1,19 @@
+{
+  "assigned_slots": 36,
+  "assigned_episodes": 18,
+  "unsubmitted_slots": 34,
+  "joined_evaluations": 1,
+  "pending_evaluations": 1,
+  "unresolved_critical_incidents": 1,
+  "empirical_episodes_admitted": 0,
+  "cases": {
+    "ordered": {"chronology": "qualified_fixture", "failed": [], "unresolved": []},
+    "early_unblind": {"chronology": "failed", "failed": ["assessment_before_unblind", "enrollment_close_before_unblind"], "unresolved": []},
+    "late_assignment": {"chronology": "failed", "failed": ["assignment_before_work"], "unresolved": []},
+    "overlap": {"chronology": "inconclusive", "failed": [], "unresolved": ["assessment_before_unblind"]},
+    "missing_close": {"chronology": "inconclusive", "failed": [], "unresolved": ["enrollment_close_before_unblind"]},
+    "multiple_unblinds": {"chronology": "failed", "failed": ["single_unblind"], "unresolved": []},
+    "tied_tick": {"chronology": "inconclusive", "failed": [], "unresolved": ["assessment_before_unblind"]},
+    "early_unblind_missing_close": {"chronology": "failed", "failed": ["assessment_before_unblind"], "unresolved": ["enrollment_close_before_unblind"]}
+  }
+}

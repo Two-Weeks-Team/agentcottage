@@ -1,0 +1,28 @@
+{
+  "scope": "disclosed_h3_independent_chronology_fixture",
+  "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+  "recorders": {
+    "assignment_committed": "fixture-coordinator-clock",
+    "enrollment_closed": "fixture-custodian-clock",
+    "blinded_queue_opened": "fixture-evaluator-clock",
+    "assessment_sealed": "fixture-evaluator-clock",
+    "unblinded": "fixture-custodian-clock"
+  },
+  "baseline": {
+    "assignment_committed": [990000, 990010],
+    "enrollment_closed": [1720000, 1720010],
+    "blinded_queue_opened": [1710000, 1710010],
+    "assessment_sealed": [1730000, 1730010],
+    "unblinded": [1740000, 1740010]
+  },
+  "alternatives": {
+    "ordered": {},
+    "early_unblind": {"unblinded": [1715000, 1715010]},
+    "late_assignment": {"assignment_committed": [1000100, 1000110]},
+    "overlap": {"assessment_sealed": [1735000, 1740005]},
+    "missing_close": {"enrollment_closed": null},
+    "multiple_unblinds": {"extra_unblind": [1750000, 1750010]},
+    "tied_tick": {"assessment_sealed": [1740000, 1740000], "unblinded": [1740000, 1740000]},
+    "early_unblind_missing_close": {"unblinded": [1715000, 1715010], "enrollment_closed": null}
+  }
+}
