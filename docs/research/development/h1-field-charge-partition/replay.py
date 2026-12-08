@@ -1,5 +1,6 @@
 """Run the frozen synthetic physical-charge partition controls."""
 
+import argparse
 from copy import deepcopy
 from fractions import Fraction
 import json
@@ -77,5 +78,27 @@ def replay():
             "empirical_primary_credit": 0, "cases": results}
 
 
+def inventory_replay():
+    fixture = json.loads((HERE / "fixture.json").read_bytes())
+    controls = json.loads((HERE / "inventory-controls.json").read_bytes())
+    results = {}
+    for name, control in controls["cases"].items():
+        records = capture_fixture(fixture, fixture["cases"][control["frame_case"]])
+        records = [record for record in records if record["id"] not in control.get("remove", [])]
+        if "extra" in control:
+            extra = control["extra"]
+            records.append({"id": extra, "frame": fixture["frame"], "cluster": None,
+                            "beneficiaries": ["candidate"], "endpoint": extra, "outcome": "addressed"})
+        submitted = deepcopy(records)
+        audit = {"source": "exact", "grant": "valid"}
+        result = assess(fixture, {"closed": True, "records": records}, submitted, audit)
+        results[name] = {**result, "submitted_only_point": submitted_only_cost(fixture, submitted)}
+    return {"scope": "synthetic_preparation_slot_coverage", "observed_field_assignments": 0,
+            "empirical_primary_credit": 0, "cases": results}
+
+
 if __name__ == "__main__":
-    print(json.dumps(replay(), indent=2, sort_keys=True))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inventory", action="store_true", help="Replay independent slot roster controls")
+    args = parser.parse_args()
+    print(json.dumps(inventory_replay() if args.inventory else replay(), indent=2, sort_keys=True))

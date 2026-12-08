@@ -1,0 +1,20 @@
+{
+  "columns": ["traffic", "decision", "physical_charges", "candidate_point", "broadcast_point", "savings", "issues", "submitted_only_point"],
+  "cases": {
+    "both_omit_charged": {
+      "frame_case": "ten_closed",
+      "remove": ["prep-8", "prep-9"],
+      "expected": ["unverified_partition", "inconclusive", 50, null, null, null, ["capture_inventory_mismatch"], "4/13"]
+    },
+    "both_omit_verified_zeros": {
+      "frame_case": "eight_closed",
+      "remove": ["prep-8", "prep-9"],
+      "expected": ["unverified_partition", "inconclusive", 50, null, null, null, ["capture_inventory_mismatch"], "4/13"]
+    },
+    "both_accept_unassigned_address": {
+      "frame_case": "eight_closed",
+      "extra": "prep-10",
+      "expected": ["unverified_partition", "inconclusive", 51, null, null, null, ["capture_inventory_mismatch"], "31/104"]
+    }
+  }
+}
