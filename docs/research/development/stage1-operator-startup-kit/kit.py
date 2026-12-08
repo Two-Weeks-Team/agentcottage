@@ -30,7 +30,8 @@ def manifest(entries):
 def verified_frame(raw, root, pins):
     start = json.loads(raw)
     if (set(start) != {"schema", "directory_json", "trust_json"} or start["schema"] != STARTUP_SCHEMA
-            or any(digest(start[name + "_json"].encode()) != pins[name] for name in ("directory", "trust"))):
+            or any(digest(start[name + "_json"].encode()) != pins[name] for name in ("directory", "trust"))
+            or json.dumps(start, sort_keys=True, separators=(",", ":")).encode() + b"\n" != raw):
         raise ValueError(f"different startup bytes for {root}")
     directory = json.loads(start["directory_json"])
     if directory["id"] != root:
@@ -56,7 +57,7 @@ def build(archive_path, out):
                 raise ValueError(f"startup depends on arm or profile for {root}")
             raw = frames.pop()
             routes += verified_frame(raw, root, pins)
-            entries[frame_path(root)] = raw + b"\n"
+            entries[frame_path(root)] = raw
     if (len(frozen["roots"]), checked, routes) != (frozen["expected_roots"], frozen["expected_startups"], frozen["expected_routes"]):
         raise ValueError("fixture denominator differs")
     out.mkdir()
@@ -64,27 +65,43 @@ def build(archive_path, out):
     for name, data in entries.items():
         (out / name).write_bytes(data)
     (out / "SHA256SUMS").write_bytes(manifest(entries))
+    verify(out)
     return {"scope": "disclosed_development_startup_only", "literal_startups_matched": checked,
             "released_root_frames": len(frozen["roots"]), "eligible_schedule_routes": routes,
             "policy_launches": 0, "independent_comparator_credit": 0, "empirical_primary_credit": 0}
 
 
 def verify(folder):
-    entries = {
-        path.relative_to(folder).as_posix(): path.read_bytes()
-        for path in folder.rglob("*")
-        if path.is_file() and path.name != "SHA256SUMS"
-    }
-    if manifest(entries) != (folder / "SHA256SUMS").read_bytes():
+    frozen = fixture()
+    start_path = folder / "startups"
+    if (folder.is_symlink() or start_path.is_symlink()
+            or {path.name for path in folder.iterdir()} != {"startups", "README.md", "SHA256SUMS"}
+            or not start_path.is_dir()
+            or {path.name for path in start_path.iterdir()} != {f"{root}.ndjson" for root in frozen["roots"]}):
+        raise ValueError("operator kit members differ from allowlist")
+
+    names = ["README.md", "SHA256SUMS", *(frame_path(root) for root in frozen["roots"])]
+    entries = {}
+    for name in names:
+        path = folder / name
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"operator kit entry is not a regular file: {name}")
+        entries[name] = path.read_bytes()
+    checksum = entries.pop("SHA256SUMS")
+    if entries["README.md"] != (HERE / "OPERATOR.md").read_bytes():
+        raise ValueError("protocol note differs")
+    for root, pins in frozen["roots"].items():
+        verified_frame(entries[frame_path(root)], root, pins)
+    if manifest(entries) != checksum:
         raise ValueError("checksum mismatch")
 
 
 if __name__ == "__main__":
-    action, *paths = sys.argv[1:]
     try:
-        if action == "build":
+        action, *paths = sys.argv[1:]
+        if action == "build" and len(paths) == 2:
             print(json.dumps(build(*map(Path, paths)), sort_keys=True))
-        elif action == "verify":
+        elif action == "verify" and len(paths) == 1:
             verify(Path(paths[0]))
         else:
             raise ValueError("unknown command")

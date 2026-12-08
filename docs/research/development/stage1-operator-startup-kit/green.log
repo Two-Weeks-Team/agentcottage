@@ -1,0 +1,10 @@
+$ timeout 15 python3 -B test_kit.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz -v
+test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) ... ok
+test_exact_payload_contains_twelve_equal_root_frames (__main__.OperatorKit.test_exact_payload_contains_twelve_equal_root_frames) ... ok
+test_self_consistent_checksums_do_not_admit_replies_or_changed_startup (__main__.OperatorKit.test_self_consistent_checksums_do_not_admit_replies_or_changed_startup) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.512s
+
+OK
+exit=0
