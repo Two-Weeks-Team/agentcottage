@@ -1,0 +1,13 @@
+{
+  "scope": "project_internal_development_fixture",
+  "checked_utc": "2026-12-08T07:20:32Z",
+  "draft_head": "0217393947c9699e61f33eaccbcb1b16acdaae7f",
+  "completion": {
+    "requestId": "05d12eb6-56eb-489a-a002-fe3995c54e79",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**지난 두 Important 모두 해결됐습니다. 남은 Critical 0 / Important 0 / Minor 0.** `2026-12-08T07:20:32Z`에 별도 Git 아카이브에서 확인했습니다.\n\n- 이전 패키지에서 합성 적격으로 처리되던 **서명된 음수 철회 시각**은 수정본에서 `enrollment_structure_invalid`와 `missing_enrollment`을 남기고 입장을 보류했습니다. Boolean `true`와 `false`도 같은 방식으로 보류했습니다.\n- **시각 0**과 **활동 창 종료 1ms 전**은 `known_withdrawal`로 보류됐습니다. **정확한 종료 시각**은 동결된 반열림 구간 모델에서 비중첩으로 처리됐습니다. 자격 참조 누락과 확인된 철회를 함께 준 최초 대조에서도 철회가 보존됐습니다.\n- 전체 **29건 모두 6개 삼인조·18개 에피소드·36개 슬롯**을 유지했습니다. 실제 승인·시작·관측 산입은 각각 **0건**입니다. 기존 25건의 JSON·서명 영수증·PNG는 바이트가 동일했고, 새 영수증의 Ed25519 서명 8개도 별도로 검증했습니다.\n\n| 대상 | Exact head |\n|---|---|\n| 패키지 | `0217393947c9699e61f33eaccbcb1b16acdaae7f` |\n| 코드·추가 결과 | `6a31b3fc01594c9e04923b33240d5a185a34eab4` |\n| 사전 동결·Red | `c369843b7dc1af6db6729780a974ae4df7bba985` |\n| 이전 패키지 | `ccaa3575bc9fe36426ba7017324ebf7d211f25b8` |\n\n| 확인 명령 | Exit |\n|---|---|\n| `git archive`, `tar -xOzf … plan.json`, `shasum -a 256 -c SHA256SUMS` | `0`, 패키지 32/32 |\n| `timeout 15 python3 -B -m unittest -v test_admit` | 이전 `0`·25건, 수정본 `0`·4개 메서드 29건, Red `1`·음수 대조 1건 실패 |\n| `timeout 20 python3 -B replay.py …` 기본·`--binding`·`--withdrawal`·`--timestamp`, `render.py`, `cmp` | 모두 `0`, 기존 바이트 보존 및 신규 보고서·영수증 재현 |\n| 잠금 릴리스의 `describe`, `prepare-contrasts`에 공개 합성 관측 입력 사용 | 각각 `2`, stdout 0바이트 |\n| `git diff --check` | `2`, 보존된 `timestamp-red.log`의 줄 끝 공백 1건. 해당 로그를 제외하면 `0` |\n\n| 객체 | SHA-256 |\n|---|---|\n| 기존 잠금 Rust 릴리스 | `c438bb831d89e9554c568cd6062006c186504084e881088d3fd90717182b28d9` |\n| `plan.json` | `b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629` |\n| `SHA256SUMS` | `43848094d17bab65e27df02727621d90c38adf9769df055406df8d18b7bbcab3` |\n| `timestamp.json` | `903fe77773868c2945126c4842dc1be48dceb2458b93d08cfc2259d76710aefa` |\n| `timestamp-receipts.json` | `f0286b11656fcc198b05c09313e2d330d26c41f56799e36792559e98c3b5f66f` |\n| 기존 `pilot-admission.png` | `c1ea7c70a317b5c6e119423729f9a55a912f0a096330952305d8b93e416c5d3b` |"
+}
