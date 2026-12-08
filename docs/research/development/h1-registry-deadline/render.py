@@ -27,7 +27,9 @@ def render(source, output):
     ax.axhline(next(iter(candidate)), color="#943f36", linestyle="--", zorder=4, label="Candidate, 18")
     ax.axhline(next(iter(broadcast)), color="#233f56", linestyle=":", zorder=4, label="Frozen schedule broadcast, 26")
     for index, value in enumerate(contacts):
-        ax.text(index, value + 0.51, str(value), ha="center", fontsize=10, color=ink)
+        inside = value < next(iter(candidate))
+        ax.text(index, value - 1.65 if inside else value + 0.51, str(value), ha="center", fontsize=10,
+                color="white" if inside else ink)
     ax.set_xticks(range(len(labels)), labels, color=ink)
     ax.set_ylabel("Charged addressed contacts", color=ink)
     ax.set_ylim(0, 33)
@@ -36,9 +38,9 @@ def render(source, output):
     ax.grid(axis="y", alpha=0.23)
     for name in ("top", "right"):
         ax.spines[name].set_visible(False)
-    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=3, fontsize=9)
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=3, fontsize=9)
     fig.subplots_adjust(left=0.095, right=0.965, top=0.78, bottom=0.24)
-    fig.text(0.07, 0.045, "Four registry attempts per scenario   ·   12/12 exact sources per executed arm   ·   Zero field credit",
+    fig.text(0.07, 0.032, "Four registry attempts per scenario   ·   12/12 exact sources per executed arm   ·   Zero field credit",
              fontsize=9, color=muted)
     fig.savefig(output, dpi=160, metadata={"Software": "AgentCottage development replay"})
     plt.close(fig)
