@@ -9,6 +9,7 @@
     "other_launch_binary": "launch binary differs",
     "other_launch_adapter": "launch adapter differs",
     "other_run": "run binding differs",
-    "missing_terminal": "terminal observation differs"
+    "missing_terminal": "terminal observation differs",
+    "boolean_dispatch_ordinal": "dispatch binding differs"
   }
 }

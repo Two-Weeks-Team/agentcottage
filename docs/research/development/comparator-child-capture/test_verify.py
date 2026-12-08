@@ -46,6 +46,10 @@ class CaptureOracle(unittest.TestCase):
             self.assertNotEqual(raw, changed)
             self.assertEqual(json.loads(raw), json.loads(changed))
             reparsed[1]["reply"] = changed
+            mislabeled = deepcopy(turns)
+            request = json.loads(turns[0]["request"])
+            request["sequence"] = True
+            mislabeled[0]["request"] = json.dumps(request) + "\n"
             startup = json.loads(child["startup"])
             startup["reply"] = json.loads(turns[0]["reply"])
             return {
@@ -58,6 +62,7 @@ class CaptureOracle(unittest.TestCase):
                 "other_launch_adapter": {**base, "driver_sha256": "a" * 64},
                 "other_run": {**base, "run": "foreign-run"},
                 "missing_terminal": edit_child("terminal", ""),
+                "boolean_dispatch_ordinal": edit_child("turns", mislabeled),
             }
 
         controls = make_controls(self.capture)
