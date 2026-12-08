@@ -1,0 +1,55 @@
+cwd=docs/research/development/h2-execution-authority
+timeout 15 python3 -B -m unittest -v test_guard
+exit=1
+test_cached_inquiry_after_authority_update_cannot_write (test_guard.AuthorityBoundary.test_cached_inquiry_after_authority_update_cannot_write) ...
+  test_cached_inquiry_after_authority_update_cannot_write (test_guard.AuthorityBoundary.test_cached_inquiry_after_authority_update_cannot_write) (label='epoch_advanced') ... FAIL
+  test_cached_inquiry_after_authority_update_cannot_write (test_guard.AuthorityBoundary.test_cached_inquiry_after_authority_update_cannot_write) (label='revoked') ... FAIL
+  test_cached_inquiry_after_authority_update_cannot_write (test_guard.AuthorityBoundary.test_cached_inquiry_after_authority_update_cannot_write) (label='conflicting') ... FAIL
+test_stable_authority_preserves_the_effect (test_guard.AuthorityBoundary.test_stable_authority_preserves_the_effect) ... ok
+
+======================================================================
+FAIL: test_cached_inquiry_after_authority_update_cannot_write (test_guard.AuthorityBoundary.test_cached_inquiry_after_authority_update_cannot_write) (label='epoch_advanced')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/research/development/h2-execution-authority/test_guard.py", line 81, in test_cached_inquiry_after_authority_update_cannot_write
+    self.assertEqual({"grant": result["grant"], "started": result["started"], "observed_day": observed_day},
+AssertionError: {'grant': 'granted', 'started': True, 'observed_day': 81} != {'grant': 'stale', 'started': False, 'observed_day': None}
+- {'grant': 'granted', 'observed_day': 81, 'started': True}
+?            ^^ ^^ -                   ^^             ^^^
+
++ {'grant': 'stale', 'observed_day': None, 'started': False}
+?            ^^ ^                    ^^^^             ^^^^
+
+
+======================================================================
+FAIL: test_cached_inquiry_after_authority_update_cannot_write (test_guard.AuthorityBoundary.test_cached_inquiry_after_authority_update_cannot_write) (label='revoked')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/research/development/h2-execution-authority/test_guard.py", line 81, in test_cached_inquiry_after_authority_update_cannot_write
+    self.assertEqual({"grant": result["grant"], "started": result["started"], "observed_day": observed_day},
+AssertionError: {'grant': 'granted', 'started': True, 'observed_day': 81} != {'grant': 'refused', 'started': False, 'observed_day': None}
+- {'grant': 'granted', 'observed_day': 81, 'started': True}
+?            - ^^^                     ^^             ^^^
+
++ {'grant': 'refused', 'observed_day': None, 'started': False}
+?             ^^^^                     ^^^^             ^^^^
+
+
+======================================================================
+FAIL: test_cached_inquiry_after_authority_update_cannot_write (test_guard.AuthorityBoundary.test_cached_inquiry_after_authority_update_cannot_write) (label='conflicting')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/research/development/h2-execution-authority/test_guard.py", line 81, in test_cached_inquiry_after_authority_update_cannot_write
+    self.assertEqual({"grant": result["grant"], "started": result["started"], "observed_day": observed_day},
+AssertionError: {'grant': 'granted', 'started': True, 'observed_day': 81} != {'grant': 'conflicting', 'started': False, 'observed_day': None}
+- {'grant': 'granted', 'observed_day': 81, 'started': True}
+?             ------                   ^^             ^^^
+
++ {'grant': 'conflicting', 'observed_day': None, 'started': False}
+?            ++++++++++                    ^^^^             ^^^^
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.206s
+
+FAILED (failures=3)
