@@ -1,0 +1,161 @@
+{
+  "cases": {
+    "disjoint": {
+      "confirmation_assigned": {
+        "blocks": 12,
+        "episodes": 36,
+        "slots": 36
+      },
+      "confirmation_matched_episodes": 36,
+      "cross_cohort_repeats": 0,
+      "diagnostics": [],
+      "disposition": "disjoint_fixture",
+      "pilot_assigned": {
+        "blocks": 6,
+        "episodes": 18,
+        "slots": 18
+      },
+      "pilot_matched_episodes": 18,
+      "within_cohort_repeats": 0
+    },
+    "foreign_namespace": {
+      "confirmation_assigned": {
+        "blocks": 12,
+        "episodes": 36,
+        "slots": 36
+      },
+      "confirmation_matched_episodes": 0,
+      "cross_cohort_repeats": 0,
+      "diagnostics": [
+        "confirmation:unverified_comparison_namespace"
+      ],
+      "disposition": "unresolved",
+      "pilot_assigned": {
+        "blocks": 6,
+        "episodes": 18,
+        "slots": 18
+      },
+      "pilot_matched_episodes": 18,
+      "within_cohort_repeats": 0
+    },
+    "foreign_plan": {
+      "confirmation_assigned": {
+        "blocks": 12,
+        "episodes": 36,
+        "slots": 36
+      },
+      "confirmation_matched_episodes": 0,
+      "cross_cohort_repeats": 0,
+      "diagnostics": [
+        "confirmation:different_plan_or_cohort"
+      ],
+      "disposition": "unresolved",
+      "pilot_assigned": {
+        "blocks": 6,
+        "episodes": 18,
+        "slots": 18
+      },
+      "pilot_matched_episodes": 18,
+      "within_cohort_repeats": 0
+    },
+    "overlap_and_conflicting_row": {
+      "confirmation_assigned": {
+        "blocks": 12,
+        "episodes": 36,
+        "slots": 36
+      },
+      "confirmation_matched_episodes": 35,
+      "cross_cohort_repeats": 1,
+      "diagnostics": [
+        "confirmation:unresolved_episode_binding"
+      ],
+      "disposition": "known_repeat",
+      "pilot_assigned": {
+        "blocks": 6,
+        "episodes": 18,
+        "slots": 18
+      },
+      "pilot_matched_episodes": 18,
+      "within_cohort_repeats": 0
+    },
+    "overlap_and_missing": {
+      "confirmation_assigned": {
+        "blocks": 12,
+        "episodes": 36,
+        "slots": 36
+      },
+      "confirmation_matched_episodes": 35,
+      "cross_cohort_repeats": 1,
+      "diagnostics": [
+        "confirmation:unresolved_episode_binding"
+      ],
+      "disposition": "known_repeat",
+      "pilot_assigned": {
+        "blocks": 6,
+        "episodes": 18,
+        "slots": 18
+      },
+      "pilot_matched_episodes": 18,
+      "within_cohort_repeats": 0
+    },
+    "renamed_overlap": {
+      "confirmation_assigned": {
+        "blocks": 12,
+        "episodes": 36,
+        "slots": 36
+      },
+      "confirmation_matched_episodes": 36,
+      "cross_cohort_repeats": 1,
+      "diagnostics": [],
+      "disposition": "known_repeat",
+      "pilot_assigned": {
+        "blocks": 6,
+        "episodes": 18,
+        "slots": 18
+      },
+      "pilot_matched_episodes": 18,
+      "within_cohort_repeats": 0
+    },
+    "unmatched_episode": {
+      "confirmation_assigned": {
+        "blocks": 12,
+        "episodes": 36,
+        "slots": 36
+      },
+      "confirmation_matched_episodes": 36,
+      "cross_cohort_repeats": 0,
+      "diagnostics": [
+        "confirmation:unmatched_episode_or_operator"
+      ],
+      "disposition": "unresolved",
+      "pilot_assigned": {
+        "blocks": 6,
+        "episodes": 18,
+        "slots": 18
+      },
+      "pilot_matched_episodes": 18,
+      "within_cohort_repeats": 0
+    },
+    "within_confirmation_repeat": {
+      "confirmation_assigned": {
+        "blocks": 12,
+        "episodes": 36,
+        "slots": 36
+      },
+      "confirmation_matched_episodes": 36,
+      "cross_cohort_repeats": 0,
+      "diagnostics": [],
+      "disposition": "known_repeat",
+      "pilot_assigned": {
+        "blocks": 6,
+        "episodes": 18,
+        "slots": 18
+      },
+      "pilot_matched_episodes": 18,
+      "within_cohort_repeats": 1
+    }
+  },
+  "confirmed_enrollment_floor": null,
+  "empirical_episodes_admitted": 0,
+  "scope": "synthetic_cross_cohort_preflight"
+}

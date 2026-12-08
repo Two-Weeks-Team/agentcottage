@@ -1,0 +1,9 @@
+$ timeout 12 python3 -B -m unittest -v test_audit
+test_every_outcome_preserves_assigned_denominators_and_fixture_scope (test_audit.CohortLinkage.test_every_outcome_preserves_assigned_denominators_and_fixture_scope) ... ok
+test_exact_outcomes_use_subject_linkage_and_keep_missingness (test_audit.CohortLinkage.test_exact_outcomes_use_subject_linkage_and_keep_missingness) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.012s
+
+OK
+exit=0
