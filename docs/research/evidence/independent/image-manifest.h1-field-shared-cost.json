@@ -1,0 +1,266 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "plan",
+      "kind": "design",
+      "head": "2bba7edccd7b61588eed83c0e784ad67827af11c",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-shared-cost/PLAN.md",
+      "sha256": "7a6e8a2dfb8d8607c23f0b0799d37ff71d38c0e898c295a3ae9adc1f602b9a04",
+      "provenance": "Frozen synthetic fixed-frame overhead assumptions."
+    },
+    {
+      "id": "fixture",
+      "kind": "design",
+      "head": "2bba7edccd7b61588eed83c0e784ad67827af11c",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-shared-cost/fixture.json",
+      "sha256": "61bb171e9a4659c2fd06b3d4ab1d5e4bcbe21b19f9435c22b4f6501854d3a9a6",
+      "provenance": "Eleven fixed accounting controls and full four-draw enumeration."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "head": "2bba7edccd7b61588eed83c0e784ad67827af11c",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-shared-cost/oracle.json",
+      "sha256": "6ae6409e139ad671442ba80042ec73f9055d8f81a9db428d8783664ea0a9e2c9",
+      "provenance": "Precommitted exact rational threshold and averaging cases."
+    },
+    {
+      "id": "first",
+      "kind": "source_data",
+      "head": "ccae77fe79b4dc8630484847d98ba047d8dabbb3",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-shared-cost/first.json",
+      "sha256": "6347f4b8d37f36688b18afd76d986afaf3a878bee6396dda9bf061a15baf9f8e",
+      "provenance": "First synthetic cohort cost results and derived preparation bounds."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "ccae77fe79b4dc8630484847d98ba047d8dabbb3",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-shared-cost/render.py",
+      "sha256": "9716f1e71dc81791b86197aa9aedc93f7d779fa472a6b46191cdd89a53ba8076",
+      "provenance": "Draw the five modeled savings cases from exact proportions."
+    },
+    {
+      "id": "figure",
+      "kind": "original_image",
+      "head": "ccae77fe79b4dc8630484847d98ba047d8dabbb3",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-shared-cost/shared-cost.png",
+      "sha256": "122671b985ed9cef18535ab54d9593ea20a137f782256f6d5a8034becfe3121a",
+      "provenance": "Opened conditional figure for the exact modeled outcomes."
+    },
+    {
+      "id": "estimator",
+      "kind": "source_data",
+      "head": "ccae77fe79b4dc8630484847d98ba047d8dabbb3",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-sampling/sampling.py",
+      "sha256": "f327537e34240ae31e1c17c42376af45eb6c10d3f7a5a7619a194ecc983eea63",
+      "provenance": "Reused unchanged finite-frame estimator."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "head": "ad834b5cbbcfe8875aa02f747076f22afc89b179",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-shared-cost/SHA256SUMS",
+      "sha256": "3e526a1a4640733f230eaf2aed89995e5597c0976b04ea3743c45bf69d6d36f4",
+      "provenance": "Exact digest list for the development checks."
+    },
+    {
+      "id": "log",
+      "kind": "command_log",
+      "head": "ad834b5cbbcfe8875aa02f747076f22afc89b179",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-shared-cost/verification.log",
+      "sha256": "a8c14cae718da7e8d07bf2cec71409a0469c1311a9753530fcfd6d0fc849a0b5",
+      "provenance": "Exact clean commands and their exits."
+    },
+    {
+      "id": "admission",
+      "kind": "attestation",
+      "head": "ad834b5cbbcfe8875aa02f747076f22afc89b179",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-field-shared-cost-review/ADMISSION-RESPONSE.json",
+      "sha256": "7261c3754f6818f9811c222a92752f147ca05154db998f6d3c70c59d95cd71ce",
+      "provenance": "Read-only representative-field operating reference recheck."
+    },
+    {
+      "id": "final_checksums",
+      "kind": "run_manifest",
+      "head": "52c6a0785983da8cbc27db5fe605336394b5ff0b",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-shared-cost/SHA256SUMS",
+      "sha256": "a4297ad0da64e24f49b16bc398d2dfd5eda40ad5bade8a7974d652b0e440c37c",
+      "provenance": "Revised package integrity index. The original index retains its original head."
+    },
+    {
+      "id": "revised_log",
+      "kind": "command_log",
+      "head": "52c6a0785983da8cbc27db5fe605336394b5ff0b",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-shared-cost/followup-verification.log",
+      "sha256": "c8bc425ba7a4273b52a1454d04978580cf0d52b9469cd92db4f9de9a004e9599",
+      "provenance": "Exact revised archive commands, exits and byte comparisons."
+    },
+    {
+      "id": "initial_review",
+      "kind": "attestation",
+      "head": "52c6a0785983da8cbc27db5fe605336394b5ff0b",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-field-shared-cost-review/INITIAL-REVIEW-RESPONSE.json",
+      "sha256": "598ea10d6ee2823bbc30d3e5652157bb994441a8fe621ffddd82b22ad4024eb7",
+      "provenance": "Project-internal independent reproduction and visual inspection."
+    },
+    {
+      "id": "final_review",
+      "kind": "attestation",
+      "head": "52c6a0785983da8cbc27db5fe605336394b5ff0b",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-field-shared-cost-review/FINAL-REVIEW-RESPONSE.json",
+      "sha256": "f6e62199789ca7bc4a9a72380b27b73d70b31096e3f366c2fe39ba5970d58832",
+      "provenance": "Project-internal independent replay of the correction, preserving the original machine result and image bytes."
+    },
+    {
+      "id": "revised_audit",
+      "kind": "source_data",
+      "head": "f87ce59299e7369d477bda839baf2b8cb408a21b",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-shared-cost/audit.py",
+      "sha256": "4ddd13495ebb75ec846452ecf1f7a035b4104c048fe318d6ecfa3d72d9ed9de2",
+      "provenance": "Exact source for the unique-set beneficiary correction and byte-identical replay."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "argv": [
+        "timeout",
+        "15",
+        "python3",
+        "-B",
+        "replay.py"
+      ],
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Exact synthetic frame and adjacent historical arithmetic code."
+    },
+    {
+      "id": "render",
+      "status": "historical_record",
+      "purpose": "render",
+      "shell": "timeout 45 \"$python\" -B render.py \"$scratch/replay.json\" \"$scratch/replay.png\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Matplotlib 3.10.8 and the same-host fonts."
+    },
+    {
+      "id": "revised_replay",
+      "status": "historical_record",
+      "purpose": "verify",
+      "argv": [
+        "timeout",
+        "15",
+        "python3",
+        "-B",
+        "replay.py"
+      ],
+      "record_refs": [
+        "revised_log",
+        "final_review"
+      ],
+      "limits": "The corrected candidate changes beneficiary-order handling on additional controls. The original image and its input are byte-identical."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h1-field-frame-preparation",
+      "claim_id": "H1-DEV-FRAME-PREP-ONCE",
+      "statement": "Separately charged preparation can move modeled traffic savings across the 30 percent criterion. Reweighting a frame census changes the modeled estimate.",
+      "scope": "conditional_arithmetic",
+      "scope_label": "Fixed synthetic four-cluster cost and allocation controls",
+      "status": "verified",
+      "run_id": "h1-field-shared-cost-ccae77f",
+      "exact_head": "ccae77fe79b4dc8630484847d98ba047d8dabbb3",
+      "source_refs": [
+        "plan",
+        "fixture",
+        "oracle",
+        "first"
+      ],
+      "manifest_refs": [
+        "checksums",
+        "final_checksums"
+      ],
+      "command_ids": [
+        "replay",
+        "render",
+        "revised_replay"
+      ],
+      "data_rows": [
+        {
+          "case": "eight_known",
+          "savings_lower": "4/13",
+          "savings_upper": "4/13",
+          "disposition": "meets"
+        },
+        {
+          "case": "ten_known",
+          "savings_lower": "15/52",
+          "savings_upper": "15/52",
+          "disposition": "misses"
+        },
+        {
+          "case": "two_missing_slots",
+          "savings_lower": "15/52",
+          "savings_upper": "4/13",
+          "disposition": "inconclusive"
+        },
+        {
+          "case": "omitting_overhead_on_ten_known",
+          "savings_lower": "5/13",
+          "savings_upper": "5/13",
+          "disposition": "incorrect_estimate"
+        },
+        {
+          "case": "charging_whole_overhead_per_sampled_cluster_on_eight_known",
+          "savings_lower": "1/13",
+          "savings_upper": "1/13",
+          "disposition": "incorrect_estimate"
+        }
+      ],
+      "derivation": "Add the fixed preparation budget once to the cluster-only candidate total, then take one minus candidate divided by broadcast. Form lower and upper savings over the admissible overhead range.",
+      "limits": "Synthetic assumptions include a fixed independent frame preparation ledger, nonoverlap with weighted costs and no observed field assignments.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "figure",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T05:36:26Z",
+        "sanitization": "Modeled aggregate contacts and savings only."
+      },
+      "verification": {
+        "reviewer_ref": "AgentCottage research-kickoff reviewer",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T05:42:00Z",
+        "outcome": "passed",
+        "checks": "The first figure was opened and checked against the report. Both exact source versions rendered byte-identical PNGs and reports. The final package refreshes the stale index identified in review.",
+        "attestation_refs": [
+          "initial_review",
+          "final_review",
+          "revised_log"
+        ]
+      }
+    }
+  ]
+}
