@@ -1,9 +1,9 @@
 """Draw a scoped comparison of submitted-only and eligible savings."""
 
+import argparse
 from fractions import Fraction
 import json
 from pathlib import Path
-import sys
 
 import matplotlib
 
@@ -31,22 +31,24 @@ def render(first_path, inventory_path, output):
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11})
     fig, ax = plt.subplots(figsize=(10.4, 5.2), dpi=170)
     fig.subplots_adjust(left=0.43, right=0.94, top=0.79, bottom=0.21)
-    fig.suptitle("Matching cost totals can conceal missing contacts", x=0.43, ha="left", y=0.93,
+    fig.suptitle("Matching cost totals can conceal missing contacts", x=0.10, ha="left", y=0.93,
                  fontsize=16, fontweight="bold")
-    fig.text(0.43, 0.85, "Synthetic field charge partition · selected fixed controls", color="#38475a")
+    fig.text(0.10, 0.85, "Synthetic field charge partition · selected fixed controls", color="#38475a")
     ax.axvline(30, color="#38475a", linestyle="--", lw=1)
     ax.text(30.06, -0.45, "30% criterion", color="#38475a", fontsize=9)
     for index, (case, _) in enumerate(rows):
         row = cases[case]
         admissible = row["savings"] is not None
         value = percent(row["savings"] if admissible else row["submitted_only_point"])
-        ink = "#0c684f" if admissible else "#ab4328"
+        ink = "#254e7a" if admissible else "#ab4328"
         ax.scatter(value, index, marker="o" if admissible else "x", s=48, color=ink, zorder=3)
-        ax.text(value + 0.12, index, f"{value:.2f}%", va="center", color=ink, fontsize=9)
+        near_criterion = 29.5 < value < 30
+        ax.text(value + (-0.12 if near_criterion else 0.12), index, f"{value:.2f}%",
+                ha="right" if near_criterion else "left", va="center", color=ink, fontsize=9)
     ax.set_yticks(range(len(rows)), [label for _, label in rows])
     ax.invert_yaxis()
     ax.set_xlim(26, 32.4)
-    ax.set_xlabel("Savings relative to schedule broadcast")
+    ax.set_xlabel("Savings relative to schedule broadcast (%)")
     ax.set_axisbelow(True)
     ax.grid(axis="x", alpha=0.24)
     ax.spines[["top", "right", "left"]].set_visible(False)
@@ -57,4 +59,9 @@ def render(first_path, inventory_path, output):
 
 
 if __name__ == "__main__":
-    render(*(Path(argument) for argument in sys.argv[1:]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("first", type=Path)
+    parser.add_argument("inventory", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    render(args.first, args.inventory, args.output)
