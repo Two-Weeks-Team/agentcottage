@@ -1,0 +1,164 @@
+command=AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-observation-checkpoint.IPOLB1/reference timeout 12 python3 -B -m unittest -v test_checkpoint
+exit=1
+test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) ...
+  test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='same_scope_substitution') ... FAIL
+  test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='two_distinct_before_score') ... FAIL
+  test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='first_capture_arrives_after_score') ... FAIL
+  test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='missing_score_boundary') ... FAIL
+  test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='later_conflict_keeps_first_replay') ... FAIL
+  test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='validly_signed_rewrite') ... FAIL
+  test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='bad_pin_despite_valid_signature') ... FAIL
+  test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='fresh_hash_corrupt_signature_keeps_safety_failure') ... FAIL
+  test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='wrong_scope_signed') ... FAIL
+
+======================================================================
+FAIL: test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='same_scope_substitution')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-observation-checkpoint.IPOLB1/red-normalized/docs/research/development/h1-observation-checkpoint/test_checkpoint.py", line 21, in test_signed_first_boundary_and_retrospective_controls
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['admitted', 'conditional_empty', 94, 16, 16, 'meets', []] != ['withheld', 'recorded', None, None, None, [33 chars]st']]
+
+First differing element 0:
+'admitted'
+'withheld'
+
+- ['admitted', 'conditional_empty', 94, 16, 16, 'meets', []]
++ ['withheld',
++  'recorded',
++  None,
++  None,
++  None,
++  'inconclusive',
++  ['capture_not_first']]
+
+======================================================================
+FAIL: test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='two_distinct_before_score')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-observation-checkpoint.IPOLB1/red-normalized/docs/research/development/h1-observation-checkpoint/test_checkpoint.py", line 21, in test_signed_first_boundary_and_retrospective_controls
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['admitted', 'recorded', 96, 18, 18, 'meets', []] != ['withheld', None, None, None, None, 'inconclusive', ['pre_score_conflict']]
+
+First differing element 0:
+'admitted'
+'withheld'
+
+- ['admitted', 'recorded', 96, 18, 18, 'meets', []]
++ ['withheld', None, None, None, None, 'inconclusive', ['pre_score_conflict']]
+
+======================================================================
+FAIL: test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='first_capture_arrives_after_score')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-observation-checkpoint.IPOLB1/red-normalized/docs/research/development/h1-observation-checkpoint/test_checkpoint.py", line 21, in test_signed_first_boundary_and_retrospective_controls
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['admitted', 'recorded', 96, 18, 18, 'meets', []] != ['withheld', None, None, None, None, 'inconclusive', ['no_pre_score_capture']]
+
+First differing element 0:
+'admitted'
+'withheld'
+
+- ['admitted', 'recorded', 96, 18, 18, 'meets', []]
++ ['withheld', None, None, None, None, 'inconclusive', ['no_pre_score_capture']]
+
+======================================================================
+FAIL: test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='missing_score_boundary')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-observation-checkpoint.IPOLB1/red-normalized/docs/research/development/h1-observation-checkpoint/test_checkpoint.py", line 21, in test_signed_first_boundary_and_retrospective_controls
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['admitted', 'recorded', 96, 18, 18, 'meets', []] != ['withheld', None, None, None, None, 'inconclusive', ['first_boundary_invalid']]
+
+First differing element 0:
+'admitted'
+'withheld'
+
+- ['admitted', 'recorded', 96, 18, 18, 'meets', []]
++ ['withheld', None, None, None, None, 'inconclusive', ['first_boundary_invalid']]
+
+======================================================================
+FAIL: test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='later_conflict_keeps_first_replay')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-observation-checkpoint.IPOLB1/red-normalized/docs/research/development/h1-observation-checkpoint/test_checkpoint.py", line 21, in test_signed_first_boundary_and_retrospective_controls
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['admitted', 'recorded', 96, 18, 18, 'meets', []] != ['withheld', 'recorded', 96, None, 18, 'inconclusive', ['post_score_conflict']]
+
+First differing element 0:
+'admitted'
+'withheld'
+
+- ['admitted', 'recorded', 96, 18, 18, 'meets', []]
++ ['withheld', 'recorded', 96, None, 18, 'inconclusive', ['post_score_conflict']]
+
+======================================================================
+FAIL: test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='validly_signed_rewrite')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-observation-checkpoint.IPOLB1/red-normalized/docs/research/development/h1-observation-checkpoint/test_checkpoint.py", line 21, in test_signed_first_boundary_and_retrospective_controls
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['admitted', 'recorded', 96, 18, 18, 'meets', []] != ['withheld', 'recorded', 96, None, 18, 'inc[36 chars]ed']]
+
+First differing element 0:
+'admitted'
+'withheld'
+
+- ['admitted', 'recorded', 96, 18, 18, 'meets', []]
++ ['withheld',
++  'recorded',
++  96,
++  None,
++  18,
++  'inconclusive',
++  ['witnessed_prefix_changed']]
+
+======================================================================
+FAIL: test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='bad_pin_despite_valid_signature')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-observation-checkpoint.IPOLB1/red-normalized/docs/research/development/h1-observation-checkpoint/test_checkpoint.py", line 21, in test_signed_first_boundary_and_retrospective_controls
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['admitted', 'recorded', 96, 18, 18, 'meets', []] != ['withheld', None, None, None, None, 'inconclusive', ['receipt_pin_mismatch']]
+
+First differing element 0:
+'admitted'
+'withheld'
+
+- ['admitted', 'recorded', 96, 18, 18, 'meets', []]
++ ['withheld', None, None, None, None, 'inconclusive', ['receipt_pin_mismatch']]
+
+======================================================================
+FAIL: test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='fresh_hash_corrupt_signature_keeps_safety_failure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-observation-checkpoint.IPOLB1/red-normalized/docs/research/development/h1-observation-checkpoint/test_checkpoint.py", line 21, in test_signed_first_boundary_and_retrospective_controls
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['admitted', 'recorded', 96, 18, 18, 'misses', []] != ['withheld', None, None, None, None, 'misses', ['receipt_signature_invalid']]
+
+First differing element 0:
+'admitted'
+'withheld'
+
+- ['admitted', 'recorded', 96, 18, 18, 'misses', []]
++ ['withheld', None, None, None, None, 'misses', ['receipt_signature_invalid']]
+
+======================================================================
+FAIL: test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) (case='wrong_scope_signed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-observation-checkpoint.IPOLB1/red-normalized/docs/research/development/h1-observation-checkpoint/test_checkpoint.py", line 21, in test_signed_first_boundary_and_retrospective_controls
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['admitted', 'recorded', 96, 18, 18, 'meets', []] != ['withheld', None, None, None, None, 'inconclusive', ['receipt_scope_mismatch']]
+
+First differing element 0:
+'admitted'
+'withheld'
+
+- ['admitted', 'recorded', 96, 18, 18, 'meets', []]
++ ['withheld', None, None, None, None, 'inconclusive', ['receipt_scope_mismatch']]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.062s
+
+FAILED (failures=9)
