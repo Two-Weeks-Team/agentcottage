@@ -126,6 +126,15 @@
       "locator": "docs/research/development/h3-blind-chronology/README.md",
       "sha256": "ff61b09d77a208d599b5b07dbfd4cf843190477feaada35b1233c36b4f819d33",
       "provenance": "Fixture chronology and evidentiary limits."
+    },
+    {
+      "id": "internal_review",
+      "kind": "attestation",
+      "head": "15e9d4bbee56ba2053a0cfb21884bd70f0acad4b",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h3-blind-chronology-review/REVIEW-RESPONSE.json",
+      "sha256": "59b7039ef36933a68a1c409011c978e4795b60a13218001f9fbdb2a1146ab7c0",
+      "provenance": "Separate project-internal clean replay, interval and denominator recomputation, and visual review."
     }
   ],
   "commands": [
@@ -189,14 +198,15 @@
         "sanitization": "Only disclosed fixture labels and derived classification counts."
       },
       "verification": {
-        "reviewer_ref": "Dedicated independent-validation implementation session",
+        "reviewer_ref": "Existing AgentCottage research-kickoff reviewer",
         "independence_scope": "project_internal",
-        "checked_utc": "2026-12-08T04:01:08Z",
+        "checked_utc": "2026-12-08T04:03:54Z",
         "outcome": "passed",
-        "checks": "Opened the wrapped final figure and matched the eight rows and denominator labels to the byte-identical replay.",
+        "checks": "Independently recomputed the eight interval dispositions, matched the prior observation and score, opened the render and verified the denominator and PNG bytes.",
         "attestation_refs": [
-          "report",
-          "replay"
+          "internal_review",
+          "replay",
+          "report"
         ]
       }
     }
