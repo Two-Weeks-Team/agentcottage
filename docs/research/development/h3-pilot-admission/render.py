@@ -43,7 +43,7 @@ def render(first, binding, output):
         ax.text(0.63, index, "Qualified fixture" if good else "Withheld", va="center",
                 color="#285c82" if good else "#984429")
         ax.text(0.85, index, str(result["slots"]), va="center", color="#405263")
-    fig.text(0.075, 0.07, "Real pilot authorizations, starts and observed episodes in this rehearsal: 0.",
+    fig.text(0.075, 0.07, "This rehearsal recorded zero real pilot authorizations, starts or observed episodes.",
              color="#405263", fontsize=10)
     fig.savefig(output, metadata={"Software": "AgentCottage development evidence"})
     plt.close(fig)
