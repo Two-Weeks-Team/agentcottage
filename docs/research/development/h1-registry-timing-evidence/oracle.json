@@ -1,0 +1,24 @@
+{
+  "schema": "h1_fixed_registry_timing_development_v1",
+  "cutoff": 100,
+  "attempt": "fixture-run/registry/1",
+  "clock": "fixture-observer/session-1",
+  "cases": [
+    {"id":"exact_before", "send":[20,20], "receive":[119,119], "kind":"claim", "expected":["delivered","claim",1]},
+    {"id":"exact_at", "send":[20,20], "receive":[120,120], "kind":"claim", "expected":["timeout",null,1]},
+    {"id":"bounded_before", "send":[20,22], "receive":[110,119], "kind":"claim", "expected":["delivered","claim",1]},
+    {"id":"bounded_late", "send":[20,22], "receive":[122,129], "kind":"claim", "expected":["timeout",null,1]},
+    {"id":"overlapping_boundary", "send":[20,22], "receive":[121,122], "kind":"claim", "expected":["unresolved",null,1]},
+    {"id":"early_empty", "send":[20,22], "receive":[110,119], "kind":"explicit_empty", "expected":["delivered","explicit_empty",1]},
+    {"id":"observed_close_at", "send":[20,22], "close":[122,123], "complete":true, "expected":["timeout",null,1]},
+    {"id":"observed_close_short", "send":[20,22], "close":[119,123], "complete":true, "expected":["unresolved",null,1]},
+    {"id":"long_close_incomplete", "send":[20,22], "close":[125,126], "complete":false, "expected":["unresolved",null,1]},
+    {"id":"no_reply_or_close", "send":[20,22], "expected":["unresolved",null,1]},
+    {"id":"unrelated_attempt", "send":[20,22], "receive":[110,119], "kind":"claim", "event_attempt":"fixture-run/registry/2", "expected":["inconsistent",null,1]},
+    {"id":"unrelated_clock", "send":[20,22], "receive":[110,119], "kind":"claim", "event_clock":"fixture-observer/session-2", "expected":["unresolved",null,1]},
+    {"id":"reply_entirely_before_dispatch", "send":[20,22], "receive":[16,19], "kind":"claim", "expected":["inconsistent",null,1]},
+    {"id":"reply_may_precede_dispatch", "send":[20,22], "receive":[21,30], "kind":"claim", "expected":["unresolved",null,1]},
+    {"id":"nonnumeric_time", "send":[20,22], "receive":[true,30], "kind":"claim", "expected":["inconsistent",null,1]},
+    {"id":"backward_interval", "send":[22,20], "receive":[110,119], "kind":"claim", "expected":["inconsistent",null,1]}
+  ]
+}
