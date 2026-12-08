@@ -1,0 +1,174 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "plan",
+      "kind": "design",
+      "locator_type": "repository",
+      "head": "01045d23af3e0805256e3ed6723b750921698c63",
+      "locator": "docs/research/development/h2-execution-authority/PLAN.md",
+      "sha256": "7781d71244ba368648bda6a510a77862cc0be30a682dfc37aea5f49b7daf6db3",
+      "provenance": "Frozen local authority and ordering contract, including supplementary fixed-pin control."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "locator_type": "repository",
+      "head": "2bb0101acc04786a3ed930ac74ad8ee393f6343e",
+      "locator": "docs/research/development/h2-execution-authority/oracle.json",
+      "sha256": "2d733a33ff03294d5d1a7843c3607732e9e91ccccfc59ba42e431bf9d943298c",
+      "provenance": "Frozen matrix, fixture worker and inquiry digests and independent restoration pins."
+    },
+    {
+      "id": "inquiry",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "head": "70f1ec0143bb76f6ec9a511ac2e6a284391cad79",
+      "locator": "docs/research/development/h2-frozen-ablation/first.tar.xz",
+      "sha256": "78120f8d46bbadae5b387726796afb6001fe2382ec54e01d2e7408178be81596",
+      "provenance": "Disclosed schedule source and inquiry grant for ordinary-0."
+    },
+    {
+      "id": "worker",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "head": "53b760f3e5d7f51d81c54115fe381cb285f4baa3",
+      "locator": "docs/research/development/h2-effects/target-fixture.py",
+      "sha256": "c82d01dcea086b3062092a306fd7a4f1adb44d49cd8f633cc18a4727f007b47b",
+      "provenance": "Unmodified disposable file worker and independently invoked reader."
+    },
+    {
+      "id": "first",
+      "kind": "first_traces",
+      "locator_type": "repository",
+      "head": "a9e3addf3a007ffc1460a3a4986e9103b38efee0",
+      "locator": "docs/research/development/h2-execution-authority/first.json",
+      "sha256": "22d230c6b5c23eace07c544cda5102ac6716e384622f4196addf8e1d9f7ae49c",
+      "provenance": "Initial literal local outcomes and independent readback, reproduced from clean source archives."
+    },
+    {
+      "id": "red",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "head": "a9e3addf3a007ffc1460a3a4986e9103b38efee0",
+      "locator": "docs/research/development/h2-execution-authority/clean-red.log",
+      "sha256": "34c58c9921cc7a4349ef5b990f31e3043e5e6f51d035f286da3f2f1fa8eaeef2",
+      "provenance": "Clean repetition of three expected failures with cached authority alone."
+    },
+    {
+      "id": "log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "head": "a9e3addf3a007ffc1460a3a4986e9103b38efee0",
+      "locator": "docs/research/development/h2-execution-authority/verification.log",
+      "sha256": "75434c644e937e070438be22017999e8a0006a3a1a0d0a7bb01adaefe79ed6b3",
+      "provenance": "Exact environment, archive, replay, render and comparison commands with exits."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "head": "af6c2cc3fef564df2a61fe791b4f15b3f68f90e9",
+      "locator": "docs/research/development/h2-execution-authority/SHA256SUMS",
+      "sha256": "e8e49c8553339b7219bc02f8e99c382e0a50d6bad112a7efd0c791333b5b7b4c",
+      "provenance": "Exact byte hashes of source, command logs, first JSON, report and figure."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "head": "01045d23af3e0805256e3ed6723b750921698c63",
+      "locator": "docs/research/development/h2-execution-authority/render.py",
+      "sha256": "6979cc0d4e7ecd337479407bf10013f958cd52042f9396d280393fe0c37a4910",
+      "provenance": "Renders every frozen case and both writer orders directly from first JSON."
+    },
+    {
+      "id": "png",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "head": "a9e3addf3a007ffc1460a3a4986e9103b38efee0",
+      "locator": "docs/research/development/h2-execution-authority/execution-authority.png",
+      "sha256": "ebbd6cffff4a0d074e6e7908b396d3b4c51e9d9d50d3f029059878feacfb2a8a",
+      "provenance": "Rendered PNG visually inspected after matching clean renders."
+    },
+    {
+      "id": "report",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "head": "af6c2cc3fef564df2a61fe791b4f15b3f68f90e9",
+      "locator": "docs/research/development/h2-execution-authority/README.md",
+      "sha256": "ea82b7663a78b0aef5c8aef51ddd45c000eb11121c672ebd7e16108a86a87b05",
+      "provenance": "First-run provenance, observed file effects, failure and fixture limitations."
+    }
+  ],
+  "commands": [
+    {
+      "id": "archive-replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "bash docs/research/development/h2-execution-authority/verify.sh \"$PWD\" 01045d23af3e0805256e3ed6723b750921698c63 \"$verify_root/clean\" \"$plot_python\"",
+      "record_refs": [
+        "red",
+        "log"
+      ],
+      "limits": "Two clean extractions of the disclosed local fixture on macOS arm64."
+    },
+    {
+      "id": "render",
+      "status": "historical_record",
+      "purpose": "render",
+      "shell": "timeout 45 \"$plot_python\" -B render.py \"$scratch/result-$name/first.json\" \"$scratch/$name.png\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Matplotlib 3.10.8 with same-host fonts and the Agg backend."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h2-authority-at-execution",
+      "claim_id": "H2-DEV-EXECUTION-AUTHORITY-ORDER",
+      "statement": "In six disclosed local fixtures, the selected day remains 81. Current scoped authority permits two expected writes and denies four cached requests. With authority locked first the attempt yields SQLITE_BUSY and verified absence. With the effect lock first one authorized write completes and the later refusal preserves the same bytes.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Synthetic single-host SQLite authority and local file readback",
+      "status": "verified",
+      "run_id": "h2-execution-authority-development-20261208",
+      "exact_head": "01045d23af3e0805256e3ed6723b750921698c63",
+      "source_refs": [
+        "plan",
+        "oracle",
+        "inquiry",
+        "worker",
+        "first"
+      ],
+      "manifest_refs": [
+        "checksums"
+      ],
+      "command_ids": [
+        "archive-replay",
+        "render"
+      ],
+      "data_selector": "first.json matrix and both contention cases; execution grant and legacy grade, requested and observed epochs, and disposable file readback.",
+      "limits": "Single trusted host and cooperative writers. Separate observer process. Zero empirical primary credit. Real actor grants, authenticated effects, and database-to-filesystem crash atomicity remain unverified.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "png",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T03:13:44Z",
+        "sanitization": "Disclosed local test cases and derived readback labels."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation implementation session",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T03:14:02Z",
+        "outcome": "passed",
+        "checks": "Opened the final PNG and matched outputs, grant reasons and interleavings against the first record and both byte-identical clean renders.",
+        "attestation_refs": [
+          "log",
+          "report"
+        ]
+      }
+    }
+  ]
+}
