@@ -1,0 +1,236 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "summary",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-full-shared-broker/evidence/summary.json",
+      "head": "1dd4da46a67b268ef0e49f4d311260b292914378",
+      "sha256": "b4079bf9f6ee7148bda517935a3f5f1831ff4ac09fb4a2c07752f8a056ccee45",
+      "provenance": "Measured local dispatch counts from 144 crossed synthetic cells and one full-loss control."
+    },
+    {
+      "id": "first",
+      "kind": "first_traces",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-full-shared-broker/evidence/first.tar.gz",
+      "head": "1dd4da46a67b268ef0e49f4d311260b292914378",
+      "sha256": "2b9e7317a415fea0c499dbbfe1408bc4675e8f5038c27e653a2ed3cf2e07ee03",
+      "provenance": "Full first archive, including the actual frozen schedule and selective child streams."
+    },
+    {
+      "id": "audit",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-full-shared-broker/evidence/offer-audit.json",
+      "head": "1dd4da46a67b268ef0e49f4d311260b292914378",
+      "sha256": "11b1e8f11e3e41a9251314cf30b364e756eeb4547ed6f9e35e86368bcd7cd330",
+      "provenance": "Independent archive reconciliation of neutral input, route offers and reached charges."
+    },
+    {
+      "id": "contract",
+      "kind": "design",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-full-shared-broker/contract.json",
+      "head": "1dd4da46a67b268ef0e49f4d311260b292914378",
+      "sha256": "bd2a770d8f650ca664f6e71c8d4a2e8203b7f17f95e0f502d9b4c6b42dfeb4c2",
+      "provenance": "Frozen conditions, contact oracle and pinned shared broker."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-full-shared-broker/SHA256SUMS",
+      "head": "1dd4da46a67b268ef0e49f4d311260b292914378",
+      "sha256": "1599c796513cf1614a98f894b086b4831f84c8bd236d7e3f32382f24ee0d175a",
+      "provenance": "Exact source and artifact checksums."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-full-shared-broker/render.py",
+      "head": "1dd4da46a67b268ef0e49f4d311260b292914378",
+      "sha256": "74a0e5003b5d89e5b8dd9815f9beed5683cbcd60ab95d402206f3f011fcf8b93",
+      "provenance": "Matplotlib renderer that reads the numeric summary."
+    },
+    {
+      "id": "figure",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-full-shared-broker/full-broker.png",
+      "head": "1dd4da46a67b268ef0e49f4d311260b292914378",
+      "sha256": "80169ad1754dd857a792df95ed9a9b5a401465102048087097983089c8a68068",
+      "provenance": "Visually checked first PNG, identical to its separate replay."
+    },
+    {
+      "id": "first-log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-full-shared-broker/evidence/first-run.log",
+      "head": "1dd4da46a67b268ef0e49f4d311260b292914378",
+      "sha256": "2b330e461a805aba41f3678d6d737885791e7f0b45e869a5443ea94f9aceb12c",
+      "provenance": "Exact invocations, exits and original artifact digests."
+    },
+    {
+      "id": "replay-log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-full-shared-broker/evidence/replay.log",
+      "head": "1dd4da46a67b268ef0e49f4d311260b292914378",
+      "sha256": "c5e0813e322460e791eea646008e085e6216b885bb40d388c85f0f0127a14e09",
+      "provenance": "Clean archive replay, first and repeat byte checks and independent offer audit."
+    },
+    {
+      "id": "verification",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-full-shared-broker/README.md",
+      "head": "1dd4da46a67b268ef0e49f4d311260b292914378",
+      "sha256": "474ea3ebfe07847460fef60bc8448d4ca21426ec02f78ff2a97ccf6420e2b73d",
+      "provenance": "Development reviewer record and data scope."
+    }
+  ],
+  "commands": [
+    {
+      "id": "cross-replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 100 python3 -B docs/research/development/h1-full-shared-broker/replay_grid.py --repo \"$PWD\" --modern \"$modern\" --frozen \"$frozen\" --inputs \"$scratch/inputs-$witness\" --out \"$scratch/replay/$witness\" --witness \"$witness\"",
+      "record_refs": [
+        "first-log",
+        "replay-log",
+        "verification"
+      ],
+      "limits": "Three bounded local witness shards plus later summary and archive reconciliation."
+    },
+    {
+      "id": "cross-render",
+      "status": "executed",
+      "purpose": "render",
+      "argv": [
+        "env",
+        "MPLCONFIGDIR=/private/tmp/agentcottage-h1-full-cross.r1EdJDaA/mpl",
+        "timeout",
+        "35",
+        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python",
+        "-B",
+        "docs/research/development/h1-full-shared-broker/render.py",
+        "/private/tmp/agentcottage-h1-full-cross.r1EdJDaA/first/summary.json",
+        "/private/tmp/agentcottage-h1-full-cross.r1EdJDaA/first.png"
+      ],
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "environment_refs": [
+        "first-log"
+      ],
+      "started_utc": "2026-12-08T00:44:47Z",
+      "finished_utc": "2026-12-08T00:45:05Z",
+      "exit_code": 0,
+      "output_refs": [
+        "figure"
+      ],
+      "record_refs": [
+        "first-log",
+        "replay-log"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "full-shared-broker-cross",
+      "claim_id": "H1-DEV-FULL-THREE-PATH-CROSS",
+      "statement": "The three locked comparison paths matched the source and grant oracle for 5,220 decisions across 144 disclosed profiles and one total-loss control. Candidate cost was 16\u201320 in the crossed profiles and 26 with total loss. Frozen schedule used 26. Frozen selective used 16, 23 and 30 across the three registry states.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Actual local policy paths on disclosed synthetic offers",
+      "status": "verified",
+      "run_id": "full-disclosed-broker-cross",
+      "exact_head": "1dd4da46a67b268ef0e49f4d311260b292914378",
+      "source_refs": [
+        "summary",
+        "first",
+        "audit"
+      ],
+      "manifest_refs": [
+        "checksums",
+        "contract"
+      ],
+      "command_ids": [
+        "cross-replay",
+        "cross-render"
+      ],
+      "data_selector": "Crossed cells grouped by missing first attachments and registry state; total-loss control kept separately.",
+      "limits": "The current fixture uses resident synthetic evidence and zero modeled preparation contacts. The independent comparator, actual assigned capture and real operating costs remain open.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "figure",
+        "tool_ref": "renderer",
+        "command_id": "cross-render",
+        "created_utc": "2026-12-08T00:45:05Z",
+        "sanitization": "Counts and conditional arithmetic from already disclosed synthetic cases."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree, author of the cross harness",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T00:49:15Z",
+        "outcome": "passed",
+        "checks": "Opened the first PNG and checked both axes, all counts, cap, total-loss control and arithmetic against the summary. Repeat PNG matched byte for byte.",
+        "attestation_refs": [
+          "verification",
+          "replay-log"
+        ]
+      }
+    },
+    {
+      "entry_id": "full-shared-broker-extra-charges",
+      "claim_id": "H1-DEV-FULL-THREE-PATH-EXTRA",
+      "statement": "One and two additional candidate-attributable calls would reduce passing crossed profiles from 99 to 45 and 9, respectively.",
+      "scope": "conditional_arithmetic",
+      "scope_label": "Hypothetical extra preparation contacts",
+      "status": "verified",
+      "run_id": "full-disclosed-broker-cross",
+      "exact_head": "1dd4da46a67b268ef0e49f4d311260b292914378",
+      "source_refs": [
+        "summary"
+      ],
+      "data_rows": [
+        {
+          "additional_contacts": 0,
+          "remaining_passing": 99,
+          "cap": 18
+        },
+        {
+          "additional_contacts": 1,
+          "remaining_passing": 45,
+          "cap": 18
+        },
+        {
+          "additional_contacts": 2,
+          "remaining_passing": 9,
+          "cap": 18
+        }
+      ],
+      "derivation": "Add the fixed hypothetical charge on each of the 144 observed candidate totals. Count totals less than or equal to 18.",
+      "limits": "Exact integer calculation for the disclosed grid. Upstream workload and cost frequency remain unmeasured.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "figure",
+        "tool_ref": "renderer",
+        "command_id": "cross-render",
+        "created_utc": "2026-12-08T00:45:05Z",
+        "sanitization": "Counts and conditional arithmetic from already disclosed synthetic cases."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree, author of the cross harness",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T00:49:15Z",
+        "outcome": "passed",
+        "checks": "Opened the first PNG and checked both axes, all counts, cap, total-loss control and arithmetic against the summary. Repeat PNG matched byte for byte.",
+        "attestation_refs": [
+          "verification",
+          "replay-log"
+        ]
+      }
+    }
+  ]
+}
