@@ -17,7 +17,7 @@ The signed R2.1 schedule executable ran the schedule, unversioned-source and exe
 
 On one fixture, the legacy model's raw executor claim of day 80 and emitted null confirmation each count as one exact error against expected day 81. The raw claim both missed the expected result and asserted an unsupported value. The emitted result only missed. On a different fixture, a separate disposable file contained the actually written day 80 after selection of day 81. The independent read-back attributed day 80 and withheld confirmation of day 81. The earlier repeated signed fixture studies have distinct assigned runs and denominators. [Figure sources and scope](../evidence/independent/image-manifest.h2-frozen-ablation.json)
 
-![Source errors, raw and emitted confirmation, and actual wrong-day read-back in the disclosed frozen-policy replay](../development/h2-frozen-ablation/frozen-ablation.png)
+![Exact source decisions and one modeled raw-claim versus emitted-confirmation comparison in the disclosed frozen-policy replay](../development/h2-frozen-ablation/frozen-ablation.png)
 
 ## Authority at execution
 
