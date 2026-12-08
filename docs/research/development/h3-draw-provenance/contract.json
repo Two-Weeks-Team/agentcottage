@@ -1,0 +1,17 @@
+{
+  "scope": "disclosed_synthetic_h3_ordered_draw_provenance",
+  "selector_head": "acf51135670bbb86839263ef085453971987955e",
+  "selector_lock_sha256": "0db4e2d97d4b6bee36f4b023fcfbf03a58d5c69deeaae84cc3340c9ef504489e",
+  "searched_sizes": [12, 60],
+  "assigned_trials_per_cell": 12000,
+  "boundary_successes": 420,
+  "joint_successes": {"12": 10884, "13": 10980, "other": 11400},
+  "prefix_expected": {"boundary_at_12": 11999, "alternative_at_13": null},
+  "oracle": {
+    "records_in_complete_grid": 1176000,
+    "cells_in_complete_grid": 98,
+    "nominal_selector": 12,
+    "adjusted_selector": 13,
+    "official_inference_credit": 0
+  }
+}
