@@ -1,0 +1,336 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "design",
+      "kind": "design",
+      "head": "bc4eb27e587fb7d839dbdea2ed1910ec8e62fb2c",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/PLAN.md",
+      "sha256": "da4a5da56418222f001ece9d0b9f53f312968836eac7cbdf0275af196b99c91e",
+      "provenance": "Frozen audit-read challenge and timeline assumptions."
+    },
+    {
+      "id": "authority",
+      "kind": "design",
+      "head": "bc4eb27e587fb7d839dbdea2ed1910ec8e62fb2c",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/authority.json",
+      "sha256": "8ce73b3742d8aa6e9eeb5d9ef8a2dbdc85a447bd30884119615816c40e311161",
+      "provenance": "Exact modeled read authority and public key."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "head": "bc4eb27e587fb7d839dbdea2ed1910ec8e62fb2c",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/oracle.json",
+      "sha256": "6b64c984d14b41f87d3553edc5f68ca752d2058c93944dab08cd0334ba907f5a",
+      "provenance": "Literal initial replay expectations."
+    },
+    {
+      "id": "authorization_oracle",
+      "kind": "design",
+      "head": "3135ac6f8c8a15fa3a05382352269981ef415727",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/authorization-oracle.json",
+      "sha256": "ff72c711927f93d93c2aa27cbb443ae362154f3599ea6728fb314622494ce0a7",
+      "provenance": "Literal additional role and encoding outcomes."
+    },
+    {
+      "id": "transport_fixture",
+      "kind": "source_data",
+      "head": "dd5f82e028a369d8374ffcb0aab15e492ba923f5",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-transport-coverage/first.tar.gz",
+      "sha256": "ae74e7b453438fd6d1dbfefc54d90e2a9ebb109c3f9fcf4d13526794c7995297",
+      "provenance": "Previously disclosed signed observer and cost fixture."
+    },
+    {
+      "id": "checkpoint",
+      "kind": "source_data",
+      "head": "01b2789f1e1e04e2814b8a6acbe676a0ab9c23d1",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/checkpoint.py",
+      "sha256": "e12a9c62882a256b5fecd34f0518f644422c7357155c6b0f7d760d192eae75a4",
+      "provenance": "Reviewed first and current checkpoint verifier."
+    },
+    {
+      "id": "checkpoint_receipts",
+      "kind": "source_data",
+      "head": "01b2789f1e1e04e2814b8a6acbe676a0ab9c23d1",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/receipts.json",
+      "sha256": "8708d2926e118b68ac93ce5ec6ac280c9ffda034d28799b6b8d5eb532c8806fb",
+      "provenance": "Earlier immutable modeled signed checkpoint receipts."
+    },
+    {
+      "id": "first",
+      "kind": "source_data",
+      "head": "8f35087517d9aaf14d1a4f1ccf9957b85e7419e5",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/first.json",
+      "sha256": "558b81e4af9b4aec2fac86a44c99f7c017b5fc6a37604571b3c91c4188acb64c",
+      "provenance": "First 14 audit-read fixture results with safety and replay retained."
+    },
+    {
+      "id": "authorization",
+      "kind": "source_data",
+      "head": "8f35087517d9aaf14d1a4f1ccf9957b85e7419e5",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/authorization.json",
+      "sha256": "6e17e273bc1ccf601ecb398a85a322329e8433dd17a5f0ae0146b37d514a874a",
+      "provenance": "Five additional role and encoding controls."
+    },
+    {
+      "id": "read_receipts",
+      "kind": "source_data",
+      "head": "8f35087517d9aaf14d1a4f1ccf9957b85e7419e5",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/receipts.json",
+      "sha256": "312e84b3cf3797a0cb27b9400f2c52e7e90ef17451ab80a359af9af72a82b054",
+      "provenance": "Exact synthetic challenge and signed read receipt values."
+    },
+    {
+      "id": "authorization_receipts",
+      "kind": "source_data",
+      "head": "8f35087517d9aaf14d1a4f1ccf9957b85e7419e5",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/authorization-receipts.json",
+      "sha256": "0683545d59b7d95520008171e571fdd5d502c257e33263c85e8eab72413ca9dc",
+      "provenance": "Additional canonical and deliberately ambiguous input bytes."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "8f35087517d9aaf14d1a4f1ccf9957b85e7419e5",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/render.py",
+      "sha256": "8a20e98cd2826ee4965caa60d817eec1c1d2af7be3a5ab87d8a7ad6e93841b70",
+      "provenance": "Exact six-row evidence figure generator."
+    },
+    {
+      "id": "image",
+      "kind": "original_image",
+      "head": "8f35087517d9aaf14d1a4f1ccf9957b85e7419e5",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/current-history-read.png",
+      "sha256": "6ac1fa5a740d12455c741c8ae7dea26eb648aae84d9cb6d4da7f009322d04273",
+      "provenance": "Verified scope-labeled summary of six controls."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "head": "0c473d91b4e498ffd37e73093aeac1ee7f546fa7",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/SHA256SUMS",
+      "sha256": "2c2214265fb57359150662831110a9e20750f18bfbf102064fb26fd91ff5e27b",
+      "provenance": "Integrity index for the reviewed development package."
+    },
+    {
+      "id": "verification",
+      "kind": "command_log",
+      "head": "0c473d91b4e498ffd37e73093aeac1ee7f546fa7",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/verification.log",
+      "sha256": "880a6559914b6dab0006c15d8ce85471625b34c75380adbd3540d4a4ba3299a1",
+      "provenance": "Exact test, replay, comparison and render commands with exits."
+    },
+    {
+      "id": "final_checksums",
+      "kind": "run_manifest",
+      "head": "678bcfe2430f564e70af31be7a566a02cce7dc0b",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/SHA256SUMS",
+      "sha256": "d53782544588da5eed8e5a862687048e3bd4f9627a0c18e33e9e625317febf80",
+      "provenance": "Integrity index including the completed reviewer regression."
+    },
+    {
+      "id": "final_verification",
+      "kind": "command_log",
+      "head": "678bcfe2430f564e70af31be7a566a02cce7dc0b",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/final-verification.log",
+      "sha256": "fabc9dcc05f719aed8a451e772869b818720a910d31ec680e127a4ddb0c7aa37",
+      "provenance": "Final correction replay compares all previous report, receipt and figure bytes."
+    },
+    {
+      "id": "structure_oracle",
+      "kind": "design",
+      "head": "78368272cfc70db801d9367ffdefc5ca461c6521",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/authority-structure-oracle.json",
+      "sha256": "7ebd9fe5818f7159c4835609c4dbf958d799ae79fcd7cd5e9bbdbe0309c90a30",
+      "provenance": "Frozen duplicate-authority control dispositions."
+    },
+    {
+      "id": "structure",
+      "kind": "source_data",
+      "head": "a7c8f28bcf10c666f6aa5d92a0ee38881af4392b",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/authority-structure.json",
+      "sha256": "e882bbbf3df3ce99d0cc2023ce02d65dd5b9e27e43d61a931b1461a877a4a73c",
+      "provenance": "Post-review duplicate authority results."
+    },
+    {
+      "id": "structure_receipts",
+      "kind": "source_data",
+      "head": "a7c8f28bcf10c666f6aa5d92a0ee38881af4392b",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-current-history-read/authority-structure-receipts.json",
+      "sha256": "e013abc4c4ee2b2b35878621cf966a3506af1862af718338538f5eb8ae27b1cd",
+      "provenance": "Identical or conflicting repeated authority fields in the exact tested UTF-8 inputs."
+    },
+    {
+      "id": "initial_internal_review",
+      "kind": "attestation",
+      "head": "cbc2eaa8cec08a0c27e062dce4465366f22c341f",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-current-history-read-review/INITIAL-REVIEW-RESPONSE.json",
+      "sha256": "d92adc995798051d7dab7d4e975388fef4bd8fad7559f6daeb8caf7bc1343e17",
+      "provenance": "Exact primary package review and separate duplicate authority finding."
+    },
+    {
+      "id": "internal_review",
+      "kind": "attestation",
+      "head": "cbc2eaa8cec08a0c27e062dce4465366f22c341f",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-current-history-read-review/REVIEW-RESPONSE.json",
+      "sha256": "0cabed3b6adbf694e4ab08fc556a23e570af504ef620ebc80c5789aa28ed5627",
+      "provenance": "Separate project-internal exact-head correction review."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "purpose": "replay",
+      "status": "historical_record",
+      "shell": "timeout 15 python3 -B replay.py \"$scratch/reference\" --receipts \"$scratch/exact-receipts.json\"",
+      "record_refs": [
+        "verification"
+      ],
+      "limits": "Same-host replay from exact disclosed synthetic fixture."
+    },
+    {
+      "id": "authorization_replay",
+      "purpose": "replay",
+      "status": "historical_record",
+      "shell": "timeout 15 python3 -B replay.py \"$scratch/reference\" --authorization --receipts \"$scratch/exact-authorization-receipts.json\"",
+      "record_refs": [
+        "verification"
+      ],
+      "limits": "Same-host replay from exact disclosed synthetic fixture."
+    },
+    {
+      "id": "render",
+      "purpose": "render",
+      "status": "historical_record",
+      "shell": "timeout 45 \"$py\" -B render.py \"$scratch/exact-first.json\" \"$scratch/exact-figure.png\"",
+      "record_refs": [
+        "verification"
+      ],
+      "limits": "Same-host replay from exact disclosed synthetic fixture."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h1-current-history-read",
+      "claim_id": "H1-DEV-SIGNED-HISTORY-READ",
+      "statement": "The modeled separately signed read binds a fresh audit request to exact history bytes and preserves first outcomes when current comparison is withheld.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Disclosed synthetic requests, signed read responses and existing fixture histories",
+      "status": "verified",
+      "run_id": "h1-current-history-read-8f35087",
+      "exact_head": "8f35087517d9aaf14d1a4f1ccf9957b85e7419e5",
+      "source_refs": [
+        "design",
+        "authority",
+        "oracle",
+        "authorization_oracle",
+        "transport_fixture",
+        "checkpoint",
+        "checkpoint_receipts",
+        "first",
+        "authorization",
+        "read_receipts",
+        "authorization_receipts"
+      ],
+      "manifest_refs": [
+        "checksums",
+        "final_checksums"
+      ],
+      "command_ids": [
+        "replay",
+        "authorization_replay",
+        "render"
+      ],
+      "data_selector": "first.json cases listed in data_rows",
+      "data_rows": [
+        {
+          "case": "fresh_quiet_read",
+          "read_verified": true,
+          "admission": "admitted",
+          "current_candidate": 18,
+          "broadcast": 26
+        },
+        {
+          "case": "same_read_replayed_in_new_audit",
+          "read_verified": false,
+          "admission": "withheld",
+          "current_candidate": null,
+          "broadcast": 26
+        },
+        {
+          "case": "expired_at_half_open_boundary",
+          "read_verified": false,
+          "admission": "withheld",
+          "current_candidate": null,
+          "broadcast": 26
+        },
+        {
+          "case": "different_bytes_with_known_safety_failure",
+          "read_verified": false,
+          "admission": "withheld",
+          "current_candidate": null,
+          "broadcast": 26
+        },
+        {
+          "case": "fresh_read_reports_an_actual_fixture_conflict",
+          "read_verified": true,
+          "admission": "withheld",
+          "current_candidate": null,
+          "broadcast": 26
+        },
+        {
+          "case": "misreporting_reader_signs_stale_prefix",
+          "read_verified": true,
+          "admission": "admitted",
+          "current_candidate": 18,
+          "broadcast": 26
+        }
+      ],
+      "limits": "Hypothetically trusted timing and read authority. Valid proof for a deliberately signed stale prefix remains accepted. No field or sealed assignments and no independent comparator or native results.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T06:27:51Z",
+        "sanitization": "Disclosed synthetic comparative counts and read dispositions."
+      },
+      "verification": {
+        "reviewer_ref": "AgentCottage research-kickoff reviewer",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T06:36:26Z",
+        "outcome": "passed",
+        "checks": "Confirmed the prior data and image and reproduced the additional authority structure controls with exact package bytes.",
+        "attestation_refs": [
+          "initial_internal_review",
+          "internal_review",
+          "verification",
+          "final_verification"
+        ]
+      }
+    }
+  ]
+}
