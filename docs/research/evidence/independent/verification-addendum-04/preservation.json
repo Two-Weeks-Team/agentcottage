@@ -1,0 +1,57 @@
+{
+  "direct_locked_sources": [
+    {
+      "git_cat_file_exit": 0,
+      "ref": "628699fcf3caf4bf8dc06aea52ec981fb0c5f207:docs/research/R2-FIRST-RESULT.md",
+      "sha256": "a50c0c84fdd56304bec3d403d4bfac6388696151e09f0842e4a41c6098be821f"
+    },
+    {
+      "git_cat_file_exit": 0,
+      "ref": "911707590b25d3ef649c68aa3000960bfccb7cdc:docs/research/2026-12-07-R21-FIRST-RESULT.md",
+      "sha256": "b96eb49a63f3bc3fcb56e680cede0689d67563b75d79d1b8eea43f448cf2090c"
+    },
+    {
+      "git_cat_file_exit": 0,
+      "ref": "911707590b25d3ef649c68aa3000960bfccb7cdc:docs/research/R2-FIRST-RESULT.md",
+      "sha256": "a50c0c84fdd56304bec3d403d4bfac6388696151e09f0842e4a41c6098be821f"
+    },
+    {
+      "git_cat_file_exit": 0,
+      "ref": "cc68212672b6daa7d9d12aa8f1f775d2b7b62b54:docs/research/manuscript/AGENTCOTTAGE.md",
+      "sha256": "bc7f8784b5a8d2639117dd9804c3659309d970af30e43cbc03d58bf19fa8ca96"
+    },
+    {
+      "git_cat_file_exit": 0,
+      "ref": "cc68212672b6daa7d9d12aa8f1f775d2b7b62b54:output/pdf/AgentCottage-Manuscript.pdf",
+      "sha256": "d6830d113fe5376306694ee2c22694ab63da8be1d02e13c8db8f19a34218bab0"
+    },
+    {
+      "git_cat_file_exit": 0,
+      "ref": "d9a238da8c8a3dfcdc5e373917fd7d701abfdd10:docs/research/manuscript/AGENTCOTTAGE-V1.1.md",
+      "sha256": "218e0e44eea54ca68e6770cafa9b7454d0094f91b28cd0f9f18803df2ffce3a8"
+    },
+    {
+      "git_cat_file_exit": 0,
+      "ref": "d9a238da8c8a3dfcdc5e373917fd7d701abfdd10:output/pdf/AgentCottage-Manuscript-v1.1.pdf",
+      "sha256": "ae4f914fa9b353348209526d8bbe230c82f2ca3855547c4d8332792dd51107d8"
+    }
+  ],
+  "historical_r21_fixture_figure": {
+    "git_and_replay_json_cmp_exit": 0,
+    "git_and_replay_png_cmp_exit": 0,
+    "head": "b75a91b68c8042c5c69910cc80b7c8df71855513",
+    "json_sha256": "6651ce2ee156fffabb4b749e7e83619687215cc73e39729766e8c2555207b965",
+    "packaged_and_replay_png_cmp_exit": 0,
+    "png_sha256": "f5300be805d56aa270782effc9050f20b70d2a0f82da1904ae0b8c0c7990222b",
+    "replay_command": "timeout 30 python -B docs/research/manuscript/render_r21_evidence.py /tmp/agentcottage-addendum-04.syhdGPzE/r21-replay/AgentCottage-R21-Baseline.png",
+    "replay_exit": 0,
+    "source_head": "911707590b25d3ef649c68aa3000960bfccb7cdc",
+    "source_sha256": "b96eb49a63f3bc3fcb56e680cede0689d67563b75d79d1b8eea43f448cf2090c"
+  },
+  "innermost_checksum_exit": 0,
+  "innermost_checksums_verified": 178,
+  "innermost_packet_sha256": "dcb34d99c909a3e37791d039b45f98941de9c2f9c17be74e445e78bf0aac4f7b",
+  "opaque_protected_mentions": 5,
+  "protected_originals_in_catalogue": 0,
+  "scope": "Preservation audit over the previously approved local packet and sanitized historical Git files"
+}
