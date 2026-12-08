@@ -11,7 +11,7 @@ pub const M2_PREPARATION_DOMAIN: &str = "agentcottage/m2/preparation/v1";
 pub const M2_BASELINE_DOMAIN: &str = "agentcottage/m2/baseline/v1";
 pub const M2_REQUEST_DOMAIN: &str = "agentcottage/m2/start-request/v1";
 pub const M2_RECEIPT_DOMAIN: &str = "agentcottage/m2/start-receipt/v1";
-const MAX_PAYLOAD_BYTES: usize = 16_384;
+pub(super) const MAX_PAYLOAD_BYTES: usize = 16_384;
 // SQLite stores an envelope as JSON arrays of decimal bytes.
 const MAX_ENVELOPE_BYTES: usize = 4 * (MAX_PAYLOAD_BYTES + 64) + 64;
 
@@ -23,6 +23,25 @@ pub struct M2Connection {
     pub pairing: String,
     pub route_id: String,
     pub origin_conversation: String,
+}
+
+impl M2Connection {
+    /// Checks the form of operator-supplied route observations.
+    /// The observations are collected through the approved transport.
+    pub fn validate(&self) -> Result<(), Error> {
+        let fields = [
+            &self.origin_device,
+            &self.receiver_device,
+            &self.pairing,
+            &self.route_id,
+            &self.origin_conversation,
+        ];
+        if fields.into_iter().any(|id| !valid_id(id)) || self.origin_device == self.receiver_device
+        {
+            return Err(Error::M2InvalidAnchor);
+        }
+        Ok(())
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -209,14 +228,10 @@ fn validate_anchor(anchor: &M2Anchor) -> Result<(), Error> {
         &anchor.actors.successor,
     ];
     let route = &anchor.connection;
+    route.validate()?;
     let native = &anchor.execution.native_target;
     let checkout = &anchor.checkout;
     let ids = [
-        &route.origin_device,
-        &route.receiver_device,
-        &route.pairing,
-        &route.route_id,
-        &route.origin_conversation,
         &native.provider,
         &native.session,
         &native.physical_id,
@@ -229,7 +244,6 @@ fn validate_anchor(anchor: &M2Anchor) -> Result<(), Error> {
     if actors.into_iter().any(|actor| !valid_id(actor))
         || actors.into_iter().collect::<BTreeSet<_>>().len() != 4
         || ids.into_iter().any(|id| !valid_id(id))
-        || route.origin_device == route.receiver_device
         || route.receiver_device != native.device
         || anchor.authority.epoch < 0
         || anchor.lease.from < 0
@@ -261,7 +275,7 @@ fn validate_anchor(anchor: &M2Anchor) -> Result<(), Error> {
     Ok(())
 }
 
-fn valid_id(value: &str) -> bool {
+pub(super) fn valid_id(value: &str) -> bool {
     !value.is_empty() && value.len() <= 256 && value.bytes().all(|byte| byte.is_ascii_graphic())
 }
 
