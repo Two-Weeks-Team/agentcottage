@@ -1,0 +1,8 @@
+$ timeout 12 python3 -B -m unittest -v test_lineage
+test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect (test_lineage.EffectLineage.test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.459s
+
+OK
+exit=0
