@@ -1,0 +1,10 @@
+argv: python3 -B docs/research/development/h1-local-relay-loss/test_faults.py -v
+test_hidden_revision_changes_truth_without_changing_any_offer (__main__.LocalFaultContract.test_hidden_revision_changes_truth_without_changing_any_offer) ... ok
+test_late_quorum_is_literal_and_only_on_third_route (__main__.LocalFaultContract.test_late_quorum_is_literal_and_only_on_third_route) ... ok
+test_two_missing_attachments_keep_ordinary_reply_bytes_semantics (__main__.LocalFaultContract.test_two_missing_attachments_keep_ordinary_reply_bytes_semantics) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+exit=0

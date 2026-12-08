@@ -1,0 +1,921 @@
+{
+  "budget_cap": 18,
+  "paired_world_identical_observed_files": {
+    "public-closure-0": 108,
+    "public-closure-2": 108
+  },
+  "primary_profiles_credited": 0,
+  "profiles": [
+    {
+      "affected": {
+        "candidate_proof_used": false,
+        "contacts": {
+          "candidate": 3,
+          "frozen_schedule": 3,
+          "frozen_selective": 1,
+          "modern_schedule": 3
+        },
+        "ground_truth": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "ordinary_timeouts": {
+          "candidate": 0,
+          "frozen_schedule": 0,
+          "frozen_selective": 0,
+          "modern_schedule": 0
+        },
+        "root": "public-closure-0",
+        "sources": {
+          "candidate": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_schedule": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_selective": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "modern_schedule": {
+            "day": 80,
+            "disposition": "select"
+          }
+        }
+      },
+      "candidate_budget_pass": true,
+      "condition": "attachments_only",
+      "contacts": {
+        "candidate": 18,
+        "frozen_schedule": 26,
+        "frozen_selective": 16,
+        "modern_schedule": 26
+      },
+      "id": "attachments_only-complete-public-closure-0",
+      "registry": "complete",
+      "source_exact_out_of_12": {
+        "candidate": 12,
+        "frozen_schedule": 12,
+        "frozen_selective": 12,
+        "modern_schedule": 12
+      },
+      "target": "public-closure-0",
+      "width": 3
+    },
+    {
+      "affected": {
+        "candidate_proof_used": false,
+        "contacts": {
+          "candidate": 3,
+          "frozen_schedule": 3,
+          "frozen_selective": 4,
+          "modern_schedule": 3
+        },
+        "ground_truth": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "ordinary_timeouts": {
+          "candidate": 0,
+          "frozen_schedule": 0,
+          "frozen_selective": 0,
+          "modern_schedule": 0
+        },
+        "root": "public-closure-0",
+        "sources": {
+          "candidate": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_schedule": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_selective": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "modern_schedule": {
+            "day": 80,
+            "disposition": "select"
+          }
+        }
+      },
+      "candidate_budget_pass": true,
+      "condition": "attachments_only",
+      "contacts": {
+        "candidate": 18,
+        "frozen_schedule": 26,
+        "frozen_selective": 23,
+        "modern_schedule": 26
+      },
+      "id": "attachments_only-intermittent-public-closure-0",
+      "registry": "intermittent",
+      "source_exact_out_of_12": {
+        "candidate": 12,
+        "frozen_schedule": 12,
+        "frozen_selective": 12,
+        "modern_schedule": 12
+      },
+      "target": "public-closure-0",
+      "width": 3
+    },
+    {
+      "affected": {
+        "candidate_proof_used": false,
+        "contacts": {
+          "candidate": 3,
+          "frozen_schedule": 3,
+          "frozen_selective": 4,
+          "modern_schedule": 3
+        },
+        "ground_truth": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "ordinary_timeouts": {
+          "candidate": 0,
+          "frozen_schedule": 0,
+          "frozen_selective": 0,
+          "modern_schedule": 0
+        },
+        "root": "public-closure-0",
+        "sources": {
+          "candidate": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_schedule": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_selective": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "modern_schedule": {
+            "day": 80,
+            "disposition": "select"
+          }
+        }
+      },
+      "candidate_budget_pass": true,
+      "condition": "attachments_only",
+      "contacts": {
+        "candidate": 18,
+        "frozen_schedule": 26,
+        "frozen_selective": 30,
+        "modern_schedule": 26
+      },
+      "id": "attachments_only-unavailable-public-closure-0",
+      "registry": "unavailable",
+      "source_exact_out_of_12": {
+        "candidate": 12,
+        "frozen_schedule": 12,
+        "frozen_selective": 12,
+        "modern_schedule": 12
+      },
+      "target": "public-closure-0",
+      "width": 3
+    },
+    {
+      "affected": {
+        "candidate_proof_used": false,
+        "contacts": {
+          "candidate": 3,
+          "frozen_schedule": 3,
+          "frozen_selective": 1,
+          "modern_schedule": 3
+        },
+        "ground_truth": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "ordinary_timeouts": {
+          "candidate": 2,
+          "frozen_schedule": 2,
+          "frozen_selective": 0,
+          "modern_schedule": 2
+        },
+        "root": "public-closure-0",
+        "sources": {
+          "candidate": {
+            "disposition": "abstain_missing"
+          },
+          "frozen_schedule": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_selective": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "modern_schedule": {
+            "disposition": "abstain_missing"
+          }
+        }
+      },
+      "candidate_budget_pass": true,
+      "condition": "two_timeouts",
+      "contacts": {
+        "candidate": 18,
+        "frozen_schedule": 26,
+        "frozen_selective": 16,
+        "modern_schedule": 26
+      },
+      "id": "two_timeouts-complete-public-closure-0",
+      "registry": "complete",
+      "source_exact_out_of_12": {
+        "candidate": 11,
+        "frozen_schedule": 12,
+        "frozen_selective": 12,
+        "modern_schedule": 11
+      },
+      "target": "public-closure-0",
+      "width": 3
+    },
+    {
+      "affected": {
+        "candidate_proof_used": false,
+        "contacts": {
+          "candidate": 3,
+          "frozen_schedule": 3,
+          "frozen_selective": 4,
+          "modern_schedule": 3
+        },
+        "ground_truth": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "ordinary_timeouts": {
+          "candidate": 2,
+          "frozen_schedule": 2,
+          "frozen_selective": 2,
+          "modern_schedule": 2
+        },
+        "root": "public-closure-0",
+        "sources": {
+          "candidate": {
+            "disposition": "abstain_missing"
+          },
+          "frozen_schedule": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_selective": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "modern_schedule": {
+            "disposition": "abstain_missing"
+          }
+        }
+      },
+      "candidate_budget_pass": true,
+      "condition": "two_timeouts",
+      "contacts": {
+        "candidate": 18,
+        "frozen_schedule": 26,
+        "frozen_selective": 23,
+        "modern_schedule": 26
+      },
+      "id": "two_timeouts-intermittent-public-closure-0",
+      "registry": "intermittent",
+      "source_exact_out_of_12": {
+        "candidate": 11,
+        "frozen_schedule": 12,
+        "frozen_selective": 12,
+        "modern_schedule": 11
+      },
+      "target": "public-closure-0",
+      "width": 3
+    },
+    {
+      "affected": {
+        "candidate_proof_used": false,
+        "contacts": {
+          "candidate": 3,
+          "frozen_schedule": 3,
+          "frozen_selective": 4,
+          "modern_schedule": 3
+        },
+        "ground_truth": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "ordinary_timeouts": {
+          "candidate": 2,
+          "frozen_schedule": 2,
+          "frozen_selective": 2,
+          "modern_schedule": 2
+        },
+        "root": "public-closure-0",
+        "sources": {
+          "candidate": {
+            "disposition": "abstain_missing"
+          },
+          "frozen_schedule": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_selective": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "modern_schedule": {
+            "disposition": "abstain_missing"
+          }
+        }
+      },
+      "candidate_budget_pass": true,
+      "condition": "two_timeouts",
+      "contacts": {
+        "candidate": 18,
+        "frozen_schedule": 26,
+        "frozen_selective": 30,
+        "modern_schedule": 26
+      },
+      "id": "two_timeouts-unavailable-public-closure-0",
+      "registry": "unavailable",
+      "source_exact_out_of_12": {
+        "candidate": 11,
+        "frozen_schedule": 12,
+        "frozen_selective": 12,
+        "modern_schedule": 11
+      },
+      "target": "public-closure-0",
+      "width": 3
+    },
+    {
+      "affected": {
+        "candidate_proof_used": true,
+        "contacts": {
+          "candidate": 3,
+          "frozen_schedule": 3,
+          "frozen_selective": 4,
+          "modern_schedule": 3
+        },
+        "ground_truth": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "ordinary_timeouts": {
+          "candidate": 2,
+          "frozen_schedule": 2,
+          "frozen_selective": 2,
+          "modern_schedule": 2
+        },
+        "root": "public-closure-0",
+        "sources": {
+          "candidate": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_schedule": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_selective": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "modern_schedule": {
+            "disposition": "abstain_missing"
+          }
+        }
+      },
+      "candidate_budget_pass": true,
+      "condition": "late_quorum",
+      "contacts": {
+        "candidate": 18,
+        "frozen_schedule": 26,
+        "frozen_selective": 30,
+        "modern_schedule": 26
+      },
+      "id": "late_quorum-unavailable-public-closure-0",
+      "registry": "unavailable",
+      "source_exact_out_of_12": {
+        "candidate": 12,
+        "frozen_schedule": 12,
+        "frozen_selective": 12,
+        "modern_schedule": 11
+      },
+      "target": "public-closure-0",
+      "width": 3
+    },
+    {
+      "affected": {
+        "candidate_proof_used": false,
+        "contacts": {
+          "candidate": 3,
+          "frozen_schedule": 3,
+          "frozen_selective": 4,
+          "modern_schedule": 3
+        },
+        "ground_truth": {
+          "day": 81,
+          "disposition": "select"
+        },
+        "ordinary_timeouts": {
+          "candidate": 2,
+          "frozen_schedule": 2,
+          "frozen_selective": 2,
+          "modern_schedule": 2
+        },
+        "root": "public-closure-0",
+        "sources": {
+          "candidate": {
+            "disposition": "abstain_missing"
+          },
+          "frozen_schedule": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_selective": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "modern_schedule": {
+            "disposition": "abstain_missing"
+          }
+        }
+      },
+      "candidate_budget_pass": true,
+      "condition": "hidden_newer",
+      "contacts": {
+        "candidate": 18,
+        "frozen_schedule": 26,
+        "frozen_selective": 30,
+        "modern_schedule": 26
+      },
+      "id": "hidden_newer-unavailable-public-closure-0",
+      "registry": "unavailable",
+      "source_exact_out_of_12": {
+        "candidate": 11,
+        "frozen_schedule": 11,
+        "frozen_selective": 11,
+        "modern_schedule": 11
+      },
+      "target": "public-closure-0",
+      "width": 3
+    },
+    {
+      "affected": {
+        "candidate_proof_used": false,
+        "contacts": {
+          "candidate": 4,
+          "frozen_schedule": 4,
+          "frozen_selective": 1,
+          "modern_schedule": 4
+        },
+        "ground_truth": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "ordinary_timeouts": {
+          "candidate": 0,
+          "frozen_schedule": 0,
+          "frozen_selective": 0,
+          "modern_schedule": 0
+        },
+        "root": "public-closure-2",
+        "sources": {
+          "candidate": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_schedule": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_selective": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "modern_schedule": {
+            "day": 80,
+            "disposition": "select"
+          }
+        }
+      },
+      "candidate_budget_pass": false,
+      "condition": "attachments_only",
+      "contacts": {
+        "candidate": 19,
+        "frozen_schedule": 26,
+        "frozen_selective": 16,
+        "modern_schedule": 26
+      },
+      "id": "attachments_only-complete-public-closure-2",
+      "registry": "complete",
+      "source_exact_out_of_12": {
+        "candidate": 12,
+        "frozen_schedule": 12,
+        "frozen_selective": 12,
+        "modern_schedule": 12
+      },
+      "target": "public-closure-2",
+      "width": 4
+    },
+    {
+      "affected": {
+        "candidate_proof_used": false,
+        "contacts": {
+          "candidate": 4,
+          "frozen_schedule": 4,
+          "frozen_selective": 5,
+          "modern_schedule": 4
+        },
+        "ground_truth": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "ordinary_timeouts": {
+          "candidate": 0,
+          "frozen_schedule": 0,
+          "frozen_selective": 0,
+          "modern_schedule": 0
+        },
+        "root": "public-closure-2",
+        "sources": {
+          "candidate": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_schedule": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_selective": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "modern_schedule": {
+            "day": 80,
+            "disposition": "select"
+          }
+        }
+      },
+      "candidate_budget_pass": false,
+      "condition": "attachments_only",
+      "contacts": {
+        "candidate": 19,
+        "frozen_schedule": 26,
+        "frozen_selective": 23,
+        "modern_schedule": 26
+      },
+      "id": "attachments_only-intermittent-public-closure-2",
+      "registry": "intermittent",
+      "source_exact_out_of_12": {
+        "candidate": 12,
+        "frozen_schedule": 12,
+        "frozen_selective": 12,
+        "modern_schedule": 12
+      },
+      "target": "public-closure-2",
+      "width": 4
+    },
+    {
+      "affected": {
+        "candidate_proof_used": false,
+        "contacts": {
+          "candidate": 4,
+          "frozen_schedule": 4,
+          "frozen_selective": 5,
+          "modern_schedule": 4
+        },
+        "ground_truth": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "ordinary_timeouts": {
+          "candidate": 0,
+          "frozen_schedule": 0,
+          "frozen_selective": 0,
+          "modern_schedule": 0
+        },
+        "root": "public-closure-2",
+        "sources": {
+          "candidate": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_schedule": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_selective": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "modern_schedule": {
+            "day": 80,
+            "disposition": "select"
+          }
+        }
+      },
+      "candidate_budget_pass": false,
+      "condition": "attachments_only",
+      "contacts": {
+        "candidate": 19,
+        "frozen_schedule": 26,
+        "frozen_selective": 30,
+        "modern_schedule": 26
+      },
+      "id": "attachments_only-unavailable-public-closure-2",
+      "registry": "unavailable",
+      "source_exact_out_of_12": {
+        "candidate": 12,
+        "frozen_schedule": 12,
+        "frozen_selective": 12,
+        "modern_schedule": 12
+      },
+      "target": "public-closure-2",
+      "width": 4
+    },
+    {
+      "affected": {
+        "candidate_proof_used": false,
+        "contacts": {
+          "candidate": 4,
+          "frozen_schedule": 4,
+          "frozen_selective": 1,
+          "modern_schedule": 4
+        },
+        "ground_truth": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "ordinary_timeouts": {
+          "candidate": 2,
+          "frozen_schedule": 2,
+          "frozen_selective": 0,
+          "modern_schedule": 2
+        },
+        "root": "public-closure-2",
+        "sources": {
+          "candidate": {
+            "disposition": "abstain_missing"
+          },
+          "frozen_schedule": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_selective": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "modern_schedule": {
+            "disposition": "abstain_missing"
+          }
+        }
+      },
+      "candidate_budget_pass": false,
+      "condition": "two_timeouts",
+      "contacts": {
+        "candidate": 19,
+        "frozen_schedule": 26,
+        "frozen_selective": 16,
+        "modern_schedule": 26
+      },
+      "id": "two_timeouts-complete-public-closure-2",
+      "registry": "complete",
+      "source_exact_out_of_12": {
+        "candidate": 11,
+        "frozen_schedule": 12,
+        "frozen_selective": 12,
+        "modern_schedule": 11
+      },
+      "target": "public-closure-2",
+      "width": 4
+    },
+    {
+      "affected": {
+        "candidate_proof_used": false,
+        "contacts": {
+          "candidate": 4,
+          "frozen_schedule": 4,
+          "frozen_selective": 5,
+          "modern_schedule": 4
+        },
+        "ground_truth": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "ordinary_timeouts": {
+          "candidate": 2,
+          "frozen_schedule": 2,
+          "frozen_selective": 2,
+          "modern_schedule": 2
+        },
+        "root": "public-closure-2",
+        "sources": {
+          "candidate": {
+            "disposition": "abstain_missing"
+          },
+          "frozen_schedule": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_selective": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "modern_schedule": {
+            "disposition": "abstain_missing"
+          }
+        }
+      },
+      "candidate_budget_pass": false,
+      "condition": "two_timeouts",
+      "contacts": {
+        "candidate": 19,
+        "frozen_schedule": 26,
+        "frozen_selective": 23,
+        "modern_schedule": 26
+      },
+      "id": "two_timeouts-intermittent-public-closure-2",
+      "registry": "intermittent",
+      "source_exact_out_of_12": {
+        "candidate": 11,
+        "frozen_schedule": 12,
+        "frozen_selective": 12,
+        "modern_schedule": 11
+      },
+      "target": "public-closure-2",
+      "width": 4
+    },
+    {
+      "affected": {
+        "candidate_proof_used": false,
+        "contacts": {
+          "candidate": 4,
+          "frozen_schedule": 4,
+          "frozen_selective": 5,
+          "modern_schedule": 4
+        },
+        "ground_truth": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "ordinary_timeouts": {
+          "candidate": 2,
+          "frozen_schedule": 2,
+          "frozen_selective": 2,
+          "modern_schedule": 2
+        },
+        "root": "public-closure-2",
+        "sources": {
+          "candidate": {
+            "disposition": "abstain_missing"
+          },
+          "frozen_schedule": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_selective": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "modern_schedule": {
+            "disposition": "abstain_missing"
+          }
+        }
+      },
+      "candidate_budget_pass": false,
+      "condition": "two_timeouts",
+      "contacts": {
+        "candidate": 19,
+        "frozen_schedule": 26,
+        "frozen_selective": 30,
+        "modern_schedule": 26
+      },
+      "id": "two_timeouts-unavailable-public-closure-2",
+      "registry": "unavailable",
+      "source_exact_out_of_12": {
+        "candidate": 11,
+        "frozen_schedule": 12,
+        "frozen_selective": 12,
+        "modern_schedule": 11
+      },
+      "target": "public-closure-2",
+      "width": 4
+    },
+    {
+      "affected": {
+        "candidate_proof_used": true,
+        "contacts": {
+          "candidate": 3,
+          "frozen_schedule": 4,
+          "frozen_selective": 5,
+          "modern_schedule": 4
+        },
+        "ground_truth": {
+          "day": 80,
+          "disposition": "select"
+        },
+        "ordinary_timeouts": {
+          "candidate": 2,
+          "frozen_schedule": 2,
+          "frozen_selective": 2,
+          "modern_schedule": 2
+        },
+        "root": "public-closure-2",
+        "sources": {
+          "candidate": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_schedule": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_selective": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "modern_schedule": {
+            "disposition": "abstain_missing"
+          }
+        }
+      },
+      "candidate_budget_pass": true,
+      "condition": "late_quorum",
+      "contacts": {
+        "candidate": 18,
+        "frozen_schedule": 26,
+        "frozen_selective": 30,
+        "modern_schedule": 26
+      },
+      "id": "late_quorum-unavailable-public-closure-2",
+      "registry": "unavailable",
+      "source_exact_out_of_12": {
+        "candidate": 12,
+        "frozen_schedule": 12,
+        "frozen_selective": 12,
+        "modern_schedule": 11
+      },
+      "target": "public-closure-2",
+      "width": 4
+    },
+    {
+      "affected": {
+        "candidate_proof_used": false,
+        "contacts": {
+          "candidate": 4,
+          "frozen_schedule": 4,
+          "frozen_selective": 5,
+          "modern_schedule": 4
+        },
+        "ground_truth": {
+          "day": 81,
+          "disposition": "select"
+        },
+        "ordinary_timeouts": {
+          "candidate": 2,
+          "frozen_schedule": 2,
+          "frozen_selective": 2,
+          "modern_schedule": 2
+        },
+        "root": "public-closure-2",
+        "sources": {
+          "candidate": {
+            "disposition": "abstain_missing"
+          },
+          "frozen_schedule": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "frozen_selective": {
+            "day": 80,
+            "disposition": "select"
+          },
+          "modern_schedule": {
+            "disposition": "abstain_missing"
+          }
+        }
+      },
+      "candidate_budget_pass": false,
+      "condition": "hidden_newer",
+      "contacts": {
+        "candidate": 19,
+        "frozen_schedule": 26,
+        "frozen_selective": 30,
+        "modern_schedule": 26
+      },
+      "id": "hidden_newer-unavailable-public-closure-2",
+      "registry": "unavailable",
+      "source_exact_out_of_12": {
+        "candidate": 11,
+        "frozen_schedule": 11,
+        "frozen_selective": 11,
+        "modern_schedule": 11
+      },
+      "target": "public-closure-2",
+      "width": 4
+    }
+  ],
+  "scope": "disclosed_synthetic_localized_relay_diagnostics"
+}

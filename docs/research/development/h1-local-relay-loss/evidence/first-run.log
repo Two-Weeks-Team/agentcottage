@@ -1,0 +1,18 @@
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+macOS-27.2-arm64-arm-64bit 3.12.4 48.0.0
+argv: timeout 75 python3 -B docs/research/development/h1-local-relay-loss/replay.py --repo /Users/kimsejun/orca/workspaces/agentcottage/independent-validation --modern /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 --frozen /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen --inputs /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/first-inputs --out /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/first
+{"equal_world_files": {"public-closure-0": 108, "public-closure-2": 108}, "primary_profiles_credited": 0, "profiles": 16}
+exit=0
+argv: timeout 35 python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/first /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/first.tar.gz
+exit=0
+The preliminary PNG clipped labels. Its source data are unchanged. Preliminary SHA-256
+2e6c9d70fd12b58110834002ccfd9668e541175b5afe5be9e8f32089511ad1c7  /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/first.png
+argv: env MPLCONFIGDIR=/private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/development/h1-local-relay-loss/render.py /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/first/summary.json /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/checked-first.png
+exit=0
+Checked first render UTC interval
+2026-12-08T00:57:19Z
+2026-12-08T00:57:20Z
+Matplotlib 3.10.8 Pillow 13.0.0
+218f79d295bdbf40ee4eacf3323f443e61f36872b1bed1e1d3c82cbe82a85a23  docs/research/development/h1-local-relay-loss/evidence/summary.json
+1ad8d64aea249b07ad67b243d779adfd4e109ff4355a670e26d0111449425f2b  docs/research/development/h1-local-relay-loss/evidence/first.tar.gz
+7aa99f45880c5734563ba9c46108ffd83992c7245fa3be58d873c1da6e55b747  docs/research/development/h1-local-relay-loss/relay-loss.png
