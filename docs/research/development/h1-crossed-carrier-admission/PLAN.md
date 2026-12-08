@@ -1,0 +1,19 @@
+# Crossed-score carrier qualification implementation plan
+
+**Goal** Bind the previously frozen carrier and witness condition to the real development crossed scorer's admitted capture.
+
+**Architecture** Build a new opt-in development entry point from an exact archive of `53b760f3e5d7f51d81c54115fe381cb285f4baa3` plus one reviewable patch. Reuse the standalone matrix auditor's carrier predicate. Authenticate the assigned condition with the already enrolled synthetic custody role and bind it to the frozen inquiry plan, physical role roster, broker roster and oracle. Take the crossed key from the authenticated run and independently check the signed assignment and ordered closure roots against it. Check the exact already-replayed batch capture and its charges and origins inside the scorer before issuing paired source results. Retain the independent H2 report on an observed carrier mismatch. Keep the old entry point, evidence and outcomes available.
+
+**Scope** The upstream fixture candidate and independent-comparator implementation stay untouched. Store executable changes as a patch in this new development directory and apply it only to disposable archive copies. Use only previously disclosed synthetic key material, normalized origins and explicitly modeled roles. No additional primary credit, real identities, field inference, or remote action.
+
+## Tasks
+
+- [ ] Pin the existing audited counterexample capture, original capture, oracle, raw historical score and both input digests before coding. Reuse the recorded original and late matched-origin fixtures without changing witness, receipt, actor or cost bytes.
+- [ ] Run the required new command against the unchanged locked binary and record the first failure. Check legacy bytes on both controls and preserve the known late-carrier score.
+- [ ] Add the opt-in development command and condition signature to the joint plan. Keep the existing cost and registry inputs and signed joined runtime. Withhold only H1 when the delivered carrier is inconsistent with the authenticated assigned condition. Refuse an absent, malformed, unrelated, or wrong-key condition before emitting a score.
+- [ ] Test matched wrong-carrier and original-origin refusal, original assigned carrier, repinned wrong profile and closure ordering, and a wrong custodian signature. Test refusal of an old joint plan under the new command. Repeat Rust and the standalone sensitivity outputs and verify both legacy crossed outputs byte for byte.
+- [ ] Rebuild in a clean archive with locked offline dependencies, preserve command results and hashes, and record the new development scope in the roadmap.
+
+## Frozen expectations
+
+The input archive `39255798ddb9698e5f3930810003c2764c4e6a8128c9e1593df3bcd9cc0afa41` is at evidence commit `1de56d3e17d5e42ebf270b1b825e8afe8ffc87ca`, path `../h1-relay-condition-qualification/evidence/first.tar.gz`. The three composed labels are exact keys into that archive. Both originally admitted captures retain 15 candidate and 26 schedule contacts, twelve exact decisions per arm, 91 total requests, and all 48 H2 effect assignments with one unresolved read-back and a retained wrong-day 79 attribution. The legacy command exits 1 and emits three comparisons for the assigned carrier and fully matched late carrier. The legacy original-origin mismatch exits 1 and emits zero comparisons. In the new command the assigned carrier retains three, and both late controls retain zero and an inconclusive H1 cell. Their joined effect output must match the legacy output. All three still exit 1 on the incomplete overall study. Integrity refusals exit 2 with no score output. The authorized matrix mode for these captures is partial preload, and the complete-registry mask-1, witness-1-erased assignment and four closure-root indices are fixed.
