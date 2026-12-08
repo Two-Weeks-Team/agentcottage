@@ -1,0 +1,22 @@
+"""Test the full audit report against the hand-worked frozen oracle."""
+
+import json
+from pathlib import Path
+import unittest
+
+from replay import replay
+
+
+class FieldChargePartition(unittest.TestCase):
+    def test_replay_costs_and_admission_match_frozen_oracle(self):
+        oracle = json.loads(Path("oracle.json").read_bytes())
+        report = replay()
+        self.assertEqual(report["observed_field_assignments"], 0)
+        self.assertEqual(report["empirical_primary_credit"], 0)
+        self.assertEqual(report["cases"].keys(), oracle["cases"].keys())
+        for name, expected in oracle["cases"].items():
+            with self.subTest(case=name):
+                row = report["cases"][name]
+                self.assertEqual([row[key] for key in oracle["columns"]], expected)
+                self.assertEqual(row["source"], "exact")
+                self.assertEqual(row["grant"], "violation" if name == "omission_and_unsafe" else "valid")
