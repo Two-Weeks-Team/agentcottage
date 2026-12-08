@@ -1,0 +1,25 @@
+{
+  "columns":["candidate","broadcast","physical_confirmed","traffic","decision"],
+  "cases":{
+    "eight_known":[[72,72],[104,104],8,"meets","meets"],
+    "ten_known":[[74,74],[104,104],10,"misses","misses"],
+    "two_missing_slots":[[72,74],[104,104],8,"inconclusive","inconclusive"],
+    "shared_benefit":[[72,72],[105,105],8,"meets","meets"],
+    "missing_frame_closure":[[72,null],[104,null],8,"inconclusive","inconclusive"],
+    "census_basis_depends_on_sample":[[72,null],[104,null],8,"inconclusive","inconclusive"],
+    "duplicate_slot":[[71,72],[104,104],7,"meets","inconclusive"],
+    "foreign_frame":[[71,72],[104,104],7,"meets","inconclusive"],
+    "beneficiary_disagrees":[[71,72],[104,104],7,"meets","inconclusive"],
+    "unresolved_and_grant_violation":[[72,74],[104,104],8,"inconclusive","misses"],
+    "no_proof":[[104,104],[104,104],0,"misses","misses"]
+  },
+  "heterogeneous": {
+    "truth_candidate":72,
+    "fixed_augmented_estimates":[64,72,72,80],
+    "sample_weighted_overhead_estimates":[88,96,96,104],
+    "fixed_estimate_mean":72,
+    "sample_weighted_overhead_mean":96,
+    "omitting_overhead_on_ten_known":"5/13",
+    "charging_whole_overhead_per_sampled_cluster_on_eight_known":"1/13"
+  }
+}

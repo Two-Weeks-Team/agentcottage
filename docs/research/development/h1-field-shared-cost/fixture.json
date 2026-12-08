@@ -1,0 +1,23 @@
+{
+  "frame_id": "development-four-cluster-frame",
+  "population_cluster_count": 4,
+  "sample": "cluster-a",
+  "route_candidate": 16,
+  "route_broadcast": 26,
+  "candidate_prep_slots": 10,
+  "default_addressed": 8,
+  "heterogeneous_route_candidates": [14,16,16,18],
+  "cases": {
+    "eight_known": {},
+    "ten_known": {"addressed":10},
+    "two_missing_slots": {"omit":[8,9]},
+    "shared_benefit": {"shared":true},
+    "missing_frame_closure": {"closed":false},
+    "census_basis_depends_on_sample": {"basis":"sample_dependent"},
+    "duplicate_slot": {"duplicate":0},
+    "foreign_frame": {"foreign":0},
+    "beneficiary_disagrees": {"reallocate":0},
+    "unresolved_and_grant_violation": {"omit":[8,9],"grant":"violation"},
+    "no_proof": {"route_candidate":26,"addressed":0}
+  }
+}
