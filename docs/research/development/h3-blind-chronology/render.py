@@ -24,8 +24,8 @@ def render(source, output):
     rows = []
     for name, label in labels.items():
         row = data["cases"][name]
-        failed = ", ".join(names[key] for key in row["failed"]) or "—"
-        unresolved = ", ".join(names[key] for key in row["unresolved"]) or "—"
+        failed = "\n".join(names[key] for key in row["failed"]) or "—"
+        unresolved = "\n".join(names[key] for key in row["unresolved"]) or "—"
         rows.append([label, captions[row["chronology"]], failed, unresolved])
 
     background, ink, muted = "#f6f7fa", "#142b3b", "#415869"
