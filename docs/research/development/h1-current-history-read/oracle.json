@@ -1,0 +1,19 @@
+{
+  "columns": ["read_verified", "admission", "confirmed", "first_candidate", "current_candidate", "decision", "issues"],
+  "cases": {
+    "fresh_quiet_read": {"expected": [true, "admitted", 96, 18, 18, "meets", []]},
+    "fresh_extension": {"history": "later_repeat", "expected": [true, "admitted", 96, 18, 18, "meets", []]},
+    "same_read_replayed_in_new_audit": {"previous_challenge": true, "expected": [false, "withheld", 96, 18, null, "inconclusive", ["read_challenge_mismatch"]]},
+    "different_register": {"wrong_register": true, "expected": [false, "withheld", 96, 18, null, "inconclusive", ["read_scope_mismatch"]]},
+    "read_signed_by_history_writer": {"writer_key": true, "expected": [false, "withheld", 96, 18, null, "inconclusive", ["read_signature_invalid"]]},
+    "role_alias_in_pinned_authority": {"alias": true, "expected": [false, "withheld", 96, 18, null, "inconclusive", ["read_role_alias"]]},
+    "wrong_first_pin_in_challenge": {"wrong_first": true, "expected": [false, "withheld", 96, 18, null, "inconclusive", ["challenge_scope_mismatch"]]},
+    "expired_at_half_open_boundary": {"verify_s": 130, "expected": [false, "withheld", 96, 18, null, "inconclusive", ["challenge_window_invalid"]]},
+    "signed_read_precedes_challenge": {"read_s": 99, "expected": [false, "withheld", 96, 18, null, "inconclusive", ["read_window_invalid"]]},
+    "signed_read_after_verification": {"read_s": 121, "expected": [false, "withheld", 96, 18, null, "inconclusive", ["read_window_invalid"]]},
+    "different_bytes_with_known_safety_failure": {"history": "later_repeat", "supply_other_current": true, "source": "loss", "grant": "violation", "expected": [false, "withheld", 96, 18, null, "misses", ["read_snapshot_mismatch"]]},
+    "missing_read_receipt": {"missing": true, "expected": [false, "withheld", 96, 18, null, "inconclusive", ["read_receipt_missing"]]},
+    "fresh_read_reports_an_actual_fixture_conflict": {"history": "later_conflict_keeps_first_replay", "expected": [true, "withheld", 96, 18, null, "inconclusive", ["post_score_conflict"]]},
+    "misreporting_reader_signs_stale_prefix": {"hidden_conflict": true, "expected": [true, "admitted", 96, 18, 18, "meets", []]}
+  }
+}

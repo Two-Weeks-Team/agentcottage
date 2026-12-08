@@ -1,0 +1,9 @@
+{
+  "schema": "agentcottage.development.h1-audit-read-authority.v1",
+  "register_id": "synthetic-independent-register",
+  "reader_role": "synthetic-publication-route-observer",
+  "publication_reader_key_hex": "8aa31f9efdef9636b5722dacace1e12cd4e012917515eb3f0e6f7d76d341156f",
+  "first_receipt_writer_key_hex": "8206327c462fad03ac67d749a584dc850a86f48ea5277380e62a4fe7427a3953",
+  "checkpoint_scope_sha256": "3c507da2906f759b58678b2f7ba3716347d302bdb0cb166bfb45eebe6971451f",
+  "allowed_read_window_seconds": 30
+}
