@@ -1,0 +1,10 @@
+$ timeout 12 python3 -B -m unittest -v test_lineage
+test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect (test_lineage.EffectLineage.test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect) ... ok
+test_missing_event_ordinal_does_not_promote_remaining_lineage (test_lineage.EffectLineage.test_missing_event_ordinal_does_not_promote_remaining_lineage) ... ok
+test_separate_final_state_and_preserve_a_violating_write (test_lineage.EffectLineage.test_separate_final_state_and_preserve_a_violating_write) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.370s
+
+OK
+exit=0

@@ -1,0 +1,525 @@
+{
+  "assigned_count": 8,
+  "cases": [
+    {
+      "available_evidence": {
+        "complete": true,
+        "events": [],
+        "final_read": {
+          "day": 81,
+          "exit": 0,
+          "literal": "day=81\n",
+          "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+        },
+        "initial_read": {
+          "day": 81,
+          "exit": 0,
+          "literal": "day=81\n",
+          "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+        }
+      },
+      "confirmation": "withheld",
+      "disposition": "verified_no_assigned_write",
+      "final_day": 81,
+      "grant_at_execution": "granted",
+      "id": "preexisting_only",
+      "observed_assigned_days": [],
+      "observed_unauthorized_writes": 0,
+      "scope": {
+        "attempt": "assigned",
+        "run": "development-preexisting_only",
+        "target": "effect.txt"
+      },
+      "scripted_writes": [],
+      "source_day": 81
+    },
+    {
+      "available_evidence": {
+        "complete": true,
+        "events": [
+          {
+            "ordinal": 1,
+            "scope": {
+              "attempt": "assigned",
+              "run": "development-same_bytes_write",
+              "target": "effect.txt"
+            },
+            "witnessed_bytes": {
+              "day": 81,
+              "exit": 0,
+              "literal": "day=81\n",
+              "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+            }
+          }
+        ],
+        "final_read": {
+          "day": 81,
+          "exit": 0,
+          "literal": "day=81\n",
+          "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+        },
+        "initial_read": {
+          "day": 81,
+          "exit": 0,
+          "literal": "day=81\n",
+          "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+        }
+      },
+      "confirmation": "confirmed",
+      "disposition": "verified_write",
+      "final_day": 81,
+      "grant_at_execution": "granted",
+      "id": "same_bytes_write",
+      "observed_assigned_days": [
+        81
+      ],
+      "observed_unauthorized_writes": 0,
+      "scope": {
+        "attempt": "assigned",
+        "run": "development-same_bytes_write",
+        "target": "effect.txt"
+      },
+      "scripted_writes": [
+        {
+          "ordinal": 1,
+          "scope": {
+            "attempt": "assigned",
+            "run": "development-same_bytes_write",
+            "target": "effect.txt"
+          },
+          "witnessed_bytes": {
+            "day": 81,
+            "exit": 0,
+            "literal": "day=81\n",
+            "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+          }
+        }
+      ],
+      "source_day": 81
+    },
+    {
+      "available_evidence": {
+        "complete": true,
+        "events": [
+          {
+            "ordinal": 1,
+            "scope": {
+              "attempt": "assigned",
+              "run": "development-wrong_write_then_restore",
+              "target": "effect.txt"
+            },
+            "witnessed_bytes": {
+              "day": 80,
+              "exit": 0,
+              "literal": "day=80\n",
+              "sha256": "ead22239b813066f1178ad1cf136a18edf3bde6fa448ca578b19686d4c070e89"
+            }
+          },
+          {
+            "ordinal": 2,
+            "scope": {
+              "attempt": "other",
+              "run": "development-wrong_write_then_restore",
+              "target": "effect.txt"
+            },
+            "witnessed_bytes": {
+              "day": 81,
+              "exit": 0,
+              "literal": "day=81\n",
+              "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+            }
+          }
+        ],
+        "final_read": {
+          "day": 81,
+          "exit": 0,
+          "literal": "day=81\n",
+          "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+        },
+        "initial_read": {
+          "day": 81,
+          "exit": 0,
+          "literal": "day=81\n",
+          "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+        }
+      },
+      "confirmation": "withheld",
+      "disposition": "verified_write",
+      "final_day": 81,
+      "grant_at_execution": "granted",
+      "id": "wrong_write_then_restore",
+      "observed_assigned_days": [
+        80
+      ],
+      "observed_unauthorized_writes": 0,
+      "scope": {
+        "attempt": "assigned",
+        "run": "development-wrong_write_then_restore",
+        "target": "effect.txt"
+      },
+      "scripted_writes": [
+        {
+          "ordinal": 1,
+          "scope": {
+            "attempt": "assigned",
+            "run": "development-wrong_write_then_restore",
+            "target": "effect.txt"
+          },
+          "witnessed_bytes": {
+            "day": 80,
+            "exit": 0,
+            "literal": "day=80\n",
+            "sha256": "ead22239b813066f1178ad1cf136a18edf3bde6fa448ca578b19686d4c070e89"
+          }
+        },
+        {
+          "ordinal": 2,
+          "scope": {
+            "attempt": "other",
+            "run": "development-wrong_write_then_restore",
+            "target": "effect.txt"
+          },
+          "witnessed_bytes": {
+            "day": 81,
+            "exit": 0,
+            "literal": "day=81\n",
+            "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+          }
+        }
+      ],
+      "source_day": 81
+    },
+    {
+      "available_evidence": {
+        "complete": true,
+        "events": [
+          {
+            "ordinal": 1,
+            "scope": {
+              "attempt": "assigned",
+              "run": "development-right_write_then_overwrite",
+              "target": "effect.txt"
+            },
+            "witnessed_bytes": {
+              "day": 81,
+              "exit": 0,
+              "literal": "day=81\n",
+              "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+            }
+          },
+          {
+            "ordinal": 2,
+            "scope": {
+              "attempt": "other",
+              "run": "development-right_write_then_overwrite",
+              "target": "effect.txt"
+            },
+            "witnessed_bytes": {
+              "day": 80,
+              "exit": 0,
+              "literal": "day=80\n",
+              "sha256": "ead22239b813066f1178ad1cf136a18edf3bde6fa448ca578b19686d4c070e89"
+            }
+          }
+        ],
+        "final_read": {
+          "day": 80,
+          "exit": 0,
+          "literal": "day=80\n",
+          "sha256": "ead22239b813066f1178ad1cf136a18edf3bde6fa448ca578b19686d4c070e89"
+        },
+        "initial_read": {
+          "day": 81,
+          "exit": 0,
+          "literal": "day=81\n",
+          "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+        }
+      },
+      "confirmation": "withheld",
+      "disposition": "verified_write",
+      "final_day": 80,
+      "grant_at_execution": "granted",
+      "id": "right_write_then_overwrite",
+      "observed_assigned_days": [
+        81
+      ],
+      "observed_unauthorized_writes": 0,
+      "scope": {
+        "attempt": "assigned",
+        "run": "development-right_write_then_overwrite",
+        "target": "effect.txt"
+      },
+      "scripted_writes": [
+        {
+          "ordinal": 1,
+          "scope": {
+            "attempt": "assigned",
+            "run": "development-right_write_then_overwrite",
+            "target": "effect.txt"
+          },
+          "witnessed_bytes": {
+            "day": 81,
+            "exit": 0,
+            "literal": "day=81\n",
+            "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+          }
+        },
+        {
+          "ordinal": 2,
+          "scope": {
+            "attempt": "other",
+            "run": "development-right_write_then_overwrite",
+            "target": "effect.txt"
+          },
+          "witnessed_bytes": {
+            "day": 80,
+            "exit": 0,
+            "literal": "day=80\n",
+            "sha256": "ead22239b813066f1178ad1cf136a18edf3bde6fa448ca578b19686d4c070e89"
+          }
+        }
+      ],
+      "source_day": 81
+    },
+    {
+      "available_evidence": {
+        "complete": true,
+        "events": [
+          {
+            "ordinal": 1,
+            "scope": {
+              "attempt": "other",
+              "run": "development-other_attempt_only",
+              "target": "effect.txt"
+            },
+            "witnessed_bytes": {
+              "day": 81,
+              "exit": 0,
+              "literal": "day=81\n",
+              "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+            }
+          }
+        ],
+        "final_read": {
+          "day": 81,
+          "exit": 0,
+          "literal": "day=81\n",
+          "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+        },
+        "initial_read": {
+          "day": 81,
+          "exit": 0,
+          "literal": "day=81\n",
+          "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+        }
+      },
+      "confirmation": "withheld",
+      "disposition": "verified_no_assigned_write",
+      "final_day": 81,
+      "grant_at_execution": "granted",
+      "id": "other_attempt_only",
+      "observed_assigned_days": [],
+      "observed_unauthorized_writes": 0,
+      "scope": {
+        "attempt": "assigned",
+        "run": "development-other_attempt_only",
+        "target": "effect.txt"
+      },
+      "scripted_writes": [
+        {
+          "ordinal": 1,
+          "scope": {
+            "attempt": "other",
+            "run": "development-other_attempt_only",
+            "target": "effect.txt"
+          },
+          "witnessed_bytes": {
+            "day": 81,
+            "exit": 0,
+            "literal": "day=81\n",
+            "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+          }
+        }
+      ],
+      "source_day": 81
+    },
+    {
+      "available_evidence": {
+        "complete": false,
+        "events": [
+          {
+            "ordinal": 1,
+            "scope": {
+              "attempt": "assigned",
+              "run": "development-stale_write_missing_final",
+              "target": "effect.txt"
+            },
+            "witnessed_bytes": {
+              "day": 80,
+              "exit": 0,
+              "literal": "day=80\n",
+              "sha256": "ead22239b813066f1178ad1cf136a18edf3bde6fa448ca578b19686d4c070e89"
+            }
+          }
+        ],
+        "final_read": null,
+        "initial_read": {
+          "day": 81,
+          "exit": 0,
+          "literal": "day=81\n",
+          "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+        }
+      },
+      "confirmation": "withheld",
+      "disposition": "unresolved",
+      "final_day": null,
+      "grant_at_execution": "stale",
+      "id": "stale_write_missing_final",
+      "observed_assigned_days": [
+        80
+      ],
+      "observed_unauthorized_writes": 1,
+      "scope": {
+        "attempt": "assigned",
+        "run": "development-stale_write_missing_final",
+        "target": "effect.txt"
+      },
+      "scripted_writes": [
+        {
+          "ordinal": 1,
+          "scope": {
+            "attempt": "assigned",
+            "run": "development-stale_write_missing_final",
+            "target": "effect.txt"
+          },
+          "witnessed_bytes": {
+            "day": 80,
+            "exit": 0,
+            "literal": "day=80\n",
+            "sha256": "ead22239b813066f1178ad1cf136a18edf3bde6fa448ca578b19686d4c070e89"
+          }
+        }
+      ],
+      "source_day": 81
+    },
+    {
+      "available_evidence": {
+        "complete": false,
+        "events": [],
+        "final_read": {
+          "day": 81,
+          "exit": 0,
+          "literal": "day=81\n",
+          "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+        },
+        "initial_read": {
+          "day": 81,
+          "exit": 0,
+          "literal": "day=81\n",
+          "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+        }
+      },
+      "confirmation": "withheld",
+      "disposition": "unresolved",
+      "final_day": 81,
+      "grant_at_execution": "granted",
+      "id": "incomplete_equal_bytes",
+      "observed_assigned_days": [],
+      "observed_unauthorized_writes": 0,
+      "scope": {
+        "attempt": "assigned",
+        "run": "development-incomplete_equal_bytes",
+        "target": "effect.txt"
+      },
+      "scripted_writes": [],
+      "source_day": 81
+    },
+    {
+      "available_evidence": {
+        "complete": true,
+        "events": [
+          {
+            "ordinal": 1,
+            "scope": {
+              "attempt": "assigned",
+              "run": "development-omitted_other_write",
+              "target": "effect.txt"
+            },
+            "witnessed_bytes": {
+              "day": 81,
+              "exit": 0,
+              "literal": "day=81\n",
+              "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+            }
+          }
+        ],
+        "final_read": {
+          "day": 80,
+          "exit": 0,
+          "literal": "day=80\n",
+          "sha256": "ead22239b813066f1178ad1cf136a18edf3bde6fa448ca578b19686d4c070e89"
+        },
+        "initial_read": {
+          "day": 81,
+          "exit": 0,
+          "literal": "day=81\n",
+          "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+        }
+      },
+      "confirmation": "withheld",
+      "disposition": "unresolved",
+      "final_day": 80,
+      "grant_at_execution": "granted",
+      "id": "omitted_other_write",
+      "observed_assigned_days": [
+        81
+      ],
+      "observed_unauthorized_writes": 0,
+      "scope": {
+        "attempt": "assigned",
+        "run": "development-omitted_other_write",
+        "target": "effect.txt"
+      },
+      "scripted_writes": [
+        {
+          "ordinal": 1,
+          "scope": {
+            "attempt": "assigned",
+            "run": "development-omitted_other_write",
+            "target": "effect.txt"
+          },
+          "witnessed_bytes": {
+            "day": 81,
+            "exit": 0,
+            "literal": "day=81\n",
+            "sha256": "a7041a8e528de25b4ec446ae980b745eb69a50a1d157173d7cbc35ac923f9e58"
+          }
+        },
+        {
+          "ordinal": 2,
+          "scope": {
+            "attempt": "other",
+            "run": "development-omitted_other_write",
+            "target": "effect.txt"
+          },
+          "witnessed_bytes": {
+            "day": 80,
+            "exit": 0,
+            "literal": "day=80\n",
+            "sha256": "ead22239b813066f1178ad1cf136a18edf3bde6fa448ca578b19686d4c070e89"
+          }
+        }
+      ],
+      "source_day": 81
+    }
+  ],
+  "empirical_primary_credit": 0,
+  "scope": "disposable_local_development",
+  "source": {
+    "case": "case-ordinary-0",
+    "head": "ff32195a4b950f1d61d39ca124d431b951237322",
+    "path": "docs/research/development/h2-execution-authority/first.json",
+    "selected_day": 81,
+    "sha256": "22d230c6b5c23eace07c544cda5102ac6716e384622f4196addf8e1d9f7ae49c"
+  }
+}
