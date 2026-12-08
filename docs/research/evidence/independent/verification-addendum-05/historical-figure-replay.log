@@ -1,0 +1,13 @@
++zsh:8> git archive b75a91b68c8042c5c69910cc80b7c8df71855513 -- docs/research/2026-12-07-R21-FIRST-RESULT.md docs/research/manuscript/render_r21_evidence.py output/figures/AgentCottage-R21-Baseline.png output/figures/AgentCottage-R21-Baseline.json
++zsh:8> tar -xf - -C /tmp/agentcottage-addendum-05-r21.8aph8b0g
++zsh:9> mkdir /tmp/agentcottage-addendum-05-r21.8aph8b0g/rerender
++zsh:10> env 'MPLCONFIGDIR=/tmp/agentcottage-h3-draw-provenance.57JeNu0w/plot-config' timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-addendum-05-r21.8aph8b0g/docs/research/manuscript/render_r21_evidence.py /tmp/agentcottage-addendum-05-r21.8aph8b0g/rerender/AgentCottage-R21-Baseline.png
++zsh:11> ext=png
++zsh:12> cmp /tmp/agentcottage-addendum-05-r21.8aph8b0g/rerender/AgentCottage-R21-Baseline.png /tmp/agentcottage-addendum-05-r21.8aph8b0g/output/figures/AgentCottage-R21-Baseline.png
++zsh:11> ext=json
++zsh:12> cmp /tmp/agentcottage-addendum-05-r21.8aph8b0g/rerender/AgentCottage-R21-Baseline.json /tmp/agentcottage-addendum-05-r21.8aph8b0g/output/figures/AgentCottage-R21-Baseline.json
++zsh:14> shasum -a 256 /tmp/agentcottage-addendum-05-r21.8aph8b0g/rerender/AgentCottage-R21-Baseline.png /tmp/agentcottage-addendum-05-r21.8aph8b0g/rerender/AgentCottage-R21-Baseline.json /tmp/agentcottage-addendum-05-r21.8aph8b0g/docs/research/2026-12-07-R21-FIRST-RESULT.md
+f5300be805d56aa270782effc9050f20b70d2a0f82da1904ae0b8c0c7990222b  /tmp/agentcottage-addendum-05-r21.8aph8b0g/rerender/AgentCottage-R21-Baseline.png
+6651ce2ee156fffabb4b749e7e83619687215cc73e39729766e8c2555207b965  /tmp/agentcottage-addendum-05-r21.8aph8b0g/rerender/AgentCottage-R21-Baseline.json
+b96eb49a63f3bc3fcb56e680cede0689d67563b75d79d1b8eea43f448cf2090c  /tmp/agentcottage-addendum-05-r21.8aph8b0g/docs/research/2026-12-07-R21-FIRST-RESULT.md
+exit=0
