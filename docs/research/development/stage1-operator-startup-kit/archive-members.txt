@@ -1,0 +1,14 @@
+README.md
+SHA256SUMS
+startups/public-closure-0.ndjson
+startups/public-closure-1.ndjson
+startups/public-closure-2.ndjson
+startups/public-closure-3.ndjson
+startups/public-held-0.ndjson
+startups/public-held-1.ndjson
+startups/public-held-2.ndjson
+startups/public-held-3.ndjson
+startups/public-ordinary-0.ndjson
+startups/public-ordinary-1.ndjson
+startups/public-ordinary-2.ndjson
+startups/public-ordinary-3.ndjson

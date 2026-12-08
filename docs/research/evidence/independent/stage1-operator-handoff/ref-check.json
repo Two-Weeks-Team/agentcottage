@@ -1,0 +1,12 @@
+{
+  "scope": "private repository ref and visibility read only",
+  "git_ref_rows": [
+    "d54d8a9736b106cf8db53d9ca88387e7996ff225\trefs/heads/ComBba/agentcottage-stage1-methods-v0.11",
+    "1460755873575c1ef73734065f27cad6402078ad\trefs/heads/main"
+  ],
+  "repository": {
+    "archived": false,
+    "default_branch": "main",
+    "private": true
+  }
+}

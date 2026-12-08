@@ -1,0 +1,17 @@
+{
+  "scope": "local disclosed startup kit",
+  "head": "ea6f36a967311f851ab4ba997ed99a4fd3924ee4",
+  "local_git_metadata_path": "agentcottage-private-review/AgentCottage-operator-startup-kit-ea6f36a.tar.gz",
+  "archive_sha256": "8923d8b6b5effdcc5952f6ebc9aa8598c50621935886e3f142ab78e89584071d",
+  "bytes": 2822,
+  "mode": "0o600",
+  "inner_checksum_sha256": "91600e9cfd30a04c7acde0301324e6e16bf897deee15c5851de84e300db0d05e",
+  "payload_checksums": 13,
+  "matching_builds": 2,
+  "stand_in_replays": 1,
+  "stand_in_fixture_contacts": 3,
+  "candidate_or_comparator_scores_created": 0,
+  "independent_comparator_credit": 0,
+  "custody_material_included": 0,
+  "empirical_primary_credit": 0
+}

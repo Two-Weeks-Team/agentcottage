@@ -1,0 +1,60 @@
++zsh:14> date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-08T04:55:11Z
++zsh:15> python3 --version
+Python 3.12.4
++zsh:16> git diff --exit-code 9f0b9292c045624c4c6f4615f882de67e4f6118e ea6f36a967311f851ab4ba997ed99a4fd3924ee4 -- docs/research/development/stage1-operator-startup-kit/PLAN.md docs/research/development/stage1-operator-startup-kit/frozen.json
++zsh:17> git archive ea6f36a967311f851ab4ba997ed99a4fd3924ee4 -- docs/research/development/stage1-operator-startup-kit
++zsh:18> tar -xf /tmp/agentcottage-operator-kit.woLyRqDM/code.tar -C /tmp/agentcottage-operator-kit.woLyRqDM
++zsh:19> exact=/tmp/agentcottage-operator-kit.woLyRqDM/docs/research/development/stage1-operator-startup-kit
++zsh:20> timeout 15 python3 -B /tmp/agentcottage-operator-kit.woLyRqDM/docs/research/development/stage1-operator-startup-kit/test_kit.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz -v
+test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) ... ok
+test_exact_payload_contains_twelve_equal_root_frames (__main__.OperatorKit.test_exact_payload_contains_twelve_equal_root_frames) ... ok
+test_self_consistent_checksums_do_not_admit_replies_or_changed_startup (__main__.OperatorKit.test_self_consistent_checksums_do_not_admit_replies_or_changed_startup) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.511s
+
+OK
++zsh:21> run=first
++zsh:22> timeout 15 python3 -B /tmp/agentcottage-operator-kit.woLyRqDM/docs/research/development/stage1-operator-startup-kit/kit.py build /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz /tmp/agentcottage-operator-kit.woLyRqDM/first
++zsh:23> timeout 10 python3 -B /tmp/agentcottage-operator-kit.woLyRqDM/docs/research/development/stage1-operator-startup-kit/kit.py verify /tmp/agentcottage-operator-kit.woLyRqDM/first
++zsh:24> timeout 10 python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /tmp/agentcottage-operator-kit.woLyRqDM/first /tmp/agentcottage-operator-kit.woLyRqDM/first.tar.gz
++zsh:21> run=repeat
++zsh:22> timeout 15 python3 -B /tmp/agentcottage-operator-kit.woLyRqDM/docs/research/development/stage1-operator-startup-kit/kit.py build /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz /tmp/agentcottage-operator-kit.woLyRqDM/repeat
++zsh:23> timeout 10 python3 -B /tmp/agentcottage-operator-kit.woLyRqDM/docs/research/development/stage1-operator-startup-kit/kit.py verify /tmp/agentcottage-operator-kit.woLyRqDM/repeat
++zsh:24> timeout 10 python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /tmp/agentcottage-operator-kit.woLyRqDM/repeat /tmp/agentcottage-operator-kit.woLyRqDM/repeat.tar.gz
++zsh:26> cmp /tmp/agentcottage-operator-kit.woLyRqDM/first.json /tmp/agentcottage-operator-kit.woLyRqDM/repeat.json
++zsh:27> cmp /tmp/agentcottage-operator-kit.woLyRqDM/first.tar.gz /tmp/agentcottage-operator-kit.woLyRqDM/repeat.tar.gz
++zsh:28> mkdir /tmp/agentcottage-operator-kit.woLyRqDM/unpacked
++zsh:29> tar -xzf /tmp/agentcottage-operator-kit.woLyRqDM/first.tar.gz -C /tmp/agentcottage-operator-kit.woLyRqDM/unpacked
++zsh:30> timeout 10 python3 -B /tmp/agentcottage-operator-kit.woLyRqDM/docs/research/development/stage1-operator-startup-kit/kit.py verify /tmp/agentcottage-operator-kit.woLyRqDM/unpacked
++zsh:31> cd /tmp/agentcottage-operator-kit.woLyRqDM/unpacked
++zsh:31> shasum -a 256 -c SHA256SUMS
+README.md: OK
+startups/public-closure-0.ndjson: OK
+startups/public-closure-1.ndjson: OK
+startups/public-closure-2.ndjson: OK
+startups/public-closure-3.ndjson: OK
+startups/public-held-0.ndjson: OK
+startups/public-held-1.ndjson: OK
+startups/public-held-2.ndjson: OK
+startups/public-held-3.ndjson: OK
+startups/public-ordinary-0.ndjson: OK
+startups/public-ordinary-1.ndjson: OK
+startups/public-ordinary-2.ndjson: OK
+startups/public-ordinary-3.ndjson: OK
++zsh:32> tar -tzf /tmp/agentcottage-operator-kit.woLyRqDM/first.tar.gz
++zsh:33> timeout 20 python3 -B docs/research/development/comparator-child-capture/capture.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz /tmp/agentcottage-operator-kit.woLyRqDM/stand-in
++zsh:34> pin=+zsh:34> shasum -a 256 /tmp/agentcottage-operator-kit.woLyRqDM/stand-in/capture.json
++zsh:34> pin=+zsh:34> cut '-d ' -f1
++zsh:34> pin=fe1f2ae4dd1e84a4ee2209a47cb1284e3d765268ad903df5abdc0b5228ccb537
++zsh:35> timeout 15 python3 -B docs/research/development/comparator-child-capture/verify.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz /tmp/agentcottage-operator-kit.woLyRqDM/stand-in/capture.json fe1f2ae4dd1e84a4ee2209a47cb1284e3d765268ad903df5abdc0b5228ccb537
++zsh:36> cmp /tmp/agentcottage-operator-kit.woLyRqDM/stand-in/capture.json docs/research/development/comparator-child-capture/evidence/first-capture.json
++zsh:37> cmp /tmp/agentcottage-operator-kit.woLyRqDM/stand-in.json docs/research/development/comparator-child-capture/evidence/first-report.json
++zsh:38> python3 -B -c 'import json, pathlib, sys; assert json.loads(pathlib.Path(sys.argv[1]).read_bytes())["child"]["startup"].encode() == pathlib.Path(sys.argv[2]).read_bytes()' /tmp/agentcottage-operator-kit.woLyRqDM/stand-in/capture.json /tmp/agentcottage-operator-kit.woLyRqDM/unpacked/startups/public-closure-0.ndjson
++zsh:39> shasum -a 256 /tmp/agentcottage-operator-kit.woLyRqDM/first.tar.gz /tmp/agentcottage-operator-kit.woLyRqDM/first.json /tmp/agentcottage-operator-kit.woLyRqDM/stand-in.json /tmp/agentcottage-operator-kit.woLyRqDM/unpacked/SHA256SUMS
+8923d8b6b5effdcc5952f6ebc9aa8598c50621935886e3f142ab78e89584071d  /tmp/agentcottage-operator-kit.woLyRqDM/first.tar.gz
+0b62fe15c721302c9f55b4c4b1541136d94c6eea07a04b83acfa649395b9f78d  /tmp/agentcottage-operator-kit.woLyRqDM/first.json
+ee7c4e66aa5521d170a8a473f8c64a6735622cddfc5a74d34e3179905e616108  /tmp/agentcottage-operator-kit.woLyRqDM/stand-in.json
+91600e9cfd30a04c7acde0301324e6e16bf897deee15c5851de84e300db0d05e  /tmp/agentcottage-operator-kit.woLyRqDM/unpacked/SHA256SUMS
+exit=0

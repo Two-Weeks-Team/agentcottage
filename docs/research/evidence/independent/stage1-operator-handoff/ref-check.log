@@ -1,0 +1,8 @@
++zsh:6> date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-08T04:55:30Z
++zsh:7> timeout 18 git ls-remote --exit-code origin refs/heads/main refs/heads/ComBba/agentcottage-stage1-methods-v0.11
++zsh:8> timeout 18 gh api --method GET repos/Two-Weeks-Team/agentcottage --jq '{private,default_branch,archived}'
++zsh:9> jq -e '.private and .default_branch=="main" and (.archived|not)' /tmp/agentcottage-operator-kit.woLyRqDM/current-repo.json
+true
++zsh:10> rg -q '^d54d8a9736b106cf8db53d9ca88387e7996ff225[[:space:]]+refs/heads/ComBba/agentcottage-stage1-methods-v0.11$' /tmp/agentcottage-operator-kit.woLyRqDM/current-refs.txt
+exit=0
