@@ -1,0 +1,67 @@
+source=5a2a4e7c2dd55adeadb7509e448021c6923f308b
+probe=tests::review_exact_refusal_exchange
+argv: timeout 60 cargo test --locked --offline --manifest-path /private/tmp/agentcottage-m2-exchange.pO3t8JLU/red/docs/research/m2-rehearsal/Cargo.toml --target-dir /private/tmp/agentcottage-m2-exchange.pO3t8JLU/target-red --lib tests::review_exact_refusal_exchange -- --exact --nocapture
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.191
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling typenum v1.20.1
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.16
+   Compiling serde_core v1.0.228
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling zmij v1.0.23
+   Compiling cfg-if v1.0.5
+   Compiling cc v1.12.0
+   Compiling foldhash v0.2.0
+   Compiling bitflags v2.13.2
+   Compiling rustix v1.1.6
+   Compiling getrandom v0.4.3
+   Compiling hashbrown v0.17.2
+   Compiling hybrid-array v0.4.15
+   Compiling const-oid v0.10.3
+   Compiling thiserror v2.0.21
+   Compiling serde_json v1.0.150
+   Compiling serde v1.0.228
+   Compiling hashlink v0.12.2
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling fallible-iterator v0.3.0
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling cpufeatures v0.3.1
+   Compiling once_cell v1.21.4
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling libsqlite3-sys v0.40.0
+   Compiling fastrand v2.5.0
+   Compiling smallvec v1.16.6
+   Compiling digest v0.11.3
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling sha2 v0.11.1
+   Compiling tempfile v3.27.0
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.228
+   Compiling rusqlite v0.43.0
+   Compiling agentcottage-m2-rehearsal v0.1.0 (/private/tmp/agentcottage-m2-exchange.pO3t8JLU/red/docs/research/m2-rehearsal)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.18s
+     Running unittests src/lib.rs (/private/tmp/agentcottage-m2-exchange.pO3t8JLU/target-red/debug/deps/agentcottage_m2_rehearsal-55b63ce46dc7d905)
+
+running 1 test
+
+thread 'tests::review_exact_refusal_exchange' (324413355) panicked at src/tests.rs:917:14:
+the independently bound exchange must verify: "development exact exchange verification absent"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test tests::review_exact_refusal_exchange ... FAILED
+
+failures:
+
+failures:
+    tests::review_exact_refusal_exchange
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.70s
+
+error: test failed, to rerun pass `--lib`
+exit=101
