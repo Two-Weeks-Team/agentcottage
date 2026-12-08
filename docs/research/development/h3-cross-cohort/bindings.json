@@ -1,0 +1,356 @@
+{
+  "base": {
+    "confirmation": {
+      "cohort": "development-confirmation-structure",
+      "namespace": "development-h3-linkage-v1",
+      "plan_sha256": "147c009fccc45e97755f9f20b59585442fe1f80ffbd979739131b7ecbd8188fa",
+      "rows": [
+        {
+          "episode": "confirmation-fixture-episode-0-a",
+          "operator": "confirmation-fixture-operator-0-a",
+          "subject": "fixture-token-100"
+        },
+        {
+          "episode": "confirmation-fixture-episode-0-b",
+          "operator": "confirmation-fixture-operator-0-b",
+          "subject": "fixture-token-101"
+        },
+        {
+          "episode": "confirmation-fixture-episode-0-c",
+          "operator": "confirmation-fixture-operator-0-c",
+          "subject": "fixture-token-102"
+        },
+        {
+          "episode": "confirmation-fixture-episode-1-a",
+          "operator": "confirmation-fixture-operator-1-a",
+          "subject": "fixture-token-103"
+        },
+        {
+          "episode": "confirmation-fixture-episode-1-b",
+          "operator": "confirmation-fixture-operator-1-b",
+          "subject": "fixture-token-104"
+        },
+        {
+          "episode": "confirmation-fixture-episode-1-c",
+          "operator": "confirmation-fixture-operator-1-c",
+          "subject": "fixture-token-105"
+        },
+        {
+          "episode": "confirmation-fixture-episode-2-a",
+          "operator": "confirmation-fixture-operator-2-a",
+          "subject": "fixture-token-106"
+        },
+        {
+          "episode": "confirmation-fixture-episode-2-b",
+          "operator": "confirmation-fixture-operator-2-b",
+          "subject": "fixture-token-107"
+        },
+        {
+          "episode": "confirmation-fixture-episode-2-c",
+          "operator": "confirmation-fixture-operator-2-c",
+          "subject": "fixture-token-108"
+        },
+        {
+          "episode": "confirmation-fixture-episode-3-a",
+          "operator": "confirmation-fixture-operator-3-a",
+          "subject": "fixture-token-109"
+        },
+        {
+          "episode": "confirmation-fixture-episode-3-b",
+          "operator": "confirmation-fixture-operator-3-b",
+          "subject": "fixture-token-110"
+        },
+        {
+          "episode": "confirmation-fixture-episode-3-c",
+          "operator": "confirmation-fixture-operator-3-c",
+          "subject": "fixture-token-111"
+        },
+        {
+          "episode": "confirmation-fixture-episode-4-a",
+          "operator": "confirmation-fixture-operator-4-a",
+          "subject": "fixture-token-112"
+        },
+        {
+          "episode": "confirmation-fixture-episode-4-b",
+          "operator": "confirmation-fixture-operator-4-b",
+          "subject": "fixture-token-113"
+        },
+        {
+          "episode": "confirmation-fixture-episode-4-c",
+          "operator": "confirmation-fixture-operator-4-c",
+          "subject": "fixture-token-114"
+        },
+        {
+          "episode": "confirmation-fixture-episode-5-a",
+          "operator": "confirmation-fixture-operator-5-a",
+          "subject": "fixture-token-115"
+        },
+        {
+          "episode": "confirmation-fixture-episode-5-b",
+          "operator": "confirmation-fixture-operator-5-b",
+          "subject": "fixture-token-116"
+        },
+        {
+          "episode": "confirmation-fixture-episode-5-c",
+          "operator": "confirmation-fixture-operator-5-c",
+          "subject": "fixture-token-117"
+        },
+        {
+          "episode": "confirmation-fixture-episode-6-a",
+          "operator": "confirmation-fixture-operator-6-a",
+          "subject": "fixture-token-118"
+        },
+        {
+          "episode": "confirmation-fixture-episode-6-b",
+          "operator": "confirmation-fixture-operator-6-b",
+          "subject": "fixture-token-119"
+        },
+        {
+          "episode": "confirmation-fixture-episode-6-c",
+          "operator": "confirmation-fixture-operator-6-c",
+          "subject": "fixture-token-120"
+        },
+        {
+          "episode": "confirmation-fixture-episode-7-a",
+          "operator": "confirmation-fixture-operator-7-a",
+          "subject": "fixture-token-121"
+        },
+        {
+          "episode": "confirmation-fixture-episode-7-b",
+          "operator": "confirmation-fixture-operator-7-b",
+          "subject": "fixture-token-122"
+        },
+        {
+          "episode": "confirmation-fixture-episode-7-c",
+          "operator": "confirmation-fixture-operator-7-c",
+          "subject": "fixture-token-123"
+        },
+        {
+          "episode": "confirmation-fixture-episode-8-a",
+          "operator": "confirmation-fixture-operator-8-a",
+          "subject": "fixture-token-124"
+        },
+        {
+          "episode": "confirmation-fixture-episode-8-b",
+          "operator": "confirmation-fixture-operator-8-b",
+          "subject": "fixture-token-125"
+        },
+        {
+          "episode": "confirmation-fixture-episode-8-c",
+          "operator": "confirmation-fixture-operator-8-c",
+          "subject": "fixture-token-126"
+        },
+        {
+          "episode": "confirmation-fixture-episode-9-a",
+          "operator": "confirmation-fixture-operator-9-a",
+          "subject": "fixture-token-127"
+        },
+        {
+          "episode": "confirmation-fixture-episode-9-b",
+          "operator": "confirmation-fixture-operator-9-b",
+          "subject": "fixture-token-128"
+        },
+        {
+          "episode": "confirmation-fixture-episode-9-c",
+          "operator": "confirmation-fixture-operator-9-c",
+          "subject": "fixture-token-129"
+        },
+        {
+          "episode": "confirmation-fixture-episode-10-a",
+          "operator": "confirmation-fixture-operator-10-a",
+          "subject": "fixture-token-130"
+        },
+        {
+          "episode": "confirmation-fixture-episode-10-b",
+          "operator": "confirmation-fixture-operator-10-b",
+          "subject": "fixture-token-131"
+        },
+        {
+          "episode": "confirmation-fixture-episode-10-c",
+          "operator": "confirmation-fixture-operator-10-c",
+          "subject": "fixture-token-132"
+        },
+        {
+          "episode": "confirmation-fixture-episode-11-a",
+          "operator": "confirmation-fixture-operator-11-a",
+          "subject": "fixture-token-133"
+        },
+        {
+          "episode": "confirmation-fixture-episode-11-b",
+          "operator": "confirmation-fixture-operator-11-b",
+          "subject": "fixture-token-134"
+        },
+        {
+          "episode": "confirmation-fixture-episode-11-c",
+          "operator": "confirmation-fixture-operator-11-c",
+          "subject": "fixture-token-135"
+        }
+      ]
+    },
+    "pilot": {
+      "cohort": "development-only",
+      "namespace": "development-h3-linkage-v1",
+      "plan_sha256": "7bfdceca0752260663900bfb70fe68fc7ca1ebfe8a7b64ee4917626922478e80",
+      "rows": [
+        {
+          "episode": "development-episode-0-a",
+          "operator": "development-op-0-a",
+          "subject": "fixture-token-000"
+        },
+        {
+          "episode": "development-episode-0-b",
+          "operator": "development-op-0-b",
+          "subject": "fixture-token-001"
+        },
+        {
+          "episode": "development-episode-0-c",
+          "operator": "development-op-0-c",
+          "subject": "fixture-token-002"
+        },
+        {
+          "episode": "development-episode-1-a",
+          "operator": "development-op-1-a",
+          "subject": "fixture-token-003"
+        },
+        {
+          "episode": "development-episode-1-b",
+          "operator": "development-op-1-b",
+          "subject": "fixture-token-004"
+        },
+        {
+          "episode": "development-episode-1-c",
+          "operator": "development-op-1-c",
+          "subject": "fixture-token-005"
+        },
+        {
+          "episode": "development-episode-2-a",
+          "operator": "development-op-2-a",
+          "subject": "fixture-token-006"
+        },
+        {
+          "episode": "development-episode-2-b",
+          "operator": "development-op-2-b",
+          "subject": "fixture-token-007"
+        },
+        {
+          "episode": "development-episode-2-c",
+          "operator": "development-op-2-c",
+          "subject": "fixture-token-008"
+        },
+        {
+          "episode": "development-episode-3-a",
+          "operator": "development-op-3-a",
+          "subject": "fixture-token-009"
+        },
+        {
+          "episode": "development-episode-3-b",
+          "operator": "development-op-3-b",
+          "subject": "fixture-token-010"
+        },
+        {
+          "episode": "development-episode-3-c",
+          "operator": "development-op-3-c",
+          "subject": "fixture-token-011"
+        },
+        {
+          "episode": "development-episode-4-a",
+          "operator": "development-op-4-a",
+          "subject": "fixture-token-012"
+        },
+        {
+          "episode": "development-episode-4-b",
+          "operator": "development-op-4-b",
+          "subject": "fixture-token-013"
+        },
+        {
+          "episode": "development-episode-4-c",
+          "operator": "development-op-4-c",
+          "subject": "fixture-token-014"
+        },
+        {
+          "episode": "development-episode-5-a",
+          "operator": "development-op-5-a",
+          "subject": "fixture-token-015"
+        },
+        {
+          "episode": "development-episode-5-b",
+          "operator": "development-op-5-b",
+          "subject": "fixture-token-016"
+        },
+        {
+          "episode": "development-episode-5-c",
+          "operator": "development-op-5-c",
+          "subject": "fixture-token-017"
+        }
+      ]
+    }
+  },
+  "cases": {
+    "disjoint": [],
+    "foreign_namespace": [
+      {
+        "action": "replace_field",
+        "field": "namespace",
+        "value": "different-fixture-namespace"
+      }
+    ],
+    "foreign_plan": [
+      {
+        "action": "replace_field",
+        "field": "plan_sha256",
+        "value": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ],
+    "overlap_and_conflicting_row": [
+      {
+        "action": "set_subject",
+        "episode": "confirmation-fixture-episode-0-a",
+        "subject": "fixture-token-000"
+      },
+      {
+        "action": "append",
+        "row": {
+          "episode": "confirmation-fixture-episode-0-b",
+          "operator": "confirmation-fixture-operator-0-b",
+          "subject": "fixture-token-999"
+        }
+      }
+    ],
+    "overlap_and_missing": [
+      {
+        "action": "set_subject",
+        "episode": "confirmation-fixture-episode-0-a",
+        "subject": "fixture-token-000"
+      },
+      {
+        "action": "remove",
+        "episode": "confirmation-fixture-episode-0-b"
+      }
+    ],
+    "renamed_overlap": [
+      {
+        "action": "set_subject",
+        "episode": "confirmation-fixture-episode-0-a",
+        "subject": "fixture-token-000"
+      }
+    ],
+    "unmatched_episode": [
+      {
+        "action": "append",
+        "row": {
+          "episode": "fixture-extra-episode",
+          "operator": "fixture-extra-alias",
+          "subject": "fixture-token-999"
+        }
+      }
+    ],
+    "within_confirmation_repeat": [
+      {
+        "action": "set_subject",
+        "episode": "confirmation-fixture-episode-0-a",
+        "subject": "fixture-token-101"
+      }
+    ]
+  },
+  "scope": "synthetic_fixture_bindings"
+}

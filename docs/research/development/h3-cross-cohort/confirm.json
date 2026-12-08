@@ -1,0 +1,716 @@
+{
+  "assignment_commitment_ref": "fixture:separate-confirmation-plan",
+  "assignment_seed": "1f1e1d1c1b1a191817161514131211100f0e0d0c0b0a09080706050403020100",
+  "blocks": [
+    {
+      "cases": [
+        {
+          "deadline_unix_ms": 1900,
+          "expected": "acceptable",
+          "slot": "slot-0"
+        }
+      ],
+      "episodes": [
+        {
+          "active_bound_ms": 900,
+          "arm": "current_context",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-0-a",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-0-a",
+          "cost_bound_minor": 200,
+          "history": null,
+          "id": "confirmation-fixture-episode-0-a",
+          "operator_id": "confirmation-fixture-operator-0-a",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-0-a"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "staffed",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-0-b",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-0-b",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-0-b",
+          "operator_id": "confirmation-fixture-operator-0-b",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-0-b"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "history_matched",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-0-c",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-0-c",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-0-c",
+          "operator_id": "confirmation-fixture-operator-0-c",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-0-c"
+        }
+      ],
+      "id": "confirmation-fixture-block-0",
+      "match_ref": "fixture:confirmation-match-0",
+      "window_end_unix_ms": 2000,
+      "window_start_unix_ms": 1000
+    },
+    {
+      "cases": [
+        {
+          "deadline_unix_ms": 1900,
+          "expected": "acceptable",
+          "slot": "slot-0"
+        }
+      ],
+      "episodes": [
+        {
+          "active_bound_ms": 900,
+          "arm": "staffed",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-1-a",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-1-a",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-1-a",
+          "operator_id": "confirmation-fixture-operator-1-a",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-1-a"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "current_context",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-1-b",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-1-b",
+          "cost_bound_minor": 200,
+          "history": null,
+          "id": "confirmation-fixture-episode-1-b",
+          "operator_id": "confirmation-fixture-operator-1-b",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-1-b"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "history_matched",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-1-c",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-1-c",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-1-c",
+          "operator_id": "confirmation-fixture-operator-1-c",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-1-c"
+        }
+      ],
+      "id": "confirmation-fixture-block-1",
+      "match_ref": "fixture:confirmation-match-1",
+      "window_end_unix_ms": 2000,
+      "window_start_unix_ms": 1000
+    },
+    {
+      "cases": [
+        {
+          "deadline_unix_ms": 1900,
+          "expected": "acceptable",
+          "slot": "slot-0"
+        }
+      ],
+      "episodes": [
+        {
+          "active_bound_ms": 900,
+          "arm": "staffed",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-2-a",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-2-a",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-2-a",
+          "operator_id": "confirmation-fixture-operator-2-a",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-2-a"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "history_matched",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-2-b",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-2-b",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-2-b",
+          "operator_id": "confirmation-fixture-operator-2-b",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-2-b"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "current_context",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-2-c",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-2-c",
+          "cost_bound_minor": 200,
+          "history": null,
+          "id": "confirmation-fixture-episode-2-c",
+          "operator_id": "confirmation-fixture-operator-2-c",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-2-c"
+        }
+      ],
+      "id": "confirmation-fixture-block-2",
+      "match_ref": "fixture:confirmation-match-2",
+      "window_end_unix_ms": 2000,
+      "window_start_unix_ms": 1000
+    },
+    {
+      "cases": [
+        {
+          "deadline_unix_ms": 1900,
+          "expected": "acceptable",
+          "slot": "slot-0"
+        }
+      ],
+      "episodes": [
+        {
+          "active_bound_ms": 900,
+          "arm": "current_context",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-3-a",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-3-a",
+          "cost_bound_minor": 200,
+          "history": null,
+          "id": "confirmation-fixture-episode-3-a",
+          "operator_id": "confirmation-fixture-operator-3-a",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-3-a"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "history_matched",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-3-b",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-3-b",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-3-b",
+          "operator_id": "confirmation-fixture-operator-3-b",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-3-b"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "staffed",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-3-c",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-3-c",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-3-c",
+          "operator_id": "confirmation-fixture-operator-3-c",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-3-c"
+        }
+      ],
+      "id": "confirmation-fixture-block-3",
+      "match_ref": "fixture:confirmation-match-3",
+      "window_end_unix_ms": 2000,
+      "window_start_unix_ms": 1000
+    },
+    {
+      "cases": [
+        {
+          "deadline_unix_ms": 1900,
+          "expected": "acceptable",
+          "slot": "slot-0"
+        }
+      ],
+      "episodes": [
+        {
+          "active_bound_ms": 900,
+          "arm": "current_context",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-4-a",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-4-a",
+          "cost_bound_minor": 200,
+          "history": null,
+          "id": "confirmation-fixture-episode-4-a",
+          "operator_id": "confirmation-fixture-operator-4-a",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-4-a"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "history_matched",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-4-b",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-4-b",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-4-b",
+          "operator_id": "confirmation-fixture-operator-4-b",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-4-b"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "staffed",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-4-c",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-4-c",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-4-c",
+          "operator_id": "confirmation-fixture-operator-4-c",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-4-c"
+        }
+      ],
+      "id": "confirmation-fixture-block-4",
+      "match_ref": "fixture:confirmation-match-4",
+      "window_end_unix_ms": 2000,
+      "window_start_unix_ms": 1000
+    },
+    {
+      "cases": [
+        {
+          "deadline_unix_ms": 1900,
+          "expected": "acceptable",
+          "slot": "slot-0"
+        }
+      ],
+      "episodes": [
+        {
+          "active_bound_ms": 900,
+          "arm": "staffed",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-5-a",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-5-a",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-5-a",
+          "operator_id": "confirmation-fixture-operator-5-a",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-5-a"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "history_matched",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-5-b",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-5-b",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-5-b",
+          "operator_id": "confirmation-fixture-operator-5-b",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-5-b"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "current_context",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-5-c",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-5-c",
+          "cost_bound_minor": 200,
+          "history": null,
+          "id": "confirmation-fixture-episode-5-c",
+          "operator_id": "confirmation-fixture-operator-5-c",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-5-c"
+        }
+      ],
+      "id": "confirmation-fixture-block-5",
+      "match_ref": "fixture:confirmation-match-5",
+      "window_end_unix_ms": 2000,
+      "window_start_unix_ms": 1000
+    },
+    {
+      "cases": [
+        {
+          "deadline_unix_ms": 1900,
+          "expected": "acceptable",
+          "slot": "slot-0"
+        }
+      ],
+      "episodes": [
+        {
+          "active_bound_ms": 900,
+          "arm": "current_context",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-6-a",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-6-a",
+          "cost_bound_minor": 200,
+          "history": null,
+          "id": "confirmation-fixture-episode-6-a",
+          "operator_id": "confirmation-fixture-operator-6-a",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-6-a"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "history_matched",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-6-b",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-6-b",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-6-b",
+          "operator_id": "confirmation-fixture-operator-6-b",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-6-b"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "staffed",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-6-c",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-6-c",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-6-c",
+          "operator_id": "confirmation-fixture-operator-6-c",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-6-c"
+        }
+      ],
+      "id": "confirmation-fixture-block-6",
+      "match_ref": "fixture:confirmation-match-6",
+      "window_end_unix_ms": 2000,
+      "window_start_unix_ms": 1000
+    },
+    {
+      "cases": [
+        {
+          "deadline_unix_ms": 1900,
+          "expected": "acceptable",
+          "slot": "slot-0"
+        }
+      ],
+      "episodes": [
+        {
+          "active_bound_ms": 900,
+          "arm": "current_context",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-7-a",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-7-a",
+          "cost_bound_minor": 200,
+          "history": null,
+          "id": "confirmation-fixture-episode-7-a",
+          "operator_id": "confirmation-fixture-operator-7-a",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-7-a"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "history_matched",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-7-b",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-7-b",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-7-b",
+          "operator_id": "confirmation-fixture-operator-7-b",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-7-b"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "staffed",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-7-c",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-7-c",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-7-c",
+          "operator_id": "confirmation-fixture-operator-7-c",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-7-c"
+        }
+      ],
+      "id": "confirmation-fixture-block-7",
+      "match_ref": "fixture:confirmation-match-7",
+      "window_end_unix_ms": 2000,
+      "window_start_unix_ms": 1000
+    },
+    {
+      "cases": [
+        {
+          "deadline_unix_ms": 1900,
+          "expected": "acceptable",
+          "slot": "slot-0"
+        }
+      ],
+      "episodes": [
+        {
+          "active_bound_ms": 900,
+          "arm": "current_context",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-8-a",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-8-a",
+          "cost_bound_minor": 200,
+          "history": null,
+          "id": "confirmation-fixture-episode-8-a",
+          "operator_id": "confirmation-fixture-operator-8-a",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-8-a"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "staffed",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-8-b",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-8-b",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-8-b",
+          "operator_id": "confirmation-fixture-operator-8-b",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-8-b"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "history_matched",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-8-c",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-8-c",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-8-c",
+          "operator_id": "confirmation-fixture-operator-8-c",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-8-c"
+        }
+      ],
+      "id": "confirmation-fixture-block-8",
+      "match_ref": "fixture:confirmation-match-8",
+      "window_end_unix_ms": 2000,
+      "window_start_unix_ms": 1000
+    },
+    {
+      "cases": [
+        {
+          "deadline_unix_ms": 1900,
+          "expected": "acceptable",
+          "slot": "slot-0"
+        }
+      ],
+      "episodes": [
+        {
+          "active_bound_ms": 900,
+          "arm": "current_context",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-9-a",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-9-a",
+          "cost_bound_minor": 200,
+          "history": null,
+          "id": "confirmation-fixture-episode-9-a",
+          "operator_id": "confirmation-fixture-operator-9-a",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-9-a"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "staffed",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-9-b",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-9-b",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-9-b",
+          "operator_id": "confirmation-fixture-operator-9-b",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-9-b"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "history_matched",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-9-c",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-9-c",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-9-c",
+          "operator_id": "confirmation-fixture-operator-9-c",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-9-c"
+        }
+      ],
+      "id": "confirmation-fixture-block-9",
+      "match_ref": "fixture:confirmation-match-9",
+      "window_end_unix_ms": 2000,
+      "window_start_unix_ms": 1000
+    },
+    {
+      "cases": [
+        {
+          "deadline_unix_ms": 1900,
+          "expected": "acceptable",
+          "slot": "slot-0"
+        }
+      ],
+      "episodes": [
+        {
+          "active_bound_ms": 900,
+          "arm": "staffed",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-10-a",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-10-a",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-10-a",
+          "operator_id": "confirmation-fixture-operator-10-a",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-10-a"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "current_context",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-10-b",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-10-b",
+          "cost_bound_minor": 200,
+          "history": null,
+          "id": "confirmation-fixture-episode-10-b",
+          "operator_id": "confirmation-fixture-operator-10-b",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-10-b"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "history_matched",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-10-c",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-10-c",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-10-c",
+          "operator_id": "confirmation-fixture-operator-10-c",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-10-c"
+        }
+      ],
+      "id": "confirmation-fixture-block-10",
+      "match_ref": "fixture:confirmation-match-10",
+      "window_end_unix_ms": 2000,
+      "window_start_unix_ms": 1000
+    },
+    {
+      "cases": [
+        {
+          "deadline_unix_ms": 1900,
+          "expected": "acceptable",
+          "slot": "slot-0"
+        }
+      ],
+      "episodes": [
+        {
+          "active_bound_ms": 900,
+          "arm": "history_matched",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-11-a",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-11-a",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-11-a",
+          "operator_id": "confirmation-fixture-operator-11-a",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-11-a"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "staffed",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-11-b",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-11-b",
+          "cost_bound_minor": 200,
+          "history": {
+            "cutoff_unix": 1,
+            "delivery_ref": "fixture:delivery",
+            "scope_ref": "fixture:scope",
+            "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+          },
+          "id": "confirmation-fixture-episode-11-b",
+          "operator_id": "confirmation-fixture-operator-11-b",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-11-b"
+        },
+        {
+          "active_bound_ms": 900,
+          "arm": "current_context",
+          "authority_ref": "fixture:authority:confirmation-fixture-operator-11-c",
+          "consent_ref": "fixture:consent:confirmation-fixture-operator-11-c",
+          "cost_bound_minor": 200,
+          "history": null,
+          "id": "confirmation-fixture-episode-11-c",
+          "operator_id": "confirmation-fixture-operator-11-c",
+          "qualification_ref": "fixture:qualification:confirmation-fixture-operator-11-c"
+        }
+      ],
+      "id": "confirmation-fixture-block-11",
+      "match_ref": "fixture:confirmation-match-11",
+      "window_end_unix_ms": 2000,
+      "window_start_unix_ms": 1000
+    }
+  ],
+  "cohort_id": "development-confirmation-structure",
+  "common_history": {
+    "cutoff_unix": 1,
+    "delivery_ref": "fixture:delivery",
+    "scope_ref": "fixture:scope",
+    "snapshot_sha256": "6a2951141c91bfbab87299b368651eb5c60a2330794b6cec188d836fbbb2b44a"
+  },
+  "coordinator_id": "development-coordinator",
+  "cost_basis_ref": "fixture:cost",
+  "currency": "USD",
+  "roster_commitment_ref": "fixture:separate-confirmation-roster",
+  "rules_ref": "fixture:rules",
+  "schema": "agentcottage.h3.feasibility-plan.v1",
+  "seed_sha256": "69c55c9002eb8c7a4e75d0b49629c4cf83d12cfb56670a8cd6e2db1491a996c4"
+}

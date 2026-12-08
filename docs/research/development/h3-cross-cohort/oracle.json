@@ -1,0 +1,13 @@
+{
+  "columns": ["disposition", "cross_cohort_repeats", "within_cohort_repeats", "pilot_matched_episodes", "confirmation_matched_episodes"],
+  "cases": {
+    "disjoint": ["disjoint_fixture",0,0,18,36],
+    "renamed_overlap": ["known_repeat",1,0,18,36],
+    "within_confirmation_repeat": ["known_repeat",0,1,18,36],
+    "overlap_and_missing": ["known_repeat",1,0,18,35],
+    "unmatched_episode": ["unresolved",0,0,18,36],
+    "foreign_plan": ["unresolved",0,0,18,0],
+    "foreign_namespace": ["unresolved",0,0,18,0],
+    "overlap_and_conflicting_row": ["known_repeat",1,0,18,35]
+  }
+}
