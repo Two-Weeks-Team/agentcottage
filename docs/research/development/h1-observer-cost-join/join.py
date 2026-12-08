@@ -18,6 +18,7 @@ CHECK = importlib.util.module_from_spec(CHECK_SPEC)
 CHECK_SPEC.loader.exec_module(CHECK)
 
 EXPECTED_VIEWS = {"meter", "cost"}
+TEXT_FIELDS = {"nonce", "run", "request_sha256", "channel", "outcome", "arm"}
 CAPTURE_FILES = {"plan.json", "roster.json", "scope.json", "observations.json", "cost.json"}
 
 
@@ -82,8 +83,17 @@ def observer_attempts(captured):
 def compare_views(charged, cancelled, pending, views):
     detail = set()
     for name in EXPECTED_VIEWS & views.keys():
+        rows = views[name]
+        if not isinstance(rows, list):
+            detail.add(("malformed_view", name, "entire_view"))
+            continue
         seen = set()
-        for row in views[name]:
+        for ordinal, row in enumerate(rows, start=1):
+            if (not isinstance(row, dict) or row.keys() != TEXT_FIELDS | {"units"}
+                    or any(not isinstance(row[key], str) or not row[key] for key in TEXT_FIELDS)
+                    or type(row["units"]) is not int):
+                detail.add(("malformed_charge_row", name, f"row:{ordinal}"))
+                continue
             nonce = row["nonce"]
             if nonce in seen:
                 detail.add(("duplicate_attempt", name, nonce))
@@ -94,7 +104,7 @@ def compare_views(charged, cancelled, pending, views):
                 detail.add(("pending_as_charge", name, nonce))
             elif nonce not in charged:
                 detail.add(("phantom_attempt", name, nonce))
-            elif row != charged[nonce] or type(row["units"]) is not int:
+            elif row != charged[nonce]:
                 detail.add(("binding_mismatch", name, nonce))
         for nonce in charged.keys() - seen:
             detail.add(("missing_attempt", name, nonce))
@@ -119,6 +129,9 @@ def assess(directory, expected, views, safety):
     counts = Counter(row["arm"] for row in charged.values())
     if not issues and counts["schedule_broadcast"] == 0:
         issues.add("broadcast_denominator_zero")
-    detail = [{"issue": issue, "view": view, "nonce": nonce} for issue, view, nonce in findings]
+    detail = [
+        {"issue": issue, "view": view, ("row_ref" if issue.startswith("malformed_") else "nonce"): ref}
+        for issue, view, ref in findings
+    ]
     result = assessment(len(charged), len(cancelled), counts, safety, issues, detail)
     return {**result, "confirmed_by_arm": dict(counts), "observer_channel_entries": channels}

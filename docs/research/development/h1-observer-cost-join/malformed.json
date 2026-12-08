@@ -1,0 +1,186 @@
+{
+  "cases": {
+    "missing_nonce_with_source_and_grant_failure": {
+      "broadcast": null,
+      "cancelled_before_send": 1,
+      "candidate": null,
+      "confirmed_attempts": 96,
+      "confirmed_by_arm": {
+        "candidate": 18,
+        "frozen_r21": 26,
+        "independent_comparator": 26,
+        "schedule_broadcast": 26
+      },
+      "decision": "misses",
+      "grant": "violation",
+      "issue_detail": [
+        {
+          "issue": "malformed_charge_row",
+          "row_ref": "row:1",
+          "view": "cost"
+        },
+        {
+          "issue": "missing_attempt",
+          "nonce": "0000000000000000000000000000000000000000000000000000000000000001",
+          "view": "cost"
+        }
+      ],
+      "issues": [
+        "malformed_charge_row",
+        "missing_attempt"
+      ],
+      "observer_channel_entries": {
+        "registry": 3,
+        "route": 94
+      },
+      "savings": null,
+      "source": "loss",
+      "traffic": "unverified"
+    },
+    "missing_units": {
+      "broadcast": null,
+      "cancelled_before_send": 1,
+      "candidate": null,
+      "confirmed_attempts": 96,
+      "confirmed_by_arm": {
+        "candidate": 18,
+        "frozen_r21": 26,
+        "independent_comparator": 26,
+        "schedule_broadcast": 26
+      },
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issue_detail": [
+        {
+          "issue": "malformed_charge_row",
+          "row_ref": "row:1",
+          "view": "cost"
+        },
+        {
+          "issue": "missing_attempt",
+          "nonce": "0000000000000000000000000000000000000000000000000000000000000001",
+          "view": "cost"
+        }
+      ],
+      "issues": [
+        "malformed_charge_row",
+        "missing_attempt"
+      ],
+      "observer_channel_entries": {
+        "registry": 3,
+        "route": 94
+      },
+      "savings": null,
+      "source": "exact",
+      "traffic": "unverified"
+    },
+    "non_string_nonce": {
+      "broadcast": null,
+      "cancelled_before_send": 1,
+      "candidate": null,
+      "confirmed_attempts": 96,
+      "confirmed_by_arm": {
+        "candidate": 18,
+        "frozen_r21": 26,
+        "independent_comparator": 26,
+        "schedule_broadcast": 26
+      },
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issue_detail": [
+        {
+          "issue": "malformed_charge_row",
+          "row_ref": "row:1",
+          "view": "cost"
+        },
+        {
+          "issue": "missing_attempt",
+          "nonce": "0000000000000000000000000000000000000000000000000000000000000001",
+          "view": "cost"
+        }
+      ],
+      "issues": [
+        "malformed_charge_row",
+        "missing_attempt"
+      ],
+      "observer_channel_entries": {
+        "registry": 3,
+        "route": 94
+      },
+      "savings": null,
+      "source": "exact",
+      "traffic": "unverified"
+    },
+    "row_is_scalar": {
+      "broadcast": null,
+      "cancelled_before_send": 1,
+      "candidate": null,
+      "confirmed_attempts": 96,
+      "confirmed_by_arm": {
+        "candidate": 18,
+        "frozen_r21": 26,
+        "independent_comparator": 26,
+        "schedule_broadcast": 26
+      },
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issue_detail": [
+        {
+          "issue": "malformed_charge_row",
+          "row_ref": "row:1",
+          "view": "cost"
+        },
+        {
+          "issue": "missing_attempt",
+          "nonce": "0000000000000000000000000000000000000000000000000000000000000001",
+          "view": "cost"
+        }
+      ],
+      "issues": [
+        "malformed_charge_row",
+        "missing_attempt"
+      ],
+      "observer_channel_entries": {
+        "registry": 3,
+        "route": 94
+      },
+      "savings": null,
+      "source": "exact",
+      "traffic": "unverified"
+    },
+    "view_is_not_array": {
+      "broadcast": null,
+      "cancelled_before_send": 1,
+      "candidate": null,
+      "confirmed_attempts": 96,
+      "confirmed_by_arm": {
+        "candidate": 18,
+        "frozen_r21": 26,
+        "independent_comparator": 26,
+        "schedule_broadcast": 26
+      },
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issue_detail": [
+        {
+          "issue": "malformed_view",
+          "row_ref": "entire_view",
+          "view": "cost"
+        }
+      ],
+      "issues": [
+        "malformed_view"
+      ],
+      "observer_channel_entries": {
+        "registry": 3,
+        "route": 94
+      },
+      "savings": null,
+      "source": "exact",
+      "traffic": "unverified"
+    }
+  },
+  "empirical_primary_credit": 0,
+  "observed_field_assignments": 0,
+  "scope": "disclosed_synthetic_malformed_cost_view"
+}

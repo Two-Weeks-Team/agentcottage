@@ -1,0 +1,29 @@
+command=AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-field-receipt.AEAa7P/reference timeout 12 python3 -B -m unittest -v test_join
+exit=1
+test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) ... ok
+test_malformed_rows_preserve_observed_charges_and_independent_safety (test_join.CostJoin.test_malformed_rows_preserve_observed_charges_and_independent_safety) ... ERROR
+test_missing_or_extra_views_withhold_scoring (test_join.CostJoin.test_missing_or_extra_views_withhold_scoring) ... ok
+test_optimized_python_cannot_skip_observer_validation (test_join.CostJoin.test_optimized_python_cannot_skip_observer_validation) ... ok
+
+======================================================================
+ERROR: test_malformed_rows_preserve_observed_charges_and_independent_safety (test_join.CostJoin.test_malformed_rows_preserve_observed_charges_and_independent_safety)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-receipt.AEAa7P/malformed-red/docs/research/development/h1-observer-cost-join/test_join.py", line 50, in test_malformed_rows_preserve_observed_charges_and_independent_safety
+    output = malformed_replay(Path(os.environ["AGENTCOTTAGE_DISCLOSED_TRANSPORT"]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-field-receipt.AEAa7P/malformed-red/docs/research/development/h1-observer-cost-join/replay.py", line 115, in malformed_replay
+    cases = {name: assess(directory, expected, {"meter": rows, "cost": cost}, safety)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-field-receipt.AEAa7P/malformed-red/docs/research/development/h1-observer-cost-join/join.py", line 115, in assess
+    findings = compare_views(charged, cancelled, pending, views)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-field-receipt.AEAa7P/malformed-red/docs/research/development/h1-observer-cost-join/join.py", line 87, in compare_views
+    nonce = row["nonce"]
+            ~~~^^^^^^^^^
+KeyError: 'nonce'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.150s
+
+FAILED (errors=1)
