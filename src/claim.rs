@@ -1,7 +1,9 @@
 use crate::{Error, FixtureCaller, Ledger, Window};
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
+use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct NativeTarget {
     pub device: String,
     pub provider: String,

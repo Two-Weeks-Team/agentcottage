@@ -2,6 +2,7 @@ use crate::{
     CaseStartGrant, Error, ExecutionPlan, FixtureCaller, Ledger, Window, decision, execution,
 };
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
+use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RoleSpec {
@@ -23,7 +24,8 @@ pub struct AppointmentSpec {
     pub window: Window,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct AppointmentAuthority {
     pub appointment_id: String,
     pub epoch: i64,

@@ -5,6 +5,7 @@ mod budget;
 mod claim;
 mod decision;
 mod execution;
+mod m2_origin;
 mod settlement;
 mod wiki;
 
@@ -15,17 +16,20 @@ pub use budget::*;
 pub use claim::*;
 pub use decision::*;
 pub use execution::*;
+pub use m2_origin::*;
 pub use settlement::*;
 pub use wiki::*;
 
 use rusqlite::{Connection, Transaction, TransactionBehavior};
+use serde::{Deserialize, Serialize};
 use std::{path::Path, time::Duration};
 
 const BASELINE_SCHEMA_VERSION: i64 = 2;
 const DECISION_SCHEMA_VERSION: i64 = 3;
 const EXECUTION_SCHEMA_VERSION: i64 = 4;
 const ATTENTION_SCHEMA_VERSION: i64 = 5;
-const SCHEMA_VERSION: i64 = 6;
+const APPOINTMENT_SCHEMA_VERSION: i64 = 6;
+const SCHEMA_VERSION: i64 = 7;
 
 #[derive(Debug, Clone)]
 pub struct FixtureCaller(String);
@@ -38,7 +42,8 @@ impl FixtureCaller {
     }
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Window {
     /// Inclusive start according to the trusted fixture clock.
     pub from: i64,
@@ -79,8 +84,11 @@ impl Ledger {
         if version < ATTENTION_SCHEMA_VERSION {
             tx.execute_batch(include_str!("attention.sql"))?;
         }
-        if version < SCHEMA_VERSION {
+        if version < APPOINTMENT_SCHEMA_VERSION {
             tx.execute_batch(include_str!("appointments.sql"))?;
+        }
+        if version < SCHEMA_VERSION {
+            tx.execute_batch(include_str!("m2_origin.sql"))?;
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
@@ -171,6 +179,24 @@ pub enum Error {
     InvalidEffectReport,
     #[error("effect report ID is bound to a different observation")]
     EffectReportConflict,
+    #[error("invalid M2 run anchor scope or lease")]
+    M2InvalidAnchor,
+    #[error("M2 signer trust or signature verification failed")]
+    M2SignatureDenied,
+    #[error("M2 connection or origin journal differs from the verified anchor")]
+    M2OriginMismatch,
+    #[error("M2 preparation or independent baseline differs from the approved execution")]
+    M2PreparationMismatch,
+    #[error("M2 request is outside its permitted start window")]
+    M2RequestExpired,
+    #[error("M2 request ID or execution already has a different start binding")]
+    M2RequestConflict,
+    #[error("the M2 execution requires the signed origin entrypoint")]
+    M2SignedStartRequired,
+    #[error("the original M2 receipt is unavailable or has failed verification")]
+    M2ReceiptUnavailable,
+    #[error("invalid M2 signed payload")]
+    M2InvalidPayload,
     #[error("execution budget unavailable to this case owner")]
     BudgetUnavailable,
     #[error("the execution exceeds the available budget")]
