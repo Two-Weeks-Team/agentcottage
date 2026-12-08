@@ -1,0 +1,9 @@
+{
+  "columns": ["admission", "blocks", "episodes", "slots", "issues"],
+  "cases": {
+    "authenticated_withdrawal_and_missing_qualification": {"withdrawal": true, "missing_qualification": true, "expected": ["withheld", 6, 18, 36, ["enrollment_structure_invalid", "known_withdrawal", "missing_enrollment"]]},
+    "authenticated_withdrawal_and_missing_validity_bound": {"withdrawal": true, "missing_validity": true, "expected": ["withheld", 6, 18, 36, ["enrollment_structure_invalid", "known_withdrawal", "missing_enrollment"]]},
+    "different_operator_alias_with_claimed_withdrawal": {"withdrawal": true, "wrong_operator": true, "expected": ["withheld", 6, 18, 36, ["enrollment_reference_mismatch"]]},
+    "invalid_signature_with_claimed_withdrawal": {"withdrawal": true, "bad_signature": true, "expected": ["withheld", 6, 18, 36, ["enrollment_signature_invalid"]]}
+  }
+}

@@ -1,0 +1,5 @@
+# Retain an authenticated withdrawal in an incomplete enrollment row
+
+The independent reviewer removed only the qualification reference from a row with a verified signature, exact episode and operator, common subject linkage, and known withdrawal. The initial checker withheld admission and retained the denominator. It dropped the withdrawal when the rest of the row was incomplete.
+
+This follow-up freezes literal outcomes for missing qualification, missing eligibility timing, a different operator alias and invalid signature. A separately established withdrawal needs the authenticated enrollment statement and common linkage, the exact assigned episode and operator, a subject token, and a valid withdrawal timestamp affecting the assigned interval. Qualification and eligibility timing remain separate enrollment checks. Preserve every known refusal and the full assigned denominators. All inputs and findings remain synthetic. [Frozen withdrawal oracle](withdrawal-oracle.json) · [Independent review](../../evidence/independent/h3-pilot-admission-review/INITIAL-REVIEW-RESPONSE.json)

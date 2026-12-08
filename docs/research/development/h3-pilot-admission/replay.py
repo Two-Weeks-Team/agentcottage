@@ -79,6 +79,12 @@ def mutations(rows, envelope, case):
         rows[0]["valid_until_ms"] = rows[0]["valid_from_ms"] + 2000
     if case.get("withdrawal"):
         rows[0]["withdrawn_at_ms"] = rows[0]["valid_from_ms"]
+    if case.get("missing_qualification"):
+        del rows[0]["qualification_ref"]
+    if case.get("missing_validity"):
+        del rows[0]["valid_until_ms"]
+    if case.get("wrong_operator"):
+        rows[0]["operator"] = "different-synthetic-operator"
     if case.get("evaluator_coordinator"):
         envelope["roles"]["evaluator"] = envelope["roles"]["coordinator"]
     if case.get("measurement_operator"):
@@ -94,7 +100,7 @@ def mutations(rows, envelope, case):
     return rows, envelope
 
 
-def replay(binary, fixture, binding=False):
+def replay(binary, fixture, binding=False, withdrawal=False):
     pins = json.loads((HERE / "pins.json").read_bytes())
     plan_bytes = fixture.read_bytes()
     validated = checked_structure(binary, plan_bytes, pins)
@@ -102,6 +108,8 @@ def replay(binary, fixture, binding=False):
     rows, envelope, first_at = fixture_bodies(plan)
     results, receipts = {}, {}
     oracle = "binding-oracle.json" if binding else "oracle.json"
+    if withdrawal:
+        oracle = "withdrawal-oracle.json"
     namespace = pins["authority"]["subject_namespace"]
     for name, case in json.loads((HERE / oracle).read_bytes())["cases"].items():
         modified_roster, modified_scope = mutations(rows, envelope, case)
@@ -116,6 +124,8 @@ def replay(binary, fixture, binding=False):
         results[name] = assess(plan_bytes, validated, pins, enrollment, scope)
         receipts[name] = {"enrollment": json.loads(enrollment), "scope": json.loads(scope)}
     label = "synthetic_h3_subject_linkage_preflight" if binding else "synthetic_h3_pilot_pre_admission"
+    if withdrawal:
+        label = "synthetic_h3_independent_withdrawal_retention"
     return {"scope": label, "locked_structure": validated,
             "empirical_episodes_admitted": 0, "real_starts_requested": 0, "cases": results}, receipts
 
@@ -125,9 +135,11 @@ if __name__ == "__main__":
     parser.add_argument("binary", type=Path)
     parser.add_argument("fixture", type=Path)
     parser.add_argument("--receipts", type=Path)
-    parser.add_argument("--binding", action="store_true", help="Replay the subject linkage and withdrawal encoding controls")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--binding", action="store_true", help="Replay the subject linkage and withdrawal encoding controls")
+    mode.add_argument("--withdrawal", action="store_true", help="Replay the independent withdrawal evidence controls")
     args = parser.parse_args()
-    report, signed = replay(args.binary, args.fixture, binding=args.binding)
+    report, signed = replay(args.binary, args.fixture, binding=args.binding, withdrawal=args.withdrawal)
     if args.receipts:
         args.receipts.write_text(json.dumps(signed, sort_keys=True, indent=2) + "\n")
     print(json.dumps(report, sort_keys=True, indent=2))
