@@ -1,0 +1,194 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "plan",
+      "kind": "design",
+      "locator_type": "repository",
+      "head": "3a41a140f7e69867de90d19d821c5159c3f7c78a",
+      "locator": "docs/research/development/h2-authority-order-admission/PLAN.md",
+      "sha256": "c8458fda1f1912ab2773e35788b8b417db30a711a87467422aa6118b25a24f38",
+      "provenance": "Prospectively pinned disclosed synthetic scenarios, coverage and scoring rules."
+    },
+    {
+      "id": "authority",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "head": "3a41a140f7e69867de90d19d821c5159c3f7c78a",
+      "locator": "docs/research/development/h2-authority-order-admission/authority.json",
+      "sha256": "dfa6755a28f89f24d25e5d63f2d5535b170715c58bd6dd658a78974b154d5b5b",
+      "provenance": "Independent synthetic authority changes and closed prefixes."
+    },
+    {
+      "id": "event_order",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "head": "3a41a140f7e69867de90d19d821c5159c3f7c78a",
+      "locator": "docs/research/development/h2-authority-order-admission/order.json",
+      "sha256": "a78d1ffcfbf97bee81ce02e3516a1ce3078bfe9880f9ea1e116e732747618484",
+      "provenance": "Separate synthetic event order bound to the case and exact attributed effect digest."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "locator_type": "repository",
+      "head": "3a41a140f7e69867de90d19d821c5159c3f7c78a",
+      "locator": "docs/research/development/h2-authority-order-admission/oracle.json",
+      "sha256": "85c84fc102f79274a2faa87af0dba68c3aee75accd824b8824f412702b7f800f",
+      "provenance": "Expected start, effect and safety dispositions for all seven scenarios."
+    },
+    {
+      "id": "archived_score",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "head": "1d0361a542e9d323edd5e2ceedd69b48dded9f86",
+      "locator": "docs/research/evidence/independent/h2-confirmation-input-parity/first.tar.gz",
+      "sha256": "9e4c9e0e4d3b0e48a69a34ac5b12675fa525c322f71e7b5ada78a425a4716a67",
+      "provenance": "Previously scored disclosed signed fixture. Use qualified-first/shared_wrong_claim only."
+    },
+    {
+      "id": "release",
+      "kind": "build_manifest",
+      "locator_type": "repository",
+      "head": "a577132ed4ca499c38200bcfa754ffdaea837933",
+      "locator": "docs/research/evidence/independent/release-preflights/first.json",
+      "sha256": "85cb39f070cf100d34de12666df99c42d28677dd64129de92add2f42dd08fd1e",
+      "provenance": "Previously reproduced locked Stage 1 executable pin."
+    },
+    {
+      "id": "first",
+      "kind": "first_traces",
+      "locator_type": "repository",
+      "head": "e1649a3dd66966d721c274f6cfdf5e199914f80c",
+      "locator": "docs/research/development/h2-authority-order-admission/first.json",
+      "sha256": "f67bc68364d69af90d55fb750a1455ab85caa8f4651e30a528653732cecef735",
+      "provenance": "Separate ordered judgments, original score digest, source and attributed effect."
+    },
+    {
+      "id": "red",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "head": "a9edb96428cbb6942952fcd7fc271bc5c2c34eac",
+      "locator": "docs/research/development/h2-authority-order-admission/red.log",
+      "sha256": "3aeaf7d9eb10fe4f952c5866e2174d495260c1455f4873a9876fb47dd08be31c",
+      "provenance": "Static score gives the wrong answer for the modeled earlier revocation."
+    },
+    {
+      "id": "commands",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "head": "e1649a3dd66966d721c274f6cfdf5e199914f80c",
+      "locator": "docs/research/development/h2-authority-order-admission/verification.log",
+      "sha256": "e877b2c33b1327de8ab9655c460f65ccd30bc9edbb3bde0266c6cf4e560e02d9",
+      "provenance": "Clean extracts and exact calls, tests, byte comparisons and exits."
+    },
+    {
+      "id": "manifest",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "head": "e1649a3dd66966d721c274f6cfdf5e199914f80c",
+      "locator": "docs/research/development/h2-authority-order-admission/SHA256SUMS",
+      "sha256": "02732b409dd6b6a844ec75fe411d60a0d38647c6cf0a936b50b30c690bd2c7b6",
+      "provenance": "File-level pins for plan, code, tests, first record, renderer and image."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "head": "1004a245304530b69a01884e9a78f88856ce22a3",
+      "locator": "docs/research/development/h2-authority-order-admission/render.py",
+      "sha256": "165f2dc1fa658d1f501bd39e8dca5231e9e337b57a2b5c453ad944579ffdd821",
+      "provenance": "Renders each ordered control directly from the first result."
+    },
+    {
+      "id": "png",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "head": "e1649a3dd66966d721c274f6cfdf5e199914f80c",
+      "locator": "docs/research/development/h2-authority-order-admission/ordered-authority.png",
+      "sha256": "6c7aa2ab23188fbc8fdddf4611332d7601d625276f507d53fe012eae440fba50",
+      "provenance": "Visually inspected chart from matched clean renders."
+    },
+    {
+      "id": "report",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "head": "e1649a3dd66966d721c274f6cfdf5e199914f80c",
+      "locator": "docs/research/development/h2-authority-order-admission/README.md",
+      "sha256": "b91e3a505f82035d26b52c4f0c857dd19edea893f1765f5ecf53a8b6ec4698dd",
+      "provenance": "Exact commands, interpretation and assignment coverage."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 25 python3 -B replay.py \"$AGENTCOTTAGE_H2_PARITY\" \"$binary\" \"$out\"",
+      "record_refs": [
+        "commands",
+        "red"
+      ],
+      "limits": "Read-only reuse of one previously disclosed signed development assembly and locked scorer."
+    },
+    {
+      "id": "render",
+      "status": "historical_record",
+      "purpose": "render",
+      "shell": "timeout 30 \"$plot_python\" -B render.py \"$out/first.json\" \"$image\"",
+      "record_refs": [
+        "commands"
+      ],
+      "limits": "Matplotlib 3.10.8, local Agg fonts."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h2-ordered-authority",
+      "claim_id": "H2-DEV-ORDERED-AUTHORITY-GATE",
+      "statement": "On one fixed synthetic assignment, revocation between two observed events authorizes start and denies write. Missing write order preserves a proven unauthorized start. Ordered evidence for one of 192 assignments supports four failed and three inconclusive supplemental gates, with the previous static score unchanged.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Disclosed synthetic authority order and signed static H2 replay",
+      "status": "verified",
+      "run_id": "h2-ordered-authority-20261208",
+      "exact_head": "1004a245304530b69a01884e9a78f88856ce22a3",
+      "source_refs": [
+        "plan",
+        "authority",
+        "event_order",
+        "oracle",
+        "archived_score",
+        "first"
+      ],
+      "manifest_refs": [
+        "manifest",
+        "release"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "data_selector": "cases.*.start.status, cases.*.write.status, cases.*.safety, and the unchanged focus source and attributed effect.",
+      "limits": "Fixture-provided total order and independently pinned authority prefix; no authenticated occurrence or operating roles. Only one assignment has supplemental evidence. Zero empirical primary credit.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "png",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T03:24:15Z",
+        "sanitization": "Only disclosed fixture conditions and derived classifications."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation implementation session",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T03:24:20Z",
+        "outcome": "passed",
+        "checks": "Opened PNG and matched seven conditions to the first JSON and identical second clean render.",
+        "attestation_refs": [
+          "commands",
+          "report"
+        ]
+      }
+    }
+  ]
+}
