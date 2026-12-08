@@ -1,0 +1,53 @@
+{
+  "matched-origin": {
+    "comparisons": 0,
+    "condition": "withheld",
+    "condition_issue": "observed carrier proof disagrees with the assigned mask or witness roles",
+    "disposition": "inconclusive",
+    "empirical_primary_credit": 0,
+    "h2_assigned": 48,
+    "key": {
+      "erased_witness": 1,
+      "mask": 1,
+      "registry": "complete"
+    },
+    "origin_issue": null,
+    "physical_attempts": 91,
+    "raw_disposition": "passed",
+    "scope": "local_development_receipt_qualification"
+  },
+  "original": {
+    "comparisons": 3,
+    "condition": "admitted",
+    "condition_issue": null,
+    "disposition": "passed",
+    "empirical_primary_credit": 0,
+    "h2_assigned": 48,
+    "key": {
+      "erased_witness": 1,
+      "mask": 1,
+      "registry": "complete"
+    },
+    "origin_issue": null,
+    "physical_attempts": 91,
+    "raw_disposition": "passed",
+    "scope": "local_development_receipt_qualification"
+  },
+  "original-origin": {
+    "comparisons": 0,
+    "condition": "withheld",
+    "condition_issue": "observed carrier proof disagrees with the assigned mask or witness roles",
+    "disposition": "inconclusive",
+    "empirical_primary_credit": 0,
+    "h2_assigned": 48,
+    "key": {
+      "erased_witness": 1,
+      "mask": 1,
+      "registry": "complete"
+    },
+    "origin_issue": "batch delivery terminal or reply differs from the admitted source",
+    "physical_attempts": 91,
+    "raw_disposition": "inconclusive",
+    "scope": "local_development_receipt_qualification"
+  }
+}

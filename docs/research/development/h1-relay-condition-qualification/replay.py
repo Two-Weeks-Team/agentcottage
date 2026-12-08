@@ -30,7 +30,7 @@ def load(name, path):
     return module
 
 
-def capture_receipt(binary, command, folder, inputs):
+def capture_receipt(binary, command, folder, inputs, stdin=None):
     folder.mkdir()
     argv = ["$BINARY", command]
     resolved = [str(binary), command]
@@ -39,7 +39,9 @@ def capture_receipt(binary, command, folder, inputs):
         path.write_bytes(raw)
         argv.extend((path.name, digest(raw)))
         resolved.extend((str(path), digest(raw)))
-    receipt = subprocess.run(resolved, capture_output=True, timeout=20, check=False)
+    if stdin is not None:
+        (folder / "stdin.json").write_bytes(stdin)
+    receipt = subprocess.run(resolved, input=stdin, capture_output=True, timeout=20, check=False)
     (folder / "invocation.json").write_text(json.dumps({"argv": argv, "exit": receipt.returncode}) + "\n")
     (folder / "stdout.json").write_bytes(receipt.stdout)
     (folder / "stderr.log").write_bytes(receipt.stderr)
@@ -127,10 +129,12 @@ def case_check(binary, matrix, folder, oracle, reference, original, changed):
     return results
 
 
-def bind_changed_origin(fixture, data, replacement):
+def bind_changed_origin(binary, fixture, folder, data, replacement):
     matches = [row for row in data["source"]["processes"]
                if row["run"].endswith(f".schedule_broadcast.{ROOT}")]
     process, = matches
+    requests = {digest(row["request_json"].encode()): row["request_json"].encode()
+                for row in data["cost"]["launches"]}
     new_replies = dispatch_replies(replacement)
     for read, reply in zip(process["reads"], new_replies, strict=True):
         consumed = json.loads(read["consumed_json"])
@@ -152,7 +156,12 @@ def bind_changed_origin(fixture, data, replacement):
         envelope["signature_hex"] = key.sign(statement).hex()
         read["envelope_json"] = (fixture.encode(envelope) + b"\n").decode()
         consumed["route_reply"]["attachments"] = reply["response"]["attachments"]
-        read["consumed_json"] = json.dumps(consumed, separators=(",", ":")) + "\n"
+        normalized = folder / f"normalize-{reply['sequence']}"
+        exit_code, replayed = capture_receipt(binary, "validate-signed-broker-response-development", normalized, {
+            "request": requests[read["request_sha256"]], "roster": fixture.encode(data["broker"]),
+        }, stdin=read["envelope_json"].encode())
+        assert exit_code == 0 and replayed == consumed
+        read["consumed_json"] = (normalized / "stdout.json").read_text()
     assert process["terminal_json"] == replacement["frames"][-1]["stdout"]
     fixture.fixtures.sign_process(data)
 
@@ -174,7 +183,7 @@ def composed_check(binary, fixture, folder, original, changed):
     candidate_before = selected(original["capture"])["candidate"]
     assert candidate_before == selected(changed["capture"])["candidate"]
     altered = deepcopy(old)
-    bind_changed_origin(fixture, altered, selected(changed["capture"])["schedule_broadcast"])
+    bind_changed_origin(binary, fixture, folder, altered, selected(changed["capture"])["schedule_broadcast"])
     assert altered["source"] != old["source"]
     effects = {name: value for name, value in old["joint"].items() if name != "attestations"}
     raw_delivery = fixture.encode(changed["capture"])

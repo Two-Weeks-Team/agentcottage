@@ -1,0 +1,42 @@
+cwd: /private/tmp/agentcottage-relay-condition.G9bAlc1Y
+timeout 55 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /private/tmp/agentcottage-relay-condition.G9bAlc1Y/failed-script/replay.py /private/tmp/agentcottage-relay-condition.G9bAlc1Y/remapped-target/release/agentcottage-research /private/tmp/agentcottage-relay-condition.G9bAlc1Y/failed-replay
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-relay-condition.G9bAlc1Y/failed-script/replay.py", line 251, in <module>
+    main()
+  File "/private/tmp/agentcottage-relay-condition.G9bAlc1Y/failed-script/replay.py", line 241, in main
+    summary["composed"] = composed_check(binary, compose, folder, original, changed)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-relay-condition.G9bAlc1Y/failed-script/replay.py", line 193, in composed_check
+    assert report["coverage"] == baseline["coverage"] and report["source"] == baseline["source"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit=1
+cwd: /private/tmp/agentcottage-relay-condition.G9bAlc1Y
+diff -qr /private/tmp/agentcottage-relay-condition.G9bAlc1Y/first /private/tmp/agentcottage-relay-condition.G9bAlc1Y/failed-replay
+exit=0
+cwd: /private/tmp/agentcottage-relay-condition.G9bAlc1Y
+jq -c '{source,coverage,report,delivery}' /private/tmp/agentcottage-relay-condition.G9bAlc1Y/failed-replay/partial_preload/composed-matched-origin/stdout.json
+{"source":{"accepted_processes":47,"checked_frozen_processes":1,"checked_modern_processes":0,"checked_policy_replies":89,"issues":[{"kind":"consumed_input_mismatch","run":"relay-0001-erased-1-complete.schedule_broadcast.public-closure-0"}]},"coverage":{"cancelled_before_send":0,"confirmed_attempts":91,"issues":[],"matched_attempts":91,"pending_boundaries":0},"report":null,"delivery":null}
+exit=0
+cwd: /private/tmp/agentcottage-relay-condition.G9bAlc1Y/failed-script
+env H1_QUALIFICATION_RECEIPTS=/private/tmp/agentcottage-relay-condition.G9bAlc1Y/second /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -m unittest -v test_qualify
+test_qualify (unittest.loader._FailedTest.test_qualify) ... ERROR
+
+======================================================================
+ERROR: test_qualify (unittest.loader._FailedTest.test_qualify)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_qualify
+Traceback (most recent call last):
+  File "/Users/kimsejun/.pyenv/versions/3.12.4/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-relay-condition.G9bAlc1Y/failed-script/test_qualify.py", line 10, in <module>
+    from qualify import qualify
+ModuleNotFoundError: No module named 'qualify'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+exit=1

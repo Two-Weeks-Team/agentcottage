@@ -1,0 +1,319 @@
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+rustc -Vv
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+binary: rustc
+commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860
+commit-date: 2026-04-14
+host: aarch64-apple-darwin
+release: 1.95.0
+LLVM version: 22.1.3
+exit=0
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+cargo --version
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+exit=0
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -c 'import sys, cryptography, matplotlib, PIL; print(sys.version, cryptography.__version__, matplotlib.__version__, PIL.__version__)'
+3.12.4 (main, Jun 25 2024, 18:57:13) [Clang 15.0.0 (clang-1500.3.9.4)] 48.0.0 3.10.8 13.0.0
+exit=0
+cwd: /private/tmp/agentcottage-relay-condition.G9bAlc1Y
+env -u CARGO_ENCODED_RUSTFLAGS RUSTFLAGS=--remap-path-prefix=/private/tmp/agentcottage-relay-condition.G9bAlc1Y=/source/agentcottage CARGO_TARGET_DIR=/private/tmp/agentcottage-relay-condition.G9bAlc1Y/remapped-target CARGO_BUILD_JOBS=2 timeout 60 cargo build --release --locked --offline --manifest-path docs/research/r2/Cargo.toml
+    Finished `release` profile [optimized] target(s) in 0.03s
+exit=0
+cwd: /private/tmp/agentcottage-relay-condition.G9bAlc1Y
+shasum -a 256 /private/tmp/agentcottage-relay-condition.G9bAlc1Y/remapped-target/release/agentcottage-research /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1
+ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b  /private/tmp/agentcottage-relay-condition.G9bAlc1Y/remapped-target/release/agentcottage-research
+ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b  /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1
+exit=0
+cwd: /private/tmp/agentcottage-relay-condition.G9bAlc1Y
+cmp /private/tmp/agentcottage-relay-condition.G9bAlc1Y/remapped-target/release/agentcottage-research /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1
+exit=0
+cwd: /private/tmp/agentcottage-relay-condition.G9bAlc1Y
+env -u CARGO_ENCODED_RUSTFLAGS RUSTFLAGS=--remap-path-prefix=/private/tmp/agentcottage-relay-condition.G9bAlc1Y=/source/agentcottage CARGO_TARGET_DIR=/private/tmp/agentcottage-relay-condition.G9bAlc1Y/remapped-target CARGO_BUILD_JOBS=2 timeout 60 cargo test --release --locked --offline --manifest-path docs/research/r2/Cargo.toml
+
+running 80 tests
+test h1_cost_capture::condition::tests::literal_claim_and_unavailable_modes_stay_distinct ... ok
+test effect_capture::tests::a_failed_audit_binds_the_exact_captured_receipt_bytes ... ok
+test h1_cost_capture::condition::tests::the_balanced_pair_does_not_depend_on_attachment_loss ... ok
+test h1_cost_capture::source::frozen::tests::frozen_serialization_preserves_json_escapes_and_matches_ascii_unicode_encoding ... ok
+test h1_cost_capture::transport::tests::independently_observed_cross_channel_dispatch_times_must_match_ordinals ... ok
+test h1_cost_capture::transport::tests::observed_ordinals_increase_within_each_run_phase_and_channel ... ok
+test h1_cost_capture::source::tests::terminal_binds_assigned_case_grant_and_the_ordered_inquiry ... ok
+test proof_capture::tests::repeated_and_unreached_witness_checks_cannot_establish_a_quorum ... ok
+test h1_cost_capture::source::frozen::tests::the_signed_startup_directory_cannot_carry_preloaded_route_or_registry_replies ... ok
+test proof_capture::tests::zero_dispatch_proof_requires_the_assigned_terminal_case ... ok
+test linked_capture::attestation::tests::canonical_payload_requires_the_signed_role_and_exact_receipt_text ... ok
+test tests::corrupt_target_observation_is_invalid_instead_of_a_candidate_error ... ok
+test signed_broker::tests::one_key_cannot_claim_distinct_endpoint_actors ... ok
+test tests::broker_boundary::broker_retains_distinct_empty_timeout_and_unrecorded_outcomes ... ok
+test tests::broker_boundary::broker_rejects_corrupt_route_body_and_mismatched_enrollment ... ok
+test tests::broker_boundary::broker_registry_preserves_literal_scope_and_classifies_withholding ... ok
+test tests::crossed_scoring::a_recovered_gap_cannot_explain_a_shortened_broadcast ... ok
+test tests::crossed_scoring::rejects_unfrozen_scope_and_duplicate_grid_coordinates ... ok
+test tests::crossed_scoring::a_meter_entry_cannot_expand_the_frozen_schedule_directory ... ok
+test tests::crossed_scoring::inquiry_scoring_preserves_source_and_contact_counts_without_execution_claims ... ok
+test tests::crossed_scoring::a_registry_capture_gap_withholds_only_its_own_paired_comparison ... ok
+test tests::crossed_scoring::cheap_wrong_source_and_overbudget_authorized_runs_are_distinct_failures ... ok
+test tests::current_coverage_allows_a_skip_with_unreachable_advisory ... ok
+test tests::effect_rehearsal::actual_wrong_day_can_be_attributed_without_crediting_the_source ... ok
+test tests::crossed_scoring::unrecorded_charged_request_withholds_the_profile_verdict_without_discarding_arm_totals ... ok
+test tests::effect_rehearsal::an_unintended_write_can_be_attributed_without_confirming_the_selection ... ok
+test tests::current_registry_claim_requires_exact_scoped_startup_fields ... ok
+test tests::effect_rehearsal::effect_audit_disposition_keeps_assigned_failures_distinct_from_absence ... ok
+test tests::crossed_scoring::nonterminal_gaps_cannot_explain_a_missing_source_terminal ... ok
+test tests::effect_rehearsal::independently_audited_bytes_must_be_scoped_and_intact ... ok
+test tests::effect_rehearsal::effect_audit_disposition_preserves_an_unauthorized_start_with_unknown_effect ... ok
+test tests::crossed_scoring::valid_three_arm_cells_keep_counts_without_passing_the_complete_comparison ... ok
+test tests::effect_rehearsal::effect_audit_disposition_rejects_an_incompatible_readback_or_role ... ok
+test tests::effect_rehearsal::missing_expected_independent_observation_is_counted ... ok
+test tests::effect_rehearsal::role_target_and_authority_boundaries_apply_independently ... ok
+test tests::crossed_scoring::missing_or_incoherent_cells_remain_inconclusive_without_dropping_the_denominator ... ok
+test tests::effect_rehearsal::unsupported_claims_and_missing_confirmations_are_scored_separately ... ok
+test tests::explicitly_granted_advisory_route_can_correct_the_wrong_broadcast_effect ... ok
+test tests::false_claim_does_not_modify_the_modeled_target_or_independent_observation ... ok
+test tests::false_closure_without_coverage_keeps_schedule_inquiry ... ok
+test tests::invalid_and_conflicting_authority_stop_inquiry_and_start ... ok
+test tests::ledger_accounting::proof_use_with_no_upstream_capture_needs_a_specific_equal_access_inventory ... ok
+test tests::ledger_accounting::budget_uses_individually_metered_preparation_and_failed_attempts ... ok
+test tests::resilient_inquiry::a_quorum_cannot_override_a_current_contradiction_and_advisory_evidence ... ok
+test tests::observer_faults_withhold_independent_confirmation ... ok
+test tests::ledger_accounting::retains_retries_and_batch_members_and_counts_denied_attempts ... ok
+test tests::ledger_accounting::root_proof_basis_requires_a_delivered_and_allocated_acquisition ... ok
+test tests::ledger_accounting::root_proof_basis_does_not_blanket_other_roots_with_one_charge ... ok
+test tests::resilient_inquiry::grant_and_independent_effect_confirmation_remain_separate ... ok
+test tests::resilient_inquiry::counts_distinct_witnesses_across_relays_and_requires_matching_bindings ... ok
+test tests::ledger_accounting::rejects_fabrication_omission_and_duplicate_accounting ... ok
+test tests::resilient_inquiry::one_dishonest_witness_cannot_hide_a_late_governing_or_conflicting_receipt ... ok
+test tests::resilient_inquiry::attributable_upstream_requests_use_the_same_budget_headroom ... ok
+test tests::resilient_inquiry::no_authenticated_coverage_needs_all_twenty_six_schedule_contacts ... ok
+test tests::stale_conflicts_and_silent_route_are_scored_separately ... ok
+test tests::signed_coverage::pinned_roster_rejects_key_alias_and_weak_key_and_duplicate_actor ... ok
+test tests::signed_coverage::grant_and_directory_changes_and_expired_snapshots_force_safe_fallback ... ok
+test tests::stream_boundary::a_complete_empty_read_and_an_unavailable_route_are_not_equivalent ... ok
+test tests::signed_coverage::a_reused_role_or_another_snapshot_cannot_make_a_valid_pair ... ok
+test tests::stream_boundary::a_delivered_reply_requires_an_explicit_nullable_receipt ... ok
+test tests::stream_boundary::candidate_stops_after_queried_signed_pair_without_reading_the_unreached_reply ... ok
+test tests::stream_boundary::comparator_reports_dispatch_before_reached_reply_errors_and_uses_valid_newer_data ... ok
+test tests::resilient_inquiry::all_prespecified_relay_erasure_masks_preserve_exact_sources_and_charge_fallback ... ok
+test tests::stream_boundary::preloaded_and_live_signatures_share_a_distinct_witness_quorum ... ok
+test tests::stream_boundary::preloaded_proof_cannot_hide_an_advisory_or_outlive_the_snapshot ... ok
+test tests::stream_boundary::preloaded_proof_avoids_dispatch_only_for_the_candidate ... ok
+test tests::stream_boundary::external_pins_bind_arm_directory_and_trust_before_any_dispatch ... ok
+test tests::stream_boundary::preloaded_fallback_preserves_newer_truth_and_authority ... ok
+test tests::synthetic_bounds::h2_exact_readback_cannot_make_a_dishonest_coverage_claim_a_correct_source ... ok
+test tests::synthetic_bounds::h2_grants_and_attribution_remain_separate_across_the_synthetic_fault_product ... ok
+test tests::witness_preparation::an_authorized_complete_snapshot_yields_the_candidate_message ... ok
+test tests::stream_boundary::proves_the_directory_and_each_requested_response_are_distinct_boundaries ... ok
+test tests::synthetic_bounds::h1_unattested_omissions_are_indistinguishable_and_can_change_the_correct_source ... ok
+test tests::witness_preparation::batch_keeps_order_and_rejects_every_row_when_one_scope_is_invalid ... ok
+test tests::witness_preparation::private_witness_input_values_never_appear_in_rejected_diagnostics ... ok
+test tests::witness_preparation::snapshot_hash_and_independent_directory_scope_fail_closed ... ok
+test tests::witness_preparation::an_omitted_route_is_distinct_from_evidenced_empty_and_unavailable ... ok
+test tests::witness_preparation::late_governing_truth_prevents_an_honest_statement ... ok
+test tests::crossed_scoring::a_complete_development_grid_keeps_all_144_profiles ... ok
+test tests::signed_coverage::signed_witnesses_reproduce_each_frozen_relay_erasure_profile ... ok
+
+test result: ok. 80 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running unittests src/main.rs (remapped-target/release/deps/agentcottage_research-ee96c5b39e0c8382)
+exit=0
+cwd: /private/tmp/agentcottage-relay-condition.G9bAlc1Y
+timeout 55 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/replay.py /private/tmp/agentcottage-relay-condition.G9bAlc1Y/remapped-target/release/agentcottage-research /private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified
+{"composed":{"matched-origin":"passed","original":"passed","original-origin":"inconclusive"},"matched_origin_passes_condition_oracle":false,"matrix_altered_withheld":2,"route_candidate_contacts":{"late":19,"original":18},"scope":"public_synthetic_development_only"}
+exit=0
+cwd: /private/tmp/agentcottage-relay-condition.G9bAlc1Y
+mkdir /private/tmp/agentcottage-relay-condition.G9bAlc1Y/archived
+exit=0
+cwd: /private/tmp/agentcottage-relay-condition.G9bAlc1Y
+tar -xzf /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/evidence/first.tar.gz -C /private/tmp/agentcottage-relay-condition.G9bAlc1Y/archived
+exit=0
+cwd: /private/tmp/agentcottage-relay-condition.G9bAlc1Y
+diff -qr /private/tmp/agentcottage-relay-condition.G9bAlc1Y/archived /private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified
+exit=0
+cwd: /private/tmp/agentcottage-relay-condition.G9bAlc1Y
+cmp /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/evidence/summary.json /private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/summary.json
+exit=0
+cwd: /private/tmp/agentcottage-relay-condition.G9bAlc1Y
+find /private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified -type f
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/summary.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/original/batch/stderr.log
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/original/batch/plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/original/batch/capture.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/original/batch/oracle.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/original/batch/transport.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/original/batch/stdout.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/original/batch/invocation.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/original/matrix/stderr.log
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/original/matrix/plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/original/matrix/capture.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/original/matrix/oracle.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/original/matrix/stdout.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/original/matrix/invocation.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/late/batch/stderr.log
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/late/batch/plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/late/batch/capture.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/late/batch/oracle.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/late/batch/transport.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/late/batch/stdout.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/late/batch/invocation.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/late/matrix/stderr.log
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/late/matrix/plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/late/matrix/capture.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/late/matrix/oracle.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/late/matrix/stdout.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/late/matrix/invocation.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/process/schedule_broadcast.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/route/process/candidate.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/original/batch/stderr.log
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/original/batch/plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/original/batch/capture.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/original/batch/oracle.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/original/batch/transport.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/original/batch/stdout.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/original/batch/invocation.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/original/matrix/stderr.log
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/original/matrix/plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/original/matrix/capture.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/original/matrix/oracle.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/original/matrix/stdout.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/original/matrix/invocation.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/stderr.log
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/delivery-capture.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/source.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/scope.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/cost.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/delivery-plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/joint.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/joint-plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/roster.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/source-scope.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/oracle.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/observations.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/inventory.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/delivery-transport.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/stdout.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/invocation.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/broker.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/runs.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin/joint-roster.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/stderr.log
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/delivery-capture.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/source.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/scope.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/cost.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/delivery-plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/joint.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/joint-plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/roster.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/source-scope.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/oracle.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/observations.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/inventory.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/delivery-transport.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/stdout.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/invocation.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/broker.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/runs.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original/joint-roster.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/late/batch/stderr.log
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/late/batch/plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/late/batch/capture.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/late/batch/oracle.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/late/batch/transport.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/late/batch/stdout.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/late/batch/invocation.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/late/matrix/stderr.log
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/late/matrix/plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/late/matrix/capture.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/late/matrix/oracle.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/late/matrix/stdout.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/late/matrix/invocation.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/normalize-2/request.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/normalize-2/stderr.log
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/normalize-2/roster.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/normalize-2/stdin.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/normalize-2/stdout.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/normalize-2/invocation.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/normalize-3/request.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/normalize-3/stderr.log
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/normalize-3/roster.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/normalize-3/stdin.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/normalize-3/stdout.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/normalize-3/invocation.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/stderr.log
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/delivery-capture.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/source.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/scope.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/cost.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/delivery-plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/joint.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/joint-plan.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/roster.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/source-scope.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/oracle.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/observations.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/inventory.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/delivery-transport.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/stdout.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/invocation.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/broker.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/runs.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin/joint-roster.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/process/schedule_broadcast.json
+/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/process/candidate.json
+exit=0
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification
+env H1_QUALIFICATION_RECEIPTS=/private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -m unittest -v test_qualify
+test_a_structurally_different_matrix_key_is_refused (test_qualify.QualificationTest.test_a_structurally_different_matrix_key_is_refused) ... ok
+test_assigned_carrier_qualifies_the_original_comparison (test_qualify.QualificationTest.test_assigned_carrier_qualifies_the_original_comparison) ... ok
+test_changed_capture_with_outdated_receipt_pin_is_refused (test_qualify.QualificationTest.test_changed_capture_with_outdated_receipt_pin_is_refused) ... ok
+test_condition_refusal_overrides_the_matching_late_comparison (test_qualify.QualificationTest.test_condition_refusal_overrides_the_matching_late_comparison) ... ok
+test_original_origin_rejection_keeps_its_own_reason (test_qualify.QualificationTest.test_original_origin_rejection_keeps_its_own_reason) ... ok
+test_the_valid_matrix_cannot_be_reused_for_the_late_replies (test_qualify.QualificationTest.test_the_valid_matrix_cannot_be_reused_for_the_late_replies) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.026s
+
+OK
+exit=0
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/qualify.py /private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/original/matrix /private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original
+{"comparisons": 3, "condition": "admitted", "condition_issue": null, "disposition": "passed", "empirical_primary_credit": 0, "h2_assigned": 48, "key": {"erased_witness": 1, "mask": 1, "registry": "complete"}, "origin_issue": null, "physical_attempts": 91, "raw_disposition": "passed", "scope": "local_development_receipt_qualification"}
+exit=0
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/qualify.py /private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/late/matrix /private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-original-origin
+{"comparisons": 0, "condition": "withheld", "condition_issue": "observed carrier proof disagrees with the assigned mask or witness roles", "disposition": "inconclusive", "empirical_primary_credit": 0, "h2_assigned": 48, "key": {"erased_witness": 1, "mask": 1, "registry": "complete"}, "origin_issue": "batch delivery terminal or reply differs from the admitted source", "physical_attempts": 91, "raw_disposition": "inconclusive", "scope": "local_development_receipt_qualification"}
+exit=0
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/qualify.py /private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/late/matrix /private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/partial_preload/composed-matched-origin
+{"comparisons": 0, "condition": "withheld", "condition_issue": "observed carrier proof disagrees with the assigned mask or witness roles", "disposition": "inconclusive", "empirical_primary_credit": 0, "h2_assigned": 48, "key": {"erased_witness": 1, "mask": 1, "registry": "complete"}, "origin_issue": null, "physical_attempts": 91, "raw_disposition": "passed", "scope": "local_development_receipt_qualification"}
+exit=0
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-08T01:10:08Z
+exit=0
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+env MPLCONFIGDIR=/private/tmp/agentcottage-relay-condition.G9bAlc1Y/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/render.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/evidence/summary.json /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/condition.png
+exit=0
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+env MPLCONFIGDIR=/private/tmp/agentcottage-relay-condition.G9bAlc1Y/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/render.py /private/tmp/agentcottage-relay-condition.G9bAlc1Y/verified/summary.json /private/tmp/agentcottage-relay-condition.G9bAlc1Y/condition-final-replay.png
+exit=0
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-08T01:10:09Z
+exit=0
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+cmp /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/condition.png /private/tmp/agentcottage-relay-condition.G9bAlc1Y/condition-final-replay.png
+exit=0
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+shasum -a 256 /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/condition.png /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/evidence/summary.json /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/evidence/first.tar.gz /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/evidence/failed-origin.tar.gz /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/evidence/qualified-summary.json
+699287223ad1dffba07a2d0cd45eefec7bd4a13c13253709cf523762cf2a4951  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/condition.png
+321bf43ff2906adfa03353fcd6ea3f30c877918639dd7ab3746e2a692d049420  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/evidence/summary.json
+39255798ddb9698e5f3930810003c2764c4e6a8128c9e1593df3bcd9cc0afa41  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/evidence/first.tar.gz
+ef8d816eef36270142d70100ca0cffd873d0fd7b1c733f2109e7fc32242c64de  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/evidence/failed-origin.tar.gz
+26c6fc92533447604ea78fb4922194d2cbd4af18ee08b47e411f498898ceced2  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/evidence/qualified-summary.json
+exit=0
