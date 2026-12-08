@@ -1,0 +1,29 @@
+{
+  "archive_head": "dd5f82e028a369d8374ffcb0aab15e492ba923f5",
+  "archive_sha256": "ae74e7b453438fd6d1dbfefc54d90e2a9ebb109c3f9fcf4d13526794c7995297",
+  "channels": {
+    "registry": {
+      "closed_count_conditional_alternate": 0,
+      "closed_count_recorded": 3,
+      "common_open_window": true,
+      "common_stop_ref": true,
+      "common_stop_window": true,
+      "signed_object_equal": false
+    },
+    "route": {
+      "closed_count_conditional_alternate": 94,
+      "closed_count_recorded": 94,
+      "common_open_window": true,
+      "common_stop_ref": true,
+      "common_stop_window": true,
+      "signed_object_equal": true
+    }
+  },
+  "common_files": {
+    "plan.json": true,
+    "roster.json": true,
+    "scope.json": true
+  },
+  "same_launch_assignments": true,
+  "scope": "exploratory_comparison_of_disclosed_signed_synthetic_alternatives"
+}
