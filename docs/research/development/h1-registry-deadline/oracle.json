@@ -1,0 +1,17 @@
+{
+  "fixture": {"first_loss_mask":5,"witness_omission":1,"attachment_archive_profile":"05-inline","cutoff":100,"root_count":12},
+  "ordered_closure_roots": ["public-closure-0","public-closure-1","public-closure-2","public-closure-3"],
+  "cases": {
+    "all_before": {"arrivals":[99,99,99,99],"timeout_mask":0,"frozen_selective_contacts":16,"reference_profile":"complete-2"},
+    "three_at": {"arrivals":[100,99,99,99],"timeout_mask":1,"frozen_selective_contacts":19,"reference_profile":null},
+    "four_after": {"arrivals":[99,99,101,99],"timeout_mask":4,"frozen_selective_contacts":20,"reference_profile":null},
+    "balanced_late": {"arrivals":[100,99,101,99],"timeout_mask":5,"frozen_selective_contacts":23,"reference_profile":"intermittent-2"},
+    "all_late": {"arrivals":[100,101,100,101],"timeout_mask":15,"frozen_selective_contacts":30,"reference_profile":"unavailable-2"}
+  },
+  "candidate_contacts":18,
+  "frozen_schedule_contacts":26,
+  "candidate_cap":18,
+  "verified_decisions_per_real_code_arm":12,
+  "registry_attempts_per_profile":4,
+  "empirical_primary_credit":0
+}

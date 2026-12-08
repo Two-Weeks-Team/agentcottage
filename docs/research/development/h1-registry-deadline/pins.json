@@ -1,0 +1,14 @@
+{
+  "broker_head": "8b91ca81a0c2e5e3f5037376d3fd01f378fce252",
+  "broker_path": "docs/research/evidence/independent/stage1-shared-development-broker",
+  "broker_files": {
+    "replay.py": "9db3f9386bbbfb02f9110b9be91865816f3d8f4d2cd6ab0b9ee7723bdfa89362",
+    "pins.json": "a8e18ea38c2f82b417447c90440a1822d692c5636f488aa702c7197e670e5b5f",
+    "first.tar.gz": "487ec4a6500d28985eca822d3e283aaae810912941ae239c0fb5de795a2625e8"
+  },
+  "grid_head": "1dd4da46a67b268ef0e49f4d311260b292914378",
+  "grid_path": "docs/research/development/h1-full-shared-broker/replay_grid.py",
+  "grid_sha256": "3036dc45e0446dee757b9d552592432b7eeb3f13f013168ce85c5cbb468c3529",
+  "modern_sha256": "ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b",
+  "frozen_sha256": "9f38fa7411c89aa6373467d1a4f4cf294e84a9168ed4c48b74ebc448a1d60b83"
+}
