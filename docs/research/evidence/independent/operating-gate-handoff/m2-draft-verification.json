@@ -1,0 +1,20 @@
+{
+  "after_bytes": 3170,
+  "append_bytes": 53,
+  "before_bytes": 3117,
+  "before_head": "1460755873575c1ef73734065f27cad6402078ad",
+  "before_sha256": "5d960fe610b32ecfccd03304b97b6b7c178c3d7abb7db968a1d321d77f82f824",
+  "draft_sha256": "c17435370c67abae5cfd073c990c229d77b4e298b6b26862c2ce86846594580f",
+  "draft_source": "316d86ca395d9e2264087be1cc8ebe2069c5e46b",
+  "exact_links": 11,
+  "expected_after_sha256": "5b3d69a3348ef63a6ca8b8c7a7f2de32a26cfeb7d0a71c9cfb762a2e577f47a3",
+  "historical_protocol_source": "e94db70814c4d4a7528fbdc2307a815478bdb72f",
+  "historical_protocols_sha256": {
+    "docs/research/PREREGISTRATION-V2.1.md": "e44cd84eaa852f87fe4af7fe2fda90f72fdfd844249d75648c852397d3584e05",
+    "docs/research/PREREGISTRATION-V2.md": "b33dd868a998b0ad95caf7b0dcaadb4232a9de0e00690296618e6eaac904d9b6"
+  },
+  "native_outcomes_observed": 0,
+  "release_test_exit": 0,
+  "release_tests_passed": 22,
+  "scope": "Development-only local prospective draft verification"
+}

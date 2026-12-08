@@ -1,0 +1,46 @@
+{
+  "scope": "Existing authorized project records and checked repository metadata",
+  "observed_operating_authority_through_utc": "2026-12-08T02:27:00Z",
+  "operating_authorization_refs_verified": 0,
+  "methods_only_head": "d54d8a9736b106cf8db53d9ca88387e7996ff225",
+  "authority_source": "COORDINATOR-RESPONSE.json",
+  "repository_metadata_source": "repository-observation.json",
+  "gates": [
+    {
+      "id": "stage1_four_arm",
+      "status": "awaiting_existing_operating_references",
+      "references_needed": ["independent comparator operator and scope", "separate untouched custodian and role separation", "authorized independent launch, transport, and source observation", "equivalent access and costs with a complete methods and executable freeze"],
+      "first_action_after_verification": "Qualify the independently supplied comparator and actual evidence boundary with the existing disclosed development controls under the same access, workload and charging. Coordinate the complete protected freeze before exposing any fresh case."
+    },
+    {
+      "id": "h1_representative_field",
+      "status": "awaiting_existing_operating_references",
+      "references_needed": ["authorized population, windows and route or workload strata", "authorized sampling frame and probability, or complete census", "authority to record actual contacted endpoints and attributable upstream costs"],
+      "first_action_after_verification": "Freeze the representative sample, estimator, horizon, observed-access parity and accounting design before measuring the first population outcome."
+    },
+    {
+      "id": "m2_paired",
+      "status": "awaiting_existing_operating_references",
+      "references_needed": ["four authenticated roles and scoped keys", "bound paired route, canonical checkout and two signed journals", "exact target, excerpt, active epoch and lease", "reviewed run order bound to the authorized operating record"],
+      "first_action_after_verification": "Verify the actual approved separately scoped receipt of the pinned receiver tools, enrolled journals, clocks and target before obtaining an unused reservation."
+    },
+    {
+      "id": "h3_real_feasibility",
+      "status": "awaiting_existing_operating_references",
+      "references_needed": ["18 distinct consenting qualified operators in six matched triples", "approved recurring work and matched history", "blinded evaluator and rubric", "independent time and cost capture", "authorized work, access, time and cost envelope"],
+      "first_action_after_verification": "The existing coordinator prospectively fixes the exact eligible roster, common history and scope before seed commitment and assignment."
+    },
+    {
+      "id": "h3_confirmation",
+      "status": "depends_on_unrun_feasibility",
+      "references_needed": ["usable real feasibility observations and all denominators", "pilot-calibrated coverage and joint power", "prospectively reviewed inference, enrolled cohort and exact confirmation freeze"],
+      "first_action_after_verification": "Run only the prospectively frozen confirmatory study on the authorized cohort."
+    },
+    {
+      "id": "final_external_review",
+      "status": "awaiting_existing_operating_references",
+      "references_needed": ["eligible authorized external reviewer, scope, independence and conflicts"],
+      "first_action_after_verification": "Confirm role separation and permitted access through the existing coordinator. Supply only the approved evidence and records in scope before accepting a final review."
+    }
+  ]
+}
