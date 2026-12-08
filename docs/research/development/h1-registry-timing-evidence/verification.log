@@ -1,0 +1,31 @@
++zsh:11> date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-08T04:35:28Z
++zsh:12> /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -c 'import matplotlib,sys; print(sys.version.split()[0],matplotlib.__version__)'
+3.12.4 3.10.8
++zsh:13> git archive 20d0af104344a7e80f426cd16dbbe61a47f03a8d -- docs/research/development/h1-registry-timing-evidence
++zsh:14> tar -xf /tmp/agentcottage-registry-timing.Tdn78XpV/exact.tar -C /tmp/agentcottage-registry-timing.Tdn78XpV
++zsh:15> git show 942a54f7f9d9a92a4b4a0df0b1fcf4ad22712d94:docs/research/development/h1-registry-timing-evidence/oracle.json
++zsh:16> git show 942a54f7f9d9a92a4b4a0df0b1fcf4ad22712d94:docs/research/development/h1-registry-timing-evidence/PLAN.md
++zsh:17> cmp /tmp/agentcottage-registry-timing.Tdn78XpV/frozen-oracle.json /tmp/agentcottage-registry-timing.Tdn78XpV/docs/research/development/h1-registry-timing-evidence/oracle.json
++zsh:18> cmp /tmp/agentcottage-registry-timing.Tdn78XpV/frozen-plan.md /tmp/agentcottage-registry-timing.Tdn78XpV/docs/research/development/h1-registry-timing-evidence/PLAN.md
++zsh:19> cd /tmp/agentcottage-registry-timing.Tdn78XpV/docs/research/development/h1-registry-timing-evidence
++zsh:20> timeout 10 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -m unittest -v test_timing
+test_absence_provenance_and_bad_times_keep_the_charge (test_timing.RegistryTiming.test_absence_provenance_and_bad_times_keep_the_charge) ... ok
+test_exact_and_uncertain_arrivals_keep_the_charge (test_timing.RegistryTiming.test_exact_and_uncertain_arrivals_keep_the_charge) ... ok
+test_exhaustive_small_intervals_match_pointwise_oracle (test_timing.RegistryTiming.test_exhaustive_small_intervals_match_pointwise_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+OK
++zsh:21> timeout 10 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B replay.py
++zsh:22> cmp /tmp/agentcottage-registry-timing.Tdn78XpV/replay.json first.json
++zsh:23> timeout 15 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B render.py /tmp/agentcottage-registry-timing.Tdn78XpV/replay.json /tmp/agentcottage-registry-timing.Tdn78XpV/replay.png
++zsh:24> cmp /tmp/agentcottage-registry-timing.Tdn78XpV/replay.png registry-timing.png
++zsh:25> jq -e '.counts=={delivered:3,inconsistent:4,timeout:3,unresolved:6} and .verified_fixture_contacts==16 and .empirical_primary_credit==0 and ([.cases[] | select(.projected_kind=="claim")]|length)==2 and ([.cases[] | select(.projected_kind=="explicit_empty")]|length)==1 and all(.cases[];.matches_frozen_oracle and .charged_contacts==1)' /tmp/agentcottage-registry-timing.Tdn78XpV/replay.json
+true
++zsh:26> shasum -a 256 oracle.json first.json registry-timing.png
+e74f9bfad8b988cc3ca3dad818d2126e52a90f29077f20bf6fe6d9da1a071f6e  oracle.json
+6f715846879f49b04e3bfca7e87c424ceb03e89105ce00a29721dabc1b312f79  first.json
+9256cf58958a5c30e01ddf5bc6277c7e11140ae6081dd772a7f34993d7bdbc41  registry-timing.png
+exit=0
