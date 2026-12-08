@@ -1,0 +1,13 @@
+{
+  "scope": "project_internal",
+  "checked_utc": "2026-12-08T06:51:26Z",
+  "draft_head": "15896deed21dbc6ffbeddda353c69c0c200918ce",
+  "completion": {
+    "requestId": "b5f691a1-df7c-47b4-bb1c-6fbc5427d453",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**두 Minor 모두 해소됐습니다. 남은 Critical 0 / Important 0 / Minor 0.** `2026-12-08T06:51:26Z`에 읽기 전용 검토를 마쳤습니다.\n\n- 원고 20행은 **후보 연락 누락과 grant 위반**, **방송 연락 추가와 출처 손실**을 별개 사례로 설명합니다. 두 사례에서 비용 비교가 보류된다는 문장도 동결 보고서와 일치합니다.\n- 원고 44행은 `06:32:22 UTC`의 주체를 **프로젝트 내부 검토**로 바로잡았습니다. 조회 범위와 새 참조 0건은 기존 기록과 일치합니다. [최종 원고](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-08.md:20)\n\n초기 `84d9c5d0e28d71470385d4b360a2f57afe471ab5`와 최종 `15896deed21dbc6ffbeddda353c69c0c200918ce`를 비교했습니다. 기술 컷오프는 `ac31314e595311cab93bb9b76f6fd7ff4aea5f7c`입니다.\n\n| 확인 | 결과 |\n|---|---|\n| `git diff --check`, 원고 `git diff` | exit `0`, 원고 20·44행만 수정 |\n| 새 임시 경로에서 `git archive`, `timeout 45 python3 -B prepare.py …`, `timeout 45 python3 -B pack.py …`, 보관본 `cmp` | 모두 exit `0`, 최종 보관본과 바이트 동일 |\n| `shasum -a 256 -c SHA256SUMS` | exit `0`, 초기·최종 각각 **218/218**, 내장 07 **157/157** |\n| 파일별 바이트 비교 및 `git cat-file blob` 출처 대조 | exit `0`, **219개 중 원고·`catalogue.json`·`SHA256SUMS`만 변경**. 그림 5개와 내장 07 패킷은 동일 |\n\n카탈로그는 최종 빌드 head와 원고 정보를 반영합니다. 빌드 입력 세 파일은 참조 head만 갱신됐으며 바이트와 해시는 동일합니다. Git 원본 214개, 그림 출처 핀 88개, 별도 버전 4개, 역사 핀 9개의 범위가 유지됐습니다.\n\n| 객체 | SHA-256 |\n|---|---|\n| 최종 `AgentCottage-private-review-addendum-08-15896de.tar.gz` | `029426b36aa4e8c140a6d2da764542690f2c633c948a7e845190a1b8f8ab05e7` |\n| 초기 Addendum 08 패킷 | `f9e8c77250461558b9408e57fb3263b855758f5a30d22faab7afe6db9684f1e8` |\n| 내장 Addendum 07 패킷 | `84f7eca41759b7369cd7bb86c0f043bfc8d632c56469566e082577ee98c4c868` |\n| 최종 원고 | `83493b86fac0b52775e160ef7b85dda64d716c0275b74f824a6da8cf30a0c724` |"
+}

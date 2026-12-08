@@ -1,0 +1,14 @@
+{
+  "id": "ef8358a3-5d5d-4530-b6db-81aa18f1cd5b",
+  "ok": true,
+  "result": {
+    "requestId": "b5f691a1-df7c-47b4-bb1c-6fbc5427d453",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "_meta": {
+    "runtimeId": "8fb7a4c2-b9b3-4130-bd5e-85413f1d4d5e"
+  }
+}
