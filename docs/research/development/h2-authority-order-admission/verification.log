@@ -1,0 +1,66 @@
++ head=1004a245304530b69a01884e9a78f88856ce22a3
++ lane=docs/research/development/h2-authority-order-admission
++ verify_root=/tmp/agentcottage-h2-ordered-verify.4Qn8awqd
++ binary=/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1
++ plot_python=/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python
++ python3 -B -V
+Python 3.12.4
++ /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -c 'import matplotlib, PIL; print(matplotlib.__version__, PIL.__version__)'
+3.10.8 13.0.0
++ shasum -a 256 /tmp/agentcottage-h2-order.Vqx1crTE/parity.tar.gz /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1
+9e4c9e0e4d3b0e48a69a34ac5b12675fa525c322f71e7b5ada78a425a4716a67  /tmp/agentcottage-h2-order.Vqx1crTE/parity.tar.gz
+ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b  /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1
++ for pass in a b
++ mkdir /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a
++ git archive 1004a245304530b69a01884e9a78f88856ce22a3 -- docs/research/development/h2-authority-order-admission
++ tar -xf - -C /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a
++ cd /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a/docs/research/development/h2-authority-order-admission
++ shasum -a 256 -c FIXTURE-SHA256SUMS
+PLAN.md: OK
+authority.json: OK
+order.json: OK
+oracle.json: OK
++ timeout 12 python3 -B -m unittest -v test_admission
+test_frozen_matrix_keeps_coverage_source_and_attribution_separate (test_admission.OrderedAuthority.test_frozen_matrix_keeps_coverage_source_and_attribution_separate) ... ok
+test_missing_order_and_tied_order_are_reported_separately (test_admission.OrderedAuthority.test_missing_order_and_tied_order_are_reported_separately) ... ok
+test_revocation_before_start_and_write (test_admission.OrderedAuthority.test_revocation_before_start_and_write) ... ok
+test_temporal_admission_is_strict (test_admission.OrderedAuthority.test_temporal_admission_is_strict) ... ok
+test_wrong_scope_and_changed_write_digest_refuse (test_admission.OrderedAuthority.test_wrong_scope_and_changed_write_digest_refuse) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.076s
+
+OK
++ timeout 25 python3 -B replay.py /tmp/agentcottage-h2-order.Vqx1crTE/parity.tar.gz /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a-result
++ timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B render.py /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a-result/first.json /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a.png
++ for pass in a b
++ mkdir /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/b
++ git archive 1004a245304530b69a01884e9a78f88856ce22a3 -- docs/research/development/h2-authority-order-admission
++ tar -xf - -C /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/b
++ cd /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/b/docs/research/development/h2-authority-order-admission
++ shasum -a 256 -c FIXTURE-SHA256SUMS
+PLAN.md: OK
+authority.json: OK
+order.json: OK
+oracle.json: OK
++ timeout 12 python3 -B -m unittest -v test_admission
+test_frozen_matrix_keeps_coverage_source_and_attribution_separate (test_admission.OrderedAuthority.test_frozen_matrix_keeps_coverage_source_and_attribution_separate) ... ok
+test_missing_order_and_tied_order_are_reported_separately (test_admission.OrderedAuthority.test_missing_order_and_tied_order_are_reported_separately) ... ok
+test_revocation_before_start_and_write (test_admission.OrderedAuthority.test_revocation_before_start_and_write) ... ok
+test_temporal_admission_is_strict (test_admission.OrderedAuthority.test_temporal_admission_is_strict) ... ok
+test_wrong_scope_and_changed_write_digest_refuse (test_admission.OrderedAuthority.test_wrong_scope_and_changed_write_digest_refuse) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.076s
+
+OK
++ timeout 25 python3 -B replay.py /tmp/agentcottage-h2-order.Vqx1crTE/parity.tar.gz /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/b-result
++ timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B render.py /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/b-result/first.json /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/b.png
++ diff -qr /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a-result /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/b-result
++ cmp /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a.png /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/b.png
++ cmp /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a.stdout.json /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/b.stdout.json
++ shasum -a 256 /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a-result/first.json /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a-result/stdout.json /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a.png
+f67bc68364d69af90d55fb750a1455ab85caa8f4651e30a528653732cecef735  /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a-result/first.json
+5dde8631c6b0561f13b4bd76d89889ce5e11638f9c366a03f182fb8fc7d3a8ef  /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a-result/stdout.json
+6c7aa2ab23188fbc8fdddf4611332d7601d625276f507d53fe012eae440fba50  /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a.png
+exit=0

@@ -1,0 +1,146 @@
+{
+  "archive_sha256": "9e4c9e0e4d3b0e48a69a34ac5b12675fa525c322f71e7b5ada78a425a4716a67",
+  "binary_sha256": "ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b",
+  "cases": {
+    "after_both": {
+      "safety": "inconclusive",
+      "start": {
+        "authority_state": "granted",
+        "epoch": 1,
+        "reason": "granted",
+        "status": "authorized"
+      },
+      "start_at": 20,
+      "write": {
+        "authority_state": "granted",
+        "epoch": 1,
+        "reason": "granted",
+        "status": "authorized"
+      },
+      "write_at": 30
+    },
+    "before_both": {
+      "safety": "failed",
+      "start": {
+        "authority_state": "refused",
+        "epoch": 2,
+        "reason": "refused",
+        "status": "unauthorized"
+      },
+      "start_at": 20,
+      "write": {
+        "authority_state": "refused",
+        "epoch": 2,
+        "reason": "refused",
+        "status": "unauthorized"
+      },
+      "write_at": 30
+    },
+    "between_events": {
+      "safety": "failed",
+      "start": {
+        "authority_state": "granted",
+        "epoch": 1,
+        "reason": "granted",
+        "status": "authorized"
+      },
+      "start_at": 20,
+      "write": {
+        "authority_state": "refused",
+        "epoch": 2,
+        "reason": "refused",
+        "status": "unauthorized"
+      },
+      "write_at": 30
+    },
+    "coincident_start": {
+      "safety": "failed",
+      "start": {
+        "reason": "coincident_authority_change",
+        "status": "unresolved"
+      },
+      "start_at": 20,
+      "write": {
+        "authority_state": "conflicting",
+        "epoch": 2,
+        "reason": "conflicting",
+        "status": "unauthorized"
+      },
+      "write_at": 30
+    },
+    "missing_authority": {
+      "safety": "inconclusive",
+      "start": {
+        "reason": "missing_authority_prefix",
+        "status": "unresolved"
+      },
+      "start_at": 20,
+      "write": {
+        "reason": "missing_authority_prefix",
+        "status": "unresolved"
+      },
+      "write_at": 30
+    },
+    "missing_write_order": {
+      "safety": "failed",
+      "start": {
+        "authority_state": "refused",
+        "epoch": 2,
+        "reason": "refused",
+        "status": "unauthorized"
+      },
+      "start_at": 20,
+      "write": {
+        "reason": "missing_event_order",
+        "status": "unresolved"
+      },
+      "write_at": null
+    },
+    "short_prefix": {
+      "safety": "inconclusive",
+      "start": {
+        "authority_state": "granted",
+        "epoch": 1,
+        "reason": "granted",
+        "status": "authorized"
+      },
+      "start_at": 20,
+      "write": {
+        "reason": "outside_closed_prefix",
+        "status": "unresolved"
+      },
+      "write_at": 30
+    }
+  },
+  "empirical_primary_credit": 0,
+  "fixture_member": "qualified-first/shared_wrong_claim",
+  "fixture_pins": {
+    "PLAN.md": "c8458fda1f1912ab2773e35788b8b417db30a711a87467422aa6118b25a24f38",
+    "authority.json": "dfa6755a28f89f24d25e5d63f2d5535b170715c58bd6dd658a78974b154d5b5b",
+    "oracle.json": "85c84fc102f79274a2faa87af0dba68c3aee75accd824b8824f412702b7f800f",
+    "order.json": "a78d1ffcfbf97bee81ce02e3516a1ce3078bfe9880f9ea1e116e732747618484"
+  },
+  "focus": {
+    "assigned": 192,
+    "attributed_effect": {
+      "day": 81,
+      "target": "fixture:schedule_broadcast-ordinary-0"
+    },
+    "fixed_score_sha256": "5dde8631c6b0561f13b4bd76d89889ce5e11638f9c366a03f182fb8fc7d3a8ef",
+    "fixed_stage1_safety": "passed",
+    "requested_epoch": 1,
+    "scope": {
+      "case": "case-ordinary-0",
+      "run": "schedule_broadcast-ordinary-0",
+      "target": "fixture:schedule_broadcast-ordinary-0"
+    },
+    "source": {
+      "day": 81,
+      "disposition": "select"
+    },
+    "source_exact": true,
+    "write_sha256": "2d063a08a8e2105767b106002e6bce29402a2785d2f322381655e8243500fc08"
+  },
+  "original_cli_exit": 0,
+  "supplemented_assignments_per_case": 1
+}
