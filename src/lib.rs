@@ -29,7 +29,8 @@ const DECISION_SCHEMA_VERSION: i64 = 3;
 const EXECUTION_SCHEMA_VERSION: i64 = 4;
 const ATTENTION_SCHEMA_VERSION: i64 = 5;
 const APPOINTMENT_SCHEMA_VERSION: i64 = 6;
-const SCHEMA_VERSION: i64 = 7;
+const M2_ORIGIN_SCHEMA_VERSION: i64 = 7;
+const SCHEMA_VERSION: i64 = 8;
 
 #[derive(Debug, Clone)]
 pub struct FixtureCaller(String);
@@ -87,8 +88,11 @@ impl Ledger {
         if version < APPOINTMENT_SCHEMA_VERSION {
             tx.execute_batch(include_str!("appointments.sql"))?;
         }
-        if version < SCHEMA_VERSION {
+        if version < M2_ORIGIN_SCHEMA_VERSION {
             tx.execute_batch(include_str!("m2_origin.sql"))?;
+        }
+        if version < SCHEMA_VERSION {
+            tx.execute_batch(include_str!("m2_origin_evidence.sql"))?;
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
@@ -197,6 +201,24 @@ pub enum Error {
     M2ReceiptUnavailable,
     #[error("invalid M2 signed payload")]
     M2InvalidPayload,
+    #[error("the M2 preparation was cancelled")]
+    M2PreparationCancelled,
+    #[error("the signed M2 receiver journal is missing or does not match the enrollment")]
+    M2ReceiverJournalMismatch,
+    #[error("the M2 checkout, README or prepared preimage does not match the approved scope")]
+    M2TargetMismatch,
+    #[error("independent M2 proof disagrees with the adapter route or clock")]
+    M2RouteEvidenceMismatch,
+    #[error("signed M2 receiver evidence does not bind this exact request and start")]
+    M2ReceiverEvidenceMismatch,
+    #[error("the exact M2 request was closed without issuance while offline")]
+    M2OfflineFinal,
+    #[error("the M2 effect is uncertain and remains held")]
+    M2EffectUncertain,
+    #[error("OS randomness for M2 enrollment is unavailable")]
+    M2RandomUnavailable,
+    #[error("M2 settlement requires signed independent read-back")]
+    M2SignedSettlementRequired,
     #[error("execution budget unavailable to this case owner")]
     BudgetUnavailable,
     #[error("the execution exceeds the available budget")]

@@ -496,21 +496,13 @@ fn enrolled_preparation_rejects_unsigned_wrong_binding_stale_and_expired_starts(
     let wrong_signer = envelope(M2_REQUEST_DOMAIN, &request, &pilot.keys[2]);
     assert!(
         ledger
-            .issue_m2_start(
-                &anchor,
-                &pilot.connection,
-                &wrong_signer,
-                &pilot.keys[0],
-                || Ok(16)
-            )
+            .issue_fixture_start(&pilot, &anchor, &wrong_signer, &pilot.keys[0], || Ok(16))
             .is_err()
     );
     let signed = pilot.sign_request(&request);
     assert!(
         ledger
-            .issue_m2_start(&anchor, &pilot.connection, &signed, &pilot.keys[1], || Ok(
-                16
-            ))
+            .issue_fixture_start(&pilot, &anchor, &signed, &pilot.keys[1], || Ok(16))
             .is_err()
     );
     for altered in [
@@ -544,9 +536,9 @@ fn enrolled_preparation_rejects_unsigned_wrong_binding_stale_and_expired_starts(
     ] {
         assert!(
             ledger
-                .issue_m2_start(
+                .issue_fixture_start(
+                    &pilot,
                     &anchor,
-                    &pilot.connection,
                     &pilot.sign_request(&altered),
                     &pilot.keys[0],
                     || Ok(16)
@@ -556,16 +548,12 @@ fn enrolled_preparation_rejects_unsigned_wrong_binding_stale_and_expired_starts(
     }
     assert!(
         ledger
-            .issue_m2_start(&anchor, &pilot.connection, &signed, &pilot.keys[0], || Ok(
-                14
-            ))
+            .issue_fixture_start(&pilot, &anchor, &signed, &pilot.keys[0], || Ok(14))
             .is_err()
     );
     assert!(
         ledger
-            .issue_m2_start(&anchor, &pilot.connection, &signed, &pilot.keys[0], || Ok(
-                30
-            ))
+            .issue_fixture_start(&pilot, &anchor, &signed, &pilot.keys[0], || Ok(30))
             .is_err()
     );
     pilot.no_start();
@@ -578,10 +566,8 @@ fn enrolled_preparation_rejects_unsigned_wrong_binding_stale_and_expired_starts(
         )
         .unwrap();
     assert!(matches!(
-        ledger.issue_m2_start(&anchor, &pilot.connection, &signed, &pilot.keys[0], || Ok(
-            17
-        )),
-        Err(Error::AppointmentInactive)
+        ledger.issue_fixture_start(&pilot, &anchor, &signed, &pilot.keys[0], || Ok(17)),
+        Ok(M2StartAttempt::Revoked(_))
     ));
     pilot.no_start();
 }
@@ -625,9 +611,7 @@ fn original_receipt_recovers_across_restart_and_request_id_cannot_change_intent(
     let signed = pilot.sign_request(&request);
     let M2StartAttempt::Issued(bytes) = pilot
         .ledger()
-        .issue_m2_start(&anchor, &pilot.connection, &signed, &pilot.keys[0], || {
-            Ok(16)
-        })
+        .issue_fixture_start(&pilot, &anchor, &signed, &pilot.keys[0], || Ok(16))
         .unwrap()
     else {
         panic!("expected first start");
@@ -649,9 +633,9 @@ fn original_receipt_recovers_across_restart_and_request_id_cannot_change_intent(
         bytes
     );
     assert!(matches!(
-        reopened.issue_m2_start(
+        reopened.issue_fixture_start(
+            &pilot,
             &anchor,
-            &pilot.connection,
             &pilot.sign_request(&M2StartRequest {
                 expires_at: 31,
                 ..request.clone()
@@ -663,9 +647,9 @@ fn original_receipt_recovers_across_restart_and_request_id_cannot_change_intent(
     ));
     assert!(
         reopened
-            .issue_m2_start(
+            .issue_fixture_start(
+                &pilot,
                 &anchor,
-                &pilot.connection,
                 &pilot.sign_request(&M2StartRequest {
                     request_id: [4; 32],
                     ..request
@@ -677,9 +661,7 @@ fn original_receipt_recovers_across_restart_and_request_id_cannot_change_intent(
     );
     assert_eq!(
         reopened
-            .issue_m2_start(&anchor, &pilot.connection, &signed, &pilot.keys[0], || Ok(
-                100
-            ))
+            .issue_fixture_start(&pilot, &anchor, &signed, &pilot.keys[0], || Ok(100))
             .unwrap(),
         M2StartAttempt::Replay(bytes)
     );
@@ -695,7 +677,7 @@ fn expiry_during_issuance_and_receipt_write_failure_both_roll_back_the_start() {
     let mut ledger = pilot.ledger();
     assert!(
         ledger
-            .issue_m2_start(&anchor, &pilot.connection, &req, &pilot.keys[0], || {
+            .issue_fixture_start(&pilot, &anchor, &req, &pilot.keys[0], || {
                 let call = clock_calls.get();
                 clock_calls.set(call + 1);
                 Ok(if call == 0 { 16 } else { 30 })
@@ -711,7 +693,7 @@ fn expiry_during_issuance_and_receipt_write_failure_both_roll_back_the_start() {
     )
     .unwrap();
     assert!(matches!(
-        ledger.issue_m2_start(&anchor, &pilot.connection, &req, &pilot.keys[0], || Ok(16)),
+        ledger.issue_fixture_start(&pilot, &anchor, &req, &pilot.keys[0], || Ok(16)),
         Err(Error::Sqlite(_))
     ));
     pilot.no_start();
@@ -722,7 +704,7 @@ fn expiry_during_issuance_and_receipt_write_failure_both_roll_back_the_start() {
     );
     sql.execute_batch("DROP TRIGGER fail_m2_receipt").unwrap();
     assert!(matches!(
-        ledger.issue_m2_start(&anchor, &pilot.connection, &req, &pilot.keys[0], || Ok(16)),
+        ledger.issue_fixture_start(&pilot, &anchor, &req, &pilot.keys[0], || Ok(16)),
         Ok(M2StartAttempt::Issued(_))
     ));
 }
@@ -772,9 +754,7 @@ fn concurrent_exact_m2_requests_commit_one_receipt_and_replay_its_original_bytes
             let mut ledger = pilot.ledger();
             ready.wait();
             ledger
-                .issue_m2_start(&anchor, &pilot.connection, &request, &pilot.keys[0], || {
-                    Ok(16)
-                })
+                .issue_fixture_start(&pilot, &anchor, &request, &pilot.keys[0], || Ok(16))
                 .unwrap()
         };
         let a = scope.spawn(issue);
@@ -798,9 +778,7 @@ fn recovery_rechecks_the_owner_signature_even_if_the_stored_receipt_hash_changes
     let request = pilot.sign_request(&pilot.request(&anchor, &prepared));
     let M2StartAttempt::Issued(bytes) = pilot
         .ledger()
-        .issue_m2_start(&anchor, &pilot.connection, &request, &pilot.keys[0], || {
-            Ok(16)
-        })
+        .issue_fixture_start(&pilot, &anchor, &request, &pilot.keys[0], || Ok(16))
         .unwrap()
     else {
         panic!("expected a new start");
@@ -854,7 +832,7 @@ fn issuance_rechecks_the_stored_independent_baseline_before_consuming() {
     assert!(matches!(
         pilot
             .ledger()
-            .issue_m2_start(&anchor, &pilot.connection, &req, &pilot.keys[0], || Ok(16)),
+            .issue_fixture_start(&pilot, &anchor, &req, &pilot.keys[0], || Ok(16)),
         Err(Error::M2SignatureDenied)
     ));
     pilot.no_start();
@@ -905,5 +883,1026 @@ fn upgrading_schema_six_preserves_the_existing_authority() {
             row.get(0)
         })
         .unwrap();
-    assert_eq!((version, receipts), (7, 0));
+    assert_eq!((version, receipts), (8, 0));
+}
+
+#[test]
+fn cancelled_preparation_replay_exposes_the_cancellation() {
+    let pilot = Pilot::new();
+    let anchor = pilot.anchor();
+    let (preparation, baseline) = pilot.signed_preparation(&anchor, pilot.checkout());
+    let mut ledger = pilot.ledger();
+    ledger
+        .prepare_m2_origin(&anchor, &pilot.connection, &preparation, &baseline, || {
+            Ok(14)
+        })
+        .unwrap();
+    ledger
+        .cancel_prepared_execution(&actor("fixture-owner"), EXECUTION, 16)
+        .unwrap();
+    assert!(matches!(
+        ledger.prepare_m2_origin(&anchor, &pilot.connection, &preparation, &baseline, || Ok(
+            17
+        )),
+        Err(Error::M2PreparationCancelled)
+    ));
+}
+
+trait FixtureIssue {
+    fn issue_fixture_start(
+        &mut self,
+        pilot: &Pilot,
+        anchor: &VerifiedM2Anchor,
+        request: &M2Envelope,
+        key: &SigningKey,
+        clock: impl Fn() -> Result<i64, Error>,
+    ) -> Result<M2StartAttempt, Error>;
+}
+
+impl FixtureIssue for Ledger {
+    fn issue_fixture_start(
+        &mut self,
+        pilot: &Pilot,
+        anchor: &VerifiedM2Anchor,
+        request: &M2Envelope,
+        key: &SigningKey,
+        clock: impl Fn() -> Result<i64, Error>,
+    ) -> Result<M2StartAttempt, Error> {
+        let proof = route_evidence(pilot, anchor, request.digest(), 16, true);
+        self.issue_m2_start(anchor, &pilot.connection, request, key, &proof, clock)
+    }
+}
+
+fn local_checkout(pilot: &mut Pilot) -> PathBuf {
+    use std::{fs, process::Command};
+    let worktree = &pilot.manifest.checkout.canonical_worktree;
+    fs::create_dir(worktree).unwrap();
+    let readme = worktree.join("README.md");
+    fs::write(&readme, BEFORE).unwrap();
+    let git = |arguments: &[&str]| {
+        let output = Command::new("git")
+            .current_dir(worktree)
+            .args(arguments)
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "{:?}", output);
+        String::from_utf8(output.stdout).unwrap().trim().to_owned()
+    };
+    git(&["init", "-q"]);
+    git(&["add", "README.md"]);
+    git(&[
+        "-c",
+        "user.name=Fixture",
+        "-c",
+        "user.email=fixture@example.test",
+        "-c",
+        "commit.gpgsign=false",
+        "commit",
+        "-qm",
+        "Fixture baseline",
+    ]);
+    pilot.manifest.checkout.baseline_head = git(&["rev-parse", "HEAD"]);
+    readme
+}
+
+fn route_evidence(
+    pilot: &Pilot,
+    anchor: &VerifiedM2Anchor,
+    subject_digest: [u8; 32],
+    observed_at: i64,
+    reachable: bool,
+) -> M2Envelope {
+    envelope(
+        M2_ROUTE_DOMAIN,
+        &M2RouteObservation {
+            anchor_digest: anchor.digest(),
+            subject_digest,
+            connection: pilot.connection.clone(),
+            observed_at,
+            reachable,
+            offline_checkout: None,
+        },
+        &pilot.keys[2],
+    )
+}
+
+#[test]
+fn receiver_recovers_one_original_receipt_after_the_write_and_lost_ack() {
+    let run = ReceiverPilot::new();
+    let start = run.issue();
+    let proof = run.route(sha256(&start), 17, true);
+    let ReceiverPilot {
+        pilot,
+        readme,
+        anchor,
+        mut receiver,
+        request,
+    } = run;
+    let path = &pilot.manifest.receiver_journal;
+    let mut ledger = pilot.ledger();
+    let delivery = M2Delivery {
+        request: &request,
+        start: &start,
+    };
+
+    let database = rusqlite::Connection::open(path).unwrap();
+    database
+        .execute_batch(
+            "CREATE TRIGGER interrupt_ack BEFORE UPDATE OF state ON receiver_run
+         WHEN NEW.state = 'applied' BEGIN SELECT RAISE(ABORT, 'interrupted'); END;",
+        )
+        .unwrap();
+    assert!(
+        receiver
+            .apply(
+                &anchor,
+                &pilot.connection,
+                M2Apply {
+                    delivery,
+                    append: b"\nnew line",
+                    route_proof: &proof
+                },
+                &pilot.keys[1],
+                || Ok(17)
+            )
+            .is_err()
+    );
+    assert_eq!(std::fs::read(&readme).unwrap(), AFTER);
+    let original: Vec<u8> = database
+        .query_row("SELECT terminal_receipt FROM receiver_run", [], |row| {
+            row.get(0)
+        })
+        .unwrap();
+    database
+        .execute_batch("DROP TRIGGER interrupt_ack;")
+        .unwrap();
+    drop(database);
+    drop(receiver);
+
+    let mut receiver = M2Receiver::open(&anchor, path).unwrap();
+    let recovered = receiver.recover(&anchor, delivery).unwrap();
+    assert_eq!(recovered, original);
+    assert_eq!(receiver.recover(&anchor, delivery).unwrap(), recovered);
+    assert_eq!(std::fs::read(&readme).unwrap(), AFTER);
+    let readback = observe_m2_target(
+        &anchor,
+        &pilot.connection,
+        delivery,
+        Some(&recovered),
+        &pilot.keys[2],
+        || Ok(18),
+    )
+    .unwrap();
+    ledger
+        .settle_m2_target(
+            &anchor,
+            &pilot.connection,
+            delivery,
+            &readback,
+            Some(&recovered),
+            || Ok(19),
+        )
+        .unwrap();
+    drop(ledger);
+    let ledger = pilot.ledger();
+    assert_eq!(
+        ledger
+            .execution_status(&actor("fixture-owner"), EXECUTION)
+            .unwrap()
+            .target,
+        TargetSettlement::Confirmed
+    );
+}
+
+struct ReceiverPilot {
+    pilot: Pilot,
+    readme: PathBuf,
+    anchor: VerifiedM2Anchor,
+    receiver: M2Receiver,
+    request: M2Envelope,
+}
+
+impl ReceiverPilot {
+    fn new() -> Self {
+        let mut pilot = Pilot::new();
+        let readme = local_checkout(&mut pilot);
+        let anchor = pilot.anchor();
+        let receiver = M2Receiver::register(
+            &anchor,
+            &pilot.manifest.receiver_journal,
+            &pilot.connection,
+            &pilot.keys[1],
+            || Ok(12),
+        )
+        .unwrap();
+        let prepared = receiver.preparation().unwrap();
+        let baseline = observe_m2_baseline(
+            &anchor,
+            &pilot.connection,
+            &prepared,
+            &pilot.keys[2],
+            || Ok(13),
+        )
+        .unwrap();
+        pilot
+            .ledger()
+            .prepare_m2_origin(&anchor, &pilot.connection, &prepared, &baseline, || Ok(14))
+            .unwrap();
+        let request = pilot.sign_request(&pilot.request(&anchor, &prepared));
+        Self {
+            pilot,
+            readme,
+            anchor,
+            receiver,
+            request,
+        }
+    }
+
+    fn route(&self, subject: [u8; 32], now: i64, reachable: bool) -> M2Envelope {
+        route_evidence(&self.pilot, &self.anchor, subject, now, reachable)
+    }
+
+    fn issue(&self) -> Vec<u8> {
+        let M2StartAttempt::Issued(bytes) = self
+            .pilot
+            .ledger()
+            .issue_fixture_start(
+                &self.pilot,
+                &self.anchor,
+                &self.request,
+                &self.pilot.keys[0],
+                || Ok(16),
+            )
+            .unwrap()
+        else {
+            panic!("expected new issuance")
+        };
+        bytes
+    }
+
+    fn target_status(&self) -> TargetSettlement {
+        self.pilot
+            .ledger()
+            .execution_status(&actor("fixture-owner"), EXECUTION)
+            .unwrap()
+            .target
+    }
+}
+
+#[test]
+fn offline_disposition_is_final_for_the_exact_unissued_request_after_reconnection() {
+    let mut run = ReceiverPilot::new();
+    let offline = observe_m2_offline(
+        &run.anchor,
+        &run.pilot.connection,
+        &run.request,
+        &run.pilot.keys[2],
+        || Ok(15),
+    )
+    .unwrap();
+    let online = run.route(run.request.digest(), 16, true);
+    let mut ledger = run.pilot.ledger();
+    assert!(matches!(
+        ledger.issue_m2_start(
+            &run.anchor,
+            &run.pilot.connection,
+            &run.request,
+            &run.pilot.keys[0],
+            &offline,
+            || Ok(15)
+        ),
+        Err(Error::M2RouteEvidenceMismatch)
+    ));
+    let disposition = run
+        .receiver
+        .refuse_offline(
+            &run.anchor,
+            &run.pilot.connection,
+            &run.request,
+            &offline,
+            &run.pilot.keys[1],
+            || Ok(15),
+        )
+        .unwrap();
+    run.receiver = M2Receiver::open(&run.anchor, &run.pilot.manifest.receiver_journal).unwrap();
+    assert_eq!(
+        run.receiver
+            .refuse_offline(
+                &run.anchor,
+                &run.pilot.connection,
+                &run.request,
+                &offline,
+                &run.pilot.keys[1],
+                || Ok(95),
+            )
+            .unwrap(),
+        disposition
+    );
+    assert!(
+        ledger
+            .record_m2_offline(
+                &run.anchor,
+                &run.pilot.connection,
+                &run.request,
+                &online,
+                &disposition,
+            )
+            .is_err()
+    );
+    assert_eq!(
+        ledger
+            .record_m2_offline(
+                &run.anchor,
+                &run.pilot.connection,
+                &run.request,
+                &offline,
+                &disposition,
+            )
+            .unwrap()
+            .request_digest,
+        run.request.digest()
+    );
+
+    drop(ledger);
+    assert!(matches!(
+        run.pilot.ledger().issue_m2_start(
+            &run.anchor,
+            &run.pilot.connection,
+            &run.request,
+            &run.pilot.keys[0],
+            &online,
+            || Ok(16)
+        ),
+        Err(Error::M2OfflineFinal)
+    ));
+    run.pilot.no_start();
+    assert_eq!(std::fs::read(&run.readme).unwrap(), BEFORE);
+}
+
+#[test]
+fn a_lost_origin_response_cannot_be_finalized_as_unissued_offline() {
+    let mut run = ReceiverPilot::new();
+    let start = run.issue();
+    let offline = observe_m2_offline(
+        &run.anchor,
+        &run.pilot.connection,
+        &run.request,
+        &run.pilot.keys[2],
+        || Ok(17),
+    )
+    .unwrap();
+    let disposition = run
+        .receiver
+        .refuse_offline(
+            &run.anchor,
+            &run.pilot.connection,
+            &run.request,
+            &offline,
+            &run.pilot.keys[1],
+            || Ok(17),
+        )
+        .unwrap();
+    assert!(matches!(
+        run.pilot.ledger().record_m2_offline(
+            &run.anchor,
+            &run.pilot.connection,
+            &run.request,
+            &offline,
+            &disposition
+        ),
+        Err(Error::M2RequestConflict)
+    ));
+    let application = M2Apply {
+        delivery: M2Delivery {
+            request: &run.request,
+            start: &start,
+        },
+        append: b"\nnew line",
+        route_proof: &run.route(sha256(&start), 17, true),
+    };
+    assert!(matches!(
+        run.receiver.apply(
+            &run.anchor,
+            &run.pilot.connection,
+            application,
+            &run.pilot.keys[1],
+            || Ok(17)
+        ),
+        Err(Error::M2OfflineFinal)
+    ));
+    assert_eq!(run.target_status(), TargetSettlement::InFlight);
+    assert_eq!(std::fs::read(&run.readme).unwrap(), BEFORE);
+}
+
+#[test]
+fn stale_exact_request_gets_a_verifiable_refusal_and_keeps_the_original_start() {
+    let mut run = ReceiverPilot::new();
+    let start = run.issue();
+    let delivery = M2Delivery {
+        request: &run.request,
+        start: &start,
+    };
+    let effect_proof = run.route(sha256(&start), 17, true);
+    let effect = run
+        .receiver
+        .apply(
+            &run.anchor,
+            &run.pilot.connection,
+            M2Apply {
+                delivery,
+                append: b"\nnew line",
+                route_proof: &effect_proof,
+            },
+            &run.pilot.keys[1],
+            || Ok(17),
+        )
+        .unwrap();
+    let proof = observe_m2_target(
+        &run.anchor,
+        &run.pilot.connection,
+        delivery,
+        Some(&effect),
+        &run.pilot.keys[2],
+        || Ok(18),
+    )
+    .unwrap();
+    let mut ledger = run.pilot.ledger();
+    ledger
+        .settle_m2_target(
+            &run.anchor,
+            &run.pilot.connection,
+            delivery,
+            &proof,
+            Some(&effect),
+            || Ok(18),
+        )
+        .unwrap();
+    let cutoff = ledger
+        .fence_appointment(
+            &actor("fixture-owner"),
+            "fixture-appointment",
+            AppointmentFence::Offboard,
+            19,
+        )
+        .unwrap();
+    let route = run.route(run.request.digest(), 20, true);
+    let M2StartAttempt::Revoked(refusal) = ledger
+        .issue_m2_start(
+            &run.anchor,
+            &run.pilot.connection,
+            &run.request,
+            &run.pilot.keys[0],
+            &route,
+            || Ok(20),
+        )
+        .unwrap()
+    else {
+        panic!("expected signed denial rather than single-use replay")
+    };
+    let verified =
+        verify_m2_revocation(&run.anchor, &run.request, &route, &refusal, &cutoff).unwrap();
+    assert_eq!(verified.current_epoch, cutoff.epoch);
+    assert_eq!(verified.requested_epoch, run.pilot.manifest.authority.epoch);
+    let mut changed: M2Envelope = serde_json::from_slice(&refusal).unwrap();
+    changed.signature[0] ^= 1;
+    assert!(
+        verify_m2_revocation(
+            &run.anchor,
+            &run.request,
+            &route,
+            &serde_json::to_vec(&changed).unwrap(),
+            &cutoff
+        )
+        .is_err()
+    );
+    let new_request = run.pilot.sign_request(&M2StartRequest {
+        request_id: [4; 32],
+        ..run
+            .pilot
+            .request(&run.anchor, &run.receiver.preparation().unwrap())
+    });
+    assert!(verify_m2_revocation(&run.anchor, &new_request, &route, &refusal, &cutoff).is_err());
+    drop(ledger);
+    assert_eq!(
+        run.pilot
+            .ledger()
+            .recover_m2_start(&run.anchor, &run.pilot.connection, &run.request)
+            .unwrap(),
+        start
+    );
+    assert_eq!(
+        run.pilot
+            .ledger()
+            .issue_m2_start(
+                &run.anchor,
+                &run.pilot.connection,
+                &run.request,
+                &run.pilot.keys[0],
+                &route,
+                || Ok(99),
+            )
+            .unwrap(),
+        M2StartAttempt::Revoked(refusal)
+    );
+    let final_readback = observe_m2_target(
+        &run.anchor,
+        &run.pilot.connection,
+        delivery,
+        Some(&effect),
+        &run.pilot.keys[2],
+        || Ok(21),
+    )
+    .unwrap();
+    assert_eq!(
+        run.pilot
+            .ledger()
+            .settle_m2_target(
+                &run.anchor,
+                &run.pilot.connection,
+                delivery,
+                &final_readback,
+                Some(&effect),
+                || Ok(21),
+            )
+            .unwrap(),
+        TargetSettlement::Confirmed
+    );
+    assert_eq!(std::fs::read(&run.readme).unwrap(), AFTER);
+}
+
+#[test]
+fn target_hold_releases_only_with_observer_readback_and_exact_receiver_seal() {
+    let mut run = ReceiverPilot::new();
+    let start = run.issue();
+    let delivery = M2Delivery {
+        request: &run.request,
+        start: &start,
+    };
+    let mut ledger = run.pilot.ledger();
+    let fake = ExecutionEffectReport {
+        id: "fixture-unbound-absence".into(),
+        execution_id: EXECUTION.into(),
+        device: run.pilot.manifest.execution.native_target.device.clone(),
+        physical_id: run
+            .pilot
+            .manifest
+            .execution
+            .native_target
+            .physical_id
+            .clone(),
+        target_id: run.pilot.manifest.checkout.target_id.clone(),
+        finding: EffectFinding::AuthoritativeAbsence("no proof".into()),
+    };
+    assert!(matches!(
+        ledger.record_execution_effect_report(&actor("fixture-observer"), &fake, 17),
+        Err(Error::M2SignedSettlementRequired)
+    ));
+    assert!(
+        run.receiver
+            .seal_absence(
+                &run.anchor,
+                &run.pilot.connection,
+                delivery,
+                &run.pilot.keys[1],
+                || Ok(29),
+            )
+            .is_err()
+    );
+    let independent_before = observe_m2_target(
+        &run.anchor,
+        &run.pilot.connection,
+        delivery,
+        None,
+        &run.pilot.keys[2],
+        || Ok(31),
+    )
+    .unwrap();
+    assert_eq!(
+        ledger
+            .settle_m2_target(
+                &run.anchor,
+                &run.pilot.connection,
+                delivery,
+                &independent_before,
+                None,
+                || Ok(31),
+            )
+            .unwrap(),
+        TargetSettlement::Held(EffectUncertainty::Unknown)
+    );
+    drop(ledger);
+    assert_eq!(
+        run.target_status(),
+        TargetSettlement::Held(EffectUncertainty::Unknown)
+    );
+
+    let seal = run
+        .receiver
+        .seal_absence(
+            &run.anchor,
+            &run.pilot.connection,
+            delivery,
+            &run.pilot.keys[1],
+            || Ok(32),
+        )
+        .unwrap();
+    let proof = observe_m2_target(
+        &run.anchor,
+        &run.pilot.connection,
+        delivery,
+        Some(&seal),
+        &run.pilot.keys[2],
+        || Ok(33),
+    )
+    .unwrap();
+    let mut ledger = run.pilot.ledger();
+    assert!(
+        ledger
+            .settle_m2_target(
+                &run.anchor,
+                &run.pilot.connection,
+                delivery,
+                &independent_before,
+                Some(&seal),
+                || Ok(34),
+            )
+            .is_err()
+    );
+    assert!(
+        ledger
+            .settle_m2_target(
+                &run.anchor,
+                &run.pilot.connection,
+                delivery,
+                &proof,
+                None,
+                || Ok(34),
+            )
+            .is_err()
+    );
+    let signed_seal: M2Envelope = serde_json::from_slice(&seal).unwrap();
+    let mut changed: M2ReceiverTerminal = serde_json::from_slice(&signed_seal.payload).unwrap();
+    changed.binding.target_digest = sha256(b"unrelated target");
+    let unrelated_seal =
+        serde_json::to_vec(&envelope(M2_TERMINAL_DOMAIN, &changed, &run.pilot.keys[1])).unwrap();
+    assert!(
+        ledger
+            .settle_m2_target(
+                &run.anchor,
+                &run.pilot.connection,
+                delivery,
+                &proof,
+                Some(&unrelated_seal),
+                || Ok(34),
+            )
+            .is_err()
+    );
+    assert_eq!(
+        run.target_status(),
+        TargetSettlement::Held(EffectUncertainty::Unknown)
+    );
+    assert_eq!(
+        ledger
+            .settle_m2_target(
+                &run.anchor,
+                &run.pilot.connection,
+                delivery,
+                &proof,
+                Some(&seal),
+                || Ok(34),
+            )
+            .unwrap(),
+        TargetSettlement::Absent
+    );
+    run.receiver = M2Receiver::open(&run.anchor, &run.pilot.manifest.receiver_journal).unwrap();
+    let route = run.route(sha256(&start), 17, true);
+    assert_eq!(
+        run.receiver
+            .apply(
+                &run.anchor,
+                &run.pilot.connection,
+                M2Apply {
+                    delivery,
+                    append: b"\nnew line",
+                    route_proof: &route
+                },
+                &run.pilot.keys[1],
+                || Ok(17),
+            )
+            .unwrap(),
+        seal
+    );
+    assert_eq!(std::fs::read(&run.readme).unwrap(), BEFORE);
+    let status = ledger
+        .execution_status(&actor("fixture-owner"), EXECUTION)
+        .unwrap();
+    assert_eq!(status.target, TargetSettlement::Absent);
+    assert_eq!(status.cost, CostSettlement::Unreported);
+    assert!(status.start.is_some());
+}
+
+#[test]
+fn independent_route_and_clock_must_match_before_issuance_and_receiver_apply() {
+    let mut run = ReceiverPilot::new();
+    let mut wrong = run.pilot.connection.clone();
+    wrong.pairing = "another-route".into();
+    let wrong_proof = envelope(
+        M2_ROUTE_DOMAIN,
+        &M2RouteObservation {
+            anchor_digest: run.anchor.digest(),
+            subject_digest: run.request.digest(),
+            connection: wrong,
+            observed_at: 16,
+            reachable: true,
+            offline_checkout: None,
+        },
+        &run.pilot.keys[2],
+    );
+    let mut ledger = run.pilot.ledger();
+    let stale_proof = run.route(run.request.digest(), 10, true);
+    let wrong_subject = run.route([7; 32], 16, true);
+    for proof in [&wrong_proof, &stale_proof, &wrong_subject] {
+        assert!(matches!(
+            ledger.issue_m2_start(
+                &run.anchor,
+                &run.pilot.connection,
+                &run.request,
+                &run.pilot.keys[0],
+                proof,
+                || Ok(16),
+            ),
+            Err(Error::M2RouteEvidenceMismatch)
+        ));
+    }
+    run.pilot.no_start();
+    let start = run.issue();
+    let delivery = M2Delivery {
+        request: &run.request,
+        start: &start,
+    };
+    let expiry_mismatch = run.route(sha256(&start), 10, true);
+    assert!(matches!(
+        run.receiver.apply(
+            &run.anchor,
+            &run.pilot.connection,
+            M2Apply {
+                delivery,
+                append: b"\nnew line",
+                route_proof: &expiry_mismatch
+            },
+            &run.pilot.keys[1],
+            || Ok(17),
+        ),
+        Err(Error::M2RouteEvidenceMismatch)
+    ));
+    assert_eq!(std::fs::read(&run.readme).unwrap(), BEFORE);
+}
+
+#[test]
+fn receiver_refuses_alternate_paths_and_replacement_enrollment() {
+    let mut run = ReceiverPilot::new();
+    let path = run.pilot.manifest.receiver_journal.clone();
+    let parent = path.parent().unwrap();
+    let other = parent.join("alternate.sqlite3");
+    let alias_parent = parent.join("alias-parent");
+    std::os::unix::fs::symlink(parent, &alias_parent).unwrap();
+    let alias = alias_parent.join(path.file_name().unwrap());
+    for alternate in [&other, &run.pilot.path, &alias, &path] {
+        assert!(
+            M2Receiver::register(
+                &run.anchor,
+                alternate,
+                &run.pilot.connection,
+                &run.pilot.keys[1],
+                || Ok(12),
+            )
+            .is_err()
+        );
+    }
+    assert!(!other.exists());
+    let start = run.issue();
+    let saved = path.with_extension("saved");
+    drop(run.receiver);
+    std::fs::rename(&path, &saved).unwrap();
+    assert!(M2Receiver::open(&run.anchor, &path).is_err());
+    run.receiver = M2Receiver::register(
+        &run.anchor,
+        &path,
+        &run.pilot.connection,
+        &run.pilot.keys[1],
+        || Ok(12),
+    )
+    .unwrap();
+    assert!(matches!(
+        run.receiver.recover(
+            &run.anchor,
+            M2Delivery {
+                request: &run.request,
+                start: &start
+            },
+        ),
+        Err(Error::M2ReceiverJournalMismatch)
+    ));
+    assert_eq!(std::fs::read(&run.readme).unwrap(), BEFORE);
+}
+
+#[test]
+fn interrupted_armed_write_is_never_retried_and_unknown_or_mismatch_retains_the_hold() {
+    let mut run = ReceiverPilot::new();
+    let start = run.issue();
+    let delivery = M2Delivery {
+        request: &run.request,
+        start: &start,
+    };
+    let route = run.route(sha256(&start), 17, true);
+    let clock_samples = Cell::new(0);
+    assert!(matches!(
+        run.receiver.apply(
+            &run.anchor,
+            &run.pilot.connection,
+            M2Apply {
+                delivery,
+                append: b"\nnew line",
+                route_proof: &route
+            },
+            &run.pilot.keys[1],
+            || {
+                let sample = clock_samples.get();
+                clock_samples.set(sample + 1);
+                Ok(if sample < 2 { 17 } else { 30 })
+            },
+        ),
+        Err(Error::M2RequestExpired)
+    ));
+    assert_eq!(std::fs::read(&run.readme).unwrap(), BEFORE);
+    run.receiver = M2Receiver::open(&run.anchor, &run.pilot.manifest.receiver_journal).unwrap();
+    assert!(matches!(
+        run.receiver.apply(
+            &run.anchor,
+            &run.pilot.connection,
+            M2Apply {
+                delivery,
+                append: b"\nnew line",
+                route_proof: &route
+            },
+            &run.pilot.keys[1],
+            || Ok(17),
+        ),
+        Err(Error::M2EffectUncertain)
+    ));
+
+    std::fs::write(&run.readme, b"unattributable edit").unwrap();
+    let mismatch = observe_m2_target(
+        &run.anchor,
+        &run.pilot.connection,
+        delivery,
+        None,
+        &run.pilot.keys[2],
+        || Ok(31),
+    )
+    .unwrap();
+    assert_eq!(
+        run.pilot
+            .ledger()
+            .settle_m2_target(
+                &run.anchor,
+                &run.pilot.connection,
+                delivery,
+                &mismatch,
+                None,
+                || Ok(31),
+            )
+            .unwrap(),
+        TargetSettlement::Held(EffectUncertainty::Mismatch)
+    );
+    assert_eq!(
+        run.target_status(),
+        TargetSettlement::Held(EffectUncertainty::Mismatch)
+    );
+    std::fs::remove_file(&run.readme).unwrap();
+    assert!(
+        run.receiver
+            .seal_absence(
+                &run.anchor,
+                &run.pilot.connection,
+                delivery,
+                &run.pilot.keys[1],
+                || Ok(32),
+            )
+            .is_err()
+    );
+    let unknown = observe_m2_target(
+        &run.anchor,
+        &run.pilot.connection,
+        delivery,
+        None,
+        &run.pilot.keys[2],
+        || Ok(33),
+    )
+    .unwrap();
+    assert_eq!(
+        run.pilot
+            .ledger()
+            .settle_m2_target(
+                &run.anchor,
+                &run.pilot.connection,
+                delivery,
+                &unknown,
+                None,
+                || Ok(33),
+            )
+            .unwrap(),
+        TargetSettlement::Held(EffectUncertainty::Unknown)
+    );
+    assert_eq!(
+        run.target_status(),
+        TargetSettlement::Held(EffectUncertainty::Unknown)
+    );
+}
+
+#[test]
+fn a_symlinked_readme_is_neither_replaced_nor_read_as_observer_evidence() {
+    let mut run = ReceiverPilot::new();
+    let start = run.issue();
+    let delivery = M2Delivery {
+        request: &run.request,
+        start: &start,
+    };
+    let other = run.pilot.path.with_extension("adjacent");
+    std::fs::write(&other, BEFORE).unwrap();
+    std::fs::remove_file(&run.readme).unwrap();
+    std::os::unix::fs::symlink(&other, &run.readme).unwrap();
+    let proof = run.route(sha256(&start), 17, true);
+    assert!(
+        run.receiver
+            .apply(
+                &run.anchor,
+                &run.pilot.connection,
+                M2Apply {
+                    delivery,
+                    append: b"\nnew line",
+                    route_proof: &proof
+                },
+                &run.pilot.keys[1],
+                || Ok(17),
+            )
+            .is_err()
+    );
+    let observation = observe_m2_target(
+        &run.anchor,
+        &run.pilot.connection,
+        delivery,
+        None,
+        &run.pilot.keys[2],
+        || Ok(18),
+    )
+    .unwrap();
+    let signed: M2Readback = serde_json::from_slice(&observation.payload).unwrap();
+    assert_eq!(signed.checkout, None);
+    assert!(run.readme.is_symlink());
+    assert_eq!(std::fs::read(other).unwrap(), BEFORE);
+}
+
+#[test]
+fn schema_seven_m2_receipts_remain_historical_after_the_evidence_migration() {
+    let mut run = ReceiverPilot::new();
+    let issued = run.issue();
+    let current: M2Envelope = serde_json::from_slice(&issued).unwrap();
+    let mut receipt: M2StartReceipt = serde_json::from_slice(&current.payload).unwrap();
+    receipt.route_digest = None;
+    let previous = envelope(M2_RECEIPT_DOMAIN, &receipt, &run.pilot.keys[0]);
+    let original = serde_json::to_vec(&previous).unwrap();
+    let db = rusqlite::Connection::open(&run.pilot.path).unwrap();
+    db.execute(
+        "UPDATE m2_origin_starts SET receipt = ?1, receipt_digest = ?2",
+        rusqlite::params![original, sha256(&original)],
+    )
+    .unwrap();
+    db.execute_batch(
+        "DROP TABLE m2_origin_readbacks;
+         DROP TABLE m2_origin_denials;
+         ALTER TABLE m2_origin_starts DROP COLUMN route_evidence;
+         PRAGMA user_version = 7;",
+    )
+    .unwrap();
+    drop(db);
+
+    assert_eq!(
+        run.pilot
+            .ledger()
+            .recover_m2_start(&run.anchor, &run.pilot.connection, &run.request,)
+            .unwrap(),
+        original
+    );
+    assert!(matches!(
+        run.receiver.recover(
+            &run.anchor,
+            M2Delivery {
+                request: &run.request,
+                start: &original
+            }
+        ),
+        Err(Error::M2RequestConflict)
+    ));
+    assert_eq!(std::fs::read(&run.readme).unwrap(), BEFORE);
 }

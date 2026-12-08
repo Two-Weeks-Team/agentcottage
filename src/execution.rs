@@ -210,49 +210,60 @@ impl Ledger {
         now: i64,
     ) -> Result<EffectAttempt, Error> {
         let tx = self.write_transaction()?;
-        let id = &observation.execution_id;
-        let target = &observation.target;
-        let execution = require_execution(&tx, id)?;
-        require_observer(
-            &execution,
-            observer,
-            &observation.device,
-            &observation.physical_id,
-            &target.id,
-            now,
-        )?;
-        if target.digest != execution.intent.effect_digest {
-            return Err(Error::EffectMismatch);
-        }
-        if let Some(receipt) = effect_receipt(&tx, id)? {
-            return Ok(EffectAttempt::Replay(receipt));
-        }
-        if settlement::has_authoritative_absence(&tx, id)? {
-            return Err(Error::InvalidTransition);
-        }
-        settlement::check_observation_order(&tx, id, now)?;
-        tx.execute(
-            "INSERT INTO effect_receipts
+        crate::m2_origin::require_fixture_settlement(&tx, &observation.execution_id)?;
+        let attempt = observe_effect_on(&tx, observer, observation, now)?;
+        tx.commit()?;
+        Ok(attempt)
+    }
+}
+
+pub(crate) fn observe_effect_on(
+    tx: &Transaction<'_>,
+    observer: &FixtureCaller,
+    observation: &EffectObservation,
+    now: i64,
+) -> Result<EffectAttempt, Error> {
+    let id = &observation.execution_id;
+    let target = &observation.target;
+    let execution = require_execution(tx, id)?;
+    require_observer(
+        &execution,
+        observer,
+        &observation.device,
+        &observation.physical_id,
+        &target.id,
+        now,
+    )?;
+    if target.digest != execution.intent.effect_digest {
+        return Err(Error::EffectMismatch);
+    }
+    if let Some(receipt) = effect_receipt(tx, id)? {
+        return Ok(EffectAttempt::Replay(receipt));
+    }
+    if settlement::has_authoritative_absence(tx, id)? {
+        return Err(Error::InvalidTransition);
+    }
+    settlement::check_observation_order(tx, id, now)?;
+    tx.execute(
+        "INSERT INTO effect_receipts
                 (execution_id, observer, device, physical_id, target_id, digest, observed_at)
              VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
-            params![
-                id,
-                observer.0,
-                observation.device,
-                observation.physical_id,
-                target.id,
-                target.digest,
-                now,
-            ],
-        )?;
-        close_claim(&tx, id)?;
-        tx.commit()?;
-        Ok(EffectAttempt::Confirmed(EffectReceipt {
-            observation: observation.clone(),
-            observer: observer.0.clone(),
-            observed_at: now,
-        }))
-    }
+        params![
+            id,
+            observer.0,
+            observation.device,
+            observation.physical_id,
+            target.id,
+            target.digest,
+            now,
+        ],
+    )?;
+    close_claim(tx, id)?;
+    Ok(EffectAttempt::Confirmed(EffectReceipt {
+        observation: observation.clone(),
+        observer: observer.0.clone(),
+        observed_at: now,
+    }))
 }
 
 pub(crate) fn prepare_execution_on(

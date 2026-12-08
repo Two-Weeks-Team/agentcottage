@@ -2,7 +2,7 @@ use crate::{
     CostReceipt, Error, FixtureCaller, Ledger, StartReceipt, appointment, budget,
     execution::{self, StoredExecution},
 };
-use rusqlite::{Connection, OptionalExtension, Row, params};
+use rusqlite::{Connection, OptionalExtension, Row, Transaction, params};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum EffectFinding {
@@ -72,77 +72,10 @@ impl Ledger {
         now: i64,
     ) -> Result<EffectReportReceipt, Error> {
         let tx = self.write_transaction()?;
-        let execution = execution::require_execution(&tx, &report.execution_id)?;
-        execution::require_observer(
-            &execution,
-            observer,
-            &report.device,
-            &report.physical_id,
-            &report.target_id,
-            now,
-        )?;
-        if let Some(previous) = tx
-            .query_row(
-                &format!("{REPORT_QUERY} WHERE report_id = ?1"),
-                [&report.id],
-                report_from_row,
-            )
-            .optional()?
-        {
-            if previous.report != *report || previous.observer != observer.0 {
-                return Err(Error::EffectReportConflict);
-            }
-            return Ok(previous);
-        }
-        if report.id.trim().is_empty() {
-            return Err(Error::InvalidEffectReport);
-        }
-        let (kind, detail, digest) = match &report.finding {
-            EffectFinding::Unknown(reason) if !reason.trim().is_empty() => {
-                ("unknown", Some(reason), None)
-            }
-            EffectFinding::Mismatch(digest) if *digest != execution.intent.effect_digest => {
-                ("mismatch", None, Some(digest))
-            }
-            EffectFinding::AuthoritativeAbsence(proof) if !proof.trim().is_empty() => {
-                ("absent", Some(proof), None)
-            }
-            _ => return Err(Error::InvalidEffectReport),
-        };
-        if execution::effect_receipt(&tx, &report.execution_id)?.is_some()
-            || has_authoritative_absence(&tx, &report.execution_id)?
-        {
-            return Err(Error::InvalidTransition);
-        }
-        check_observation_order(&tx, &report.execution_id, now)?;
-
-        tx.execute(
-            "INSERT INTO execution_effect_reports
-                (report_id, execution_id, observer, device, physical_id, target_id, finding, detail,
-                 digest, observed_at)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
-            params![
-                report.id,
-                report.execution_id,
-                observer.0,
-                report.device,
-                report.physical_id,
-                report.target_id,
-                kind,
-                detail,
-                digest,
-                now,
-            ],
-        )?;
-        if matches!(report.finding, EffectFinding::AuthoritativeAbsence(_)) {
-            execution::close_claim(&tx, &report.execution_id)?;
-        }
+        crate::m2_origin::require_fixture_settlement(&tx, &report.execution_id)?;
+        let receipt = record_effect_report_on(&tx, observer, report, now)?;
         tx.commit()?;
-        Ok(EffectReportReceipt {
-            report: report.clone(),
-            observer: observer.0.clone(),
-            observed_at: now,
-        })
+        Ok(receipt)
     }
 
     pub fn execution_effect_reports(
@@ -222,6 +155,84 @@ impl Ledger {
             cost,
         })
     }
+}
+
+pub(crate) fn record_effect_report_on(
+    tx: &Transaction<'_>,
+    observer: &FixtureCaller,
+    report: &ExecutionEffectReport,
+    now: i64,
+) -> Result<EffectReportReceipt, Error> {
+    let execution = execution::require_execution(tx, &report.execution_id)?;
+    execution::require_observer(
+        &execution,
+        observer,
+        &report.device,
+        &report.physical_id,
+        &report.target_id,
+        now,
+    )?;
+    if let Some(previous) = tx
+        .query_row(
+            &format!("{REPORT_QUERY} WHERE report_id = ?1"),
+            [&report.id],
+            report_from_row,
+        )
+        .optional()?
+    {
+        if previous.report != *report || previous.observer != observer.0 {
+            return Err(Error::EffectReportConflict);
+        }
+        return Ok(previous);
+    }
+    if report.id.trim().is_empty() {
+        return Err(Error::InvalidEffectReport);
+    }
+    let (kind, detail, digest) = match &report.finding {
+        EffectFinding::Unknown(reason) if !reason.trim().is_empty() => {
+            ("unknown", Some(reason), None)
+        }
+        EffectFinding::Mismatch(digest) if *digest != execution.intent.effect_digest => {
+            ("mismatch", None, Some(digest))
+        }
+        EffectFinding::AuthoritativeAbsence(proof) if !proof.trim().is_empty() => {
+            ("absent", Some(proof), None)
+        }
+        _ => return Err(Error::InvalidEffectReport),
+    };
+    if execution::effect_receipt(tx, &report.execution_id)?.is_some()
+        || has_authoritative_absence(tx, &report.execution_id)?
+    {
+        return Err(Error::InvalidTransition);
+    }
+    check_observation_order(tx, &report.execution_id, now)?;
+
+    tx.execute(
+        "INSERT INTO execution_effect_reports
+                (report_id, execution_id, observer, device, physical_id, target_id, finding, detail,
+                 digest, observed_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+        params![
+            report.id,
+            report.execution_id,
+            observer.0,
+            report.device,
+            report.physical_id,
+            report.target_id,
+            kind,
+            detail,
+            digest,
+            now,
+        ],
+    )?;
+    if matches!(report.finding, EffectFinding::AuthoritativeAbsence(_)) {
+        execution::close_claim(tx, &report.execution_id)?;
+    }
+    Ok(EffectReportReceipt {
+        report: report.clone(),
+        observer: observer.0.clone(),
+        observed_at: now,
+    })
 }
 
 pub(crate) fn has_authoritative_absence(
