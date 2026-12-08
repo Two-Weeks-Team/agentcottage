@@ -1,0 +1,8 @@
+{
+  "base_head": "c7d7b26c94c614c7b279d17b8cb7d0b3f4c92ae6",
+  "base_path": "docs/research/evidence/independent/stage1-shared-development-broker",
+  "base_replay_sha256": "9db3f9386bbbfb02f9110b9be91865816f3d8f4d2cd6ab0b9ee7723bdfa89362",
+  "base_pins_sha256": "a8e18ea38c2f82b417447c90440a1822d692c5636f488aa702c7197e670e5b5f",
+  "candidate_stream_source_sha256": "9fddfc0db7ab8c82d7b1fd935e42fa6f711cd5f20d2140874ed537ab69bcf37d",
+  "candidate_inquiry_source_sha256": "ca378f222327d2b36e30cdf64e994356d52656a844f838ba6e20942227721cd8"
+}

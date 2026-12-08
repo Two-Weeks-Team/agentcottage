@@ -1,0 +1,20 @@
+{
+  "scope": "disclosed_synthetic_localized_relay_diagnostics",
+  "fault_roots": {"public-closure-0": 3, "public-closure-2": 4},
+  "registry": {
+    "complete": {"timeout_mask": 0, "frozen_selective": 16},
+    "intermittent": {"timeout_mask": 5, "frozen_selective": 23},
+    "unavailable": {"timeout_mask": 15, "frozen_selective": 30}
+  },
+  "retained_schedule_cost": 26,
+  "budget_cap": 18,
+  "primary_profiles_credited": 0,
+  "hidden_truth_receipt_update": {"day": 81, "revision": 9},
+  "conditions": {
+    "attachments_only": {"registry_cross": true, "timeouts": 0, "candidate_contacts_by_width": {"3": 18, "4": 19}, "candidate_target_proof": false, "candidate_target_source": "day80", "modern_schedule_target_source": "day80", "expected_truth": 80},
+    "two_timeouts": {"registry_cross": true, "timeouts": 2, "candidate_contacts_by_width": {"3": 18, "4": 19}, "candidate_target_proof": false, "candidate_target_source": "abstain", "modern_schedule_target_source": "abstain", "expected_truth": 80},
+    "late_quorum": {"registry_cross": false, "timeouts": 2, "candidate_contacts_by_width": {"3": 18, "4": 18}, "candidate_target_proof": true, "candidate_target_source": "day80", "modern_schedule_target_source": "abstain", "expected_truth": 80},
+    "hidden_newer": {"registry_cross": false, "timeouts": 2, "candidate_contacts_by_width": {"3": 18, "4": 19}, "candidate_target_proof": false, "candidate_target_source": "abstain", "modern_schedule_target_source": "abstain", "expected_truth": 81}
+  },
+  "frozen_target_source": 80
+}
