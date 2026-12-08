@@ -1,0 +1,154 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "summary",
+      "kind": "source_data",
+      "head": "80b2139053ea605a5235c47cb32bec1d4dc12bd0",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-signed-registry-cross/summary.json",
+      "sha256": "63f7eca8c65d06b6f3752cb8cd61673c50ef371d09b7099583ab331f7f5970cc",
+      "provenance": "Three fixed registry conditions and a paired relabeling control."
+    },
+    {
+      "id": "first",
+      "kind": "first_traces",
+      "head": "80b2139053ea605a5235c47cb32bec1d4dc12bd0",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-signed-registry-cross/first.tar.gz",
+      "sha256": "2d89a1d2b91b93408c6d23cec1a2f6d3f43a6954b520474d8abe08dc6086a87d",
+      "provenance": "1162 exact process, role, meter and scorer files from the local fixture."
+    },
+    {
+      "id": "plan",
+      "kind": "design",
+      "head": "d3ecdee7f2201c37e5511e3e16190993d33160aa",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-signed-registry-cross/PLAN.md",
+      "sha256": "2c6b584617de3fe9b05b461dcde4d872d278fa7099bea24f1cb309bd225cfaf1",
+      "provenance": "Prospectively fixed direct registry conditions and relabeling control."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "head": "d3ecdee7f2201c37e5511e3e16190993d33160aa",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-signed-registry-cross/oracle.json",
+      "sha256": "c853c7d41b39772a3ad0b818968c3a8ebd7fe08b7590254cc783fdfd62acc7cd",
+      "provenance": "Prospectively fixed source, cost and negative-control expectations."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "head": "80b2139053ea605a5235c47cb32bec1d4dc12bd0",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-signed-registry-cross/SHA256SUMS",
+      "sha256": "b00278697b23bbbacf9ccc8ab5dfa0982993bc2b03f945bcba2581f3f89462d2",
+      "provenance": "Pins for the plan, renderer, source, output and archive."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "80b2139053ea605a5235c47cb32bec1d4dc12bd0",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-signed-registry-cross/render.py",
+      "sha256": "483a7045b083f29d285a6c30a72acfabb28484e82814885623b32731e649fc93",
+      "provenance": "Static plot of the three scoped admitted cost rows."
+    },
+    {
+      "id": "image",
+      "kind": "original_image",
+      "head": "80b2139053ea605a5235c47cb32bec1d4dc12bd0",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-signed-registry-cross/registry-cross.png",
+      "sha256": "e77be12efec6dabadc13a9eda56aaf1d728927512716bd03f82f630363e6d135",
+      "provenance": "Byte-identical plotted synthetic costs."
+    },
+    {
+      "id": "log",
+      "kind": "command_log",
+      "head": "80b2139053ea605a5235c47cb32bec1d4dc12bd0",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-signed-registry-cross/verification.log",
+      "sha256": "02f5413fcf0d6dae625536aac4a9d77339b9dce9c7e7ad5d76161eb95cf5ab36",
+      "provenance": "Exact CLI commands and exits, replay identity and portable render."
+    },
+    {
+      "id": "report",
+      "kind": "attestation",
+      "head": "80b2139053ea605a5235c47cb32bec1d4dc12bd0",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-signed-registry-cross/README.md",
+      "sha256": "f643b8a94c179293b8079ba2bcb9c9a27576a1c2f6b986a1b3ec6178191b8be1",
+      "provenance": "Local scope, checked counts and limits."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 55 python -B \"$review/docs/research/development/h1-signed-registry-cross/replay.py\" \"$scorer\" \"$frozen\" \"$projection\" \"$complete_archive\" \"$claims\" \"$out\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Run from the patched source archive root. Uses disclosed public fixtures and no real access."
+    },
+    {
+      "id": "render",
+      "status": "historical_record",
+      "purpose": "render",
+      "shell": "env MPLCONFIGDIR=\"$mpl\" timeout 25 python -B docs/research/development/h1-signed-registry-cross/render.py docs/research/development/h1-signed-registry-cross/summary.json \"$output\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Matplotlib 3.10.8 under Python 3.12.4."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "synthetic-signed-registry-cross",
+      "claim_id": "H1-DEV-SIGNED-FROZEN-REGISTRY-CROSS",
+      "statement": "In the fixed synthetic workload, candidate charges are 18 in all three correctly labeled registry profiles. Frozen schedule charges 26 and frozen selective charges 16, 23 and 30. The relabeled profile withholds all H1 comparisons without losing charges or H2 outcomes.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Signed disclosed synthetic direct registry availability",
+      "status": "verified",
+      "run_id": "signed-registry-cross-fixed-20261208",
+      "exact_head": "80b2139053ea605a5235c47cb32bec1d4dc12bd0",
+      "source_refs": [
+        "summary",
+        "first",
+        "plan",
+        "oracle"
+      ],
+      "manifest_refs": [
+        "checksums"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "data_selector": "Summary profiles complete, intermittent and unavailable. The relabeled profile is retained in source evidence.",
+      "limits": "Fourth arm modeled. Direct registry unavailability retains relay proof. Zero empirical primary credit.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T02:03:50Z",
+        "sanitization": "Only public development fixture aggregates."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree that ran the fixture",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T02:05:13Z",
+        "outcome": "passed",
+        "checks": "Opened the figure, reconciled all bar labels with the exact summary, replayed the 1162-source archive and compared two renders byte for byte.",
+        "attestation_refs": [
+          "log",
+          "report"
+        ]
+      }
+    }
+  ]
+}
