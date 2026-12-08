@@ -1,0 +1,24 @@
+$ timeout 10 python3 -B -m unittest -v test_timing
+test_exact_and_uncertain_arrivals_keep_the_charge (test_timing.RegistryTiming.test_exact_and_uncertain_arrivals_keep_the_charge) ... 
+  test_exact_and_uncertain_arrivals_keep_the_charge (test_timing.RegistryTiming.test_exact_and_uncertain_arrivals_keep_the_charge) (case='overlapping_boundary') ... FAIL
+
+======================================================================
+FAIL: test_exact_and_uncertain_arrivals_keep_the_charge (test_timing.RegistryTiming.test_exact_and_uncertain_arrivals_keep_the_charge) (case='overlapping_boundary')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-registry-timing-evidence/test_timing.py", line 29, in test_exact_and_uncertain_arrivals_keep_the_charge
+    self.assertEqual(assess(*fixture_inputs(case)), tuple(case["expected"]))
+AssertionError: Tuples differ: ('timeout', None, 1) != ('unresolved', None, 1)
+
+First differing element 0:
+'timeout'
+'unresolved'
+
+- ('timeout', None, 1)
++ ('unresolved', None, 1)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+exit=1
