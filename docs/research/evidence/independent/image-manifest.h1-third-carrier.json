@@ -1,0 +1,183 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "summary",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-relay-condition-qualification/evidence/summary.json",
+      "sha256": "321bf43ff2906adfa03353fcd6ea3f30c877918639dd7ab3746e2a692d049420",
+      "head": "1de56d3e17d5e42ebf270b1b825e8afe8ffc87ca",
+      "provenance": "Exact replay scores from two standalone modes and three composed invocations."
+    },
+    {
+      "id": "qualification",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-relay-condition-qualification/evidence/qualified-summary.json",
+      "sha256": "26c6fc92533447604ea78fb4922194d2cbd4af18ee08b47e411f498898ceced2",
+      "head": "1de56d3e17d5e42ebf270b1b825e8afe8ffc87ca",
+      "provenance": "Local dispositions after reconciling the carrier audit and composed capture."
+    },
+    {
+      "id": "traces",
+      "kind": "first_traces",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-relay-condition-qualification/evidence/first.tar.gz",
+      "sha256": "39255798ddb9698e5f3930810003c2764c4e6a8128c9e1593df3bcd9cc0afa41",
+      "head": "1de56d3e17d5e42ebf270b1b825e8afe8ffc87ca",
+      "provenance": "First completed inputs, subprocess receipts, and scorer invocations."
+    },
+    {
+      "id": "failures",
+      "kind": "first_traces",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-relay-condition-qualification/evidence/failed-origin.tar.gz",
+      "sha256": "ef8d816eef36270142d70100ca0cffd873d0fd7b1c733f2109e7fc32242c64de",
+      "head": "1de56d3e17d5e42ebf270b1b825e8afe8ffc87ca",
+      "provenance": "Retained initial normalization refusal and unscored report."
+    },
+    {
+      "id": "manifest",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-relay-condition-qualification/SHA256SUMS",
+      "sha256": "6172aea29b88d48c5544a07e1219ab7d4c4c76379f1c678bf40193c0ae1fbe9a",
+      "head": "1de56d3e17d5e42ebf270b1b825e8afe8ffc87ca",
+      "provenance": "Source, renderer and artifact digest set."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-relay-condition-qualification/oracle.json",
+      "sha256": "78b87ef83926dab7d40dc51b473eaad2058735036bde58bf414f0f38f3bf7426",
+      "head": "1de56d3e17d5e42ebf270b1b825e8afe8ffc87ca",
+      "provenance": "Prospectively committed condition and contact expectations."
+    },
+    {
+      "id": "image",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-relay-condition-qualification/condition.png",
+      "sha256": "699287223ad1dffba07a2d0cd45eefec7bd4a13c13253709cf523762cf2a4951",
+      "head": "1de56d3e17d5e42ebf270b1b825e8afe8ffc87ca",
+      "provenance": "Byte-reproduced chart of scoped development outcomes."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-relay-condition-qualification/render.py",
+      "sha256": "b7d59444ed58c0ec4cb0d7d64722386bd27b96219eb3832314f62bfa22338a3a",
+      "head": "1de56d3e17d5e42ebf270b1b825e8afe8ffc87ca",
+      "provenance": "Matplotlib figure implementation reading the summary."
+    },
+    {
+      "id": "log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-relay-condition-qualification/evidence/verification.log",
+      "sha256": "628dcf2bf889e92aab2140df207363ed7c1dd39a2435d33611088a51c6a1f246",
+      "head": "1de56d3e17d5e42ebf270b1b825e8afe8ffc87ca",
+      "provenance": "Exact build, test, replay, comparison and render commands."
+    },
+    {
+      "id": "review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-relay-condition-qualification/README.md",
+      "sha256": "f9155a0bbd36763e6c224802a12a10a0ea2f5fe52ae023516fcb9b88951cd2e2",
+      "head": "1de56d3e17d5e42ebf270b1b825e8afe8ffc87ca",
+      "provenance": "Scope, original refusal and local verification."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 55 python -B \"$stage/replay.py\" \"$binary\" \"$scratch/replay\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Runs the pinned disclosed synthetic inputs."
+    },
+    {
+      "id": "render",
+      "status": "executed",
+      "purpose": "render",
+      "argv": [
+        "env",
+        "MPLCONFIGDIR=/private/tmp/agentcottage-relay-condition.G9bAlc1Y/mpl",
+        "timeout",
+        "30",
+        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python",
+        "-B",
+        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/render.py",
+        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/evidence/summary.json",
+        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/condition.png"
+      ],
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "environment_refs": [
+        "log"
+      ],
+      "started_utc": "2026-12-08T01:10:08Z",
+      "finished_utc": "2026-12-08T01:10:09Z",
+      "exit_code": 0,
+      "output_refs": [
+        "image"
+      ],
+      "record_refs": [
+        "log"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h1-third-reply-qualification",
+      "claim_id": "H1-DEV-CARRIER-QUALIFICATION",
+      "statement": "With unchanged ordinary receipts and valid witness signatures, the sensitivity auditor withholds a third-reply proof. With matching signed synthetic origin records, the crossed scorer accepts the partial-preload comparison. Without preload, the moved proof retains 12/12 exact sources at 19 instead of 18 charged candidate contacts.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Previously disclosed local fixture with scope fixed before replay",
+      "status": "verified",
+      "run_id": "local-h1-third-carrier-condition-20261208",
+      "exact_head": "1de56d3e17d5e42ebf270b1b825e8afe8ffc87ca",
+      "source_refs": [
+        "summary",
+        "qualification",
+        "traces",
+        "failures",
+        "oracle"
+      ],
+      "manifest_refs": [
+        "manifest"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "data_selector": "Partial-preload raw composed results and the no-preload route charges for mask 1 and omitted witness 1.",
+      "limits": "The two permitted carrier positions and cap of 18 remain fixed. Origin and meter roles use synthetic keys. Empirical primary credit is zero.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T01:10:09Z",
+        "sanitization": "Includes only disclosed fixture outcomes."
+      },
+      "verification": {
+        "reviewer_ref": "Author in the dedicated independent-validation worktree",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T01:11:13Z",
+        "outcome": "passed",
+        "checks": "Opened final PNG, matched labels, three paired comparison counts and the contact cap to the source JSON, and compared local renders byte for byte.",
+        "attestation_refs": [
+          "review",
+          "log"
+        ]
+      }
+    }
+  ]
+}
