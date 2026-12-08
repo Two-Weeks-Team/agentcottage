@@ -1,0 +1,24 @@
+{
+  "scope": "existing_consulted_project_records",
+  "independence_scope": "project_internal",
+  "checked_utc": "2026-12-08T06:55:03Z",
+  "prior_checked_utc": "2026-12-08T06:32:22Z",
+  "consulted_git_head": "5dcaef93ca0fb6939b8aacd6561568469fd6e09b",
+  "new_usable_references_verified": {
+    "stage1_four_arm_complete_freeze": 0,
+    "stage1_independent_operation": 0,
+    "stage1_untouched_custody": 0,
+    "stage1_external_review": 0,
+    "representative_h1_collection": 0,
+    "paired_m2_execution": 0,
+    "h3_real_work": 0
+  },
+  "completion": {
+    "requestId": "af7b6271-df96-431a-9e1b-2edc8273131f",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**2026-12-08T06:55:03Z 기준, 06:32:22Z 이후 새로 입증된 운영 참조는 조회 범위에서 0건입니다.** 아래 일곱 조건은 모두 열린 상태이며, 확인한 기록만으로는 실행하거나 최종 검토를 시작할 수 없습니다.\n\n| 열린 조건 | 확인되지 않은 필수 참조 |\n|---|---|\n| Stage 1 네 군 완전 동결 | 동등한 접근·권한·비용 규칙과 네 군 실행본을 함께 잠근 완전 사전등록. 기존 등록은 방법 문서 범위입니다. |\n| 독립 비교군 운용 | 독립 운영자의 유효한 배정과 실행 범위, 실제 전송·출처를 독립 관찰할 수 있는 승인 |\n| 미개봉 자료의 별도 보관 | 별도 보관 담당 배정, 역할 분리 및 미개봉 상태를 확인할 수 있는 인수 참조 |\n| 최종 외부 검토 | 프로젝트 외부 독립 검토자의 유효한 배정, 검토 범위 및 허용된 자료 접근 |\n| 대표 H1 현장 수집 | 승인된 대상·기간·표본 추출 또는 전수 설계와 실제 연락·상류 준비·갱신 비용을 독립 기록할 수 있는 범위 |\n| Paired M2 | 인증된 네 역할, 두 서명 저널과 실제 경로의 결합, 정확한 대상·epoch·유효 창 및 관측 승인 |\n| 실제 H3 여섯 매칭 삼인조 | 동의·자격이 확인된 18인의 승인된 코호트, 공통 작업·이력, 블라인드 평가, 독립 시간·비용 측정과 승인 상한 |\n\n조회 범위는 로컬 Git `5dcaef93ca0fb6939b8aacd6561568469fd6e09b`의 기존 조정·인수·준비 기록과 세 AgentCottage 작업 경로의 로컬 Orca 인덱스입니다. 인덱스에 일부 누락 가능성이 있어 미확인 판정은 이 범위에 한정합니다. [직전 확인 기록](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h1-current-history-read-review/OPERATING-REFERENCE-RECHECK.json) · [운영 조건 기록](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/operating-gate-handoff/admission.json)"
+}
