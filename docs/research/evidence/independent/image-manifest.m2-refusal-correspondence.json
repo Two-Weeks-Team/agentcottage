@@ -1,0 +1,194 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "plan",
+      "kind": "design",
+      "head": "1adc34b6944e8498a830bc3d3e533a71a687a6c9",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-refusal-order-audit/PLAN.md",
+      "sha256": "758f30a8eaa08d5fb03c516c1fe28fed655342364e62a10e7ebfab23115934e0",
+      "provenance": "Frozen two-slot compatibility task and conditional interpretation."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "head": "1adc34b6944e8498a830bc3d3e533a71a687a6c9",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-refusal-order-audit/oracle.json",
+      "sha256": "a9aa9fd1a9fbfebb0e7d354e6229afbb3fe81832c4b5c9adadfd053ecd39eed5",
+      "provenance": "Literal, pre-outcome counts and scope."
+    },
+    {
+      "id": "original",
+      "kind": "first_traces",
+      "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-refusal-exchange/evidence/first-capture.json",
+      "sha256": "751e57ef0d73e4f63debbdf618ba0834c2ca06943903162a734301aa3c4ecbda",
+      "provenance": "Original signed fixture with two distinct requests and one unique owner denial envelope."
+    },
+    {
+      "id": "gap",
+      "kind": "first_traces",
+      "head": "3d6321cbf110917e7b6ea6fccb5f7174417a42ed",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-refusal-order-audit/first-clock-gap-capture.json",
+      "sha256": "b5104e5ac2b357690b00bebf515161a584a6c4dc2fa6014db887e59ce12d562b",
+      "provenance": "First distinct-time capture from the unchanged local native source, with public signers only."
+    },
+    {
+      "id": "first",
+      "kind": "source_data",
+      "head": "3d6321cbf110917e7b6ea6fccb5f7174417a42ed",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-refusal-order-audit/first.json",
+      "sha256": "d46fc7d9b2211670a1672c4e5fa0e37cb01e3574460bca57255e880635e5db0f",
+      "provenance": "Independently signature-checked compatibility matrix and binding counts on both fixtures."
+    },
+    {
+      "id": "source_pins",
+      "kind": "build_manifest",
+      "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-refusal-exchange/pins.json",
+      "sha256": "f4b34a42b4dfc3550965c0d6a9d47688f5c4faabc4c0fd3928a00665c65bfc70",
+      "provenance": "Exact native source tree and checked files."
+    },
+    {
+      "id": "original_replay",
+      "kind": "command_log",
+      "head": "3d6321cbf110917e7b6ea6fccb5f7174417a42ed",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-refusal-order-audit/original-replay.log",
+      "sha256": "88e6f8c77bdc3af5e8ba97e52f5c9a5ccde2e37b6e57be73c3a3e8ba5bfa5b67",
+      "provenance": "Reproduction of the retained unmodified native test harness."
+    },
+    {
+      "id": "replay",
+      "kind": "command_log",
+      "head": "3d6321cbf110917e7b6ea6fccb5f7174417a42ed",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-refusal-order-audit/verification.log",
+      "sha256": "b1b7d6f949179561678e8db247d3198110792e81825125a0835064fe014e6306",
+      "provenance": "Exact archive commands, repeat and original stable hash matches."
+    },
+    {
+      "id": "red",
+      "kind": "command_log",
+      "head": "0f44c47ea11a70135add01d00af787083bd2749b",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-refusal-order-audit/red.log",
+      "sha256": "48733da573ff93669e9a56b3e116e78d5b73f6652c04df39749bf729e2aba0f6",
+      "provenance": "Red result for the distinct-bytes heuristic."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "head": "3d6321cbf110917e7b6ea6fccb5f7174417a42ed",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-refusal-order-audit/SHA256SUMS",
+      "sha256": "1f3b509bb494a7ad16c474bd8f6c391b85e9807d73a391a13fe8682554b1a41e",
+      "provenance": "Artifact byte hashes for code, tests, signatures, claims and PNG."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "7727ee1dc6951a2413bd84ab2b8d910a36ca6c34",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-refusal-order-audit/render.py",
+      "sha256": "106664ad9e6cc82f5d7d30718787a067658b594fb8502b27f73ad2665e493b13",
+      "provenance": "Renders each correspondence matrix and labels counts."
+    },
+    {
+      "id": "png",
+      "kind": "original_image",
+      "head": "3d6321cbf110917e7b6ea6fccb5f7174417a42ed",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-refusal-order-audit/refusal-correspondence.png",
+      "sha256": "a07b229f1d2ab65231e09bf3b6d7ad5aefa4564ac95bd2a86b29638fc9f8151b",
+      "provenance": "Byte-identical clean re-render opened for visual verification."
+    },
+    {
+      "id": "report",
+      "kind": "attestation",
+      "head": "3d6321cbf110917e7b6ea6fccb5f7174417a42ed",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-refusal-order-audit/README.md",
+      "sha256": "7569c898b6195e1d3a64ef1a706ac0921d9f54659ce87c25ced29d603b74a30e",
+      "provenance": "Development scope, direct replay commands and open transport gate."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "bash -x \"$exact/replay.sh\" \"$repo\" \"$scratch/replay\"",
+      "record_refs": [
+        "replay",
+        "original_replay",
+        "red"
+      ],
+      "limits": "Disclosed fixtures and isolated local test journals. Native source is unchanged."
+    },
+    {
+      "id": "render",
+      "status": "historical_record",
+      "purpose": "render",
+      "shell": "timeout 25 \"$plot_python\" -B \"$exact/render.py\" \"$scratch/replay/first.json\" \"$scratch/replay.png\"",
+      "record_refs": [
+        "replay"
+      ],
+      "limits": "Matplotlib 3.10.8 with same-host font cache."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "m2-refusal-correspondence",
+      "claim_id": "M2-DEV-NATIVE-REFUSAL-CORRESPONDENCE",
+      "statement": "Both disclosed local fixtures have four native-compatible request/occurrence edges and two possible assignments. Unique signed refusal envelopes increase from one to two with a clock gap. Two separately signed observer bindings resolve the assigned pairing in each fixture.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Synthetic M2 local journal and authorized fixture signatures",
+      "status": "verified",
+      "run_id": "m2-refusal-correspondence-20261208",
+      "exact_head": "7727ee1dc6951a2413bd84ab2b8d910a36ca6c34",
+      "source_refs": [
+        "plan",
+        "oracle",
+        "original",
+        "gap",
+        "first"
+      ],
+      "manifest_refs": [
+        "source_pins",
+        "checksums"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "data_selector": "first.json cases.* compatibility_matrix, compatible_bijections, unique_native_refusals, verified_observer_bindings.",
+      "limits": "Conditional on independently known occurrence slots and compatible signed request windows. Disposable role identities and local calls. Zero empirical credit or actual paired-device transport capture.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "png",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T03:49:11Z",
+        "sanitization": "Source is limited to disclosed fixtures and derived compatibility and observer counts."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation implementation session",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T03:49:36Z",
+        "outcome": "passed",
+        "checks": "Opened the final figure and matched all table cells and counts to the JSON and byte-identical rerender.",
+        "attestation_refs": [
+          "replay",
+          "report"
+        ]
+      }
+    }
+  ]
+}
