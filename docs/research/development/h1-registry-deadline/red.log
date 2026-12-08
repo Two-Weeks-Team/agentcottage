@@ -1,0 +1,19 @@
+command=timeout 10 python3 -B -m unittest -v test_deadline
+exit=1
+test_exact_cutoff_is_a_paid_timeout_in_this_fixture (test_deadline.TimingBoundary.test_exact_cutoff_is_a_paid_timeout_in_this_fixture) ... FAIL
+
+======================================================================
+FAIL: test_exact_cutoff_is_a_paid_timeout_in_this_fixture (test_deadline.TimingBoundary.test_exact_cutoff_is_a_paid_timeout_in_this_fixture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-registry-deadline/test_deadline.py", line 13, in test_exact_cutoff_is_a_paid_timeout_in_this_fixture
+    self.assertEqual(arrival_disposition(100, 100), "timeout")
+AssertionError: 'delivered' != 'timeout'
+- delivered
++ timeout
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
