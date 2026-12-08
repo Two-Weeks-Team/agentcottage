@@ -1,0 +1,5 @@
+# Preserve denominators before comparing cohort linkage
+
+The first independent review found that the standalone synthetic comparison maps episode IDs before counting assignments. A deliberately repeated ID and a freshly matching receipt digest were enough to report disjointness and reduce the reported confirmation denominator from 36 to 35. The locked structural `verify-plan` command already refused the duplicate plan.
+
+Keep the exact eight original controls, figure and first result untouched. The regression derives one synthetic plan by repeating an episode ID and removing the obsolete linkage row before recomputing its digest. Require the direct comparison to preserve the declared 36 episode slots and withhold the affected linkage judgment. Require the normal replay command to run the existing locked `verify-plan` against both exact plan byte strings before fixture scoring. Refuse an invalid plan without producing a replay result. This is defense in depth for the disclosed development tools. The still-open real steward and confirmation gates retain their prior requirements.

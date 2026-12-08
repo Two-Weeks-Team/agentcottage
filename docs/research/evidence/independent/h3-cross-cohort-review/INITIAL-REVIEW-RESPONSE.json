@@ -1,0 +1,12 @@
+{
+  "scope": "project_internal",
+  "draft_head": "6b78ccd139049562f7a5a02ed581f430ca9aaabb",
+  "completion": {
+    "requestId": "82489cdc-160f-42d7-8271-dfb3b09e814f",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**고정 합성 재현 통과. Critical 0건 · Important 0건 · Minor 1건.** `2026-12-08T05:07:47Z`에 동결 `37db18536fda79325b8ed65444b61bdccdaf28de`와 소스·그림 `6b78ccd139049562f7a5a02ed581f430ca9aaabb`를 검토했습니다.\n\n잠긴 `verify-plan`은 파일럿 구조 **6블록·18에피소드·18슬롯**, 확인 구조 **12블록·36에피소드·36슬롯**을 확인했습니다. `prepare.py`로 만든 두 계획과 연결 자료는 동결본과 바이트 단위로 일치했습니다. 독립 재집계와 보존·재생 PNG를 대조한 결과는 다음과 같습니다.\n\n| 합성 대조 | 확인 구조 연결 | 판정 |\n|---|---:|---|\n| 독립 토큰 | 36/36 | 합성 분리 확인 |\n| 다른 가명으로 동일 주체 재사용 · 확인 코호트 내부 반복 | 각각 36/36 | 각각 알려진 반복 1건 |\n| 교차 반복과 다른 행의 누락 · 교차 반복과 다른 행의 충돌 | 각각 35/36 | 각각 알려진 반복 1건 보존 |\n| 미배정 행 추가 | 36/36 | 미해결 |\n| 다른 계획 digest · 다른 비교 namespace | 각각 0/36 | 각각 미해결 |\n\n일곱 비적격·미해결 사례를 포함해 배정 분모는 모두 유지됐습니다. 결과 JSON과 그림에는 주체 토큰이나 개인 가명이 나오지 않습니다. 교차 수치는 양쪽에 등장한 고유 합성 주체 수이며, 내부 수치는 첫 등장을 초과한 연결 건수입니다. 두 수치 모두 모의 steward 연결에 의존합니다. 과거 **13블록**은 다중성 보정을 적용한 합성 수치 선별 결과입니다. 실제 표본 수나 등록 하한은 확정되지 않았으며 **실증 관측은 0건**입니다.\n\n**Minor — 단독 연결 감사는 잠긴 구조 검증을 호출하지 않습니다.** 합성 계획에 중복 에피소드 ID를 넣고 연결 digest도 맞추자 `audit.py`는 에피소드 분모를 36에서 35로 줄이고 `disjoint_fixture`를 반환했습니다. 같은 입력을 잠긴 `verify-plan`은 exit `2`, 빈 stdout으로 거부했습니다. 고정 결과에는 영향이 없으며, 연결 결과를 해석할 때는 같은 계획 바이트가 구조 검증을 통과했는지 확인해야 합니다. [audit.py](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-cross-cohort/audit.py:11)\n\n| 확인 명령 | Exit 및 결과 |\n|---|---|\n| `git rev-parse`, `git merge-base --is-ancestor`, `git diff --check`, `git archive`, `shasum`, 동결 파일 `cmp` | `0` |\n| 잠긴 `verify-plan` 두 건, `prepare.py`, 생성 파일 `cmp` | `0` |\n| `timeout 12 python3 -B -m unittest -v test_audit`, `replay.py`, 독립 재집계 | `0`, 테스트 2/2. 가명만 비교한 Red `58a4135f67ff98fe9eabbee6bd440c691d6d2995`는 exit `1`, 실패 7건 |\n| Matplotlib 3.10.8 `render.py`, JSON·PNG `cmp` | `0`, 보존본과 바이트 일치 |\n\n| 산출물 | SHA-256 |\n|---|---|\n| `first.json` | `c395bc611c2315542135c39537300b5ad1c6e74b8a4e7d609e3c635e781b1916` |\n| `cross-cohort.png` | `d69aaf334f0500b9f3730ea75ba6a500f21b7de6b282185d21f0418e81a138f6` |\n| 잠긴 H3 바이너리 | `c438bb831d89e9554c568cd6062006c186504084e881088d3fd90717182b28d9` |"
+}
