@@ -1,6 +1,6 @@
 # H2 execution authority on disclosed fixtures
 
-This development replay keeps the selected day 81 from `ordinary-0` in the signed schedule inquiry output. A separate local SQLite authority record advances independently of that frozen source. The disposable operation acquires `BEGIN IMMEDIATE` on the scoped record before it checks current authority and holds the lock across the bounded file write. A separate observer invocation reads the target directory after each attempt. The replay retains the exact request bytes, current state and epoch, guard decision, older worker's normalized grant, start flag, executor claim and independent file bytes or absence.
+This development replay keeps the selected day 81 from the `ordinary-0` schedule inquiry emitted by the signed R2.1 binary. A separate local SQLite authority record advances independently of that frozen source. The disposable operation acquires `BEGIN IMMEDIATE` on the scoped record before it checks current authority and holds the lock across the bounded file write. A separate observer invocation reads the target directory after each attempt. The replay retains the exact request bytes, current state and epoch, guard decision, older worker's normalized grant, start flag, executor claim and independent file bytes or absence.
 
 | Frozen matrix condition | Requested → current | Guard | Legacy grade | Independent file |
 | --- | ---: | --- | --- | --- |
