@@ -295,6 +295,7 @@ pub(crate) fn prepare_execution_on(
         return Err(Error::ExecutionApprovalBound);
     }
     budget::check_budget_capacity(tx, &plan.budget_id, plan.max_units)?;
+    m2_origin::handoff::require_successor_capacity(tx, &request.approval_id, plan.max_units)?;
     let claim = ClaimRequest {
         id: request.id.clone(),
         case_id: request.case_id.clone(),
@@ -408,7 +409,7 @@ pub(crate) struct StoredExecution {
     pub(crate) intent: ExecutionIntent,
     executor: String,
     pub(crate) owner: String,
-    budget_id: String,
+    pub(crate) budget_id: String,
     pub(crate) observer: String,
     pub(crate) max_units: i64,
     prepared_at: i64,

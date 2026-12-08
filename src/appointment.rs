@@ -185,11 +185,8 @@ impl Ledger {
         {
             return Err(Error::AppointmentScopeMismatch);
         }
-        decision::record_start_grant(&tx, owner, grant)?;
-        tx.execute(
-            "INSERT INTO appointment_grants (grant_id, appointment_id, epoch) VALUES (?1, ?2, ?3)",
-            params![grant.id, appointment_id, appointment.authority.epoch],
-        )?;
+        crate::m2_origin::handoff::require_successor_case(&tx, appointment_id, &grant.case_id)?;
+        insert_appointment_grant(&tx, owner, &appointment.authority, grant)?;
         tx.commit()?;
         Ok(())
     }
@@ -204,46 +201,9 @@ impl Ledger {
     ) -> Result<CutoffReceipt, Error> {
         let tx = self.write_transaction()?;
         let appointment = owned_appointment(&tx, owner, appointment_id)?;
-        let state = match fence {
-            AppointmentFence::Suspend => AppointmentState::Suspended,
-            AppointmentFence::Offboard => AppointmentState::Offboarded,
-        };
-        if let Some((receipt, _)) = load_cutoff(&tx, appointment_id, state)? {
-            return Ok(receipt);
-        }
-        if appointment.state == AppointmentState::Offboarded || now < appointment.issued_at {
-            return Err(Error::InvalidTransition);
-        }
-        if let Some((cutoff, _)) = load_cutoff(&tx, appointment_id, appointment.state)?
-            && now < cutoff.recorded_at
-        {
-            return Err(Error::InvalidTransition);
-        }
-        let epoch = appointment
-            .role_epoch
-            .checked_add(1)
-            .ok_or(Error::AuthorityEpochExhausted)?;
-        tx.execute(
-            "UPDATE roles SET epoch = ?2 WHERE id = ?1",
-            params![appointment.role_id, epoch],
-        )?;
-        tx.execute(
-            "UPDATE appointments SET state = ?2 WHERE id = ?1",
-            params![appointment_id, state.label()],
-        )?;
-        tx.execute(
-            "INSERT INTO appointment_cutoffs (appointment_id, state, epoch, recorded_at)
-             VALUES (?1, ?2, ?3, ?4)",
-            params![appointment_id, state.label(), epoch, now],
-        )?;
-        cancel_unstarted(&tx, &appointment, now)?;
+        let receipt = fence_on(&tx, &appointment, fence, now, None)?;
         tx.commit()?;
-        Ok(CutoffReceipt {
-            appointment_id: appointment_id.into(),
-            state,
-            epoch,
-            recorded_at: now,
-        })
+        Ok(receipt)
     }
 
     /// Records revocation of the connector against the current cutoff.
@@ -336,6 +296,105 @@ impl Ledger {
         }
         Ok(requests)
     }
+}
+
+fn fence_on(
+    tx: &Transaction<'_>,
+    appointment: &StoredAppointment,
+    fence: AppointmentFence,
+    now: i64,
+    one_off_case: Option<&str>,
+) -> Result<CutoffReceipt, Error> {
+    let appointment_id = appointment.authority.appointment_id.as_str();
+    let state = match fence {
+        AppointmentFence::Suspend => AppointmentState::Suspended,
+        AppointmentFence::Offboard => AppointmentState::Offboarded,
+    };
+    if let Some((receipt, _)) = load_cutoff(tx, appointment_id, state)? {
+        return Ok(receipt);
+    }
+    if appointment.state == AppointmentState::Offboarded || now < appointment.issued_at {
+        return Err(Error::InvalidTransition);
+    }
+    if let Some((cutoff, _)) = load_cutoff(tx, appointment_id, appointment.state)?
+        && now < cutoff.recorded_at
+    {
+        return Err(Error::InvalidTransition);
+    }
+    let epoch = appointment
+        .role_epoch
+        .checked_add(1)
+        .ok_or(Error::AuthorityEpochExhausted)?;
+    tx.execute(
+        "UPDATE roles SET epoch = ?2 WHERE id = ?1",
+        params![appointment.role_id, epoch],
+    )?;
+    tx.execute(
+        "UPDATE appointments SET state = ?2 WHERE id = ?1",
+        params![appointment_id, state.label()],
+    )?;
+    tx.execute(
+        "INSERT INTO appointment_cutoffs (appointment_id, state, epoch, recorded_at)
+             VALUES (?1, ?2, ?3, ?4)",
+        params![appointment_id, state.label(), epoch, now],
+    )?;
+    cancel_unstarted(tx, appointment, now, one_off_case)?;
+    Ok(CutoffReceipt {
+        appointment_id: appointment_id.into(),
+        state,
+        epoch,
+        recorded_at: now,
+    })
+}
+
+fn insert_appointment_grant(
+    tx: &Transaction<'_>,
+    owner: &FixtureCaller,
+    authority: &AppointmentAuthority,
+    grant: &CaseStartGrant,
+) -> Result<(), Error> {
+    decision::record_start_grant(tx, owner, grant)?;
+    tx.execute(
+        "INSERT INTO appointment_grants (grant_id, appointment_id, epoch) VALUES (?1, ?2, ?3)",
+        params![grant.id, authority.appointment_id, authority.epoch],
+    )?;
+    Ok(())
+}
+
+pub(crate) fn transfer_handoff_on(
+    tx: &Transaction<'_>,
+    owner: &FixtureCaller,
+    predecessor: &AppointmentAuthority,
+    successor: &AppointmentAuthority,
+    grant: &CaseStartGrant,
+    now: i64,
+) -> Result<(), Error> {
+    let prior = owned_appointment(tx, owner, &predecessor.appointment_id)?;
+    require_current(&prior, predecessor.epoch, now)?;
+    let cutoff = fence_on(
+        tx,
+        &prior,
+        AppointmentFence::Offboard,
+        now,
+        Some(&grant.case_id),
+    )?;
+    if cutoff.epoch != successor.epoch || now >= grant.window.until {
+        return Err(Error::M2HandoffConflict);
+    }
+    tx.execute(
+        "INSERT INTO appointments
+            (id, role_id, principal, connector, issued_epoch, issued_at, valid_from, valid_until)
+         VALUES (?1, ?2, ?3, ?3, ?4, ?5, ?5, ?6)",
+        params![
+            successor.appointment_id,
+            prior.role_id,
+            grant.principal,
+            successor.epoch,
+            now,
+            grant.window.until
+        ],
+    )?;
+    insert_appointment_grant(tx, owner, successor, grant)
 }
 
 struct StoredAppointment {
@@ -517,10 +576,11 @@ fn cancel_unstarted(
     tx: &Transaction<'_>,
     appointment: &StoredAppointment,
     now: i64,
+    one_off_case: Option<&str>,
 ) -> Result<(), Error> {
     let mut one_off = tx.prepare(
         "UPDATE case_start_grants SET revoked = 1
-         WHERE principal = ?1
+         WHERE principal = ?1 AND (?5 IS NULL OR case_id = ?5)
            AND case_id IN (SELECT id FROM decision_cases
                            WHERE owner = ?2 AND purpose = ?3 AND target = ?4)
            AND NOT EXISTS (SELECT 1 FROM appointment_grants
@@ -533,7 +593,8 @@ fn cancel_unstarted(
                 appointment.principal,
                 appointment.owner,
                 appointment.purpose,
-                appointment.target_id
+                appointment.target_id,
+                one_off_case,
             ],
             |row| row.get::<_, String>(0),
         )?

@@ -102,17 +102,7 @@ impl Ledger {
         }
         let tx = self.write_transaction()?;
         super::require_origin(&tx, anchor, connection)?;
-        let prepared = super::require_preparation(&tx, anchor)?;
-        let request = anchor::open(
-            super::M2_REQUEST_DOMAIN,
-            delivery.request,
-            &anchor.keys.executor,
-        )?;
-        super::validate_request(anchor, &prepared, &request)?;
-        let archived = super::recover_on(&tx, anchor, &prepared, &request, delivery.request)?;
-        if archived.as_deref() != Some(delivery.start) {
-            return Err(Error::M2ReceiptUnavailable);
-        }
+        super::require_archived_delivery(&tx, anchor, delivery)?;
         if readback.observed_at > clock()? {
             return Err(Error::M2RouteEvidenceMismatch);
         }

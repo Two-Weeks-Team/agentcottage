@@ -129,6 +129,14 @@ pub(crate) fn check_budget_capacity(
     budget_id: &str,
     requested: i64,
 ) -> Result<(), Error> {
+    let available = remaining_units(connection, budget_id)?;
+    if requested > available {
+        return Err(Error::BudgetExceeded);
+    }
+    Ok(())
+}
+
+pub(crate) fn remaining_units(connection: &Connection, budget_id: &str) -> Result<i64, Error> {
     check_budget_disputes(connection, budget_id)?;
     let (limit, committed): (i64, i64) = connection.query_row(
         "SELECT b.unit_limit, COALESCE((
@@ -141,10 +149,7 @@ pub(crate) fn check_budget_capacity(
         [budget_id],
         |row| Ok((row.get(0)?, row.get(1)?)),
     )?;
-    if requested > limit - committed {
-        return Err(Error::BudgetExceeded);
-    }
-    Ok(())
+    Ok(limit - committed)
 }
 
 pub(crate) fn cost_receipt(

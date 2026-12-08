@@ -292,7 +292,7 @@ pub(crate) fn record_start_grant(
     Ok(())
 }
 
-fn require_start_grant(
+pub(crate) fn require_start_grant(
     connection: &Connection,
     case_id: &str,
     grant_id: &str,
@@ -304,6 +304,11 @@ fn require_start_grant(
             SELECT 1 FROM case_start_grants
             WHERE id = ?1 AND case_id = ?2 AND valid_from <= ?3 AND ?3 < valid_until
               AND revoked = 0 AND (?4 IS NULL OR principal = ?4)
+              AND NOT EXISTS (
+                  SELECT 1 FROM m2_handoffs h
+                  WHERE h.case_id = case_start_grants.case_id
+                    AND h.predecessor = case_start_grants.principal AND h.acceptance IS NOT NULL
+              )
          )",
         params![
             grant_id,
