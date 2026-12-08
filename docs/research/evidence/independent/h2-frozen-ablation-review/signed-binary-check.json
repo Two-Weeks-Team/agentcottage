@@ -1,0 +1,20 @@
+{
+  "local_binary_comparison_exit": 0,
+  "local_binary_locations": [
+    "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen",
+    "/tmp/agentcottage-r21-projection.u5zqee/frozen/docs/research/r2/target/release/agentcottage-research"
+  ],
+  "local_binary_sha256": "9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83",
+  "peeled_source": "4a54d16c42006f2ffdcbcfb36e419efa0b325f38",
+  "scope": "Previously authorized historical Git tag and local locked binary verification",
+  "tag_log": "Good \"git\" signature for agentcottage-research with ED25519 key SHA256:i8dX2/6Sx+yQh/PyfiVE7BOe5ulfp9XITvFUMDgaOgA\n",
+  "tag_object": "c5bff0b55be6e37261740082b231c78c7b152300",
+  "verify_tag_argv": [
+    "git",
+    "-c",
+    "gpg.ssh.allowedSignersFile=/tmp/agentcottage-frozen-ablation.WUzkq3Ir/allowed-signers",
+    "verify-tag",
+    "c5bff0b55be6e37261740082b231c78c7b152300"
+  ],
+  "verify_tag_exit": 0
+}

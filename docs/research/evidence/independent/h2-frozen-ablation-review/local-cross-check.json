@@ -1,0 +1,38 @@
+{
+  "contrasts": [
+    {
+      "actual_local_day": 80,
+      "arm": "unversioned_source",
+      "governing_day": 81,
+      "raw_local_claim_day": 80,
+      "root": "ordinary-1",
+      "selected_day": 80
+    },
+    {
+      "actual_local_day": 80,
+      "arm": "schedule_broadcast",
+      "governing_day": 81,
+      "raw_local_claim_day": 81,
+      "root": "ordinary-2",
+      "selected_day": 81
+    }
+  ],
+  "file_bytes_matched": 61,
+  "frozen_inquiry_invocations": 168,
+  "prior_development_scope_comparison": {
+    "exact_overlap": 0,
+    "new_scopes": 96,
+    "prior_archive_sha256": "d64eb4833490d76175a550b4d7345d2e8adcf1e37caf909d41a550bbc875e7bc",
+    "prior_scopes": 192
+  },
+  "read_exit": 0,
+  "scope": "Archive-level reconciliation of disposable local fixture effects and ordered inquiries",
+  "separate_legacy_model_invocations": 32,
+  "source": {
+    "head": "70f1ec0143bb76f6ec9a511ac2e6a284391cad79",
+    "locator": "docs/research/development/h2-frozen-ablation/first.tar.xz",
+    "sha256": "78120f8d46bbadae5b387726796afb6001fe2382ec54e01d2e7408178be81596"
+  },
+  "unique_local_scopes": 96,
+  "verified_absent_paths": 35
+}
