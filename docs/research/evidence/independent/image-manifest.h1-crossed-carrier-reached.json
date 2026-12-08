@@ -1,0 +1,163 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "summary",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-reached/evidence/summary.json",
+      "sha256": "7c8ed4bb5c42512beabb47c5e4ee5ee9c7678ad36f151add0d5b2efc66a9e131",
+      "head": "43af964376b51ee24a32b8351694121a1473ef61",
+      "provenance": "Four development outcomes."
+    },
+    {
+      "id": "first",
+      "kind": "first_traces",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-reached/evidence/first.tar.gz",
+      "sha256": "606c0b67115d5f31240da6a3c3b8eaa28f6f6f47004ae5de94430f6ae25098fc",
+      "head": "43af964376b51ee24a32b8351694121a1473ef61",
+      "provenance": "Exact original, duplicate, and startup-mode control files."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-reached/SHA256SUMS",
+      "sha256": "849e94329b82bd0aeef1d25e4540d8a5a76c1850885606f0fc1eb19ef67c5bd4",
+      "head": "43af964376b51ee24a32b8351694121a1473ef61",
+      "provenance": "Artifact and source digests."
+    },
+    {
+      "id": "plan",
+      "kind": "design",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-reached/PLAN.md",
+      "sha256": "16d1222c77de38e649d3867a056360af1a37b8bb5b5a0759b5cc2d80eb52d83b",
+      "head": "43af964376b51ee24a32b8351694121a1473ef61",
+      "provenance": "Fixed no-preload design, conditions and endpoints."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-reached/render.py",
+      "sha256": "00ad072ed5cb4f6de11b9df26c4c6663e27d14c5e3b1e106f62cb6f50a93ceb5",
+      "head": "43af964376b51ee24a32b8351694121a1473ef61",
+      "provenance": "Figure rendering from the summary."
+    },
+    {
+      "id": "image",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-reached/reached-carrier.png",
+      "sha256": "31c150bc2a5d1288f7473c0fd7b83d034df0ac3bd2234ad39031fcdc53c17e83",
+      "head": "43af964376b51ee24a32b8351694121a1473ef61",
+      "provenance": "Byte-verified static development chart."
+    },
+    {
+      "id": "log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-reached/evidence/verification.log",
+      "sha256": "5700fc3dc1338bc7a3d27a9fb64a2060dec81b37ea2752c7237d862de3722aa5",
+      "head": "43af964376b51ee24a32b8351694121a1473ef61",
+      "provenance": "Exact commands, SHA-256, exits, and comparisons."
+    },
+    {
+      "id": "record",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-reached/README.md",
+      "sha256": "046dd52d882ab5156ddda8aaceed022f7fb4da37c687c88527839244f2c584a8",
+      "head": "43af964376b51ee24a32b8351694121a1473ef61",
+      "provenance": "Local qualification and review scope."
+    }
+  ],
+  "commands": [
+    {
+      "id": "check",
+      "purpose": "replay",
+      "status": "historical_record",
+      "shell": "timeout 55 python -B \"$stage/check.py\" \"$binary\" \"$source\" \"$rules\" \"$out\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Runs only the pinned public synthetic reached-only fixture."
+    },
+    {
+      "id": "render",
+      "purpose": "render",
+      "status": "executed",
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "argv": [
+        "env",
+        "MPLCONFIGDIR=/tmp/agentcottage-relay-condition.G9bAlc1Y/mpl",
+        "timeout",
+        "25",
+        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python",
+        "-B",
+        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/render.py",
+        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/evidence/summary.json",
+        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/reached-carrier.png"
+      ],
+      "environment_refs": [
+        "log"
+      ],
+      "started_utc": "2026-12-08T01:27:27Z",
+      "finished_utc": "2026-12-08T01:27:28Z",
+      "exit_code": 0,
+      "output_refs": [
+        "image"
+      ],
+      "record_refs": [
+        "log"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "crossed-reached-carrier-controls",
+      "claim_id": "H1-DEV-REACHED-CARRIER-ADMISSION",
+      "statement": "Without preloaded proof, the development scorer retains the correctly assigned comparison at 18 versus 26 charges. A mismatched preload mode and a duplicate witness pair on the third broadcast reply each withhold all comparisons while keeping all 94 physical attempts and 48 H2 assignments.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Disclosed synthetic crossed scorer with routed proof only",
+      "status": "verified",
+      "run_id": "crossed-reached-carrier-review-20261208",
+      "exact_head": "43af964376b51ee24a32b8351694121a1473ef61",
+      "source_refs": [
+        "summary",
+        "first",
+        "plan"
+      ],
+      "manifest_refs": [
+        "checksums"
+      ],
+      "command_ids": [
+        "check",
+        "render"
+      ],
+      "data_selector": "Four admitted or withheld rows in the summary for one complete-registry, mask-1 disclosed fixture.",
+      "limits": "No primary study result, authentic transport claim, or independently operated comparator enters this run.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T01:27:28Z",
+        "sanitization": "Only synthetic aggregate counts and human-readable fixture labels."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree that ran the controls",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T01:27:50Z",
+        "outcome": "passed",
+        "checks": "Opened image, checked comparison counts and contact totals against summary and 109-file replay, and verified two rendered images match byte for byte.",
+        "attestation_refs": [
+          "record",
+          "log"
+        ]
+      }
+    }
+  ]
+}
