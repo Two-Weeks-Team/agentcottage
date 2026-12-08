@@ -1,0 +1,12 @@
+# H3 feasibility scope transfer
+
+Use the registered H3 protocol and existing private custody. The local synthetic signer and receipt format are one development check of exact reference binding. A duly authorized steward can supply equivalent independently verified evidence. The latest project-internal operating check found zero new usable H3 references among the records checked. See the exact consulted scope and its limitations. [Operating reference recheck](../../evidence/independent/h3-pilot-admission-review/OPERATING-RECHECK-RESPONSE.json) · [Registered H3](../../PREREGISTRATION-V2.md#h3--appointments-with-measured-real-work)
+
+| Existing gate | Evidence to hold with the authorized steward |
+| --- | --- |
+| Before the allocation draw | Consent and required qualification for eligible operators, distinct persons in six matched triples, matching evidence, workload and rubric, role separation, history and read access, and approved finite time and cost scope. Independently record the roster and rules before the seed is drawn. Keep person-level records with the steward. |
+| Before episodes open | The independently recorded seed and exact assignment, the plan's complete episode and slot denominators, actual operator and evaluator appointments, the approved history snapshot and delivery boundary, the authenticated measurement and ledger sources and authorized work windows. Verify consent and authority remain effective before an assigned person begins. |
+| Work and blinded assessment | Keep authorization checks, stops and attributed recovery with the original planned cases. An independently qualified evaluator receives blinded artifacts and the frozen rubric. Keep actual time, cost, evaluation and isolation evidence with the approved source holders. |
+| After feasibility closes | Verify the blinded assessment and permitted unblinding order and exact source/measurement bindings before descriptive intake. Retain every assigned case. Pilot-calibrated coverage, joint power and a prospectively frozen confirmatory study remain separate. |
+
+The present rehearsal represents consent periods and role links with disclosed fixture values. It checks that supplied signed synthetic statements match the plan and precede scheduled work. The actual order and provenance of the earlier roster freeze and seed draw require their own independent records. The initial operator phase remains unrun. [Private input and custody rules](../../H3-FEASIBILITY-INPUT.md) · [Blind and closure chronology rehearsal](../h3-blind-chronology/README.md)
