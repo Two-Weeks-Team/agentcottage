@@ -266,14 +266,14 @@ index bdd4aba..37249ee 100644
      signed: &SignedInventory,
      scope: CaptureScope<'_>,
 diff --git a/docs/research/r2/src/h1_cost_capture/joint.rs b/docs/research/r2/src/h1_cost_capture/joint.rs
-index 237305b..b0afc7c 100644
+index 237305b..dcf4c67 100644
 --- a/docs/research/r2/src/h1_cost_capture/joint.rs
 +++ b/docs/research/r2/src/h1_cost_capture/joint.rs
 @@ -84,6 +84,7 @@ pub(crate) struct DeliveryBoundPlan {
      delivery_plan_sha256: String,
      delivery_capture_sha256: String,
      delivery_transport_sha256: String,
-+    pub(crate) carrier: Option<super::condition::SignedCarrier>,
++    pub(crate) carrier: Option<Box<super::condition::SignedCarrier>>,
      conditioned: ConditionBoundPlan,
  }
 
