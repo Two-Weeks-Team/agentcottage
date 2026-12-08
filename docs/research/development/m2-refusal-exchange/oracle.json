@@ -1,0 +1,20 @@
+{
+  "scope": "local_m2_refusal_exchange_fixture",
+  "authorized_effects": 1,
+  "observed_stale_requests": 2,
+  "valid_epoch_denials": 2,
+  "exact_exchange_bindings": 2,
+  "exchange_attribution_refusals": [
+    "missing_observer",
+    "swapped_request",
+    "swapped_attempt",
+    "rewritten_denial",
+    "wrong_signer",
+    "wrong_domain",
+    "wrong_executor"
+  ],
+  "new_effects_after_revocation": 0,
+  "same_start_recovered": true,
+  "same_successor_pair_recovered": true,
+  "live_device_evidence": false
+}

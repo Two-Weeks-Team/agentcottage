@@ -1,0 +1,11 @@
+{
+  "source_head": "5a2a4e7c2dd55adeadb7509e448021c6923f308b",
+  "crate_tree": "975d9ef55dc647cd0c7bf64f50822042c748c1c5",
+  "source_files": {
+    "Cargo.toml": "b650338cb6fa039b9ca86098755e0f84739b756138ef3b95bd8dc161291d8ebb",
+    "Cargo.lock": "5876d0cbc47469440f5934ce6ae898708f2f2680f3b824a1a3c83353e7513fd5",
+    "src/tests.rs": "19eaae23e66791c8956d0dcd58a5d562e074680c22c33fbd4a4974e6d733e451",
+    "src/wire.rs": "7fa03e568aae166944bc23e3b3d9e1454942e84749cea8af4e1108c085f0ab0b"
+  },
+  "capture_signature_namespace": "agentcottage-m2-refusal-capture-development-v1"
+}
