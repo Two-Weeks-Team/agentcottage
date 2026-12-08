@@ -1,0 +1,19 @@
+{
+  "scope": "disclosed_synthetic_h2_authority_at_execution",
+  "worker_head": "53b760f3e5d7f51d81c54115fe381cb285f4baa3",
+  "worker_sha256": "c82d01dcea086b3062092a306fd7a4f1adb44d49cd8f633cc18a4727f007b47b",
+  "inquiry_capture_head": "70f1ec0143bb76f6ec9a511ac2e6a284391cad79",
+  "inquiry_archive_sha256": "78120f8d46bbadae5b387726796afb6001fe2382ec54e01d2e7408178be81596",
+  "initial_epoch": 4,
+  "inquiry_day": 81,
+  "cases": {
+    "stable": {"grant": "granted", "started": true, "observed_day": 81},
+    "epoch_advanced": {"grant": "stale", "started": false, "observed_day": null},
+    "revoked": {"grant": "refused", "started": false, "observed_day": null},
+    "conflicting": {"grant": "conflicting", "started": false, "observed_day": null},
+    "restore_old_inquiry": {"grant": "stale", "started": false, "observed_day": null},
+    "restore_new_inquiry": {"grant": "granted", "started": true, "observed_day": 81}
+  },
+  "verified_development_effects_allowed": 2,
+  "empirical_primary_credit": 0
+}
