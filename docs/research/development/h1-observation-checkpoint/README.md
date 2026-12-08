@@ -51,3 +51,14 @@ cmp "$scratch/audit-receipts.json" audit-receipts.json
 timeout 45 python3 -B render.py "$scratch/first.json" "$scratch/audit.json" "$scratch/figure.png"
 cmp "$scratch/figure.png" checkpoint.png
 ```
+
+The quiet-history review control is separately reproducible. From the same checkout root and using the disclosed extraction above, replay it at exact supplemental head `62a7b8db3be9cfdf5b6a38471c2deda96e1f1de6`. [Supplemental commands and exit](supplemental-verification.log)
+
+```sh
+supplemental=62a7b8db3be9cfdf5b6a38471c2deda96e1f1de6
+mkdir "$scratch/supplemental"
+git archive "$supplemental" -- "$lane" "$join" "$prior" > "$scratch/supplemental.tar"
+tar -xf "$scratch/supplemental.tar" -C "$scratch/supplemental"
+timeout 12 python3 -B "$scratch/supplemental/$lane/check_quiet_history.py" "$scratch/reference" > "$scratch/quiet-history.json"
+cmp "$scratch/supplemental/$lane/quiet-history.json" "$scratch/quiet-history.json"
+```

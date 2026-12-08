@@ -1,0 +1,8 @@
++zsh:11> git archive 62a7b8db3be9cfdf5b6a38471c2deda96e1f1de6 -- docs/research/development/h1-observation-checkpoint docs/research/development/h1-observer-cost-join docs/research/evidence/independent/h1-transport-coverage
++zsh:12> tar -xf /tmp/agentcottage-observation-checkpoint.IPOLB1/supplemental.tar -C /tmp/agentcottage-observation-checkpoint.IPOLB1/supplemental
++zsh:13> timeout 12 python3 -B /tmp/agentcottage-observation-checkpoint.IPOLB1/supplemental/docs/research/development/h1-observation-checkpoint/check_quiet_history.py /tmp/agentcottage-observation-checkpoint.IPOLB1/reference
++zsh:14> cmp /tmp/agentcottage-observation-checkpoint.IPOLB1/supplemental/docs/research/development/h1-observation-checkpoint/quiet-history.json /tmp/agentcottage-observation-checkpoint.IPOLB1/supplemental-quiet.json
++zsh:15> shasum -a 256 /tmp/agentcottage-observation-checkpoint.IPOLB1/supplemental-quiet.json
+be10b1aecc92cfbcae09c735ca71dad6d0a58b1faf9fdaed62e059e469e62c12  /tmp/agentcottage-observation-checkpoint.IPOLB1/supplemental-quiet.json
++zsh:16> set +x
+exit=0
