@@ -1,0 +1,37 @@
++zsh:11> date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-08T05:10:22Z
++zsh:12> git diff --exit-code 6b78ccd139049562f7a5a02ed581f430ca9aaabb f3d4d19d10b43295cc57d0f8933b1afada5459c5 -- docs/research/development/h3-cross-cohort/PLAN.md docs/research/development/h3-cross-cohort/pilot.json docs/research/development/h3-cross-cohort/confirm.json docs/research/development/h3-cross-cohort/bindings.json docs/research/development/h3-cross-cohort/oracle.json docs/research/development/h3-cross-cohort/first.json docs/research/development/h3-cross-cohort/cross-cohort.png
++zsh:13> git diff --check dcfc7bdc4beab2e8bb0d9f0e3f5645923e48dc94 f3d4d19d10b43295cc57d0f8933b1afada5459c5
++zsh:14> git archive f3d4d19d10b43295cc57d0f8933b1afada5459c5 -- docs/research/development/h3-cross-cohort
++zsh:15> mkdir /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/followup-exact
++zsh:16> tar -xf /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/followup-exact.tar -C /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/followup-exact
++zsh:17> cd /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/followup-exact/docs/research/development/h3-cross-cohort
++zsh:18> timeout 12 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -m unittest -v test_audit
+test_duplicate_episode_disallows_linkage_and_preserves_the_full_denominator (test_audit.CohortLinkage.test_duplicate_episode_disallows_linkage_and_preserves_the_full_denominator) ... ok
+test_every_outcome_preserves_assigned_denominators_and_fixture_scope (test_audit.CohortLinkage.test_every_outcome_preserves_assigned_denominators_and_fixture_scope) ... ok
+test_exact_outcomes_use_subject_linkage_and_keep_missingness (test_audit.CohortLinkage.test_exact_outcomes_use_subject_linkage_and_keep_missingness) ... ok
+test_normal_entry_refuses_without_the_locked_structure_validator (test_audit.CohortLinkage.test_normal_entry_refuses_without_the_locked_structure_validator) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.057s
+
+OK
++zsh:19> timeout 12 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B replay.py /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility
++zsh:20> cmp /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/revised.json first.json
++zsh:21> timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B render.py /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/revised.json /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/revised.png
++zsh:22> cmp /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/revised.png cross-cohort.png
++zsh:23> cp -R . /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/invalid-cli
++zsh:24> /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B - /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/invalid-cli
+{"confirmation_assigned": {"blocks": 12, "episodes": 36, "slots": 36}, "confirmation_matched_episodes": 0, "cross_cohort_repeats": 0, "diagnostics": ["confirmation:duplicate_assigned_episode"], "disposition": "unresolved", "pilot_assigned": {"blocks": 6, "episodes": 18, "slots": 18}, "pilot_matched_episodes": 18, "within_cohort_repeats": 0}
++zsh:36> rc=0
++zsh:37> timeout 12 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/invalid-cli/replay.py /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility
++zsh:37> rc=2
++zsh:38> test 2 -eq 2
++zsh:39> test ! -s /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/invalid.stdout
++zsh:40> rg -q '^locked H3 structure verification refused confirmation$' /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/invalid.stderr
++zsh:41> printf 'rebound_duplicate_exit=%d\n' 2
+rebound_duplicate_exit=2
++zsh:42> shasum -a 256 first.json cross-cohort.png
+c395bc611c2315542135c39537300b5ad1c6e74b8a4e7d609e3c635e781b1916  first.json
+d69aaf334f0500b9f3730ea75ba6a500f21b7de6b282185d21f0418e81a138f6  cross-cohort.png
+exit=0

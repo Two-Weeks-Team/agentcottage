@@ -1,0 +1,12 @@
+{
+  "scope": "project_internal",
+  "draft_head": "f3d4d19d10b43295cc57d0f8933b1afada5459c5",
+  "completion": {
+    "requestId": "6941b5a0-a9a8-4516-aea8-968cc558e9c6",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**이전 구조 검증 지적은 해소됐습니다. 남은 Critical 0건 · Important 0건 · Minor 1건.** `2026-12-08T05:12:05Z`에 확인했습니다.\n\n이전 독립 probe의 중복 에피소드 계획을 바이트 그대로 재생했습니다. 다시 계산한 SHA-256은 `cae3209931e175d73f5cf340d37eb4dbab4820599dc185fcabe17a5671bb3db1`입니다. 단독 연결 함수는 확인 구조의 **12블록·36에피소드·36슬롯**을 유지하고, 해당 연결을 **0/36, `unresolved`**로 반환했습니다. 정상 CLI는 연결 자료를 읽기 전에 잠긴 `verify-plan`으로 같은 계획을 거부했습니다. 중복 계획과 잘못된 실행본 모두 **exit `2`, 빈 stdout**이었습니다.\n\n정상 계획은 **6블록·18에피소드**와 **12블록·36에피소드**로 각각 검증됐습니다. 기존 8개 대조, JSON, PNG는 최초 보존본과 바이트 단위로 일치했습니다. 실증 결과와 실제 표본 수 판정에는 변경이 없습니다.\n\n| 확인 명령 | Exit 및 결과 |\n|---|---|\n| `git rev-parse --verify`, `git merge-base --is-ancestor`, `git diff --check`, `git archive`, 동결 파일 `cmp` | 모두 `0` |\n| `prepare.py`, 잠긴 `verify-plan` 두 건, 구조 결과 `cmp` | 모두 `0` |\n| `timeout 12 python3 -B -m unittest -v test_audit` | 최종 `0`, **4/4**. 회귀 Red `1`, 예상된 실패 2건 |\n| `timeout 12 python3 -B replay.py <locked-binary>`, `render.py`, JSON·PNG `cmp` | 정상 입력에서 모두 `0` |\n| `shasum -a 256 -c SHA256SUMS` | 최초 매니페스트 커밋 `0`, **18/18**. 최종 아카이브 `1`, **14/18** |\n\n**남은 Minor:** `SHA256SUMS`가 `prepare.py`, `audit.py`, `test_audit.py`, `replay.py`의 최초 해시를 유지합니다. 역사 매니페스트는 검증되며, 최종 아카이브용 검증에서는 해당 네 항목이 실패합니다. [SHA256SUMS](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-cross-cohort/SHA256SUMS:9)\n\n- 최초 `6b78ccd139049562f7a5a02ed581f430ca9aaabb` · 최종 `f3d4d19d10b43295cc57d0f8933b1afada5459c5`\n- 회귀 동결 `390b8d0e066e9b1639b2fb084ae072396f04aaff` · 회귀 Red `343e326401ad52bc118e0172e5d4b18fa1bddebc`\n\n| 산출물 | SHA-256 |\n|---|---|\n| `first.json` | `c395bc611c2315542135c39537300b5ad1c6e74b8a4e7d609e3c635e781b1916` |\n| `cross-cohort.png` | `d69aaf334f0500b9f3730ea75ba6a500f21b7de6b282185d21f0418e81a138f6` |"
+}

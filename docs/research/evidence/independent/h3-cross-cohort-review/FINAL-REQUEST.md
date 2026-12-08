@@ -1,0 +1,3 @@
+# Exact H3 linkage structure follow-up
+
+`/Users/kimsejun/orca/workspaces/agentcottage/independent-validation`의 `docs/research/development/h3-cross-cohort`, 최종 수정 `f3d4d19d10b43295cc57d0f8933b1afada5459c5`, 회귀 동결 `390b8d0e066e9b1639b2fb084ae072396f04aaff`, 회귀 Red `343e326`을 exact archive로 확인하세요. 처음 지적한 duplicate episode와 새 digest를 동일하게 재생하세요. 단독 연결 함수는 36 배정을 유지한 채 unresolved, 실제 replay CLI는 같은 바이트에 잠긴 verify-plan을 먼저 실행해 exit 2와 빈 stdout이 기대됩니다. 잘못된 executable도 exit 2와 빈 stdout입니다. 먼저 검증된 두 계획의 정상 결과, 기존 8개 대조와 JSON/PNG를 보존하는지 확인하고, 정확한 명령·exit·해시·남은 findings를 회신하세요. 실제 표본 수, 봉인 자료와 운영 권한, 원격 장비와 기존 Claude 초안·PR은 그대로 두세요.
