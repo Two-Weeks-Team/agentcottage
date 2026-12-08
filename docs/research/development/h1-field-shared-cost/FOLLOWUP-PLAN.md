@@ -1,0 +1,3 @@
+# Preserve shared physical capture across equivalent beneficiary order
+
+The initial independent review found that a valid shared preparation record changes disposition when its beneficiary list reverses. The fixture design declares a set of standalone arm obligations. The order of the source list has no accounting meaning. The revised check must accept a reversed list under the same independently frozen slot and preserve one physical charge and the same per-arm obligations. It must still reject a duplicate name or changed beneficiary set. The original eleven cases, their first report and the figure retain their original bytes.
