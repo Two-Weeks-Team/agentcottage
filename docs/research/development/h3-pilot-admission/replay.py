@@ -107,7 +107,7 @@ def replay(binary, fixture):
                           corrupt=case.get("bad_signature", False))
         scope = sign("scope_approver", pins, modified_scope, first_at if case.get("late_scope") else first_at - 1,
                      phase="confirmation" if case.get("wrong_phase") else "feasibility")
-        results[name] = assess(plan, validated, pins, enrollment, scope)
+        results[name] = assess(plan_bytes, validated, pins, enrollment, scope)
         receipts[name] = {"enrollment": json.loads(enrollment), "scope": json.loads(scope)}
     return {"scope": "synthetic_h3_pilot_pre_admission", "locked_structure": validated,
             "empirical_episodes_admitted": 0, "real_starts_requested": 0, "cases": results}, receipts

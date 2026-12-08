@@ -1,0 +1,248 @@
+H3_DISCLOSED_RELEASE=/tmp/agentcottage-h3-pilot-admission.8H29MF/target/release/agentcottage-h3-feasibility H3_DISCLOSED_PLAN=/tmp/agentcottage-h3-pilot-admission.8H29MF/plan.json timeout 15 python3 -B -m unittest -v test_admit
+exit=1
+test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) ...
+  test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='missing_one_operator_consent') ... FAIL
+  test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='different_alias_same_subject') ... FAIL
+  test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='mismatched_qualification_record') ... FAIL
+  test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='consent_expires_during_work') ... FAIL
+  test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='withdrawn_before_assigned_start') ... FAIL
+  test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='evaluator_aliases_coordinator') ... FAIL
+  test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='measurement_aliases_operator') ... FAIL
+  test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='wrong_history_allowed') ... FAIL
+  test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='scope_budget_below_frozen_bounds') ... FAIL
+  test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='scope_window_closes_early') ... FAIL
+  test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='scope_approver_frozen_at_work_open') ... FAIL
+  test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='mismatched_confirmation_phase') ... FAIL
+  test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='valid_roster_shape_invalid_enrollment_signature') ... FAIL
+  test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='missing_independent_cost_reference') ... FAIL
+  test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='grants_operating_scope_withdrawn_one_operator') ... FAIL
+
+======================================================================
+FAIL: test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='missing_one_operator_consent')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/red/docs/research/development/h3-pilot-admission/test_admit.py", line 22, in test_exact_locked_structure_retains_denominators_and_checks_enrollment
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['missing_enrollment']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['missing_enrollment']]
+
+======================================================================
+FAIL: test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='different_alias_same_subject')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/red/docs/research/development/h3-pilot-admission/test_admit.py", line 22, in test_exact_locked_structure_retains_denominators_and_checks_enrollment
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['duplicate_subject']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['duplicate_subject']]
+
+======================================================================
+FAIL: test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='mismatched_qualification_record')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/red/docs/research/development/h3-pilot-admission/test_admit.py", line 22, in test_exact_locked_structure_retains_denominators_and_checks_enrollment
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['enrollment_reference_mismatch']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['enrollment_reference_mismatch']]
+
+======================================================================
+FAIL: test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='consent_expires_during_work')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/red/docs/research/development/h3-pilot-admission/test_admit.py", line 22, in test_exact_locked_structure_retains_denominators_and_checks_enrollment
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['enrollment_window_uncovered']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['enrollment_window_uncovered']]
+
+======================================================================
+FAIL: test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='withdrawn_before_assigned_start')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/red/docs/research/development/h3-pilot-admission/test_admit.py", line 22, in test_exact_locked_structure_retains_denominators_and_checks_enrollment
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['known_withdrawal']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['known_withdrawal']]
+
+======================================================================
+FAIL: test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='evaluator_aliases_coordinator')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/red/docs/research/development/h3-pilot-admission/test_admit.py", line 22, in test_exact_locked_structure_retains_denominators_and_checks_enrollment
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['role_subject_collision']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['role_subject_collision']]
+
+======================================================================
+FAIL: test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='measurement_aliases_operator')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/red/docs/research/development/h3-pilot-admission/test_admit.py", line 22, in test_exact_locked_structure_retains_denominators_and_checks_enrollment
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['role_subject_collision']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['role_subject_collision']]
+
+======================================================================
+FAIL: test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='wrong_history_allowed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/red/docs/research/development/h3-pilot-admission/test_admit.py", line 22, in test_exact_locked_structure_retains_denominators_and_checks_enrollment
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['history_or_currency_mismatch']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['history_or_currency_mismatch']]
+
+======================================================================
+FAIL: test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='scope_budget_below_frozen_bounds')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/red/docs/research/development/h3-pilot-admission/test_admit.py", line 22, in test_exact_locked_structure_retains_denominators_and_checks_enrollment
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['plan_exceeds_scope_budget']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['plan_exceeds_scope_budget']]
+
+======================================================================
+FAIL: test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='scope_window_closes_early')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/red/docs/research/development/h3-pilot-admission/test_admit.py", line 22, in test_exact_locked_structure_retains_denominators_and_checks_enrollment
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['scope_window_uncovered']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['scope_window_uncovered']]
+
+======================================================================
+FAIL: test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='scope_approver_frozen_at_work_open')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/red/docs/research/development/h3-pilot-admission/test_admit.py", line 22, in test_exact_locked_structure_retains_denominators_and_checks_enrollment
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['late_scope_commitment']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['late_scope_commitment']]
+
+======================================================================
+FAIL: test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='mismatched_confirmation_phase')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/red/docs/research/development/h3-pilot-admission/test_admit.py", line 22, in test_exact_locked_structure_retains_denominators_and_checks_enrollment
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['scope_binding_mismatch']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['scope_binding_mismatch']]
+
+======================================================================
+FAIL: test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='valid_roster_shape_invalid_enrollment_signature')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/red/docs/research/development/h3-pilot-admission/test_admit.py", line 22, in test_exact_locked_structure_retains_denominators_and_checks_enrollment
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['enrollment_signature_invalid']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['enrollment_signature_invalid']]
+
+======================================================================
+FAIL: test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='missing_independent_cost_reference')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/red/docs/research/development/h3-pilot-admission/test_admit.py", line 22, in test_exact_locked_structure_retains_denominators_and_checks_enrollment
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['missing_independent_evidence_ref']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['missing_independent_evidence_ref']]
+
+======================================================================
+FAIL: test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) (case='grants_operating_scope_withdrawn_one_operator')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/red/docs/research/development/h3-pilot-admission/test_admit.py", line 22, in test_exact_locked_structure_retains_denominators_and_checks_enrollment
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['known_withdrawal', 'plan_exceeds_scope_budget']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['known_withdrawal', 'plan_exceeds_scope_budget']]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.232s
+
+FAILED (failures=15)

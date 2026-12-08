@@ -1,0 +1,207 @@
+{
+  "cases": {
+    "complete_synthetic_scope": {
+      "admission": "qualified_fixture",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "consent_expires_during_work": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "enrollment_window_uncovered"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "different_alias_same_subject": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "duplicate_subject"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "evaluator_aliases_coordinator": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "role_subject_collision"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "grants_operating_scope_withdrawn_one_operator": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "known_withdrawal",
+        "plan_exceeds_scope_budget"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "measurement_aliases_operator": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "role_subject_collision"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "mismatched_confirmation_phase": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "scope_binding_mismatch"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "mismatched_qualification_record": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "enrollment_reference_mismatch"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "missing_independent_cost_reference": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "missing_independent_evidence_ref"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "missing_one_operator_consent": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "missing_enrollment"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "scope_approver_frozen_at_work_open": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "late_scope_commitment"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "scope_budget_below_frozen_bounds": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "plan_exceeds_scope_budget"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "scope_window_closes_early": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "scope_window_uncovered"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "valid_roster_shape_invalid_enrollment_signature": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "enrollment_signature_invalid"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "withdrawn_before_assigned_start": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "known_withdrawal"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "wrong_history_allowed": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "history_or_currency_mismatch"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    }
+  },
+  "empirical_episodes_admitted": 0,
+  "locked_structure": {
+    "assigned_cases": 36,
+    "assigned_episodes": 18,
+    "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+    "cohort_id": "fixture-cohort",
+    "matched_blocks": 6,
+    "minimum_matched_blocks": 6,
+    "scope": "feasibility_assignment_structure"
+  },
+  "real_starts_requested": 0,
+  "scope": "synthetic_h3_pilot_pre_admission"
+}
