@@ -1,0 +1,43 @@
++zsh:13> date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-08T05:04:56Z
++zsh:14> git diff --exit-code 37db18536fda79325b8ed65444b61bdccdaf28de 6b78ccd139049562f7a5a02ed581f430ca9aaabb -- docs/research/development/h3-cross-cohort/PLAN.md docs/research/development/h3-cross-cohort/pilot.json docs/research/development/h3-cross-cohort/confirm.json docs/research/development/h3-cross-cohort/bindings.json docs/research/development/h3-cross-cohort/oracle.json
++zsh:15> git diff --check dcfc7bdc4beab2e8bb0d9f0e3f5645923e48dc94 6b78ccd139049562f7a5a02ed581f430ca9aaabb
++zsh:16> git archive 6b78ccd139049562f7a5a02ed581f430ca9aaabb -- docs/research/development/h3-cross-cohort
++zsh:17> tar -xf /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/exact.tar -C /tmp/agentcottage-h3-cross-cohort.NwyAwtlx
++zsh:18> cd /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/docs/research/development/h3-cross-cohort
++zsh:19> timeout 15 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B prepare.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h3-allocation-freeze/first.tar.gz /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/reprepared
++zsh:20> file=pilot.json
++zsh:20> cmp pilot.json /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/reprepared/pilot.json
++zsh:20> file=confirm.json
++zsh:20> cmp confirm.json /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/reprepared/confirm.json
++zsh:20> file=bindings.json
++zsh:20> cmp bindings.json /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/reprepared/bindings.json
++zsh:21> plan=pilot
++zsh:22> digest=+zsh:22> shasum -a 256 pilot.json
++zsh:22> digest=+zsh:22> cut '-d ' -f1
++zsh:22> digest=7bfdceca0752260663900bfb70fe68fc7ca1ebfe8a7b64ee4917626922478e80
++zsh:23> timeout 10 /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility verify-plan pilot.json 7bfdceca0752260663900bfb70fe68fc7ca1ebfe8a7b64ee4917626922478e80
++zsh:21> plan=confirm
++zsh:22> digest=+zsh:22> shasum -a 256 confirm.json
++zsh:22> digest=+zsh:22> cut '-d ' -f1
++zsh:22> digest=147c009fccc45e97755f9f20b59585442fe1f80ffbd979739131b7ecbd8188fa
++zsh:23> timeout 10 /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility verify-plan confirm.json 147c009fccc45e97755f9f20b59585442fe1f80ffbd979739131b7ecbd8188fa
++zsh:25> timeout 12 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -m unittest -v test_audit
+test_every_outcome_preserves_assigned_denominators_and_fixture_scope (test_audit.CohortLinkage.test_every_outcome_preserves_assigned_denominators_and_fixture_scope) ... ok
+test_exact_outcomes_use_subject_linkage_and_keep_missingness (test_audit.CohortLinkage.test_exact_outcomes_use_subject_linkage_and_keep_missingness) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+OK
++zsh:26> timeout 12 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B replay.py
++zsh:27> cmp /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/replay.json first.json
++zsh:28> jq -e '(.complete.numerical_only_adjusted==13) and (.complete.assigned_sizes==49) and .empirical_credit==0' /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-draw-provenance/summary.json
+true
++zsh:29> timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B render.py /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/replay.json /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/replay.png
++zsh:30> cmp /tmp/agentcottage-h3-cross-cohort.NwyAwtlx/replay.png cross-cohort.png
++zsh:31> shasum -a 256 first.json cross-cohort.png /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-draw-provenance/summary.json
+c395bc611c2315542135c39537300b5ad1c6e74b8a4e7d609e3c635e781b1916  first.json
+d69aaf334f0500b9f3730ea75ba6a500f21b7de6b282185d21f0418e81a138f6  cross-cohort.png
+1d4d0bfae4c5239478e9cb6e23db93a295f35a1b8cd0372a4b0ab41013b4019f  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-draw-provenance/summary.json
+exit=0
