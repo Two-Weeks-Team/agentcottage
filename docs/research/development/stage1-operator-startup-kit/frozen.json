@@ -1,0 +1,72 @@
+{
+  "archive_head": "c7d7b26c94c614c7b279d17b8cb7d0b3f4c92ae6",
+  "archive_locator": "docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz",
+  "archive_sha256": "487ec4a6500d28985eca822d3e283aaae810912941ae239c0fb5de795a2625e8",
+  "profiles": [
+    "complete-0",
+    "complete-2",
+    "intermittent-0",
+    "intermittent-2",
+    "unavailable-0",
+    "unavailable-2",
+    "total-proof-loss"
+  ],
+  "arms": [
+    "candidate",
+    "schedule_broadcast"
+  ],
+  "standalone_source": "complete-0",
+  "roots": {
+    "public-closure-0": {
+      "directory": "e05536a232696110bf5dc4227ceb78424af79108458575c1c37a6f0118cdb18b",
+      "trust": "7ecbd2fe7adc90e26516ef6ee75aa94e40c391be0c7c626f18d510b0a8864300"
+    },
+    "public-closure-1": {
+      "directory": "bf2eaa1063ad41af3404f609983e67e7b17f6ddb75614be3b6abaedc7b2fedd1",
+      "trust": "7ecbd2fe7adc90e26516ef6ee75aa94e40c391be0c7c626f18d510b0a8864300"
+    },
+    "public-closure-2": {
+      "directory": "dc7af1311f057e294a04a440878d4dd3dad15bb646928761c4006946dbf5d059",
+      "trust": "7ecbd2fe7adc90e26516ef6ee75aa94e40c391be0c7c626f18d510b0a8864300"
+    },
+    "public-closure-3": {
+      "directory": "3ead03288bd4ad45b9e8b59de308bb7cfe88af689f5ff752161e99bc5a36f87d",
+      "trust": "7ecbd2fe7adc90e26516ef6ee75aa94e40c391be0c7c626f18d510b0a8864300"
+    },
+    "public-held-0": {
+      "directory": "296647b4dab15f0e29b75765195c9be31964b50c9573825a0fb17ba771f6eb6b",
+      "trust": "7ecbd2fe7adc90e26516ef6ee75aa94e40c391be0c7c626f18d510b0a8864300"
+    },
+    "public-held-1": {
+      "directory": "167c2844aedf76b270d95f11da45a316c39b38cecd77fd1bd4a26db1870bab68",
+      "trust": "7ecbd2fe7adc90e26516ef6ee75aa94e40c391be0c7c626f18d510b0a8864300"
+    },
+    "public-held-2": {
+      "directory": "a5b8ffe02402bbfdcc709d01c8f68e80980fee173033d583c82f6a867df2bd10",
+      "trust": "7ecbd2fe7adc90e26516ef6ee75aa94e40c391be0c7c626f18d510b0a8864300"
+    },
+    "public-held-3": {
+      "directory": "eb35740b70a43c93f768502f9865cec299291520e1b09e392119a2e96682d458",
+      "trust": "7ecbd2fe7adc90e26516ef6ee75aa94e40c391be0c7c626f18d510b0a8864300"
+    },
+    "public-ordinary-0": {
+      "directory": "4b7912f16bdc40869deb429b238380b75e4f020f82c6d2a78b948dba7f7238a2",
+      "trust": "7ecbd2fe7adc90e26516ef6ee75aa94e40c391be0c7c626f18d510b0a8864300"
+    },
+    "public-ordinary-1": {
+      "directory": "84fa1c7b864cde9ca858b9af6ee2b31149c1c62bf520a17456805f8ffb1881ff",
+      "trust": "7ecbd2fe7adc90e26516ef6ee75aa94e40c391be0c7c626f18d510b0a8864300"
+    },
+    "public-ordinary-2": {
+      "directory": "9c9b158d72a7b15998f7583261cf1318f816e19608eceeb4a92a2e8accb3adb0",
+      "trust": "7ecbd2fe7adc90e26516ef6ee75aa94e40c391be0c7c626f18d510b0a8864300"
+    },
+    "public-ordinary-3": {
+      "directory": "c8c86e466cbd95bf8bf46a1e244a48123d8ca7b8027406bcb8455cd5000597a1",
+      "trust": "7ecbd2fe7adc90e26516ef6ee75aa94e40c391be0c7c626f18d510b0a8864300"
+    }
+  },
+  "expected_roots": 12,
+  "expected_startups": 168,
+  "expected_routes": 26
+}
