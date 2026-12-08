@@ -1,0 +1,51 @@
+Frozen selector source acf51135670bbb86839263ef085453971987955e
+The following locked build and test commands ran from the clean archive:
+git archive acf51135670bbb86839263ef085453971987955e -- docs/research/h3-feasibility | tar -xf - -C /tmp/agentcottage-h3-draw-provenance.57JeNu0w/locked
+exit=0
+cwd=/tmp/agentcottage-h3-draw-provenance.57JeNu0w/locked
+export CARGO_TARGET_DIR=/tmp/agentcottage-h3-draw-provenance.57JeNu0w/target
+timeout 55 cargo test --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml
+exit=0; 28 passed, 0 failed
+timeout 55 cargo build --locked --offline --manifest-path docs/research/h3-feasibility/Cargo.toml
+exit=0
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+8862a83fc9c8650691e62b1f2a8e32e982b7d40b50c3810d274890044f089e81  /tmp/agentcottage-h3-draw-provenance.57JeNu0w/target/debug/agentcottage-h3-feasibility
+b03ca68b7ea4e48d469be4fcc72794c1da0b59e48f7bb2369985647bf40077cd  /private/tmp/agentcottage-h3-fixed-horizon-review.b2EO1k/target/debug/agentcottage-h3-feasibility
+0db4e2d97d4b6bee36f4b023fcfbf03a58d5c69deeaae84cc3340c9ef504489e  /tmp/agentcottage-h3-draw-provenance.57JeNu0w/locked/docs/research/h3-feasibility/Cargo.lock
+3.12.4 3.10.8
+cd docs/research/development/h3-draw-provenance && timeout 15 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -m unittest -v test_audit
+test_closed_short_prefix_retains_scored_trials (test_audit.DrawProvenance.test_closed_short_prefix_retains_scored_trials) ... ok
+test_complete_grid_cell_has_frozen_success_count (test_audit.DrawProvenance.test_complete_grid_cell_has_frozen_success_count) ... ok
+test_interior_missing_draw_is_not_a_short_prefix (test_audit.DrawProvenance.test_interior_missing_draw_is_not_a_short_prefix) ... ok
+test_mask_outside_six_bits_is_rejected (test_audit.DrawProvenance.test_mask_outside_six_bits_is_rejected) ... ok
+test_missing_cell_is_not_an_all_failure_cell (test_audit.DrawProvenance.test_missing_cell_is_not_an_all_failure_cell) ... ok
+test_overrun_is_rejected (test_audit.DrawProvenance.test_overrun_is_rejected) ... ok
+test_partial_draw_is_rejected (test_audit.DrawProvenance.test_partial_draw_is_rejected) ... ok
+test_same_mask_duplicate_is_rejected_even_when_aggregate_is_unchanged (test_audit.DrawProvenance.test_same_mask_duplicate_is_rejected_even_when_aggregate_is_unchanged) ... ok
+test_short_header_is_rejected (test_audit.DrawProvenance.test_short_header_is_rejected) ... ok
+test_swapped_masks_reject_even_when_ordinals_and_aggregate_are_unchanged (test_audit.DrawProvenance.test_swapped_masks_reject_even_when_ordinals_and_aggregate_are_unchanged) ... ok
+test_wrong_condition_header_cannot_be_reassigned (test_audit.DrawProvenance.test_wrong_condition_header_cannot_be_reassigned) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.010s
+
+OK
+exit=0
+timeout 50 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/development/h3-draw-provenance/replay.py /tmp/agentcottage-h3-draw-provenance.57JeNu0w/target/debug/agentcottage-h3-feasibility docs/research/development/h3-draw-provenance/contract.json /tmp/agentcottage-h3-draw-provenance.57JeNu0w/first
+exit=0
+timeout 50 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/development/h3-draw-provenance/replay.py /private/tmp/agentcottage-h3-fixed-horizon-review.b2EO1k/target/debug/agentcottage-h3-feasibility docs/research/development/h3-draw-provenance/contract.json /tmp/agentcottage-h3-draw-provenance.57JeNu0w/replay
+exit=0
+diff -rq /tmp/agentcottage-h3-draw-provenance.57JeNu0w/first /tmp/agentcottage-h3-draw-provenance.57JeNu0w/replay
+exit=0; 122 matching files
+All four argv and exit records are archived as invocation.json. The complete, incomplete and two aggregate-control invocations each exited 0.
+env MPLCONFIGDIR=/tmp/agentcottage-h3-draw-provenance.57JeNu0w/plot-config timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/development/h3-draw-provenance/render.py /tmp/agentcottage-h3-draw-provenance.57JeNu0w/first/summary.json /tmp/agentcottage-h3-draw-provenance.57JeNu0w/first.png
+exit=0
+env MPLCONFIGDIR=/tmp/agentcottage-h3-draw-provenance.57JeNu0w/plot-config timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/development/h3-draw-provenance/render.py /tmp/agentcottage-h3-draw-provenance.57JeNu0w/replay/summary.json /tmp/agentcottage-h3-draw-provenance.57JeNu0w/replay.png
+exit=0
+cmp /tmp/agentcottage-h3-draw-provenance.57JeNu0w/first.png /tmp/agentcottage-h3-draw-provenance.57JeNu0w/replay.png
+exit=0
+cmp docs/research/development/h3-draw-provenance/first.tar.xz /tmp/agentcottage-h3-draw-provenance.57JeNu0w/replay.tar.xz
+exit=0; sorted tar paths with normalized header metadata
+67716c90e75d3e9b7a79cddaaaa95d79d7dec769e91af6e96c1e9d144f9572b2  docs/research/development/h3-draw-provenance/first.tar.xz
+1d4d0bfae4c5239478e9cb6e23db93a295f35a1b8cd0372a4b0ab41013b4019f  docs/research/development/h3-draw-provenance/summary.json
+1ec37f758963bf2a01bda57ad33c6cee204f43b9ac2bc8c645e7ccca89331c13  docs/research/development/h3-draw-provenance/draw-provenance.png
