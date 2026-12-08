@@ -1,0 +1,16 @@
+{
+  "columns": ["confirmed_attempts", "cancelled_before_send", "candidate", "broadcast", "savings", "traffic", "decision", "issues"],
+  "cases": {
+    "recorded_capture": [96, 1, 18, 26, "4/13", "meets", "meets", []],
+    "both_views_reordered": [96, 1, 18, 26, "4/13", "meets", "meets", []],
+    "both_relabel_nonce": [96, 1, null, null, null, "unverified", "inconclusive", ["missing_attempt", "phantom_attempt"]],
+    "both_swap_runs_same_total": [96, 1, null, null, null, "unverified", "inconclusive", ["binding_mismatch"]],
+    "both_omit_registry": [96, 1, null, null, null, "unverified", "inconclusive", ["missing_attempt"]],
+    "both_change_arm": [96, 1, null, null, null, "unverified", "inconclusive", ["binding_mismatch"]],
+    "both_charge_cancelled": [96, 1, null, null, null, "unverified", "inconclusive", ["cancelled_as_charge"]],
+    "duplicate_in_one_view": [96, 1, null, null, null, "unverified", "inconclusive", ["duplicate_attempt"]],
+    "relabel_with_grant_violation": [96, 1, null, null, null, "unverified", "misses", ["missing_attempt", "phantom_attempt"]],
+    "trusted_recorded_pin_with_alternate_stream": [null, null, null, null, null, "unverified", "inconclusive", ["untrusted_capture_bytes"]],
+    "alternative_empty_under_own_pin": [94, 0, 16, 26, "5/13", "meets", "meets", []]
+  }
+}
