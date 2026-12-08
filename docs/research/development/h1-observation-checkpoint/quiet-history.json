@@ -1,0 +1,12 @@
+{
+  "additional_entries": 0,
+  "admission": "admitted",
+  "confirmed_attempts": 96,
+  "current_bytes_equal_first": true,
+  "current_candidate": 18,
+  "current_pin_equals_first": true,
+  "first_candidate": 18,
+  "issues": [],
+  "proves_fresh_acquisition": false,
+  "scope": "review_finding_about_disclosed_synthetic_current_history"
+}

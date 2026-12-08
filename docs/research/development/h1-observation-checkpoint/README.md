@@ -10,12 +10,14 @@ The signed development receipt commits the exact disclosed observation bundle be
 | Capture published only after opening | Unavailable | Withheld |
 | Different capture after opening or changed witnessed prefix | 18/26 | Withheld |
 | Audit lacks the required current history | 18/26 | Withheld |
-| Audit current history supplies a valid matching extension | 18/26 | Admitted |
+| Audit supplies a valid matching current history, including a journal with no new entries | 18/26 | Admitted in the fixture |
 | Separately committed empty registry selected first | 16/26 | Admitted in the conditional counterexample |
 
 The modeled receipt writer uses a distinct public fixture key. The signed archives are generated from frozen input labels with that public fixture seed, and the output holds the literal receipts, pin values and role scope. No authorized publication service, independent real timing, new sealed study or representative H1 workload was exercised. This verifies admission relative to an independently retained first and, when required, current digest. The separate empty-registry result demonstrates that the chosen digest alone cannot establish complete physical capture. The applicable real workflow still requires an independently authorized capture boundary, contemporaneous receipt retention and a score process bound to the same immutable input. [First report and preserved findings](first.json) · [First signed receipts](receipts.json) · [Retrospective report](audit.json) · [Retrospective signed receipts](audit-receipts.json)
 
 The preliminary Red had 13 failures including four with a placeholder report-label mismatch. With the label projected from the supplied evidence, Red retained nine substantive checkpoint failures. The separately frozen audit Red exposed two further failures. The final clean archive passed two test methods covering 18 controls and the four prior observer-join tests. Both machine reports and both receipt sets replay byte-identically and the PNG matches its exact renderer. [Preliminary Red](first-red.log) · [Checkpoint Red](red.log) · [Audit Red](audit-red.log) · [Exact commands and exits](verification.log)
+
+The independent reviewer found that using exactly the first receipt bytes and pin as the current input also admits 18/26. Zero added entries are valid when the register stayed quiet. A reused historical checkpoint can have identical bytes. To establish freshness, independently acquire the current state with a fresh audit challenge or a verified time-bound read-back. The local verification does not establish when the digest was acquired. [Quiet-history control](quiet-history.json) · [Independent exact-head review](../../evidence/independent/h1-observation-checkpoint-review/REVIEW-RESPONSE.json) · [Operating handoff](OPERATING-HANDOFF.md)
 
 ![Seven synthetic checkpoint outcomes with first and current results](checkpoint.png)
 
