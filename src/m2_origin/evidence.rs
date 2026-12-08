@@ -115,6 +115,20 @@ pub(super) fn verify_route(
     reachable: bool,
     now: i64,
 ) -> Result<M2RouteObservation, Error> {
+    let evidence = verify_route_binding(anchor, connection, proof, subject, reachable)?;
+    if evidence.observed_at.abs_diff(now) > CLOCK_TOLERANCE_SECONDS {
+        return Err(Error::M2RouteEvidenceMismatch);
+    }
+    Ok(evidence)
+}
+
+pub(super) fn verify_route_binding(
+    anchor: &VerifiedM2Anchor,
+    connection: &M2Connection,
+    proof: &M2Envelope,
+    subject: [u8; 32],
+    reachable: bool,
+) -> Result<M2RouteObservation, Error> {
     require_connection(anchor, connection)?;
     let evidence: M2RouteObservation = anchor::open(M2_ROUTE_DOMAIN, proof, &anchor.keys.observer)?;
     let valid_checkout = match (&evidence.offline_checkout, reachable) {
@@ -127,7 +141,6 @@ pub(super) fn verify_route(
         || evidence.subject_digest != subject
         || evidence.connection != *connection
         || evidence.reachable != reachable
-        || evidence.observed_at.abs_diff(now) > CLOCK_TOLERANCE_SECONDS
         || !(anchor.scope.lease.from..anchor.scope.lease.until).contains(&evidence.observed_at)
     {
         return Err(Error::M2RouteEvidenceMismatch);

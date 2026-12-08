@@ -136,6 +136,10 @@ impl VerifiedM2Anchor {
     pub fn digest(&self) -> [u8; 32] {
         self.digest
     }
+
+    pub fn scope(&self) -> &M2Anchor {
+        &self.scope
+    }
 }
 
 /// Raw Ed25519 signs these domain-separated bytes; payload bytes are preserved exactly.

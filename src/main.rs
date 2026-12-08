@@ -1,3 +1,5 @@
+mod m2;
+
 use agent_collaboration_baseline::*;
 use std::{env, error, fs::File, io, path::Path, process::ExitCode};
 
@@ -5,6 +7,7 @@ const HELP: &str = "\
 Agent collaboration local fixture
 
 Usage: agent-collaboration-baseline demo --state <PATH>
+       agent-collaboration-baseline m2 --help
        agent-collaboration-baseline --help
 
 The demo creates a fresh SQLite file at PATH. Its parent directory must
@@ -16,6 +19,7 @@ fn main() -> ExitCode {
     match arguments.as_slice() {
         [] => print!("{HELP}"),
         [help] if help == "--help" || help == "-h" || help == "help" => print!("{HELP}"),
+        [command, rest @ ..] if command == "m2" => return m2::main(rest),
         [command, help] if command == "demo" && (help == "--help" || help == "-h") => {
             print!("{HELP}");
         }

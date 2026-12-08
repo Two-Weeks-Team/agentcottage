@@ -48,7 +48,7 @@ pub struct M2HandoffAcceptance {
     pub accepted_at: i64,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct M2HandoffReceipts {
     pub offer: Vec<u8>,
     pub acceptance: Vec<u8>,
