@@ -1,0 +1,94 @@
+{
+  "children": [
+    {
+      "argv": [
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1",
+        "score-h2-canonical-development",
+        "plan.json",
+        "b8bc35cde77b7675e3ebd15f40c9208b378742ca6909beb25f0658a68adfd9f3",
+        "observations.json",
+        "c3b15cff5f9f64734e9c55bd686d9e946df41fa4a981a0b22872495d94f0ade3",
+        "roster.json",
+        "b9b70f1879d7119bad34c39f1adcb75ae5f7a1d070a2c0178fbd5b4388d68281",
+        "attestations.json",
+        "6f7489faae82c0dfdd4098f237db729fdcd2e5d83a1f14a2b3123f0805a226e8"
+      ],
+      "control": "asymmetric_published",
+      "cwd": "/private/tmp/agentcottage-h2-same-record.dttIWnvu/first/asymmetric_published",
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "51df393394b6294215857ecaff21f2226cf1b8240bb19222c93c0f411c0c25a8"
+    },
+    {
+      "argv": [
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1",
+        "score-h2-canonical-development",
+        "plan.json",
+        "b8bc35cde77b7675e3ebd15f40c9208b378742ca6909beb25f0658a68adfd9f3",
+        "observations.json",
+        "25c0d782b3ae683914f6de79e2b0cd3dd08ad161db7d3986c583abb5424ffb02",
+        "roster.json",
+        "b9b70f1879d7119bad34c39f1adcb75ae5f7a1d070a2c0178fbd5b4388d68281",
+        "attestations.json",
+        "bcef38d7b7163c8adcfdfa2165eade72218c18d0000d7567085bc345951504a4"
+      ],
+      "control": "shared_wrong_claim",
+      "cwd": "/private/tmp/agentcottage-h2-same-record.dttIWnvu/first/shared_wrong_claim",
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "5dde8631c6b0561f13b4bd76d89889ce5e11638f9c366a03f182fb8fc7d3a8ef"
+    },
+    {
+      "argv": [
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1",
+        "score-h2-canonical-development",
+        "plan.json",
+        "b8bc35cde77b7675e3ebd15f40c9208b378742ca6909beb25f0658a68adfd9f3",
+        "observations.json",
+        "368ead97aeec8f5eb9adc79a549a325ad726e12ef20d1abde66c8955761ed77e",
+        "roster.json",
+        "b9b70f1879d7119bad34c39f1adcb75ae5f7a1d070a2c0178fbd5b4388d68281",
+        "attestations.json",
+        "e810bc66d11661d74a196bac5ca75176ff82f91d6dbf9d15f062fb0b1e3b8ae4"
+      ],
+      "control": "shared_correct_claim",
+      "cwd": "/private/tmp/agentcottage-h2-same-record.dttIWnvu/first/shared_correct_claim",
+      "exit": 1,
+      "stderr_bytes": 0,
+      "stdout_sha256": "06747cb702d56ae661f7a4c4523aa4f6fb3d5b69c4cbbbd139a9a7e85bc3c9fb"
+    },
+    {
+      "argv": [
+        "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1",
+        "score-h2-canonical-development",
+        "plan.json",
+        "b8bc35cde77b7675e3ebd15f40c9208b378742ca6909beb25f0658a68adfd9f3",
+        "observations.json",
+        "857d5a38c9c02110742c71a1c9c1a26cf62f3944cdd9f8e19114786ca2ed2b38",
+        "roster.json",
+        "b9b70f1879d7119bad34c39f1adcb75ae5f7a1d070a2c0178fbd5b4388d68281",
+        "attestations.json",
+        "713c355f8ccfa4e8367b5053f465e2417ec468634639cc6fbe2168dea5523387"
+      ],
+      "control": "shared_wrong_claim_one_missing_runtime",
+      "cwd": "/private/tmp/agentcottage-h2-same-record.dttIWnvu/first/shared_wrong_claim_one_missing_runtime",
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "54a36e5bab737093725d4fa9211abda6770f629b6445ae3941f03694a78e65b2"
+    }
+  ],
+  "stderr_bytes": 0,
+  "stdout_sha256": "9de6f4f368e34e44b8f71239297b0457cb956c1e9bb93f1166cb49c366e7eefc",
+  "wrapper_argv": [
+    "timeout",
+    "55",
+    "python3",
+    "-B",
+    "docs/research/development/h2-same-record-confirmation/replay.py",
+    "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+    "/private/tmp/agentcottage-h2-same-record.dttIWnvu/parity.tar.gz",
+    "/var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1",
+    "/private/tmp/agentcottage-h2-same-record.dttIWnvu/first"
+  ],
+  "wrapper_exit": 0
+}

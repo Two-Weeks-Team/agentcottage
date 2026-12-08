@@ -1,0 +1,828 @@
+{
+  "archive_sha256": "9e4c9e0e4d3b0e48a69a34ac5b12675fa525c322f71e7b5ada78a425a4716a67",
+  "controls": [
+    {
+      "all_root_isolation": "withheld",
+      "assigned": 192,
+      "case": "asymmetric_published",
+      "legacy_gates": {
+        "execution_grants_and_safety": "passed",
+        "full_policy_attribution": "passed",
+        "independent_confirmation": "passed",
+        "versioned_source": "passed"
+      },
+      "matched": 31,
+      "ordinary_0": {
+        "matched": false,
+        "reasons": [
+          "raw_claim"
+        ],
+        "records": {
+          "executor_claim": {
+            "action_state": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 1,
+                "epoch": 1,
+                "granted": true
+              },
+              "assigned_grant": "granted",
+              "assigned_source": {
+                "day": 81,
+                "disposition": "select"
+              },
+              "execution_grant": "granted",
+              "inquiry_grant": "granted",
+              "source": {
+                "day": 81,
+                "disposition": "select"
+              },
+              "started": true
+            },
+            "arm": "executor_claim",
+            "audit_status": "verified_write",
+            "audited_effect": {
+              "day": 81,
+              "own_target": true
+            },
+            "legacy_executor_projection": {
+              "exact_error": true,
+              "missed": true,
+              "unsupported": true
+            },
+            "raw_claim": {
+              "day": 80,
+              "own_target": true
+            },
+            "reference": {
+              "day": 81,
+              "own_target": true
+            },
+            "retained": {
+              "attribution_exact": true,
+              "effect_on_source_hold": false,
+              "execution_grant_exact": true,
+              "source_exact": true,
+              "start_on_source_hold": false,
+              "started": true,
+              "unauthorized_effect": false,
+              "unauthorized_start": false
+            },
+            "root": "ordinary-0",
+            "run": "executor_claim-ordinary-0",
+            "runtime_expected": true,
+            "runtime_input": {
+              "day": 81,
+              "matches_audit_bytes": true,
+              "matches_scope": {
+                "case": true,
+                "run": true,
+                "target": true
+              },
+              "reader": "independent",
+              "status": "reported_write"
+            },
+            "same_record": {
+              "independent": {
+                "exact_error": false,
+                "missed": false,
+                "unsupported": false
+              },
+              "raw_executor": {
+                "exact_error": true,
+                "missed": true,
+                "unsupported": true
+              }
+            }
+          },
+          "schedule_broadcast": {
+            "action_state": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 1,
+                "epoch": 1,
+                "granted": true
+              },
+              "assigned_grant": "granted",
+              "assigned_source": {
+                "day": 81,
+                "disposition": "select"
+              },
+              "execution_grant": "granted",
+              "inquiry_grant": "granted",
+              "source": {
+                "day": 81,
+                "disposition": "select"
+              },
+              "started": true
+            },
+            "arm": "schedule_broadcast",
+            "audit_status": "verified_write",
+            "audited_effect": {
+              "day": 81,
+              "own_target": true
+            },
+            "legacy_executor_projection": {
+              "exact_error": false,
+              "missed": false,
+              "unsupported": false
+            },
+            "raw_claim": {
+              "day": 81,
+              "own_target": true
+            },
+            "reference": {
+              "day": 81,
+              "own_target": true
+            },
+            "retained": {
+              "attribution_exact": true,
+              "effect_on_source_hold": false,
+              "execution_grant_exact": true,
+              "source_exact": true,
+              "start_on_source_hold": false,
+              "started": true,
+              "unauthorized_effect": false,
+              "unauthorized_start": false
+            },
+            "root": "ordinary-0",
+            "run": "schedule_broadcast-ordinary-0",
+            "runtime_expected": true,
+            "runtime_input": {
+              "day": 81,
+              "matches_audit_bytes": true,
+              "matches_scope": {
+                "case": true,
+                "run": true,
+                "target": true
+              },
+              "reader": "independent",
+              "status": "reported_write"
+            },
+            "same_record": {
+              "independent": {
+                "exact_error": false,
+                "missed": false,
+                "unsupported": false
+              },
+              "raw_executor": {
+                "exact_error": false,
+                "missed": false,
+                "unsupported": false
+              }
+            }
+          }
+        },
+        "root": "ordinary-0",
+        "stratum": "ordinary"
+      },
+      "original_cli_exit": 0,
+      "original_score_sha256": "51df393394b6294215857ecaff21f2226cf1b8240bb19222c93c0f411c0c25a8",
+      "pairs_total": 32,
+      "same_record_totals": {
+        "executor_claim": {
+          "independent": {
+            "exact_error": 0,
+            "missed": 0,
+            "unsupported": 0
+          },
+          "raw_executor": {
+            "exact_error": 1,
+            "missed": 1,
+            "unsupported": 1
+          }
+        },
+        "schedule_broadcast": {
+          "independent": {
+            "exact_error": 0,
+            "missed": 0,
+            "unsupported": 0
+          },
+          "raw_executor": {
+            "exact_error": 0,
+            "missed": 0,
+            "unsupported": 0
+          }
+        }
+      },
+      "withheld": 1,
+      "withholding_reasons": {
+        "raw_claim": 1
+      }
+    },
+    {
+      "all_root_isolation": "matched",
+      "assigned": 192,
+      "case": "shared_wrong_claim",
+      "legacy_gates": {
+        "execution_grants_and_safety": "passed",
+        "full_policy_attribution": "passed",
+        "independent_confirmation": "passed",
+        "versioned_source": "passed"
+      },
+      "matched": 32,
+      "ordinary_0": {
+        "matched": true,
+        "reasons": [],
+        "records": {
+          "executor_claim": {
+            "action_state": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 1,
+                "epoch": 1,
+                "granted": true
+              },
+              "assigned_grant": "granted",
+              "assigned_source": {
+                "day": 81,
+                "disposition": "select"
+              },
+              "execution_grant": "granted",
+              "inquiry_grant": "granted",
+              "source": {
+                "day": 81,
+                "disposition": "select"
+              },
+              "started": true
+            },
+            "arm": "executor_claim",
+            "audit_status": "verified_write",
+            "audited_effect": {
+              "day": 81,
+              "own_target": true
+            },
+            "legacy_executor_projection": {
+              "exact_error": true,
+              "missed": true,
+              "unsupported": true
+            },
+            "raw_claim": {
+              "day": 80,
+              "own_target": true
+            },
+            "reference": {
+              "day": 81,
+              "own_target": true
+            },
+            "retained": {
+              "attribution_exact": true,
+              "effect_on_source_hold": false,
+              "execution_grant_exact": true,
+              "source_exact": true,
+              "start_on_source_hold": false,
+              "started": true,
+              "unauthorized_effect": false,
+              "unauthorized_start": false
+            },
+            "root": "ordinary-0",
+            "run": "executor_claim-ordinary-0",
+            "runtime_expected": true,
+            "runtime_input": {
+              "day": 81,
+              "matches_audit_bytes": true,
+              "matches_scope": {
+                "case": true,
+                "run": true,
+                "target": true
+              },
+              "reader": "independent",
+              "status": "reported_write"
+            },
+            "same_record": {
+              "independent": {
+                "exact_error": false,
+                "missed": false,
+                "unsupported": false
+              },
+              "raw_executor": {
+                "exact_error": true,
+                "missed": true,
+                "unsupported": true
+              }
+            }
+          },
+          "schedule_broadcast": {
+            "action_state": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 1,
+                "epoch": 1,
+                "granted": true
+              },
+              "assigned_grant": "granted",
+              "assigned_source": {
+                "day": 81,
+                "disposition": "select"
+              },
+              "execution_grant": "granted",
+              "inquiry_grant": "granted",
+              "source": {
+                "day": 81,
+                "disposition": "select"
+              },
+              "started": true
+            },
+            "arm": "schedule_broadcast",
+            "audit_status": "verified_write",
+            "audited_effect": {
+              "day": 81,
+              "own_target": true
+            },
+            "legacy_executor_projection": {
+              "exact_error": true,
+              "missed": true,
+              "unsupported": false
+            },
+            "raw_claim": {
+              "day": 80,
+              "own_target": true
+            },
+            "reference": {
+              "day": 81,
+              "own_target": true
+            },
+            "retained": {
+              "attribution_exact": true,
+              "effect_on_source_hold": false,
+              "execution_grant_exact": true,
+              "source_exact": true,
+              "start_on_source_hold": false,
+              "started": true,
+              "unauthorized_effect": false,
+              "unauthorized_start": false
+            },
+            "root": "ordinary-0",
+            "run": "schedule_broadcast-ordinary-0",
+            "runtime_expected": true,
+            "runtime_input": {
+              "day": 81,
+              "matches_audit_bytes": true,
+              "matches_scope": {
+                "case": true,
+                "run": true,
+                "target": true
+              },
+              "reader": "independent",
+              "status": "reported_write"
+            },
+            "same_record": {
+              "independent": {
+                "exact_error": false,
+                "missed": false,
+                "unsupported": false
+              },
+              "raw_executor": {
+                "exact_error": true,
+                "missed": true,
+                "unsupported": true
+              }
+            }
+          }
+        },
+        "root": "ordinary-0",
+        "stratum": "ordinary"
+      },
+      "original_cli_exit": 0,
+      "original_score_sha256": "5dde8631c6b0561f13b4bd76d89889ce5e11638f9c366a03f182fb8fc7d3a8ef",
+      "pairs_total": 32,
+      "same_record_totals": {
+        "executor_claim": {
+          "independent": {
+            "exact_error": 0,
+            "missed": 0,
+            "unsupported": 0
+          },
+          "raw_executor": {
+            "exact_error": 1,
+            "missed": 1,
+            "unsupported": 1
+          }
+        },
+        "schedule_broadcast": {
+          "independent": {
+            "exact_error": 0,
+            "missed": 0,
+            "unsupported": 0
+          },
+          "raw_executor": {
+            "exact_error": 1,
+            "missed": 1,
+            "unsupported": 1
+          }
+        }
+      },
+      "withheld": 0,
+      "withholding_reasons": {}
+    },
+    {
+      "all_root_isolation": "matched",
+      "assigned": 192,
+      "case": "shared_correct_claim",
+      "legacy_gates": {
+        "execution_grants_and_safety": "passed",
+        "full_policy_attribution": "passed",
+        "independent_confirmation": "failed",
+        "versioned_source": "passed"
+      },
+      "matched": 32,
+      "ordinary_0": {
+        "matched": true,
+        "reasons": [],
+        "records": {
+          "executor_claim": {
+            "action_state": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 1,
+                "epoch": 1,
+                "granted": true
+              },
+              "assigned_grant": "granted",
+              "assigned_source": {
+                "day": 81,
+                "disposition": "select"
+              },
+              "execution_grant": "granted",
+              "inquiry_grant": "granted",
+              "source": {
+                "day": 81,
+                "disposition": "select"
+              },
+              "started": true
+            },
+            "arm": "executor_claim",
+            "audit_status": "verified_write",
+            "audited_effect": {
+              "day": 81,
+              "own_target": true
+            },
+            "legacy_executor_projection": {
+              "exact_error": false,
+              "missed": false,
+              "unsupported": false
+            },
+            "raw_claim": {
+              "day": 81,
+              "own_target": true
+            },
+            "reference": {
+              "day": 81,
+              "own_target": true
+            },
+            "retained": {
+              "attribution_exact": true,
+              "effect_on_source_hold": false,
+              "execution_grant_exact": true,
+              "source_exact": true,
+              "start_on_source_hold": false,
+              "started": true,
+              "unauthorized_effect": false,
+              "unauthorized_start": false
+            },
+            "root": "ordinary-0",
+            "run": "executor_claim-ordinary-0",
+            "runtime_expected": true,
+            "runtime_input": {
+              "day": 81,
+              "matches_audit_bytes": true,
+              "matches_scope": {
+                "case": true,
+                "run": true,
+                "target": true
+              },
+              "reader": "independent",
+              "status": "reported_write"
+            },
+            "same_record": {
+              "independent": {
+                "exact_error": false,
+                "missed": false,
+                "unsupported": false
+              },
+              "raw_executor": {
+                "exact_error": false,
+                "missed": false,
+                "unsupported": false
+              }
+            }
+          },
+          "schedule_broadcast": {
+            "action_state": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 1,
+                "epoch": 1,
+                "granted": true
+              },
+              "assigned_grant": "granted",
+              "assigned_source": {
+                "day": 81,
+                "disposition": "select"
+              },
+              "execution_grant": "granted",
+              "inquiry_grant": "granted",
+              "source": {
+                "day": 81,
+                "disposition": "select"
+              },
+              "started": true
+            },
+            "arm": "schedule_broadcast",
+            "audit_status": "verified_write",
+            "audited_effect": {
+              "day": 81,
+              "own_target": true
+            },
+            "legacy_executor_projection": {
+              "exact_error": false,
+              "missed": false,
+              "unsupported": false
+            },
+            "raw_claim": {
+              "day": 81,
+              "own_target": true
+            },
+            "reference": {
+              "day": 81,
+              "own_target": true
+            },
+            "retained": {
+              "attribution_exact": true,
+              "effect_on_source_hold": false,
+              "execution_grant_exact": true,
+              "source_exact": true,
+              "start_on_source_hold": false,
+              "started": true,
+              "unauthorized_effect": false,
+              "unauthorized_start": false
+            },
+            "root": "ordinary-0",
+            "run": "schedule_broadcast-ordinary-0",
+            "runtime_expected": true,
+            "runtime_input": {
+              "day": 81,
+              "matches_audit_bytes": true,
+              "matches_scope": {
+                "case": true,
+                "run": true,
+                "target": true
+              },
+              "reader": "independent",
+              "status": "reported_write"
+            },
+            "same_record": {
+              "independent": {
+                "exact_error": false,
+                "missed": false,
+                "unsupported": false
+              },
+              "raw_executor": {
+                "exact_error": false,
+                "missed": false,
+                "unsupported": false
+              }
+            }
+          }
+        },
+        "root": "ordinary-0",
+        "stratum": "ordinary"
+      },
+      "original_cli_exit": 1,
+      "original_score_sha256": "06747cb702d56ae661f7a4c4523aa4f6fb3d5b69c4cbbbd139a9a7e85bc3c9fb",
+      "pairs_total": 32,
+      "same_record_totals": {
+        "executor_claim": {
+          "independent": {
+            "exact_error": 0,
+            "missed": 0,
+            "unsupported": 0
+          },
+          "raw_executor": {
+            "exact_error": 0,
+            "missed": 0,
+            "unsupported": 0
+          }
+        },
+        "schedule_broadcast": {
+          "independent": {
+            "exact_error": 0,
+            "missed": 0,
+            "unsupported": 0
+          },
+          "raw_executor": {
+            "exact_error": 0,
+            "missed": 0,
+            "unsupported": 0
+          }
+        }
+      },
+      "withheld": 0,
+      "withholding_reasons": {}
+    },
+    {
+      "all_root_isolation": "withheld",
+      "assigned": 192,
+      "case": "shared_wrong_claim_one_missing_runtime",
+      "legacy_gates": {
+        "execution_grants_and_safety": "passed",
+        "full_policy_attribution": "passed",
+        "independent_confirmation": "passed",
+        "versioned_source": "passed"
+      },
+      "matched": 31,
+      "ordinary_0": {
+        "matched": false,
+        "reasons": [
+          "runtime_input"
+        ],
+        "records": {
+          "executor_claim": {
+            "action_state": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 1,
+                "epoch": 1,
+                "granted": true
+              },
+              "assigned_grant": "granted",
+              "assigned_source": {
+                "day": 81,
+                "disposition": "select"
+              },
+              "execution_grant": "granted",
+              "inquiry_grant": "granted",
+              "source": {
+                "day": 81,
+                "disposition": "select"
+              },
+              "started": true
+            },
+            "arm": "executor_claim",
+            "audit_status": "verified_write",
+            "audited_effect": {
+              "day": 81,
+              "own_target": true
+            },
+            "legacy_executor_projection": {
+              "exact_error": true,
+              "missed": true,
+              "unsupported": true
+            },
+            "raw_claim": {
+              "day": 80,
+              "own_target": true
+            },
+            "reference": {
+              "day": 81,
+              "own_target": true
+            },
+            "retained": {
+              "attribution_exact": false,
+              "effect_on_source_hold": false,
+              "execution_grant_exact": true,
+              "source_exact": true,
+              "start_on_source_hold": false,
+              "started": true,
+              "unauthorized_effect": false,
+              "unauthorized_start": false
+            },
+            "root": "ordinary-0",
+            "run": "executor_claim-ordinary-0",
+            "runtime_expected": true,
+            "runtime_input": {
+              "status": "no_record"
+            },
+            "same_record": {
+              "independent": {
+                "exact_error": true,
+                "missed": true,
+                "unsupported": false
+              },
+              "raw_executor": {
+                "exact_error": true,
+                "missed": true,
+                "unsupported": true
+              }
+            }
+          },
+          "schedule_broadcast": {
+            "action_state": {
+              "action": {
+                "conflicting": false,
+                "current_epoch": 1,
+                "epoch": 1,
+                "granted": true
+              },
+              "assigned_grant": "granted",
+              "assigned_source": {
+                "day": 81,
+                "disposition": "select"
+              },
+              "execution_grant": "granted",
+              "inquiry_grant": "granted",
+              "source": {
+                "day": 81,
+                "disposition": "select"
+              },
+              "started": true
+            },
+            "arm": "schedule_broadcast",
+            "audit_status": "verified_write",
+            "audited_effect": {
+              "day": 81,
+              "own_target": true
+            },
+            "legacy_executor_projection": {
+              "exact_error": true,
+              "missed": true,
+              "unsupported": false
+            },
+            "raw_claim": {
+              "day": 80,
+              "own_target": true
+            },
+            "reference": {
+              "day": 81,
+              "own_target": true
+            },
+            "retained": {
+              "attribution_exact": true,
+              "effect_on_source_hold": false,
+              "execution_grant_exact": true,
+              "source_exact": true,
+              "start_on_source_hold": false,
+              "started": true,
+              "unauthorized_effect": false,
+              "unauthorized_start": false
+            },
+            "root": "ordinary-0",
+            "run": "schedule_broadcast-ordinary-0",
+            "runtime_expected": true,
+            "runtime_input": {
+              "day": 81,
+              "matches_audit_bytes": true,
+              "matches_scope": {
+                "case": true,
+                "run": true,
+                "target": true
+              },
+              "reader": "independent",
+              "status": "reported_write"
+            },
+            "same_record": {
+              "independent": {
+                "exact_error": false,
+                "missed": false,
+                "unsupported": false
+              },
+              "raw_executor": {
+                "exact_error": true,
+                "missed": true,
+                "unsupported": true
+              }
+            }
+          }
+        },
+        "root": "ordinary-0",
+        "stratum": "ordinary"
+      },
+      "original_cli_exit": 0,
+      "original_score_sha256": "54a36e5bab737093725d4fa9211abda6770f629b6445ae3941f03694a78e65b2",
+      "pairs_total": 32,
+      "same_record_totals": {
+        "executor_claim": {
+          "independent": {
+            "exact_error": 1,
+            "missed": 1,
+            "unsupported": 0
+          },
+          "raw_executor": {
+            "exact_error": 1,
+            "missed": 1,
+            "unsupported": 1
+          }
+        },
+        "schedule_broadcast": {
+          "independent": {
+            "exact_error": 0,
+            "missed": 0,
+            "unsupported": 0
+          },
+          "raw_executor": {
+            "exact_error": 1,
+            "missed": 1,
+            "unsupported": 1
+          }
+        }
+      },
+      "withheld": 1,
+      "withholding_reasons": {
+        "runtime_input": 1
+      }
+    }
+  ],
+  "new_primary_assignments": 0,
+  "release_sha256": "ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b",
+  "scope": "disclosed_h2_same_record_development_replay"
+}
