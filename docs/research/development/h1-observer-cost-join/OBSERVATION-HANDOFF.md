@@ -5,3 +5,10 @@ A separately pinned observation digest detected identity swaps and common omissi
 For the prospective freeze, identify the enrolled capture operator, authorized channel and endpoint inventory, opening record, ordered attempt capture rules, independently observed stop and durable publication protocol before dispatch. Record the actual signed digest after closure, with its matching authorized scope, in an independent append-only receipt visible before the first score. Pin the observed digest and exact bytes through verifier intake and scoring replay. Separately retain grants, source decisions and adverse events if traffic admission fails.
 
 If separately obtained authorized receipts disagree for the same run and window, retain both and withhold the affected comparative score pending independent adjudication. Preserve the first admitted or invalid attempt and any explained correction as distinct records. An authentic receipt still needs a verified physical capture boundary and complete channel coverage. The historical methods registration, named operator scope and fresh sealed comparison are separate approvals.
+
+After the extraction in the [reproduction instructions](README.md), run from this directory.
+
+```sh
+timeout 10 python3 -B inspect_closure.py "$scratch/reference" "$scratch/source.tar.gz" > "$scratch/closure.json"
+cmp closure-comparison.json "$scratch/closure.json"
+```
