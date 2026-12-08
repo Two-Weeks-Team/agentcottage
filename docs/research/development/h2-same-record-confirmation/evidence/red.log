@@ -1,0 +1,6 @@
+argv: python3 -B docs/research/development/h2-same-record-confirmation/test_confirmation.py -v
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-same-record-confirmation/test_confirmation.py", line 9, in <module>
+    from confirmation import compare_pair, project_record
+ModuleNotFoundError: No module named 'confirmation'
+exit=1
