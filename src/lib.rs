@@ -238,6 +238,8 @@ pub enum Error {
     M2EffectUncertain,
     #[error("OS randomness for M2 enrollment is unavailable")]
     M2RandomUnavailable,
+    #[error("OS clock for M2 is unavailable")]
+    M2ClockUnavailable,
     #[error("M2 settlement requires signed independent read-back")]
     M2SignedSettlementRequired,
     #[error("M2 handoff requires the exact independently confirmed origin evidence")]

@@ -2566,7 +2566,7 @@ fn m2_cli_completes_one_anchor_pilot_and_recovers_the_original_envelopes() {
             String::from_utf8_lossy(&output.stderr)
         );
         assert!(output.stdout.is_empty(), "{name} unexpectedly used stdout");
-        if code == 2 {
+        if code == 2 || code == 3 {
             assert!(!output_path.exists(), "{name} wrote an invalid result");
         } else {
             assert_eq!(
@@ -2623,11 +2623,28 @@ fn m2_cli_completes_one_anchor_pilot_and_recovers_the_original_envelopes() {
         2,
     );
     assert!(!pilot.manifest.receiver_journal.exists());
+    let not_a_directory = private.join("not-a-directory");
+    fs::write(&not_a_directory, b"unchanged").unwrap();
+    cli("verify-anchor", "not-a-directory/result.json", &[], 3);
+    assert_eq!(fs::read(not_a_directory).unwrap(), b"unchanged");
+    if rustix::process::geteuid().as_raw() != 0 {
+        let blocked = private.join("unwritable-output");
+        fs::create_dir(&blocked).unwrap();
+        fs::set_permissions(&blocked, fs::Permissions::from_mode(0o500)).unwrap();
+        cli("verify-anchor", "unwritable-output/result.json", &[], 3);
+        fs::set_permissions(&blocked, fs::Permissions::from_mode(0o700)).unwrap();
+    }
     let preparation = cli(
         "receiver-register",
         "preparation.json",
         &[conn, executor],
         0,
+    );
+    cli(
+        "receiver-register",
+        "receiver-register-file-failure.json",
+        &[conn, executor],
+        3,
     );
     let baseline = cli(
         "observer-baseline",
@@ -2635,6 +2652,16 @@ fn m2_cli_completes_one_anchor_pilot_and_recovers_the_original_envelopes() {
         &[conn, observer, &preparation],
         0,
     );
+    let blocker = rusqlite::Connection::open(&pilot.path).unwrap();
+    blocker.execute_batch("BEGIN IMMEDIATE;").unwrap();
+    cli(
+        "origin-prepare",
+        "locked-ledger-result.json",
+        &[conn, owner, &preparation, &baseline],
+        3,
+    );
+    blocker.execute_batch("ROLLBACK;").unwrap();
+    drop(blocker);
     cli(
         "origin-prepare",
         "prepared.json",
@@ -2698,6 +2725,26 @@ fn m2_cli_completes_one_anchor_pilot_and_recovers_the_original_envelopes() {
         &[conn, owner, &request, &route],
         0,
     );
+    if rustix::process::geteuid().as_raw() != 0 {
+        let readonly_path = &pilot.manifest.receiver_journal;
+        let proof = cli(
+            "observer-route-start",
+            "readonly-journal-route.json",
+            &[conn, observer, &request, &start],
+            0,
+        );
+        fs::set_permissions(readonly_path, fs::Permissions::from_mode(0o400)).unwrap();
+        let journal_before = fs::read(readonly_path).unwrap();
+        cli(
+            "receiver-apply",
+            "readonly-journal-result.json",
+            &[conn, executor, &request, &start, &append, &proof],
+            3,
+        );
+        assert_eq!(fs::read(readonly_path).unwrap(), journal_before);
+        assert_eq!(fs::read(&readme).unwrap(), BEFORE);
+        fs::set_permissions(readonly_path, fs::Permissions::from_mode(0o600)).unwrap();
+    }
     let application_route = cli(
         "observer-route-start",
         "apply-route.json",

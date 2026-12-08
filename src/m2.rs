@@ -45,12 +45,15 @@ ANCHOR is JSON with payload bytes, the four public keys in keys, and signatures
 in owner, executor, observer, successor order. PIN is the independently supplied
 64-digit hex public roster pin. CONNECTION is independently observed route JSON.
 Role key files contain exactly 32 raw Ed25519 seed bytes. Store them outside a
-Git repository in a 0700 parent directory with file mode 0600.
+Git repository in a 0700 parent directory with file mode 0600, owned by
+the effective user running the command.
 The origin commands open the pre-enrolled product ledger at the signed path.
 The binary uses OS UTC time. Carry files over the approved route outside the CLI.
 OUT names a new file. Signed receipts are written as original envelopes.
 Handoff results carry the original offer and acceptance bytes in JSON arrays.
-Exit 0 means success, 1 means denied or held, and 2 means invalid input.
+Exit 0 means success. Exit 1 means a refusal or hold was recorded.
+Exit 2 means invalid input. Exit 3 means a procedure failed. Inspect and
+recover from the enrolled journals before retrying.
 ";
 
 #[derive(Deserialize)]
@@ -66,12 +69,17 @@ enum Failure {
     Input(&'static str),
     InvalidEvidence(Error),
     Held(Error),
-    Output,
+    Procedure(&'static str),
 }
 
 impl From<Error> for Failure {
     fn from(error: Error) -> Self {
         match error {
+            Error::StateFile(_) | Error::Sqlite(_) | Error::UnsupportedSchema(_) => {
+                Self::Procedure("local state or journal operation failed")
+            }
+            Error::M2ClockUnavailable => Self::Procedure("OS clock is unavailable"),
+            Error::M2RandomUnavailable => Self::Procedure("OS randomness is unavailable"),
             Error::M2InvalidAnchor
             | Error::M2SignatureDenied
             | Error::M2InvalidPayload
@@ -84,16 +92,6 @@ impl From<Error> for Failure {
     }
 }
 
-impl Failure {
-    fn invalid_message(&self) -> Option<String> {
-        match self {
-            Self::Input(message) => Some((*message).into()),
-            Self::InvalidEvidence(error) => Some(error.to_string()),
-            Self::Held(_) | Self::Output => None,
-        }
-    }
-}
-
 struct Reply {
     bytes: Vec<u8>,
     denied: bool,
@@ -101,7 +99,8 @@ struct Reply {
 
 impl Reply {
     fn json(value: &impl Serialize) -> Result<Self, Failure> {
-        let bytes = serde_json::to_vec(value).map_err(|_| Failure::Output)?;
+        let bytes =
+            serde_json::to_vec(value).map_err(|_| Failure::Procedure("cannot serialize result"))?;
         Ok(Self::raw(bytes, false))
     }
 
@@ -120,27 +119,40 @@ pub(super) fn main(arguments: &[OsString]) -> ExitCode {
         print!("{HELP}");
         return ExitCode::SUCCESS;
     }
-    let result = run(arguments, os_clock);
+    report(run(arguments, os_clock))
+}
+
+fn report(result: Result<bool, Failure>) -> ExitCode {
     match result {
-        Ok(reply) => ExitCode::from(u8::from(reply)),
-        Err(error) => {
-            if let Some(message) = error.invalid_message() {
-                eprintln!("m2: {message}");
-                ExitCode::from(2)
-            } else {
-                eprintln!("m2: result could not be recorded; recover from the enrolled journal");
-                ExitCode::FAILURE
-            }
+        Ok(denied) => ExitCode::from(u8::from(denied)),
+        Err(Failure::Input(message)) => {
+            eprintln!("m2: {message}");
+            ExitCode::from(2)
+        }
+        Err(Failure::InvalidEvidence(error)) => {
+            eprintln!("m2: {error}");
+            ExitCode::from(2)
+        }
+        Err(Failure::Procedure(reason)) => {
+            eprintln!("m2: {reason}; inspect the enrolled journals before retrying");
+            ExitCode::from(3)
+        }
+        Err(Failure::Held(_)) => {
+            eprintln!("m2: result was not recorded; inspect the enrolled journals before retrying");
+            ExitCode::from(3)
         }
     }
 }
 
 fn os_clock() -> Result<i64, Error> {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
+    unix_seconds(SystemTime::now())
+}
+
+fn unix_seconds(now: SystemTime) -> Result<i64, Error> {
+    now.duration_since(UNIX_EPOCH)
         .ok()
         .and_then(|duration| i64::try_from(duration.as_secs()).ok())
-        .ok_or(Error::M2RequestExpired)
+        .ok_or(Error::M2ClockUnavailable)
 }
 
 fn run(arguments: &[OsString], clock: impl Fn() -> Result<i64, Error>) -> Result<bool, Failure> {
@@ -162,14 +174,7 @@ fn run(arguments: &[OsString], clock: impl Fn() -> Result<i64, Error>) -> Result
     let args = arguments.iter().map(PathBuf::from).collect::<Vec<_>>();
     let reply = match run.step(step, &args) {
         Err(Failure::Held(error)) => {
-            // OS and SQLite diagnostics may contain local paths and payload text.
-            let reason = match error {
-                Error::StateFile(_) | Error::Sqlite(_) => {
-                    "local operation failed; inspect the journals".into()
-                }
-                error => error.to_string(),
-            };
-            Reply::json(&json!({"status": "held", "reason": reason}))?.denied()
+            Reply::json(&json!({"status": "held", "reason": error.to_string()}))?.denied()
         }
         other => other?,
     };
@@ -231,13 +236,15 @@ impl<C: Fn() -> Result<i64, Error>> Run<C> {
         let connection = self.connection(connection)?;
         let key = self.key(key, self.keys.owner)?;
         let path = &self.anchor.scope().origin_journal;
-        if !path
+        let metadata = path
             .symlink_metadata()
-            .is_ok_and(|metadata| metadata.is_file())
-            || path.canonicalize().ok().as_ref() != Some(path)
-        {
+            .map_err(|_| Failure::Procedure("cannot inspect the enrolled origin ledger"))?;
+        let canonical = path
+            .canonicalize()
+            .map_err(|_| Failure::Procedure("cannot resolve the enrolled origin ledger"))?;
+        if !metadata.is_file() || canonical != *path {
             return Err(Failure::Input(
-                "enrolled origin ledger must exist at its canonical path",
+                "origin ledger must be at its canonical path",
             ));
         }
         let ledger = Ledger::open_existing(path)?;
@@ -377,10 +384,10 @@ impl<C: Fn() -> Result<i64, Error>> Run<C> {
                     &key,
                     clock,
                 )?;
-                let signed: M2Envelope =
-                    serde_json::from_slice(&bytes).map_err(|_| Failure::Output)?;
-                let terminal: M2ReceiverTerminal =
-                    serde_json::from_slice(&signed.payload).map_err(|_| Failure::Output)?;
+                let signed: M2Envelope = serde_json::from_slice(&bytes)
+                    .map_err(|_| Failure::Procedure("cannot decode local result"))?;
+                let terminal: M2ReceiverTerminal = serde_json::from_slice(&signed.payload)
+                    .map_err(|_| Failure::Procedure("cannot decode local result"))?;
                 Ok(Reply::raw(
                     bytes,
                     terminal.outcome == M2TerminalOutcome::SealedAbsent,
@@ -454,8 +461,8 @@ impl<C: Fn() -> Result<i64, Error>> Run<C> {
                     &key,
                     clock,
                 )?;
-                let readback: M2Readback =
-                    serde_json::from_slice(&envelope.payload).map_err(|_| Failure::Output)?;
+                let readback: M2Readback = serde_json::from_slice(&envelope.payload)
+                    .map_err(|_| Failure::Procedure("cannot decode local result"))?;
                 let mut reply = Reply::json(&envelope)?;
                 reply.denied = readback.checkout.is_none();
                 Ok(reply)
@@ -575,4 +582,20 @@ impl<C: Fn() -> Result<i64, Error>> Run<C> {
 
 fn read_optional(paths: &[PathBuf]) -> Result<Option<Vec<u8>>, Failure> {
     paths.first().map(|path| files::read(path)).transpose()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::Duration;
+
+    #[test]
+    fn invalid_os_clock_produces_procedure_exit() {
+        let result = unix_seconds(UNIX_EPOCH - Duration::from_secs(1));
+        assert!(matches!(result, Err(Error::M2ClockUnavailable)));
+        assert_eq!(
+            report(result.map(|_| false).map_err(Failure::from)),
+            ExitCode::from(3)
+        );
+    }
 }

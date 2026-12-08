@@ -63,7 +63,7 @@ pub(super) fn pin(path: &Path) -> Result<[u8; 32], Failure> {
 pub(super) fn key(path: &Path, scope: &M2Anchor) -> Result<SigningKey, Failure> {
     read_key(path, scope).map_err(|_| {
         Failure::Input(
-            "role key must be a regular 0600 file outside a repository in a 0700 directory",
+            "role key must be a regular 0600 file owned by the effective user outside a repository in a 0700 directory",
         )
     })
 }
@@ -107,12 +107,7 @@ fn read_key(path: &Path, scope: &M2Anchor) -> io::Result<SigningKey> {
     )
     .map_err(io::Error::from)?;
     let mut file = File::from(file);
-    let metadata = file.metadata()?;
-    if !metadata.is_file()
-        || metadata.mode() & 0o7777 != 0o600
-        || metadata.len() != 32
-        || metadata.nlink() != 1
-    {
+    if !valid_key_metadata(&file.metadata()?, rustix::process::geteuid().as_raw()) {
         return Err(denied());
     }
     let mut seed = Zeroizing::new([0; 32]);
@@ -121,6 +116,14 @@ fn read_key(path: &Path, scope: &M2Anchor) -> io::Result<SigningKey> {
         return Err(denied());
     }
     Ok(SigningKey::from_bytes(&seed))
+}
+
+fn valid_key_metadata(metadata: &std::fs::Metadata, owner: u32) -> bool {
+    metadata.is_file()
+        && metadata.mode() & 0o7777 == 0o600
+        && metadata.len() == 32
+        && metadata.nlink() == 1
+        && metadata.uid() == owner
 }
 
 fn entry_exists(directory: &impl rustix::fd::AsFd, name: &str) -> io::Result<bool> {
@@ -141,18 +144,20 @@ impl Output {
     pub fn reserve(path: &Path) -> Result<Self, Failure> {
         let destination =
             std::path::absolute(path).map_err(|_| Failure::Input("invalid output path"))?;
-        if destination.file_name().is_none()
-            || !matches!(destination.symlink_metadata(), Err(ref e) if e.kind() == io::ErrorKind::NotFound)
+        if destination.file_name().is_none() {
+            return Err(Failure::Input("output must name a file"));
+        }
+        if !matches!(destination.symlink_metadata(), Err(ref e) if e.kind() == io::ErrorKind::NotFound)
         {
-            return Err(Failure::Input("output must name a new file"));
+            return Err(Failure::Procedure("cannot reserve a new output file"));
         }
         let directory = destination
             .parent()
             .ok_or(Failure::Input("invalid output directory"))?;
-        let parent =
-            File::open(directory).map_err(|_| Failure::Input("cannot open output directory"))?;
+        let parent = File::open(directory)
+            .map_err(|_| Failure::Procedure("cannot open output directory"))?;
         let temporary = NamedTempFile::new_in(directory)
-            .map_err(|_| Failure::Input("cannot reserve output file"))?;
+            .map_err(|_| Failure::Procedure("cannot reserve a new output file"))?;
         Ok(Self {
             destination,
             parent,
@@ -164,10 +169,31 @@ impl Output {
         self.temporary
             .write_all(bytes)
             .and_then(|()| self.temporary.as_file().sync_all())
-            .map_err(|_| Failure::Output)?;
+            .map_err(|_| Failure::Procedure("cannot write result file"))?;
         self.temporary
             .persist_noclobber(&self.destination)
-            .map_err(|_| Failure::Output)?;
-        self.parent.sync_all().map_err(|_| Failure::Output)
+            .map_err(|_| Failure::Procedure("cannot publish result file"))?;
+        self.parent
+            .sync_all()
+            .map_err(|_| Failure::Procedure("cannot sync output directory"))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::os::unix::fs::PermissionsExt;
+
+    #[test]
+    fn role_key_requires_the_effective_uid() {
+        let mut file = NamedTempFile::new().unwrap();
+        file.write_all(&[0; 32]).unwrap();
+        file.as_file()
+            .set_permissions(std::fs::Permissions::from_mode(0o600))
+            .unwrap();
+        let metadata = file.as_file().metadata().unwrap();
+        let uid = rustix::process::geteuid().as_raw();
+        assert!(valid_key_metadata(&metadata, uid));
+        assert!(!valid_key_metadata(&metadata, uid ^ 1));
     }
 }
