@@ -127,7 +127,15 @@ impl M2Receiver {
         }
         let now = clock()?;
         super::require_fresh(&request, now)?;
-        evidence::verify_route(anchor, connection, route_proof, request_digest, false, now)?;
+        evidence::verify_route(
+            anchor,
+            connection,
+            route_proof,
+            request_digest,
+            false,
+            request.issued_at..request.expires_at,
+            now,
+        )?;
         let offline = M2OfflineDenial {
             anchor_digest: anchor.digest(),
             preparation_digest: preparation.digest(),
@@ -250,6 +258,7 @@ fn verify_offline(
         proof,
         denial.request_digest,
         false,
+        request.issued_at..request.expires_at,
         denial.refused_at,
     )?;
     Ok(denial)
@@ -302,6 +311,7 @@ pub(super) fn verify_revocation(
         proof,
         denial.request_digest,
         true,
+        request.issued_at..request.expires_at,
         denial.refused_at,
     )?;
     Ok(denial)

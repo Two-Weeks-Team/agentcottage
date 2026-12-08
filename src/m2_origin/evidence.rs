@@ -5,11 +5,12 @@ use super::{
 use crate::{Error, sha256};
 use ed25519_dalek::{Signer, SigningKey};
 use serde::{Deserialize, Serialize};
+use std::ops::Range;
 
 pub const M2_ROUTE_DOMAIN: &str = "agentcottage/m2/route-observation/v1";
 pub const M2_TERMINAL_DOMAIN: &str = "agentcottage/m2/receiver-terminal/v1";
 pub const M2_READBACK_DOMAIN: &str = "agentcottage/m2/readback/v1";
-const CLOCK_TOLERANCE_SECONDS: u64 = 2;
+const CLOCK_TOLERANCE_SECONDS: i64 = 2;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -113,13 +114,24 @@ pub(super) fn verify_route(
     proof: &M2Envelope,
     subject: [u8; 32],
     reachable: bool,
+    subject_window: Range<i64>,
     now: i64,
 ) -> Result<M2RouteObservation, Error> {
     let evidence = verify_route_binding(anchor, connection, proof, subject, reachable)?;
-    if evidence.observed_at.abs_diff(now) > CLOCK_TOLERANCE_SECONDS {
+    if !observation_is_fresh(evidence.observed_at, &subject_window, now) {
         return Err(Error::M2RouteEvidenceMismatch);
     }
     Ok(evidence)
+}
+
+fn observation_is_fresh(observed_at: i64, subject_window: &Range<i64>, now: i64) -> bool {
+    let lifetime = subject_window
+        .end
+        .saturating_sub(subject_window.start)
+        .min(super::START_SECONDS);
+    subject_window.contains(&observed_at)
+        && observed_at <= now.saturating_add(CLOCK_TOLERANCE_SECONDS)
+        && now <= observed_at.saturating_add(lifetime + CLOCK_TOLERANCE_SECONDS)
 }
 
 pub(super) fn verify_route_binding(
@@ -211,6 +223,7 @@ pub(super) fn verify_terminal(
                 proof,
                 binding.start_digest,
                 true,
+                start.issued_at..start.expires_at,
                 terminal.recorded_at,
             )?;
             (start.issued_at..start.expires_at).contains(&terminal.recorded_at)
@@ -237,5 +250,31 @@ pub(super) fn require_receiver_fresh(start: &M2StartReceipt, now: i64) -> Result
         Ok(())
     } else {
         Err(Error::M2RequestExpired)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::observation_is_fresh;
+
+    #[test]
+    fn route_observation_allows_two_seconds_of_future_clock_skew() {
+        assert!(observation_is_fresh(104, &(100..130), 102));
+        assert!(!observation_is_fresh(105, &(100..130), 102));
+    }
+
+    #[test]
+    fn route_observation_age_uses_the_signed_lifetime_plus_skew() {
+        assert!(observation_is_fresh(100, &(100..130), 132));
+        assert!(!observation_is_fresh(100, &(100..130), 133));
+        assert!(observation_is_fresh(100, &(100..107), 109));
+        assert!(!observation_is_fresh(100, &(100..107), 110));
+    }
+
+    #[test]
+    fn route_observation_must_be_inside_the_signed_subject_window() {
+        assert!(!observation_is_fresh(99, &(100..130), 100));
+        assert!(observation_is_fresh(100, &(100..130), 100));
+        assert!(!observation_is_fresh(130, &(100..130), 129));
     }
 }

@@ -239,7 +239,15 @@ impl Ledger {
         let now = clock()?;
         require_fresh(&request, now)?;
         let request_digest = envelope.digest();
-        evidence::verify_route(anchor, connection, route_proof, request_digest, true, now)?;
+        evidence::verify_route(
+            anchor,
+            connection,
+            route_proof,
+            request_digest,
+            true,
+            request.issued_at..request.expires_at,
+            now,
+        )?;
         if let Some((current_epoch, cutoff_at)) = cutoff {
             if cutoff_at > now {
                 return Err(Error::M2RequestExpired);
@@ -320,6 +328,7 @@ impl Ledger {
             route_proof,
             request_digest,
             true,
+            request.issued_at..request.expires_at,
             commit_time,
         )?;
         tx.commit()?;
@@ -601,6 +610,7 @@ fn recover_on(
                 &proof,
                 stored.request_digest,
                 true,
+                request.issued_at..request.expires_at,
                 stored.started_at,
             )?;
             Ok::<_, Error>(proof.digest())

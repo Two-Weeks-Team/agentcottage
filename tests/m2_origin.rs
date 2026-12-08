@@ -1163,7 +1163,7 @@ fn offline_disposition_is_final_for_the_exact_unissued_request_after_reconnectio
         || Ok(15),
     )
     .unwrap();
-    let online = run.route(run.request.digest(), 16, true);
+    let online = run.route(run.request.digest(), 22, true);
     let mut ledger = run.pilot.ledger();
     assert!(matches!(
         ledger.issue_m2_start(
@@ -1184,7 +1184,7 @@ fn offline_disposition_is_final_for_the_exact_unissued_request_after_reconnectio
             &run.request,
             &offline,
             &run.pilot.keys[1],
-            || Ok(15),
+            || Ok(21),
         )
         .unwrap();
     run.receiver = M2Receiver::open(&run.anchor, &run.pilot.manifest.receiver_journal).unwrap();
@@ -1234,7 +1234,7 @@ fn offline_disposition_is_final_for_the_exact_unissued_request_after_reconnectio
             &run.request,
             &run.pilot.keys[0],
             &online,
-            || Ok(16)
+            || Ok(22)
         ),
         Err(Error::M2OfflineFinal)
     ));
@@ -1452,7 +1452,7 @@ fn stale_exact_request_gets_a_verifiable_refusal_and_keeps_the_original_start() 
             &run.request,
             &run.pilot.keys[0],
             &route,
-            || Ok(20),
+            || Ok(24),
         )
         .unwrap()
     else {
@@ -1723,9 +1723,15 @@ fn independent_route_and_clock_must_match_before_issuance_and_receiver_apply() {
         &run.pilot.keys[2],
     );
     let mut ledger = run.pilot.ledger();
-    let stale_proof = run.route(run.request.digest(), 10, true);
+    let before_request = run.route(run.request.digest(), 14, true);
+    let too_far_in_future = run.route(run.request.digest(), 19, true);
     let wrong_subject = run.route([7; 32], 16, true);
-    for proof in [&wrong_proof, &stale_proof, &wrong_subject] {
+    for proof in [
+        &wrong_proof,
+        &before_request,
+        &too_far_in_future,
+        &wrong_subject,
+    ] {
         assert!(matches!(
             ledger.issue_m2_start(
                 &run.anchor,
@@ -1744,7 +1750,7 @@ fn independent_route_and_clock_must_match_before_issuance_and_receiver_apply() {
         request: &run.request,
         start: &start,
     };
-    let expiry_mismatch = run.route(sha256(&start), 10, true);
+    let before_start = run.route(sha256(&start), 15, true);
     assert!(matches!(
         run.receiver.apply(
             &run.anchor,
@@ -1752,7 +1758,7 @@ fn independent_route_and_clock_must_match_before_issuance_and_receiver_apply() {
             M2Apply {
                 delivery,
                 append: b"\nnew line",
-                route_proof: &expiry_mismatch
+                route_proof: &before_start
             },
             &run.pilot.keys[1],
             || Ok(17),
@@ -1760,6 +1766,58 @@ fn independent_route_and_clock_must_match_before_issuance_and_receiver_apply() {
         Err(Error::M2RouteEvidenceMismatch)
     ));
     assert_eq!(std::fs::read(&run.readme).unwrap(), BEFORE);
+}
+
+#[test]
+fn route_proofs_survive_delivery_delay_but_cannot_extend_start_expiry() {
+    let mut run = ReceiverPilot::new();
+    let mut ledger = run.pilot.ledger();
+    let request_proof = run.route(run.request.digest(), 15, true);
+    let M2StartAttempt::Issued(start) = ledger
+        .issue_m2_start(
+            &run.anchor,
+            &run.pilot.connection,
+            &run.request,
+            &run.pilot.keys[0],
+            &request_proof,
+            || Ok(21),
+        )
+        .unwrap()
+    else {
+        panic!("expected issuance within the signed request window");
+    };
+    let apply_proof = run.route(sha256(&start), 22, true);
+    let delivery = M2Delivery {
+        request: &run.request,
+        start: &start,
+    };
+    let mut apply = |time| {
+        run.receiver.apply(
+            &run.anchor,
+            &run.pilot.connection,
+            M2Apply {
+                delivery,
+                append: b"\nnew line",
+                route_proof: &apply_proof,
+            },
+            &run.pilot.keys[1],
+            || Ok(time),
+        )
+    };
+    assert!(matches!(apply(30), Err(Error::M2RequestExpired)));
+    assert_eq!(std::fs::read(&run.readme).unwrap(), BEFORE);
+    let receipt = apply(29).unwrap();
+    assert_eq!(std::fs::read(&run.readme).unwrap(), AFTER);
+
+    let mut reopened = M2Receiver::open(&run.anchor, &run.pilot.manifest.receiver_journal).unwrap();
+    assert_eq!(reopened.recover(&run.anchor, delivery).unwrap(), receipt);
+    assert_eq!(
+        run.pilot
+            .ledger()
+            .recover_m2_start(&run.anchor, &run.pilot.connection, &run.request)
+            .unwrap(),
+        start
+    );
 }
 
 #[test]
