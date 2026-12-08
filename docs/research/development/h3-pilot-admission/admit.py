@@ -79,6 +79,18 @@ def verified_statement(payload, role, pins, first_start, issues):
     return statement["body"]
 
 
+def retain_withdrawal(row, assigned, issues):
+    if not isinstance(row, dict) or not nonempty(row.get("episode")) or not nonempty(row.get("subject")):
+        return
+    if row["episode"] not in assigned:
+        return
+    episode, block = assigned[row["episode"]]
+    withdrawn = row.get("withdrawn_at_ms")
+    if (row.get("operator") == episode["operator_id"] and type(withdrawn) is int
+            and 0 <= withdrawn < block["window_end_unix_ms"]):
+        issues.add("known_withdrawal")
+
+
 def validate_enrollment(body, assigned, issues):
     verified, subjects = set(), set()
     rows = body.get("rows")
@@ -86,6 +98,7 @@ def validate_enrollment(body, assigned, issues):
         issues.add("enrollment_structure_invalid")
         return subjects
     for row in rows:
+        retain_withdrawal(row, assigned, issues)
         if (not isinstance(row, dict)
                 or not all(nonempty(row.get(key)) for key in ("episode", "operator", "subject", *ENROLLMENT_REFERENCE_FIELDS))
                 or any(type(row.get(key)) is not int for key in ("valid_from_ms", "valid_until_ms"))
@@ -108,8 +121,6 @@ def validate_enrollment(body, assigned, issues):
         subjects.add(row["subject"])
         if not row["valid_from_ms"] <= block["window_start_unix_ms"] < block["window_end_unix_ms"] <= row["valid_until_ms"]:
             issues.add("enrollment_window_uncovered")
-        if row.get("withdrawn_at_ms") is not None and row["withdrawn_at_ms"] < block["window_end_unix_ms"]:
-            issues.add("known_withdrawal")
     if assigned.keys() - verified:
         issues.add("missing_enrollment")
     return subjects

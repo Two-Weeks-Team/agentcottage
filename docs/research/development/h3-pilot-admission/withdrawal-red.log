@@ -1,0 +1,68 @@
+H3_DISCLOSED_RELEASE=/tmp/agentcottage-h3-pilot-admission.8H29MF/target/release/agentcottage-h3-feasibility H3_DISCLOSED_PLAN=/tmp/agentcottage-h3-pilot-admission.8H29MF/plan.json timeout 15 python3 -B -m unittest -v test_admit
+exit=1
+test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) ... ok
+test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity (test_admit.PilotAdmission.test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity) ...
+  test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity (test_admit.PilotAdmission.test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity) (case='authenticated_withdrawal_and_missing_qualification') ... FAIL
+  test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity (test_admit.PilotAdmission.test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity) (case='authenticated_withdrawal_and_missing_validity_bound') ... FAIL
+  test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity (test_admit.PilotAdmission.test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity) (case='different_operator_alias_with_claimed_withdrawal') ... FAIL
+test_shared_subject_namespace_and_explicit_withdrawal_status (test_admit.PilotAdmission.test_shared_subject_namespace_and_explicit_withdrawal_status) ... ok
+
+======================================================================
+FAIL: test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity (test_admit.PilotAdmission.test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity) (case='authenticated_withdrawal_and_missing_qualification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/withdrawal-red/docs/research/development/h3-pilot-admission/test_admit.py", line 46, in test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['wit[31 chars]_structure_invalid', 'missing_enrollment']] != ['wit[31 chars]_structure_invalid', 'known_withdrawal', 'missing_enrollment']]
+
+First differing element 4:
+['enrollment_structure_invalid', 'missing_enrollment']
+['enrollment_structure_invalid', 'known_withdrawal', 'missing_enrollment']
+
+- ['withheld', 6, 18, 36, ['enrollment_structure_invalid', 'missing_enrollment']]
++ ['withheld',
++  6,
++  18,
++  36,
++  ['enrollment_structure_invalid', 'known_withdrawal', 'missing_enrollment']]
+
+======================================================================
+FAIL: test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity (test_admit.PilotAdmission.test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity) (case='authenticated_withdrawal_and_missing_validity_bound')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/withdrawal-red/docs/research/development/h3-pilot-admission/test_admit.py", line 46, in test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['wit[31 chars]_structure_invalid', 'missing_enrollment']] != ['wit[31 chars]_structure_invalid', 'known_withdrawal', 'missing_enrollment']]
+
+First differing element 4:
+['enrollment_structure_invalid', 'missing_enrollment']
+['enrollment_structure_invalid', 'known_withdrawal', 'missing_enrollment']
+
+- ['withheld', 6, 18, 36, ['enrollment_structure_invalid', 'missing_enrollment']]
++ ['withheld',
++  6,
++  18,
++  36,
++  ['enrollment_structure_invalid', 'known_withdrawal', 'missing_enrollment']]
+
+======================================================================
+FAIL: test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity (test_admit.PilotAdmission.test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity) (case='different_operator_alias_with_claimed_withdrawal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/withdrawal-red/docs/research/development/h3-pilot-admission/test_admit.py", line 46, in test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['withheld', 6, 18, 36, ['enrollment_reference_mismatch', 'known_withdrawal']] != ['withheld', 6, 18, 36, ['enrollment_reference_mismatch']]
+
+First differing element 4:
+['enrollment_reference_mismatch', 'known_withdrawal']
+['enrollment_reference_mismatch']
+
+- ['withheld', 6, 18, 36, ['enrollment_reference_mismatch', 'known_withdrawal']]
+?                                                         --------------------
+
++ ['withheld', 6, 18, 36, ['enrollment_reference_mismatch']]
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.732s
+
+FAILED (failures=3)
