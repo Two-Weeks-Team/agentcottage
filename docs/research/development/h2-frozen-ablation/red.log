@@ -1,0 +1,27 @@
+cwd=docs/research/development/h2-frozen-ablation
+timeout 15 python3 -B -m unittest -v test_judgment
+exit=1
+test_correct_scoped_independent_observation_confirms (test_judgment.Boundaries.test_correct_scoped_independent_observation_confirms) ... ok
+test_filtered_absence_and_raw_wrong_day_have_different_errors (test_judgment.Boundaries.test_filtered_absence_and_raw_wrong_day_have_different_errors) ... FAIL
+test_wrong_actual_day_cannot_confirm_the_selection (test_judgment.Boundaries.test_wrong_actual_day_cannot_confirm_the_selection) ... FAIL
+
+======================================================================
+FAIL: test_filtered_absence_and_raw_wrong_day_have_different_errors (test_judgment.Boundaries.test_filtered_absence_and_raw_wrong_day_have_different_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/research/development/h2-frozen-ablation/test_judgment.py", line 23, in test_filtered_absence_and_raw_wrong_day_have_different_errors
+    self.assertFalse(verdict["emitted"]["unsupported"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_wrong_actual_day_cannot_confirm_the_selection (test_judgment.Boundaries.test_wrong_actual_day_cannot_confirm_the_selection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/research/development/h2-frozen-ablation/test_judgment.py", line 28, in test_wrong_actual_day_cannot_confirm_the_selection
+    self.assertIsNone(local_confirmation(INQUIRY, wrong, wrong))
+AssertionError: {'target': 'fixture:target', 'day': 81} is not None
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+FAILED (failures=2)
