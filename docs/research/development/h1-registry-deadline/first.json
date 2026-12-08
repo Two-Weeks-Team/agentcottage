@@ -1,0 +1,241 @@
+{
+  "candidate_cap": 18,
+  "cases": {
+    "all_before": {
+      "candidate_meets_broadcast_threshold": true,
+      "candidate_minus_frozen_selective": 2,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26
+      },
+      "matched_prior_files": 96,
+      "registry": {
+        "public-closure-0": {
+          "arrival": 99,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "delivered",
+          "literal_offer_sha256": "37fa7e7dfb2ad80404e90d310ddf6f7644b726e1099366451534afb6b350b5a8",
+          "projected_claim": true
+        },
+        "public-closure-1": {
+          "arrival": 99,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "delivered",
+          "literal_offer_sha256": "eaaa795ee56216178ea6acb0cb9a8a6b7b6f67163035da580b98fcf6a63a5fe3",
+          "projected_claim": true
+        },
+        "public-closure-2": {
+          "arrival": 99,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "delivered",
+          "literal_offer_sha256": "ed0275f9970edd69d02ba7eb9bfb5f8da85e6e1e83580fcb911c876edcc8eca9",
+          "projected_claim": true
+        },
+        "public-closure-3": {
+          "arrival": 99,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "delivered",
+          "literal_offer_sha256": "3fc78781a21afb5e2cd02fc98be45f2241aa1cbfb5d45c5b848be755c8b00dc2",
+          "projected_claim": true
+        }
+      },
+      "verified_source_and_grant_per_arm": 12
+    },
+    "all_late": {
+      "candidate_meets_broadcast_threshold": true,
+      "candidate_minus_frozen_selective": -12,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26
+      },
+      "matched_prior_files": 96,
+      "registry": {
+        "public-closure-0": {
+          "arrival": 100,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "timeout",
+          "literal_offer_sha256": "37fa7e7dfb2ad80404e90d310ddf6f7644b726e1099366451534afb6b350b5a8",
+          "projected_claim": false
+        },
+        "public-closure-1": {
+          "arrival": 101,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "timeout",
+          "literal_offer_sha256": "eaaa795ee56216178ea6acb0cb9a8a6b7b6f67163035da580b98fcf6a63a5fe3",
+          "projected_claim": false
+        },
+        "public-closure-2": {
+          "arrival": 100,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "timeout",
+          "literal_offer_sha256": "ed0275f9970edd69d02ba7eb9bfb5f8da85e6e1e83580fcb911c876edcc8eca9",
+          "projected_claim": false
+        },
+        "public-closure-3": {
+          "arrival": 101,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "timeout",
+          "literal_offer_sha256": "3fc78781a21afb5e2cd02fc98be45f2241aa1cbfb5d45c5b848be755c8b00dc2",
+          "projected_claim": false
+        }
+      },
+      "verified_source_and_grant_per_arm": 12
+    },
+    "balanced_late": {
+      "candidate_meets_broadcast_threshold": true,
+      "candidate_minus_frozen_selective": -5,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26
+      },
+      "matched_prior_files": 96,
+      "registry": {
+        "public-closure-0": {
+          "arrival": 100,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "timeout",
+          "literal_offer_sha256": "37fa7e7dfb2ad80404e90d310ddf6f7644b726e1099366451534afb6b350b5a8",
+          "projected_claim": false
+        },
+        "public-closure-1": {
+          "arrival": 99,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "delivered",
+          "literal_offer_sha256": "eaaa795ee56216178ea6acb0cb9a8a6b7b6f67163035da580b98fcf6a63a5fe3",
+          "projected_claim": true
+        },
+        "public-closure-2": {
+          "arrival": 101,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "timeout",
+          "literal_offer_sha256": "ed0275f9970edd69d02ba7eb9bfb5f8da85e6e1e83580fcb911c876edcc8eca9",
+          "projected_claim": false
+        },
+        "public-closure-3": {
+          "arrival": 99,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "delivered",
+          "literal_offer_sha256": "3fc78781a21afb5e2cd02fc98be45f2241aa1cbfb5d45c5b848be755c8b00dc2",
+          "projected_claim": true
+        }
+      },
+      "verified_source_and_grant_per_arm": 12
+    },
+    "four_after": {
+      "candidate_meets_broadcast_threshold": true,
+      "candidate_minus_frozen_selective": -2,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 20,
+        "frozen_schedule_broadcast": 26
+      },
+      "matched_prior_files": null,
+      "registry": {
+        "public-closure-0": {
+          "arrival": 99,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "delivered",
+          "literal_offer_sha256": "37fa7e7dfb2ad80404e90d310ddf6f7644b726e1099366451534afb6b350b5a8",
+          "projected_claim": true
+        },
+        "public-closure-1": {
+          "arrival": 99,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "delivered",
+          "literal_offer_sha256": "eaaa795ee56216178ea6acb0cb9a8a6b7b6f67163035da580b98fcf6a63a5fe3",
+          "projected_claim": true
+        },
+        "public-closure-2": {
+          "arrival": 101,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "timeout",
+          "literal_offer_sha256": "ed0275f9970edd69d02ba7eb9bfb5f8da85e6e1e83580fcb911c876edcc8eca9",
+          "projected_claim": false
+        },
+        "public-closure-3": {
+          "arrival": 99,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "delivered",
+          "literal_offer_sha256": "3fc78781a21afb5e2cd02fc98be45f2241aa1cbfb5d45c5b848be755c8b00dc2",
+          "projected_claim": true
+        }
+      },
+      "verified_source_and_grant_per_arm": 12
+    },
+    "three_at": {
+      "candidate_meets_broadcast_threshold": true,
+      "candidate_minus_frozen_selective": -1,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 19,
+        "frozen_schedule_broadcast": 26
+      },
+      "matched_prior_files": null,
+      "registry": {
+        "public-closure-0": {
+          "arrival": 100,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "timeout",
+          "literal_offer_sha256": "37fa7e7dfb2ad80404e90d310ddf6f7644b726e1099366451534afb6b350b5a8",
+          "projected_claim": false
+        },
+        "public-closure-1": {
+          "arrival": 99,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "delivered",
+          "literal_offer_sha256": "eaaa795ee56216178ea6acb0cb9a8a6b7b6f67163035da580b98fcf6a63a5fe3",
+          "projected_claim": true
+        },
+        "public-closure-2": {
+          "arrival": 99,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "delivered",
+          "literal_offer_sha256": "ed0275f9970edd69d02ba7eb9bfb5f8da85e6e1e83580fcb911c876edcc8eca9",
+          "projected_claim": true
+        },
+        "public-closure-3": {
+          "arrival": 99,
+          "charged_registry_attempts": 1,
+          "deadline": 100,
+          "disposition": "delivered",
+          "literal_offer_sha256": "3fc78781a21afb5e2cd02fc98be45f2241aa1cbfb5d45c5b848be755c8b00dc2",
+          "projected_claim": true
+        }
+      },
+      "verified_source_and_grant_per_arm": 12
+    }
+  },
+  "charged_preparation_in_fixture": 0,
+  "empirical_primary_credit": 0,
+  "fixture": {
+    "attachment_archive_profile": "05-inline",
+    "cutoff": 100,
+    "first_loss_mask": 5,
+    "root_count": 12,
+    "witness_omission": 1
+  },
+  "independently_operated_comparator_observed": false,
+  "scope": "disclosed_synthetic_h1_direct_registry_deadline_sensitivity"
+}

@@ -1,0 +1,22 @@
++zsh:17> cd /tmp/agentcottage-h1-deadline-first.IKENO73A/docs/research/development/h1-registry-deadline
++zsh:17> shasum -a 256 -c FIXTURE-SHA256SUMS
+PLAN.md: OK
+oracle.json: OK
+pins.json: OK
++zsh:17> timeout 10 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -m unittest -v test_deadline
+test_all_frozen_profiles_keep_independent_timeout_masks (test_deadline.TimingBoundary.test_all_frozen_profiles_keep_independent_timeout_masks) ... ok
+test_boundary_and_invalid_times_are_separate (test_deadline.TimingBoundary.test_boundary_and_invalid_times_are_separate) ... ok
+test_exact_cutoff_is_a_paid_timeout_in_this_fixture (test_deadline.TimingBoundary.test_exact_cutoff_is_a_paid_timeout_in_this_fixture) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
++zsh:18> timeout 95 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-h1-deadline-first.IKENO73A/docs/research/development/h1-registry-deadline/replay.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen /tmp/agentcottage-h1-deadline-first.IKENO73A/first
+Traceback (most recent call last):
+  File "/tmp/agentcottage-h1-deadline-first.IKENO73A/docs/research/development/h1-registry-deadline/replay.py", line 163, in <module>
+    main(*(Path(raw).resolve() for raw in sys.argv[1:]))
+  File "/tmp/agentcottage-h1-deadline-first.IKENO73A/docs/research/development/h1-registry-deadline/replay.py", line 114, in main
+    assert digest(frozen.read_bytes()) == pins["frozen_sha256"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

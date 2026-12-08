@@ -1,0 +1,31 @@
++zsh:19> cd /tmp/agentcottage-h1-deadline-final.XEYDRhg5/docs/research/development/h1-registry-deadline
++zsh:19> shasum -a 256 -c FIXTURE-SHA256SUMS
+PLAN.md: OK
+oracle.json: OK
+pins.json: OK
++zsh:19> timeout 10 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -m unittest -v test_deadline
+test_all_frozen_profiles_keep_independent_timeout_masks (test_deadline.TimingBoundary.test_all_frozen_profiles_keep_independent_timeout_masks) ... ok
+test_boundary_and_invalid_times_are_separate (test_deadline.TimingBoundary.test_boundary_and_invalid_times_are_separate) ... ok
+test_exact_cutoff_is_a_paid_timeout_in_this_fixture (test_deadline.TimingBoundary.test_exact_cutoff_is_a_paid_timeout_in_this_fixture) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
++zsh:20> timeout 95 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-h1-deadline-final.XEYDRhg5/docs/research/development/h1-registry-deadline/replay.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen /tmp/agentcottage-h1-deadline-final.XEYDRhg5/replay
++zsh:21> cmp /tmp/agentcottage-h1-deadline-first.BNIMZZUi/first/captured/first.json /tmp/agentcottage-h1-deadline-final.XEYDRhg5/replay.stdout.json
++zsh:22> diff -qr /tmp/agentcottage-h1-deadline-first.BNIMZZUi/first/captured /tmp/agentcottage-h1-deadline-final.XEYDRhg5/replay/captured
++zsh:23> timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /tmp/agentcottage-h1-deadline-first.BNIMZZUi/first/captured /tmp/agentcottage-h1-deadline-final.XEYDRhg5/first.tar.gz
++zsh:24> timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /tmp/agentcottage-h1-deadline-final.XEYDRhg5/replay/captured /tmp/agentcottage-h1-deadline-final.XEYDRhg5/replay.tar.gz
++zsh:25> cmp /tmp/agentcottage-h1-deadline-final.XEYDRhg5/first.tar.gz /tmp/agentcottage-h1-deadline-final.XEYDRhg5/replay.tar.gz
++zsh:26> timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-h1-deadline-final.XEYDRhg5/docs/research/development/h1-registry-deadline/render.py /tmp/agentcottage-h1-deadline-first.BNIMZZUi/first/captured/first.json /tmp/agentcottage-h1-deadline-final.XEYDRhg5/first.png
++zsh:27> timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-h1-deadline-final.XEYDRhg5/docs/research/development/h1-registry-deadline/render.py /tmp/agentcottage-h1-deadline-final.XEYDRhg5/replay/captured/first.json /tmp/agentcottage-h1-deadline-final.XEYDRhg5/replay.png
++zsh:28> cmp /tmp/agentcottage-h1-deadline-final.XEYDRhg5/first.png /tmp/agentcottage-h1-deadline-final.XEYDRhg5/replay.png
++zsh:29> find /tmp/agentcottage-h1-deadline-first.BNIMZZUi/first/captured -type f
++zsh:29> wc -l
+     663
++zsh:30> shasum -a 256 /tmp/agentcottage-h1-deadline-first.BNIMZZUi/first/captured/first.json /tmp/agentcottage-h1-deadline-final.XEYDRhg5/first.tar.gz /tmp/agentcottage-h1-deadline-final.XEYDRhg5/first.png
+b69260742e4edd156a9ab05ef0b80facbf518173b768c7248558c7247758ddaa  /tmp/agentcottage-h1-deadline-first.BNIMZZUi/first/captured/first.json
+3d5b9293ce6457a546bafc10153953ab2a1e7ba4c22c4caecc357c8f7d7f8852  /tmp/agentcottage-h1-deadline-final.XEYDRhg5/first.tar.gz
+c56e0edcb7f07b1809978e52e89bcfd5ff9d75043100dc4cd4fba7d58068275f  /tmp/agentcottage-h1-deadline-final.XEYDRhg5/first.png
+exit=0
