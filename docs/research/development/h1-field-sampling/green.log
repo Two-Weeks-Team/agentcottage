@@ -1,0 +1,19 @@
+test_census_recovers_equality_without_synthetic_upper_ceiling (test_sampling.SamplingBoundary.test_census_recovers_equality_without_synthetic_upper_ceiling) ... ok
+test_complete_census_preserves_exact_gate (test_sampling.SamplingBoundary.test_complete_census_preserves_exact_gate) ... ok
+test_contradicted_support_stops_admission (test_sampling.SamplingBoundary.test_contradicted_support_stops_admission) ... ok
+test_exact_enumeration_covers_prespecified_frames_in_both_directions (test_sampling.SamplingBoundary.test_exact_enumeration_covers_prespecified_frames_in_both_directions) ... ok
+test_favorable_point_estimate_does_not_certify_sample (test_sampling.SamplingBoundary.test_favorable_point_estimate_does_not_certify_sample) ... ok
+test_literal_strata_report_expected_cost_and_gating (test_sampling.SamplingBoundary.test_literal_strata_report_expected_cost_and_gating) ... ok
+test_missing_and_unknown_audits_stay_assigned (test_sampling.SamplingBoundary.test_missing_and_unknown_audits_stay_assigned) ... ok
+test_missing_ceiling_withholds_sample_inference_even_with_exact_selected_row (test_sampling.SamplingBoundary.test_missing_ceiling_withholds_sample_inference_even_with_exact_selected_row) ... ok
+test_noncensus_margin_improves_on_the_completion_box (test_sampling.SamplingBoundary.test_noncensus_margin_improves_on_the_completion_box) ... ok
+test_omitted_unassigned_or_repeated_cluster_stops_admission (test_sampling.SamplingBoundary.test_omitted_unassigned_or_repeated_cluster_stops_admission) ... ok
+test_proven_source_loss_beats_favorable_cost (test_sampling.SamplingBoundary.test_proven_source_loss_beats_favorable_cost) ... ok
+test_same_cost_with_unobserved_grant_is_inconclusive (test_sampling.SamplingBoundary.test_same_cost_with_unobserved_grant_is_inconclusive) ... ok
+test_unequal_sampling_weights_apply_before_ratio (test_sampling.SamplingBoundary.test_unequal_sampling_weights_apply_before_ratio) ... ok
+test_zero_and_unverified_broadcast_stay_distinct (test_sampling.SamplingBoundary.test_zero_and_unverified_broadcast_stay_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.237s
+
+OK
