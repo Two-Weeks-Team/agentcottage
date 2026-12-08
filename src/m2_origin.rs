@@ -1,6 +1,7 @@
 mod anchor;
 mod disposition;
 mod evidence;
+pub(crate) mod handoff;
 mod readback;
 mod receiver;
 mod target;
@@ -8,6 +9,7 @@ mod target;
 pub use anchor::*;
 pub use disposition::*;
 pub use evidence::*;
+pub use handoff::*;
 pub use readback::*;
 pub use receiver::M2Receiver;
 
@@ -85,7 +87,11 @@ pub enum M2StartAttempt {
     /// Exact historical bytes. A replay cannot authorize another start.
     Replay(Vec<u8>),
     /// Original owner-signed stale epoch refusal.
-    Revoked(Vec<u8>),
+    Revoked {
+        receipt: Vec<u8>,
+        /// An already-issued start is historical and remains subject to reconciliation.
+        issued_start_digest: Option<[u8; 32]>,
+    },
 }
 
 impl Ledger {
@@ -195,16 +201,31 @@ impl Ledger {
         let prepared = require_preparation(&tx, anchor)?;
         validate_request(anchor, &prepared, &request)?;
 
+        let historical = recover_on(&tx, anchor, &prepared, &request, envelope)?;
+        let issued_start_digest = historical.as_deref().map(sha256);
         if let Some(stored) = disposition::load_denial(&tx, &request, envelope)? {
             if stored.kind == "offline" {
                 return Err(Error::M2OfflineFinal);
             }
             let route = anchor::decode_envelope(&stored.route_evidence)?;
-            disposition::verify_revocation(anchor, envelope, &request, &route, &stored.receipt)?;
-            return Ok(M2StartAttempt::Revoked(stored.receipt));
+            let denial = disposition::verify_revocation(
+                anchor,
+                envelope,
+                &request,
+                &route,
+                &stored.receipt,
+            )?;
+            if denial.issued_start_digest.is_some()
+                && denial.issued_start_digest != issued_start_digest
+            {
+                return Err(Error::M2ReceiptUnavailable);
+            }
+            return Ok(M2StartAttempt::Revoked {
+                receipt: stored.receipt,
+                issued_start_digest,
+            });
         }
         let cutoff = disposition::current_cutoff(&tx, anchor)?;
-        let historical = recover_on(&tx, anchor, &prepared, &request, envelope)?;
         if cutoff.is_none()
             && let Some(bytes) = historical
         {
@@ -228,6 +249,7 @@ impl Ledger {
                 cutoff_at,
                 refused_at: now,
                 route_digest: route_proof.digest(),
+                issued_start_digest,
             };
             let bytes = anchor::encode(&evidence::sign(M2_REVOCATION_DOMAIN, &denial, owner_key)?)?;
             disposition::store_denial(
@@ -240,7 +262,10 @@ impl Ledger {
                 route_proof,
             )?;
             tx.commit()?;
-            return Ok(M2StartAttempt::Revoked(bytes));
+            return Ok(M2StartAttempt::Revoked {
+                receipt: bytes,
+                issued_start_digest,
+            });
         }
         let scope = &anchor.scope;
         let outcome = execution::consume_execution_start_on(
@@ -311,6 +336,21 @@ impl Ledger {
         validate_request(anchor, &prepared, &request)?;
         recover_on(&tx, anchor, &prepared, &request, envelope)?.ok_or(Error::M2ReceiptUnavailable)
     }
+}
+
+fn require_archived_delivery(
+    connection: &Connection,
+    anchor: &VerifiedM2Anchor,
+    delivery: M2Delivery<'_>,
+) -> Result<(), Error> {
+    let prepared = require_preparation(connection, anchor)?;
+    let request = anchor::open(M2_REQUEST_DOMAIN, delivery.request, &anchor.keys.executor)?;
+    validate_request(anchor, &prepared, &request)?;
+    let archived = recover_on(connection, anchor, &prepared, &request, delivery.request)?;
+    if archived.as_deref() != Some(delivery.start) {
+        return Err(Error::M2ReceiptUnavailable);
+    }
+    Ok(())
 }
 
 pub(crate) fn require_unanchored(

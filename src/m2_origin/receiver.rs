@@ -8,7 +8,7 @@ use super::{
 };
 use crate::{Error, sha256};
 use ed25519_dalek::SigningKey;
-use rusqlite::{Connection, OpenFlags, TransactionBehavior, params};
+use rusqlite::{Connection, OpenFlags, OptionalExtension, TransactionBehavior, params};
 use std::{fs::OpenOptions, os::unix::fs::OpenOptionsExt, path::Path, time::Duration};
 
 pub struct M2Receiver {
@@ -149,6 +149,7 @@ impl M2Receiver {
             ready_at,
             expected.after_digest,
             Some(input.route_proof.clone()),
+            None,
             key,
         )?;
         tx.execute(
@@ -205,7 +206,7 @@ impl M2Receiver {
         let tx = self
             .database
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        require_receiver(&tx, anchor, &start)?;
+        require_enrolled_start(&tx, anchor, &start)?;
         let run = load_run(&tx)?;
         let bytes = recover_on(&tx, anchor, &start, &binding, &run)?;
         tx.commit()?;
@@ -228,7 +229,7 @@ impl M2Receiver {
         let tx = self
             .database
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        require_receiver(&tx, anchor, &start)?;
+        require_enrolled_start(&tx, anchor, &start)?;
         let run = load_run(&tx)?;
         if run.state == "absent" {
             return recover_on(&tx, anchor, &start, &binding, &run);
@@ -242,6 +243,21 @@ impl M2Receiver {
         let before = anchor.scope.checkout.before_digest;
         if sha256(&current.bytes) != before {
             return Err(Error::M2EffectUncertain);
+        }
+        let offline_refusal = tx
+            .query_row(
+                "SELECT receipt FROM receiver_offline WHERE request_id = ?1",
+                [start.request_id],
+                |row| row.get::<_, Vec<u8>>(0),
+            )
+            .optional()?
+            .map(|bytes| anchor::decode_envelope(&bytes))
+            .transpose()?;
+        if let Some(offline_refusal) = &offline_refusal {
+            super::disposition::verify_offline_for_start(anchor, &start, offline_refusal)?;
+            if run.state != "prepared" {
+                return Err(Error::M2EffectUncertain);
+            }
         }
         let mut stage_to_remove = None;
         match run.state.as_str() {
@@ -265,6 +281,7 @@ impl M2Receiver {
             now,
             before,
             None,
+            offline_refusal,
             key,
         )?;
         tx.execute(
@@ -361,12 +378,7 @@ fn require_receiver(
     anchor: &VerifiedM2Anchor,
     start: &M2StartReceipt,
 ) -> Result<(), Error> {
-    let (signed, prepared) = verify_enrollment(connection, anchor)?;
-    if start.preparation_digest != signed.digest()
-        || start.receiver_nonce != prepared.receiver_nonce
-    {
-        return Err(Error::M2ReceiverJournalMismatch);
-    }
+    require_enrolled_start(connection, anchor, start)?;
     let offline: bool = connection.query_row(
         "SELECT EXISTS (SELECT 1 FROM receiver_offline WHERE request_id = ?1)",
         [start.request_id],
@@ -374,6 +386,20 @@ fn require_receiver(
     )?;
     if offline {
         return Err(Error::M2OfflineFinal);
+    }
+    Ok(())
+}
+
+fn require_enrolled_start(
+    connection: &Connection,
+    anchor: &VerifiedM2Anchor,
+    start: &M2StartReceipt,
+) -> Result<(), Error> {
+    let (signed, prepared) = verify_enrollment(connection, anchor)?;
+    if start.preparation_digest != signed.digest()
+        || start.receiver_nonce != prepared.receiver_nonce
+    {
+        return Err(Error::M2ReceiverJournalMismatch);
     }
     Ok(())
 }
@@ -420,6 +446,7 @@ fn signed_terminal(
     recorded_at: i64,
     readme_digest: [u8; 32],
     route_evidence: Option<M2Envelope>,
+    offline_refusal: Option<M2Envelope>,
     key: &SigningKey,
 ) -> Result<Vec<u8>, Error> {
     let terminal = M2ReceiverTerminal {
@@ -428,6 +455,7 @@ fn signed_terminal(
         recorded_at,
         readme_digest,
         route_evidence,
+        offline_refusal,
     };
     anchor::encode(&evidence::sign(super::M2_TERMINAL_DOMAIN, &terminal, key)?)
 }

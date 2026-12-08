@@ -23,8 +23,8 @@ const CONTROLS: &[Control] = &[
         edits: &[
             Edit {
                 file: "src/appointment.rs",
-                before: "cancel_unstarted(&tx, &appointment, now)?;",
-                after: "if false { cancel_unstarted(&tx, &appointment, now)?; }",
+                before: "cancel_unstarted(tx, appointment, now, one_off_case)?;",
+                after: "if false { cancel_unstarted(tx, appointment, now, one_off_case)?; }",
             },
             Edit {
                 file: "src/appointment.rs",
@@ -103,8 +103,8 @@ const CONTROLS: &[Control] = &[
             },
             Edit {
                 file: "src/budget.rs",
-                before: "if requested > limit - committed {",
-                after: "if false && requested > limit - committed {",
+                before: "if requested > available {",
+                after: "if false && requested > available {",
             },
         ],
     },

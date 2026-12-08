@@ -567,7 +567,10 @@ fn enrolled_preparation_rejects_unsigned_wrong_binding_stale_and_expired_starts(
         .unwrap();
     assert!(matches!(
         ledger.issue_fixture_start(&pilot, &anchor, &signed, &pilot.keys[0], || Ok(17)),
-        Ok(M2StartAttempt::Revoked(_))
+        Ok(M2StartAttempt::Revoked {
+            issued_start_digest: None,
+            ..
+        })
     ));
     pilot.no_start();
 }
@@ -883,7 +886,7 @@ fn upgrading_schema_six_preserves_the_existing_authority() {
             row.get(0)
         })
         .unwrap();
-    assert_eq!((version, receipts), (8, 0));
+    assert_eq!((version, receipts), (9, 0));
 }
 
 #[test]
@@ -1240,7 +1243,7 @@ fn offline_disposition_is_final_for_the_exact_unissued_request_after_reconnectio
 }
 
 #[test]
-fn a_lost_origin_response_cannot_be_finalized_as_unissued_offline() {
+fn issued_offline_refusal_remains_in_flight_until_expiry_and_independent_before_readback() {
     let mut run = ReceiverPilot::new();
     let start = run.issue();
     let offline = observe_m2_offline(
@@ -1291,6 +1294,99 @@ fn a_lost_origin_response_cannot_be_finalized_as_unissued_offline() {
         Err(Error::M2OfflineFinal)
     ));
     assert_eq!(run.target_status(), TargetSettlement::InFlight);
+    let delivery = M2Delivery {
+        request: &run.request,
+        start: &start,
+    };
+    assert!(matches!(
+        run.receiver.seal_absence(
+            &run.anchor,
+            &run.pilot.connection,
+            delivery,
+            &run.pilot.keys[1],
+            || Ok(29),
+        ),
+        Err(Error::M2RequestExpired)
+    ));
+    run.receiver = M2Receiver::open(&run.anchor, &run.pilot.manifest.receiver_journal).unwrap();
+    let seal = run
+        .receiver
+        .seal_absence(
+            &run.anchor,
+            &run.pilot.connection,
+            delivery,
+            &run.pilot.keys[1],
+            || Ok(31),
+        )
+        .unwrap();
+    let envelope: M2Envelope = serde_json::from_slice(&seal).unwrap();
+    let terminal: M2ReceiverTerminal = serde_json::from_slice(&envelope.payload).unwrap();
+    assert_eq!(
+        terminal.offline_refusal,
+        Some(serde_json::from_slice(&disposition).unwrap())
+    );
+    let unbound_readback = observe_m2_target(
+        &run.anchor,
+        &run.pilot.connection,
+        delivery,
+        None,
+        &run.pilot.keys[2],
+        || Ok(32),
+    )
+    .unwrap();
+    assert!(
+        run.pilot
+            .ledger()
+            .settle_m2_target(
+                &run.anchor,
+                &run.pilot.connection,
+                delivery,
+                &unbound_readback,
+                Some(&seal),
+                || Ok(33),
+            )
+            .is_err()
+    );
+    assert_eq!(run.target_status(), TargetSettlement::InFlight);
+    let bound_readback = observe_m2_target(
+        &run.anchor,
+        &run.pilot.connection,
+        delivery,
+        Some(&seal),
+        &run.pilot.keys[2],
+        || Ok(33),
+    )
+    .unwrap();
+    assert_eq!(
+        run.pilot
+            .ledger()
+            .settle_m2_target(
+                &run.anchor,
+                &run.pilot.connection,
+                delivery,
+                &bound_readback,
+                Some(&seal),
+                || Ok(34),
+            )
+            .unwrap(),
+        TargetSettlement::Absent
+    );
+    run.receiver = M2Receiver::open(&run.anchor, &run.pilot.manifest.receiver_journal).unwrap();
+    assert_eq!(run.receiver.recover(&run.anchor, delivery).unwrap(), seal);
+    assert!(matches!(
+        run.receiver.apply(
+            &run.anchor,
+            &run.pilot.connection,
+            M2Apply {
+                delivery,
+                append: b"\nnew line",
+                route_proof: &run.route(sha256(&start), 17, true)
+            },
+            &run.pilot.keys[1],
+            || Ok(17),
+        ),
+        Err(Error::M2OfflineFinal)
+    ));
     assert_eq!(std::fs::read(&run.readme).unwrap(), BEFORE);
 }
 
@@ -1346,7 +1442,10 @@ fn stale_exact_request_gets_a_verifiable_refusal_and_keeps_the_original_start() 
         )
         .unwrap();
     let route = run.route(run.request.digest(), 20, true);
-    let M2StartAttempt::Revoked(refusal) = ledger
+    let M2StartAttempt::Revoked {
+        receipt: refusal,
+        issued_start_digest,
+    } = ledger
         .issue_m2_start(
             &run.anchor,
             &run.pilot.connection,
@@ -1362,6 +1461,8 @@ fn stale_exact_request_gets_a_verifiable_refusal_and_keeps_the_original_start() 
     let verified =
         verify_m2_revocation(&run.anchor, &run.request, &route, &refusal, &cutoff).unwrap();
     assert_eq!(verified.current_epoch, cutoff.epoch);
+    assert_eq!(issued_start_digest, Some(sha256(&start)));
+    assert_eq!(verified.issued_start_digest, issued_start_digest);
     assert_eq!(verified.requested_epoch, run.pilot.manifest.authority.epoch);
     let mut changed: M2Envelope = serde_json::from_slice(&refusal).unwrap();
     changed.signature[0] ^= 1;
@@ -1402,7 +1503,10 @@ fn stale_exact_request_gets_a_verifiable_refusal_and_keeps_the_original_start() 
                 || Ok(99),
             )
             .unwrap(),
-        M2StartAttempt::Revoked(refusal)
+        M2StartAttempt::Revoked {
+            receipt: refusal,
+            issued_start_digest: Some(sha256(&start))
+        }
     );
     let final_readback = observe_m2_target(
         &run.anchor,
@@ -1879,7 +1983,8 @@ fn schema_seven_m2_receipts_remain_historical_after_the_evidence_migration() {
     )
     .unwrap();
     db.execute_batch(
-        "DROP TABLE m2_origin_readbacks;
+        "DROP TABLE m2_handoffs;
+         DROP TABLE m2_origin_readbacks;
          DROP TABLE m2_origin_denials;
          ALTER TABLE m2_origin_starts DROP COLUMN route_evidence;
          PRAGMA user_version = 7;",
@@ -1905,4 +2010,481 @@ fn schema_seven_m2_receipts_remain_historical_after_the_evidence_migration() {
         Err(Error::M2RequestConflict)
     ));
     assert_eq!(std::fs::read(&run.readme).unwrap(), BEFORE);
+}
+
+#[test]
+fn successor_acceptance_transfers_scoped_authority_and_recovers_original_receipts() {
+    let mut run = ReceiverPilot::new();
+    let start = run.issue();
+    let delivery = M2Delivery {
+        request: &run.request,
+        start: &start,
+    };
+    let route = run.route(sha256(&start), 17, true);
+    let terminal = run
+        .receiver
+        .apply(
+            &run.anchor,
+            &run.pilot.connection,
+            M2Apply {
+                delivery,
+                append: b"\nnew line",
+                route_proof: &route,
+            },
+            &run.pilot.keys[1],
+            || Ok(17),
+        )
+        .unwrap();
+    let readback = observe_m2_target(
+        &run.anchor,
+        &run.pilot.connection,
+        delivery,
+        Some(&terminal),
+        &run.pilot.keys[2],
+        || Ok(18),
+    )
+    .unwrap();
+    let source = M2HandoffSource {
+        delivery,
+        readback: &readback,
+    };
+    let excerpt = b"approved fixture excerpt";
+    let mut origin = run.pilot.ledger();
+    assert!(
+        origin
+            .offer_m2_handoff(
+                &run.anchor,
+                &run.pilot.connection,
+                source,
+                excerpt,
+                &run.pilot.keys[0],
+                || Ok(19),
+            )
+            .is_err()
+    );
+    origin
+        .settle_m2_target(
+            &run.anchor,
+            &run.pilot.connection,
+            delivery,
+            &readback,
+            Some(&terminal),
+            || Ok(19),
+        )
+        .unwrap();
+    let offer = origin
+        .offer_m2_handoff(
+            &run.anchor,
+            &run.pilot.connection,
+            source,
+            excerpt,
+            &run.pilot.keys[0],
+            || Ok(20),
+        )
+        .unwrap();
+    let acceptance =
+        accept_m2_handoff(&run.anchor, &offer, excerpt, &run.pilot.keys[3], || Ok(23)).unwrap();
+    assert!(
+        origin
+            .recover_m2_handoff(&run.anchor, &run.pilot.connection, source)
+            .is_err()
+    );
+
+    let signed: M2Envelope = serde_json::from_slice(&acceptance).unwrap();
+    let acceptance = serde_json::to_vec_pretty(&signed).unwrap();
+
+    let ongoing =
+        approve_follow_on(&mut origin, &run.pilot, "fixture-grant", "in-flight", 0, 21).unwrap();
+    origin
+        .prepare_execution(
+            &actor("fixture-executor"),
+            &ongoing,
+            &after_target(),
+            &[&run.pilot.connection.route_id],
+            21,
+        )
+        .unwrap();
+    assert!(matches!(
+        origin.consume_execution_start(&actor("fixture-executor"), &ongoing, &after_target(), 22,),
+        Ok(StartAttempt::Started(_))
+    ));
+    let later =
+        approve_follow_on(&mut origin, &run.pilot, "fixture-grant", "later", 0, 22).unwrap();
+
+    let recorded = origin
+        .record_m2_handoff(
+            &run.anchor,
+            &run.pilot.connection,
+            source,
+            &offer,
+            &acceptance,
+            || Ok(24),
+        )
+        .unwrap();
+    assert_eq!(
+        recorded.authority.epoch,
+        run.pilot.manifest.authority.epoch + 1
+    );
+    let request_route = run.route(run.request.digest(), 25, true);
+    let M2StartAttempt::Revoked {
+        receipt,
+        issued_start_digest,
+    } = origin
+        .issue_m2_start(
+            &run.anchor,
+            &run.pilot.connection,
+            &run.request,
+            &run.pilot.keys[0],
+            &request_route,
+            || Ok(25),
+        )
+        .unwrap()
+    else {
+        panic!("expected handoff cutoff")
+    };
+    let cutoff = origin
+        .appointment_status(&actor("fixture-owner"), "fixture-appointment")
+        .unwrap()
+        .cutoff
+        .unwrap();
+    assert_eq!(issued_start_digest, Some(sha256(&start)));
+    assert_eq!(
+        verify_m2_revocation(&run.anchor, &run.request, &request_route, &receipt, &cutoff)
+            .unwrap()
+            .issued_start_digest,
+        issued_start_digest
+    );
+    assert_eq!(recorded.offer, offer);
+    assert_eq!(recorded.acceptance, acceptance);
+    assert_eq!(
+        origin
+            .execution_status(&actor("fixture-owner"), &ongoing.id)
+            .unwrap()
+            .target,
+        TargetSettlement::InFlight
+    );
+    assert!(
+        origin
+            .prepare_execution(
+                &actor("fixture-executor"),
+                &later,
+                &after_target(),
+                &[&run.pilot.connection.route_id],
+                25,
+            )
+            .is_err()
+    );
+    let after_handoff = approve_follow_on(
+        &mut origin,
+        &run.pilot,
+        &recorded.grant_id,
+        "successor",
+        0,
+        25,
+    )
+    .unwrap();
+    let successor = actor("fixture-successor");
+    let route_id = "fixture-successor-route";
+    origin
+        .register_route(
+            &successor,
+            &FixtureRoute {
+                id: route_id.into(),
+                profile: "fixture-successor-profile".into(),
+                target: after_handoff.native_target.clone(),
+                access: RouteAccess::Execute,
+                window: WINDOW,
+            },
+        )
+        .unwrap();
+    assert!(matches!(
+        origin.prepare_execution(&successor, &after_handoff, &after_target(), &[route_id], 25,),
+        Err(Error::PhysicalTargetBusy | Error::TargetBusy | Error::CaseBusy)
+    ));
+    origin
+        .observe_execution_effect(
+            &actor("fixture-observer"),
+            &EffectObservation {
+                execution_id: ongoing.id,
+                device: ongoing.native_target.device,
+                physical_id: ongoing.native_target.physical_id,
+                target: TargetSnapshot {
+                    digest: sha256(b"reconciled follow-on"),
+                    ..after_target()
+                },
+            },
+            26,
+        )
+        .unwrap();
+    assert!(
+        origin
+            .prepare_execution(&successor, &after_handoff, &after_target(), &[route_id], 27,)
+            .is_ok()
+    );
+    assert!(matches!(origin.consume_execution_start(
+        &successor, &after_handoff, &after_target(), 28,
+    ), Ok(StartAttempt::Started(StartReceipt {authority: Some(authority), ..}))
+        if authority == recorded.authority));
+    drop(origin);
+    let origin = run.pilot.ledger();
+    assert_eq!(
+        origin
+            .recover_m2_handoff(&run.anchor, &run.pilot.connection, source)
+            .unwrap(),
+        recorded
+    );
+    assert_eq!(std::fs::read(&run.readme).unwrap(), AFTER);
+}
+
+fn after_target() -> TargetSnapshot {
+    TargetSnapshot {
+        id: "fixture-readme".into(),
+        digest: sha256(AFTER),
+    }
+}
+
+fn approve_follow_on(
+    origin: &mut Ledger,
+    pilot: &Pilot,
+    grant: &str,
+    id: &str,
+    max_units: i64,
+    now: i64,
+) -> Result<ExecutionRequest, Error> {
+    let mut request = pilot.manifest.execution.clone();
+    request.id = format!("fixture-execution-{id}");
+    request.approval_id = format!("fixture-approval-{id}");
+    origin.approve_execution(
+        &actor("fixture-owner"),
+        &CaseApproval {
+            id: request.approval_id.clone(),
+            case_id: CASE.into(),
+            grant_id: grant.into(),
+            source: SourceVersion {
+                revision: 1,
+                digest: sha256(b"approved note"),
+            },
+            target: after_target(),
+        },
+        &ExecutionPlan {
+            native_target: request.native_target.clone(),
+            budget_id: "fixture-zero-budget".into(),
+            max_units,
+            observer: "fixture-observer".into(),
+            effect_digest: sha256(b"reconciled follow-on"),
+        },
+        now,
+    )?;
+    Ok(request)
+}
+
+#[test]
+fn handoff_rejects_wrong_signer_and_scope_and_rolls_back_a_failed_acceptance() {
+    let mut run = ReceiverPilot::new();
+    let start = run.issue();
+    let delivery = M2Delivery {
+        request: &run.request,
+        start: &start,
+    };
+    let route = run.route(sha256(&start), 17, true);
+    let terminal = run
+        .receiver
+        .apply(
+            &run.anchor,
+            &run.pilot.connection,
+            M2Apply {
+                delivery,
+                append: b"\nnew line",
+                route_proof: &route,
+            },
+            &run.pilot.keys[1],
+            || Ok(17),
+        )
+        .unwrap();
+    let readback = observe_m2_target(
+        &run.anchor,
+        &run.pilot.connection,
+        delivery,
+        Some(&terminal),
+        &run.pilot.keys[2],
+        || Ok(18),
+    )
+    .unwrap();
+    let source = M2HandoffSource {
+        delivery,
+        readback: &readback,
+    };
+    let owner = actor("fixture-owner");
+    let mut origin = run.pilot.ledger();
+    origin
+        .settle_m2_target(
+            &run.anchor,
+            &run.pilot.connection,
+            delivery,
+            &readback,
+            Some(&terminal),
+            || Ok(19),
+        )
+        .unwrap();
+    let db = rusqlite::Connection::open(&run.pilot.path).unwrap();
+    db.execute("UPDATE execution_budgets SET unit_limit = 5", [])
+        .unwrap();
+    let excerpt = b"approved fixture excerpt";
+    let offer = origin
+        .offer_m2_handoff(
+            &run.anchor,
+            &run.pilot.connection,
+            source,
+            excerpt,
+            &run.pilot.keys[0],
+            || Ok(20),
+        )
+        .unwrap();
+    assert!(matches!(
+        accept_m2_handoff(&run.anchor, &offer, excerpt, &run.pilot.keys[1], || Ok(21)),
+        Err(Error::M2SignatureDenied)
+    ));
+    assert!(
+        accept_m2_handoff(
+            &run.anchor,
+            &offer,
+            b"unapproved excerpt",
+            &run.pilot.keys[3],
+            || Ok(21)
+        )
+        .is_err()
+    );
+    assert!(
+        accept_m2_handoff(&run.anchor, &offer, excerpt, &run.pilot.keys[3], || Ok(100)).is_err()
+    );
+    let signed: M2Envelope = serde_json::from_slice(&offer).unwrap();
+    let mut expanded: M2HandoffOffer = serde_json::from_slice(&signed.payload).unwrap();
+    assert_eq!(expanded.remaining_units, 0);
+    expanded.target_id = "unrelated-target".into();
+    let expanded =
+        serde_json::to_vec(&envelope(M2_HANDOFF_DOMAIN, &expanded, &run.pilot.keys[0])).unwrap();
+    assert!(
+        accept_m2_handoff(&run.anchor, &expanded, excerpt, &run.pilot.keys[3], || Ok(
+            21
+        ))
+        .is_err()
+    );
+    let accepted =
+        accept_m2_handoff(&run.anchor, &offer, excerpt, &run.pilot.keys[3], || Ok(21)).unwrap();
+
+    db.execute_batch(
+        "CREATE TRIGGER fail_handoff BEFORE UPDATE OF acceptance ON m2_handoffs
+         BEGIN SELECT RAISE(ABORT, 'interrupted acceptance'); END;",
+    )
+    .unwrap();
+    assert!(matches!(
+        origin.record_m2_handoff(
+            &run.anchor,
+            &run.pilot.connection,
+            source,
+            &offer,
+            &accepted,
+            || Ok(22),
+        ),
+        Err(Error::Sqlite(_))
+    ));
+    let status = origin
+        .appointment_status(&owner, "fixture-appointment")
+        .unwrap();
+    assert_eq!(status.state, AppointmentState::Active);
+    assert_eq!(status.role_epoch, run.pilot.manifest.authority.epoch);
+    assert!(
+        origin
+            .recover_m2_handoff(&run.anchor, &run.pilot.connection, source)
+            .is_err()
+    );
+    db.execute_batch("DROP TRIGGER fail_handoff;").unwrap();
+    let recorded = origin
+        .record_m2_handoff(
+            &run.anchor,
+            &run.pilot.connection,
+            source,
+            &offer,
+            &accepted,
+            || Ok(23),
+        )
+        .unwrap();
+    assert_eq!(
+        origin
+            .record_m2_handoff(
+                &run.anchor,
+                &run.pilot.connection,
+                source,
+                &offer,
+                &accepted,
+                || Ok(101),
+            )
+            .unwrap(),
+        recorded
+    );
+
+    origin
+        .create_case(
+            &owner,
+            &CaseSpec {
+                scope: WikiScope {
+                    owner: "fixture-source".into(),
+                    document: "fixture-schedule".into(),
+                    case_id: "unrelated-case".into(),
+                    purpose: "m2-readme".into(),
+                },
+                target: run.pilot.manifest.checkout.target_id.clone(),
+                window: WINDOW,
+                max_source_age: 80,
+            },
+        )
+        .unwrap();
+    assert!(matches!(
+        origin.grant_appointment_start(
+            &owner,
+            &recorded.authority.appointment_id,
+            &CaseStartGrant {
+                id: "unrelated-case-grant".into(),
+                case_id: "unrelated-case".into(),
+                principal: "fixture-successor".into(),
+                window: WINDOW
+            },
+            24
+        ),
+        Err(Error::AppointmentScopeMismatch)
+    ));
+    let over_budget = approve_follow_on(
+        &mut origin,
+        &run.pilot,
+        &recorded.grant_id,
+        "over-budget",
+        1,
+        24,
+    )
+    .unwrap();
+    assert!(matches!(
+        origin.prepare_execution(
+            &actor("fixture-successor"),
+            &over_budget,
+            &after_target(),
+            &[],
+            24,
+        ),
+        Err(Error::BudgetExceeded)
+    ));
+
+    let mut altered: M2Envelope = serde_json::from_slice(&accepted).unwrap();
+    altered.signature[0] ^= 1;
+    let altered = serde_json::to_vec(&altered).unwrap();
+    db.execute(
+        "UPDATE m2_handoffs SET acceptance = ?1, acceptance_digest = ?2",
+        rusqlite::params![altered, sha256(&altered)],
+    )
+    .unwrap();
+    assert!(matches!(
+        run.pilot
+            .ledger()
+            .recover_m2_handoff(&run.anchor, &run.pilot.connection, source),
+        Err(Error::M2SignatureDenied)
+    ));
 }

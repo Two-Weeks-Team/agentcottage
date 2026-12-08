@@ -22,6 +22,8 @@ pub struct M2RevocationDenial {
     pub cutoff_at: i64,
     pub refused_at: i64,
     pub route_digest: [u8; 32],
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub issued_start_digest: Option<[u8; 32]>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -253,6 +255,25 @@ fn verify_offline(
     Ok(denial)
 }
 
+pub(super) fn verify_offline_for_start(
+    anchor: &VerifiedM2Anchor,
+    start: &super::M2StartReceipt,
+    envelope: &M2Envelope,
+) -> Result<(), Error> {
+    let denial: M2OfflineDenial = anchor::open(M2_OFFLINE_DOMAIN, envelope, &anchor.keys.executor)?;
+    if denial.anchor_digest != anchor.digest()
+        || denial.preparation_digest != start.preparation_digest
+        || denial.request_id != start.request_id
+        || denial.request_digest != start.request_digest
+        || denial.receiver_nonce != start.receiver_nonce
+        || denial.before_digest != anchor.scope.checkout.before_digest
+        || !(anchor.scope.lease.from..start.expires_at).contains(&denial.refused_at)
+    {
+        return Err(Error::M2ReceiverEvidenceMismatch);
+    }
+    Ok(())
+}
+
 pub(super) fn verify_revocation(
     anchor: &VerifiedM2Anchor,
     envelope: &M2Envelope,
@@ -344,9 +365,9 @@ pub(super) fn current_cutoff(
 ) -> Result<Option<(i64, i64)>, Error> {
     Ok(connection
         .query_row(
-            "SELECT r.epoch, c.recorded_at FROM appointments a JOIN roles r ON r.id = a.role_id
-         JOIN appointment_cutoffs c ON c.appointment_id = a.id AND c.epoch = r.epoch
-         WHERE a.id = ?1 AND c.epoch > ?2",
+            "SELECT c.epoch, c.recorded_at FROM appointments a JOIN roles r ON r.id = a.role_id
+         JOIN appointment_cutoffs c ON c.appointment_id = a.id AND c.epoch <= r.epoch
+         WHERE a.id = ?1 AND c.epoch > ?2 ORDER BY c.epoch DESC LIMIT 1",
             params![
                 anchor.scope.authority.appointment_id,
                 anchor.scope.authority.epoch

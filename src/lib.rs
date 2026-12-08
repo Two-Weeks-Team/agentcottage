@@ -30,7 +30,8 @@ const EXECUTION_SCHEMA_VERSION: i64 = 4;
 const ATTENTION_SCHEMA_VERSION: i64 = 5;
 const APPOINTMENT_SCHEMA_VERSION: i64 = 6;
 const M2_ORIGIN_SCHEMA_VERSION: i64 = 7;
-const SCHEMA_VERSION: i64 = 8;
+const M2_EVIDENCE_SCHEMA_VERSION: i64 = 8;
+const SCHEMA_VERSION: i64 = 9;
 
 #[derive(Debug, Clone)]
 pub struct FixtureCaller(String);
@@ -91,8 +92,11 @@ impl Ledger {
         if version < M2_ORIGIN_SCHEMA_VERSION {
             tx.execute_batch(include_str!("m2_origin.sql"))?;
         }
-        if version < SCHEMA_VERSION {
+        if version < M2_EVIDENCE_SCHEMA_VERSION {
             tx.execute_batch(include_str!("m2_origin_evidence.sql"))?;
+        }
+        if version < SCHEMA_VERSION {
+            tx.execute_batch(include_str!("m2_handoff.sql"))?;
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
@@ -219,6 +223,12 @@ pub enum Error {
     M2RandomUnavailable,
     #[error("M2 settlement requires signed independent read-back")]
     M2SignedSettlementRequired,
+    #[error("M2 handoff requires the exact independently confirmed origin evidence")]
+    M2HandoffUnverified,
+    #[error("M2 handoff receipt does not match the approved scope or archived bytes")]
+    M2HandoffConflict,
+    #[error("M2 handoff acceptance has not been recorded")]
+    M2HandoffUnaccepted,
     #[error("execution budget unavailable to this case owner")]
     BudgetUnavailable,
     #[error("the execution exceeds the available budget")]

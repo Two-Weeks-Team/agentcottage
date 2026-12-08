@@ -61,6 +61,8 @@ pub struct M2ReceiverTerminal {
     pub recorded_at: i64,
     pub readme_digest: [u8; 32],
     pub route_evidence: Option<M2Envelope>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub offline_refusal: Option<M2Envelope>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -199,9 +201,13 @@ pub(super) fn verify_terminal(
                 terminal.recorded_at,
             )?;
             (start.issued_at..start.expires_at).contains(&terminal.recorded_at)
+                && terminal.offline_refusal.is_none()
                 && terminal.readme_digest == anchor.scope.checkout.after_digest
         }
         M2TerminalOutcome::SealedAbsent => {
+            if let Some(offline_refusal) = &terminal.offline_refusal {
+                super::disposition::verify_offline_for_start(anchor, start, offline_refusal)?;
+            }
             terminal.recorded_at >= start.expires_at
                 && terminal.route_evidence.is_none()
                 && terminal.readme_digest == anchor.scope.checkout.before_digest
