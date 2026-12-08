@@ -1,0 +1,3 @@
+# Require both frozen views at the observer join
+
+The first twelve controls provide both submitted views. A comparison also requires the exact names `meter` and `cost`. A missing or undeclared view makes the comparison unavailable while preserving captured charges and separate source or grant findings. Existing view records are still reconciled. A separate process test confirms that disabling Python assertions cannot let the historical assertion-based observer check pass. These extensions use the identical signed synthetic observer bytes and cost corpus. [Literal view-set oracle](view-oracle.json)

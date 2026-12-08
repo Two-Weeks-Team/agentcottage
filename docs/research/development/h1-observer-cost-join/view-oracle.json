@@ -1,0 +1,8 @@
+{
+  "columns": ["confirmed_attempts", "cancelled_before_send", "candidate", "broadcast", "savings", "traffic", "decision", "issues"],
+  "cases": {
+    "missing_meter": [96, 1, null, null, null, "unverified", "inconclusive", ["view_set_mismatch"]],
+    "missing_both_with_known_source_loss": [96, 1, null, null, null, "unverified", "misses", ["view_set_mismatch"]],
+    "additional_undeclared_view": [96, 1, null, null, null, "unverified", "inconclusive", ["view_set_mismatch"]]
+  }
+}

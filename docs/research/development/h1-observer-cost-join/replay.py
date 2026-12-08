@@ -84,8 +84,24 @@ def replay(root):
             "empirical_primary_credit": 0, "cases": results}
 
 
+def view_replay(root):
+    directory = root / "complete"
+    expected = load(HERE / "pins.json")["authority"]["recorded"]
+    rows = view_from_meter(directory)
+    normal = {"source": "exact", "grant": "valid"}
+    cases = {
+        "missing_meter": assess(directory, expected, {"cost": rows}, normal),
+        "missing_both_with_known_source_loss": assess(directory, expected, {}, {**normal, "source": "loss"}),
+        "additional_undeclared_view": assess(directory, expected, {"meter": rows, "cost": rows, "other": rows}, normal),
+    }
+    return {"scope": "disclosed_synthetic_cost_view_inventory", "observed_field_assignments": 0,
+            "empirical_primary_credit": 0, "cases": cases}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive_directory", type=Path, help="Directory containing the exact disclosed synthetic archive")
+    parser.add_argument("--view-scope", action="store_true", help="Replay the frozen view-inventory controls")
     args = parser.parse_args()
-    print(json.dumps(replay(args.archive_directory), sort_keys=True, indent=2))
+    result = view_replay(args.archive_directory) if args.view_scope else replay(args.archive_directory)
+    print(json.dumps(result, sort_keys=True, indent=2))
