@@ -1,0 +1,30 @@
+{
+  "scope": "independent synthetic expectations for finite-frame H1 sampling",
+  "threshold": "3/10",
+  "literal_decisions": {
+    "census_equality": "meets",
+    "strong_bounded_sample": "meets",
+    "no_proof_census": "misses",
+    "favorable_point_known_uncertainty": "inconclusive",
+    "same_contacts_unknown_grant": "inconclusive",
+    "safety_violation_even_at_exact_savings": "misses",
+    "missing_assigned_row": "inconclusive",
+    "unbounded_sampled_stratum": "inconclusive",
+    "zero_broadcast": "inconclusive",
+    "possible_zero_broadcast": "inconclusive"
+  },
+  "census_equality_ratio": "3/10",
+  "favorable_point_ratio": "4/13",
+  "weighted_point_ratio": "1/4",
+  "enumeration": {
+    "first_stratum_population": 3,
+    "second_stratum_population": 2,
+    "cluster_options": [[1, 4], [2, 5], [4, 6]],
+    "frame_count": 243,
+    "selections_per_frame": 6,
+    "samples_checked": 1458,
+    "missing_cost_projections_checked": 1458,
+    "maximum_noncoverage_each_direction": "1/20"
+  },
+  "empirical_primary_credit": 0
+}

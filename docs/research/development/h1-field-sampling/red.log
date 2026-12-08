@@ -1,0 +1,33 @@
+cwd=docs/research/development/h1-field-sampling
+timeout 15 python -B -m unittest -v test_sampling
+exit=1
+test_complete_census_preserves_exact_gate (test_sampling.SamplingBoundary.test_complete_census_preserves_exact_gate) ... ok
+test_favorable_point_estimate_does_not_certify_sample (test_sampling.SamplingBoundary.test_favorable_point_estimate_does_not_certify_sample) ... FAIL
+test_same_cost_with_unobserved_grant_is_inconclusive (test_sampling.SamplingBoundary.test_same_cost_with_unobserved_grant_is_inconclusive) ... FAIL
+
+======================================================================
+FAIL: test_favorable_point_estimate_does_not_certify_sample (test_sampling.SamplingBoundary.test_favorable_point_estimate_does_not_certify_sample)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/research/development/h1-field-sampling/test_sampling.py", line 29, in test_favorable_point_estimate_does_not_certify_sample
+    self.assertEqual(result["decision"], ORACLE["literal_decisions"]["favorable_point_known_uncertainty"])
+AssertionError: 'meets' != 'inconclusive'
+- meets
++ inconclusive
+
+
+======================================================================
+FAIL: test_same_cost_with_unobserved_grant_is_inconclusive (test_sampling.SamplingBoundary.test_same_cost_with_unobserved_grant_is_inconclusive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/research/development/h1-field-sampling/test_sampling.py", line 33, in test_same_cost_with_unobserved_grant_is_inconclusive
+    self.assertEqual(result["decision"], ORACLE["literal_decisions"]["same_contacts_unknown_grant"])
+AssertionError: 'meets' != 'inconclusive'
+- meets
++ inconclusive
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=2)
