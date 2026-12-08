@@ -1,0 +1,95 @@
+cwd=docs/research/development/h3-draw-provenance
+timeout 15 python -B -m unittest -v test_audit
+exit=1
+test_closed_short_prefix_retains_scored_trials (test_audit.DrawProvenance.test_closed_short_prefix_retains_scored_trials) ... ok
+test_complete_grid_cell_has_frozen_success_count (test_audit.DrawProvenance.test_complete_grid_cell_has_frozen_success_count) ... ok
+test_interior_missing_draw_is_not_a_short_prefix (test_audit.DrawProvenance.test_interior_missing_draw_is_not_a_short_prefix) ... FAIL
+test_mask_outside_six_bits_is_rejected (test_audit.DrawProvenance.test_mask_outside_six_bits_is_rejected) ... ERROR
+test_missing_cell_is_not_an_all_failure_cell (test_audit.DrawProvenance.test_missing_cell_is_not_an_all_failure_cell) ... ok
+test_overrun_is_rejected (test_audit.DrawProvenance.test_overrun_is_rejected) ... FAIL
+test_partial_draw_is_rejected (test_audit.DrawProvenance.test_partial_draw_is_rejected) ... ERROR
+test_same_mask_duplicate_is_rejected_even_when_aggregate_is_unchanged (test_audit.DrawProvenance.test_same_mask_duplicate_is_rejected_even_when_aggregate_is_unchanged) ... FAIL
+test_short_header_is_rejected (test_audit.DrawProvenance.test_short_header_is_rejected) ... FAIL
+test_swapped_masks_reject_even_when_ordinals_and_aggregate_are_unchanged (test_audit.DrawProvenance.test_swapped_masks_reject_even_when_ordinals_and_aggregate_are_unchanged) ... FAIL
+test_wrong_condition_header_cannot_be_reassigned (test_audit.DrawProvenance.test_wrong_condition_header_cannot_be_reassigned) ... FAIL
+
+======================================================================
+ERROR: test_mask_outside_six_bits_is_rejected (test_audit.DrawProvenance.test_mask_outside_six_bits_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/research/development/h3-draw-provenance/test_audit.py", line 69, in test_mask_outside_six_bits_is_rejected
+    audit_cell(CONTRACT, 12, 0, replace_record({0: DRAW.pack(0, 64)}))
+  File "docs/research/development/h3-draw-provenance/audit.py", line 7, in audit_cell
+    return None if data is None else observed_histogram(data)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "docs/research/development/h3-draw-provenance/deck.py", line 33, in observed_histogram
+    counts[mask] += 1
+    ~~~~~~^^^^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_partial_draw_is_rejected (test_audit.DrawProvenance.test_partial_draw_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/research/development/h3-draw-provenance/test_audit.py", line 61, in test_partial_draw_is_rejected
+    audit_cell(CONTRACT, 12, 0, b"".join(BOUNDARY)[:-1])
+  File "docs/research/development/h3-draw-provenance/audit.py", line 7, in audit_cell
+    return None if data is None else observed_histogram(data)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "docs/research/development/h3-draw-provenance/deck.py", line 32, in observed_histogram
+    for _, mask in DRAW.iter_unpack(records[HEADER.size:]):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+struct.error: iterative unpacking requires a buffer of a multiple of 3 bytes
+
+======================================================================
+FAIL: test_interior_missing_draw_is_not_a_short_prefix (test_audit.DrawProvenance.test_interior_missing_draw_is_not_a_short_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/research/development/h3-draw-provenance/test_audit.py", line 52, in test_interior_missing_draw_is_not_a_short_prefix
+    with self.assertRaisesRegex(ValueError, "ordinal"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_overrun_is_rejected (test_audit.DrawProvenance.test_overrun_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/research/development/h3-draw-provenance/test_audit.py", line 56, in test_overrun_is_rejected
+    with self.assertRaisesRegex(ValueError, "horizon"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_same_mask_duplicate_is_rejected_even_when_aggregate_is_unchanged (test_audit.DrawProvenance.test_same_mask_duplicate_is_rejected_even_when_aggregate_is_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/research/development/h3-draw-provenance/test_audit.py", line 36, in test_same_mask_duplicate_is_rejected_even_when_aggregate_is_unchanged
+    with self.assertRaisesRegex(ValueError, "ordinal"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_short_header_is_rejected (test_audit.DrawProvenance.test_short_header_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/research/development/h3-draw-provenance/test_audit.py", line 64, in test_short_header_is_rejected
+    with self.assertRaisesRegex(ValueError, "cell"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_swapped_masks_reject_even_when_ordinals_and_aggregate_are_unchanged (test_audit.DrawProvenance.test_swapped_masks_reject_even_when_ordinals_and_aggregate_are_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/research/development/h3-draw-provenance/test_audit.py", line 43, in test_swapped_masks_reject_even_when_ordinals_and_aggregate_are_unchanged
+    with self.assertRaisesRegex(ValueError, "mask"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_wrong_condition_header_cannot_be_reassigned (test_audit.DrawProvenance.test_wrong_condition_header_cannot_be_reassigned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "docs/research/development/h3-draw-provenance/test_audit.py", line 48, in test_wrong_condition_header_cannot_be_reassigned
+    with self.assertRaisesRegex(ValueError, "cell"):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.012s
+
+FAILED (failures=6, errors=2)
