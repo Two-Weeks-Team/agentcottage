@@ -1,0 +1,20 @@
+command=timeout 12 python3 -B -m unittest -v test_chronology
+exit=1
+test_matching_bytes_do_not_establish_that_assessment_preceded_unblinding (test_chronology.H3Chronology.test_matching_bytes_do_not_establish_that_assessment_preceded_unblinding) ... FAIL
+
+======================================================================
+FAIL: test_matching_bytes_do_not_establish_that_assessment_preceded_unblinding (test_chronology.H3Chronology.test_matching_bytes_do_not_establish_that_assessment_preceded_unblinding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-blind-chronology/test_chronology.py", line 36, in test_matching_bytes_do_not_establish_that_assessment_preceded_unblinding
+    self.assertEqual(result, ORACLE["cases"]["early_unblind"])
+AssertionError: {'chronology': 'qualified_fixture', 'failed': [], 'unresolved': []} != {'chronology': 'failed', 'failed': ['assessment_before_un[56 chars]: []}
+- {'chronology': 'qualified_fixture', 'failed': [], 'unresolved': []}
++ {'chronology': 'failed',
++  'failed': ['assessment_before_unblind', 'enrollment_close_before_unblind'],
++  'unresolved': []}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
