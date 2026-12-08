@@ -14,6 +14,7 @@
     "restore_old_inquiry": {"grant": "stale", "started": false, "observed_day": null},
     "restore_new_inquiry": {"grant": "granted", "started": true, "observed_day": 81}
   },
+  "legacy_worker_grades": {"stable": "granted", "epoch_advanced": "stale", "revoked": "stale", "conflicting": "conflicting", "restore_old_inquiry": "stale", "restore_new_inquiry": "granted"},
   "verified_development_effects_allowed": 2,
   "empirical_primary_credit": 0
 }
