@@ -110,8 +110,8 @@ def run_profile(shared, grid, case, ordinal, root_widths, original, fixture, bro
 
 def main(repo, modern, frozen, output):
     pins, oracle = load_pins()
-    assert digest(modern.read_bytes()) == pins["modern_sha256"]
-    assert digest(frozen.read_bytes()) == pins["frozen_sha256"]
+    if digest(modern.read_bytes()) != pins["modern_sha256"] or digest(frozen.read_bytes()) != pins["frozen_sha256"]:
+        raise ValueError("unexpected Stage 1 or signed R2.1 executable bytes")
     output.mkdir()
     base = output / "broker"
     base.mkdir()
@@ -125,6 +125,7 @@ def main(repo, modern, frozen, output):
 
     fixture = oracle["fixture"]
     author_pins = json.loads((base / "pins.json").read_bytes())
+    assert all(pins[key] == author_pins[key] for key in ("modern_sha256", "frozen_sha256"))
     assert author_pins["witness_omission"] == fixture["witness_omission"]
     input_dir = output / "inputs"
     shared.extract_pinned_inputs(repo, input_dir, author_pins)
