@@ -1,0 +1,6 @@
+argv: python3 -B docs/research/development/h1-full-shared-broker/test_grid.py -v
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-full-shared-broker/test_grid.py", line 8, in <module>
+    from replay_grid import profiles
+ModuleNotFoundError: No module named 'replay_grid'
+exit=1
