@@ -7,6 +7,10 @@
     "current_context": {"active": {"low": 50000, "high": 50000}, "passive_ms": 80000, "cost": {"low": 40, "high": 60}, "verified_acceptable": 0},
     "history_matched": {"active": {"low": 0, "high": 600000}, "passive_ms": 0, "cost": {"low": 0, "high": 2000}, "verified_acceptable": 0}
   },
+  "first_block_contrasts": {
+    "history_matched": {"time": {"low": "-2200000", "high": "200000"}, "cost": {"low": "-2000", "high": "0"}, "quality": {"low": "-22", "high": "-22"}},
+    "current_context": {"time": {"low": "0", "high": "0"}, "cost": {"low": "-60", "high": "-40"}, "quality": {"low": "-22", "high": "-22"}}
+  },
   "refusals": {
     "drop_recovery": "time projection differs",
     "passive_as_active": "time projection differs",
