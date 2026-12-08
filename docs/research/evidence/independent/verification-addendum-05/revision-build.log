@@ -1,0 +1,33 @@
++zsh:13> pass=a
++zsh:14> timeout 35 python3 -B docs/research/evidence/independent/verification-addendum-05/prepare.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation e6b9cbf7f00d05295e2c0ff9bc90a172c798b920 /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-04-9eec65f.tar.gz /tmp/agentcottage-addendum-05-final.kT7oeK20/a
++zsh:15> timeout 35 python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /tmp/agentcottage-addendum-05-final.kT7oeK20/a /tmp/agentcottage-addendum-05-final.kT7oeK20/a.tar.gz
++zsh:13> pass=b
++zsh:14> timeout 35 python3 -B docs/research/evidence/independent/verification-addendum-05/prepare.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation e6b9cbf7f00d05295e2c0ff9bc90a172c798b920 /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-04-9eec65f.tar.gz /tmp/agentcottage-addendum-05-final.kT7oeK20/b
++zsh:15> timeout 35 python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /tmp/agentcottage-addendum-05-final.kT7oeK20/b /tmp/agentcottage-addendum-05-final.kT7oeK20/b.tar.gz
++zsh:17> cmp /tmp/agentcottage-addendum-05-final.kT7oeK20/a-verified.json /tmp/agentcottage-addendum-05-final.kT7oeK20/b-verified.json
++zsh:18> cmp /tmp/agentcottage-addendum-05-final.kT7oeK20/a.tar.gz /tmp/agentcottage-addendum-05-final.kT7oeK20/b.tar.gz
++zsh:19> mkdir /tmp/agentcottage-addendum-05-final.kT7oeK20/envelope
++zsh:20> tar -xzf /tmp/agentcottage-addendum-05-final.kT7oeK20/a.tar.gz -C /tmp/agentcottage-addendum-05-final.kT7oeK20/envelope
++zsh:21> cd /tmp/agentcottage-addendum-05-final.kT7oeK20/envelope
++zsh:21> shasum -a 256 -c SHA256SUMS
++zsh:22> parent=+zsh:22> basename /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-04-9eec65f.tar.gz
++zsh:22> parent=/tmp/agentcottage-addendum-05-final.kT7oeK20/envelope/AgentCottage-private-review-addendum-04-9eec65f.tar.gz
++zsh:23> cmp /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-04-9eec65f.tar.gz /tmp/agentcottage-addendum-05-final.kT7oeK20/envelope/AgentCottage-private-review-addendum-04-9eec65f.tar.gz
++zsh:24> python3 -B - /tmp/agentcottage-addendum-05.3GQdx7nF/a /tmp/agentcottage-addendum-05-final.kT7oeK20/envelope
+Changed only manuscript image description, catalogue and checksums
++zsh:34> shasum -a 256 /tmp/agentcottage-addendum-05-final.kT7oeK20/a.tar.gz /tmp/agentcottage-addendum-05-final.kT7oeK20/b.tar.gz /tmp/agentcottage-addendum-05-final.kT7oeK20/envelope/AgentCottage-private-review-addendum-04-9eec65f.tar.gz /tmp/agentcottage-addendum-05-final.kT7oeK20/envelope/catalogue.json
+58fcfbf2f777653ae96c7c8fc83f920cb67e7d31565c34439eb5ec8fdee571d1  /tmp/agentcottage-addendum-05-final.kT7oeK20/a.tar.gz
+58fcfbf2f777653ae96c7c8fc83f920cb67e7d31565c34439eb5ec8fdee571d1  /tmp/agentcottage-addendum-05-final.kT7oeK20/b.tar.gz
+e56d749b95553ddffe85df14c896638dc4edf591a9de0c3b7729f6945fd03c73  /tmp/agentcottage-addendum-05-final.kT7oeK20/envelope/AgentCottage-private-review-addendum-04-9eec65f.tar.gz
+a14487d040297ca86a6d168f8cd806684e951fc63955bfe1959ab92cfd20e6f4  /tmp/agentcottage-addendum-05-final.kT7oeK20/envelope/catalogue.json
++zsh:35> wc -l /tmp/agentcottage-addendum-05-final.kT7oeK20/checksums.log
+      95 /tmp/agentcottage-addendum-05-final.kT7oeK20/checksums.log
++zsh:36> printf '\n'
++zsh:37> tamper_rc=0
++zsh:38> tamper_rc=1
++zsh:39> test 1 -eq 1
++zsh:40> printf 'tamper_exit=%d\n' 1
+tamper_exit=1
++zsh:41> rg 'ADDENDUM-05.md: FAILED' /tmp/agentcottage-addendum-05-final.kT7oeK20/tamper.log
+supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-05.md: FAILED
+exit=0
