@@ -1,0 +1,9 @@
+{
+  "columns": ["admission", "blocks", "episodes", "slots", "issues"],
+  "cases": {
+    "negative_signed_withdrawal_time": {"withdrawal_time": -1, "expected": ["withheld", 6, 18, 36, ["enrollment_structure_invalid", "missing_enrollment"]]},
+    "boolean_signed_withdrawal_time": {"withdrawal_time": false, "expected": ["withheld", 6, 18, 36, ["enrollment_structure_invalid", "missing_enrollment"]]},
+    "epoch_zero_signed_withdrawal": {"withdrawal_time": 0, "expected": ["withheld", 6, 18, 36, ["known_withdrawal"]]},
+    "signed_withdrawal_at_exclusive_window_end": {"withdrawal_time": "window_end", "expected": ["qualified_fixture", 6, 18, 36, []]}
+  }
+}

@@ -45,3 +45,15 @@ class PilotAdmission(unittest.TestCase):
                 row = report["cases"][name]
                 self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
                 self.assertEqual(row["real_starts_requested"], 0)
+
+    def test_signed_withdrawal_timestamp_obeys_unix_milliseconds_and_window(self):
+        oracle = json.loads(Path(__file__).with_name("timestamp-oracle.json").read_bytes())
+        report, _ = replay(Path(os.environ["H3_DISCLOSED_RELEASE"]), Path(os.environ["H3_DISCLOSED_PLAN"]), timestamp=True)
+        self.assertEqual(report["cases"].keys(), oracle["cases"].keys())
+        for name, case in oracle["cases"].items():
+            with self.subTest(case=name):
+                row = report["cases"][name]
+                self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+                self.assertEqual(row["operating_authorization_verified"], 0)
+                self.assertEqual(row["empirical_episodes_admitted"], 0)
+                self.assertEqual(row["real_starts_requested"], 0)

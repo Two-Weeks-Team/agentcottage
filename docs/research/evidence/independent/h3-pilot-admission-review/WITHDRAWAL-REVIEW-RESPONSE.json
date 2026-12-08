@@ -1,0 +1,13 @@
+{
+  "scope": "project_internal_development_fixture",
+  "checked_utc": "2026-12-08T07:15:41Z",
+  "draft_head": "ccaa3575bc9fe36426ba7017324ebf7d211f25b8",
+  "completion": {
+    "requestId": "5835c86a-f5dc-4548-b0cc-92b26c10fb2a",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**기존 Important는 해결됐습니다. 별도 대조에서 새 Important 1건을 확인했습니다. Critical 0 / Important 1 / Minor 0.** 검토 시각은 `2026-12-08T07:15:41Z`입니다.\n\n### 새 Important — 음수 철회 시각이 합성 적격으로 처리됩니다\n\n다른 필드와 서명·배정 신원이 정상인 공개 합성 행에서 철회 시각만 `-1`로 바꿨습니다. 이전 코드는 `known_withdrawal`과 함께 보류했고, 수정 코드는 오류 없이 `qualified_fixture`를 반환했습니다. 수정된 철회 검사는 음수를 제외하지만, 등록 행 검사는 그 값이 정수인지만 확인합니다. **유효하지 않은 철회 시각은 구조 오류로 기록하고 입장을 보류해야 합니다.** 전후 독립 대조 명령은 각각 exit `0`이었습니다. [admit.py](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-pilot-admission/admit.py:82)\n\n### 기존 교정과 재현\n\n서명과 배정 신원이 확인되면 자격 또는 유효기간 상한이 빠져도 `known_withdrawal`이 유지됐습니다. 운영자 별칭 불일치와 잘못된 서명에서는 철회를 확정하지 않았습니다. 네 회귀 사례 모두 입장을 보류했습니다. **전체 25건에서 6개 삼인조·18개 에피소드·36개 슬롯이 유지됐고, 실제 승인·시작·관측 산입은 0건**입니다. 최초 21건의 판정과 영수증, 기존 PNG는 전후 바이트가 동일합니다.\n\n| 대상 | Exact head |\n|---|---|\n| 최종 패키지 | `ccaa3575bc9fe36426ba7017324ebf7d211f25b8` |\n| 교정 코드 | `e1fd508ce4693f237a722adfafd9fda5f9573eba` |\n| 동결·Red | `8d75c24d00b6f1503974a819aee56214cb9a732b` |\n| 이전 패키지 | `615e1a8a857e5cba566e9ba6e567fddec89ee903` |\n\n| 확인 명령 | Exit |\n|---|---|\n| `git archive`, `tar -xOzf … plan.json`, `shasum -a 256 -c SHA256SUMS` | `0`, 패키지 26/26 |\n| `timeout 85 cargo build --locked --offline --release`, `timeout 85 cargo test --locked --offline` | `0`, 잠금 릴리스 해시 일치, Rust 시험 31개 통과 |\n| `timeout 15 python3 -B -m unittest -v test_admit` | 이전 `0`, 21건. 수정본 `0`, 3개 메서드·25건. Red `1`, 실패 3건 |\n| `timeout 20 python3 -B replay.py …` 기본·`--binding`·`--withdrawal`, `render.py`, `cmp` | `0`, 이전 산출물 유지 및 신규 보고서·영수증 바이트 일치 |\n| 공개 합성 관측 입력으로 `describe`, `prepare-contrasts` | 각각 `2`, stdout 0바이트 |\n\n| 객체 | SHA-256 |\n|---|---|\n| 잠금 Rust 릴리스 | `c438bb831d89e9554c568cd6062006c186504084e881088d3fd90717182b28d9` |\n| `SHA256SUMS` | `01457b5524e3f45ba6764709d60552a2b7627336b579d2737ee88298b525c3ca` |\n| `withdrawal.json` | `1f49d44e5770b45767479c39491875c71733501084e97d31b00451eee1ec55c2` |\n| `withdrawal-receipts.json` | `e6d875862e2828c4ecba94e7a57edee4380f2285bd04320e67876e60e31f3b9d` |\n| 기존 `pilot-admission.png` | `c1ea7c70a317b5c6e119423729f9a55a912f0a096330952305d8b93e416c5d3b` |"
+}

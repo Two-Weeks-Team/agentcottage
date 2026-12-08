@@ -100,7 +100,7 @@ def mutations(rows, envelope, case):
     return rows, envelope
 
 
-def replay(binary, fixture, binding=False, withdrawal=False):
+def replay(binary, fixture, binding=False, withdrawal=False, timestamp=False):
     pins = json.loads((HERE / "pins.json").read_bytes())
     plan_bytes = fixture.read_bytes()
     validated = checked_structure(binary, plan_bytes, pins)
@@ -110,9 +110,16 @@ def replay(binary, fixture, binding=False, withdrawal=False):
     oracle = "binding-oracle.json" if binding else "oracle.json"
     if withdrawal:
         oracle = "withdrawal-oracle.json"
+    if timestamp:
+        oracle = "timestamp-oracle.json"
     namespace = pins["authority"]["subject_namespace"]
     for name, case in json.loads((HERE / oracle).read_bytes())["cases"].items():
         modified_roster, modified_scope = mutations(rows, envelope, case)
+        if "withdrawal_time" in case:
+            tick = case["withdrawal_time"]
+            if tick == "window_end":
+                tick = plan["blocks"][0]["window_end_unix_ms"]
+            modified_roster[0]["withdrawn_at_ms"] = tick
         if case.get("missing_withdrawal_disposition"):
             del modified_roster[0]["withdrawn_at_ms"]
         roster = {"rows": modified_roster, "subject_namespace": "other-namespace" if case.get("enrollment_namespace_wrong") else namespace}
@@ -126,6 +133,8 @@ def replay(binary, fixture, binding=False, withdrawal=False):
     label = "synthetic_h3_subject_linkage_preflight" if binding else "synthetic_h3_pilot_pre_admission"
     if withdrawal:
         label = "synthetic_h3_independent_withdrawal_retention"
+    if timestamp:
+        label = "synthetic_h3_withdrawal_timestamp_domain"
     return {"scope": label, "locked_structure": validated,
             "empirical_episodes_admitted": 0, "real_starts_requested": 0, "cases": results}, receipts
 
@@ -138,8 +147,9 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--binding", action="store_true", help="Replay the subject linkage and withdrawal encoding controls")
     mode.add_argument("--withdrawal", action="store_true", help="Replay the independent withdrawal evidence controls")
+    mode.add_argument("--timestamp", action="store_true", help="Replay withdrawal clock-domain controls")
     args = parser.parse_args()
-    report, signed = replay(args.binary, args.fixture, binding=args.binding, withdrawal=args.withdrawal)
+    report, signed = replay(args.binary, args.fixture, binding=args.binding, withdrawal=args.withdrawal, timestamp=args.timestamp)
     if args.receipts:
         args.receipts.write_text(json.dumps(signed, sort_keys=True, indent=2) + "\n")
     print(json.dumps(report, sort_keys=True, indent=2))

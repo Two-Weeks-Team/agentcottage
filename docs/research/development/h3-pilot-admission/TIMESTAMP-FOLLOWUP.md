@@ -1,0 +1,5 @@
+# Validate the modeled withdrawal clock domain
+
+The second internal review reproduced all 25 frozen controls and found a separate defect. A signed negative Unix millisecond withdrawal timestamp bypassed the independently known withdrawal check and left the row structurally valid. The modeled result was qualified despite malformed evidence. [Retained review](../../evidence/independent/h3-pilot-admission-review/WITHDRAWAL-REVIEW-RESPONSE.json)
+
+Freeze four additional controls. An explicit null is the fixture's no-withdrawal record. A stated time must be an integer Unix millisecond value of zero or greater. Boolean and negative values make the enrollment row incomplete and withhold admission without certifying a withdrawal. Zero is a valid earlier withdrawal and withholds. The assigned window is half open. A withdrawal at its end does not overlap the window in the fixture. All controls retain the same 6 triples, 18 episodes and 36 slots. This rehearsal conveys no operating permission or empirical work credit. [Literal oracle](timestamp-oracle.json)
