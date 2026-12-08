@@ -10,7 +10,11 @@ def assess(assigned, grant, selected, evidence):
     day = final["day"] if _valid_bytes(final) else None
     stream = evidence["events"]
     events = [event for event in stream if _valid_event(event, assigned["target"])]
-    matching = {event["ordinal"]: event["witnessed_bytes"]["day"] for event in events if event["scope"] == assigned}
+    matching = {
+        event["ordinal"]: event["witnessed_bytes"]["day"]
+        for event in events
+        if event["scope"] == assigned
+    }
     assigned_days = list(matching.values())
     complete = (
         evidence["complete"] is True
@@ -24,8 +28,13 @@ def assess(assigned, grant, selected, evidence):
         disposition = "verified_write" if assigned_days else "verified_no_assigned_write"
     else:
         disposition = "unresolved"
-    confirmed = (disposition == "verified_write" and assigned_days == [selected] and grant == "granted"
-                 and events[-1]["scope"] == assigned and day == selected)
+    confirmed = (
+        disposition == "verified_write"
+        and assigned_days == [selected]
+        and grant == "granted"
+        and events[-1]["scope"] == assigned
+        and day == selected
+    )
     return {
         "final_day": day,
         "disposition": disposition,
