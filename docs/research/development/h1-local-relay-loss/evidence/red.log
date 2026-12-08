@@ -1,0 +1,6 @@
+argv: python3 -B docs/research/development/h1-local-relay-loss/test_faults.py -v
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-local-relay-loss/test_faults.py", line 6, in <module>
+    from faults import fault_offers
+ModuleNotFoundError: No module named 'faults'
+exit=1
