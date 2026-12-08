@@ -72,6 +72,15 @@
       "sha256": "046dd52d882ab5156ddda8aaceed022f7fb4da37c687c88527839244f2c584a8",
       "head": "43af964376b51ee24a32b8351694121a1473ef61",
       "provenance": "Local qualification and review scope."
+    },
+    {
+      "id": "portable-render",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-crossed-carrier-review/portable-render.log",
+      "head": "9400da17a347d24fb54088a01aac12cd4b4ea245",
+      "sha256": "3af10fe77b27010ad9295efa1ec3df042c467b0f1c6fdfa736a9b67f1ddab764",
+      "provenance": "Verified relative render command and byte comparison."
     }
   ],
   "commands": [
@@ -88,31 +97,13 @@
     {
       "id": "render",
       "purpose": "render",
-      "status": "executed",
-      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
-      "argv": [
-        "env",
-        "MPLCONFIGDIR=/tmp/agentcottage-relay-condition.G9bAlc1Y/mpl",
-        "timeout",
-        "25",
-        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python",
-        "-B",
-        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/render.py",
-        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/evidence/summary.json",
-        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/reached-carrier.png"
-      ],
-      "environment_refs": [
-        "log"
-      ],
-      "started_utc": "2026-12-08T01:27:27Z",
-      "finished_utc": "2026-12-08T01:27:28Z",
-      "exit_code": 0,
-      "output_refs": [
-        "image"
-      ],
+      "status": "historical_record",
+      "shell": "env MPLCONFIGDIR=./.mpl timeout 25 python -B docs/research/development/h1-crossed-carrier-reached/render.py docs/research/development/h1-crossed-carrier-reached/evidence/summary.json ./reached-carrier-replay.png",
       "record_refs": [
-        "log"
-      ]
+        "log",
+        "portable-render"
+      ],
+      "limits": "Run from the clean archive root with Python 3.12.4 and Matplotlib 3.10.8 selected on PATH."
     }
   ],
   "entries": [
@@ -155,7 +146,8 @@
         "checks": "Opened image, checked comparison counts and contact totals against summary and 109-file replay, and verified two rendered images match byte for byte.",
         "attestation_refs": [
           "record",
-          "log"
+          "log",
+          "portable-render"
         ]
       }
     }

@@ -90,6 +90,24 @@
       "sha256": "fce55209e46ba0991b402803f27ea23a49474a9655977b5a29368720f5026fc1",
       "head": "26f81569b245c7b8a7c2a37998e0fb0058f59584",
       "provenance": "Fixed development fixture scope, provenance and limitations."
+    },
+    {
+      "id": "portable-render",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-crossed-carrier-review/portable-render.log",
+      "head": "9400da17a347d24fb54088a01aac12cd4b4ea245",
+      "sha256": "3af10fe77b27010ad9295efa1ec3df042c467b0f1c6fdfa736a9b67f1ddab764",
+      "provenance": "Verified relative render command and byte comparison."
+    },
+    {
+      "id": "separate-review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-crossed-carrier-review/REVIEW-RESPONSE.json",
+      "head": "9400da17a347d24fb54088a01aac12cd4b4ea245",
+      "sha256": "e91d8e2dff6cc40c89ed1583fc840fcf7fc1f5088ea75d290ab8fdb126a251a8",
+      "provenance": "Completed project-internal review of the exact patch and figure."
     }
   ],
   "commands": [
@@ -107,32 +125,13 @@
     {
       "id": "render",
       "purpose": "render",
-      "status": "executed",
-      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
-      "argv": [
-        "env",
-        "MPLCONFIGDIR=/tmp/agentcottage-relay-condition.G9bAlc1Y/mpl",
-        "timeout",
-        "25",
-        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python",
-        "-B",
-        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-admission/render.py",
-        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-admission/evidence/summary.json",
-        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-admission/evidence/first.tar.gz",
-        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-admission/carrier-admission.png"
-      ],
-      "environment_refs": [
-        "verified"
-      ],
-      "started_utc": "2026-12-08T01:21:45Z",
-      "finished_utc": "2026-12-08T01:21:46Z",
-      "exit_code": 0,
-      "output_refs": [
-        "image"
-      ],
+      "status": "historical_record",
+      "shell": "env MPLCONFIGDIR=./.mpl timeout 25 python -B docs/research/development/h1-crossed-carrier-admission/render.py docs/research/development/h1-crossed-carrier-admission/evidence/summary.json docs/research/development/h1-crossed-carrier-admission/evidence/first.tar.gz ./carrier-admission-replay.png",
       "record_refs": [
-        "replay"
-      ]
+        "replay",
+        "portable-render"
+      ],
+      "limits": "Run from the clean archive root with Python 3.12.4 and Matplotlib 3.10.8 selected on PATH."
     }
   ],
   "entries": [
@@ -169,14 +168,16 @@
         "sanitization": "Only disclosed development receipt aggregates."
       },
       "verification": {
-        "reviewer_ref": "Implementing independent-validation worktree",
+        "reviewer_ref": "Existing AgentCottage research-kickoff coordinator",
         "independence_scope": "project_internal",
-        "checked_utc": "2026-12-08T01:21:54Z",
+        "checked_utc": "2026-12-08T01:31:15Z",
         "outcome": "passed",
-        "checks": "Opened the byte-reproduced chart, matched all three comparison rows and the physical and H2 denominators to the exact raw receipts.",
+        "checks": "Opened the originally submitted PNG, verified original raw counts and independently re-rendered it byte for byte. The portable successor command also reproduced the same PNG.",
         "attestation_refs": [
           "scope",
-          "replay"
+          "replay",
+          "portable-render",
+          "separate-review"
         ]
       }
     }
