@@ -1,0 +1,180 @@
+command=AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-field-receipt.AEAa7P/reference timeout 12 python3 -B -m unittest -v test_join
+exit=1
+test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) ...
+  test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='both_relabel_nonce') ... FAIL
+  test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='both_swap_runs_same_total') ... FAIL
+  test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='both_omit_registry') ... FAIL
+  test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='both_change_arm') ... FAIL
+  test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='both_charge_cancelled') ... FAIL
+  test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='duplicate_in_one_view') ... FAIL
+  test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='relabel_with_grant_violation') ... FAIL
+  test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='trusted_recorded_pin_with_alternate_stream') ... FAIL
+  test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='rehashed_corrupt_observer_signature') ... FAIL
+
+======================================================================
+FAIL: test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='both_relabel_nonce')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-receipt.AEAa7P/red/docs/research/development/h1-observer-cost-join/test_join.py", line 21, in test_archived_capture_and_two_views_against_independent_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: [96, 1, 18, 26, '4/13', 'meets', 'meets', []] != [96, 1, None, None, None, 'unverified', 'inconclu[41 chars]pt']]
+
+First differing element 2:
+18
+None
+
+- [96, 1, 18, 26, '4/13', 'meets', 'meets', []]
++ [96,
++  1,
++  None,
++  None,
++  None,
++  'unverified',
++  'inconclusive',
++  ['missing_attempt', 'phantom_attempt']]
+
+======================================================================
+FAIL: test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='both_swap_runs_same_total')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-receipt.AEAa7P/red/docs/research/development/h1-observer-cost-join/test_join.py", line 21, in test_archived_capture_and_two_views_against_independent_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: [96, 1, 18, 26, '4/13', 'meets', 'meets', []] != [96, 1, None, None, None, 'unverified', 'inconclusive', ['binding_mismatch']]
+
+First differing element 2:
+18
+None
+
+- [96, 1, 18, 26, '4/13', 'meets', 'meets', []]
++ [96, 1, None, None, None, 'unverified', 'inconclusive', ['binding_mismatch']]
+
+======================================================================
+FAIL: test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='both_omit_registry')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-receipt.AEAa7P/red/docs/research/development/h1-observer-cost-join/test_join.py", line 21, in test_archived_capture_and_two_views_against_independent_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: [94, 0, 16, 26, '5/13', 'meets', 'meets', []] != [96, 1, None, None, None, 'unverified', 'inconclusive', ['missing_attempt']]
+
+First differing element 0:
+94
+96
+
+- [94, 0, 16, 26, '5/13', 'meets', 'meets', []]
++ [96, 1, None, None, None, 'unverified', 'inconclusive', ['missing_attempt']]
+
+======================================================================
+FAIL: test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='both_change_arm')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-receipt.AEAa7P/red/docs/research/development/h1-observer-cost-join/test_join.py", line 21, in test_archived_capture_and_two_views_against_independent_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: [96, 1, 17, 27, '10/27', 'meets', 'meets', []] != [96, 1, None, None, None, 'unverified', 'inconclusive', ['binding_mismatch']]
+
+First differing element 2:
+17
+None
+
+- [96, 1, 17, 27, '10/27', 'meets', 'meets', []]
++ [96, 1, None, None, None, 'unverified', 'inconclusive', ['binding_mismatch']]
+
+======================================================================
+FAIL: test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='both_charge_cancelled')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-receipt.AEAa7P/red/docs/research/development/h1-observer-cost-join/test_join.py", line 21, in test_archived_capture_and_two_views_against_independent_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: [97, 1, 19, 26, '7/26', 'misses', 'misses', []] != [96, 1, None, None, None, 'unverified', 'inconclusive', ['cancelled_as_charge']]
+
+First differing element 0:
+97
+96
+
+- [97, 1, 19, 26, '7/26', 'misses', 'misses', []]
++ [96, 1, None, None, None, 'unverified', 'inconclusive', ['cancelled_as_charge']]
+
+======================================================================
+FAIL: test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='duplicate_in_one_view')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-receipt.AEAa7P/red/docs/research/development/h1-observer-cost-join/test_join.py", line 21, in test_archived_capture_and_two_views_against_independent_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: [96, 1, 18, 26, '4/13', 'meets', 'meets', []] != [96, 1, None, None, None, 'unverified', 'inconclusive', ['duplicate_attempt']]
+
+First differing element 2:
+18
+None
+
+- [96, 1, 18, 26, '4/13', 'meets', 'meets', []]
++ [96, 1, None, None, None, 'unverified', 'inconclusive', ['duplicate_attempt']]
+
+======================================================================
+FAIL: test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='relabel_with_grant_violation')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-receipt.AEAa7P/red/docs/research/development/h1-observer-cost-join/test_join.py", line 21, in test_archived_capture_and_two_views_against_independent_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: [96, 1, 18, 26, '4/13', 'meets', 'misses', []] != [96, 1, None, None, None, 'unverified', 'misses',[35 chars]pt']]
+
+First differing element 2:
+18
+None
+
+- [96, 1, 18, 26, '4/13', 'meets', 'misses', []]
++ [96,
++  1,
++  None,
++  None,
++  None,
++  'unverified',
++  'misses',
++  ['missing_attempt', 'phantom_attempt']]
+
+======================================================================
+FAIL: test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='trusted_recorded_pin_with_alternate_stream')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-receipt.AEAa7P/red/docs/research/development/h1-observer-cost-join/test_join.py", line 21, in test_archived_capture_and_two_views_against_independent_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: [94, 0, 16, 26, '5/13', 'meets', 'meets', []] != [None, None, None, None, None, 'unverified[42 chars]es']]
+
+First differing element 0:
+94
+None
+
+- [94, 0, 16, 26, '5/13', 'meets', 'meets', []]
++ [None,
++  None,
++  None,
++  None,
++  None,
++  'unverified',
++  'inconclusive',
++  ['untrusted_capture_bytes']]
+
+======================================================================
+FAIL: test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) (case='rehashed_corrupt_observer_signature')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-receipt.AEAa7P/red/docs/research/development/h1-observer-cost-join/test_join.py", line 21, in test_archived_capture_and_two_views_against_independent_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: [96, 1, 18, 26, '4/13', 'meets', 'meets', []] != [None, None, None, None, None, 'unverified[35 chars]id']]
+
+First differing element 0:
+96
+None
+
+- [96, 1, 18, 26, '4/13', 'meets', 'meets', []]
++ [None,
++  None,
++  None,
++  None,
++  None,
++  'unverified',
++  'inconclusive',
++  ['observer_invalid']]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+FAILED (failures=9)
