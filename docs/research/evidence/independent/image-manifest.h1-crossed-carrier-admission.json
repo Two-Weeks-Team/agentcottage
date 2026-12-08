@@ -1,0 +1,184 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "summary",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-admission/evidence/summary.json",
+      "sha256": "7eb8bdd32cf0c650d702ae7bb139681139818c98e2a010542fb248f148ed5070",
+      "head": "26f81569b245c7b8a7c2a37998e0fb0058f59584",
+      "provenance": "Three crossed outcomes and four integrity refusals."
+    },
+    {
+      "id": "first",
+      "kind": "first_traces",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-admission/evidence/first.tar.gz",
+      "sha256": "b79fcb0c81c2ffc684853f5af024073cd2ceee778d0cd84fa83403d98899e2a4",
+      "head": "26f81569b245c7b8a7c2a37998e0fb0058f59584",
+      "provenance": "First exact legacy and condition-qualified CLI receipts."
+    },
+    {
+      "id": "red",
+      "kind": "first_traces",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-admission/evidence/red.tar.gz",
+      "sha256": "fcc95d3ef42a5afc72a69f9917119d55a9e3d71a4d51957531249ecb3b04938f",
+      "head": "26f81569b245c7b8a7c2a37998e0fb0058f59584",
+      "provenance": "Red run with legacy replay and missing command."
+    },
+    {
+      "id": "source",
+      "kind": "build_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-admission/carrier-admission.patch",
+      "sha256": "3da90bc69c5e5d20fec7d3fed4d1cce3d829556f98dcc08f9d9f852816b85248",
+      "head": "26f81569b245c7b8a7c2a37998e0fb0058f59584",
+      "provenance": "Exact patch to the named frozen Rust source."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-admission/SHA256SUMS",
+      "sha256": "e5e5bf360f13caa36f7c5b3bfcfbff88c7d12290c5a904d653af9cbe2a788b33",
+      "head": "26f81569b245c7b8a7c2a37998e0fb0058f59584",
+      "provenance": "Digests for each archived evidence and build file."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-admission/render.py",
+      "sha256": "25e7986aa9560634daf850dda4320af0fa257eb7c0971de2080969af8c4f788f",
+      "head": "26f81569b245c7b8a7c2a37998e0fb0058f59584",
+      "provenance": "Generates the figure from the retained JSON and archive."
+    },
+    {
+      "id": "image",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-admission/carrier-admission.png",
+      "sha256": "fd4bf9760a8b3bebec50e6a6a522f99926d24433db000bc408b2027cda3cb342",
+      "head": "26f81569b245c7b8a7c2a37998e0fb0058f59584",
+      "provenance": "Byte-reproduced development replay chart."
+    },
+    {
+      "id": "replay",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-admission/evidence/clean-replay.log",
+      "sha256": "03142f7b77cb828daf24bb8626cc018a22cef1083e006610b4cb18709d95d6de",
+      "head": "26f81569b245c7b8a7c2a37998e0fb0058f59584",
+      "provenance": "Commands and exits for the clean build, replay and figure."
+    },
+    {
+      "id": "verified",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-admission/evidence/verification.log",
+      "sha256": "1331ccdbc39fea1303727bff06e6cc3177ee9dbb869278e0f7e8651befa397a7",
+      "head": "26f81569b245c7b8a7c2a37998e0fb0058f59584",
+      "provenance": "Locked tests, strict Clippy and matrix comparison."
+    },
+    {
+      "id": "scope",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-carrier-admission/README.md",
+      "sha256": "fce55209e46ba0991b402803f27ea23a49474a9655977b5a29368720f5026fc1",
+      "head": "26f81569b245c7b8a7c2a37998e0fb0058f59584",
+      "provenance": "Fixed development fixture scope, provenance and limitations."
+    }
+  ],
+  "commands": [
+    {
+      "id": "check",
+      "purpose": "replay",
+      "status": "historical_record",
+      "shell": "timeout 55 python -B \"$stage/check.py\" \"$binary\" \"$input\" ./refactored",
+      "record_refs": [
+        "verified",
+        "replay"
+      ],
+      "limits": "Replays a previously disclosed synthetic one-cell assignment and controls."
+    },
+    {
+      "id": "render",
+      "purpose": "render",
+      "status": "executed",
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "argv": [
+        "env",
+        "MPLCONFIGDIR=/tmp/agentcottage-relay-condition.G9bAlc1Y/mpl",
+        "timeout",
+        "25",
+        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python",
+        "-B",
+        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-admission/render.py",
+        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-admission/evidence/summary.json",
+        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-admission/evidence/first.tar.gz",
+        "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-admission/carrier-admission.png"
+      ],
+      "environment_refs": [
+        "verified"
+      ],
+      "started_utc": "2026-12-08T01:21:45Z",
+      "finished_utc": "2026-12-08T01:21:46Z",
+      "exit_code": 0,
+      "output_refs": [
+        "image"
+      ],
+      "record_refs": [
+        "replay"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "crossed-carrier-implementation",
+      "claim_id": "H1-DEV-CROSSED-CARRIER-GATE",
+      "statement": "The condition-qualified development command withholds all three comparisons for the matched-origin third carrier. The assigned second-carrier control keeps three. Both preserve 91 physical attempts and 48 H2 assignments.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Pinned synthetic crossed inquiry and effect receipts",
+      "status": "verified",
+      "run_id": "h1-crossed-carrier-admission-20261208",
+      "exact_head": "26f81569b245c7b8a7c2a37998e0fb0058f59584",
+      "source_refs": [
+        "summary",
+        "first",
+        "red",
+        "source"
+      ],
+      "manifest_refs": [
+        "checksums"
+      ],
+      "command_ids": [
+        "check",
+        "render"
+      ],
+      "data_selector": "Comparison counts from the three legacy crossed CLI stdout files and the three corresponding new outcome rows in the summary.",
+      "limits": "Synthetic custodian and broker keys, partial preload, complete registry, and one disclosed cohort. Empirical primary credit is zero.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T01:21:46Z",
+        "sanitization": "Only disclosed development receipt aggregates."
+      },
+      "verification": {
+        "reviewer_ref": "Implementing independent-validation worktree",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T01:21:54Z",
+        "outcome": "passed",
+        "checks": "Opened the byte-reproduced chart, matched all three comparison rows and the physical and H2 denominators to the exact raw receipts.",
+        "attestation_refs": [
+          "scope",
+          "replay"
+        ]
+      }
+    }
+  ]
+}
