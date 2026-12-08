@@ -31,7 +31,8 @@ const ATTENTION_SCHEMA_VERSION: i64 = 5;
 const APPOINTMENT_SCHEMA_VERSION: i64 = 6;
 const M2_ORIGIN_SCHEMA_VERSION: i64 = 7;
 const M2_EVIDENCE_SCHEMA_VERSION: i64 = 8;
-const SCHEMA_VERSION: i64 = 9;
+const M2_HANDOFF_SCHEMA_VERSION: i64 = 9;
+const SCHEMA_VERSION: i64 = 10;
 
 #[derive(Debug, Clone)]
 pub struct FixtureCaller(String);
@@ -112,8 +113,11 @@ impl Ledger {
         if version < M2_EVIDENCE_SCHEMA_VERSION {
             tx.execute_batch(include_str!("m2_origin_evidence.sql"))?;
         }
-        if version < SCHEMA_VERSION {
+        if version < M2_HANDOFF_SCHEMA_VERSION {
             tx.execute_batch(include_str!("m2_handoff.sql"))?;
+        }
+        if version < SCHEMA_VERSION {
+            tx.execute_batch(include_str!("m2_origin_enrollment.sql"))?;
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
@@ -210,6 +214,10 @@ pub enum Error {
     M2SignatureDenied,
     #[error("M2 connection or origin journal differs from the verified anchor")]
     M2OriginMismatch,
+    #[error("M2 enrollment scope or owner-approved source is invalid")]
+    M2InvalidEnrollment,
+    #[error("the origin ledger is already bound to a different enrollment")]
+    M2EnrollmentConflict,
     #[error("M2 preparation or independent baseline differs from the approved execution")]
     M2PreparationMismatch,
     #[error("M2 request is outside its permitted start window")]

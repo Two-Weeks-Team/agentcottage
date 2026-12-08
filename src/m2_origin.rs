@@ -5,6 +5,7 @@ mod evidence;
 pub(crate) mod handoff;
 mod readback;
 mod receiver;
+mod registration;
 mod target;
 
 pub use adapter::*;
@@ -14,6 +15,7 @@ pub use evidence::*;
 pub use handoff::*;
 pub use readback::*;
 pub use receiver::M2Receiver;
+pub use registration::*;
 
 use crate::{
     Error, ExecutionIntent, ExecutionRequest, FixtureCaller, Ledger, StartAttempt, TargetSnapshot,
@@ -111,6 +113,7 @@ impl Ledger {
         let scope = &anchor.scope;
         let tx = self.write_transaction()?;
         require_origin(&tx, anchor, connection)?;
+        registration::require_enrolled_anchor(&tx, anchor)?;
         let preparation_digest = preparation.digest();
         let baseline_digest = baseline.digest();
         if let Some(existing) = load_preparation(&tx, &scope.execution.id)? {
@@ -364,6 +367,10 @@ pub(crate) fn require_unanchored(
             SELECT 1 FROM m2_origin_preparations m
             JOIN execution_outbox e ON e.id = m.execution_id
             WHERE m.execution_id = ?1 OR e.approval_id = ?2
+        ) OR EXISTS (
+            SELECT 1 FROM m2_origin_enrollment m
+            LEFT JOIN case_approvals a ON a.id = ?2
+            WHERE m.execution_id = ?1 OR m.approval_id = ?2 OR m.grant_id = a.grant_id
         )",
         params![request.id, request.approval_id],
         |row| row.get(0),

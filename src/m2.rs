@@ -15,9 +15,12 @@ const HELP: &str = "\
 AgentCottage M2 file adapter
 
 Usage: agent-collaboration-baseline m2 STEP ANCHOR PIN OUT [INPUTS...]
+       agent-collaboration-baseline m2 connection-json OUT ORIGIN_DEVICE RECEIVER_DEVICE PAIRING ROUTE_ID ORIGIN_CONVERSATION
 
 STEP                         INPUTS
 verify-anchor
+sign-enrollment              OWNER_KEY ENROLLMENT_SPEC
+origin-enroll                CONNECTION OWNER_KEY SIGNED_ENROLLMENT
 receiver-register            CONNECTION EXECUTOR_KEY
 receiver-preparation         EXECUTOR_KEY
 observer-baseline            CONNECTION OBSERVER_KEY PREPARATION
@@ -47,7 +50,10 @@ in owner, executor, observer, successor order. PIN is the independently supplied
 Role key files contain exactly 32 raw Ed25519 seed bytes. Store them outside a
 Git repository in a 0700 parent directory with file mode 0600, owned by
 the effective user running the command.
-The origin commands open the pre-enrolled product ledger at the signed path.
+Create the run ledger with origin-enroll. It requires the owner's separately
+signed enrollment inputs. Other origin commands open that ledger at the signed
+path. connection-json packages observations collected through the approved
+Orca route and does not contact either device.
 The binary uses OS UTC time. Carry files over the approved route outside the CLI.
 OUT names a new file. Signed receipts are written as original envelopes.
 Handoff results carry the original offer and acceptance bytes in JSON arrays.
@@ -84,6 +90,7 @@ impl From<Error> for Failure {
             | Error::M2SignatureDenied
             | Error::M2InvalidPayload
             | Error::M2OriginMismatch
+            | Error::M2InvalidEnrollment
             | Error::M2PreparationMismatch
             | Error::M2ReceiverEvidenceMismatch
             | Error::M2HandoffConflict => Self::InvalidEvidence(error),
@@ -156,6 +163,11 @@ fn unix_seconds(now: SystemTime) -> Result<i64, Error> {
 }
 
 fn run(arguments: &[OsString], clock: impl Fn() -> Result<i64, Error>) -> Result<bool, Failure> {
+    if let [step, arguments @ ..] = arguments
+        && step == "connection-json"
+    {
+        return connection_json(arguments);
+    }
     let [step, anchor_file, pin_file, output_file, arguments @ ..] = arguments else {
         return Err(Failure::Input(
             "expected STEP ANCHOR PIN OUT [INPUTS...]; see m2 --help",
@@ -180,6 +192,30 @@ fn run(arguments: &[OsString], clock: impl Fn() -> Result<i64, Error>) -> Result
     };
     out.write(&reply.bytes)?;
     Ok(reply.denied)
+}
+
+fn connection_json(args: &[OsString]) -> Result<bool, Failure> {
+    let [output, origin, receiver, pairing, route, conversation] = args else {
+        return Err(Failure::Input(
+            "incorrect connection-json arguments; see m2 --help",
+        ));
+    };
+    let identifier = |value: &OsString| {
+        value
+            .to_str()
+            .map(str::to_owned)
+            .ok_or(Failure::Input("invalid connection identifier"))
+    };
+    let connection = M2Connection {
+        origin_device: identifier(origin)?,
+        receiver_device: identifier(receiver)?,
+        pairing: identifier(pairing)?,
+        route_id: identifier(route)?,
+        origin_conversation: identifier(conversation)?,
+    };
+    connection.validate()?;
+    files::Output::reserve(Path::new(output))?.write(&Reply::json(&connection)?.bytes)?;
+    Ok(false)
 }
 
 struct Run<C> {
@@ -269,6 +305,18 @@ impl<C: Fn() -> Result<i64, Error>> Run<C> {
             ("verify-anchor", []) => Reply::json(&json!({
                 "status": "verified", "anchor_digest": anchor.digest(), "public_pin": m2_role_keys_pin(&self.keys),
             })),
+            ("sign-enrollment", [key, spec]) => Reply::json(&sign_m2_enrollment(
+                anchor,
+                files::json(spec)?,
+                &self.key(key, self.keys.owner)?,
+            )?),
+            ("origin-enroll", [connection, key, enrollment]) => Reply::json(&enroll_m2_origin(
+                anchor,
+                &self.connection(connection)?,
+                &files::json(enrollment)?,
+                &self.key(key, self.keys.owner)?,
+                clock,
+            )?),
             ("receiver-register", [connection, key]) => {
                 let connection = self.connection(connection)?;
                 let key = self.key(key, self.keys.executor)?;

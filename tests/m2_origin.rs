@@ -886,7 +886,7 @@ fn upgrading_schema_six_preserves_the_existing_authority() {
             row.get(0)
         })
         .unwrap();
-    assert_eq!((version, receipts), (9, 0));
+    assert_eq!((version, receipts), (10, 0));
 }
 
 #[test]
@@ -1983,7 +1983,8 @@ fn schema_seven_m2_receipts_remain_historical_after_the_evidence_migration() {
     )
     .unwrap();
     db.execute_batch(
-        "DROP TABLE m2_handoffs;
+        "DROP TABLE m2_origin_enrollment;
+         DROP TABLE m2_handoffs;
          DROP TABLE m2_origin_readbacks;
          DROP TABLE m2_origin_denials;
          ALTER TABLE m2_origin_starts DROP COLUMN route_evidence;
@@ -2500,18 +2501,8 @@ fn m2_cli_completes_one_anchor_pilot_and_recovers_the_original_envelopes() {
         until: initial + 600,
     };
     pilot.manifest.lease = window;
-    let db = rusqlite::Connection::open(&pilot.path).unwrap();
-    db.execute_batch(&format!(
-        "UPDATE decision_cases SET valid_from = {}, valid_until = {}, max_source_age = 660;
-         UPDATE source_observations SET observed_at = {0}, effective_from = {0}, effective_until = {1};
-         UPDATE wiki_grants SET valid_from = {0}, valid_until = {1};
-         UPDATE appointments SET issued_at = {0}, valid_from = {0}, valid_until = {1};
-         UPDATE case_start_grants SET valid_from = {0}, valid_until = {1};
-         UPDATE case_approvals SET approved_at = {0};
-         UPDATE routes SET valid_from = {0}, valid_until = {1};",
-        window.from, window.until
-    )).unwrap();
-    drop(db);
+    pilot.path = pilot.path.with_file_name("enrolled-origin.sqlite3");
+    pilot.manifest.origin_journal = pilot.path.clone();
     let private = pilot.path.parent().unwrap().join("private");
     fs::create_dir(&private).unwrap();
     fs::set_permissions(&private, fs::Permissions::from_mode(0o700)).unwrap();
@@ -2546,7 +2537,45 @@ fn m2_cli_completes_one_anchor_pilot_and_recovers_the_original_envelopes() {
     )
     .unwrap();
     let connection = private.join("connection.json");
-    fs::write(&connection, serde_json::to_vec(&pilot.connection).unwrap()).unwrap();
+    let route = &pilot.connection;
+    let built = Command::new(env!("CARGO_BIN_EXE_agent-collaboration-baseline"))
+        .args(["m2", "connection-json"])
+        .arg(&connection)
+        .args([
+            &route.origin_device,
+            &route.receiver_device,
+            &route.pairing,
+            &route.route_id,
+            &route.origin_conversation,
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        built.status.success(),
+        "{}",
+        String::from_utf8_lossy(&built.stderr)
+    );
+    assert_eq!(
+        serde_json::from_slice::<M2Connection>(&fs::read(&connection).unwrap()).unwrap(),
+        *route
+    );
+    let spec = private.join("enrollment.json");
+    fs::write(
+        &spec,
+        serde_json::to_vec(&serde_json::json!({
+            "role_id": "fixture-role",
+            "grant_id": "fixture-grant",
+            "budget_id": "fixture-zero-budget",
+            "purpose": "m2-readme",
+            "source_document": "fixture-schedule",
+            "source_revision": 1,
+            "source_observed_at": initial - 1,
+            "max_source_age": 660,
+            "source_body": "approved note",
+        }))
+        .unwrap(),
+    )
+    .unwrap();
     let append = private.join("append");
     fs::write(&append, b"\nnew line").unwrap();
     let excerpt = private.join("excerpt");
@@ -2579,6 +2608,56 @@ fn m2_cli_completes_one_anchor_pilot_and_recovers_the_original_envelopes() {
     let [owner, executor, observer, successor] = keys.each_ref();
     let conn = connection.as_path();
     cli("verify-anchor", "verified.json", &[], 0);
+    let enrollment = cli(
+        "sign-enrollment",
+        "signed-enrollment.json",
+        &[owner, &spec],
+        0,
+    );
+    let mut tampered: M2Envelope = serde_json::from_slice(&fs::read(&enrollment).unwrap()).unwrap();
+    tampered.signature[0] ^= 1;
+    let forged = private.join("forged-enrollment.json");
+    fs::write(&forged, serde_json::to_vec(&tampered).unwrap()).unwrap();
+    cli(
+        "origin-enroll",
+        "forged-enrollment-result.json",
+        &[conn, owner, &forged],
+        2,
+    );
+    assert!(!pilot.path.exists());
+    let enrolled = cli(
+        "origin-enroll",
+        "enrolled.json",
+        &[conn, owner, &enrollment],
+        0,
+    );
+    let repeated = cli(
+        "origin-enroll",
+        "enrolled-again.json",
+        &[conn, owner, &enrollment],
+        0,
+    );
+    assert_eq!(fs::read(enrolled).unwrap(), fs::read(repeated).unwrap());
+    let db = rusqlite::Connection::open(&pilot.path).unwrap();
+    let budget: (i64, i64) = db.query_row(
+        "SELECT b.unit_limit, p.max_units FROM execution_plans p JOIN execution_budgets b ON b.id = p.budget_id",
+        [], |row| Ok((row.get(0)?, row.get(1)?)),
+    ).unwrap();
+    assert_eq!(budget, (0, 0));
+    drop(db);
+    assert!(matches!(
+        pilot.ledger().prepare_execution(
+            &actor("fixture-executor"),
+            &pilot.manifest.execution,
+            &TargetSnapshot {
+                id: pilot.manifest.checkout.target_id.clone(),
+                digest: sha256(BEFORE)
+            },
+            &[&pilot.connection.route_id],
+            unix_seconds(),
+        ),
+        Err(Error::M2SignedStartRequired)
+    ));
     fs::set_permissions(executor, fs::Permissions::from_mode(0o640)).unwrap();
     cli(
         "receiver-register",
@@ -2968,4 +3047,134 @@ fn unix_seconds() -> i64 {
         .as_secs()
         .try_into()
         .unwrap()
+}
+
+#[test]
+fn enrollment_stages_a_fresh_zero_budget_ledger_without_early_or_unsigned_start() {
+    let mut pilot = Pilot::new();
+    pilot.path = pilot.path.with_file_name("staged-origin.sqlite3");
+    pilot.manifest.origin_journal = pilot.path.clone();
+    let anchor = pilot.anchor();
+    let mut spec = M2EnrollmentSpec {
+        role_id: "staged-role".into(),
+        grant_id: "staged-grant".into(),
+        budget_id: "staged-zero-budget".into(),
+        purpose: "m2-readme".into(),
+        source_document: "approved-source".into(),
+        source_revision: 1,
+        source_observed_at: 4,
+        max_source_age: 0,
+        source_body: "approved governing value".into(),
+    };
+    let stale = sign_m2_enrollment(&anchor, spec.clone(), &pilot.keys[0]).unwrap();
+    assert!(matches!(
+        enroll_m2_origin(&anchor, &pilot.connection, &stale, &pilot.keys[0], || Ok(5)),
+        Err(Error::DecisionHeld(HoldReason::StaleSource))
+    ));
+    assert!(!pilot.path.exists());
+
+    spec.max_source_age = 50;
+    let signed = sign_m2_enrollment(&anchor, spec.clone(), &pilot.keys[0]).unwrap();
+    let receipt = enroll_m2_origin(&anchor, &pilot.connection, &signed, &pilot.keys[0], || {
+        Ok(5)
+    })
+    .unwrap();
+    assert_eq!(
+        (receipt.enrolled_at, receipt.effective_at, receipt.max_units),
+        (5, 10, 0)
+    );
+    spec.source_body.push_str(" changed");
+    let other = sign_m2_enrollment(&anchor, spec, &pilot.keys[0]).unwrap();
+    let bytes = std::fs::read(&pilot.path).unwrap();
+    assert!(matches!(
+        enroll_m2_origin(&anchor, &pilot.connection, &other, &pilot.keys[0], || Ok(5)),
+        Err(Error::M2EnrollmentConflict)
+    ));
+    assert_eq!(std::fs::read(&pilot.path).unwrap(), bytes);
+    let mut ledger = pilot.ledger();
+    let (preparation, baseline) = pilot.signed_preparation(&anchor, pilot.checkout());
+    assert!(matches!(
+        ledger.prepare_m2_origin(&anchor, &pilot.connection, &preparation, &baseline, || Ok(
+            9
+        )),
+        Err(Error::M2RequestExpired)
+    ));
+
+    let mut altered = pilot.manifest.clone();
+    altered.handoff_digest = sha256(b"another excerpt");
+    let altered = pilot
+        .verify(&altered, [0, 1, 2, 3], &pilot.public, pilot.pin)
+        .unwrap();
+    let (different_preparation, different_baseline) =
+        pilot.signed_preparation(&altered, pilot.checkout());
+    assert!(matches!(
+        ledger.prepare_m2_origin(
+            &altered,
+            &pilot.connection,
+            &different_preparation,
+            &different_baseline,
+            || Ok(14)
+        ),
+        Err(Error::M2EnrollmentConflict)
+    ));
+
+    let mut unsigned_alias = pilot.manifest.execution.clone();
+    unsigned_alias.id = "unsigned-alias".into();
+    assert!(matches!(
+        ledger.prepare_execution(
+            &actor("fixture-executor"),
+            &unsigned_alias,
+            &TargetSnapshot {
+                id: pilot.manifest.checkout.target_id.clone(),
+                digest: sha256(BEFORE)
+            },
+            &[&pilot.connection.route_id],
+            14,
+        ),
+        Err(Error::M2SignedStartRequired)
+    ));
+    unsigned_alias.approval_id = "another-approval-using-the-registered-grant".into();
+    let target = TargetSnapshot {
+        id: pilot.manifest.checkout.target_id.clone(),
+        digest: sha256(BEFORE),
+    };
+    ledger
+        .approve_execution(
+            &actor("fixture-owner"),
+            &CaseApproval {
+                id: unsigned_alias.approval_id.clone(),
+                case_id: unsigned_alias.case_id.clone(),
+                grant_id: receipt.grant_id.clone(),
+                source: SourceVersion {
+                    revision: receipt.source_revision,
+                    digest: receipt.source_digest,
+                },
+                target: target.clone(),
+            },
+            &ExecutionPlan {
+                native_target: unsigned_alias.native_target.clone(),
+                budget_id: receipt.budget_id.clone(),
+                max_units: 0,
+                observer: "fixture-observer".into(),
+                effect_digest: sha256(AFTER),
+            },
+            14,
+        )
+        .unwrap();
+    assert!(matches!(
+        ledger.prepare_execution(
+            &actor("fixture-executor"),
+            &unsigned_alias,
+            &target,
+            &[&pilot.connection.route_id],
+            14,
+        ),
+        Err(Error::M2SignedStartRequired)
+    ));
+    ledger
+        .prepare_m2_origin(&anchor, &pilot.connection, &preparation, &baseline, || {
+            Ok(14)
+        })
+        .unwrap();
+    pilot.no_start();
 }
