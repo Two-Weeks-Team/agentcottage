@@ -1,0 +1,145 @@
++zsh:18> python3 -B -V
+Python 3.12.4
++zsh:19> cargo -V
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
++zsh:20> rustc -V
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
++zsh:21> bash -x /tmp/agentcottage-h3-chronology-final.JWKEHL5S/docs/research/development/h3-blind-chronology/replay.sh /Users/kimsejun/orca/workspaces/agentcottage/independent-validation /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay
++ set -euo pipefail
++++ dirname /tmp/agentcottage-h3-chronology-final.JWKEHL5S/docs/research/development/h3-blind-chronology/replay.sh
+++ cd /tmp/agentcottage-h3-chronology-final.JWKEHL5S/docs/research/development/h3-blind-chronology
+++ pwd -P
++ lane=/private/tmp/agentcottage-h3-chronology-final.JWKEHL5S/docs/research/development/h3-blind-chronology
++ repo=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
++ binary=/private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility
++ out=/tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay
++ original=docs/research/development/h3-observation-composition
++ head=958e3adff1ca270141f3cf5f6a3b20980395f7ab
++ mkdir /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/independent-validation archive 958e3adff1ca270141f3cf5f6a3b20980395f7ab -- docs/research/development/h3-observation-composition
++ tar -xf - -C /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source
++ source=/tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition
++ cd /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition
++ shasum -a 256 -c SHA256SUMS
+PLAN.md: OK
+contract.json: OK
+sources.json: OK
+oracle.json: OK
+README.md: OK
+prepare_fixture.py: OK
+test_verify.py: OK
+verify.py: OK
+probe.rs: OK
+check_probe.py: OK
+replay.sh: OK
+evidence/blind-commands.json: OK
+evidence/first-admission.json: OK
+evidence/first-probe.json: OK
+evidence/first-result.json: OK
+evidence/observations.json: OK
+evidence/archive.log: OK
+evidence/first-run.log: OK
+evidence/first-rust.log: OK
+evidence/green.log: OK
+evidence/red.log: OK
+evidence/release-refusals.log: OK
++ cd /private/tmp/agentcottage-h3-chronology-final.JWKEHL5S/docs/research/development/h3-blind-chronology
++ shasum -a 256 -c FIXTURE-SHA256SUMS
+PLAN.md: OK
+timelines.json: OK
+oracle.json: OK
++ timeout 12 python3 -B -m unittest -v test_chronology
+test_all_frozen_chronology_cases (test_chronology.H3Chronology.test_all_frozen_chronology_cases) ... ok
+test_foreign_scope_subject_and_recorder_each_refuse (test_chronology.H3Chronology.test_foreign_scope_subject_and_recorder_each_refuse) ... ok
+test_invalid_clock_bounds_are_not_uncertain_evidence (test_chronology.H3Chronology.test_invalid_clock_bounds_are_not_uncertain_evidence) ... ok
+test_matching_bytes_do_not_establish_that_assessment_preceded_unblinding (test_chronology.H3Chronology.test_matching_bytes_do_not_establish_that_assessment_preceded_unblinding) ... ok
+test_unblinding_receipt_replay_is_invalid_input (test_chronology.H3Chronology.test_unblinding_receipt_replay_is_invalid_input) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
++ bash -x /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition/replay.sh /Users/kimsejun/orca/workspaces/agentcottage/independent-validation /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original
++ set -eu
++++ dirname -- /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition/replay.sh
+++ CDPATH=
+++ cd -- /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition
+++ pwd
++ lane=/tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition
++ repo=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
++ binary=/private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility
++ out=/tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original
++ mkdir /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original
++ timeout 35 python3 -B /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition/prepare_fixture.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/fixture
++ plan=/tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/fixture/plan.json
++ observation=/tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/fixture/observations.json
+++ shasum -a 256 /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/fixture/plan.json
+++ cut -d ' ' -f 1
++ plan_sha=b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629
+++ shasum -a 256 /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/fixture/observations.json
+++ cut -d ' ' -f 1
++ observation_sha=1118446b226941431f9bdfbdcc6559ef6debbcf0fab0bfe72fbafbcae944e98f
++ timeout 20 python3 -B /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition/verify.py /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/fixture /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/fixture/observations.json 1118446b226941431f9bdfbdcc6559ef6debbcf0fab0bfe72fbafbcae944e98f
++ timeout 20 python3 -B /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition/test_verify.py /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/fixture -v
++ for operation in describe prepare-contrasts
++ result=0
++ timeout 10 /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility describe /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/fixture/plan.json b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629 /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/fixture/observations.json 1118446b226941431f9bdfbdcc6559ef6debbcf0fab0bfe72fbafbcae944e98f
++ result=2
++ printf '%s\n' 2
++ test 2 = 2
++ test '!' -s /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/describe.stdout
++ rg -qx 'descriptive feasibility requires independently observed work episodes' /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/describe.stderr
++ for operation in describe prepare-contrasts
++ result=0
++ timeout 10 /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility prepare-contrasts /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/fixture/plan.json b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629 /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/fixture/observations.json 1118446b226941431f9bdfbdcc6559ef6debbcf0fab0bfe72fbafbcae944e98f
++ result=2
++ printf '%s\n' 2
++ test 2 = 2
++ test '!' -s /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/prepare-contrasts.stdout
++ rg -qx 'descriptive feasibility requires independently observed work episodes' /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/prepare-contrasts.stderr
++ crate=docs/research/h3-feasibility
+++ python3 -B -c 'import json,sys; print(json.load(open(sys.argv[1]))["h3_source"])' /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition/contract.json
++ head=aee851c8e3a3714a056a48d5325200a960f596fc
++ mkdir /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/source
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/independent-validation archive aee851c8e3a3714a056a48d5325200a960f596fc -- docs/research/h3-feasibility
++ tar -xf /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/rust-source.tar -C /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/source
++ cat /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition/probe.rs
++ H3_COMPOSITION_PLAN=/tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/fixture/plan.json
++ H3_COMPOSITION_OBSERVATIONS=/tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/fixture/observations.json
++ timeout 60 cargo test --locked --offline --manifest-path /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/source/docs/research/h3-feasibility/Cargo.toml --target-dir /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/target -- --nocapture
++ rg -N '^synthetic-composition ' /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/rust.log
++ cut -d ' ' -f 2-
++ timeout 10 python3 -B /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition/check_probe.py /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/first-probe.json
++ for pair in blind-commands.json:fixture/blind-commands.json observations.json:fixture/observations.json first-admission.json:admission.json first-probe.json:first-probe.json first-result.json:result.json
++ cmp /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition/evidence/blind-commands.json /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/fixture/blind-commands.json
++ for pair in blind-commands.json:fixture/blind-commands.json observations.json:fixture/observations.json first-admission.json:admission.json first-probe.json:first-probe.json first-result.json:result.json
++ cmp /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition/evidence/observations.json /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/fixture/observations.json
++ for pair in blind-commands.json:fixture/blind-commands.json observations.json:fixture/observations.json first-admission.json:admission.json first-probe.json:first-probe.json first-result.json:result.json
++ cmp /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition/evidence/first-admission.json /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/admission.json
++ for pair in blind-commands.json:fixture/blind-commands.json observations.json:fixture/observations.json first-admission.json:admission.json first-probe.json:first-probe.json first-result.json:result.json
++ cmp /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition/evidence/first-probe.json /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/first-probe.json
++ for pair in blind-commands.json:fixture/blind-commands.json observations.json:fixture/observations.json first-admission.json:admission.json first-probe.json:first-probe.json first-result.json:result.json
++ cmp /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition/evidence/first-result.json /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/result.json
++ for operation in describe prepare-contrasts
+++ cat /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/describe.exit
++ test 2 = 2
++ test '!' -s /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/describe.stdout
++ for operation in describe prepare-contrasts
+++ cat /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/prepare-contrasts.exit
++ test 2 = 2
++ test '!' -s /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/prepare-contrasts.stdout
++ rg 'test result:' /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original/rust.log
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.08s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
++ timeout 15 python3 -B /private/tmp/agentcottage-h3-chronology-final.JWKEHL5S/docs/research/development/h3-blind-chronology/audit.py /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/old_source/docs/research/development/h3-observation-composition /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/original
++ shasum -a 256 /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/first.json
+6d302e69a7877e4531b7d101d51852ec9085fc7a15ee6246f180601b6b869fd4  /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/first.json
++zsh:22> cmp /tmp/agentcottage-h3-chronology-first.DPzEaVAX/first/first.json /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/first.json
++zsh:23> timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-h3-chronology-final.JWKEHL5S/docs/research/development/h3-blind-chronology/render.py /tmp/agentcottage-h3-chronology-first.DPzEaVAX/first/first.json /tmp/agentcottage-h3-chronology-final.JWKEHL5S/first.png
++zsh:24> timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-h3-chronology-final.JWKEHL5S/docs/research/development/h3-blind-chronology/render.py /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay/first.json /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay.png
++zsh:25> cmp /tmp/agentcottage-h3-chronology-final.JWKEHL5S/first.png /tmp/agentcottage-h3-chronology-final.JWKEHL5S/replay.png
++zsh:26> shasum -a 256 /tmp/agentcottage-h3-chronology-first.DPzEaVAX/first/first.json /tmp/agentcottage-h3-chronology-final.JWKEHL5S/first.png
+6d302e69a7877e4531b7d101d51852ec9085fc7a15ee6246f180601b6b869fd4  /tmp/agentcottage-h3-chronology-first.DPzEaVAX/first/first.json
+44187b8626e77674563074b8c69c7836bfff953f29b8f3f36ac3bfa8890532d3  /tmp/agentcottage-h3-chronology-final.JWKEHL5S/first.png
+exit=0

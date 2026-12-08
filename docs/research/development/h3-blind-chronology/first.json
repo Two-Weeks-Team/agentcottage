@@ -1,0 +1,575 @@
+{
+  "cases": {
+    "early_unblind": {
+      "chronology": "failed",
+      "events": [
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "assignment_committed",
+          "interval_ms": [
+            990000,
+            990010
+          ],
+          "kind": "assignment_committed",
+          "recorder": "fixture-coordinator-clock",
+          "subject_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "enrollment_closed",
+          "interval_ms": [
+            1720000,
+            1720010
+          ],
+          "kind": "enrollment_closed",
+          "recorder": "fixture-custodian-clock",
+          "subject_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "blinded_queue_opened",
+          "interval_ms": [
+            1710000,
+            1710010
+          ],
+          "kind": "blinded_queue_opened",
+          "recorder": "fixture-evaluator-clock",
+          "subject_sha256": "a6e6888c321f02623211e0c62fa462b5578b4a761a5e2b3dd5584b217a57198d"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "assessment_sealed",
+          "interval_ms": [
+            1730000,
+            1730010
+          ],
+          "kind": "assessment_sealed",
+          "recorder": "fixture-evaluator-clock",
+          "subject_sha256": "69b76bbf08cbcf044270aec5b02446081d4d5c148e62f96a943fa29191ff2533"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "unblinded",
+          "interval_ms": [
+            1715000,
+            1715010
+          ],
+          "kind": "unblinded",
+          "recorder": "fixture-custodian-clock",
+          "subject_sha256": "ac77533a3c53789a5fc27eff78b704dcac84222f0f9802939760bb217ad57c31"
+        }
+      ],
+      "failed": [
+        "assessment_before_unblind",
+        "enrollment_close_before_unblind"
+      ],
+      "unresolved": []
+    },
+    "early_unblind_missing_close": {
+      "chronology": "failed",
+      "events": [
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "assignment_committed",
+          "interval_ms": [
+            990000,
+            990010
+          ],
+          "kind": "assignment_committed",
+          "recorder": "fixture-coordinator-clock",
+          "subject_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "blinded_queue_opened",
+          "interval_ms": [
+            1710000,
+            1710010
+          ],
+          "kind": "blinded_queue_opened",
+          "recorder": "fixture-evaluator-clock",
+          "subject_sha256": "a6e6888c321f02623211e0c62fa462b5578b4a761a5e2b3dd5584b217a57198d"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "assessment_sealed",
+          "interval_ms": [
+            1730000,
+            1730010
+          ],
+          "kind": "assessment_sealed",
+          "recorder": "fixture-evaluator-clock",
+          "subject_sha256": "69b76bbf08cbcf044270aec5b02446081d4d5c148e62f96a943fa29191ff2533"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "unblinded",
+          "interval_ms": [
+            1715000,
+            1715010
+          ],
+          "kind": "unblinded",
+          "recorder": "fixture-custodian-clock",
+          "subject_sha256": "ac77533a3c53789a5fc27eff78b704dcac84222f0f9802939760bb217ad57c31"
+        }
+      ],
+      "failed": [
+        "assessment_before_unblind"
+      ],
+      "unresolved": [
+        "enrollment_close_before_unblind"
+      ]
+    },
+    "late_assignment": {
+      "chronology": "failed",
+      "events": [
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "assignment_committed",
+          "interval_ms": [
+            1000100,
+            1000110
+          ],
+          "kind": "assignment_committed",
+          "recorder": "fixture-coordinator-clock",
+          "subject_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "enrollment_closed",
+          "interval_ms": [
+            1720000,
+            1720010
+          ],
+          "kind": "enrollment_closed",
+          "recorder": "fixture-custodian-clock",
+          "subject_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "blinded_queue_opened",
+          "interval_ms": [
+            1710000,
+            1710010
+          ],
+          "kind": "blinded_queue_opened",
+          "recorder": "fixture-evaluator-clock",
+          "subject_sha256": "a6e6888c321f02623211e0c62fa462b5578b4a761a5e2b3dd5584b217a57198d"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "assessment_sealed",
+          "interval_ms": [
+            1730000,
+            1730010
+          ],
+          "kind": "assessment_sealed",
+          "recorder": "fixture-evaluator-clock",
+          "subject_sha256": "69b76bbf08cbcf044270aec5b02446081d4d5c148e62f96a943fa29191ff2533"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "unblinded",
+          "interval_ms": [
+            1740000,
+            1740010
+          ],
+          "kind": "unblinded",
+          "recorder": "fixture-custodian-clock",
+          "subject_sha256": "ac77533a3c53789a5fc27eff78b704dcac84222f0f9802939760bb217ad57c31"
+        }
+      ],
+      "failed": [
+        "assignment_before_work"
+      ],
+      "unresolved": []
+    },
+    "missing_close": {
+      "chronology": "inconclusive",
+      "events": [
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "assignment_committed",
+          "interval_ms": [
+            990000,
+            990010
+          ],
+          "kind": "assignment_committed",
+          "recorder": "fixture-coordinator-clock",
+          "subject_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "blinded_queue_opened",
+          "interval_ms": [
+            1710000,
+            1710010
+          ],
+          "kind": "blinded_queue_opened",
+          "recorder": "fixture-evaluator-clock",
+          "subject_sha256": "a6e6888c321f02623211e0c62fa462b5578b4a761a5e2b3dd5584b217a57198d"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "assessment_sealed",
+          "interval_ms": [
+            1730000,
+            1730010
+          ],
+          "kind": "assessment_sealed",
+          "recorder": "fixture-evaluator-clock",
+          "subject_sha256": "69b76bbf08cbcf044270aec5b02446081d4d5c148e62f96a943fa29191ff2533"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "unblinded",
+          "interval_ms": [
+            1740000,
+            1740010
+          ],
+          "kind": "unblinded",
+          "recorder": "fixture-custodian-clock",
+          "subject_sha256": "ac77533a3c53789a5fc27eff78b704dcac84222f0f9802939760bb217ad57c31"
+        }
+      ],
+      "failed": [],
+      "unresolved": [
+        "enrollment_close_before_unblind"
+      ]
+    },
+    "multiple_unblinds": {
+      "chronology": "failed",
+      "events": [
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "assignment_committed",
+          "interval_ms": [
+            990000,
+            990010
+          ],
+          "kind": "assignment_committed",
+          "recorder": "fixture-coordinator-clock",
+          "subject_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "enrollment_closed",
+          "interval_ms": [
+            1720000,
+            1720010
+          ],
+          "kind": "enrollment_closed",
+          "recorder": "fixture-custodian-clock",
+          "subject_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "blinded_queue_opened",
+          "interval_ms": [
+            1710000,
+            1710010
+          ],
+          "kind": "blinded_queue_opened",
+          "recorder": "fixture-evaluator-clock",
+          "subject_sha256": "a6e6888c321f02623211e0c62fa462b5578b4a761a5e2b3dd5584b217a57198d"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "assessment_sealed",
+          "interval_ms": [
+            1730000,
+            1730010
+          ],
+          "kind": "assessment_sealed",
+          "recorder": "fixture-evaluator-clock",
+          "subject_sha256": "69b76bbf08cbcf044270aec5b02446081d4d5c148e62f96a943fa29191ff2533"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "unblinded",
+          "interval_ms": [
+            1740000,
+            1740010
+          ],
+          "kind": "unblinded",
+          "recorder": "fixture-custodian-clock",
+          "subject_sha256": "ac77533a3c53789a5fc27eff78b704dcac84222f0f9802939760bb217ad57c31"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "extra_unblind",
+          "interval_ms": [
+            1750000,
+            1750010
+          ],
+          "kind": "unblinded",
+          "recorder": "fixture-custodian-clock",
+          "subject_sha256": "ac77533a3c53789a5fc27eff78b704dcac84222f0f9802939760bb217ad57c31"
+        }
+      ],
+      "failed": [
+        "single_unblind"
+      ],
+      "unresolved": []
+    },
+    "ordered": {
+      "chronology": "qualified_fixture",
+      "events": [
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "assignment_committed",
+          "interval_ms": [
+            990000,
+            990010
+          ],
+          "kind": "assignment_committed",
+          "recorder": "fixture-coordinator-clock",
+          "subject_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "enrollment_closed",
+          "interval_ms": [
+            1720000,
+            1720010
+          ],
+          "kind": "enrollment_closed",
+          "recorder": "fixture-custodian-clock",
+          "subject_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "blinded_queue_opened",
+          "interval_ms": [
+            1710000,
+            1710010
+          ],
+          "kind": "blinded_queue_opened",
+          "recorder": "fixture-evaluator-clock",
+          "subject_sha256": "a6e6888c321f02623211e0c62fa462b5578b4a761a5e2b3dd5584b217a57198d"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "assessment_sealed",
+          "interval_ms": [
+            1730000,
+            1730010
+          ],
+          "kind": "assessment_sealed",
+          "recorder": "fixture-evaluator-clock",
+          "subject_sha256": "69b76bbf08cbcf044270aec5b02446081d4d5c148e62f96a943fa29191ff2533"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "unblinded",
+          "interval_ms": [
+            1740000,
+            1740010
+          ],
+          "kind": "unblinded",
+          "recorder": "fixture-custodian-clock",
+          "subject_sha256": "ac77533a3c53789a5fc27eff78b704dcac84222f0f9802939760bb217ad57c31"
+        }
+      ],
+      "failed": [],
+      "unresolved": []
+    },
+    "overlap": {
+      "chronology": "inconclusive",
+      "events": [
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "assignment_committed",
+          "interval_ms": [
+            990000,
+            990010
+          ],
+          "kind": "assignment_committed",
+          "recorder": "fixture-coordinator-clock",
+          "subject_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "enrollment_closed",
+          "interval_ms": [
+            1720000,
+            1720010
+          ],
+          "kind": "enrollment_closed",
+          "recorder": "fixture-custodian-clock",
+          "subject_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "blinded_queue_opened",
+          "interval_ms": [
+            1710000,
+            1710010
+          ],
+          "kind": "blinded_queue_opened",
+          "recorder": "fixture-evaluator-clock",
+          "subject_sha256": "a6e6888c321f02623211e0c62fa462b5578b4a761a5e2b3dd5584b217a57198d"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "assessment_sealed",
+          "interval_ms": [
+            1735000,
+            1740005
+          ],
+          "kind": "assessment_sealed",
+          "recorder": "fixture-evaluator-clock",
+          "subject_sha256": "69b76bbf08cbcf044270aec5b02446081d4d5c148e62f96a943fa29191ff2533"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "unblinded",
+          "interval_ms": [
+            1740000,
+            1740010
+          ],
+          "kind": "unblinded",
+          "recorder": "fixture-custodian-clock",
+          "subject_sha256": "ac77533a3c53789a5fc27eff78b704dcac84222f0f9802939760bb217ad57c31"
+        }
+      ],
+      "failed": [],
+      "unresolved": [
+        "assessment_before_unblind"
+      ]
+    },
+    "tied_tick": {
+      "chronology": "inconclusive",
+      "events": [
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "assignment_committed",
+          "interval_ms": [
+            990000,
+            990010
+          ],
+          "kind": "assignment_committed",
+          "recorder": "fixture-coordinator-clock",
+          "subject_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "enrollment_closed",
+          "interval_ms": [
+            1720000,
+            1720010
+          ],
+          "kind": "enrollment_closed",
+          "recorder": "fixture-custodian-clock",
+          "subject_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "blinded_queue_opened",
+          "interval_ms": [
+            1710000,
+            1710010
+          ],
+          "kind": "blinded_queue_opened",
+          "recorder": "fixture-evaluator-clock",
+          "subject_sha256": "a6e6888c321f02623211e0c62fa462b5578b4a761a5e2b3dd5584b217a57198d"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "assessment_sealed",
+          "interval_ms": [
+            1740000,
+            1740000
+          ],
+          "kind": "assessment_sealed",
+          "recorder": "fixture-evaluator-clock",
+          "subject_sha256": "69b76bbf08cbcf044270aec5b02446081d4d5c148e62f96a943fa29191ff2533"
+        },
+        {
+          "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+          "id": "unblinded",
+          "interval_ms": [
+            1740000,
+            1740000
+          ],
+          "kind": "unblinded",
+          "recorder": "fixture-custodian-clock",
+          "subject_sha256": "ac77533a3c53789a5fc27eff78b704dcac84222f0f9802939760bb217ad57c31"
+        }
+      ],
+      "failed": [],
+      "unresolved": [
+        "assessment_before_unblind"
+      ]
+    }
+  },
+  "empirical_episodes_admitted": 0,
+  "evaluator_reconciliation_sha256": "16a26401a38a853183c5490c005cc8ba4f44b101afd0a704dea7cedeee8cdcc5",
+  "expected_binding": {
+    "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+    "earliest_work_ms": 1000000,
+    "recorders": {
+      "assessment_sealed": "fixture-evaluator-clock",
+      "assignment_committed": "fixture-coordinator-clock",
+      "blinded_queue_opened": "fixture-evaluator-clock",
+      "enrollment_closed": "fixture-custodian-clock",
+      "unblinded": "fixture-custodian-clock"
+    },
+    "subjects": {
+      "assessment_sealed": "69b76bbf08cbcf044270aec5b02446081d4d5c148e62f96a943fa29191ff2533",
+      "assignment_committed": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+      "blinded_queue_opened": "a6e6888c321f02623211e0c62fa462b5578b4a761a5e2b3dd5584b217a57198d",
+      "enrollment_closed": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+      "unblinded": "ac77533a3c53789a5fc27eff78b704dcac84222f0f9802939760bb217ad57c31"
+    }
+  },
+  "first_block_unchanged": {
+    "current_context": {
+      "active": {
+        "high": 50000,
+        "low": 50000
+      },
+      "cost": {
+        "high": 60,
+        "low": 40
+      },
+      "passive_ms": 80000,
+      "verified_acceptable": 0
+    },
+    "history_matched": {
+      "active": {
+        "high": 600000,
+        "low": 0
+      },
+      "cost": {
+        "high": 2000,
+        "low": 0
+      },
+      "passive_ms": 0,
+      "verified_acceptable": 0
+    },
+    "staffed": {
+      "active": {
+        "high": 40000,
+        "low": 40000
+      },
+      "cost": {
+        "high": 0,
+        "low": 0
+      },
+      "passive_ms": 20000,
+      "verified_acceptable": 1
+    }
+  },
+  "observation_sha256": "1118446b226941431f9bdfbdcc6559ef6debbcf0fab0bfe72fbafbcae944e98f",
+  "original": {
+    "assigned_episodes": 18,
+    "assigned_slots": 36,
+    "empirical_episodes_admitted": 0,
+    "joined_evaluations": 1,
+    "pending_evaluations": 1,
+    "unresolved_critical_incidents": 1,
+    "unsubmitted_slots": 34
+  },
+  "scope": "disclosed_h3_independent_chronology_fixture"
+}
