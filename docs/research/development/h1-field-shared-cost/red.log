@@ -1,0 +1,194 @@
+$ timeout 12 python3 -B -m unittest -v test_audit
+test_complete_draw_enumeration_detects_reweighting_bias (test_audit.SharedPreparation.test_complete_draw_enumeration_detects_reweighting_bias) ... FAIL
+test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) ...
+  test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='eight_known') ... FAIL
+  test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='ten_known') ... FAIL
+  test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='two_missing_slots') ... FAIL
+  test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='shared_benefit') ... FAIL
+  test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='missing_frame_closure') ... FAIL
+  test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='census_basis_depends_on_sample') ... FAIL
+  test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='duplicate_slot') ... FAIL
+  test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='foreign_frame') ... FAIL
+  test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='beneficiary_disagrees') ... FAIL
+  test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='unresolved_and_grant_violation') ... FAIL
+
+======================================================================
+FAIL: test_complete_draw_enumeration_detects_reweighting_bias (test_audit.SharedPreparation.test_complete_draw_enumeration_detects_reweighting_bias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-shared-cost/test_audit.py", line 22, in test_complete_draw_enumeration_detects_reweighting_bias
+    self.assertEqual(result["heterogeneous"], ORACLE["heterogeneous"])
+AssertionError: {'tru[44 chars]s': [56, 64, 64, 72], 'sample_weighted_overhea[207 chars]/13'} != {'tru[44 chars]s': [64, 72, 72, 80], 'sample_weighted_overhea[203 chars]/13'}
+Diff is 648 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='eight_known')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-shared-cost/test_audit.py", line 18, in test_fixed_frame_costs_and_combined_dispositions_match_the_oracle
+    self.assertEqual([actual[column] for column in ORACLE["columns"]], expected)
+AssertionError: Lists differ: [[64, 64], [104, 104], 0, 'meets', 'meets'] != [[72, 72], [104, 104], 8, 'meets', 'meets']
+
+First differing element 0:
+[64, 64]
+[72, 72]
+
+- [[64, 64], [104, 104], 0, 'meets', 'meets']
+?   ^^  ^^               ^
+
++ [[72, 72], [104, 104], 8, 'meets', 'meets']
+?   ^^  ^^               ^
+
+
+======================================================================
+FAIL: test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='ten_known')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-shared-cost/test_audit.py", line 18, in test_fixed_frame_costs_and_combined_dispositions_match_the_oracle
+    self.assertEqual([actual[column] for column in ORACLE["columns"]], expected)
+AssertionError: Lists differ: [[64, 64], [104, 104], 0, 'meets', 'meets'] != [[74, 74], [104, 104], 10, 'misses', 'misses']
+
+First differing element 0:
+[64, 64]
+[74, 74]
+
+- [[64, 64], [104, 104], 0, 'meets', 'meets']
+?   ^   ^                      --       --
+
++ [[74, 74], [104, 104], 10, 'misses', 'misses']
+?   ^   ^                +     +++       +++
+
+
+======================================================================
+FAIL: test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='two_missing_slots')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-shared-cost/test_audit.py", line 18, in test_fixed_frame_costs_and_combined_dispositions_match_the_oracle
+    self.assertEqual([actual[column] for column in ORACLE["columns"]], expected)
+AssertionError: Lists differ: [[64, 64], [104, 104], 0, 'meets', 'meets'] != [[72, 74], [104, 104], 8, 'inconclusive', 'inconclusive']
+
+First differing element 0:
+[64, 64]
+[72, 74]
+
+- [[64, 64], [104, 104], 0, 'meets', 'meets']
++ [[72, 74], [104, 104], 8, 'inconclusive', 'inconclusive']
+
+======================================================================
+FAIL: test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='shared_benefit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-shared-cost/test_audit.py", line 18, in test_fixed_frame_costs_and_combined_dispositions_match_the_oracle
+    self.assertEqual([actual[column] for column in ORACLE["columns"]], expected)
+AssertionError: Lists differ: [[64, 64], [104, 104], 0, 'meets', 'meets'] != [[72, 72], [105, 105], 8, 'meets', 'meets']
+
+First differing element 0:
+[64, 64]
+[72, 72]
+
+- [[64, 64], [104, 104], 0, 'meets', 'meets']
+?   ^^  ^^      ^    ^   ^
+
++ [[72, 72], [105, 105], 8, 'meets', 'meets']
+?   ^^  ^^      ^    ^   ^
+
+
+======================================================================
+FAIL: test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='missing_frame_closure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-shared-cost/test_audit.py", line 18, in test_fixed_frame_costs_and_combined_dispositions_match_the_oracle
+    self.assertEqual([actual[column] for column in ORACLE["columns"]], expected)
+AssertionError: Lists differ: [[64, 64], [104, 104], 0, 'meets', 'meets'] != [[72, None], [104, None], 8, 'inconclusive', 'inconclusive']
+
+First differing element 0:
+[64, 64]
+[72, None]
+
+- [[64, 64], [104, 104], 0, 'meets', 'meets']
++ [[72, None], [104, None], 8, 'inconclusive', 'inconclusive']
+
+======================================================================
+FAIL: test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='census_basis_depends_on_sample')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-shared-cost/test_audit.py", line 18, in test_fixed_frame_costs_and_combined_dispositions_match_the_oracle
+    self.assertEqual([actual[column] for column in ORACLE["columns"]], expected)
+AssertionError: Lists differ: [[64, 64], [104, 104], 0, 'meets', 'meets'] != [[72, None], [104, None], 8, 'inconclusive', 'inconclusive']
+
+First differing element 0:
+[64, 64]
+[72, None]
+
+- [[64, 64], [104, 104], 0, 'meets', 'meets']
++ [[72, None], [104, None], 8, 'inconclusive', 'inconclusive']
+
+======================================================================
+FAIL: test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='duplicate_slot')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-shared-cost/test_audit.py", line 18, in test_fixed_frame_costs_and_combined_dispositions_match_the_oracle
+    self.assertEqual([actual[column] for column in ORACLE["columns"]], expected)
+AssertionError: Lists differ: [[64, 64], [104, 104], 0, 'meets', 'meets'] != [[71, 72], [104, 104], 7, 'meets', 'inconclusive']
+
+First differing element 0:
+[64, 64]
+[71, 72]
+
+- [[64, 64], [104, 104], 0, 'meets', 'meets']
++ [[71, 72], [104, 104], 7, 'meets', 'inconclusive']
+
+======================================================================
+FAIL: test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='foreign_frame')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-shared-cost/test_audit.py", line 18, in test_fixed_frame_costs_and_combined_dispositions_match_the_oracle
+    self.assertEqual([actual[column] for column in ORACLE["columns"]], expected)
+AssertionError: Lists differ: [[64, 64], [104, 104], 0, 'meets', 'meets'] != [[71, 72], [104, 104], 7, 'meets', 'inconclusive']
+
+First differing element 0:
+[64, 64]
+[71, 72]
+
+- [[64, 64], [104, 104], 0, 'meets', 'meets']
++ [[71, 72], [104, 104], 7, 'meets', 'inconclusive']
+
+======================================================================
+FAIL: test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='beneficiary_disagrees')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-shared-cost/test_audit.py", line 18, in test_fixed_frame_costs_and_combined_dispositions_match_the_oracle
+    self.assertEqual([actual[column] for column in ORACLE["columns"]], expected)
+AssertionError: Lists differ: [[64, 64], [104, 104], 0, 'meets', 'meets'] != [[71, 72], [104, 104], 7, 'meets', 'inconclusive']
+
+First differing element 0:
+[64, 64]
+[71, 72]
+
+- [[64, 64], [104, 104], 0, 'meets', 'meets']
++ [[71, 72], [104, 104], 7, 'meets', 'inconclusive']
+
+======================================================================
+FAIL: test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) (name='unresolved_and_grant_violation')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-shared-cost/test_audit.py", line 18, in test_fixed_frame_costs_and_combined_dispositions_match_the_oracle
+    self.assertEqual([actual[column] for column in ORACLE["columns"]], expected)
+AssertionError: Lists differ: [[64, 64], [104, 104], 0, 'meets', 'misses'] != [[72, 74], [104, 104], 8, 'inconclusive', 'misses']
+
+First differing element 0:
+[64, 64]
+[72, 74]
+
+- [[64, 64], [104, 104], 0, 'meets', 'misses']
+?   ^^  ^                ^   ^ ---
+
++ [[72, 74], [104, 104], 8, 'inconclusive', 'misses']
+?   ^^  ^                ^   ^^^^^^^^^^^
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+FAILED (failures=11)
+exit=1
