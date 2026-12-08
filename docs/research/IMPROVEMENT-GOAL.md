@@ -240,6 +240,8 @@ The [H3 covariance review](evidence/independent/h3-pilot-covariance-rank/README.
 
 The [H3 observation composition rehearsal](development/h3-observation-composition/README.md) links the replayed blinded evaluation to separate pinned time, cost, completion and safety records on one disclosed 36-slot assignment. The scratch report preserves the stopped episode, recovery time, 40–60 cost range and one quality credit, retaining 16 missing episodes and zero complete calibration blocks. Eleven repinned projection changes were refused. The original production commands refuse the labeled development input. The real pilot, authenticated source and evaluator capture, calibrated coverage and power remain open.
 
+The [H3 closure chronology rehearsal](development/h3-blind-chronology/README.md) keeps the exact assignment, evaluator exchange, 36-slot denominator, recorded costs and unresolved incident from that disclosed fixture. Eight independently pinned synthetic timelines add one qualified fixture, four failures and three inconclusive results. Early disclosure stays failed even when the enrollment closure record is missing. Overlapping or equal timestamp bounds leave chronology unresolved. Both release analysis commands retain their development-fixture refusal. Before interpreting real quality outcomes, verify the authorized assessment seal and enrollment close precede the single authenticated unblinding. No real episode or inference is admitted. [Verified figure and sources](evidence/independent/image-manifest.h3-blind-chronology.json)
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |

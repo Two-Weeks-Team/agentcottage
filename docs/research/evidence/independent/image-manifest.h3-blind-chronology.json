@@ -1,0 +1,204 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "plan",
+      "kind": "design",
+      "head": "9c2782ba89144de5d6f37e6530a733181e57a267",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-blind-chronology/PLAN.md",
+      "sha256": "2ab9d0f801750cd998a8aa956f04dd1f4441761501c3724237a4db902fdde95b",
+      "provenance": "Prospective binding and fixed closure rules for disclosed fixture events."
+    },
+    {
+      "id": "timeline",
+      "kind": "source_data",
+      "head": "9c2782ba89144de5d6f37e6530a733181e57a267",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-blind-chronology/timelines.json",
+      "sha256": "037d4688ea89dae1721e5f949fc33734c6ac3d38b33293d09d626b28936d00a0",
+      "provenance": "Independently specified synthetic recorder intervals and eight alternatives."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "head": "9c2782ba89144de5d6f37e6530a733181e57a267",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-blind-chronology/oracle.json",
+      "sha256": "1191aa2e451e93c8738f44d2bc683df1ce477c8a497616d099ff747862065808",
+      "provenance": "Frozen comparison outputs and unchanged denominators."
+    },
+    {
+      "id": "contract",
+      "kind": "build_manifest",
+      "head": "958e3adff1ca270141f3cf5f6a3b20980395f7ab",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-observation-composition/contract.json",
+      "sha256": "0ae12983c7407c562c8f272ea65cbc75fb6f053548b407d290bdb785991862dd",
+      "provenance": "Exact H3 release and blinded artifact pins."
+    },
+    {
+      "id": "original_observations",
+      "kind": "source_data",
+      "head": "958e3adff1ca270141f3cf5f6a3b20980395f7ab",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-observation-composition/evidence/observations.json",
+      "sha256": "1118446b226941431f9bdfbdcc6559ef6debbcf0fab0bfe72fbafbcae944e98f",
+      "provenance": "Prior disclosed synthetic observations, including the stop and missing costs."
+    },
+    {
+      "id": "original_projection",
+      "kind": "first_traces",
+      "head": "958e3adff1ca270141f3cf5f6a3b20980395f7ab",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-observation-composition/evidence/first-admission.json",
+      "sha256": "238c789f40040884d089a91617a0c4b7d47830134edb46efa14125fa6d4c5669",
+      "provenance": "Preserved joined, pending and assigned counts."
+    },
+    {
+      "id": "original_result",
+      "kind": "first_traces",
+      "head": "958e3adff1ca270141f3cf5f6a3b20980395f7ab",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-observation-composition/evidence/first-result.json",
+      "sha256": "a4cd0faa7516b3aecb5cf0faa66e31267a7c5d0bfb7f49eba154c213c420de32",
+      "provenance": "Original time, cost, quality and safety projections kept unchanged."
+    },
+    {
+      "id": "first",
+      "kind": "first_traces",
+      "head": "07d772d200ef442d50da694fb9cddabe97500a9f",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-blind-chronology/first.json",
+      "sha256": "6d302e69a7877e4531b7d101d51852ec9085fc7a15ee6246f180601b6b869fd4",
+      "provenance": "New chronological dispositions, exact fixture events and unchanged earlier projections."
+    },
+    {
+      "id": "red",
+      "kind": "command_log",
+      "head": "cb4ae5a652f99462505e17238e734c16341a8e42",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-blind-chronology/red.log",
+      "sha256": "77fc6a5c1a9707157598d36bbfea113b9c44296a91844a42eb2b845372608daa",
+      "provenance": "Red counterexample for byte agreement alone."
+    },
+    {
+      "id": "replay",
+      "kind": "command_log",
+      "head": "07d772d200ef442d50da694fb9cddabe97500a9f",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-blind-chronology/verification.log",
+      "sha256": "b4e97327a9c78ef25f251720c002147ca3950653c2e7485270f5a2e43d2a5303",
+      "provenance": "Exact release calls, test counts, fixture refusals and replay images."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "head": "07d772d200ef442d50da694fb9cddabe97500a9f",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-blind-chronology/SHA256SUMS",
+      "sha256": "2246ac6202050a5462c4506092c277cb05c145d65a0738210f5557714258d3f2",
+      "provenance": "Artifact hashes for source, immutable fixture inputs, first records and figure."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "5ce595722afb0d0a485eb4ab55acbd12d6caeed9",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-blind-chronology/render.py",
+      "sha256": "ecafefd4ed157ce2e21fb5755ffa638bfaec5fc7085d0132a0f012e854017d56",
+      "provenance": "Renders every custody chronology alternative from the first record."
+    },
+    {
+      "id": "png",
+      "kind": "original_image",
+      "head": "07d772d200ef442d50da694fb9cddabe97500a9f",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-blind-chronology/blind-chronology.png",
+      "sha256": "44187b8626e77674563074b8c69c7836bfff953f29b8f3f36ac3bfa8890532d3",
+      "provenance": "Visually checked and byte-identical clean re-render."
+    },
+    {
+      "id": "report",
+      "kind": "attestation",
+      "head": "07d772d200ef442d50da694fb9cddabe97500a9f",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-blind-chronology/README.md",
+      "sha256": "ff61b09d77a208d599b5b07dbfd4cf843190477feaada35b1233c36b4f819d33",
+      "provenance": "Fixture chronology and evidentiary limits."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "bash -x \"$exact/replay.sh\" \"$repo\" \"$release\" \"$scratch/replay\"",
+      "record_refs": [
+        "replay",
+        "red"
+      ],
+      "limits": "Disclosed synthetic composed H3 fixture and locked release, with a separate scratch-only probe."
+    },
+    {
+      "id": "render",
+      "status": "historical_record",
+      "purpose": "render",
+      "shell": "timeout 25 \"$plot_python\" -B \"$exact/render.py\" \"$scratch/replay/first.json\" \"$scratch/replay.png\"",
+      "record_refs": [
+        "replay"
+      ],
+      "limits": "Matplotlib 3.10.8 and the same-host font inventory."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h3-blind-closure-chronology",
+      "claim_id": "H3-DEV-BLIND-ASSESSMENT-CLOSURE-ORDER",
+      "statement": "Eight synthetic event-order alternatives accompany identical H3 assignment, evaluator and observation bytes. One qualifies, four fail and three are inconclusive. All 36 assigned slots and the prior stopped and unresolved safety evidence remain.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Disclosed H3 fixture and synthetic recorder time intervals",
+      "status": "verified",
+      "run_id": "h3-blind-chronology-20261208",
+      "exact_head": "5ce595722afb0d0a485eb4ab55acbd12d6caeed9",
+      "source_refs": [
+        "plan",
+        "timeline",
+        "oracle",
+        "original_observations",
+        "original_projection",
+        "original_result",
+        "first"
+      ],
+      "manifest_refs": [
+        "contract",
+        "checksums"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "data_selector": "first.json cases.* chronology, failed and unresolved; original numerator and full assignment counts.",
+      "limits": "Synthetic time and recorder trust. The frozen scope gives zero observed episodes and no real custody, enrollment or calibration.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "png",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T04:00:28Z",
+        "sanitization": "Only disclosed fixture labels and derived classification counts."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation implementation session",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T04:01:08Z",
+        "outcome": "passed",
+        "checks": "Opened the wrapped final figure and matched the eight rows and denominator labels to the byte-identical replay.",
+        "attestation_refs": [
+          "report",
+          "replay"
+        ]
+      }
+    }
+  ]
+}
