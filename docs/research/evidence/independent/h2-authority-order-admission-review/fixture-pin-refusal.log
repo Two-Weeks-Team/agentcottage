@@ -1,0 +1,11 @@
++zsh:11> printf '\n'
++zsh:12> rc=0
++zsh:13> timeout 25 python3 -B replay.py /tmp/agentcottage-h2-order.Vqx1crTE/parity.tar.gz /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 /tmp/agentcottage-h2-ordered-tamper.07p1wFxT/result
++zsh:13> rc=1
++zsh:14> printf 'exit=%d\n' 1
+exit=1
++zsh:15> test 1 '=' 1
++zsh:16> test ! -s /tmp/agentcottage-h2-ordered-tamper.07p1wFxT/stdout
++zsh:17> test ! -e /tmp/agentcottage-h2-ordered-tamper.07p1wFxT/result
++zsh:18> tail -1 /tmp/agentcottage-h2-ordered-tamper.07p1wFxT/stderr
+ValueError: changed frozen fixture: authority.json

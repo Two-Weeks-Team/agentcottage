@@ -1,0 +1,7 @@
++zsh:7> timeout 25 python3 -B /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a/docs/research/development/h2-authority-order-admission/replay.py /tmp/agentcottage-h2-order.Vqx1crTE/parity.tar.gz /tmp/agentcottage-h2-ordered-lock.aiCYMhbz/target/release/agentcottage-research /tmp/agentcottage-h2-ordered-lock.aiCYMhbz/ordered-replay
++zsh:8> diff -qr /tmp/agentcottage-h2-ordered-verify.4Qn8awqd/a-result /tmp/agentcottage-h2-ordered-lock.aiCYMhbz/ordered-replay
++zsh:9> cmp docs/research/development/h2-authority-order-admission/first.json /tmp/agentcottage-h2-ordered-lock.aiCYMhbz/ordered.stdout.json
++zsh:10> shasum -a 256 /tmp/agentcottage-h2-ordered-lock.aiCYMhbz/ordered-replay/first.json /tmp/agentcottage-h2-ordered-lock.aiCYMhbz/ordered-replay/stdout.json
+f67bc68364d69af90d55fb750a1455ab85caa8f4651e30a528653732cecef735  /tmp/agentcottage-h2-ordered-lock.aiCYMhbz/ordered-replay/first.json
+5dde8631c6b0561f13b4bd76d89889ce5e11638f9c366a03f182fb8fc7d3a8ef  /tmp/agentcottage-h2-ordered-lock.aiCYMhbz/ordered-replay/stdout.json
+exit=0
