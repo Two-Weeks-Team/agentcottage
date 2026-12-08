@@ -1,0 +1,192 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "plan",
+      "kind": "design",
+      "head": "942a54f7f9d9a92a4b4a0df0b1fcf4ad22712d94",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-timing-evidence/PLAN.md",
+      "sha256": "c7bbfec0da47e7f8485a4ed956d1290d46144f0632297b229f89af0f0f2e090f",
+      "provenance": "Frozen fixture scope, explicit inputs, and cutoff and closure criteria."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "head": "942a54f7f9d9a92a4b4a0df0b1fcf4ad22712d94",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-timing-evidence/oracle.json",
+      "sha256": "e74f9bfad8b988cc3ca3dad818d2126e52a90f29077f20bf6fe6d9da1a071f6e",
+      "provenance": "Literal expected classifications for the 16 disclosed cases."
+    },
+    {
+      "id": "first",
+      "kind": "source_data",
+      "head": "20d0af104344a7e80f426cd16dbbe61a47f03a8d",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-timing-evidence/first.json",
+      "sha256": "6f715846879f49b04e3bfca7e87c424ceb03e89105ce00a29721dabc1b312f79",
+      "provenance": "First deterministic machine result with per-case time bounds and costs."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "head": "8e128cb1febf1fba078df4250b2c5b1cac96717f",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-timing-evidence/SHA256SUMS",
+      "sha256": "37d20480a01e329c0dfcbf9e5d58551379c9725bb424595fba0e142d6106c46e",
+      "provenance": "Source and replay digest inventory."
+    },
+    {
+      "id": "log",
+      "kind": "command_log",
+      "head": "72d5b18220921320296f0020036484911f5534c9",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-timing-evidence/verification.log",
+      "sha256": "fcfca799ac8d45e408084eff32b33bdf4ba3c393cb0f56fcaa4980281fba26a9",
+      "provenance": "Clean archive commands and exit for tests, replay and rendering."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "20d0af104344a7e80f426cd16dbbe61a47f03a8d",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-timing-evidence/render.py",
+      "sha256": "b758c579229b2c9d28199f36b832d72ccdbafe057526d6a009cf107e1d33a3c4",
+      "provenance": "Same-host Matplotlib conditional arithmetic figure."
+    },
+    {
+      "id": "png",
+      "kind": "original_image",
+      "head": "20d0af104344a7e80f426cd16dbbe61a47f03a8d",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-timing-evidence/registry-timing.png",
+      "sha256": "9256cf58958a5c30e01ddf5bc6277c7e11140ae6081dd772a7f34993d7bdbc41",
+      "provenance": "First synthetic image with five directly labeled intervals."
+    },
+    {
+      "id": "review",
+      "kind": "attestation",
+      "head": "8e128cb1febf1fba078df4250b2c5b1cac96717f",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-registry-timing-evidence-review/REVIEW-RESPONSE.json",
+      "sha256": "6f9707b856f2fc1946a36167487adc93a4a851c23d713dbf7394323162435055",
+      "provenance": "Completed project-internal exact archive, independent pointwise audit and figure replay."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "argv": [
+        "timeout",
+        "10",
+        "python3",
+        "-B",
+        "replay.py"
+      ],
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Run from the development lane in the exact Git archive. Python 3.12.4."
+    },
+    {
+      "id": "render",
+      "status": "historical_record",
+      "purpose": "render",
+      "shell": "timeout 15 \"$python\" -B render.py \"$scratch/replay.json\" \"$scratch/replay.png\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Matplotlib 3.10.8 and the reviewed same-host font set."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h1-registry-timing-intervals",
+      "claim_id": "H1-DEV-SHARED-REGISTRY-TIMING",
+      "statement": "A timing interval crossing the cutoff and an incomplete capture retain their synthetic contact charge while leaving timing unresolved.",
+      "scope": "conditional_arithmetic",
+      "scope_label": "Synthetic bounds on one assumed verified dispatch per case",
+      "status": "verified",
+      "run_id": "h1-registry-timing-20d0af1",
+      "exact_head": "20d0af104344a7e80f426cd16dbbe61a47f03a8d",
+      "source_refs": [
+        "plan",
+        "oracle",
+        "first"
+      ],
+      "manifest_refs": [
+        "checksums"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "data_rows": [
+        {
+          "case": "bounded_before",
+          "earliest_elapsed": 88,
+          "latest_elapsed": 99,
+          "cutoff": 100,
+          "disposition": "delivered",
+          "charged_contacts": 1
+        },
+        {
+          "case": "overlapping_boundary",
+          "earliest_elapsed": 99,
+          "latest_elapsed": 102,
+          "cutoff": 100,
+          "disposition": "unresolved",
+          "charged_contacts": 1
+        },
+        {
+          "case": "exact_at",
+          "earliest_elapsed": 100,
+          "latest_elapsed": 100,
+          "cutoff": 100,
+          "disposition": "timeout",
+          "charged_contacts": 1
+        },
+        {
+          "case": "observed_close_at",
+          "earliest_elapsed": 100,
+          "latest_elapsed": 103,
+          "cutoff": 100,
+          "disposition": "timeout",
+          "charged_contacts": 1
+        },
+        {
+          "case": "long_close_incomplete",
+          "earliest_elapsed": 103,
+          "latest_elapsed": 106,
+          "cutoff": 100,
+          "disposition": "unresolved",
+          "charged_contacts": 1
+        }
+      ],
+      "derivation": "Subtract the latest possible dispatch from the earliest event, and the earliest dispatch from the latest event. Compare the whole interval with the half-open cutoff under the frozen closure rule.",
+      "limits": "Uses an assumed timestamp domain and preverified dispatch. Supplies no measured timing, contact savings or primary cohort credit.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "png",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T04:35:00Z",
+        "sanitization": "Disclosed synthetic intervals and dispositions only."
+      },
+      "verification": {
+        "reviewer_ref": "Existing AgentCottage research-kickoff reviewer",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T04:37:21Z",
+        "outcome": "passed",
+        "checks": "Opened both figures, matched all five intervals, reproduced the 16 fixed cases, and checked 3,600 classifications by enumerating timeline points.",
+        "attestation_refs": [
+          "review",
+          "log"
+        ]
+      }
+    }
+  ]
+}
