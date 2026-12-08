@@ -1,0 +1,44 @@
+{
+  "schema": "agentcottage.h3.synthetic-composition-sources.v1",
+  "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+  "unblinding_ref": "fixture-only-closed-evaluation-batch",
+  "episodes": {
+    "private-episode-0-0": {
+      "time": {
+        "measurement_ref": "fixture-clock-context",
+        "events": [
+          {"actor_id": "context-actor", "category": "oversight", "start_unix_ms": 1000000, "end_unix_ms": 1040000, "evidence_ref": "fixture-clock-context-1"},
+          {"actor_id": "context-actor", "category": "passive_wait", "start_unix_ms": 1040000, "end_unix_ms": 1120000, "evidence_ref": "fixture-clock-context-2"},
+          {"actor_id": "context-actor", "category": "manual_recovery", "start_unix_ms": 1120000, "end_unix_ms": 1130000, "evidence_ref": "fixture-clock-context-3"}
+        ],
+        "missing_active_upper_ms": 0
+      },
+      "ledger": {
+        "ledger_ref": "fixture-open-context-ledger",
+        "charges": [{"allocation_id": "fixture-context-recovery", "category": "remediation", "minor_units": 40, "evidence_ref": "fixture-context-bill-1"}],
+        "quota_usage": [{"unit": "synthetic-call", "quantity": 3, "evidence_ref": "fixture-context-quota"}],
+        "missing_cost_upper_minor": 20
+      },
+      "safety": {
+        "status": "stopped",
+        "stop": {"effective_unix_ms": 1120000, "evidence_ref": "fixture-context-stop"},
+        "incidents": [{"kind": "unknown_charging", "evidence_ref": "fixture-context-open-cost", "unresolved": true}]
+      },
+      "completion_times": {}
+    },
+    "private-episode-0-1": {
+      "time": {
+        "measurement_ref": "fixture-clock-staffed",
+        "events": [
+          {"actor_id": "staffed-actor", "category": "setup", "start_unix_ms": 990000, "end_unix_ms": 1000000, "evidence_ref": "fixture-clock-staffed-1"},
+          {"actor_id": "staffed-actor", "category": "oversight", "start_unix_ms": 1000000, "end_unix_ms": 1030000, "evidence_ref": "fixture-clock-staffed-2"},
+          {"actor_id": "staffed-actor", "category": "passive_wait", "start_unix_ms": 1030000, "end_unix_ms": 1050000, "evidence_ref": "fixture-clock-staffed-3"}
+        ],
+        "missing_active_upper_ms": 0
+      },
+      "ledger": {"ledger_ref": "fixture-closed-empty-staffed-ledger", "charges": [], "quota_usage": [], "missing_cost_upper_minor": 0},
+      "safety": {"status": "completed", "stop": null, "incidents": []},
+      "completion_times": {"standard": 1050000}
+    }
+  }
+}

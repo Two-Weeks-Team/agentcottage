@@ -1,0 +1,23 @@
+{
+  "admission": {"assigned_slots": 36, "assigned_episodes": 18, "captured_fixture_episodes": 2, "pending_evaluations": 1, "joined_evaluations": 1, "empirical_episodes_admitted": 0},
+  "aggregate": {"assigned_cases": 36, "assigned_episodes": 18, "observed_episodes": 2, "stopped_episodes": 1, "verified_acceptable": 1, "incident_count": 1, "unresolved_critical_incidents": 1, "complete_blocks": 0},
+  "per_arm_cases": {"staffed": 12, "history_matched": 12, "current_context": 12},
+  "first_block": {
+    "staffed": {"active": {"low": 40000, "high": 40000}, "passive_ms": 20000, "cost": {"low": 0, "high": 0}, "verified_acceptable": 1},
+    "current_context": {"active": {"low": 50000, "high": 50000}, "passive_ms": 80000, "cost": {"low": 40, "high": 60}, "verified_acceptable": 0},
+    "history_matched": {"active": {"low": 0, "high": 600000}, "passive_ms": 0, "cost": {"low": 0, "high": 2000}, "verified_acceptable": 0}
+  },
+  "refusals": {
+    "drop_recovery": "time projection differs",
+    "passive_as_active": "time projection differs",
+    "erase_cost_upper": "cost projection differs",
+    "fake_exact_on_missing_episode": "captured episode set differs",
+    "invent_pending_evaluation": "blind evaluation projection differs",
+    "change_returned_proof": "blind evaluation projection differs",
+    "change_completion": "blind evaluation projection differs",
+    "erase_stop": "safety projection differs",
+    "erase_incident": "safety projection differs",
+    "omit_captured_episode": "captured episode set differs",
+    "claim_live_scope": "development scope differs"
+  }
+}
