@@ -1,0 +1,51 @@
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+exact_head=f3e57d8d585bf3b50e119763520348eef822340e
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
+Python 3.12.4
+OpenSSH_10.5p1, LibreSSL 3.3.6
++zsh:12> mkdir /private/tmp/agentcottage-m2-exchange.pO3t8JLU/exact
++zsh:13> git archive f3e57d8d585bf3b50e119763520348eef822340e -- docs/research/development/m2-refusal-exchange
++zsh:14> tar -xf /private/tmp/agentcottage-m2-exchange.pO3t8JLU/lane.tar -C /private/tmp/agentcottage-m2-exchange.pO3t8JLU/exact
++zsh:15> exact=/private/tmp/agentcottage-m2-exchange.pO3t8JLU/exact/docs/research/development/m2-refusal-exchange
++zsh:16> bash -x /private/tmp/agentcottage-m2-exchange.pO3t8JLU/exact/docs/research/development/m2-refusal-exchange/replay.sh /Users/kimsejun/orca/workspaces/agentcottage/independent-validation /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay
++ set -eu
++++ dirname -- /private/tmp/agentcottage-m2-exchange.pO3t8JLU/exact/docs/research/development/m2-refusal-exchange/replay.sh
+++ CDPATH=
+++ cd -- /private/tmp/agentcottage-m2-exchange.pO3t8JLU/exact/docs/research/development/m2-refusal-exchange
+++ pwd
++ lane=/private/tmp/agentcottage-m2-exchange.pO3t8JLU/exact/docs/research/development/m2-refusal-exchange
++ repo=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
++ out=/private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay
++ crate=docs/research/m2-rehearsal
++ mkdir /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/source
+++ python3 -B -c 'import json,sys; print(json.load(open(sys.argv[1]))["source_head"])' /private/tmp/agentcottage-m2-exchange.pO3t8JLU/exact/docs/research/development/m2-refusal-exchange/pins.json
++ head=5a2a4e7c2dd55adeadb7509e448021c6923f308b
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/independent-validation archive 5a2a4e7c2dd55adeadb7509e448021c6923f308b -- docs/research/m2-rehearsal
++ tar -xf /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/exact.tar -C /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/source
++ python3 -B - /private/tmp/agentcottage-m2-exchange.pO3t8JLU/exact/docs/research/development/m2-refusal-exchange/pins.json /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/source/docs/research/m2-rehearsal
++ cat /private/tmp/agentcottage-m2-exchange.pO3t8JLU/exact/docs/research/development/m2-refusal-exchange/capture.rs
++ cat /private/tmp/agentcottage-m2-exchange.pO3t8JLU/exact/docs/research/development/m2-refusal-exchange/probe.rs
++ M2_REFUSAL_CAPTURE_OUTPUT=/private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/capture.json
++ timeout 65 cargo test --locked --offline --manifest-path /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/source/docs/research/m2-rehearsal/Cargo.toml --target-dir /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/target -- --nocapture
++ rg -N '^refusal-exchange ' /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/rust.log
++ cut -d ' ' -f 2-
+++ shasum -a 256 /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/capture.json
+++ cut -d ' ' -f 1
++ sha=b1a3cac71f548a2a1095d8274ad4e16ade67848f38f58bbb594f8c2b1f56f633
++ timeout 30 python3 -B /private/tmp/agentcottage-m2-exchange.pO3t8JLU/exact/docs/research/development/m2-refusal-exchange/audit_capture.py /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/capture.json b1a3cac71f548a2a1095d8274ad4e16ade67848f38f58bbb594f8c2b1f56f633
++zsh:17> cmp /private/tmp/agentcottage-m2-exchange.pO3t8JLU/exact/docs/research/development/m2-refusal-exchange/evidence/first.json /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/summary.json
++zsh:18> cmp /private/tmp/agentcottage-m2-exchange.pO3t8JLU/exact/docs/research/development/m2-refusal-exchange/evidence/first-audit.json /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/audit.json
++zsh:19> rg -N '^test result:' /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/rust.log
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.77s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.94s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
++zsh:20> shasum -a 256 /private/tmp/agentcottage-m2-exchange.pO3t8JLU/exact/docs/research/development/m2-refusal-exchange/evidence/first-capture.json /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/capture.json /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/summary.json
+751e57ef0d73e4f63debbdf618ba0834c2ca06943903162a734301aa3c4ecbda  /private/tmp/agentcottage-m2-exchange.pO3t8JLU/exact/docs/research/development/m2-refusal-exchange/evidence/first-capture.json
+b1a3cac71f548a2a1095d8274ad4e16ade67848f38f58bbb594f8c2b1f56f633  /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/capture.json
+5d7743145e17f6b8b10c69c9a3252e553e67700a7f440d25971cd03cabb79d7b  /private/tmp/agentcottage-m2-exchange.pO3t8JLU/replay/summary.json
++zsh:21> set +x
+exact archive, locked tests, stable scope summary and independent signature audit verified
+exit=0
