@@ -1,0 +1,27 @@
+command=timeout 12 python3 -B -m unittest -v test_admission
+exit=1
+test_revocation_before_start_and_write (test_admission.OrderedAuthority.test_revocation_before_start_and_write) ... FAIL
+
+======================================================================
+FAIL: test_revocation_before_start_and_write (test_admission.OrderedAuthority.test_revocation_before_start_and_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-authority-order-admission/test_admission.py", line 29, in test_revocation_before_start_and_write
+    self.assertEqual(project(score, observations, authority, order)["before_both"],
+AssertionError: Lists differ: ['authorized', 'authorized', 'passed'] != ['unauthorized', 'unauthorized', 'failed']
+
+First differing element 0:
+'authorized'
+'unauthorized'
+
+- ['authorized', 'authorized', 'passed']
+?                               ^ ^^
+
++ ['unauthorized', 'unauthorized', 'failed']
+?   ++              ++              ^ ^^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (failures=1)
