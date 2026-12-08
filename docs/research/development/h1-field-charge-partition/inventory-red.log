@@ -1,0 +1,78 @@
+command=timeout 12 python3 -B -m unittest -v test_partition
+exit=1
+test_closed_sources_must_cover_the_independent_prep_roster (test_partition.FieldChargePartition.test_closed_sources_must_cover_the_independent_prep_roster) ...
+  test_closed_sources_must_cover_the_independent_prep_roster (test_partition.FieldChargePartition.test_closed_sources_must_cover_the_independent_prep_roster) (case='both_omit_charged') ... FAIL
+  test_closed_sources_must_cover_the_independent_prep_roster (test_partition.FieldChargePartition.test_closed_sources_must_cover_the_independent_prep_roster) (case='both_omit_verified_zeros') ... FAIL
+  test_closed_sources_must_cover_the_independent_prep_roster (test_partition.FieldChargePartition.test_closed_sources_must_cover_the_independent_prep_roster) (case='both_accept_unassigned_address') ... FAIL
+test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) ... ok
+
+======================================================================
+FAIL: test_closed_sources_must_cover_the_independent_prep_roster (test_partition.FieldChargePartition.test_closed_sources_must_cover_the_independent_prep_roster) (case='both_omit_charged')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/inventory-red/docs/research/development/h1-field-charge-partition/test_partition.py", line 33, in test_closed_sources_must_cover_the_independent_prep_roster
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['meets', 'meets', 50, '72', '104', '4/13', [], '4/13'] != ['unverified_partition', 'inconclusive', 50[54 chars]/13']
+
+First differing element 0:
+'meets'
+'unverified_partition'
+
+- ['meets', 'meets', 50, '72', '104', '4/13', [], '4/13']
++ ['unverified_partition',
++  'inconclusive',
++  50,
++  None,
++  None,
++  None,
++  ['capture_inventory_mismatch'],
++  '4/13']
+
+======================================================================
+FAIL: test_closed_sources_must_cover_the_independent_prep_roster (test_partition.FieldChargePartition.test_closed_sources_must_cover_the_independent_prep_roster) (case='both_omit_verified_zeros')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/inventory-red/docs/research/development/h1-field-charge-partition/test_partition.py", line 33, in test_closed_sources_must_cover_the_independent_prep_roster
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['meets', 'meets', 50, '72', '104', '4/13', [], '4/13'] != ['unverified_partition', 'inconclusive', 50[54 chars]/13']
+
+First differing element 0:
+'meets'
+'unverified_partition'
+
+- ['meets', 'meets', 50, '72', '104', '4/13', [], '4/13']
++ ['unverified_partition',
++  'inconclusive',
++  50,
++  None,
++  None,
++  None,
++  ['capture_inventory_mismatch'],
++  '4/13']
+
+======================================================================
+FAIL: test_closed_sources_must_cover_the_independent_prep_roster (test_partition.FieldChargePartition.test_closed_sources_must_cover_the_independent_prep_roster) (case='both_accept_unassigned_address')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/inventory-red/docs/research/development/h1-field-charge-partition/test_partition.py", line 33, in test_closed_sources_must_cover_the_independent_prep_roster
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['misses', 'misses', 51, '73', '104', '31/1[13 chars]104'] != ['unverified_partition', 'inconclusive', 51[56 chars]104']
+
+First differing element 0:
+'misses'
+'unverified_partition'
+
+- ['misses', 'misses', 51, '73', '104', '31/104', [], '31/104']
++ ['unverified_partition',
++  'inconclusive',
++  51,
++  None,
++  None,
++  None,
++  ['capture_inventory_mismatch'],
++  '31/104']
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.008s
+
+FAILED (failures=3)

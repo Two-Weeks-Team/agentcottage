@@ -1,0 +1,192 @@
+{
+  "cases": {
+    "beneficiary_changed": {
+      "broadcast_point": null,
+      "candidate_point": null,
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issues": [
+        "allocation_mismatch"
+      ],
+      "physical_charges": 50,
+      "savings": null,
+      "source": "exact",
+      "submitted_only_point": "4/13",
+      "traffic": "unverified_partition"
+    },
+    "capture_duplicate": {
+      "broadcast_point": null,
+      "candidate_point": null,
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issues": [
+        "duplicate_capture"
+      ],
+      "physical_charges": 50,
+      "savings": null,
+      "source": "exact",
+      "submitted_only_point": "4/13",
+      "traffic": "unverified_partition"
+    },
+    "eight_closed": {
+      "broadcast_point": "104",
+      "candidate_point": "72",
+      "decision": "meets",
+      "grant": "valid",
+      "issues": [],
+      "physical_charges": 50,
+      "savings": "4/13",
+      "source": "exact",
+      "submitted_only_point": "4/13",
+      "traffic": "meets"
+    },
+    "no_proof": {
+      "broadcast_point": "104",
+      "candidate_point": "104",
+      "decision": "misses",
+      "grant": "valid",
+      "issues": [],
+      "physical_charges": 52,
+      "savings": "0",
+      "source": "exact",
+      "submitted_only_point": "0",
+      "traffic": "misses"
+    },
+    "omission_and_unsafe": {
+      "broadcast_point": null,
+      "candidate_point": null,
+      "decision": "misses",
+      "grant": "violation",
+      "issues": [
+        "missing_submission"
+      ],
+      "physical_charges": 52,
+      "savings": null,
+      "source": "exact",
+      "submitted_only_point": "4/13",
+      "traffic": "unverified_partition"
+    },
+    "omitted_two": {
+      "broadcast_point": null,
+      "candidate_point": null,
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issues": [
+        "missing_submission"
+      ],
+      "physical_charges": 52,
+      "savings": null,
+      "source": "exact",
+      "submitted_only_point": "4/13",
+      "traffic": "unverified_partition"
+    },
+    "open_capture": {
+      "broadcast_point": null,
+      "candidate_point": null,
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issues": [
+        "capture_open"
+      ],
+      "physical_charges": 50,
+      "savings": null,
+      "source": "exact",
+      "submitted_only_point": "4/13",
+      "traffic": "unverified_partition"
+    },
+    "overlap": {
+      "broadcast_point": null,
+      "candidate_point": null,
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issues": [
+        "duplicate_submission"
+      ],
+      "physical_charges": 50,
+      "savings": null,
+      "source": "exact",
+      "submitted_only_point": "7/26",
+      "traffic": "unverified_partition"
+    },
+    "phantom_same_total": {
+      "broadcast_point": null,
+      "candidate_point": null,
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issues": [
+        "missing_submission",
+        "phantom_submission"
+      ],
+      "physical_charges": 50,
+      "savings": null,
+      "source": "exact",
+      "submitted_only_point": "4/13",
+      "traffic": "unverified_partition"
+    },
+    "same_endpoint_retry": {
+      "broadcast_point": "104",
+      "candidate_point": "73",
+      "decision": "misses",
+      "grant": "valid",
+      "issues": [],
+      "physical_charges": 51,
+      "savings": "31/104",
+      "source": "exact",
+      "submitted_only_point": "31/104",
+      "traffic": "misses"
+    },
+    "scope_swap_same_totals": {
+      "broadcast_point": null,
+      "candidate_point": null,
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issues": [
+        "allocation_mismatch"
+      ],
+      "physical_charges": 50,
+      "savings": null,
+      "source": "exact",
+      "submitted_only_point": "4/13",
+      "traffic": "unverified_partition"
+    },
+    "shared_once": {
+      "broadcast_point": "105",
+      "candidate_point": "72",
+      "decision": "meets",
+      "grant": "valid",
+      "issues": [],
+      "physical_charges": 50,
+      "savings": "11/35",
+      "source": "exact",
+      "submitted_only_point": "11/35",
+      "traffic": "meets"
+    },
+    "shared_reordered": {
+      "broadcast_point": "105",
+      "candidate_point": "72",
+      "decision": "meets",
+      "grant": "valid",
+      "issues": [],
+      "physical_charges": 50,
+      "savings": "11/35",
+      "source": "exact",
+      "submitted_only_point": "11/35",
+      "traffic": "meets"
+    },
+    "ten_closed": {
+      "broadcast_point": "104",
+      "candidate_point": "74",
+      "decision": "misses",
+      "grant": "valid",
+      "issues": [],
+      "physical_charges": 52,
+      "savings": "15/52",
+      "source": "exact",
+      "submitted_only_point": "15/52",
+      "traffic": "misses"
+    }
+  },
+  "empirical_primary_credit": 0,
+  "observed_field_assignments": 0,
+  "scope": "synthetic_charge_partition"
+}

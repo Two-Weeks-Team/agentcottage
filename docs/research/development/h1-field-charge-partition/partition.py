@@ -57,6 +57,10 @@ def reconcile(frame, capture, submitted):
         issues.add("phantom_submission")
     if any(not trusted_shape(frame, record) for record in capture["records"]):
         issues.add("capture_scope_mismatch")
+    assigned_slots = {f"prep-{ordinal}" for ordinal in range(frame["prep_slots"])}
+    captured_slots = {row["id"] for row in capture["records"] if row["cluster"] is None}
+    if captured_slots != assigned_slots:
+        issues.add("capture_inventory_mismatch")
     unique_matches = (metered.keys() & projected.keys()) - repeated_capture - repeated_submission
     if any(not same_row(metered[key], projected[key]) for key in unique_matches):
         issues.add("allocation_mismatch")

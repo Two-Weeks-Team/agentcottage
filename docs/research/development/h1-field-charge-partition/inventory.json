@@ -1,0 +1,49 @@
+{
+  "cases": {
+    "both_accept_unassigned_address": {
+      "broadcast_point": null,
+      "candidate_point": null,
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issues": [
+        "capture_inventory_mismatch"
+      ],
+      "physical_charges": 51,
+      "savings": null,
+      "source": "exact",
+      "submitted_only_point": "31/104",
+      "traffic": "unverified_partition"
+    },
+    "both_omit_charged": {
+      "broadcast_point": null,
+      "candidate_point": null,
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issues": [
+        "capture_inventory_mismatch"
+      ],
+      "physical_charges": 50,
+      "savings": null,
+      "source": "exact",
+      "submitted_only_point": "4/13",
+      "traffic": "unverified_partition"
+    },
+    "both_omit_verified_zeros": {
+      "broadcast_point": null,
+      "candidate_point": null,
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issues": [
+        "capture_inventory_mismatch"
+      ],
+      "physical_charges": 50,
+      "savings": null,
+      "source": "exact",
+      "submitted_only_point": "4/13",
+      "traffic": "unverified_partition"
+    }
+  },
+  "empirical_primary_credit": 0,
+  "observed_field_assignments": 0,
+  "scope": "synthetic_preparation_slot_coverage"
+}
