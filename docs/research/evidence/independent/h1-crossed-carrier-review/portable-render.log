@@ -1,0 +1,17 @@
+cwd: clean archive root at 43af964376b51ee24a32b8351694121a1473ef61
+python -c import\ matplotlib,sys\;\ print\(sys.version,matplotlib.__version__\)
+3.12.4 (main, Jun 25 2024, 18:57:13) [Clang 15.0.0 (clang-1500.3.9.4)] 3.10.8
+exit=0
+env MPLCONFIGDIR=./.mpl timeout 25 python -B docs/research/development/h1-crossed-carrier-admission/render.py docs/research/development/h1-crossed-carrier-admission/evidence/summary.json docs/research/development/h1-crossed-carrier-admission/evidence/first.tar.gz ./carrier-admission-replay.png
+Matplotlib is building the font cache; this may take a moment.
+exit=0
+cmp ./carrier-admission-replay.png docs/research/development/h1-crossed-carrier-admission/carrier-admission.png
+exit=0
+env MPLCONFIGDIR=./.mpl timeout 25 python -B docs/research/development/h1-crossed-carrier-reached/render.py docs/research/development/h1-crossed-carrier-reached/evidence/summary.json ./reached-carrier-replay.png
+exit=0
+cmp ./reached-carrier-replay.png docs/research/development/h1-crossed-carrier-reached/reached-carrier.png
+exit=0
+shasum -a 256 ./carrier-admission-replay.png ./reached-carrier-replay.png
+fd4bf9760a8b3bebec50e6a6a522f99926d24433db000bc408b2027cda3cb342  ./carrier-admission-replay.png
+31c150bc2a5d1288f7473c0fd7b83d034df0ac3bd2234ad39031fcdc53c17e83  ./reached-carrier-replay.png
+exit=0

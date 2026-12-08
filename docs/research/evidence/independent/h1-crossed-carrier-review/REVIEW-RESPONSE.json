@@ -1,0 +1,18 @@
+{
+  "completion": {
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "outcome": "success",
+    "requestId": "c9bdd502-b503-4d54-b2b7-d0f2a36bb419",
+    "status": "done",
+    "turn": "own"
+  },
+  "critical": 0,
+  "empirical_primary_credit": 0,
+  "important": 0,
+  "minor": 1,
+  "response": "**프로젝트 내부 개발 검토 통과. Critical 0건, Important 0건, 실증 산입 0건.** PNG를 `2026-12-08T01:25:15Z`에 직접 열어 원본 결과와 대조했고, `2026-12-08T01:31:15Z`에 재렌더링한 PNG까지 바이트 일치를 확인했습니다.\n\n| 공개 합성 조건 | 기존 → 패치 후 H1 비교 | 패치 후 판정 |\n|---|---:|---|\n| 배정된 두 번째 도달 응답에 증명 | 3 → 3 | 해당 셀 통과 |\n| 세 번째 응답으로 이동, 기존 출처 기록 유지 | 0 → 0 | 실제 도달 응답과 출처 기록 불일치 |\n| 세 번째 응답으로 이동, 해당 응답과 출처 기록 일치 | 3 → 0 | 배정된 응답 위치와 불일치 |\n\n세 실행 모두 전체 연구 미완료를 뜻하는 CLI `exit 1`을 유지했습니다. 각 실행에 **계측된 유료 요청 91회**, 후보군과 일정 브로드캐스트 비용 **15 대 26**, **H2 배정 48건과 미해결 1건**이 남았습니다. 합성 대상의 **day 79 쓰기**는 독립 감사에서 귀속됐고, 실행자가 주장한 **day 80**은 증거가 뒷받침하지 않아 독립 확인이 보류됐습니다. PNG의 비교 수와 주석이 이 결과와 일치합니다.\n\n- `h1_cost_capture/condition.rs:117`과 `h1_cost_capture.rs:197`에서 별도 보관자 서명이 교차 조건 키, 전달 모드, 고정 순서의 루트 4개, 계획과 역할 명부, 브로커 명부에 결합되는 것을 확인했습니다. 공개 합성 서명 하나를 별도로 검산한 결과 보관자 키로 검증됐고, 나머지 역할의 서로 다른 공개키 36개는 모두 거부됐습니다.\n- `main.rs:351`, `batch_admission.rs:345`, `batch_admission/matrix.rs:163`에서 같은 오라클, 브로커가 기록한 도달 응답, 계측된 준비 비용과 증명 위치를 연결한 뒤 H1 점수를 산출하는 경로를 확인했습니다. 구형 계획, 잘못된 조건 키, 루트 순서 변경, 무효 보관자 서명은 각각 `exit 2`와 빈 stdout을 반환했습니다.\n- **Minor 1건.** `image-manifest.h1-crossed-carrier-admission.json:111`의 렌더 명령에 개인 홈 및 임시 환경의 절대 경로가 남아 있습니다. README의 상대 경로 절차로 재현했고, 산출물 검증에는 영향이 없었습니다.\n\n**검증 명령과 종료 코드.** `git archive`, `git apply --check`, `git apply` 모두 `0`입니다. Rust/Cargo 1.95.0에서 `cargo fmt --check`, `cargo build --release --locked --offline`, `cargo test --release --locked --offline` **80개 통과**, `cargo clippy --locked --offline --all-targets -- -D warnings` 모두 `0`입니다. `python3 -B check.py`와 `diff -qr`는 `0`으로 최초 CLI 증빙 **225개 파일**이 바이트 단위로 일치했습니다. 기존 교차 명령 3개와 독립 민감도 대조 명령 4개의 출력이 보존됐고, 민감도 `replay.py` 및 아카이브·요약 비교도 `0`이었습니다. **144개 배정**, 보류 5개, 누락 1개, 무결성 거부 대조 2개가 유지됐습니다. 매니페스트 소스 핀 10개와 체크섬 14개가 일치했습니다. 기본 Python의 렌더 시도는 `matplotlib` 부재로 `1`이었고, 기존 Matplotlib 3.10.8 환경에서 `render.py`와 `cmp`는 모두 `0`이었습니다.\n\n| 고정 객체 | 식별자 |\n|---|---|\n| 소스 head | `53b760f3e5d7f51d81c54115fe381cb285f4baa3` |\n| 증거 head | `26f81569b245c7b8a7c2a37998e0fb0058f59584` |\n| 매니페스트 head | `fe17ccff9a229fc1a1307b4d9d68d021e770f211` |\n| 패치 SHA-256 | `3da90bc69c5e5d20fec7d3fed4d1cce3d829556f98dcc08f9d9f852816b85248` |\n| 릴리스 SHA-256 | `63781e740c661be0f6000fbde36cf8be8f5e50697159ec7f3c85f82375ccde6d` |\n| CLI 요약 SHA-256 | `7eb8bdd32cf0c650d702ae7bb139681139818c98e2a010542fb248f148ed5070` |\n| 민감도 요약 SHA-256 | `d9e58f041c47b911260dff0d7322a70c07e5f13ba6d3c62f30529a156a2a7787` |\n| 원본·재렌더 PNG SHA-256 | `fd4bf9760a8b3bebec50e6a6a522f99926d24433db000bc408b2027cda3cb342` |\n\n실제 비교에는 독립 보관자가 고정한 운영 스냅샷과 조건 배정, 같은 접근 범위에서 독립적으로 운영되는 네 번째 비교군, 실제 도달 응답과 귀속 비용의 독립 포착, 실행 시점 권한과 효과의 독립 감사, 미공개 홀드아웃 및 최종 외부 검토가 남아 있습니다. 이번 확인 범위는 공개된 합성 셀과 보존된 개발 증거입니다.",
+  "reviewed_evidence": "26f81569b245c7b8a7c2a37998e0fb0058f59584",
+  "reviewed_manifest": "fe17ccff9a229fc1a1307b4d9d68d021e770f211",
+  "reviewed_source": "53b760f3e5d7f51d81c54115fe381cb285f4baa3",
+  "scope": "project_internal_independent_read_only_development_review"
+}

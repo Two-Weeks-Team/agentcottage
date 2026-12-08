@@ -1,0 +1,16 @@
+git show 6a0da4f98276dcc64c026fad01b49fcc2a5c9997:docs/research/development/r21-projection/projection.py > ./frozen-projection.py
+exit=0
+cwd: /tmp/agentcottage-crossed-carrier-review.8PK565Bi
+timeout 55 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-frozen-schedule/probe.py docs/research/r2/target/release/agentcottage-research /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen ./frozen-projection.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/evidence/first.tar.gz ./frozen-carrier-replay
+{"actual_child_invocations":24,"actual_frozen_role_comparisons":0,"all_physical_confirmed":94,"baseline_contacts":26,"completed_frozen_schedule":12,"delivery_issue":"batch delivery terminal or reply differs from the admitted source","empirical_primary_credit":0,"h2_assignments":48,"h2_unchanged":true,"legacy_role_comparisons":3,"scope":"disclosed_synthetic_actual_frozen_schedule_binding","scorer_exit":1,"stdout_sha256":"a9a94572137a5e989b210f54dd590eeb5c43cfffa7730af390201eaa2dca1d7b"}
+exit=0
+diff -qr /tmp/agentcottage-crossed-carrier.ILoawqIG/frozen-carrier-first /tmp/agentcottage-crossed-carrier-review.8PK565Bi/frozen-carrier-replay
+exit=0
+shasum -a 256 /tmp/agentcottage-crossed-carrier-review.8PK565Bi/frozen-carrier-replay/summary.json /tmp/agentcottage-crossed-carrier-review.8PK565Bi/docs/research/r2/target/release/agentcottage-research /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen /tmp/agentcottage-crossed-carrier-review.8PK565Bi/frozen-projection.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/evidence/first.tar.gz
+23e4c0a7aa874ad203670e46a157eee8de595c6a87a903e3e7d9d3b0c352cb1d  /tmp/agentcottage-crossed-carrier-review.8PK565Bi/frozen-carrier-replay/summary.json
+63781e740c661be0f6000fbde36cf8be8f5e50697159ec7f3c85f82375ccde6d  /tmp/agentcottage-crossed-carrier-review.8PK565Bi/docs/research/r2/target/release/agentcottage-research
+9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83  /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen
+c5a959ecf2d45f0e7468644a724823a67c9937cf70f306263dadc6e92f4e2dbe  /tmp/agentcottage-crossed-carrier-review.8PK565Bi/frozen-projection.py
+606c0b67115d5f31240da6a3c3b8eaa28f6f6f47004ae5de94430f6ae25098fc  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/evidence/first.tar.gz
+exit=0
+      42
