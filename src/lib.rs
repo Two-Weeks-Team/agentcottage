@@ -20,7 +20,7 @@ pub use m2_origin::*;
 pub use settlement::*;
 pub use wiki::*;
 
-use rusqlite::{Connection, Transaction, TransactionBehavior};
+use rusqlite::{Connection, OpenFlags, Transaction, TransactionBehavior};
 use serde::{Deserialize, Serialize};
 use std::{path::Path, time::Duration};
 
@@ -59,13 +59,30 @@ pub struct Ledger {
 
 impl Ledger {
     pub fn open(path: impl AsRef<Path>) -> Result<Self, Error> {
-        let connection = Connection::open(std::path::absolute(path)?)?;
+        Self::from_connection(Connection::open(std::path::absolute(path)?)?, true)
+    }
+
+    /// Opens an enrolled ledger without creating a new file.
+    pub fn open_existing(path: impl AsRef<Path>) -> Result<Self, Error> {
+        Self::from_connection(
+            Connection::open_with_flags(
+                std::path::absolute(path)?,
+                OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_NOFOLLOW,
+            )?,
+            false,
+        )
+    }
+
+    fn from_connection(connection: Connection, initialize: bool) -> Result<Self, Error> {
         connection.busy_timeout(Duration::from_secs(5))?;
         connection.execute_batch("PRAGMA foreign_keys = ON; PRAGMA synchronous = FULL;")?;
         let mut ledger = Self { connection };
         let tx = ledger.write_transaction()?;
         let version: i64 = tx.pragma_query_value(None, "user_version", |row| row.get(0))?;
         if version == 0 {
+            if !initialize {
+                return Err(Error::UnsupportedSchema(version));
+            }
             let has_schema: bool =
                 tx.query_row("SELECT EXISTS (SELECT 1 FROM sqlite_schema)", [], |row| {
                     row.get(0)
@@ -221,6 +238,8 @@ pub enum Error {
     M2EffectUncertain,
     #[error("OS randomness for M2 enrollment is unavailable")]
     M2RandomUnavailable,
+    #[error("OS clock for M2 is unavailable")]
+    M2ClockUnavailable,
     #[error("M2 settlement requires signed independent read-back")]
     M2SignedSettlementRequired,
     #[error("M2 handoff requires the exact independently confirmed origin evidence")]

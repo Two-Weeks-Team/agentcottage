@@ -1,3 +1,4 @@
+mod adapter;
 mod anchor;
 mod disposition;
 mod evidence;
@@ -6,6 +7,7 @@ mod readback;
 mod receiver;
 mod target;
 
+pub use adapter::*;
 pub use anchor::*;
 pub use disposition::*;
 pub use evidence::*;

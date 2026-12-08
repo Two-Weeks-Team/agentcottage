@@ -2488,3 +2488,484 @@ fn handoff_rejects_wrong_signer_and_scope_and_rolls_back_a_failed_acceptance() {
         Err(Error::M2SignatureDenied)
     ));
 }
+
+#[test]
+fn m2_cli_completes_one_anchor_pilot_and_recovers_the_original_envelopes() {
+    use std::{fs, os::unix::fs::PermissionsExt, path::Path, process::Command};
+    let mut pilot = Pilot::new();
+    let readme = local_checkout(&mut pilot);
+    let initial = unix_seconds();
+    let window = Window {
+        from: initial - 60,
+        until: initial + 600,
+    };
+    pilot.manifest.lease = window;
+    let db = rusqlite::Connection::open(&pilot.path).unwrap();
+    db.execute_batch(&format!(
+        "UPDATE decision_cases SET valid_from = {}, valid_until = {}, max_source_age = 660;
+         UPDATE source_observations SET observed_at = {0}, effective_from = {0}, effective_until = {1};
+         UPDATE wiki_grants SET valid_from = {0}, valid_until = {1};
+         UPDATE appointments SET issued_at = {0}, valid_from = {0}, valid_until = {1};
+         UPDATE case_start_grants SET valid_from = {0}, valid_until = {1};
+         UPDATE case_approvals SET approved_at = {0};
+         UPDATE routes SET valid_from = {0}, valid_until = {1};",
+        window.from, window.until
+    )).unwrap();
+    drop(db);
+    let private = pilot.path.parent().unwrap().join("private");
+    fs::create_dir(&private).unwrap();
+    fs::set_permissions(&private, fs::Permissions::from_mode(0o700)).unwrap();
+    let keys = ["owner", "executor", "observer", "successor"].map(|name| private.join(name));
+    for (path, key) in keys.iter().zip(&pilot.keys) {
+        fs::write(path, key.to_bytes()).unwrap();
+        fs::set_permissions(path, fs::Permissions::from_mode(0o600)).unwrap();
+    }
+    let payload = serde_json::to_vec(&pilot.manifest).unwrap();
+    let signatures = pilot.keys.each_ref().map(|key| {
+        key.sign(&m2_signature_message(M2_ANCHOR_DOMAIN, &payload))
+            .to_bytes()
+            .to_vec()
+    });
+    let bundle = private.join("anchor.json");
+    fs::write(
+        &bundle,
+        serde_json::to_vec(&serde_json::json!({
+            "payload": payload, "keys": pilot.public, "signatures": signatures,
+        }))
+        .unwrap(),
+    )
+    .unwrap();
+    let pin = private.join("pin");
+    fs::write(
+        &pin,
+        pilot
+            .pin
+            .iter()
+            .map(|byte| format!("{byte:02x}"))
+            .collect::<String>(),
+    )
+    .unwrap();
+    let connection = private.join("connection.json");
+    fs::write(&connection, serde_json::to_vec(&pilot.connection).unwrap()).unwrap();
+    let append = private.join("append");
+    fs::write(&append, b"\nnew line").unwrap();
+    let excerpt = private.join("excerpt");
+    fs::write(&excerpt, b"approved fixture excerpt").unwrap();
+    let cli = |name: &str, output: &str, arguments: &[&Path], code: i32| -> PathBuf {
+        let output_path = private.join(output);
+        let output = Command::new(env!("CARGO_BIN_EXE_agent-collaboration-baseline"))
+            .args(["m2", name])
+            .args([&bundle, &pin, &output_path])
+            .args(arguments)
+            .output()
+            .unwrap();
+        assert_eq!(
+            output.status.code(),
+            Some(code),
+            "{name}: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert!(output.stdout.is_empty(), "{name} unexpectedly used stdout");
+        if code == 2 || code == 3 {
+            assert!(!output_path.exists(), "{name} wrote an invalid result");
+        } else {
+            assert_eq!(
+                fs::metadata(&output_path).unwrap().permissions().mode() & 0o777,
+                0o600
+            );
+        }
+        output_path
+    };
+    let [owner, executor, observer, successor] = keys.each_ref();
+    let conn = connection.as_path();
+    cli("verify-anchor", "verified.json", &[], 0);
+    fs::set_permissions(executor, fs::Permissions::from_mode(0o640)).unwrap();
+    cli(
+        "receiver-register",
+        "group-readable-key.json",
+        &[conn, executor],
+        2,
+    );
+    fs::set_permissions(executor, fs::Permissions::from_mode(0o600)).unwrap();
+    fs::set_permissions(&private, fs::Permissions::from_mode(0o750)).unwrap();
+    cli(
+        "receiver-register",
+        "group-readable-parent.json",
+        &[conn, executor],
+        2,
+    );
+    fs::set_permissions(&private, fs::Permissions::from_mode(0o700)).unwrap();
+    let linked_key = private.join("linked-key");
+    std::os::unix::fs::symlink(executor, &linked_key).unwrap();
+    cli(
+        "receiver-register",
+        "linked-key-rejected.json",
+        &[conn, &linked_key],
+        2,
+    );
+    let key_folder_in_checkout = readme.parent().unwrap().join("private");
+    fs::create_dir(&key_folder_in_checkout).unwrap();
+    fs::set_permissions(&key_folder_in_checkout, fs::Permissions::from_mode(0o700)).unwrap();
+    let key_in_checkout = key_folder_in_checkout.join("executor");
+    fs::write(&key_in_checkout, pilot.keys[1].to_bytes()).unwrap();
+    fs::set_permissions(&key_in_checkout, fs::Permissions::from_mode(0o600)).unwrap();
+    cli(
+        "receiver-register",
+        "in-repository-key.json",
+        &[conn, &key_in_checkout],
+        2,
+    );
+    fs::remove_dir_all(&key_folder_in_checkout).unwrap();
+    cli(
+        "receiver-register",
+        "wrong-role-key.json",
+        &[conn, owner],
+        2,
+    );
+    assert!(!pilot.manifest.receiver_journal.exists());
+    let not_a_directory = private.join("not-a-directory");
+    fs::write(&not_a_directory, b"unchanged").unwrap();
+    cli("verify-anchor", "not-a-directory/result.json", &[], 3);
+    assert_eq!(fs::read(not_a_directory).unwrap(), b"unchanged");
+    if rustix::process::geteuid().as_raw() != 0 {
+        let blocked = private.join("unwritable-output");
+        fs::create_dir(&blocked).unwrap();
+        fs::set_permissions(&blocked, fs::Permissions::from_mode(0o500)).unwrap();
+        cli("verify-anchor", "unwritable-output/result.json", &[], 3);
+        fs::set_permissions(&blocked, fs::Permissions::from_mode(0o700)).unwrap();
+    }
+    let preparation = cli(
+        "receiver-register",
+        "preparation.json",
+        &[conn, executor],
+        0,
+    );
+    cli(
+        "receiver-register",
+        "receiver-register-file-failure.json",
+        &[conn, executor],
+        3,
+    );
+    let baseline = cli(
+        "observer-baseline",
+        "baseline.json",
+        &[conn, observer, &preparation],
+        0,
+    );
+    let blocker = rusqlite::Connection::open(&pilot.path).unwrap();
+    blocker.execute_batch("BEGIN IMMEDIATE;").unwrap();
+    cli(
+        "origin-prepare",
+        "locked-ledger-result.json",
+        &[conn, owner, &preparation, &baseline],
+        3,
+    );
+    blocker.execute_batch("ROLLBACK;").unwrap();
+    drop(blocker);
+    cli(
+        "origin-prepare",
+        "prepared.json",
+        &[conn, owner, &preparation, &baseline],
+        0,
+    );
+    let offline_request = cli(
+        "sign-start",
+        "offline-request.json",
+        &[executor, &preparation],
+        0,
+    );
+    let offline_observation = cli(
+        "observer-offline",
+        "offline-observation.json",
+        &[conn, observer, &offline_request],
+        0,
+    );
+    let offline_refusal = cli(
+        "receiver-refuse-offline",
+        "offline-refusal.json",
+        &[conn, executor, &offline_request, &offline_observation],
+        1,
+    );
+    let recorded_offline = cli(
+        "origin-record-offline",
+        "recorded-offline.json",
+        &[
+            conn,
+            owner,
+            &offline_request,
+            &offline_observation,
+            &offline_refusal,
+        ],
+        1,
+    );
+    assert_eq!(
+        fs::read(recorded_offline).unwrap(),
+        fs::read(offline_refusal).unwrap()
+    );
+
+    let request = cli("sign-start", "request.json", &[executor, &preparation], 0);
+    let parsed_request = |path: &Path| {
+        let signed: M2Envelope = serde_json::from_slice(&fs::read(path).unwrap()).unwrap();
+        serde_json::from_slice::<M2StartRequest>(&signed.payload).unwrap()
+    };
+    let normal = parsed_request(&request);
+    let offline = parsed_request(&offline_request);
+    assert_ne!(normal.request_id, offline.request_id);
+    assert!(normal.issued_at >= initial && normal.issued_at <= unix_seconds());
+    assert_eq!(normal.expires_at - normal.issued_at, 30);
+    let route = cli(
+        "observer-route-request",
+        "request-route.json",
+        &[conn, observer, &request],
+        0,
+    );
+    let start = cli(
+        "origin-issue",
+        "start.json",
+        &[conn, owner, &request, &route],
+        0,
+    );
+    if rustix::process::geteuid().as_raw() != 0 {
+        let readonly_path = &pilot.manifest.receiver_journal;
+        let proof = cli(
+            "observer-route-start",
+            "readonly-journal-route.json",
+            &[conn, observer, &request, &start],
+            0,
+        );
+        fs::set_permissions(readonly_path, fs::Permissions::from_mode(0o400)).unwrap();
+        let journal_before = fs::read(readonly_path).unwrap();
+        cli(
+            "receiver-apply",
+            "readonly-journal-result.json",
+            &[conn, executor, &request, &start, &append, &proof],
+            3,
+        );
+        assert_eq!(fs::read(readonly_path).unwrap(), journal_before);
+        assert_eq!(fs::read(&readme).unwrap(), BEFORE);
+        fs::set_permissions(readonly_path, fs::Permissions::from_mode(0o600)).unwrap();
+    }
+    let application_route = cli(
+        "observer-route-start",
+        "apply-route.json",
+        &[conn, observer, &request, &start],
+        0,
+    );
+    let ack = cli(
+        "receiver-apply",
+        "receiver-ack.json",
+        &[
+            conn,
+            executor,
+            &request,
+            &start,
+            &append,
+            &application_route,
+        ],
+        0,
+    );
+    let applied_inode = std::os::unix::fs::MetadataExt::ino(&fs::metadata(&readme).unwrap());
+    assert_eq!(fs::read(&readme).unwrap(), AFTER);
+    assert_eq!(
+        pilot
+            .ledger()
+            .execution_status(&actor("fixture-owner"), EXECUTION)
+            .unwrap()
+            .target,
+        TargetSettlement::InFlight
+    );
+    let recovered = cli(
+        "receiver-recover",
+        "recovered-ack.json",
+        &[executor, &request, &start],
+        0,
+    );
+    assert_eq!(fs::read(&recovered).unwrap(), fs::read(ack).unwrap());
+    let replay = cli(
+        "receiver-apply",
+        "replayed-ack.json",
+        &[
+            conn,
+            executor,
+            &request,
+            &start,
+            &append,
+            &application_route,
+        ],
+        0,
+    );
+    assert_eq!(fs::read(replay).unwrap(), fs::read(&recovered).unwrap());
+    let mut forged: M2Envelope = serde_json::from_slice(&fs::read(&route).unwrap()).unwrap();
+    forged.signature[0] ^= 1;
+    let forged_route = private.join("forged-route.json");
+    fs::write(&forged_route, serde_json::to_vec(&forged).unwrap()).unwrap();
+    cli(
+        "origin-issue",
+        "rejected-forged-route.json",
+        &[conn, owner, &request, &forged_route],
+        2,
+    );
+    let early_seal = cli(
+        "receiver-seal",
+        "held-early-seal.json",
+        &[conn, executor, &request, &start],
+        1,
+    );
+    let hold: serde_json::Value = serde_json::from_slice(&fs::read(early_seal).unwrap()).unwrap();
+    assert_eq!(hold["status"], "held");
+    let reopened_preparation = cli(
+        "receiver-preparation",
+        "recovered-preparation.json",
+        &[executor],
+        0,
+    );
+    assert_eq!(
+        fs::read(reopened_preparation).unwrap(),
+        fs::read(&preparation).unwrap()
+    );
+    let reopened_start = cli(
+        "origin-recover",
+        "recovered-start.json",
+        &[conn, owner, &request],
+        0,
+    );
+    assert_eq!(fs::read(reopened_start).unwrap(), fs::read(&start).unwrap());
+    let readback = cli(
+        "observer-readback",
+        "readback.json",
+        &[conn, observer, &request, &start, &recovered],
+        0,
+    );
+    cli(
+        "origin-settle",
+        "settled.json",
+        &[conn, owner, &request, &start, &readback, &recovered],
+        0,
+    );
+    assert_eq!(
+        pilot
+            .ledger()
+            .execution_status(&actor("fixture-owner"), EXECUTION)
+            .unwrap()
+            .target,
+        TargetSettlement::Confirmed
+    );
+
+    let offline_replayed = cli(
+        "receiver-refuse-offline",
+        "offline-replayed.json",
+        &[conn, executor, &offline_request, &offline_observation],
+        1,
+    );
+    let original_offline = private.join("offline-refusal.json");
+    assert_eq!(
+        fs::read(offline_replayed).unwrap(),
+        fs::read(original_offline).unwrap()
+    );
+    let settled_replayed = cli(
+        "origin-settle",
+        "settled-replayed.json",
+        &[conn, owner, &request, &start, &readback, &recovered],
+        0,
+    );
+    assert_eq!(
+        fs::read(settled_replayed).unwrap(),
+        fs::read(private.join("settled.json")).unwrap()
+    );
+    let offer = cli(
+        "origin-offer-handoff",
+        "offer.json",
+        &[conn, owner, &request, &start, &readback, &excerpt],
+        0,
+    );
+    let acceptance = cli(
+        "successor-accept",
+        "acceptance.json",
+        &[successor, &offer, &excerpt],
+        0,
+    );
+    let recorded = cli(
+        "origin-record-handoff",
+        "recorded.json",
+        &[
+            conn,
+            owner,
+            &request,
+            &start,
+            &readback,
+            &offer,
+            &acceptance,
+        ],
+        0,
+    );
+    let recovered_handoff = cli(
+        "origin-recover-handoff",
+        "recovered-handoff.json",
+        &[conn, owner, &request, &start, &readback],
+        0,
+    );
+    let receipts: serde_json::Value =
+        serde_json::from_slice(&fs::read(&recorded).unwrap()).unwrap();
+    assert_eq!(
+        receipts["offer"],
+        serde_json::json!(fs::read(offer).unwrap())
+    );
+    assert_eq!(
+        receipts["acceptance"],
+        serde_json::json!(fs::read(acceptance).unwrap())
+    );
+    assert_eq!(
+        fs::read(recorded).unwrap(),
+        fs::read(recovered_handoff).unwrap()
+    );
+
+    let stale = cli(
+        "sign-start",
+        "stale-request.json",
+        &[executor, &preparation],
+        0,
+    );
+    let stale_route = cli(
+        "observer-route-request",
+        "stale-route.json",
+        &[conn, observer, &stale],
+        0,
+    );
+    let denial = cli(
+        "origin-issue",
+        "stale-denied.json",
+        &[conn, owner, &stale, &stale_route],
+        1,
+    );
+    let verified = cli(
+        "origin-verify-revocation",
+        "verified-denial.json",
+        &[conn, owner, &stale, &stale_route, &denial],
+        0,
+    );
+    let proof: M2RevocationDenial = serde_json::from_slice(&fs::read(verified).unwrap()).unwrap();
+    assert!(proof.current_epoch > proof.requested_epoch);
+    assert_eq!(proof.requested_epoch, pilot.manifest.authority.epoch);
+    let replay_denial = cli(
+        "origin-issue",
+        "replayed-denial.json",
+        &[conn, owner, &stale, &stale_route],
+        1,
+    );
+    assert_eq!(fs::read(denial).unwrap(), fs::read(replay_denial).unwrap());
+    assert_eq!(fs::read(&readme).unwrap(), AFTER);
+    assert_eq!(
+        std::os::unix::fs::MetadataExt::ino(&fs::metadata(&readme).unwrap()),
+        applied_inode
+    );
+}
+
+fn unix_seconds() -> i64 {
+    use std::time::{SystemTime, UNIX_EPOCH};
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_secs()
+        .try_into()
+        .unwrap()
+}
