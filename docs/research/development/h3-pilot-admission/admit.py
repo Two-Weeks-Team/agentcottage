@@ -79,6 +79,10 @@ def verified_statement(payload, role, pins, first_start, issues):
     return statement["body"]
 
 
+def valid_withdrawal_time(value):
+    return type(value) is int and value >= 0
+
+
 def retain_withdrawal(row, assigned, issues):
     if not isinstance(row, dict) or not nonempty(row.get("episode")) or not nonempty(row.get("subject")):
         return
@@ -86,8 +90,8 @@ def retain_withdrawal(row, assigned, issues):
         return
     episode, block = assigned[row["episode"]]
     withdrawn = row.get("withdrawn_at_ms")
-    if (row.get("operator") == episode["operator_id"] and type(withdrawn) is int
-            and 0 <= withdrawn < block["window_end_unix_ms"]):
+    if (row.get("operator") == episode["operator_id"] and valid_withdrawal_time(withdrawn)
+            and withdrawn < block["window_end_unix_ms"]):
         issues.add("known_withdrawal")
 
 
@@ -103,7 +107,7 @@ def validate_enrollment(body, assigned, issues):
                 or not all(nonempty(row.get(key)) for key in ("episode", "operator", "subject", *ENROLLMENT_REFERENCE_FIELDS))
                 or any(type(row.get(key)) is not int for key in ("valid_from_ms", "valid_until_ms"))
                 or "withdrawn_at_ms" not in row
-                or (row["withdrawn_at_ms"] is not None and type(row["withdrawn_at_ms"]) is not int)):
+                or (row["withdrawn_at_ms"] is not None and not valid_withdrawal_time(row["withdrawn_at_ms"]))):
             issues.add("enrollment_structure_invalid")
             continue
         episode_id = row["episode"]

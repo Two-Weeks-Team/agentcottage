@@ -1,0 +1,25 @@
+Exact Red: c369843b7dc1af6db6729780a974ae4df7bba985
+$ H3_DISCLOSED_RELEASE=/tmp/agentcottage-h3-pilot-admission.8H29MF/rebuild-target/release/agentcottage-h3-feasibility H3_DISCLOSED_PLAN=/tmp/agentcottage-h3-pilot-admission.8H29MF/plan.json timeout 15 python3 -B -m unittest -v test_admit.PilotAdmission.test_signed_withdrawal_timestamp_obeys_unix_milliseconds_and_window
+test_signed_withdrawal_timestamp_obeys_unix_milliseconds_and_window (test_admit.PilotAdmission.test_signed_withdrawal_timestamp_obeys_unix_milliseconds_and_window) ... 
+  test_signed_withdrawal_timestamp_obeys_unix_milliseconds_and_window (test_admit.PilotAdmission.test_signed_withdrawal_timestamp_obeys_unix_milliseconds_and_window) (case='negative_signed_withdrawal_time') ... FAIL
+
+======================================================================
+FAIL: test_signed_withdrawal_timestamp_obeys_unix_milliseconds_and_window (test_admit.PilotAdmission.test_signed_withdrawal_timestamp_obeys_unix_milliseconds_and_window) (case='negative_signed_withdrawal_time')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/timing-red/docs/research/development/h3-pilot-admission/test_admit.py", line 56, in test_signed_withdrawal_timestamp_obeys_unix_milliseconds_and_window
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['enrollment_structure_invalid', 'missing_enrollment']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['enrollment_structure_invalid', 'missing_enrollment']]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.196s
+
+FAILED (failures=1)
+[exit 1]
