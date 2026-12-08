@@ -1,0 +1,10 @@
+$ timeout 12 python3 -B -m unittest -v test_audit
+test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) ... ok
+test_known_committed_start_survives_pending_terminal (test_audit.OfflineClosure.test_known_committed_start_survives_pending_terminal) ... ok
+test_order_matches_pointwise_reference_across_small_intervals (test_audit.OfflineClosure.test_order_matches_pointwise_reference_across_small_intervals) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+exit=0

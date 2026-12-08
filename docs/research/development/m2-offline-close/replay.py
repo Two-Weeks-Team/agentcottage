@@ -4,12 +4,11 @@ from copy import deepcopy
 import json
 from pathlib import Path
 
-from audit import assess
+from audit import JOURNAL_KEYS, TERMINAL_KEYS, assess
 
 
 HERE = Path(__file__).resolve().parent
-TERMINAL_KEYS = ("request_sha256", "attempt", "route", "preparation")
-OBSERVATION_KEYS = ("preparation", "nonce", "epoch", "journal_generation", "baseline_sha256")
+OBSERVATION_KEYS = (*JOURNAL_KEYS, "baseline_sha256")
 
 
 def cases():

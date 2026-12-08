@@ -1,8 +1,10 @@
+from itertools import combinations_with_replacement, product
 import json
 from pathlib import Path
 import unittest
 
 from replay import cases, replay
+from audit import before
 
 
 class OfflineClosure(unittest.TestCase):
@@ -20,3 +22,10 @@ class OfflineClosure(unittest.TestCase):
         result = replay()
         self.assertEqual(result["cases"][fixture[0]]["retained_committed_start_sha256"], fixture[2]["observation"]["start_sha256"])
         self.assertEqual((result["live_device_observations"], result["empirical_primary_credit"], result["starts_issued"]), (0, 0, 0))
+
+    def test_order_matches_pointwise_reference_across_small_intervals(self):
+        bounds = tuple(combinations_with_replacement(range(4), 2))
+        for left, right in product(bounds, repeat=2):
+            with self.subTest(left=left, right=right):
+                point_pairs = product(range(left[0], left[1] + 1), range(right[0], right[1] + 1))
+                self.assertEqual(before(list(left), list(right)), all(a < b for a, b in point_pairs))
