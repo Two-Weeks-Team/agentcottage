@@ -26,11 +26,20 @@ class ReadRefusal(ValueError):
     """Carry a stable retrospective read refusal code."""
 
 
+def unique_members(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("duplicate JSON object key")
+        obj[key] = value
+    return obj
+
+
 def pinned_object(raw, pin, label):
     if not isinstance(raw, bytes) or DIGEST(raw) != pin:
         raise ReadRefusal(f"{label}_pin_mismatch")
     try:
-        obj = json.loads(raw)
+        obj = json.loads(raw, object_pairs_hook=unique_members)
         if not isinstance(obj, dict):
             raise ValueError("expected an object")
         if label == "challenge" and CANONICAL(obj) != raw:
@@ -44,7 +53,7 @@ def reader_key(authority, scope):
     try:
         reader = bytes.fromhex(authority["publication_reader_key_hex"])
         writer = bytes.fromhex(authority["first_receipt_writer_key_hex"])
-        expected = bytes.fromhex(json.loads(scope)["receipt_key_public_hex"])
+        expected = bytes.fromhex(json.loads(scope, object_pairs_hook=unique_members)["receipt_key_public_hex"])
         key = Ed25519PublicKey.from_public_bytes(reader)
     except (KeyError, TypeError, ValueError):
         raise ReadRefusal("authority_structure_invalid") from None
@@ -76,7 +85,7 @@ def read_statement(proof, key):
     if proof is None:
         raise ReadRefusal("read_receipt_missing")
     try:
-        document = json.loads(proof)
+        document = json.loads(proof, object_pairs_hook=unique_members)
         if (not isinstance(proof, bytes) or not isinstance(document, dict)
                 or document.keys() != {"statement", "signature"} or CANONICAL(document) != proof):
             raise ValueError("invalid receipt object")

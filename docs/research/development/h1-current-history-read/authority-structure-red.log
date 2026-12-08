@@ -1,0 +1,70 @@
+command=AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-current-history-read.hLOe8R/reference timeout 12 python3 -B -m unittest -v test_read_gate
+exit=1
+test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) ... ok
+test_authority_duplicate_keys_cannot_select_a_reader (test_read_gate.CurrentHistoryRead.test_authority_duplicate_keys_cannot_select_a_reader) ...
+  test_authority_duplicate_keys_cannot_select_a_reader (test_read_gate.CurrentHistoryRead.test_authority_duplicate_keys_cannot_select_a_reader) (case='contradictory_duplicate_reader_role_with_known_failures') ... FAIL
+  test_authority_duplicate_keys_cannot_select_a_reader (test_read_gate.CurrentHistoryRead.test_authority_duplicate_keys_cannot_select_a_reader) (case='identical_duplicate_reader_role') ... FAIL
+  test_authority_duplicate_keys_cannot_select_a_reader (test_read_gate.CurrentHistoryRead.test_authority_duplicate_keys_cannot_select_a_reader) (case='duplicate_in_nested_authority_metadata') ... FAIL
+test_authorization_role_pins_and_unambiguous_challenge_encoding (test_read_gate.CurrentHistoryRead.test_authorization_role_pins_and_unambiguous_challenge_encoding) ... ok
+
+======================================================================
+FAIL: test_authority_duplicate_keys_cannot_select_a_reader (test_read_gate.CurrentHistoryRead.test_authority_duplicate_keys_cannot_select_a_reader) (case='contradictory_duplicate_reader_role_with_known_failures')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-current-history-read.hLOe8R/structure-red/docs/research/development/h1-current-history-read/test_read_gate.py", line 49, in test_authority_duplicate_keys_cannot_select_a_reader
+    self.assertEqual([result[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: [True, 'admitted', 96, 18, 18, 'misses', []] != [False, 'withheld', 96, 18, None, 'misses', ['authority_structure_invalid']]
+
+First differing element 0:
+True
+False
+
+- [True, 'admitted', 96, 18, 18, 'misses', []]
++ [False, 'withheld', 96, 18, None, 'misses', ['authority_structure_invalid']]
+
+======================================================================
+FAIL: test_authority_duplicate_keys_cannot_select_a_reader (test_read_gate.CurrentHistoryRead.test_authority_duplicate_keys_cannot_select_a_reader) (case='identical_duplicate_reader_role')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-current-history-read.hLOe8R/structure-red/docs/research/development/h1-current-history-read/test_read_gate.py", line 49, in test_authority_duplicate_keys_cannot_select_a_reader
+    self.assertEqual([result[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: [True, 'admitted', 96, 18, 18, 'meets', []] != [False, 'withheld', 96, 18, None, 'inconcl[35 chars]id']]
+
+First differing element 0:
+True
+False
+
+- [True, 'admitted', 96, 18, 18, 'meets', []]
++ [False,
++  'withheld',
++  96,
++  18,
++  None,
++  'inconclusive',
++  ['authority_structure_invalid']]
+
+======================================================================
+FAIL: test_authority_duplicate_keys_cannot_select_a_reader (test_read_gate.CurrentHistoryRead.test_authority_duplicate_keys_cannot_select_a_reader) (case='duplicate_in_nested_authority_metadata')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-current-history-read.hLOe8R/structure-red/docs/research/development/h1-current-history-read/test_read_gate.py", line 49, in test_authority_duplicate_keys_cannot_select_a_reader
+    self.assertEqual([result[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: [True, 'admitted', 96, 18, 18, 'meets', []] != [False, 'withheld', 96, 18, None, 'inconcl[35 chars]id']]
+
+First differing element 0:
+True
+False
+
+- [True, 'admitted', 96, 18, 18, 'meets', []]
++ [False,
++  'withheld',
++  96,
++  18,
++  None,
++  'inconclusive',
++  ['authority_structure_invalid']]
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.130s
+
+FAILED (failures=3)
