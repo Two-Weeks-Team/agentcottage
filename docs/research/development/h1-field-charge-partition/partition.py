@@ -70,12 +70,15 @@ def reconcile(frame, capture, submitted):
     return sorted(issues), physical
 
 
-def apply_accounting(frame, records, audit):
-    preparation = [row for row in records if row["cluster"] is None]
-    route_totals = Counter(
+def cluster_contacts(frame, records):
+    return Counter(
         row["beneficiaries"][0] for row in records
         if row["cluster"] == frame["cluster"] and row["outcome"] in ADDRESSED
     )
+
+
+def apply_accounting(frame, records, audit, route_totals):
+    preparation = [row for row in records if row["cluster"] is None]
     sample = frame["cluster"]
     strata = [{
         "id": frame["frame"],
@@ -102,6 +105,10 @@ def apply_accounting(frame, records, audit):
 
 def assess(frame, capture, submitted, audit):
     issues, physical = reconcile(frame, capture, submitted)
+    if not issues:
+        route_totals = cluster_contacts(frame, capture["records"])
+        if any(route_totals[arm] != frame[arm] for arm in ARMS):
+            issues = ["sample_cost_outside_support"]
     result = {"physical_charges": physical, "issues": issues, **audit}
     if issues:
         return {
@@ -110,7 +117,7 @@ def assess(frame, capture, submitted, audit):
             "candidate_point": None, "broadcast_point": None, "savings": None,
         }
 
-    costs = apply_accounting(frame, capture["records"], audit)
+    costs = apply_accounting(frame, capture["records"], audit, route_totals)
     return {**result, "traffic": costs["traffic"], "decision": costs["decision"],
             "candidate_point": costs["frame_point_totals"]["candidate"],
             "broadcast_point": costs["frame_point_totals"]["broadcast"], "savings": costs["point_savings"]}

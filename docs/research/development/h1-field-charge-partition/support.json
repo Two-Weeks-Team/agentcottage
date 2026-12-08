@@ -1,0 +1,61 @@
+{
+  "cases": {
+    "broadcast_expansion_and_source_loss": {
+      "broadcast_point": null,
+      "candidate_point": null,
+      "decision": "misses",
+      "grant": "valid",
+      "issues": [
+        "sample_cost_outside_support"
+      ],
+      "physical_charges": 51,
+      "savings": null,
+      "source": "loss",
+      "submitted_only_point": "1/3",
+      "traffic": "unverified_partition"
+    },
+    "candidate_omission_and_grant_violation": {
+      "broadcast_point": null,
+      "candidate_point": null,
+      "decision": "misses",
+      "grant": "violation",
+      "issues": [
+        "sample_cost_outside_support"
+      ],
+      "physical_charges": 49,
+      "savings": null,
+      "source": "exact",
+      "submitted_only_point": "9/26",
+      "traffic": "unverified_partition"
+    },
+    "candidate_omission_without_known_violation": {
+      "broadcast_point": null,
+      "candidate_point": null,
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issues": [
+        "sample_cost_outside_support"
+      ],
+      "physical_charges": 49,
+      "savings": null,
+      "source": "exact",
+      "submitted_only_point": "9/26",
+      "traffic": "unverified_partition"
+    },
+    "mutually_consistent_identity_substitution": {
+      "broadcast_point": "104",
+      "candidate_point": "72",
+      "decision": "meets",
+      "grant": "valid",
+      "issues": [],
+      "physical_charges": 50,
+      "savings": "4/13",
+      "source": "exact",
+      "submitted_only_point": "4/13",
+      "traffic": "meets"
+    }
+  },
+  "empirical_primary_credit": 0,
+  "observed_field_assignments": 0,
+  "scope": "synthetic_fixed_cluster_support"
+}

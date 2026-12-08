@@ -1,0 +1,39 @@
+command=timeout 12 python3 -B -m unittest -v test_partition
+exit=1
+test_closed_sources_must_cover_the_independent_prep_roster (test_partition.FieldChargePartition.test_closed_sources_must_cover_the_independent_prep_roster) ... ok
+test_outside_support_withholds_traffic_and_preserves_independent_findings (test_partition.FieldChargePartition.test_outside_support_withholds_traffic_and_preserves_independent_findings) ... ERROR
+test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) ... ok
+
+======================================================================
+ERROR: test_outside_support_withholds_traffic_and_preserves_independent_findings (test_partition.FieldChargePartition.test_outside_support_withholds_traffic_and_preserves_independent_findings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/support-red/docs/research/development/h1-field-charge-partition/test_partition.py", line 37, in test_outside_support_withholds_traffic_and_preserves_independent_findings
+    report = support_replay()
+             ^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/support-red/docs/research/development/h1-field-charge-partition/replay.py", line 117, in support_replay
+    result = assess(fixture, {"closed": True, "records": records}, submitted, audit)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/support-red/docs/research/development/h1-field-charge-partition/partition.py", line 113, in assess
+    costs = apply_accounting(frame, capture["records"], audit)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/support-red/docs/research/development/h1-field-charge-partition/partition.py", line 100, in apply_accounting
+    return SHARED_COST.assess(strata, rows, design, observed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/support-red/docs/research/development/h1-field-shared-cost/audit.py", line 62, in assess
+    cluster = SAMPLING.assess(strata, rows)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/support-red/docs/research/development/h1-field-sampling/sampling.py", line 140, in assess
+    totals = {arm: summarize(strata, observations, arm) for arm in ARMS}
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/support-red/docs/research/development/h1-field-sampling/sampling.py", line 58, in summarize
+    low, high = support if row is None else within_support(row[arm], support)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/support-red/docs/research/development/h1-field-sampling/sampling.py", line 36, in within_support
+    raise ValueError("observation contradicts prespecified support")
+ValueError: observation contradicts prespecified support
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.008s
+
+FAILED (errors=1)
