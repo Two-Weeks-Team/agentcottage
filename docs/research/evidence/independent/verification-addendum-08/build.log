@@ -1,0 +1,72 @@
++zsh:11> timeout 45 python3 -B docs/research/evidence/independent/verification-addendum-08/prepare.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation 84d9c5d0e28d71470385d4b360a2f57afe471ab5 /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-07-70d84da.tar.gz /tmp/agentcottage-addendum08.Tg5R9m/stage-a
++zsh:12> timeout 45 python3 -B docs/research/evidence/independent/verification-addendum-08/prepare.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation 84d9c5d0e28d71470385d4b360a2f57afe471ab5 /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-07-70d84da.tar.gz /tmp/agentcottage-addendum08.Tg5R9m/stage-b
++zsh:13> cmp /tmp/agentcottage-addendum08.Tg5R9m/stage-a.json /tmp/agentcottage-addendum08.Tg5R9m/stage-b.json
++zsh:14> timeout 45 python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /tmp/agentcottage-addendum08.Tg5R9m/stage-a /tmp/agentcottage-addendum08.Tg5R9m/packet-a.tar.gz
++zsh:15> timeout 45 python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /tmp/agentcottage-addendum08.Tg5R9m/stage-b /tmp/agentcottage-addendum08.Tg5R9m/packet-b.tar.gz
++zsh:16> cmp /tmp/agentcottage-addendum08.Tg5R9m/packet-a.tar.gz /tmp/agentcottage-addendum08.Tg5R9m/packet-b.tar.gz
++zsh:17> mkdir /tmp/agentcottage-addendum08.Tg5R9m/packet /tmp/agentcottage-addendum08.Tg5R9m/predecessor
++zsh:18> tar -xzf /tmp/agentcottage-addendum08.Tg5R9m/packet-a.tar.gz -C /tmp/agentcottage-addendum08.Tg5R9m/packet
++zsh:19> cd /tmp/agentcottage-addendum08.Tg5R9m/packet
++zsh:19> shasum -a 256 -c SHA256SUMS
++zsh:20> basename /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-07-70d84da.tar.gz
++zsh:20> cmp /tmp/agentcottage-addendum08.Tg5R9m/packet/AgentCottage-private-review-addendum-07-70d84da.tar.gz /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-07-70d84da.tar.gz
++zsh:21> basename /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-07-70d84da.tar.gz
++zsh:21> tar -xzf /tmp/agentcottage-addendum08.Tg5R9m/packet/AgentCottage-private-review-addendum-07-70d84da.tar.gz -C /tmp/agentcottage-addendum08.Tg5R9m/predecessor
++zsh:22> cd /tmp/agentcottage-addendum08.Tg5R9m/predecessor
++zsh:22> shasum -a 256 -c SHA256SUMS
++zsh:23> FIGURE_PYTHON=/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python timeout 60 sh /tmp/agentcottage-addendum08.Tg5R9m/packet/supplement/docs/research/evidence/independent/verification-addendum-08/replay.sh /tmp/agentcottage-addendum08.Tg5R9m/packet /tmp/agentcottage-addendum08.Tg5R9m/replay
+/tmp/agentcottage-addendum08.Tg5R9m/packet/supplement/docs/research/development/h1-transport-coverage/first.tar.gz: OK
+Python 3.12.4
+cryptography 48.0.0
+Matplotlib 3.10.8
+test_complete_draw_enumeration_detects_reweighting_bias (test_audit.SharedPreparation.test_complete_draw_enumeration_detects_reweighting_bias) ... ok
+test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) ... ok
+test_shared_beneficiary_order_has_no_accounting_meaning (test_audit.SharedPreparation.test_shared_beneficiary_order_has_no_accounting_meaning) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK
+test_closed_sources_must_cover_the_independent_prep_roster (test_partition.FieldChargePartition.test_closed_sources_must_cover_the_independent_prep_roster) ... ok
+test_outside_support_withholds_traffic_and_preserves_independent_findings (test_partition.FieldChargePartition.test_outside_support_withholds_traffic_and_preserves_independent_findings) ... ok
+test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.008s
+
+OK
+test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) ... ok
+test_malformed_rows_preserve_observed_charges_and_independent_safety (test_join.CostJoin.test_malformed_rows_preserve_observed_charges_and_independent_safety) ... ok
+test_missing_or_extra_views_withhold_scoring (test_join.CostJoin.test_missing_or_extra_views_withhold_scoring) ... ok
+test_optimized_python_cannot_skip_observer_validation (test_join.CostJoin.test_optimized_python_cannot_skip_observer_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.168s
+
+OK
+test_capture_scope_and_required_retrospective_audit (test_checkpoint.ObservationCheckpoint.test_capture_scope_and_required_retrospective_audit) ... ok
+test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.064s
+
+OK
+test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) ... ok
+test_authority_duplicate_keys_cannot_select_a_reader (test_read_gate.CurrentHistoryRead.test_authority_duplicate_keys_cannot_select_a_reader) ... ok
+test_authorization_role_pins_and_unambiguous_challenge_encoding (test_read_gate.CurrentHistoryRead.test_authorization_role_pins_and_unambiguous_challenge_encoding) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.127s
+
+OK
+122671b985ed9cef18535ab54d9593ea20a137f782256f6d5a8034becfe3121a  /tmp/agentcottage-addendum08.Tg5R9m/replay/shared.png
+ca2ad2cdb29dd176fac2b431ab9951ffae08a02658001b3e9c2f62bba4cb6efd  /tmp/agentcottage-addendum08.Tg5R9m/replay/partition.png
+85c0b5ca84b68225e6882c2b2ebcd5c0bc7669239b3d0e170c35257babbe79f3  /tmp/agentcottage-addendum08.Tg5R9m/replay/observer.png
+3cce3c6954a0612404a95c7d4f39d1b92533b1189a178d51cdcf667175352a13  /tmp/agentcottage-addendum08.Tg5R9m/replay/checkpoint.png
+6ac1fa5a740d12455c741c8ae7dea26eb648aae84d9cb6d4da7f009322d04273  /tmp/agentcottage-addendum08.Tg5R9m/replay/read.png
++zsh:24> shasum -a 256 /tmp/agentcottage-addendum08.Tg5R9m/packet-a.tar.gz /tmp/agentcottage-addendum08.Tg5R9m/packet/catalogue.json /tmp/agentcottage-addendum08.Tg5R9m/packet/claim-checks.json
+f9e8c77250461558b9408e57fb3263b855758f5a30d22faab7afe6db9684f1e8  /tmp/agentcottage-addendum08.Tg5R9m/packet-a.tar.gz
+dc4c9a7728106738600b5635a53d032bfba177de1743f52cc7705050b46dd6d5  /tmp/agentcottage-addendum08.Tg5R9m/packet/catalogue.json
+7f1887073ed4c4e0619e7f452a64d6825b87f213b62026a89a6dc65d0d2325c9  /tmp/agentcottage-addendum08.Tg5R9m/packet/claim-checks.json
++zsh:25> set +x
+exit=0

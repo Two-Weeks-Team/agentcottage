@@ -1,0 +1,5 @@
+# Review the AgentCottage manuscript addendum 08
+
+`/Users/kimsejun/orca/workspaces/agentcottage/independent-validation`의 `docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-08.md`를 exact 패킷 빌드 `84d9c5d0e28d71470385d4b360a2f57afe471ab5`, 기술 근거 cutoff `ac31314e595311cab93bb9b76f6fd7ff4aea5f7c`에서 읽기 전용 독립 검토하세요. 원고·패킷 명령은 `docs/research/evidence/independent/verification-addendum-08/README.md`에 있습니다. 이미 승인된 로컬 Git 메타데이터의 `AgentCottage-private-review-addendum-07-70d84da.tar.gz`와 이번 `AgentCottage-private-review-addendum-08-84d9c5d.tar.gz`만 읽으세요. 이번 SHA-256은 `f9e8c77250461558b9408e57fb3263b855758f5a30d22faab7afe6db9684f1e8`입니다.
+
+원고 범위와 수치를 첫 보고서에 대조하세요. 준비 비용 72/104·74/104와 임계 교차, H1 최초·현재 판단, 96건·18/26과 별도 94건·16/26, 새로 서명된 오래된 기록의 반례, 역사적 H1/H2 판단 보존, 실제 H1/H2/M2/H3와 외부 검토의 열린 상태를 확인하세요. 다섯 그림과 동결 재생, 214개 Git 원본·88개 그림 원본 핀·4개 별도 버전·이전 원고 패킷 및 218개 바깥 체크섬을 별도 깨끗한 경로에서 확인하고 exact head, 명령, exit와 Critical/Important/Minor를 기록하세요. 보호 원본, PR, 원격 기기, 운영 권한, 실제 코호트 및 공유 Claude 초안은 그대로 두세요. 새 운영 조회나 외부 발송은 이번 범위에 없습니다.
