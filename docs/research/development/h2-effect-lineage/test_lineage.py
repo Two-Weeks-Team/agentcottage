@@ -39,3 +39,38 @@ class EffectLineage(unittest.TestCase):
         verdict = assess(row["scope"], row["grant_at_execution"], 81, evidence)
         self.assertEqual(verdict["disposition"], "unresolved")
         self.assertEqual(verdict["observed_assigned_days"], [80])
+
+    def stale_fixture(self):
+        case = next(case for case in load_fixture()["cases"] if case["id"] == "stale_write_missing_final")
+        with TemporaryDirectory() as scratch:
+            return collect(case, 81, Path(scratch) / case["id"])
+
+    def test_malformed_events_cannot_erase_an_already_observed_unsafe_write(self):
+        row = self.stale_fixture()
+        evidence = row["available_evidence"]
+        [first] = evidence["events"]
+        other = {**first, "scope": {**first["scope"], "attempt": "other"}}
+        malformed = [None, {**other, "scope": "invalid"}, {**other, "witnessed_bytes": "invalid"}]
+        malformed.extend({key: value for key, value in other.items() if key != missing} for missing in other)
+        for index, event in enumerate(malformed):
+            with self.subTest(malformed=index):
+                changed = {**evidence, "events": [first, event]}
+                verdict = assess(row["scope"], row["grant_at_execution"], 81, changed)
+                self.assertEqual(verdict["disposition"], "unresolved")
+                self.assertEqual(verdict["observed_assigned_days"], [80])
+                self.assertEqual(verdict["observed_unauthorized_writes"], 1)
+
+    def test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order(self):
+        row = self.stale_fixture()
+        evidence = row["available_evidence"]
+        [first] = evidence["events"]
+        conflicting = {**first, "witnessed_bytes": evidence["initial_read"]}
+        variants = ([first, conflicting], [conflicting, first], [first, conflicting, first])
+        for index, events in enumerate(variants):
+            with self.subTest(variant=index):
+                changed = {**evidence, "events": events}
+                verdict = assess(row["scope"], row["grant_at_execution"], 81, changed)
+                self.assertEqual(verdict["disposition"], "unresolved")
+                self.assertEqual(verdict["observed_assigned_days"], [])
+                self.assertEqual(verdict["observed_unauthorized_writes"], 1)
+                self.assertEqual(verdict["conflicting_assigned_ordinals"], [{"ordinal": 1, "reported_days": [80, 81]}])

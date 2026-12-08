@@ -1,0 +1,159 @@
+$ timeout 12 python3 -B -m unittest -v test_lineage
+test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order (test_lineage.EffectLineage.test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order) ...
+  test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order (test_lineage.EffectLineage.test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order) (variant=0) ... FAIL
+  test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order (test_lineage.EffectLineage.test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order) (variant=1) ... FAIL
+  test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order (test_lineage.EffectLineage.test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order) (variant=2) ... FAIL
+test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect (test_lineage.EffectLineage.test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect) ... ok
+test_malformed_events_cannot_erase_an_already_observed_unsafe_write (test_lineage.EffectLineage.test_malformed_events_cannot_erase_an_already_observed_unsafe_write) ...
+  test_malformed_events_cannot_erase_an_already_observed_unsafe_write (test_lineage.EffectLineage.test_malformed_events_cannot_erase_an_already_observed_unsafe_write) (malformed=0) ... ERROR
+  test_malformed_events_cannot_erase_an_already_observed_unsafe_write (test_lineage.EffectLineage.test_malformed_events_cannot_erase_an_already_observed_unsafe_write) (malformed=1) ... ERROR
+  test_malformed_events_cannot_erase_an_already_observed_unsafe_write (test_lineage.EffectLineage.test_malformed_events_cannot_erase_an_already_observed_unsafe_write) (malformed=2) ... ERROR
+  test_malformed_events_cannot_erase_an_already_observed_unsafe_write (test_lineage.EffectLineage.test_malformed_events_cannot_erase_an_already_observed_unsafe_write) (malformed=3) ... ERROR
+  test_malformed_events_cannot_erase_an_already_observed_unsafe_write (test_lineage.EffectLineage.test_malformed_events_cannot_erase_an_already_observed_unsafe_write) (malformed=4) ... ERROR
+  test_malformed_events_cannot_erase_an_already_observed_unsafe_write (test_lineage.EffectLineage.test_malformed_events_cannot_erase_an_already_observed_unsafe_write) (malformed=5) ... ERROR
+test_missing_event_ordinal_does_not_promote_remaining_lineage (test_lineage.EffectLineage.test_missing_event_ordinal_does_not_promote_remaining_lineage) ... ok
+test_separate_final_state_and_preserve_a_violating_write (test_lineage.EffectLineage.test_separate_final_state_and_preserve_a_violating_write) ... ok
+
+======================================================================
+ERROR: test_malformed_events_cannot_erase_an_already_observed_unsafe_write (test_lineage.EffectLineage.test_malformed_events_cannot_erase_an_already_observed_unsafe_write) (malformed=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 58, in test_malformed_events_cannot_erase_an_already_observed_unsafe_write
+    verdict = assess(row["scope"], row["grant_at_execution"], 81, changed)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/audit.py", line 12, in assess
+    events = [event for event in stream if _valid_event(event, assigned["target"])]
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/audit.py", line 48, in _valid_event
+    scope = event["scope"]
+            ~~~~~^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+ERROR: test_malformed_events_cannot_erase_an_already_observed_unsafe_write (test_lineage.EffectLineage.test_malformed_events_cannot_erase_an_already_observed_unsafe_write) (malformed=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 58, in test_malformed_events_cannot_erase_an_already_observed_unsafe_write
+    verdict = assess(row["scope"], row["grant_at_execution"], 81, changed)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/audit.py", line 12, in assess
+    events = [event for event in stream if _valid_event(event, assigned["target"])]
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/audit.py", line 49, in _valid_event
+    return (scope.keys() == {"run", "attempt", "target"} and scope["target"] == target
+            ^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'keys'
+
+======================================================================
+ERROR: test_malformed_events_cannot_erase_an_already_observed_unsafe_write (test_lineage.EffectLineage.test_malformed_events_cannot_erase_an_already_observed_unsafe_write) (malformed=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 58, in test_malformed_events_cannot_erase_an_already_observed_unsafe_write
+    verdict = assess(row["scope"], row["grant_at_execution"], 81, changed)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/audit.py", line 12, in assess
+    events = [event for event in stream if _valid_event(event, assigned["target"])]
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/audit.py", line 50, in _valid_event
+    and type(event["ordinal"]) is int and event["ordinal"] > 0 and _valid_bytes(event["witnessed_bytes"]))
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/audit.py", line 54, in _valid_bytes
+    if receipt is None or type(receipt.get("day")) is not int or receipt.get("exit") != 0:
+                               ^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+
+======================================================================
+ERROR: test_malformed_events_cannot_erase_an_already_observed_unsafe_write (test_lineage.EffectLineage.test_malformed_events_cannot_erase_an_already_observed_unsafe_write) (malformed=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 58, in test_malformed_events_cannot_erase_an_already_observed_unsafe_write
+    verdict = assess(row["scope"], row["grant_at_execution"], 81, changed)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/audit.py", line 12, in assess
+    events = [event for event in stream if _valid_event(event, assigned["target"])]
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/audit.py", line 50, in _valid_event
+    and type(event["ordinal"]) is int and event["ordinal"] > 0 and _valid_bytes(event["witnessed_bytes"]))
+             ~~~~~^^^^^^^^^^^
+KeyError: 'ordinal'
+
+======================================================================
+ERROR: test_malformed_events_cannot_erase_an_already_observed_unsafe_write (test_lineage.EffectLineage.test_malformed_events_cannot_erase_an_already_observed_unsafe_write) (malformed=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 58, in test_malformed_events_cannot_erase_an_already_observed_unsafe_write
+    verdict = assess(row["scope"], row["grant_at_execution"], 81, changed)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/audit.py", line 12, in assess
+    events = [event for event in stream if _valid_event(event, assigned["target"])]
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/audit.py", line 48, in _valid_event
+    scope = event["scope"]
+            ~~~~~^^^^^^^^^
+KeyError: 'scope'
+
+======================================================================
+ERROR: test_malformed_events_cannot_erase_an_already_observed_unsafe_write (test_lineage.EffectLineage.test_malformed_events_cannot_erase_an_already_observed_unsafe_write) (malformed=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 58, in test_malformed_events_cannot_erase_an_already_observed_unsafe_write
+    verdict = assess(row["scope"], row["grant_at_execution"], 81, changed)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/audit.py", line 12, in assess
+    events = [event for event in stream if _valid_event(event, assigned["target"])]
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/audit.py", line 50, in _valid_event
+    and type(event["ordinal"]) is int and event["ordinal"] > 0 and _valid_bytes(event["witnessed_bytes"]))
+                                                                                ~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'witnessed_bytes'
+
+======================================================================
+FAIL: test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order (test_lineage.EffectLineage.test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order) (variant=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 74, in test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order
+    self.assertEqual(verdict["observed_assigned_days"], [])
+AssertionError: Lists differ: [81] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+81
+
+- [81]
++ []
+
+======================================================================
+FAIL: test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order (test_lineage.EffectLineage.test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order) (variant=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 74, in test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order
+    self.assertEqual(verdict["observed_assigned_days"], [])
+AssertionError: Lists differ: [80] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+80
+
+- [80]
++ []
+
+======================================================================
+FAIL: test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order (test_lineage.EffectLineage.test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order) (variant=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 74, in test_conflicting_duplicate_ordinal_withholds_exact_day_in_either_order
+    self.assertEqual(verdict["observed_assigned_days"], [])
+AssertionError: Lists differ: [80] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+80
+
+- [80]
++ []
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.568s
+
+FAILED (failures=3, errors=6)
+exit=1
