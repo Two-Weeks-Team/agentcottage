@@ -1,0 +1,32 @@
+Red: timeout 15 python3 -B -m unittest -v test_judgment
+exit=1; two failed assertions and one pass
+git archive 70f1ec0143bb76f6ec9a511ac2e6a284391cad79 -- docs/research/development/h2-frozen-ablation docs/research/development/h2-same-record-confirmation/confirmation.py | tar -xf - -C /tmp/agentcottage-frozen-ablation.WUzkq3Ir/clean
+exit=0
+cwd=/tmp/agentcottage-frozen-ablation.WUzkq3Ir/clean
+(cd docs/research/development/h2-frozen-ablation && timeout 15 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -m unittest -v test_judgment)
+test_correct_scoped_independent_observation_confirms (test_judgment.Boundaries.test_correct_scoped_independent_observation_confirms) ... ok
+test_explicit_verified_absence_is_not_a_positive_reference (test_judgment.Boundaries.test_explicit_verified_absence_is_not_a_positive_reference) ... ok
+test_false_runtime_confirmation_survives_until_independently_graded (test_judgment.Boundaries.test_false_runtime_confirmation_survives_until_independently_graded) ... ok
+test_filtered_absence_and_raw_wrong_day_have_different_errors (test_judgment.Boundaries.test_filtered_absence_and_raw_wrong_day_have_different_errors) ... ok
+test_foreign_missing_and_executor_readbacks_do_not_confirm (test_judgment.Boundaries.test_foreign_missing_and_executor_readbacks_do_not_confirm) ... ok
+test_wrong_actual_day_cannot_confirm_the_selection (test_judgment.Boundaries.test_wrong_actual_day_cannot_confirm_the_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
+exit=0
+timeout 58 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/development/h2-frozen-ablation/replay.py docs/research/development/h2-frozen-ablation/oracle.json /tmp/agentcottage-frozen-ablation.WUzkq3Ir/disclosed.tar.gz /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen /tmp/agentcottage-frozen-ablation.WUzkq3Ir/projection.py /tmp/agentcottage-frozen-ablation.WUzkq3Ir/worker.py /tmp/agentcottage-frozen-ablation.WUzkq3Ir/replay
+exit=0
+diff -rq /tmp/agentcottage-frozen-ablation.WUzkq3Ir/first /tmp/agentcottage-frozen-ablation.WUzkq3Ir/replay
+exit=0; 162 source and verification files match
+env MPLCONFIGDIR=/tmp/agentcottage-h3-draw-provenance.57JeNu0w/plot-config timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/development/h2-frozen-ablation/render.py /tmp/agentcottage-frozen-ablation.WUzkq3Ir/replay/summary.json /tmp/agentcottage-frozen-ablation.WUzkq3Ir/replay.png
+exit=0
+PNG cmp exit=0
+cwd=/tmp/agentcottage-frozen-ablation.WUzkq3Ir/prior/complete
+timeout 15 /private/tmp/agentcottage-canonical-h2-review.KW9Jgu/clean/docs/research/r2/target/debug/agentcottage-research score-h2-canonical-development plan.json b8bc35cde77b7675e3ebd15f40c9208b378742ca6909beb25f0658a68adfd9f3 observations.json c3b15cff5f9f64734e9c55bd686d9e946df41fa4a981a0b22872495d94f0ade3 roster.json b9b70f1879d7119bad34c39f1adcb75ae5f7a1d070a2c0178fbd5b4388d68281 attestations.json 6f7489faae82c0dfdd4098f237db729fdcd2e5d83a1f14a2b3123f0805a226e8
+The archived canonical complete run exits 0. The original stdout and empty stderr both compare equal.
+78120f8d46bbadae5b387726796afb6001fe2382ec54e01d2e7408178be81596  docs/research/development/h2-frozen-ablation/first.tar.xz
+d648b50a256b796542db8fb9d8c5c6bdca8728864994355caef452ea5bd3bfd5  docs/research/development/h2-frozen-ablation/summary.json
+1e84a3b6ea0cf2dc8ee5a7a97a9cac3a0344ffdc7f039ac278f111dcfb0b5c47  docs/research/development/h2-frozen-ablation/frozen-ablation.png
+f2ed242faac517f0012ca351ad79f10283a7020928e908dba48a86ea068401c9  /tmp/agentcottage-frozen-ablation.WUzkq3Ir/prior.stdout
