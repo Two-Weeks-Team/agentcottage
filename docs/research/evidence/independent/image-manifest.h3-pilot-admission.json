@@ -1,0 +1,466 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "design",
+      "kind": "design",
+      "head": "210398bc71d04d1186ef5910e7560df3d2c9926e",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/PLAN.md",
+      "sha256": "2b8aad3d5db08c4f96f907020e976c27e39393ad2a59ea4490ddd5fb3565b0d2",
+      "provenance": "Frozen synthetic eligibility and scope model."
+    },
+    {
+      "id": "original_oracle",
+      "kind": "design",
+      "head": "210398bc71d04d1186ef5910e7560df3d2c9926e",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/oracle.json",
+      "sha256": "8a743a4d0c7ad0f7e846b89ed6d1003419e5d9fa93ba4a9dced735dfb6f39b13",
+      "provenance": "Literal initial 16 controls."
+    },
+    {
+      "id": "binding_oracle",
+      "kind": "design",
+      "head": "02cb623b4dd23f2bc6e62e0add7dd10444e448c7",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/binding-oracle.json",
+      "sha256": "5c7e12f6ccac4c44eb37216a92b77bde68486ec6bc7293782bbfea650f57aec1",
+      "provenance": "Literal five shared subject and withdrawal controls."
+    },
+    {
+      "id": "pins",
+      "kind": "design",
+      "head": "3cf3822a0e9b4b70c3869cb34a0dd54a715f9c90",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/pins.json",
+      "sha256": "6e160e6c906331ff9897ce16c6766e0f91145f10d5e8ae298dc59468fe6864b3",
+      "provenance": "Two fixture keys, exact assignment, release and linkage namespace."
+    },
+    {
+      "id": "fixture_archive",
+      "kind": "source_data",
+      "head": "cae77dbbce9d6ae8cb92c32c3ec32f59cec968a7",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-blinded-review/first.tar.gz",
+      "sha256": "a04af95da3b7a0918a8a3363e1e9894fd4e86afe4c95a4983fe389f2d7bd2ae3",
+      "provenance": "Previously disclosed synthetic blinded archive. The check reads only plan.json."
+    },
+    {
+      "id": "lockfile",
+      "kind": "source_data",
+      "head": "aee851c8e3a3714a056a48d5325200a960f596fc",
+      "locator_type": "repository",
+      "locator": "docs/research/h3-feasibility/Cargo.lock",
+      "sha256": "0db4e2d97d4b6bee36f4b023fcfbf03a58d5c69deeaae84cc3340c9ef504489e",
+      "provenance": "Historical locked H3 release source dependency lock."
+    },
+    {
+      "id": "first",
+      "kind": "source_data",
+      "head": "3cf3822a0e9b4b70c3869cb34a0dd54a715f9c90",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/first.json",
+      "sha256": "a48e0d375e9489586eaae94b482c7175bc6eb49b0fc31e4a867ed38ab1213f05",
+      "provenance": "First dispositions, stable across the subject linkage amendment."
+    },
+    {
+      "id": "bindings",
+      "kind": "source_data",
+      "head": "3cf3822a0e9b4b70c3869cb34a0dd54a715f9c90",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/binding.json",
+      "sha256": "1b28422d408c0105c1539e22a50dfc59ab57e87652ec25493f60773785441edb",
+      "provenance": "Five additional subject linkage and withdrawal results."
+    },
+    {
+      "id": "first_receipts",
+      "kind": "source_data",
+      "head": "bbb497b9bf0b275a907cdbb0da292316a5516b18",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/receipts.json",
+      "sha256": "a2e3133dd171f79aef58d12fb9efbec3daebeadba271e0ad807585643b91b123",
+      "provenance": "Original fixture-only authority and consent receipts."
+    },
+    {
+      "id": "bound_receipts",
+      "kind": "source_data",
+      "head": "3cf3822a0e9b4b70c3869cb34a0dd54a715f9c90",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/bound-receipts.json",
+      "sha256": "0a947b8f62c8057a3d3380880aa3c5b7b4e3bd85c65b9ca764bd0716e5658f3b",
+      "provenance": "Signed initial cases with explicitly pinned common subject linkage."
+    },
+    {
+      "id": "binding_receipts",
+      "kind": "source_data",
+      "head": "3cf3822a0e9b4b70c3869cb34a0dd54a715f9c90",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/binding-receipts.json",
+      "sha256": "168480cdb1e57e2396db80855a7edd92111c21a790ed141cb2b3e61891923f03",
+      "provenance": "Signed additional fixture-only input sets."
+    },
+    {
+      "id": "image",
+      "kind": "original_image",
+      "head": "3cf3822a0e9b4b70c3869cb34a0dd54a715f9c90",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/pilot-admission.png",
+      "sha256": "c1ea7c70a317b5c6e119423729f9a55a912f0a096330952305d8b93e416c5d3b",
+      "provenance": "Seven-row synthetic qualification figure."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "3cf3822a0e9b4b70c3869cb34a0dd54a715f9c90",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/render.py",
+      "sha256": "fb8c2fbd495879a4beb3a3b8134f048b1ecd37e9e5a2b80f84f0bc4853565b45",
+      "provenance": "Versioned renderer over both machine reports."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "head": "615e1a8a857e5cba566e9ba6e567fddec89ee903",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/SHA256SUMS",
+      "sha256": "5959c6ffd3a6b3301204e67522bf735310d406743c1e85727ed4441fdc6e744a",
+      "provenance": "Integrity index for the exact initial reviewed package."
+    },
+    {
+      "id": "verification",
+      "kind": "command_log",
+      "head": "615e1a8a857e5cba566e9ba6e567fddec89ee903",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/verification.log",
+      "sha256": "6c086b37c9b86a5181237308733a3bbb1ff72c1341793d6fb2b9548013f410df",
+      "provenance": "Exact build, replay, refusal commands and digests."
+    },
+    {
+      "id": "withdrawal_oracle",
+      "kind": "design",
+      "head": "8d75c24d00b6f1503974a819aee56214cb9a732b",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/withdrawal-oracle.json",
+      "sha256": "fd393d7e924ad54ebdc72b8ce363acd6f18354c69ec27cbc15f29c3ac1c4da8e",
+      "provenance": "Literal additional controls for separately authenticated withdrawal."
+    },
+    {
+      "id": "withdrawal_red",
+      "kind": "command_log",
+      "head": "e1fd508ce4693f237a722adfafd9fda5f9573eba",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/withdrawal-red.log",
+      "sha256": "6d99799456c21bd0e35a176a00fa59b79f23e6c19cae8c0b75299072e813a413",
+      "provenance": "Retained Red with three failing subcases."
+    },
+    {
+      "id": "withdrawal",
+      "kind": "source_data",
+      "head": "e1fd508ce4693f237a722adfafd9fda5f9573eba",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/withdrawal.json",
+      "sha256": "1f49d44e5770b45767479c39491875c71733501084e97d31b00451eee1ec55c2",
+      "provenance": "Four follow-up outcomes linked to the same assignment. These rows are outside the seven plotted examples."
+    },
+    {
+      "id": "withdrawal_receipts",
+      "kind": "receipt",
+      "head": "e1fd508ce4693f237a722adfafd9fda5f9573eba",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/withdrawal-receipts.json",
+      "sha256": "e6d875862e2828c4ecba94e7a57edee4380f2285bd04320e67876e60e31f3b9d",
+      "provenance": "Exact synthetic signed enrollment and scope for each follow-up case."
+    },
+    {
+      "id": "final_checksums",
+      "kind": "run_manifest",
+      "head": "ccaa3575bc9fe36426ba7017324ebf7d211f25b8",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/SHA256SUMS",
+      "sha256": "01457b5524e3f45ba6764709d60552a2b7627336b579d2737ee88298b525c3ca",
+      "provenance": "Integrity index for the corrected package."
+    },
+    {
+      "id": "final_verification",
+      "kind": "command_log",
+      "head": "ccaa3575bc9fe36426ba7017324ebf7d211f25b8",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/final-verification.log",
+      "sha256": "3a14a529a06306b5bf495c1f2dad4240f49855c604fae6940870e2b1ffdeae6e",
+      "provenance": "Corrected exact archive replay, both release intake refusals and unchanged figure bytes."
+    },
+    {
+      "id": "initial_review",
+      "kind": "attestation",
+      "head": "8d75c24d00b6f1503974a819aee56214cb9a732b",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h3-pilot-admission-review/INITIAL-REVIEW-RESPONSE.json",
+      "sha256": "b5463903bf50726f7acb5fb6c431603865f333810d109f20c4ee09428f5ad4b5",
+      "provenance": "Internal review retaining the original withdrawal finding."
+    },
+    {
+      "id": "withdrawal_review",
+      "kind": "attestation",
+      "head": "c369843b7dc1af6db6729780a974ae4df7bba985",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h3-pilot-admission-review/WITHDRAWAL-REVIEW-RESPONSE.json",
+      "sha256": "71de688dbb963d7d0b3974fe2862fe27792db2816a6a8d15ba04e9b72d79db0c",
+      "provenance": "Internal replay confirms the first correction and retains the separate negative-time finding."
+    },
+    {
+      "id": "timestamp_oracle",
+      "kind": "design",
+      "head": "c369843b7dc1af6db6729780a974ae4df7bba985",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/timestamp-oracle.json",
+      "sha256": "e49052c04abb69da25ef8541726714b243691ba38278862680890bf7f7d18f65",
+      "provenance": "Four prospective explicit time-domain controls."
+    },
+    {
+      "id": "timestamp_red",
+      "kind": "command_log",
+      "head": "6a31b3fc01594c9e04923b33240d5a185a34eab4",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/timestamp-red.log",
+      "sha256": "4002ea4e91ffebec9a5d016f78ab9cef5c5b111da3cf3c0071cb8c6f83702ca6",
+      "provenance": "Retained Red reproducing the negative-time defect."
+    },
+    {
+      "id": "timestamp",
+      "kind": "source_data",
+      "head": "6a31b3fc01594c9e04923b33240d5a185a34eab4",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/timestamp.json",
+      "sha256": "903fe77773868c2945126c4842dc1be48dceb2458b93d08cfc2259d76710aefa",
+      "provenance": "Four additional signed time-domain outcomes with fixed synthetic denominators."
+    },
+    {
+      "id": "timestamp_receipts",
+      "kind": "receipt",
+      "head": "6a31b3fc01594c9e04923b33240d5a185a34eab4",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/timestamp-receipts.json",
+      "sha256": "f0286b11656fcc198b05c09313e2d330d26c41f56799e36792559e98c3b5f66f",
+      "provenance": "Exact signed synthetic time-domain receipts."
+    },
+    {
+      "id": "timestamp_checksums",
+      "kind": "run_manifest",
+      "head": "0217393947c9699e61f33eaccbcb1b16acdaae7f",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/SHA256SUMS",
+      "sha256": "43848094d17bab65e27df02727621d90c38adf9769df055406df8d18b7bbcab3",
+      "provenance": "Integrity index for the corrected time-domain package."
+    },
+    {
+      "id": "timestamp_verification",
+      "kind": "command_log",
+      "head": "0217393947c9699e61f33eaccbcb1b16acdaae7f",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-pilot-admission/timestamp-verification.log",
+      "sha256": "2a21afea65536d4ca49f3b6f80f0f345d52b5240aecf98dba9a3e3077ca3959b",
+      "provenance": "Exact independent-build reuse, archive replay, refusals and output comparisons."
+    },
+    {
+      "id": "operating_recheck",
+      "kind": "attestation",
+      "head": "615e1a8a857e5cba566e9ba6e567fddec89ee903",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h3-pilot-admission-review/OPERATING-RECHECK-RESPONSE.json",
+      "sha256": "313e64453d56a623b54e346231257072ffa17db28dc67f1c5d9f38358988ed98",
+      "provenance": "Scoped internal check of existing references. This reports zero new operating authorities."
+    },
+    {
+      "id": "review",
+      "kind": "attestation",
+      "head": "26e1118491d43fca23d41c1f4b7dc0bb3b567866",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h3-pilot-admission-review/REVIEW-RESPONSE.json",
+      "sha256": "aec81c83d885d99f3aeab35acaf286a6cc6ba748d48fdfb1ba2f6ea118d46b99",
+      "provenance": "Separate project-internal exact-head review."
+    }
+  ],
+  "commands": [
+    {
+      "id": "first_replay",
+      "purpose": "replay",
+      "status": "historical_record",
+      "shell": "timeout 20 python3 -B replay.py \"$binary\" \"$scratch/plan.json\" --receipts \"$scratch/exact-bound-receipts.json\"",
+      "record_refs": [
+        "verification"
+      ],
+      "limits": "Exact disclosed case and same-host locked binary and renderer."
+    },
+    {
+      "id": "binding_replay",
+      "purpose": "replay",
+      "status": "historical_record",
+      "shell": "timeout 20 python3 -B replay.py \"$binary\" \"$scratch/plan.json\" --binding --receipts \"$scratch/exact-binding-receipts.json\"",
+      "record_refs": [
+        "verification"
+      ],
+      "limits": "Exact disclosed case and same-host locked binary and renderer."
+    },
+    {
+      "id": "withdrawal_replay",
+      "purpose": "replay",
+      "status": "historical_record",
+      "shell": "timeout 20 python3 -B replay.py \"$binary\" \"$scratch/plan.json\" --withdrawal --receipts \"$scratch/final-withdrawal-receipts.json\" > \"$scratch/final-withdrawal.json\"",
+      "record_refs": [
+        "final_verification"
+      ],
+      "limits": "Exact disclosed case and same-host locked binary and renderer."
+    },
+    {
+      "id": "timestamp_replay",
+      "purpose": "replay",
+      "status": "historical_record",
+      "shell": "timeout 20 python3 -B replay.py \"$binary\" \"$scratch/plan.json\" --timestamp --receipts \"$scratch/final-timestamp-receipts.json\" > \"$scratch/final-timestamp.json\"",
+      "record_refs": [
+        "timestamp_verification"
+      ],
+      "limits": "Exact disclosed case and same-host locked binary and renderer."
+    },
+    {
+      "id": "render",
+      "purpose": "render",
+      "status": "historical_record",
+      "shell": "timeout 45 \"$py\" -B render.py \"$scratch/exact-first.json\" \"$scratch/exact-binding.json\" \"$scratch/exact-figure.png\"",
+      "record_refs": [
+        "verification"
+      ],
+      "limits": "Exact disclosed case and same-host locked binary and renderer."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h3-pilot-admission",
+      "claim_id": "H3-DEV-AUTHORIZED-FEASIBILITY-PREFLIGHT",
+      "statement": "The disclosed authorization-control replay withholds incomplete scope and role cases while preserving every originally assigned episode and slot.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Disclosed H3 synthetic eligibility, consent and authorization controls",
+      "status": "verified",
+      "run_id": "h3-pilot-admission-3cf3822",
+      "exact_head": "3cf3822a0e9b4b70c3869cb34a0dd54a715f9c90",
+      "source_refs": [
+        "design",
+        "original_oracle",
+        "binding_oracle",
+        "pins",
+        "fixture_archive",
+        "first",
+        "bindings",
+        "first_receipts",
+        "bound_receipts",
+        "binding_receipts",
+        "withdrawal_oracle",
+        "withdrawal",
+        "withdrawal_receipts",
+        "timestamp_oracle",
+        "timestamp",
+        "timestamp_receipts"
+      ],
+      "manifest_refs": [
+        "checksums",
+        "final_checksums",
+        "timestamp_checksums"
+      ],
+      "command_ids": [
+        "first_replay",
+        "binding_replay",
+        "withdrawal_replay",
+        "timestamp_replay",
+        "render"
+      ],
+      "data_selector": "first.json and binding.json cases listed in data_rows",
+      "data_rows": [
+        {
+          "case": "complete_synthetic_scope",
+          "admission": "qualified_fixture",
+          "blocks": 6,
+          "episodes": 18,
+          "slots": 36,
+          "operating_authorization_verified": 0,
+          "real_starts_requested": 0
+        },
+        {
+          "case": "missing_one_operator_consent",
+          "admission": "withheld",
+          "blocks": 6,
+          "episodes": 18,
+          "slots": 36,
+          "operating_authorization_verified": 0,
+          "real_starts_requested": 0
+        },
+        {
+          "case": "different_alias_same_subject",
+          "admission": "withheld",
+          "blocks": 6,
+          "episodes": 18,
+          "slots": 36,
+          "operating_authorization_verified": 0,
+          "real_starts_requested": 0
+        },
+        {
+          "case": "evaluator_aliases_coordinator",
+          "admission": "withheld",
+          "blocks": 6,
+          "episodes": 18,
+          "slots": 36,
+          "operating_authorization_verified": 0,
+          "real_starts_requested": 0
+        },
+        {
+          "case": "scope_budget_below_frozen_bounds",
+          "admission": "withheld",
+          "blocks": 6,
+          "episodes": 18,
+          "slots": 36,
+          "operating_authorization_verified": 0,
+          "real_starts_requested": 0
+        },
+        {
+          "case": "withheld_scope_preserves_separately_bound_withdrawal",
+          "admission": "withheld",
+          "blocks": 6,
+          "episodes": 18,
+          "slots": 36,
+          "operating_authorization_verified": 0,
+          "real_starts_requested": 0
+        },
+        {
+          "case": "withdrawal_disposition_omitted",
+          "admission": "withheld",
+          "blocks": 6,
+          "episodes": 18,
+          "slots": 36,
+          "operating_authorization_verified": 0,
+          "real_starts_requested": 0
+        }
+      ],
+      "limits": "Synthetic authority, time, consent, role linkage and scope. Zero real subjects, authorized starts and empirical episodes. No estimate of staffing effects or enrollment floor.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T07:01:20Z",
+        "sanitization": "Aggregate synthetic planned counts and modeled qualification only."
+      },
+      "verification": {
+        "reviewer_ref": "AgentCottage research-kickoff reviewer",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T07:20:32Z",
+        "outcome": "passed",
+        "checks": "Reproduced all 29 synthetic controls, locked structure, pre-amendment report and receipt bytes, independently recorded withdrawal and signed clock-domain behavior, and the seven-row image.",
+        "attestation_refs": [
+          "review",
+          "initial_review",
+          "withdrawal_review",
+          "timestamp_verification"
+        ]
+      }
+    }
+  ]
+}
