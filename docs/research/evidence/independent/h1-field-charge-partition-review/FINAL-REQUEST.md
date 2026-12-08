@@ -1,0 +1,3 @@
+# Recheck the H1 field cost-support finding
+
+`/Users/kimsejun/orca/workspaces/agentcottage/independent-validation`의 최초 검토 대상 `2c9f5f78c6632ef9fa66690e0f606cd71a2b8446`에서 보고한 Important를 final code `82742bbf5d3e131ce5171cea3ad0238a9c445c4c`와 회귀 동결·Red `6ad99e5cc630eb2625454fbbe2d7cd68fc7656d8`의 별도 아카이브로 읽기 전용 검증하세요. 최초 관측대로 동시 누락과 확인된 grant 위반을 재생하고, 비용 보류 및 안전 실패를 함께 유지하는지 확인하세요. 증명된 source loss와 비용 이상, 안전 위반이 없는 미결론, 합계와 양쪽 장부가 일치하는 cluster-ID 치환 반례도 확인하세요. `timeout 15 python3 -B replay.py --support` 결과와 3개 신규 테스트 메서드의 전체 21개 대조, 이전 JSON 2개와 그림의 동일 해시, 기존 3/14/4 시험을 다시 확인하고 발견 사항·명령·exit·해시를 주세요. 현재 합성 연구의 범위에서 수행하고 운영 권한·봉인·PR·Claude 초안·기기·업무 배정을 그대로 두세요.
