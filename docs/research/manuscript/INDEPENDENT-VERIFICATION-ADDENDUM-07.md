@@ -1,0 +1,44 @@
+# AgentCottage verification update
+
+*Working addendum 07 to manuscript v1.1 · Technical evidence cutoff `67686fb1289f4fc1e70b99d17a450ea367712f40` · 8 December 2026 KST*
+
+This addendum records five development checks on inputs and observations needed for the prospective studies. They cover the comparator's startup, registry timing under uncertainty, attribution of local file writes, separation of feasibility and confirmation cohorts, and closure of the offline M2 request. The scoped conclusions from R2 and R2.1 retain their original evidence and cutoffs. [Working addendum 06](INDEPENDENT-VERIFICATION-ADDENDUM-06.md) · [Historical verdict matrix](../GOAL.md)
+
+| Study | Evidence at the cutoff | Prospective status |
+| --- | --- | --- |
+| H1 source and fully charged contacts | The historical combined gates were rejected at 29/36 and 19/26. The earlier 18/26 result was on a fixed disclosed workload. The new timing arithmetic retains the cost of an uncertain reply. | Inconclusive. Fresh four-arm evaluation and representative field measurement remain open. |
+| H2 source, actual effect and grant | The historical sealed comparisons are supported in their recorded scopes. The new local fixture separates an assigned write from the target state at close. | Inconclusive. The fresh comparison and authenticated all-assigned effect and grant audit remain open. |
+| M2 paired effect and successor | The new controls qualify synthetic terminal and journal evidence. Previous local one-effect and recovery results retain their scopes. | Open. Actual paired refusal, effect, recovery, read-back and successor return remain unrun. |
+| H3 time, quality, cost and safety | The new check establishes how synthetic linkage can detect cohort overlap despite changed aliases. | Inconclusive. The real feasibility pilot, pilot-calibrated inference and confirmatory enrollment floor remain open. |
+
+## Stage 1 startup qualification
+
+The local operator kit contains twelve literal startup frames, a protocol note and thirteen corresponding checksums. The candidate and schedule records matched byte for byte for each root across seven disclosed broker profiles, for 168 archived starts and 26 granted schedule routes. The packaged files contain the disclosed directory and synthetic trust fields. The fixture responses, labels and policy outputs stay outside the kit. A separate rerun of the existing public schedule stand-in matched its first startup and three reached contacts. An actual independent comparator still needs an authorized operator, a pinned executable and adapter, and observation of the inputs actually consumed through the common broker. [Kit and exact archive receipt](../development/stage1-operator-startup-kit/README.md) · [Independent kit review](../evidence/independent/stage1-operator-handoff/REVIEW-RESPONSE.json)
+
+## H1 uncertain registry timing
+
+The cutoff control uses inclusive synthetic timing bounds and admits a claim only when its arrival is strictly before the cutoff. An explicit empty can be delivered with no coverage claim. If no response is recorded, the timeout classification requires complete capture through the cutoff. Of sixteen modeled contacts, three delivered, three timed out, six stayed unresolved and four were inconsistent. Every modeled contact retained its charge. The three delivered records comprised two claims and one explicit empty. The existing 18/26 comparison retains its fixed workload and modeled conditions. A shared operating deadline and independently authenticated clock and coverage evidence still need a prospective freeze. [Timing replay](../development/h1-registry-timing-evidence/README.md) · [Figure provenance](../evidence/independent/image-manifest.h1-registry-timing-evidence.json)
+
+![Five synthetic elapsed-time intervals around a half-open cutoff, with delivery, timeout and unresolved classifications](../development/h1-registry-timing-evidence/registry-timing.png)
+
+## H2 write occurrence and final target state
+
+All eight disposable local histories preserve the earlier selection of day 81. Three histories have identical day-81 initial and final bytes. They represent no assigned write, an assigned rewrite of day 81, and an assigned day-80 write followed by a different attempt restoring day 81. The harness launches separate writer and read-back processes and assigns the event and grant labels. Across all eight histories it records three qualified writes, two qualified no-assigned-write outcomes and three unresolved outcomes. Under the fixture's state-at-close criterion, one case confirms the intended effect. A missing final read retains a separately logged stale-grant write as a violation. The revised audit retains an observed violation alongside malformed evidence and withholds an exact day when reports conflict at one ordinal. An actual causal claim requires independently authenticated attempt-level write evidence or a verified exclusive-writer boundary with independently observed closure. [Local replay](../development/h2-effect-lineage/README.md) · [Figure provenance](../evidence/independent/image-manifest.h2-effect-lineage.json)
+
+![Three traced local histories with identical day-81 initial and final reads, and different intervening assigned or other-attempt writes](../development/h2-effect-lineage/effect-lineage.png)
+
+## H3 cohort separation
+
+The locked structure validator accepts the disclosed six-triple pilot structure and twelve-triple confirmation stand-in as separate files. They have 18 and 36 assigned episodes and one case slot per episode. The synthetic linkage check covers eight controls. It detects the same subject under different operator aliases, keeps a known overlap when a different binding is missing or disputed, and retains every assigned episode. The corrected replay checks both literal plans with the locked validator before comparing subjects. A duplicate episode does not reduce the denominator in the standalone checker and the normal replay refuses the plan. The illustrated twelve triples are a synthetic input, and the prior adjusted numerical choice of thirteen belongs to a separate synthetic power screen. Actual disjointness requires the authorized steward's private identity linkage and enrollment records. [Cohort replay](../development/h3-cross-cohort/README.md) · [Figure provenance](../evidence/independent/image-manifest.h3-cross-cohort.json)
+
+![Eight synthetic cohort linkage controls preserving all assignments, with known repeats and unresolved evidence shown separately](../development/h3-cross-cohort/cross-cohort.png)
+
+## M2 offline closure and journal reconciliation
+
+Sixteen modeled records exercise the proposed ordering of terminal evidence for the exact offline request, route restoration, and a fresh record of the same unused origin reservation. Three cases qualify the modeled boundary, with definitive non-delivery, durable cancellation, or durable transport expiry. Twelve require reconciliation. The remaining case observes an already committed start while terminal closure is pending, preserves its digest and stops the fresh-start path. The model assumes common-clock bounds, recorder identity and durable transport coverage. The actual procedure still needs independent verification of the exact offline request's termination, enrolled journals, an active signed scope, an independently observed write and the authenticated successor receipt. [Offline closure replay](../development/m2-offline-close/README.md) · [Figure provenance](../evidence/independent/image-manifest.m2-offline-close.json)
+
+![Synthetic M2 submission, terminal, restoration and journal intervals show qualification, reconciliation, or halt](../development/m2-offline-close/offline-close.png)
+
+## Operating admission and disclosure
+
+The existing coordinator verified zero new usable Stage 1 operating references in the records consulted at 04:52:18 UTC and zero new usable paired-M2 operating references in the records consulted at 05:16:10 UTC. The earlier broader check at 04:08:23 UTC remains the consulted record for representative H1 field collection, H3 and independent external review. The local index can omit records. The authenticated repository reference at `d54d8a9736b106cf8db53d9ca88387e7996ff225` records the methods-only commitment. Authority to operate, distinct actors, untouched custody, equivalent grants and the full prospective freeze have their own evidence requirements. The technical reviews in this addendum are project-internal. The external review gate stays open. This addendum introduces zero empirical endpoints. [Stage 1 admission check](../evidence/independent/stage1-operator-handoff/ADMISSION-RESPONSE.json) · [Paired admission check](../evidence/independent/m2-offline-close-review/ADMISSION-RESPONSE.json) · [Broader consulted record](../evidence/independent/operating-admission-refresh/README.md) · [Roadmap](../IMPROVEMENT-GOAL.md)
