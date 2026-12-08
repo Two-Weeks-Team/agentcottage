@@ -4,7 +4,7 @@
   ],
   "figure_manifests": {
     "docs/research/evidence/independent/image-manifest.h1-current-history-read.json": "development_fixture_observation",
-    "docs/research/evidence/independent/image-manifest.h1-field-charge-partition.json": "development_fixture_observation",
+    "docs/research/evidence/independent/image-manifest.h1-field-charge-partition.json": "conditional_arithmetic",
     "docs/research/evidence/independent/image-manifest.h1-field-shared-cost.json": "conditional_arithmetic",
     "docs/research/evidence/independent/image-manifest.h1-observation-checkpoint.json": "development_fixture_observation",
     "docs/research/evidence/independent/image-manifest.h1-observer-cost-join.json": "development_fixture_observation"

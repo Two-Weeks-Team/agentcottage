@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/verification-addendum-08/prepare.py", line 214, in <module>
+    print(json.dumps(stage(Path(root), head, Path(previous), Path(destination)), indent=2, sort_keys=True))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/verification-addendum-08/prepare.py", line 161, in stage
+    assert all(row["scope"] == scope and row["status"] == "verified"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit=1

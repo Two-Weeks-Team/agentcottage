@@ -159,7 +159,7 @@ def stage(repo, manuscript_head, previous, output):
         figure = json.loads(flat[locator])
         validator.validate(figure)
         assert all(row["scope"] == scope and row["status"] == "verified"
-                   and row["verification"]["independence_scope"] == "project_internal" for row in figure["entries"])
+                   and row["verification"]["independence_scope"] == "project_internal" for row in figure["entries"]), locator
         for source in figure["sources"]:
             path = source["locator"]
             assert source["locator_type"] == "repository" and path in allowed_sources
