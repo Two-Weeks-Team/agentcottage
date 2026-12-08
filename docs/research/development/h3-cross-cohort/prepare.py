@@ -55,6 +55,8 @@ def mapping(plan, raw, first_token):
 
 
 def prepare(prior, binary, out):
+    if digest(Path(prior).read_bytes()) != "f959c173fdfafbe3e0cb9b6ba10445947c3c25534c80c183801c535ec8f06329":
+        raise ValueError("different disclosed allocation archive")
     if digest(Path(binary).read_bytes()) != "c438bb831d89e9554c568cd6062006c186504084e881088d3fd90717182b28d9":
         raise ValueError("different locked H3 binary")
     with tarfile.open(prior) as archive:
