@@ -1285,3 +1285,133 @@ fn migrating_schema_five_preserves_the_attention_and_budget_tables() {
         AppointmentState::Active
     );
 }
+
+#[test]
+fn cutoff_revokes_preexisting_one_off_grants_in_the_exact_appointment_scope() {
+    let harness = Harness::new(20);
+    let mut ledger = harness.ledger();
+    role_fixture(&mut ledger, "worker", 90);
+    let one_off = harness.request("worker", "one", 6);
+    prepare(&mut ledger, &one_off).unwrap();
+
+    for (id, owner, purpose, target, principal) in [
+        (
+            "other-purpose",
+            "owner",
+            "review-readme",
+            "one/README.md",
+            "worker",
+        ),
+        (
+            "other-target",
+            "owner",
+            "update-readme",
+            "two/README.md",
+            "worker",
+        ),
+        (
+            "other-principal",
+            "owner",
+            "update-readme",
+            "one/README.md",
+            "backup",
+        ),
+        (
+            "other-owner",
+            "other-owner",
+            "update-readme",
+            "one/README.md",
+            "worker",
+        ),
+    ] {
+        ledger
+            .create_case(
+                &caller(owner),
+                &CaseSpec {
+                    scope: WikiScope {
+                        owner: "scheduler".into(),
+                        document: "scope".into(),
+                        case_id: id.into(),
+                        purpose: purpose.into(),
+                    },
+                    target: target.into(),
+                    window: WINDOW,
+                    max_source_age: 20,
+                },
+            )
+            .unwrap();
+        ledger
+            .grant_case_start(
+                &caller(owner),
+                &CaseStartGrant {
+                    id: id.into(),
+                    case_id: id.into(),
+                    principal: principal.into(),
+                    window: WINDOW,
+                },
+            )
+            .unwrap();
+    }
+
+    offboard(&mut ledger, 13);
+    drop(ledger);
+    let mut reopened = harness.ledger();
+    assert!(matches!(
+        reopened.check_case_start(
+            &caller("worker"),
+            &one_off.case_id,
+            &one_off.approval_id,
+            &target(&one_off, BEFORE),
+            13
+        ),
+        Err(Error::CaseGrantDenied)
+    ));
+    assert!(start(&mut reopened, &one_off, BEFORE, 13).is_err());
+    assert_eq!(
+        execution_status(&reopened, &one_off).target,
+        TargetSettlement::Cancelled
+    );
+    assert_eq!(
+        execution_status(&reopened, &one_off).cost,
+        CostSettlement::Released
+    );
+
+    let db = rusqlite::Connection::open(&harness.path).unwrap();
+    let unaffected: i64 = db
+        .query_row(
+            "SELECT COUNT(*) FROM case_start_grants
+         WHERE id IN ('other-purpose', 'other-target', 'other-principal', 'other-owner') AND revoked = 0",
+            [],
+            |row| row.get(0),
+        )
+        .unwrap();
+    assert_eq!(unaffected, 4);
+}
+
+#[test]
+fn cutoff_keeps_a_pre_cutoff_one_off_receipt_and_its_holds() {
+    let harness = Harness::new(20);
+    let mut ledger = harness.ledger();
+    role_fixture(&mut ledger, "worker", 90);
+    let one_off = harness.request("worker", "one", 6);
+    let contender = harness.request("backup", "one", 6);
+    prepare(&mut ledger, &one_off).unwrap();
+    let StartAttempt::Started(original) = start(&mut ledger, &one_off, BEFORE, 13).unwrap() else {
+        panic!("expected a consumed start");
+    };
+    offboard(&mut ledger, 13);
+    drop(ledger);
+
+    let mut reopened = harness.ledger();
+    let reported = execution_status(&reopened, &one_off);
+    assert_eq!(reported.target, TargetSettlement::InFlight);
+    assert_eq!(reported.cost, CostSettlement::Unreported);
+    assert_eq!(
+        start(&mut reopened, &one_off, BEFORE, 14).unwrap(),
+        StartAttempt::Replay(original)
+    );
+    assert!(matches!(
+        prepare_at(&mut reopened, &contender, 14),
+        Err(Error::PhysicalTargetBusy)
+    ));
+}

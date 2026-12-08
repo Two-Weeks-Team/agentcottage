@@ -234,7 +234,7 @@ impl Ledger {
              VALUES (?1, ?2, ?3, ?4)",
             params![appointment_id, state.label(), epoch, now],
         )?;
-        cancel_unstarted(&tx, appointment_id, now)?;
+        cancel_unstarted(&tx, &appointment, now)?;
         tx.commit()?;
         Ok(CutoffReceipt {
             appointment_id: appointment_id.into(),
@@ -511,21 +511,50 @@ fn load_cutoff(
         .optional()
 }
 
-fn cancel_unstarted(tx: &Transaction<'_>, appointment_id: &str, now: i64) -> Result<(), Error> {
-    let ids = {
-        let mut statement = tx.prepare(
-            "UPDATE execution_outbox SET cancelled_at = MAX(prepared_at, ?2)
-             WHERE started_at IS NULL AND cancelled_at IS NULL AND approval_id IN (
-                 SELECT a.id FROM case_approvals a JOIN appointment_grants g ON g.grant_id = a.grant_id
-                 WHERE g.appointment_id = ?1
-             ) RETURNING id",
-        )?;
-        statement
-            .query_map(params![appointment_id, now], |row| row.get::<_, String>(0))?
-            .collect::<rusqlite::Result<Vec<_>>>()?
-    };
-    for id in ids {
-        execution::close_claim(tx, &id)?;
+fn cancel_unstarted(
+    tx: &Transaction<'_>,
+    appointment: &StoredAppointment,
+    now: i64,
+) -> Result<(), Error> {
+    let mut one_off = tx.prepare(
+        "UPDATE case_start_grants SET revoked = 1
+         WHERE principal = ?1
+           AND case_id IN (SELECT id FROM decision_cases
+                           WHERE owner = ?2 AND purpose = ?3 AND target = ?4)
+           AND NOT EXISTS (SELECT 1 FROM appointment_grants
+                           WHERE grant_id = case_start_grants.id)
+         RETURNING id",
+    )?;
+    let mut grants = one_off
+        .query_map(
+            params![
+                appointment.principal,
+                appointment.owner,
+                appointment.purpose,
+                appointment.target_id
+            ],
+            |row| row.get::<_, String>(0),
+        )?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    let mut bound =
+        tx.prepare("SELECT grant_id FROM appointment_grants WHERE appointment_id = ?1")?;
+    for grant in bound.query_map([&appointment.authority.appointment_id], |row| row.get(0))? {
+        grants.push(grant?);
+    }
+
+    let mut cancel = tx.prepare(
+        "UPDATE execution_outbox SET cancelled_at = MAX(prepared_at, ?2)
+         WHERE started_at IS NULL AND cancelled_at IS NULL
+           AND approval_id IN (SELECT id FROM case_approvals WHERE grant_id = ?1)
+         RETURNING id",
+    )?;
+    for grant in grants {
+        let ids = cancel
+            .query_map(params![grant, now], |row| row.get::<_, String>(0))?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        for id in ids {
+            execution::close_claim(tx, &id)?;
+        }
     }
     Ok(())
 }
