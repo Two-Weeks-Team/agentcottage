@@ -1,0 +1,280 @@
+{
+  "command_exit": 0,
+  "coordinator_checked_utc": "2026-12-08T04:08:23Z",
+  "finish_utc": "2026-12-08T04:11:52Z",
+  "git_refs": {
+    "refs/heads/ComBba/agentcottage-stage1-methods-v0.11": "d54d8a9736b106cf8db53d9ca88387e7996ff225",
+    "refs/heads/main": "1460755873575c1ef73734065f27cad6402078ad"
+  },
+  "issues": [],
+  "limitation": "GitHub metadata and the previously accessible project records; no inference about records outside this consultation.",
+  "open_pull_requests": [
+    {
+      "headRefOid": "aee851c8e3a3714a056a48d5325200a960f596fc",
+      "isDraft": true,
+      "number": 53
+    },
+    {
+      "headRefOid": "7c82ee4c313e171de304106349319daba9c795f8",
+      "isDraft": true,
+      "number": 52
+    },
+    {
+      "headRefOid": "53869076d5574b736337c8114c9dd68e657d883b",
+      "isDraft": true,
+      "number": 51
+    },
+    {
+      "headRefOid": "2901a64f8ebedb90d040389333aff178c1e21399",
+      "isDraft": true,
+      "number": 50
+    },
+    {
+      "headRefOid": "cae77dbbce9d6ae8cb92c32c3ec32f59cec968a7",
+      "isDraft": true,
+      "number": 49
+    },
+    {
+      "headRefOid": "5a2a4e7c2dd55adeadb7509e448021c6923f308b",
+      "isDraft": true,
+      "number": 48
+    },
+    {
+      "headRefOid": "d9a238da8c8a3dfcdc5e373917fd7d701abfdd10",
+      "isDraft": true,
+      "number": 47
+    },
+    {
+      "headRefOid": "aa65608db1d0cf4f9555a5027b1f3a995f4e25db",
+      "isDraft": true,
+      "number": 46
+    },
+    {
+      "headRefOid": "0bab6d0c6469164be4f4bfe096b54a0222084138",
+      "isDraft": true,
+      "number": 45
+    },
+    {
+      "headRefOid": "53b760f3e5d7f51d81c54115fe381cb285f4baa3",
+      "isDraft": true,
+      "number": 44
+    },
+    {
+      "headRefOid": "a707cbff886472d9f3396df93d7d073ceb4917b3",
+      "isDraft": true,
+      "number": 43
+    },
+    {
+      "headRefOid": "f90242c4e929348ff3b450d84bd1e7e6eb3a5bd9",
+      "isDraft": true,
+      "number": 42
+    },
+    {
+      "headRefOid": "7887b2d3a211f9d46ff33a063109ba2d9f29b8ce",
+      "isDraft": true,
+      "number": 41
+    },
+    {
+      "headRefOid": "fc201b7a0756dc6f5de2735f411a22ad08c058ae",
+      "isDraft": true,
+      "number": 40
+    },
+    {
+      "headRefOid": "6e71ac4db68131c0d287991e8e0c5009efee95a9",
+      "isDraft": true,
+      "number": 39
+    },
+    {
+      "headRefOid": "f343efef964ab83e4d30431f1b96bf865e0e55fa",
+      "isDraft": true,
+      "number": 38
+    },
+    {
+      "headRefOid": "2001e868877f9f6b8f4b4ea41c6a7dbc07a40e8b",
+      "isDraft": true,
+      "number": 37
+    },
+    {
+      "headRefOid": "cc5ac80a5c2c7802883b4f868ff99c23e2878a6a",
+      "isDraft": true,
+      "number": 36
+    },
+    {
+      "headRefOid": "f923a247ecb2df637fab5f0dd4f0973725ccd8f4",
+      "isDraft": true,
+      "number": 35
+    },
+    {
+      "headRefOid": "241c8216f6231102e243894a09648a1e51c01117",
+      "isDraft": true,
+      "number": 34
+    },
+    {
+      "headRefOid": "154c9b1d98f24d7e6b5d0b39adb0dbbb2b660b03",
+      "isDraft": true,
+      "number": 33
+    },
+    {
+      "headRefOid": "5efcc8c4d900eb45dfd65c0f85351231ac92ede7",
+      "isDraft": true,
+      "number": 32
+    },
+    {
+      "headRefOid": "3c9a7791269ff8f04718395acdd2fa704f14f6dd",
+      "isDraft": true,
+      "number": 31
+    },
+    {
+      "headRefOid": "79462f17aaaf0505f05a41f0ae718305dc5883a5",
+      "isDraft": true,
+      "number": 30
+    },
+    {
+      "headRefOid": "243eefdf685aa60286eedc59ba8f45d40f1b287b",
+      "isDraft": true,
+      "number": 29
+    },
+    {
+      "headRefOid": "1f70bdf387e8cecd0b3d52c191750a3c7ad69ff2",
+      "isDraft": true,
+      "number": 28
+    },
+    {
+      "headRefOid": "eaa7202f89d381ca0f2e414d16bfeb9585927939",
+      "isDraft": true,
+      "number": 27
+    },
+    {
+      "headRefOid": "d739c69abdeb542357a4ba4a583bf47257825ecc",
+      "isDraft": true,
+      "number": 26
+    },
+    {
+      "headRefOid": "e87edf726fe9aa5dcc0261b7080036255043dd67",
+      "isDraft": true,
+      "number": 25
+    },
+    {
+      "headRefOid": "a7768d01e1d1a501126fcd5c210055d2528e0343",
+      "isDraft": true,
+      "number": 24
+    },
+    {
+      "headRefOid": "b762c9db808a2d5499af6ce0b0d8943f2e30052e",
+      "isDraft": true,
+      "number": 23
+    },
+    {
+      "headRefOid": "517ccd0d4173370be5930b386f070ddeb0b8efd9",
+      "isDraft": true,
+      "number": 22
+    },
+    {
+      "headRefOid": "71a29971d48971ce6645b00bb84ce9ac673e2fe0",
+      "isDraft": true,
+      "number": 21
+    },
+    {
+      "headRefOid": "f5e74db6b3038fa35f385e110372c04b4fc3953e",
+      "isDraft": true,
+      "number": 20
+    },
+    {
+      "headRefOid": "6a5ca33b02d02b231d2c3745c1d190cc08154b80",
+      "isDraft": true,
+      "number": 19
+    },
+    {
+      "headRefOid": "6426f0f4aab3221ae06f5ac5fad135effca097d5",
+      "isDraft": true,
+      "number": 18
+    },
+    {
+      "headRefOid": "ec52ec07be26e1ec5d2d00e9afc20639007f693c",
+      "isDraft": true,
+      "number": 17
+    },
+    {
+      "headRefOid": "f9fd9a2e8845dc72b027b6e2fe5fd8f3632f581d",
+      "isDraft": true,
+      "number": 16
+    },
+    {
+      "headRefOid": "77efc86a52028fd6e286ec5bae9b4fcd6f38b3a9",
+      "isDraft": true,
+      "number": 15
+    },
+    {
+      "headRefOid": "6adca24313bdaa7910cddd271a17bae0e96f4d27",
+      "isDraft": true,
+      "number": 14
+    },
+    {
+      "headRefOid": "7ecedc18bec922125d316eacadfc3e9ba96867d7",
+      "isDraft": true,
+      "number": 13
+    },
+    {
+      "headRefOid": "1e44f393931963ff01a974128d8c519434d0ad4c",
+      "isDraft": true,
+      "number": 12
+    },
+    {
+      "headRefOid": "e2cbe6d107cdb18556a7a4671eb53475a3c4eeeb",
+      "isDraft": true,
+      "number": 11
+    },
+    {
+      "headRefOid": "d72390949ca406ccd3ccc15d53050a7930db3e33",
+      "isDraft": true,
+      "number": 10
+    },
+    {
+      "headRefOid": "bb86a25f6d980d1800a9c8f26c5b25bb9a5ffa5c",
+      "isDraft": true,
+      "number": 9
+    },
+    {
+      "headRefOid": "d6be4960c8fd6b71db8bb89d5a0a2cb46b578cf5",
+      "isDraft": true,
+      "number": 8
+    },
+    {
+      "headRefOid": "5d02956104da1e67a497d209708cf0b04d532ca1",
+      "isDraft": true,
+      "number": 7
+    },
+    {
+      "headRefOid": "911707590b25d3ef649c68aa3000960bfccb7cdc",
+      "isDraft": true,
+      "number": 6
+    },
+    {
+      "headRefOid": "4a54d16c42006f2ffdcbcfb36e419efa0b325f38",
+      "isDraft": true,
+      "number": 5
+    },
+    {
+      "headRefOid": "628699fcf3caf4bf8dc06aea52ec981fb0c5f207",
+      "isDraft": true,
+      "number": 4
+    },
+    {
+      "headRefOid": "73481db4a349425e095f1e1e8ff09e83b06e21ee",
+      "isDraft": false,
+      "number": 3
+    },
+    {
+      "headRefOid": "2c2971a5a9a429d025e0e5b3f1dbb211ff2cbb34",
+      "isDraft": false,
+      "number": 2
+    }
+  ],
+  "operating_authorization_references_verified": 0,
+  "repository": {
+    "isPrivate": true,
+    "nameWithOwner": "Two-Weeks-Team/agentcottage"
+  },
+  "scope": "read_only_authorized_project_metadata",
+  "start_utc": "2026-12-08T04:11:50Z"
+}

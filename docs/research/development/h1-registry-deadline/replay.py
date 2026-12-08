@@ -77,34 +77,34 @@ def archive_matches(old, folder, reference):
     return len(members)
 
 
-def run_profile(shared, grid, case, ordinal, root_widths, original, fixture, brokers, scoped,
-                archive, old, projection, driver, attempted):
-    arrivals = dict(zip(scoped["ordered_closure_roots"], case["arrivals"], strict=True))
+def run_profile(name, case, checks, inputs):
+    fixture = checks["fixture"]
+    arrivals = dict(zip(checks["ordered_closure_roots"], case["arrivals"], strict=True))
     cutoff = fixture["cutoff"]
     mask = timeout_mask(case["arrivals"], cutoff)
     assert mask == case["timeout_mask"]
     profile = {"archive_profile": fixture["attachment_archive_profile"], "timeout_mask": mask,
                "first_loss_mask": fixture["first_loss_mask"]}
     roots, timing = [], {}
-    profile_path = attempted / ordinal
-    for root, width in root_widths.items():
+    profile_path = inputs.captured / name
+    for root, width in inputs.widths.items():
         folder = profile_path / root
-        row = shared.rehearse_case(root, width, profile, brokers, scoped["input_pins"], archive,
-                                   original["claims"], original["oracle"][root], driver, projection, folder)
-        grid.frozen_schedule(shared, projection, brokers.frozen, folder, row)
+        row = inputs.shared.rehearse_case(root, width, profile, inputs.binaries, inputs.pins, inputs.inline_archive,
+                                          inputs.claims, inputs.source_oracle[root], inputs.driver, inputs.projection, folder)
+        inputs.grid.frozen_schedule(inputs.shared, inputs.projection, inputs.binaries.frozen, folder, row)
         roots.append(row)
-        proof = contacts_and_coverage(folder, original["claims"].get(root), arrivals.get(root), cutoff)
+        proof = contacts_and_coverage(folder, inputs.claims.get(root), arrivals.get(root), cutoff)
         if proof is not None:
             timing[root] = proof
     counts = {arm: sum(row["charges"][arm] for row in roots)
               for arm in ("candidate", "frozen_schedule_broadcast", "frozen_r21")}
-    assert counts == {"candidate": scoped["candidate_contacts"],
-                      "frozen_schedule_broadcast": scoped["frozen_schedule_contacts"],
+    assert counts == {"candidate": checks["candidate_contacts"],
+                      "frozen_schedule_broadcast": checks["frozen_schedule_contacts"],
                       "frozen_r21": case["frozen_selective_contacts"]}
-    assert len(roots) == scoped["verified_decisions_per_real_code_arm"]
-    assert sum(row["charged_registry_attempts"] for row in timing.values()) == scoped["registry_attempts_per_profile"]
+    assert len(roots) == checks["verified_decisions_per_real_code_arm"]
+    assert sum(row["charged_registry_attempts"] for row in timing.values()) == checks["registry_attempts_per_profile"]
     return {"charges": counts, "verified_source_and_grant_per_arm": len(roots), "registry": timing,
-            "matched_prior_files": archive_matches(old, profile_path, case["reference_profile"]),
+            "matched_prior_files": archive_matches(inputs.prior_archive, profile_path, case["reference_profile"]),
             "candidate_meets_broadcast_threshold": 10 * counts["candidate"] <= 7 * counts["frozen_schedule_broadcast"],
             "candidate_minus_frozen_selective": counts["candidate"] - counts["frozen_r21"]}
 
@@ -146,13 +146,12 @@ def main(repo, modern, frozen, output):
     attempted.mkdir()
     write(attempted / "literal-registry-offers.json", claims)
     (attempted / "source-oracle.json").write_bytes(raw_oracle)
-    brokers = SimpleNamespace(modern=modern, frozen=frozen)
-    oracle["input_pins"] = author_pins
-    original = {"claims": claims, "oracle": source_truth}
     with tarfile.open(fileobj=BytesIO(gzip.decompress((input_dir / "inline.tar.gz").read_bytes())), mode="r:") as archive, \
          tarfile.open(base / "first.tar.gz") as old:
-        cases = {name: run_profile(shared, grid, case, name, widths, original, fixture, brokers,
-                                   oracle, archive, old, projection, driver, attempted)
+        inputs = SimpleNamespace(shared=shared, grid=grid, binaries=SimpleNamespace(modern=modern, frozen=frozen),
+                                 pins=author_pins, claims=claims, source_oracle=source_truth, widths=widths, driver=driver,
+                                 projection=projection, inline_archive=archive, prior_archive=old, captured=attempted)
+        cases = {name: run_profile(name, case, oracle, inputs)
                  for name, case in oracle["cases"].items()}
     result = {"scope": "disclosed_synthetic_h1_direct_registry_deadline_sensitivity", "fixture": fixture,
               "cases": cases, "candidate_cap": oracle["candidate_cap"], "charged_preparation_in_fixture": 0,

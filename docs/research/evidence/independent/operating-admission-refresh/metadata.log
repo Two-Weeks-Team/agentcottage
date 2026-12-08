@@ -1,0 +1,7 @@
++zsh:7> date -u +%Y-%m-%dT%H:%M:%SZ
++zsh:8> timeout 20 git ls-remote --exit-code origin refs/heads/main refs/heads/ComBba/agentcottage-stage1-methods-v0.11
++zsh:9> timeout 20 gh pr list --repo Two-Weeks-Team/agentcottage --state open --limit 100 --json number,headRefOid,isDraft
++zsh:10> timeout 20 gh issue list --repo Two-Weeks-Team/agentcottage --state all --limit 100 --json number,state
++zsh:11> timeout 20 gh repo view Two-Weeks-Team/agentcottage --json nameWithOwner,isPrivate
++zsh:12> date -u +%Y-%m-%dT%H:%M:%SZ
+exit=0
