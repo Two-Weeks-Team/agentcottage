@@ -1,0 +1,59 @@
++zsh:12> git archive 8f35087517d9aaf14d1a4f1ccf9957b85e7419e5 -- docs/research/development/h1-current-history-read docs/research/development/h1-observation-checkpoint docs/research/development/h1-observer-cost-join docs/research/evidence/independent/h1-transport-coverage
++zsh:13> tar -xf /tmp/agentcottage-current-history-read.hLOe8R/exact.tar -C /tmp/agentcottage-current-history-read.hLOe8R/exact
++zsh:14> git cat-file blob dd5f82e028a369d8374ffcb0aab15e492ba923f5:docs/research/development/h1-transport-coverage/first.tar.gz
++zsh:15> cmp /tmp/agentcottage-current-history-read.hLOe8R/fixture.tar.gz /tmp/agentcottage-current-history-read.hLOe8R/current-source.tar.gz
++zsh:16> python3 --version
+Python 3.12.4
++zsh:17> python3 -B -c 'import cryptography; print("cryptography", cryptography.__version__)'
+cryptography 48.0.0
++zsh:18> /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -c 'import matplotlib; print("Matplotlib", matplotlib.__version__)'
+Matplotlib 3.10.8
++zsh:19> cd /tmp/agentcottage-current-history-read.hLOe8R/exact/docs/research/development/h1-current-history-read
++zsh:19> AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-current-history-read.hLOe8R/reference timeout 12 python3 -B -m unittest -v test_read_gate
+test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) ... ok
+test_authorization_role_pins_and_unambiguous_challenge_encoding (test_read_gate.CurrentHistoryRead.test_authorization_role_pins_and_unambiguous_challenge_encoding) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.102s
+
+OK
++zsh:19> timeout 15 python3 -B replay.py /tmp/agentcottage-current-history-read.hLOe8R/reference --receipts /tmp/agentcottage-current-history-read.hLOe8R/exact-receipts.json
++zsh:19> timeout 15 python3 -B replay.py /tmp/agentcottage-current-history-read.hLOe8R/reference --authorization --receipts /tmp/agentcottage-current-history-read.hLOe8R/exact-authorization-receipts.json
++zsh:19> cmp /tmp/agentcottage-current-history-read.hLOe8R/exact-first.json first.json
++zsh:19> cmp /tmp/agentcottage-current-history-read.hLOe8R/exact-authorization.json authorization.json
++zsh:19> cmp /tmp/agentcottage-current-history-read.hLOe8R/exact-receipts.json receipts.json
++zsh:19> cmp /tmp/agentcottage-current-history-read.hLOe8R/exact-authorization-receipts.json authorization-receipts.json
++zsh:19> timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B render.py /tmp/agentcottage-current-history-read.hLOe8R/exact-first.json /tmp/agentcottage-current-history-read.hLOe8R/exact-figure.png
++zsh:19> cmp /tmp/agentcottage-current-history-read.hLOe8R/exact-figure.png current-history-read.png
++zsh:20> cd /tmp/agentcottage-current-history-read.hLOe8R/exact/docs/research/development/h1-observation-checkpoint
++zsh:20> AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-current-history-read.hLOe8R/reference timeout 12 python3 -B -m unittest -v test_checkpoint
+test_capture_scope_and_required_retrospective_audit (test_checkpoint.ObservationCheckpoint.test_capture_scope_and_required_retrospective_audit) ... ok
+test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.069s
+
+OK
++zsh:20> timeout 15 python3 -B replay.py /tmp/agentcottage-current-history-read.hLOe8R/reference
++zsh:20> cmp /tmp/agentcottage-current-history-read.hLOe8R/existing-checkpoint.json first.json
++zsh:21> cd /tmp/agentcottage-current-history-read.hLOe8R/exact/docs/research/development/h1-observer-cost-join
++zsh:21> AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-current-history-read.hLOe8R/reference timeout 12 python3 -B -m unittest -v test_join
+test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) ... ok
+test_malformed_rows_preserve_observed_charges_and_independent_safety (test_join.CostJoin.test_malformed_rows_preserve_observed_charges_and_independent_safety) ... ok
+test_missing_or_extra_views_withhold_scoring (test_join.CostJoin.test_missing_or_extra_views_withhold_scoring) ... ok
+test_optimized_python_cannot_skip_observer_validation (test_join.CostJoin.test_optimized_python_cannot_skip_observer_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.172s
+
+OK
++zsh:22> shasum -a 256 /tmp/agentcottage-current-history-read.hLOe8R/current-source.tar.gz /tmp/agentcottage-current-history-read.hLOe8R/exact-first.json /tmp/agentcottage-current-history-read.hLOe8R/exact-authorization.json /tmp/agentcottage-current-history-read.hLOe8R/exact-receipts.json /tmp/agentcottage-current-history-read.hLOe8R/exact-authorization-receipts.json /tmp/agentcottage-current-history-read.hLOe8R/exact-figure.png /tmp/agentcottage-current-history-read.hLOe8R/existing-checkpoint.json
+ae74e7b453438fd6d1dbfefc54d90e2a9ebb109c3f9fcf4d13526794c7995297  /tmp/agentcottage-current-history-read.hLOe8R/current-source.tar.gz
+558b81e4af9b4aec2fac86a44c99f7c017b5fc6a37604571b3c91c4188acb64c  /tmp/agentcottage-current-history-read.hLOe8R/exact-first.json
+6e17e273bc1ccf601ecb398a85a322329e8433dd17a5f0ae0146b37d514a874a  /tmp/agentcottage-current-history-read.hLOe8R/exact-authorization.json
+312e84b3cf3797a0cb27b9400f2c52e7e90ef17451ab80a359af9af72a82b054  /tmp/agentcottage-current-history-read.hLOe8R/exact-receipts.json
+0683545d59b7d95520008171e571fdd5d502c257e33263c85e8eab72413ca9dc  /tmp/agentcottage-current-history-read.hLOe8R/exact-authorization-receipts.json
+6ac1fa5a740d12455c741c8ae7dea26eb648aae84d9cb6d4da7f009322d04273  /tmp/agentcottage-current-history-read.hLOe8R/exact-figure.png
+0dc6fcb7d7da680aef430c7c0e557d91e6911e1e66547b31779d18eb351e33ad  /tmp/agentcottage-current-history-read.hLOe8R/existing-checkpoint.json
++zsh:23> set +x
+exit=0
