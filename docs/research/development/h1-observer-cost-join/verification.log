@@ -1,0 +1,37 @@
++zsh:10> git archive 5026bef65d02d6bbbdcbbab9241e947ad49f10dc -- docs/research/development/h1-observer-cost-join docs/research/evidence/independent/h1-transport-coverage
++zsh:11> tar -xf /tmp/agentcottage-field-receipt.AEAa7P/exact.tar -C /tmp/agentcottage-field-receipt.AEAa7P/exact
++zsh:12> git cat-file blob dd5f82e028a369d8374ffcb0aab15e492ba923f5:docs/research/development/h1-transport-coverage/first.tar.gz
++zsh:13> cmp /tmp/agentcottage-field-receipt.AEAa7P/exact-input.tar.gz /tmp/agentcottage-field-receipt.AEAa7P/first.tar.gz
++zsh:14> shasum -a 256 /tmp/agentcottage-field-receipt.AEAa7P/exact-input.tar.gz
+ae74e7b453438fd6d1dbfefc54d90e2a9ebb109c3f9fcf4d13526794c7995297  /tmp/agentcottage-field-receipt.AEAa7P/exact-input.tar.gz
++zsh:15> python3 --version
+Python 3.12.4
++zsh:16> python3 -B -c 'import cryptography; print("cryptography", cryptography.__version__)'
+cryptography 48.0.0
++zsh:17> /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -c 'import matplotlib; print("Matplotlib", matplotlib.__version__)'
+Matplotlib 3.10.8
++zsh:18> timeout 12 python3 -B /tmp/agentcottage-field-receipt.AEAa7P/exact/docs/research/evidence/independent/h1-transport-coverage/check_coverage.py /tmp/agentcottage-field-receipt.AEAa7P/reference
++zsh:19> cmp /tmp/agentcottage-field-receipt.AEAa7P/prior-check.json /tmp/agentcottage-field-receipt.AEAa7P/exact/docs/research/evidence/independent/h1-transport-coverage/first.json
++zsh:20> cd /tmp/agentcottage-field-receipt.AEAa7P/exact/docs/research/development/h1-observer-cost-join
++zsh:20> AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-field-receipt.AEAa7P/reference timeout 12 python3 -B -m unittest -v test_join
+test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) ... ok
+test_missing_or_extra_views_withhold_scoring (test_join.CostJoin.test_missing_or_extra_views_withhold_scoring) ... ok
+test_optimized_python_cannot_skip_observer_validation (test_join.CostJoin.test_optimized_python_cannot_skip_observer_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.132s
+
+OK
++zsh:20> timeout 15 python3 -B replay.py /tmp/agentcottage-field-receipt.AEAa7P/reference
++zsh:20> timeout 15 python3 -B replay.py /tmp/agentcottage-field-receipt.AEAa7P/reference --view-scope
++zsh:20> cmp /tmp/agentcottage-field-receipt.AEAa7P/exact-first.json first.json
++zsh:20> cmp /tmp/agentcottage-field-receipt.AEAa7P/exact-views.json views.json
++zsh:20> timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B render.py /tmp/agentcottage-field-receipt.AEAa7P/exact-first.json /tmp/agentcottage-field-receipt.AEAa7P/exact-figure.png
++zsh:20> cmp /tmp/agentcottage-field-receipt.AEAa7P/exact-figure.png observer-cost-join.png
++zsh:21> shasum -a 256 /tmp/agentcottage-field-receipt.AEAa7P/prior-check.json /tmp/agentcottage-field-receipt.AEAa7P/exact-first.json /tmp/agentcottage-field-receipt.AEAa7P/exact-views.json /tmp/agentcottage-field-receipt.AEAa7P/exact-figure.png
+fdceb0fb9ab75f754a23b23882683b88d1b48ddccbdd46f15de41649ee85cd64  /tmp/agentcottage-field-receipt.AEAa7P/prior-check.json
+318f7dd37f2c40ab3e2c6418b1a76943847c49da00e55a6467b708a4362bb2b5  /tmp/agentcottage-field-receipt.AEAa7P/exact-first.json
+a357cc55ecf276dc028b1ea327586f83e9bd7a636eae991b485b9240462025fc  /tmp/agentcottage-field-receipt.AEAa7P/exact-views.json
+85c0b5ca84b68225e6882c2b2ebcd5c0bc7669239b3d0e170c35257babbe79f3  /tmp/agentcottage-field-receipt.AEAa7P/exact-figure.png
++zsh:22> set +x
+exit=0
