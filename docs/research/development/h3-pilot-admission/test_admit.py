@@ -1,0 +1,25 @@
+"""Verify the H3 admission fixture against prospectively frozen dispositions."""
+
+import json
+import os
+from pathlib import Path
+import unittest
+
+from replay import replay
+
+
+class PilotAdmission(unittest.TestCase):
+    def test_exact_locked_structure_retains_denominators_and_checks_enrollment(self):
+        oracle = json.loads(Path(__file__).with_name("oracle.json").read_bytes())
+        result, _ = replay(Path(os.environ["H3_DISCLOSED_RELEASE"]), Path(os.environ["H3_DISCLOSED_PLAN"]))
+        self.assertEqual(result["locked_structure"]["scope"], "feasibility_assignment_structure")
+        self.assertEqual(result["empirical_episodes_admitted"], 0)
+        self.assertEqual(result["real_starts_requested"], 0)
+        self.assertEqual(result["cases"].keys(), oracle["cases"].keys())
+        for name, case in oracle["cases"].items():
+            with self.subTest(case=name):
+                row = result["cases"][name]
+                self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+                self.assertEqual(row["operating_authorization_verified"], 0)
+                self.assertEqual(row["empirical_episodes_admitted"], 0)
+                self.assertEqual(row["real_starts_requested"], 0)
