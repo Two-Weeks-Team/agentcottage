@@ -1,0 +1,23 @@
+{
+  "checked_utc": "2026-12-08T06:32:22Z",
+  "scope": "existing_consulted_project_records",
+  "independence_scope": "project_internal",
+  "source": "INITIAL-REVIEW-RESPONSE.json",
+  "receipt": "initial-completion.json",
+  "consulted": [
+    "Local Git coordination records after the 06:05 UTC check",
+    "The 06:10:10 UTC internal observer correction review",
+    "The Stage 1 handoff record",
+    "The local Orca search index"
+  ],
+  "limitations": "The local search index can omit records. The check establishes only new usable references found in the consulted records. The standing methods-only registration supplies no operating reference.",
+  "new_usable_references_verified": {
+    "stage1_four_arm_complete_freeze": 0,
+    "stage1_independent_operation": 0,
+    "stage1_untouched_custody": 0,
+    "stage1_external_review": 0,
+    "representative_h1_collection": 0,
+    "paired_m2_execution": 0,
+    "h3_real_work": 0
+  }
+}

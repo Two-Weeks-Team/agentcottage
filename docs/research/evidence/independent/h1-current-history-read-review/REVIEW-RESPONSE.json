@@ -1,0 +1,13 @@
+{
+  "scope": "project_internal",
+  "checked_utc": "2026-12-08T06:36:26Z",
+  "draft_head": "678bcfe2430f564e70af31be7a566a02cce7dc0b",
+  "completion": {
+    "requestId": "d67fe357-66a1-4058-aff8-1cd3efc1a4a8",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**기존 Important 해결을 확인했습니다. 남은 Critical 0 / Important 0 / Minor 0.** `2026-12-08T06:36:26Z`에 별도 Git 아카이브에서 읽기 전용 검토를 마쳤습니다.\n\n- 패키지 `678bcfe2430f564e70af31be7a566a02cce7dc0b`\n- 수정 코드 `a7c8f28bcf10c666f6aa5d92a0ee38881af4392b`\n- 회귀 Red `78368272cfc70db801d9367ffdefc5ca461c6521`\n\n서로 다른 역할의 중복, 같은 역할의 중복, 중첩 객체의 중복 키가 모두 `authority_structure_invalid`로 거부됐습니다. 이전 독립 대조도 다시 실행했습니다. 세 경우 모두 현재 비교를 보류하고 **확인된 96건과 최초 18/26**을 유지했습니다. 이미 알려진 출처 손실과 grant 위반을 함께 전달한 별도 대조에서도 두 실패가 보존됐습니다. 중복 없는 정상 권한 문서는 현재 **18/26**을 허용했습니다. 검토 범위는 공개 합성 자료에 한정됩니다. [read_gate.py](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-current-history-read/read_gate.py:29)\n\n| 확인 명령 | Exit |\n|---|---|\n| `git archive`, `git cat-file blob`, `tar`, `shasum -a 256 -c SHA256SUMS` | `0`, 24/24 일치 |\n| `timeout 12 python3 -B -m unittest -v test_read_gate` | 수정본 `0`, 3개 메서드·23개 대조 통과. Red `1`, 중복 키 대조 3개 실패 |\n| 같은 방식으로 `test_checkpoint`, `test_join` 및 기존 `check_coverage.py` 실행 | `0`, 기존 시험 6개 통과 및 이전 보고서 바이트 일치 |\n| `timeout 15 python3 -B replay.py \"$reference\" --receipts …`와 `--authorization`, `--authority-structure` 변형, `timeout 45 python3 -B render.py \"$first\" \"$png\"`, `cmp` | 모두 `0`, 기존 보고서·영수증·PNG 유지 및 신규 보고서·영수증 바이트 일치 |\n\n| 객체 | SHA-256 |\n|---|---|\n| 공개 합성 원본 | `ae74e7b453438fd6d1dbfefc54d90e2a9ebb109c3f9fcf4d13526794c7995297` |\n| `SHA256SUMS` | `d53782544588da5eed8e5a862687048e3bd4f9627a0c18e33e9e625317febf80` |\n| `first.json` | `558b81e4af9b4aec2fac86a44c99f7c017b5fc6a37604571b3c91c4188acb64c` |\n| `authorization.json` | `6e17e273bc1ccf601ecb398a85a322329e8433dd17a5f0ae0146b37d514a874a` |\n| `receipts.json` | `312e84b3cf3797a0cb27b9400f2c52e7e90ef17451ab80a359af9af72a82b054` |\n| `authorization-receipts.json` | `0683545d59b7d95520008171e571fdd5d502c257e33263c85e8eab72413ca9dc` |\n| `current-history-read.png` | `6ac1fa5a740d12455c741c8ae7dea26eb648aae84d9cb6d4da7f009322d04273` |\n| `authority-structure.json` | `e882bbbf3df3ce99d0cc2023ce02d65dd5b9e27e43d61a931b1461a877a4a73c` |\n| `authority-structure-receipts.json` | `e013abc4c4ee2b2b35878621cf966a3506af1862af718338538f5eb8ae27b1cd` |"
+}
