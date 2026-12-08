@@ -11,6 +11,7 @@
     "duplicate_in_one_view": [96, 1, null, null, null, "unverified", "inconclusive", ["duplicate_attempt"]],
     "relabel_with_grant_violation": [96, 1, null, null, null, "unverified", "misses", ["missing_attempt", "phantom_attempt"]],
     "trusted_recorded_pin_with_alternate_stream": [null, null, null, null, null, "unverified", "inconclusive", ["untrusted_capture_bytes"]],
+    "rehashed_corrupt_observer_signature": [null, null, null, null, null, "unverified", "inconclusive", ["observer_invalid"]],
     "alternative_empty_under_own_pin": [94, 0, 16, 26, "5/13", "meets", "meets", []]
   }
 }
