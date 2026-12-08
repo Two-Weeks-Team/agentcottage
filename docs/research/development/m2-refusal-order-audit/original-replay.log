@@ -1,0 +1,26 @@
++ set -eu
++++ dirname -- /tmp/agentcottage-m2-refusal-original.Utm6xvhh/docs/research/development/m2-refusal-exchange/replay.sh
+++ CDPATH=
+++ cd -- /tmp/agentcottage-m2-refusal-original.Utm6xvhh/docs/research/development/m2-refusal-exchange
+++ pwd
++ lane=/tmp/agentcottage-m2-refusal-original.Utm6xvhh/docs/research/development/m2-refusal-exchange
++ repo=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
++ out=/tmp/agentcottage-m2-refusal-original.Utm6xvhh/replay
++ crate=docs/research/m2-rehearsal
++ mkdir /tmp/agentcottage-m2-refusal-original.Utm6xvhh/replay /tmp/agentcottage-m2-refusal-original.Utm6xvhh/replay/source
+++ python3 -B -c 'import json,sys; print(json.load(open(sys.argv[1]))["source_head"])' /tmp/agentcottage-m2-refusal-original.Utm6xvhh/docs/research/development/m2-refusal-exchange/pins.json
++ head=5a2a4e7c2dd55adeadb7509e448021c6923f308b
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/independent-validation archive 5a2a4e7c2dd55adeadb7509e448021c6923f308b -- docs/research/m2-rehearsal
++ tar -xf /tmp/agentcottage-m2-refusal-original.Utm6xvhh/replay/exact.tar -C /tmp/agentcottage-m2-refusal-original.Utm6xvhh/replay/source
++ python3 -B - /tmp/agentcottage-m2-refusal-original.Utm6xvhh/docs/research/development/m2-refusal-exchange/pins.json /tmp/agentcottage-m2-refusal-original.Utm6xvhh/replay/source/docs/research/m2-rehearsal
++ cat /tmp/agentcottage-m2-refusal-original.Utm6xvhh/docs/research/development/m2-refusal-exchange/capture.rs
++ cat /tmp/agentcottage-m2-refusal-original.Utm6xvhh/docs/research/development/m2-refusal-exchange/probe.rs
++ M2_REFUSAL_CAPTURE_OUTPUT=/tmp/agentcottage-m2-refusal-original.Utm6xvhh/replay/capture.json
++ timeout 65 cargo test --locked --offline --manifest-path /tmp/agentcottage-m2-refusal-original.Utm6xvhh/replay/source/docs/research/m2-rehearsal/Cargo.toml --target-dir /tmp/agentcottage-m2-refusal-original.Utm6xvhh/replay/target -- --nocapture
++ rg -N '^refusal-exchange ' /tmp/agentcottage-m2-refusal-original.Utm6xvhh/replay/rust.log
++ cut -d ' ' -f 2-
+++ shasum -a 256 /tmp/agentcottage-m2-refusal-original.Utm6xvhh/replay/capture.json
+++ cut -d ' ' -f 1
++ sha=5fe937c813a14efc2b493f9ad392755a086a7bbbf05ea83bf3005cc2dfec9328
++ timeout 30 python3 -B /tmp/agentcottage-m2-refusal-original.Utm6xvhh/docs/research/development/m2-refusal-exchange/audit_capture.py /tmp/agentcottage-m2-refusal-original.Utm6xvhh/replay/capture.json 5fe937c813a14efc2b493f9ad392755a086a7bbbf05ea83bf3005cc2dfec9328
+exit=0

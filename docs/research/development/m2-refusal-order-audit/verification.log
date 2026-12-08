@@ -1,0 +1,99 @@
++zsh:17> cargo -V
+cargo 1.95.0 (f2d3ce0bd 2026-03-21) (Homebrew)
++zsh:18> rustc -V
+rustc 1.95.0 (59807616e 2026-04-14) (Homebrew)
++zsh:19> python3 -B -V
+Python 3.12.4
++zsh:20> cd /tmp/agentcottage-m2-order-final.Mq2gpEty/docs/research/development/m2-refusal-order-audit
++zsh:20> timeout 10 python3 -B -m unittest -v test_correspondence
+test_distinct_bytes_do_not_identify_the_bound_request (test_correspondence.RefusalCorrespondence.test_distinct_bytes_do_not_identify_the_bound_request) ... ok
+test_equal_bytes_can_occupy_two_independently_counted_slots (test_correspondence.RefusalCorrespondence.test_equal_bytes_can_occupy_two_independently_counted_slots) ... ok
+test_half_open_disjoint_intervals_can_leave_one_conditional_pairing (test_correspondence.RefusalCorrespondence.test_half_open_disjoint_intervals_can_leave_one_conditional_pairing) ... ok
+test_missing_occurrence_remains_unresolved_and_foreign_preparation_has_no_edge (test_correspondence.RefusalCorrespondence.test_missing_occurrence_remains_unresolved_and_foreign_preparation_has_no_edge) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
++zsh:21> bash -x /tmp/agentcottage-m2-order-final.Mq2gpEty/docs/research/development/m2-refusal-order-audit/replay.sh /Users/kimsejun/orca/workspaces/agentcottage/independent-validation /tmp/agentcottage-m2-order-final.Mq2gpEty/replay
++ set -euo pipefail
++++ dirname /tmp/agentcottage-m2-order-final.Mq2gpEty/docs/research/development/m2-refusal-order-audit/replay.sh
+++ cd /tmp/agentcottage-m2-order-final.Mq2gpEty/docs/research/development/m2-refusal-order-audit
+++ pwd -P
++ lane=/private/tmp/agentcottage-m2-order-final.Mq2gpEty/docs/research/development/m2-refusal-order-audit
++ repo=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
++ out=/tmp/agentcottage-m2-order-final.Mq2gpEty/replay
++ prior_lane=docs/research/development/m2-refusal-exchange
++ prior=3ddcbfaf2fa6adeac9b611cb33613619fb42a90c
++ mkdir /tmp/agentcottage-m2-order-final.Mq2gpEty/replay /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/published /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/variant
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/independent-validation archive 3ddcbfaf2fa6adeac9b611cb33613619fb42a90c -- docs/research/development/m2-refusal-exchange
++ tar -xf - -C /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/published
++ source=/tmp/agentcottage-m2-order-final.Mq2gpEty/replay/published/docs/research/development/m2-refusal-exchange
++ cd /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/published/docs/research/development/m2-refusal-exchange
++ shasum -a 256 -c SHA256SUMS
+PLAN.md: OK
+README.md: OK
+pins.json: OK
+oracle.json: OK
+capture.rs: OK
+probe.rs: OK
+replay.sh: OK
+audit_capture.py: OK
+evidence/archive.log: OK
+evidence/green.log: OK
+evidence/red.log: OK
+evidence/first-audit.json: OK
+evidence/first-capture.json: OK
+evidence/first.json: OK
++ cp /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/published/docs/research/development/m2-refusal-exchange/replay.sh /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/published/docs/research/development/m2-refusal-exchange/capture.rs /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/published/docs/research/development/m2-refusal-exchange/pins.json /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/published/docs/research/development/m2-refusal-exchange/audit_capture.py /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/variant/
++ timeout 10 python3 -B /private/tmp/agentcottage-m2-order-final.Mq2gpEty/docs/research/development/m2-refusal-order-audit/variant.py /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/published/docs/research/development/m2-refusal-exchange/probe.rs
++ bash -x /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/variant/replay.sh /Users/kimsejun/orca/workspaces/agentcottage/independent-validation /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap
++ set -eu
++++ dirname -- /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/variant/replay.sh
+++ CDPATH=
+++ cd -- /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/variant
+++ pwd
++ lane=/tmp/agentcottage-m2-order-final.Mq2gpEty/replay/variant
++ repo=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
++ out=/tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap
++ crate=docs/research/m2-rehearsal
++ mkdir /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/source
+++ python3 -B -c 'import json,sys; print(json.load(open(sys.argv[1]))["source_head"])' /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/variant/pins.json
++ head=5a2a4e7c2dd55adeadb7509e448021c6923f308b
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/independent-validation archive 5a2a4e7c2dd55adeadb7509e448021c6923f308b -- docs/research/m2-rehearsal
++ tar -xf /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/exact.tar -C /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/source
++ python3 -B - /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/variant/pins.json /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/source/docs/research/m2-rehearsal
++ cat /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/variant/capture.rs
++ cat /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/variant/probe.rs
++ M2_REFUSAL_CAPTURE_OUTPUT=/tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/capture.json
++ timeout 65 cargo test --locked --offline --manifest-path /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/source/docs/research/m2-rehearsal/Cargo.toml --target-dir /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/target -- --nocapture
++ rg -N '^refusal-exchange ' /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/rust.log
++ cut -d ' ' -f 2-
+++ shasum -a 256 /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/capture.json
+++ cut -d ' ' -f 1
++ sha=c9a8a1d9f921ae36612e13d1e24755496c07b03b07353ff675e137359f52091d
++ timeout 30 python3 -B /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/variant/audit_capture.py /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/capture.json c9a8a1d9f921ae36612e13d1e24755496c07b03b07353ff675e137359f52091d
++ cmp /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/published/docs/research/development/m2-refusal-exchange/evidence/first.json /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/summary.json
++ cmp /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/published/docs/research/development/m2-refusal-exchange/evidence/first-audit.json /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/audit.json
+++ shasum -a 256 /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/capture.json
+++ cut -d ' ' -f 1
++ pin=c9a8a1d9f921ae36612e13d1e24755496c07b03b07353ff675e137359f52091d
++ timeout 25 python3 -B /private/tmp/agentcottage-m2-order-final.Mq2gpEty/docs/research/development/m2-refusal-order-audit/audit_order.py /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/published/docs/research/development/m2-refusal-exchange/audit_capture.py /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/published/docs/research/development/m2-refusal-exchange/evidence/first-capture.json /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/capture.json c9a8a1d9f921ae36612e13d1e24755496c07b03b07353ff675e137359f52091d
++ rg 'test result:' /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/rust.log
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.63s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
++ shasum -a 256 /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/capture.json /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/first.json
+c9a8a1d9f921ae36612e13d1e24755496c07b03b07353ff675e137359f52091d  /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/capture.json
+d46fc7d9b2211670a1672c4e5fa0e37cb01e3574460bca57255e880635e5db0f  /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/first.json
++zsh:22> cmp /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/first.json /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/first.json
++zsh:23> cmp -s /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/capture.json /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/clock-gap/capture.json
++zsh:24> timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-m2-order-final.Mq2gpEty/docs/research/development/m2-refusal-order-audit/render.py /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/first.json /tmp/agentcottage-m2-order-final.Mq2gpEty/first.png
++zsh:25> timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-m2-order-final.Mq2gpEty/docs/research/development/m2-refusal-order-audit/render.py /tmp/agentcottage-m2-order-final.Mq2gpEty/replay/first.json /tmp/agentcottage-m2-order-final.Mq2gpEty/replay.png
++zsh:26> cmp /tmp/agentcottage-m2-order-final.Mq2gpEty/first.png /tmp/agentcottage-m2-order-final.Mq2gpEty/replay.png
++zsh:27> shasum -a 256 /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/first.json /tmp/agentcottage-m2-order-final.Mq2gpEty/first.png
+d46fc7d9b2211670a1672c4e5fa0e37cb01e3574460bca57255e880635e5db0f  /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/first.json
+a07b229f1d2ab65231e09bf3b6d7ad5aefa4564ac95bd2a86b29638fc9f8151b  /tmp/agentcottage-m2-order-final.Mq2gpEty/first.png
+exit=0

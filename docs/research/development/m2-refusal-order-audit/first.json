@@ -1,0 +1,47 @@
+{
+  "cases": {
+    "later_second": {
+      "compatibility_matrix": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "compatible_bijections": 2,
+      "compatible_edges": 4,
+      "distinct_denial_seconds": 2,
+      "distinct_requests": 2,
+      "observed_slots": 2,
+      "unique_native_refusals": 2,
+      "verified_native_signatures": 6,
+      "verified_observer_bindings": 2
+    },
+    "retained_same_second": {
+      "compatibility_matrix": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "compatible_bijections": 2,
+      "compatible_edges": 4,
+      "distinct_denial_seconds": 1,
+      "distinct_requests": 2,
+      "observed_slots": 2,
+      "unique_native_refusals": 1,
+      "verified_native_signatures": 6,
+      "verified_observer_bindings": 2
+    }
+  },
+  "empirical_primary_credit": 0,
+  "live_device_evidence": false,
+  "scope": "local_m2_disclosed_fixture_and_conditional_correspondence"
+}

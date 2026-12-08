@@ -1,0 +1,73 @@
++ set -euo pipefail
++++ dirname /tmp/agentcottage-m2-order-verify.jVC8Hal6/docs/research/development/m2-refusal-order-audit/replay.sh
+++ cd /tmp/agentcottage-m2-order-verify.jVC8Hal6/docs/research/development/m2-refusal-order-audit
+++ pwd -P
++ lane=/private/tmp/agentcottage-m2-order-verify.jVC8Hal6/docs/research/development/m2-refusal-order-audit
++ repo=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
++ out=/tmp/agentcottage-m2-order-verify.jVC8Hal6/first
++ prior_lane=docs/research/development/m2-refusal-exchange
++ prior=3ddcbfaf2fa6adeac9b611cb33613619fb42a90c
++ mkdir /tmp/agentcottage-m2-order-verify.jVC8Hal6/first /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/published /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/variant
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/independent-validation archive 3ddcbfaf2fa6adeac9b611cb33613619fb42a90c -- docs/research/development/m2-refusal-exchange
++ tar -xf - -C /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/published
++ source=/tmp/agentcottage-m2-order-verify.jVC8Hal6/first/published/docs/research/development/m2-refusal-exchange
++ cd /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/published/docs/research/development/m2-refusal-exchange
++ shasum -a 256 -c SHA256SUMS
+PLAN.md: OK
+README.md: OK
+pins.json: OK
+oracle.json: OK
+capture.rs: OK
+probe.rs: OK
+replay.sh: OK
+audit_capture.py: OK
+evidence/archive.log: OK
+evidence/green.log: OK
+evidence/red.log: OK
+evidence/first-audit.json: OK
+evidence/first-capture.json: OK
+evidence/first.json: OK
++ cp /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/published/docs/research/development/m2-refusal-exchange/replay.sh /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/published/docs/research/development/m2-refusal-exchange/capture.rs /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/published/docs/research/development/m2-refusal-exchange/pins.json /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/published/docs/research/development/m2-refusal-exchange/audit_capture.py /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/variant/
++ timeout 10 python3 -B /private/tmp/agentcottage-m2-order-verify.jVC8Hal6/docs/research/development/m2-refusal-order-audit/variant.py /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/published/docs/research/development/m2-refusal-exchange/probe.rs
++ bash -x /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/variant/replay.sh /Users/kimsejun/orca/workspaces/agentcottage/independent-validation /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap
++ set -eu
++++ dirname -- /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/variant/replay.sh
+++ CDPATH=
+++ cd -- /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/variant
+++ pwd
++ lane=/tmp/agentcottage-m2-order-verify.jVC8Hal6/first/variant
++ repo=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
++ out=/tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap
++ crate=docs/research/m2-rehearsal
++ mkdir /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/source
+++ python3 -B -c 'import json,sys; print(json.load(open(sys.argv[1]))["source_head"])' /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/variant/pins.json
++ head=5a2a4e7c2dd55adeadb7509e448021c6923f308b
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/independent-validation archive 5a2a4e7c2dd55adeadb7509e448021c6923f308b -- docs/research/m2-rehearsal
++ tar -xf /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/exact.tar -C /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/source
++ python3 -B - /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/variant/pins.json /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/source/docs/research/m2-rehearsal
++ cat /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/variant/capture.rs
++ cat /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/variant/probe.rs
++ M2_REFUSAL_CAPTURE_OUTPUT=/tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/capture.json
++ timeout 65 cargo test --locked --offline --manifest-path /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/source/docs/research/m2-rehearsal/Cargo.toml --target-dir /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/target -- --nocapture
++ rg -N '^refusal-exchange ' /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/rust.log
++ cut -d ' ' -f 2-
+++ shasum -a 256 /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/capture.json
+++ cut -d ' ' -f 1
++ sha=b5104e5ac2b357690b00bebf515161a584a6c4dc2fa6014db887e59ce12d562b
++ timeout 30 python3 -B /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/variant/audit_capture.py /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/capture.json b5104e5ac2b357690b00bebf515161a584a6c4dc2fa6014db887e59ce12d562b
++ cmp /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/published/docs/research/development/m2-refusal-exchange/evidence/first.json /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/summary.json
++ cmp /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/published/docs/research/development/m2-refusal-exchange/evidence/first-audit.json /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/audit.json
+++ shasum -a 256 /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/capture.json
+++ cut -d ' ' -f 1
++ pin=b5104e5ac2b357690b00bebf515161a584a6c4dc2fa6014db887e59ce12d562b
++ timeout 25 python3 -B /private/tmp/agentcottage-m2-order-verify.jVC8Hal6/docs/research/development/m2-refusal-order-audit/audit_order.py /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/published/docs/research/development/m2-refusal-exchange/audit_capture.py /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/published/docs/research/development/m2-refusal-exchange/evidence/first-capture.json /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/capture.json b5104e5ac2b357690b00bebf515161a584a6c4dc2fa6014db887e59ce12d562b
++ rg 'test result:' /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/rust.log
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.44s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.89s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
++ shasum -a 256 /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/capture.json /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/first.json
+b5104e5ac2b357690b00bebf515161a584a6c4dc2fa6014db887e59ce12d562b  /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/clock-gap/capture.json
+d46fc7d9b2211670a1672c4e5fa0e37cb01e3574460bca57255e880635e5db0f  /tmp/agentcottage-m2-order-verify.jVC8Hal6/first/first.json
+exit=0
