@@ -1,0 +1,30 @@
++zsh:11> date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-08T05:17:44Z
++zsh:12> /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -c 'import matplotlib,sys; print(sys.version.split()[0],matplotlib.__version__)'
+3.12.4 3.10.8
++zsh:13> git diff --exit-code fe4f26ce3a52cd9b393f70b3d64a4a0695621de2 aba805c4bacfe4f47ff754330efee06ee4b20cb3 -- docs/research/development/m2-offline-close/PLAN.md docs/research/development/m2-offline-close/fixture.json docs/research/development/m2-offline-close/oracle.json
++zsh:14> git diff --check ef5ffcdb161c90eefc7dd760c1b7027be4a25953 aba805c4bacfe4f47ff754330efee06ee4b20cb3
++zsh:15> git archive aba805c4bacfe4f47ff754330efee06ee4b20cb3 -- docs/research/development/m2-offline-close
++zsh:16> tar -xf /tmp/agentcottage-m2-offline-close.dURLTBP4/exact.tar -C /tmp/agentcottage-m2-offline-close.dURLTBP4
++zsh:17> cd /tmp/agentcottage-m2-offline-close.dURLTBP4/docs/research/development/m2-offline-close
++zsh:18> timeout 12 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -m unittest -v test_audit
+test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) ... ok
+test_known_committed_start_survives_pending_terminal (test_audit.OfflineClosure.test_known_committed_start_survives_pending_terminal) ... ok
+test_order_matches_pointwise_reference_across_small_intervals (test_audit.OfflineClosure.test_order_matches_pointwise_reference_across_small_intervals) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
++zsh:19> timeout 12 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B replay.py
++zsh:20> cmp /tmp/agentcottage-m2-offline-close.dURLTBP4/replay.json first.json
++zsh:21> jq -e --slurpfile oracle oracle.json '(.cases|to_entries| map(. as $row|{key:.key,value:[$oracle[0].columns[]|$row.value[.]]})|from_entries)==$oracle[0].cases and .starts_issued==0 and .live_device_observations==0 and .empirical_primary_credit==0' /tmp/agentcottage-m2-offline-close.dURLTBP4/replay.json
+true
++zsh:22> timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B render.py /tmp/agentcottage-m2-offline-close.dURLTBP4/replay.json /tmp/agentcottage-m2-offline-close.dURLTBP4/replay.png
++zsh:23> cmp /tmp/agentcottage-m2-offline-close.dURLTBP4/replay.png offline-close.png
++zsh:24> shasum -a 256 fixture.json oracle.json first.json offline-close.png
+0cb8dfcede72e844c5d94e332b15c3eb037a0890a514c48608a12d59a07b8473  fixture.json
+24ddd07fdc142212e81a21ecdbd06243a1c7c73638f009bb6a96185bf8f39556  oracle.json
+e9e02d2ce69bed0c957192199172e901271b9d737a90ff9213802d906a5b9da2  first.json
+259b01da3835f0dc1bc450084dfa963225fd4ea0877d0b819ae307b17511c321  offline-close.png
+exit=0
