@@ -62,7 +62,17 @@ def cost_views(folder):
     return {"meter": rows, "cost": rows}
 
 
-def replay(root, authorization=False):
+def authority_variant(original, mode):
+    if mode == "nested":
+        prefix = b'{"metadata":{"role":"reader","role":"writer"},'
+    elif mode == "same":
+        prefix = b'{"reader_role":"synthetic-publication-route-observer",'
+    else:
+        prefix = b'{"reader_role":"unqualified-role",'
+    return prefix + CANONICAL(json.loads(original))[1:]
+
+
+def replay(root, authorization=False, structure=False):
     scope = (PRIOR / "scope.json").read_bytes()
     scopes = load_json(JOIN_PINS)["authority"]
     labels = {DIGEST(CANONICAL(pin)): label for label, pin in scopes.items()}
@@ -71,11 +81,17 @@ def replay(root, authorization=False):
     first, first_pin = CANONICAL(recorded["first"]), recorded["first_expected_sha256"]
     capture = root / "complete"
     authority_raw = AUTHORITY.read_bytes()
-    oracle_name = "authorization-oracle.json" if authorization else "oracle.json"
+    oracle_name = "oracle.json"
+    if authorization:
+        oracle_name = "authorization-oracle.json"
+    if structure:
+        oracle_name = "authority-structure-oracle.json"
     oracle = load_json(HERE / oracle_name)
     cases, inputs = {}, {}
     for name, case in oracle["cases"].items():
         authority = authority_raw
+        if "authority_duplicate" in case:
+            authority = authority_variant(authority, case["authority_duplicate"])
         if case.get("alias"):
             authority_fields = load_json(AUTHORITY)
             authority_fields["publication_reader_key_hex"] = authority_fields["first_receipt_writer_key_hex"]
@@ -110,10 +126,12 @@ def replay(root, authorization=False):
                 if case.get("hidden_conflict") else None
             ),
         }
-        if authorization:
+        if authorization or structure:
             inputs[name].update(authority_raw_utf8=authority.decode(), challenge_raw_utf8=challenge.decode(),
                                 proof_raw_utf8=proof.decode() if proof else None)
     label = "disclosed_synthetic_current_read_authorization" if authorization else "disclosed_synthetic_current_history_read"
+    if structure:
+        label = "disclosed_synthetic_current_read_authority_structure"
     return ({"scope": label, "observed_field_assignments": 0,
              "empirical_primary_credit": 0, "cases": cases}, inputs)
 
@@ -122,9 +140,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive_directory", type=Path)
     parser.add_argument("--receipts", type=Path)
-    parser.add_argument("--authorization", action="store_true", help="Replay the frozen role and encoding controls")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--authorization", action="store_true", help="Replay the frozen role and encoding controls")
+    modes.add_argument("--authority-structure", action="store_true", help="Replay the frozen duplicate authority controls")
     args = parser.parse_args()
-    report, inputs = replay(args.archive_directory, authorization=args.authorization)
+    report, inputs = replay(args.archive_directory, authorization=args.authorization, structure=args.authority_structure)
     if args.receipts:
         args.receipts.write_text(json.dumps(inputs, sort_keys=True, indent=2) + "\n")
     print(json.dumps(report, sort_keys=True, indent=2))

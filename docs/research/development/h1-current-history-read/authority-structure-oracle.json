@@ -1,0 +1,9 @@
+{
+  "columns": ["read_verified", "admission", "confirmed", "first_candidate", "current_candidate", "decision", "issues"],
+  "cases": {
+    "contradictory_duplicate_reader_role_with_known_failures": {"authority_duplicate": "conflict", "source": "loss", "grant": "violation", "expected": [false, "withheld", 96, 18, null, "misses", ["authority_structure_invalid"]]},
+    "identical_duplicate_reader_role": {"authority_duplicate": "same", "expected": [false, "withheld", 96, 18, null, "inconclusive", ["authority_structure_invalid"]]},
+    "duplicate_in_nested_authority_metadata": {"authority_duplicate": "nested", "expected": [false, "withheld", 96, 18, null, "inconclusive", ["authority_structure_invalid"]]},
+    "unambiguous_pinned_authority": {"expected": [true, "admitted", 96, 18, 18, "meets", []]}
+  }
+}
