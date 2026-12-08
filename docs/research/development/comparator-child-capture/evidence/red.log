@@ -1,0 +1,16 @@
+argv: python3 -B docs/research/development/comparator-child-capture/test_verify.py docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz /private/tmp/agentcottage-comparator-capture.YgqCxHc5/first/capture.json CaptureOracle.test_observed_stand_in -v
+test_observed_stand_in (__main__.CaptureOracle.test_observed_stand_in) ... FAIL
+
+======================================================================
+FAIL: test_observed_stand_in (__main__.CaptureOracle.test_observed_stand_in)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/comparator-child-capture/test_verify.py", line 30, in test_observed_stand_in
+    self.assertEqual(result.returncode, self.oracle["valid"]["exit"], result.stderr)
+AssertionError: 2 != 0 : b"/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/comparator-child-capture/verify.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.032s
+
+FAILED (failures=1)
+exit=1

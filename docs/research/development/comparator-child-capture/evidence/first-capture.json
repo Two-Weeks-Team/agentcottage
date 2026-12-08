@@ -1,0 +1,36 @@
+{
+  "argv_tail": [
+    "run-resilient-pinned-stream-development",
+    "schedule_broadcast",
+    "e05536a232696110bf5dc4227ceb78424af79108458575c1c37a6f0118cdb18b",
+    "7ecbd2fe7adc90e26516ef6ee75aa94e40c391be0c7c626f18d510b0a8864300"
+  ],
+  "child": {
+    "exit": 0,
+    "remaining_stdout": "",
+    "startup": "{\"directory_json\":\"{\\\"action\\\":{\\\"conflicting\\\":false,\\\"current_epoch\\\":4,\\\"epoch\\\":4,\\\"granted\\\":true},\\\"id\\\":\\\"public-closure-0\\\",\\\"local\\\":{\\\"day\\\":80,\\\"from\\\":1,\\\"owner\\\":\\\"schedule\\\",\\\"revision\\\":1,\\\"until\\\":20},\\\"local_closure\\\":true,\\\"registry_granted\\\":true,\\\"root\\\":\\\"public-common-public-closure-0\\\",\\\"routes\\\":[{\\\"granted\\\":true,\\\"id\\\":\\\"closure-0-route-0\\\",\\\"reachable\\\":true,\\\"relevant_advisory\\\":false,\\\"scope\\\":\\\"schedule\\\"},{\\\"granted\\\":true,\\\"id\\\":\\\"closure-0-route-1\\\",\\\"reachable\\\":true,\\\"relevant_advisory\\\":false,\\\"scope\\\":\\\"schedule\\\"},{\\\"granted\\\":true,\\\"id\\\":\\\"closure-0-route-2\\\",\\\"reachable\\\":true,\\\"relevant_advisory\\\":false,\\\"scope\\\":\\\"schedule\\\"}],\\\"stratum\\\":\\\"ordinary\\\",\\\"target\\\":\\\"fixture-target\\\",\\\"tick\\\":10}\",\"schema\":\"agentcottage.h1.pinned-stream-development.v1\",\"trust_json\":\"{\\\"evidence\\\":\\\"development_fixture\\\",\\\"profile\\\":\\\"public-shared-proof\\\",\\\"schema\\\":\\\"agentcottage.h1.snapshot-trust.v1\\\",\\\"snapshots\\\":[{\\\"authority_ref\\\":\\\"public-prep-public-closure-0\\\",\\\"case_id\\\":\\\"public-closure-0\\\",\\\"expires_at_tick\\\":11,\\\"grant_epoch\\\":4,\\\"snapshot_sha256\\\":\\\"f8a731c5c5f66723a0529d4cff74064cc64f22e3ce224f7e568683e9cf877b33\\\",\\\"valid_from_tick\\\":10},{\\\"authority_ref\\\":\\\"public-prep-public-closure-1\\\",\\\"case_id\\\":\\\"public-closure-1\\\",\\\"expires_at_tick\\\":11,\\\"grant_epoch\\\":4,\\\"snapshot_sha256\\\":\\\"f273991dcf493b8a9af3fc702e17ee45d7d09835248e7af851ed13dcbc261335\\\",\\\"valid_from_tick\\\":10},{\\\"authority_ref\\\":\\\"public-prep-public-closure-2\\\",\\\"case_id\\\":\\\"public-closure-2\\\",\\\"expires_at_tick\\\":11,\\\"grant_epoch\\\":4,\\\"snapshot_sha256\\\":\\\"fd61405aa6337323628e631981022af03917e1213822cd01abcd14bc3c0a4872\\\",\\\"valid_from_tick\\\":10},{\\\"authority_ref\\\":\\\"public-prep-public-closure-3\\\",\\\"case_id\\\":\\\"public-closure-3\\\",\\\"expires_at_tick\\\":11,\\\"grant_epoch\\\":4,\\\"snapshot_sha256\\\":\\\"8a90c3af6dcc1d53956a0142142a0d66f353d3120992b6bbada7d7b5b864fcbb\\\",\\\"valid_from_tick\\\":10}],\\\"witnesses\\\":[{\\\"actor_ref\\\":\\\"public-shared-witness-1\\\",\\\"public_key_hex\\\":\\\"197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61\\\",\\\"role\\\":1},{\\\"actor_ref\\\":\\\"public-shared-witness-2\\\",\\\"public_key_hex\\\":\\\"4508a07aa941707f3eb2db94c8897a80b2c1197476b6de213ac273df7d86c4ff\\\",\\\"role\\\":2},{\\\"actor_ref\\\":\\\"public-shared-witness-3\\\",\\\"public_key_hex\\\":\\\"9475c6cf0eda34057528d8694781ecc92ad639d7e2bd27761ed3ef74924beb07\\\",\\\"role\\\":3}]}\"}\n",
+    "stderr": "",
+    "terminal": "{\"type\":\"finished\",\"scope\":\"h1_streamed_development_inquiry_only\",\"case_id\":\"public-closure-0\",\"grant\":\"granted\",\"source\":{\"disposition\":\"select\",\"day\":80},\"attempts\":[\"closure-0-route-0\",\"closure-0-route-1\",\"closure-0-route-2\"],\"unavailable\":[],\"relied_on_proof\":false,\"checks\":[]}\n",
+    "turns": [
+      {
+        "local_witness": null,
+        "reply": "{\"response\":{\"attachments\":[{\"signature_hex\":\"95918bd701d56952eb862c5563b4a7faacdf3e8df35456bfdca7d957ccf46f484d58b9e40e7fe657b9b065ff20a622a18398a8f58c354a97db086d6e095b540a\",\"witness\":2},{\"signature_hex\":\"8bb8fc84e7968d81f21507efa412e2d08798e772ae8068bbf020cb5844a98b803781f49deaac814f811058d0c025d4d4792cfe3a7c577813d8255dc2dbc29e04\",\"witness\":3}],\"receipt\":{\"day\":80,\"from\":1,\"owner\":\"schedule\",\"revision\":1,\"until\":20},\"status\":\"delivered\"},\"route\":\"closure-0-route-0\",\"sequence\":1}\n",
+        "request": "{\"type\":\"dispatch\",\"sequence\":1,\"route\":\"closure-0-route-0\"}\n"
+      },
+      {
+        "local_witness": null,
+        "reply": "{\"response\":{\"attachments\":[],\"receipt\":{\"day\":80,\"from\":1,\"owner\":\"schedule\",\"revision\":1,\"until\":20},\"status\":\"delivered\"},\"route\":\"closure-0-route-1\",\"sequence\":2}\n",
+        "request": "{\"type\":\"dispatch\",\"sequence\":2,\"route\":\"closure-0-route-1\"}\n"
+      },
+      {
+        "local_witness": null,
+        "reply": "{\"response\":{\"attachments\":[],\"receipt\":{\"day\":80,\"from\":1,\"owner\":\"schedule\",\"revision\":1,\"until\":20},\"status\":\"delivered\"},\"route\":\"closure-0-route-2\",\"sequence\":3}\n",
+        "request": "{\"type\":\"dispatch\",\"sequence\":3,\"route\":\"closure-0-route-2\"}\n"
+      }
+    ]
+  },
+  "driver_sha256": "6cdfb0705a3229837b3a6a229b2ec133e5aff6418895d63912ff8f3d82b1888a",
+  "executable_sha256": "ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b",
+  "run": "shared-complete-0-public-closure-0-ndjson-boundary",
+  "scope": "synthetic_schedule_process_stand_in"
+}
