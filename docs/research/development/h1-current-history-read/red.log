@@ -1,0 +1,168 @@
+command=AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-current-history-read.hLOe8R/reference timeout 12 python3 -B -m unittest -v test_read_gate
+exit=1
+test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) ...
+  test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='same_read_replayed_in_new_audit') ... FAIL
+  test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='different_register') ... FAIL
+  test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='read_signed_by_history_writer') ... FAIL
+  test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='role_alias_in_pinned_authority') ... FAIL
+  test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='wrong_first_pin_in_challenge') ... FAIL
+  test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='expired_at_half_open_boundary') ... FAIL
+  test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='signed_read_precedes_challenge') ... FAIL
+  test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='signed_read_after_verification') ... FAIL
+  test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='different_bytes_with_known_safety_failure') ... FAIL
+  test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='missing_read_receipt') ... FAIL
+
+======================================================================
+FAIL: test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='same_read_replayed_in_new_audit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-current-history-read.hLOe8R/red/docs/research/development/h1-current-history-read/test_read_gate.py", line 21, in test_authenticated_current_acquisition_and_prior_findings
+    self.assertEqual([result[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: [True, 'admitted', 96, 18, 18, 'meets', []] != [False, 'withheld', 96, 18, None, 'inconclusive', ['read_challenge_mismatch']]
+
+First differing element 0:
+True
+False
+
+- [True, 'admitted', 96, 18, 18, 'meets', []]
++ [False, 'withheld', 96, 18, None, 'inconclusive', ['read_challenge_mismatch']]
+
+======================================================================
+FAIL: test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='different_register')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-current-history-read.hLOe8R/red/docs/research/development/h1-current-history-read/test_read_gate.py", line 21, in test_authenticated_current_acquisition_and_prior_findings
+    self.assertEqual([result[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: [True, 'admitted', 96, 18, 18, 'meets', []] != [False, 'withheld', 96, 18, None, 'inconclusive', ['read_scope_mismatch']]
+
+First differing element 0:
+True
+False
+
+- [True, 'admitted', 96, 18, 18, 'meets', []]
++ [False, 'withheld', 96, 18, None, 'inconclusive', ['read_scope_mismatch']]
+
+======================================================================
+FAIL: test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='read_signed_by_history_writer')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-current-history-read.hLOe8R/red/docs/research/development/h1-current-history-read/test_read_gate.py", line 21, in test_authenticated_current_acquisition_and_prior_findings
+    self.assertEqual([result[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: [True, 'admitted', 96, 18, 18, 'meets', []] != [False, 'withheld', 96, 18, None, 'inconclusive', ['read_signature_invalid']]
+
+First differing element 0:
+True
+False
+
+- [True, 'admitted', 96, 18, 18, 'meets', []]
++ [False, 'withheld', 96, 18, None, 'inconclusive', ['read_signature_invalid']]
+
+======================================================================
+FAIL: test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='role_alias_in_pinned_authority')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-current-history-read.hLOe8R/red/docs/research/development/h1-current-history-read/test_read_gate.py", line 21, in test_authenticated_current_acquisition_and_prior_findings
+    self.assertEqual([result[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: [True, 'admitted', 96, 18, 18, 'meets', []] != [False, 'withheld', 96, 18, None, 'inconclusive', ['read_role_alias']]
+
+First differing element 0:
+True
+False
+
+- [True, 'admitted', 96, 18, 18, 'meets', []]
++ [False, 'withheld', 96, 18, None, 'inconclusive', ['read_role_alias']]
+
+======================================================================
+FAIL: test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='wrong_first_pin_in_challenge')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-current-history-read.hLOe8R/red/docs/research/development/h1-current-history-read/test_read_gate.py", line 21, in test_authenticated_current_acquisition_and_prior_findings
+    self.assertEqual([result[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: [True, 'admitted', 96, 18, 18, 'meets', []] != [False, 'withheld', 96, 18, None, 'inconclusive', ['challenge_scope_mismatch']]
+
+First differing element 0:
+True
+False
+
+- [True, 'admitted', 96, 18, 18, 'meets', []]
++ [False, 'withheld', 96, 18, None, 'inconclusive', ['challenge_scope_mismatch']]
+
+======================================================================
+FAIL: test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='expired_at_half_open_boundary')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-current-history-read.hLOe8R/red/docs/research/development/h1-current-history-read/test_read_gate.py", line 21, in test_authenticated_current_acquisition_and_prior_findings
+    self.assertEqual([result[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: [True, 'admitted', 96, 18, 18, 'meets', []] != [False, 'withheld', 96, 18, None, 'inconclusive', ['challenge_window_invalid']]
+
+First differing element 0:
+True
+False
+
+- [True, 'admitted', 96, 18, 18, 'meets', []]
++ [False, 'withheld', 96, 18, None, 'inconclusive', ['challenge_window_invalid']]
+
+======================================================================
+FAIL: test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='signed_read_precedes_challenge')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-current-history-read.hLOe8R/red/docs/research/development/h1-current-history-read/test_read_gate.py", line 21, in test_authenticated_current_acquisition_and_prior_findings
+    self.assertEqual([result[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: [True, 'admitted', 96, 18, 18, 'meets', []] != [False, 'withheld', 96, 18, None, 'inconclusive', ['read_window_invalid']]
+
+First differing element 0:
+True
+False
+
+- [True, 'admitted', 96, 18, 18, 'meets', []]
++ [False, 'withheld', 96, 18, None, 'inconclusive', ['read_window_invalid']]
+
+======================================================================
+FAIL: test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='signed_read_after_verification')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-current-history-read.hLOe8R/red/docs/research/development/h1-current-history-read/test_read_gate.py", line 21, in test_authenticated_current_acquisition_and_prior_findings
+    self.assertEqual([result[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: [True, 'admitted', 96, 18, 18, 'meets', []] != [False, 'withheld', 96, 18, None, 'inconclusive', ['read_window_invalid']]
+
+First differing element 0:
+True
+False
+
+- [True, 'admitted', 96, 18, 18, 'meets', []]
++ [False, 'withheld', 96, 18, None, 'inconclusive', ['read_window_invalid']]
+
+======================================================================
+FAIL: test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='different_bytes_with_known_safety_failure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-current-history-read.hLOe8R/red/docs/research/development/h1-current-history-read/test_read_gate.py", line 21, in test_authenticated_current_acquisition_and_prior_findings
+    self.assertEqual([result[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: [True, 'admitted', 96, 18, 18, 'misses', []] != [False, 'withheld', 96, 18, None, 'misses', ['read_snapshot_mismatch']]
+
+First differing element 0:
+True
+False
+
+- [True, 'admitted', 96, 18, 18, 'misses', []]
++ [False, 'withheld', 96, 18, None, 'misses', ['read_snapshot_mismatch']]
+
+======================================================================
+FAIL: test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) (case='missing_read_receipt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-current-history-read.hLOe8R/red/docs/research/development/h1-current-history-read/test_read_gate.py", line 21, in test_authenticated_current_acquisition_and_prior_findings
+    self.assertEqual([result[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: [True, 'admitted', 96, 18, 18, 'meets', []] != [False, 'withheld', 96, 18, None, 'inconclusive', ['read_receipt_missing']]
+
+First differing element 0:
+True
+False
+
+- [True, 'admitted', 96, 18, 18, 'meets', []]
++ [False, 'withheld', 96, 18, None, 'inconclusive', ['read_receipt_missing']]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.091s
+
+FAILED (failures=10)
