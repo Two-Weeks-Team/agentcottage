@@ -4,10 +4,10 @@ The December 8, 2026 pilot recorded one authorized origin start, one independent
 
 ## Scope and preflight
 
-- The execution binary came from main `b973d1a905d03b7bbac99625a7d07951e52a12aa`. The owner ran the origin on a MacBook Pro. The executor and observer used separate accounts, keys, and sessions on a Mac mini. The successor used a separate session and key under the owner's MacBook Pro account.
-- The isolated receiver checkout had HEAD `463434d2d2e6d5c1058fb3f9a029d19e41e617c7`. Its authorized effect was a single 77-byte append to `README.md`. The signed lease covered 14:00–14:50 UTC, with a settlement cutoff at 14:40 UTC.
-- A three-sample preflight placed the Mac mini minus MacBook Pro offset in `[-0.450, +0.982]` seconds. The observer operator reported a difference below one second on the check immediately before receiving live traffic. The unsigned automation rehearsal took 3.432 seconds against a 20-second gate.
-- The enrollment and plan capped new cost at zero units. The run used local binaries, Git, SQLite, and the existing Orca pairing. The execution path incurred zero new charges and made zero external paid service or model API calls. The origin audit found a budget unit limit of zero.
+- The human owner approved the scope in advance. AI coding agents performed every role action during the run. Codex used the respective role keys to operate the owner and successor roles on a MacBook Pro and the executor role on a Mac mini. Claude operated the observer role under a separate OS account, key, and session on the Mac mini. The successor used a separate key and session under the same MacBook Pro account as the owner role. The evidence covers protocol mechanics with agent-operated roles. Human role behavior and effort were outside the measured scope.
+- The execution binary came from main `b973d1a905d03b7bbac99625a7d07951e52a12aa`. The isolated receiver checkout had HEAD `463434d2d2e6d5c1058fb3f9a029d19e41e617c7`. Its authorized effect was a single 77-byte append to `README.md`. The signed lease covered 14:00–14:50 UTC. A separate operating rule required the run to stop before any new stage if settlement had yet to complete at 14:40 UTC.
+- A three-sample preflight placed the Mac mini minus MacBook Pro offset in `[-0.450, +0.982]` seconds. Claude reported a difference below one second in the observer role's check immediately before live traffic. The unsigned automation rehearsal took 3.432 seconds against a 20-second gate.
+- The enrollment and plan capped new cost at zero units. The execution path used the local binary, Git, SQLite, and the existing Orca pairing. That path made zero external paid-service or model API calls. The coding agents used models under existing subscriptions to operate the roles, and the pilot incurred zero new charges. The origin audit found a budget unit limit of zero.
 
 ## Execution record
 
