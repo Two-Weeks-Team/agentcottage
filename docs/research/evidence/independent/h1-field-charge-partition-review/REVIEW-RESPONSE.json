@@ -1,0 +1,13 @@
+{
+  "scope": "project_internal",
+  "checked_utc": "2026-12-08T05:54:11Z",
+  "draft_head": "82742bbf5d3e131ce5171cea3ad0238a9c445c4c",
+  "completion": {
+    "requestId": "8cd1d9f7-d53e-4dd8-865e-dc18eadae2cf",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**이전 Important는 해소됐습니다. 남은 Critical 0건 · Important 0건 · Minor 1건.** `2026-12-08T05:54:11Z`에 별도 Git 아카이브에서 확인했습니다.\n\n이전과 같은 입력으로 양쪽 장부에서 군집 연락 한 건을 함께 제거했습니다. 최초 코드는 `ValueError`로 중단됐습니다. 최종 코드는 **확인된 물리 연락 49건**을 유지하고, 비용을 `unverified_partition`으로 보류하면서 이미 확인된 grant 위반에 따른 결합 실패(`misses`)를 반환했습니다. 비용 이상과 입증된 source loss가 함께 있는 경우도 `misses`, 알려진 안전 위반이 없는 경우는 `inconclusive`였습니다.\n\n양쪽 장부에서 군집 ID를 함께 치환하고 합계를 유지한 반례는 여전히 **72/104로 통과**했습니다. 이 합성 검사는 비용 범위와 장부 간 일치를 확인합니다. 별도 군집 시도 목록이나 인증된 독립 포착이 있어야 실제 시도 ID를 검증할 수 있습니다. 실증 산입은 **0건**입니다.\n\n| 확인 명령 | Exit 및 결과 |\n|---|---|\n| `git rev-parse --verify`, `git merge-base --is-ancestor`, `git diff --check`, `git archive`, 동결 파일 `cmp` | 모두 `0` |\n| `timeout 15 python3 -B -m unittest -v test_partition` | 최종 `0`, **3개 메서드·21개 대조**. 회귀 Red `1`, 예상된 `ValueError` 1건 |\n| `timeout 15 python3 -B replay.py --support`, 기존 `replay.py`·`--inventory`, `render.py`, `cmp` | 모두 `0`. 신규 보고서는 보존본과 일치했고, 이전 JSON 두 개와 PNG도 바이트 동일 |\n| 이전 독립 probe, 기존 **3/14/4** 시험과 보고서 대조 | 모두 `0` |\n| `shasum -a 256 -c SHA256SUMS` | 최초 매니페스트 `0`, **16/16**. 최종 아카이브 `1`, **13/16** |\n\n**남은 Minor:** `SHA256SUMS`가 `partition.py`, `replay.py`, `test_partition.py`의 최초 해시를 유지합니다. 새 `support.json`은 별도로 해시와 바이트 일치를 확인했습니다. [SHA256SUMS](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-charge-partition/SHA256SUMS:7)\n\n- 최초 `2c9f5f78c6632ef9fa66690e0f606cd71a2b8446` · 최종 `82742bbf5d3e131ce5171cea3ad0238a9c445c4c`\n- 회귀 동결·Red `6ad99e5cc630eb2625454fbbe2d7cd68fc7656d8`\n\n| 산출물 | SHA-256 |\n|---|---|\n| `first.json` | `8bcf34be6e1f7614005fbd260a85db152ee2ea8f718409650e3f86f6fe023824` |\n| `inventory.json` | `d74c4b6572ed22e34ae2427fafc283586ab64467f900fa99a52771ca5b93cd12` |\n| `support.json` | `77df1da358e2dba580a9ac9e2eb9b8fbedb43114547e635fddc60102ae8bc58c` |\n| `charge-partition.png` | `ca2ad2cdb29dd176fac2b431ab9951ffae08a02658001b3e9c2f62bba4cb6efd` |"
+}

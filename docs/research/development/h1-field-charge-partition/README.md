@@ -17,6 +17,8 @@ The first unreconciled Red failed eight adverse subcases. The second Red failed 
 
 The initial internal review reproduced all seventeen controls and found an Important failure. Deleting the same sampled-cluster dispatch from both views raised during the fixed-support calculation and dropped a known grant violation. The corrected audit withholds numerical costs when the reconciled cluster count contradicts the frozen support. It retains proved grant or source failures and reports an inconclusive decision when neither is known. The four follow-up controls preserve all three findings and explicitly show that consistent identity substitution at the same cluster count still passes this numerical check. The original reports and figure remain byte-identical. [Initial review](../../evidence/independent/h1-field-charge-partition-review/INITIAL-REVIEW-RESPONSE.json) · [Follow-up plan](SUPPORT-FOLLOWUP.md) · [Support report](support.json) · [Regression Red](support-red.log) · [Final exact archive commands](final-verification.log)
 
+The independent follow-up at `82742bbf5d3e131ce5171cea3ad0238a9c445c4c` closed the Important finding with 3 methods and all 21 controls. The reviewer found three stale checksum entries at that code head. The packaging update refreshed the index with all 21 files and retained the original index at `336783e2c67be30e4f0a4d602618653f6efecdf1`. [Final independent review](../../evidence/independent/h1-field-charge-partition-review/REVIEW-RESPONSE.json) · [Final checksums](SHA256SUMS)
+
 ![Seven synthetic field charge controls with admitted savings and withheld submitted arithmetic](charge-partition.png)
 
 ## Reproduce
