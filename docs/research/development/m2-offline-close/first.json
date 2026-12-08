@@ -1,0 +1,104 @@
+{
+  "cases": {
+    "caller_timeout": {
+      "disposition": "await_reconciliation",
+      "journal": "unused",
+      "retained_committed_start_sha256": null,
+      "terminal": "unresolved"
+    },
+    "cancel_without_fence": {
+      "disposition": "await_reconciliation",
+      "journal": "unused",
+      "retained_committed_start_sha256": null,
+      "terminal": "unresolved"
+    },
+    "changed_target": {
+      "disposition": "await_reconciliation",
+      "journal": "unresolved",
+      "retained_committed_start_sha256": null,
+      "terminal": "closed"
+    },
+    "committed_with_pending_terminal": {
+      "disposition": "halt_committed_start",
+      "journal": "committed",
+      "retained_committed_start_sha256": "abababababababababababababababababababababababababababababababab",
+      "terminal": "unresolved"
+    },
+    "completed_control_only": {
+      "disposition": "await_reconciliation",
+      "journal": "unused",
+      "retained_committed_start_sha256": null,
+      "terminal": "unresolved"
+    },
+    "definitive_non_delivery": {
+      "disposition": "qualified_fixture",
+      "journal": "unused",
+      "retained_committed_start_sha256": null,
+      "terminal": "closed"
+    },
+    "durable_cancel": {
+      "disposition": "qualified_fixture",
+      "journal": "unused",
+      "retained_committed_start_sha256": null,
+      "terminal": "closed"
+    },
+    "late_terminal": {
+      "disposition": "await_reconciliation",
+      "journal": "unused",
+      "retained_committed_start_sha256": null,
+      "terminal": "unresolved"
+    },
+    "local_expiry_only": {
+      "disposition": "await_reconciliation",
+      "journal": "unused",
+      "retained_committed_start_sha256": null,
+      "terminal": "unresolved"
+    },
+    "new_epoch": {
+      "disposition": "await_reconciliation",
+      "journal": "unresolved",
+      "retained_committed_start_sha256": null,
+      "terminal": "closed"
+    },
+    "other_attempt": {
+      "disposition": "await_reconciliation",
+      "journal": "unused",
+      "retained_committed_start_sha256": null,
+      "terminal": "unresolved"
+    },
+    "overlapping_restore": {
+      "disposition": "await_reconciliation",
+      "journal": "unused",
+      "retained_committed_start_sha256": null,
+      "terminal": "unresolved"
+    },
+    "stale_observation": {
+      "disposition": "await_reconciliation",
+      "journal": "unresolved",
+      "retained_committed_start_sha256": null,
+      "terminal": "closed"
+    },
+    "transport_expired": {
+      "disposition": "qualified_fixture",
+      "journal": "unused",
+      "retained_committed_start_sha256": null,
+      "terminal": "closed"
+    },
+    "wrong_journal": {
+      "disposition": "await_reconciliation",
+      "journal": "unresolved",
+      "retained_committed_start_sha256": null,
+      "terminal": "closed"
+    },
+    "wrong_terminal_recorder": {
+      "disposition": "await_reconciliation",
+      "journal": "unused",
+      "retained_committed_start_sha256": null,
+      "terminal": "unresolved"
+    }
+  },
+  "empirical_primary_credit": 0,
+  "live_device_observations": 0,
+  "scope": "m2_offline_closure_synthetic_fixture",
+  "starts_issued": 0
+}
