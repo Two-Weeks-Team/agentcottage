@@ -1,0 +1,16 @@
+command=timeout 10 python3 -B -m unittest -v test_correspondence
+exit=1
+test_distinct_bytes_do_not_identify_the_bound_request (test_correspondence.RefusalCorrespondence.test_distinct_bytes_do_not_identify_the_bound_request) ... FAIL
+
+======================================================================
+FAIL: test_distinct_bytes_do_not_identify_the_bound_request (test_correspondence.RefusalCorrespondence.test_distinct_bytes_do_not_identify_the_bound_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/m2-refusal-order-audit/test_correspondence.py", line 24, in test_distinct_bytes_do_not_identify_the_bound_request
+    self.assertEqual(actual["compatible_bijections"], ORACLE["later_second"]["compatible_bijections"])
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
