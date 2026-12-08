@@ -1,0 +1,183 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "prior-inquiry",
+      "kind": "source_data",
+      "head": "ff32195a4b950f1d61d39ca124d431b951237322",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-execution-authority/first.json",
+      "sha256": "22d230c6b5c23eace07c544cda5102ac6716e384622f4196addf8e1d9f7ae49c",
+      "provenance": "Preserved published development selection for case-ordinary-0."
+    },
+    {
+      "id": "plan",
+      "kind": "design",
+      "head": "d7b846004d2f9c8954548c421e4a2f478d3c87fa",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-effect-lineage/PLAN.md",
+      "sha256": "0e1cc24e72b3a6db25453f0c0022d346b2019d262916c1e45b81f7c22ecf5474",
+      "provenance": "Precommitted fixture limits and attribution and final-state separation."
+    },
+    {
+      "id": "schedule",
+      "kind": "design",
+      "head": "d7b846004d2f9c8954548c421e4a2f478d3c87fa",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-effect-lineage/fixtures.json",
+      "sha256": "8ab5b44404cce29791b6c38176c40db52132894e9215f84dbb4649484a207525",
+      "provenance": "Frozen local fixture episodes, grant states and coverage inputs."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "head": "d7b846004d2f9c8954548c421e4a2f478d3c87fa",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-effect-lineage/oracle.json",
+      "sha256": "1c5f6a5b04355523148fb3a740c25fb6d125e8e2497f553a9af7468b7aa412a5",
+      "provenance": "Precommitted eight literal effect and confirmation results."
+    },
+    {
+      "id": "first",
+      "kind": "first_traces",
+      "head": "ba7fbd386d8c472e91b0affabf1c261944597a45",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-effect-lineage/first.json",
+      "sha256": "681a39c2b3aa21458f9b5b3b9c3b6f45e1ba6960b17e0f75ee452748649af5d6",
+      "provenance": "Exact separately processed write events, scoped final observations and qualified results."
+    },
+    {
+      "id": "verification",
+      "kind": "command_log",
+      "head": "431c4301c00fa976e69dbba16917b80e7e0b1b9c",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-effect-lineage/verification.log",
+      "sha256": "fce9c811efa12337c64992a3a48d67f71d74d6dec4bbbe4d59b69277a3e03bbf",
+      "provenance": "Clean archive, test, replay and render commands with exits."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "ba7fbd386d8c472e91b0affabf1c261944597a45",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-effect-lineage/render.py",
+      "sha256": "b0b0e99b399879595175067496d4179de401da6f68a101c60b06e9716abcb9c7",
+      "provenance": "Deterministic local history figure renderer."
+    },
+    {
+      "id": "figure",
+      "kind": "original_image",
+      "head": "ba7fbd386d8c472e91b0affabf1c261944597a45",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-effect-lineage/effect-lineage.png",
+      "sha256": "5fe64183261b4b822b5338a0aa259bf69a9371b56a1338a2eb17e7925179edb2",
+      "provenance": "Opened synthetic local timeline from three immutable case records."
+    },
+    {
+      "id": "revised-replay",
+      "kind": "command_log",
+      "head": "427cc802be0227936ed355200bed8d5706ab5709",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-effect-lineage/followup-verification.log",
+      "sha256": "4341c560950e6fcf5f5aff8f33f7096a9ce73ae36e962e727fe7514717b667b8",
+      "provenance": "Exact corrected archive replay, eight first outcomes and PNG byte comparisons."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "head": "427cc802be0227936ed355200bed8d5706ab5709",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-effect-lineage/SHA256SUMS",
+      "sha256": "a27a007580542f45b5fbc359284f0a6e160db8c64b46350948b574a919e6fd17",
+      "provenance": "Updated complete digest list for original and follow-up evidence."
+    },
+    {
+      "id": "first-review",
+      "kind": "attestation",
+      "head": "427cc802be0227936ed355200bed8d5706ab5709",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h2-effect-lineage-review/INITIAL-REVIEW-RESPONSE.json",
+      "sha256": "600d6c63dbb872cf9b3b9eeed17a0dd4f9c12ea80bbd2fad80920c075bb993fa",
+      "provenance": "Project-internal read-back and figure reproduction with initial findings."
+    },
+    {
+      "id": "final-review",
+      "kind": "attestation",
+      "head": "427cc802be0227936ed355200bed8d5706ab5709",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h2-effect-lineage-review/FINAL-REVIEW-RESPONSE.json",
+      "sha256": "bc8697bd02a07379331efc8afd356c4709d7f502e71771f1eb28aaa3f2cef043",
+      "provenance": "Project-internal follow-up that closed both code findings and reproduced original result artifacts."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 12 \"$python\" -B replay.py \"$repo\"",
+      "record_refs": [
+        "verification"
+      ],
+      "limits": "Python 3.12.4. The prior exact sanitized selection is supplied from local Git."
+    },
+    {
+      "id": "render",
+      "status": "historical_record",
+      "purpose": "render",
+      "shell": "timeout 45 \"$python\" -B render.py \"$scratch/replay.json\" \"$scratch/replay.png\"",
+      "record_refs": [
+        "verification"
+      ],
+      "limits": "Matplotlib 3.10.8 and the same-host font inventory."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h2-disposable-write-history",
+      "claim_id": "H2-DEV-READBACK-WRITE-ATTRIBUTION",
+      "statement": "Three fixture histories retain identical initial and final day-81 bytes while their assigned writes are absent, day 81 or day 80.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Disposable local files and separately launched fixture processes",
+      "status": "verified",
+      "run_id": "h2-effect-lineage-ba7fbd3",
+      "exact_head": "ba7fbd386d8c472e91b0affabf1c261944597a45",
+      "source_refs": [
+        "prior-inquiry",
+        "plan",
+        "schedule",
+        "oracle",
+        "first"
+      ],
+      "manifest_refs": [
+        "checksums"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "data_selector": "first.json cases with ids preexisting_only, same_bytes_write and wrong_write_then_restore; available_evidence initial_read, final_read and ordered events.",
+      "limits": "The harness supplies role, grant and coverage labels. This figure supplies no empirical claims about actual actors, exclusive custody or operating target access.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "figure",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T04:43:06Z",
+        "sanitization": "Only disclosed synthetic day values and role labels."
+      },
+      "verification": {
+        "reviewer_ref": "Existing AgentCottage research-kickoff reviewer",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T04:49:09Z",
+        "outcome": "passed",
+        "checks": "The original image was opened and matched to all three local write histories. Both code findings were closed and the first JSON and PNG reproduced at the corrected exact head. The subsequent evidence record updates the checksum entries.",
+        "attestation_refs": [
+          "first-review",
+          "final-review",
+          "revised-replay"
+        ]
+      }
+    }
+  ]
+}
