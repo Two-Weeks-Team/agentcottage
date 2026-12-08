@@ -1,15 +1,18 @@
 mod artifact;
 mod claim;
+mod decision;
 mod wiki;
 
 pub use artifact::*;
 pub use claim::*;
+pub use decision::*;
 pub use wiki::*;
 
 use rusqlite::{Connection, Transaction, TransactionBehavior};
 use std::{path::Path, time::Duration};
 
-const SCHEMA_VERSION: i64 = 2;
+const BASELINE_SCHEMA_VERSION: i64 = 2;
+const SCHEMA_VERSION: i64 = 3;
 
 #[derive(Debug, Clone)]
 pub struct FixtureCaller(String);
@@ -42,15 +45,20 @@ impl Ledger {
         let mut ledger = Self { connection };
         let tx = ledger.write_transaction()?;
         let version: i64 = tx.pragma_query_value(None, "user_version", |row| row.get(0))?;
-        if version != SCHEMA_VERSION {
+        if version == 0 {
             let has_schema: bool =
                 tx.query_row("SELECT EXISTS (SELECT 1 FROM sqlite_schema)", [], |row| {
                     row.get(0)
                 })?;
-            if version != 0 || has_schema {
+            if has_schema {
                 return Err(Error::UnsupportedSchema(version));
             }
             tx.execute_batch(include_str!("schema.sql"))?;
+        } else if version != BASELINE_SCHEMA_VERSION && version != SCHEMA_VERSION {
+            return Err(Error::UnsupportedSchema(version));
+        }
+        if version != SCHEMA_VERSION {
+            tx.execute_batch(include_str!("decisions.sql"))?;
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
@@ -87,6 +95,22 @@ pub enum Error {
     InvalidTransition,
     #[error("wiki access denied")]
     WikiDenied,
+    #[error("case unavailable to this principal or outside its active interval")]
+    CaseDenied,
+    #[error("case ID already exists")]
+    CaseExists,
+    #[error("case start grant is missing, out of scope, revoked or outside its active interval")]
+    CaseGrantDenied,
+    #[error("case approval ID already exists")]
+    CaseApprovalExists,
+    #[error("case approval is unavailable")]
+    CaseApprovalUnavailable,
+    #[error("case decision is held: {0}")]
+    DecisionHeld(HoldReason),
+    #[error("the source revision or digest differs from the reviewed source")]
+    SourceChanged,
+    #[error("the target identity or digest differs from the approved target")]
+    TargetChanged,
     #[error("artifact identity, version, digest or destination does not match")]
     ArtifactMismatch,
     #[error("payload does not match the required SHA-256")]

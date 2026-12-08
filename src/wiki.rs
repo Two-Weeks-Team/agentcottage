@@ -176,7 +176,7 @@ impl Ledger {
     }
 }
 
-fn require_grant(
+pub(crate) fn require_grant(
     connection: &Connection,
     caller: &FixtureCaller,
     scope: &WikiScope,
