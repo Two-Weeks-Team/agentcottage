@@ -1,0 +1,27 @@
+{
+  "archive_bytes": 7088000,
+  "archive_sha256": "094fe771ce1949ab986eddfee3938fc45a73d6ada23acf2733160b50683ba5ce",
+  "catalogue_sha256": "73bfd2d93e97f2c70fe2605885abbe06e7ed90e753e192e9f2d76b6c4ab3fe28",
+  "command_exit": 0,
+  "draft_head": "b7ab51763a84ddcbb080e75217f8c86b3c23bd12",
+  "empirical_endpoints_added": 0,
+  "exact_files": 92,
+  "external_review": "open",
+  "figure_replay_sha256": {
+    "ablation": "1e84a3b6ea0cf2dc8ee5a7a97a9cac3a0344ffdc7f039ac278f111dcfb0b5c47",
+    "authority": "ebbd6cffff4a0d074e6e7908b396d3b4c51e9d9d50d3f029059878feacfb2a8a",
+    "order": "6c7aa2ab23188fbc8fdddf4611332d7601d625276f507d53fe012eae440fba50"
+  },
+  "figure_source_pins": 39,
+  "historical_source_pins": 9,
+  "local_git_metadata_path": "agentcottage-private-review/AgentCottage-private-review-addendum-05-b7ab517.tar.gz",
+  "matching_build_copies": 2,
+  "mode": "0o600",
+  "outer_checksum_files": 95,
+  "previous_checksum_files": 47,
+  "protected_originals_included": 0,
+  "relative_links_verified": 15,
+  "tamper_check_exit": 1,
+  "technical_evidence_cutoff": "a3ba6b5c2fb4d68c502267198117df90e6a5949f",
+  "unchanged_previous_packet_sha256": "e56d749b95553ddffe85df14c896638dc4edf591a9de0c3b7729f6945fd03c73"
+}
