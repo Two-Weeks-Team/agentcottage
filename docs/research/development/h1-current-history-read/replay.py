@@ -77,9 +77,9 @@ def replay(root, authorization=False):
     for name, case in oracle["cases"].items():
         authority = authority_raw
         if case.get("alias"):
-            degrees = load_json(AUTHORITY)
-            degrees["publication_reader_key_hex"] = degrees["first_receipt_writer_key_hex"]
-            authority = CANONICAL(degrees)
+            authority_fields = load_json(AUTHORITY)
+            authority_fields["publication_reader_key_hex"] = authority_fields["first_receipt_writer_key_hex"]
+            authority = CANONICAL(authority_fields)
         if case.get("wrong_role"):
             authority = CANONICAL({**json.loads(authority), "reader_role": "history-storage-maintainer"})
         challenge = challenge_bytes(name, scope, first_pin, case.get("wrong_first", False))

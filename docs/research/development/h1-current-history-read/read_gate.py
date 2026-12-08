@@ -10,6 +10,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 AUTHORITY_SCHEMA = "agentcottage.development.h1-audit-read-authority.v1"
 CHALLENGE_SCHEMA = "agentcottage.development.h1-audit-challenge.v1"
+READER_ROLE = "synthetic-publication-route-observer"
 READ_DOMAIN = "agentcottage.development.h1-audit-register-read.v1"
 CHALLENGE_FIELDS = {"schema", "register_id", "audit_id", "nonce", "scope_sha256", "first_checkpoint_sha256",
                     "issued_s", "expires_s"}
@@ -32,6 +33,8 @@ def pinned_object(raw, pin, label):
         obj = json.loads(raw)
         if not isinstance(obj, dict):
             raise ValueError("expected an object")
+        if label == "challenge" and CANONICAL(obj) != raw:
+            raise ValueError("expected a canonical challenge")
     except (TypeError, ValueError):
         raise ReadRefusal(f"{label}_structure_invalid") from None
     return obj
@@ -45,8 +48,8 @@ def reader_key(authority, scope):
         key = Ed25519PublicKey.from_public_bytes(reader)
     except (KeyError, TypeError, ValueError):
         raise ReadRefusal("authority_structure_invalid") from None
-    if (authority.get("schema") != AUTHORITY_SCHEMA or authority.get("checkpoint_scope_sha256") != DIGEST(scope)
-            or writer != expected):
+    if (authority.get("schema") != AUTHORITY_SCHEMA or authority.get("reader_role") != READER_ROLE
+            or authority.get("checkpoint_scope_sha256") != DIGEST(scope) or writer != expected):
         raise ReadRefusal("authority_scope_mismatch")
     if reader == writer:
         raise ReadRefusal("read_role_alias")

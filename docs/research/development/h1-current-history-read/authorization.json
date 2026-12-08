@@ -1,0 +1,232 @@
+{
+  "cases": {
+    "ambiguous_read_receipt_encoding": {
+      "admission": "withheld",
+      "confirmed": 96,
+      "current_candidate": null,
+      "current_checkpoint_pin": null,
+      "decision": "inconclusive",
+      "first_bundle_sha256": "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b",
+      "first_candidate": 18,
+      "first_checkpoint_pin": "9331eafeb31cd7424a820f7686020db9ad3c8e29420b5d5111b0898b8f7e986f",
+      "first_replay": {
+        "broadcast": 26,
+        "cancelled_before_send": 1,
+        "candidate": 18,
+        "confirmed_attempts": 96,
+        "confirmed_by_arm": {
+          "candidate": 18,
+          "frozen_r21": 26,
+          "independent_comparator": 26,
+          "schedule_broadcast": 26
+        },
+        "decision": "meets",
+        "grant": "valid",
+        "issue_detail": [],
+        "issues": [],
+        "observer_channel_entries": {
+          "registry": 3,
+          "route": 94
+        },
+        "savings": "4/13",
+        "source": "exact",
+        "traffic": "meets"
+      },
+      "grant": "valid",
+      "issues": [
+        "read_structure_invalid"
+      ],
+      "post_score_bundles": [],
+      "pre_score_bundles": [
+        "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b"
+      ],
+      "published": "recorded",
+      "read_history_sha256": null,
+      "read_verified": false,
+      "source": "exact"
+    },
+    "duplicate_register_key_in_signed_challenge": {
+      "admission": "withheld",
+      "confirmed": 96,
+      "current_candidate": null,
+      "current_checkpoint_pin": null,
+      "decision": "inconclusive",
+      "first_bundle_sha256": "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b",
+      "first_candidate": 18,
+      "first_checkpoint_pin": "9331eafeb31cd7424a820f7686020db9ad3c8e29420b5d5111b0898b8f7e986f",
+      "first_replay": {
+        "broadcast": 26,
+        "cancelled_before_send": 1,
+        "candidate": 18,
+        "confirmed_attempts": 96,
+        "confirmed_by_arm": {
+          "candidate": 18,
+          "frozen_r21": 26,
+          "independent_comparator": 26,
+          "schedule_broadcast": 26
+        },
+        "decision": "meets",
+        "grant": "valid",
+        "issue_detail": [],
+        "issues": [],
+        "observer_channel_entries": {
+          "registry": 3,
+          "route": 94
+        },
+        "savings": "4/13",
+        "source": "exact",
+        "traffic": "meets"
+      },
+      "grant": "valid",
+      "issues": [
+        "challenge_structure_invalid"
+      ],
+      "post_score_bundles": [],
+      "pre_score_bundles": [
+        "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b"
+      ],
+      "published": "recorded",
+      "read_history_sha256": null,
+      "read_verified": false,
+      "source": "exact"
+    },
+    "pinned_reader_role_does_not_authorize_current_read": {
+      "admission": "withheld",
+      "confirmed": 96,
+      "current_candidate": null,
+      "current_checkpoint_pin": null,
+      "decision": "inconclusive",
+      "first_bundle_sha256": "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b",
+      "first_candidate": 18,
+      "first_checkpoint_pin": "9331eafeb31cd7424a820f7686020db9ad3c8e29420b5d5111b0898b8f7e986f",
+      "first_replay": {
+        "broadcast": 26,
+        "cancelled_before_send": 1,
+        "candidate": 18,
+        "confirmed_attempts": 96,
+        "confirmed_by_arm": {
+          "candidate": 18,
+          "frozen_r21": 26,
+          "independent_comparator": 26,
+          "schedule_broadcast": 26
+        },
+        "decision": "meets",
+        "grant": "valid",
+        "issue_detail": [],
+        "issues": [],
+        "observer_channel_entries": {
+          "registry": 3,
+          "route": 94
+        },
+        "savings": "4/13",
+        "source": "exact",
+        "traffic": "meets"
+      },
+      "grant": "valid",
+      "issues": [
+        "authority_scope_mismatch"
+      ],
+      "post_score_bundles": [],
+      "pre_score_bundles": [
+        "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b"
+      ],
+      "published": "recorded",
+      "read_history_sha256": null,
+      "read_verified": false,
+      "source": "exact"
+    },
+    "untrusted_authority_pin": {
+      "admission": "withheld",
+      "confirmed": 96,
+      "current_candidate": null,
+      "current_checkpoint_pin": null,
+      "decision": "inconclusive",
+      "first_bundle_sha256": "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b",
+      "first_candidate": 18,
+      "first_checkpoint_pin": "9331eafeb31cd7424a820f7686020db9ad3c8e29420b5d5111b0898b8f7e986f",
+      "first_replay": {
+        "broadcast": 26,
+        "cancelled_before_send": 1,
+        "candidate": 18,
+        "confirmed_attempts": 96,
+        "confirmed_by_arm": {
+          "candidate": 18,
+          "frozen_r21": 26,
+          "independent_comparator": 26,
+          "schedule_broadcast": 26
+        },
+        "decision": "meets",
+        "grant": "valid",
+        "issue_detail": [],
+        "issues": [],
+        "observer_channel_entries": {
+          "registry": 3,
+          "route": 94
+        },
+        "savings": "4/13",
+        "source": "exact",
+        "traffic": "meets"
+      },
+      "grant": "valid",
+      "issues": [
+        "authority_pin_mismatch"
+      ],
+      "post_score_bundles": [],
+      "pre_score_bundles": [
+        "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b"
+      ],
+      "published": "recorded",
+      "read_history_sha256": null,
+      "read_verified": false,
+      "source": "exact"
+    },
+    "untrusted_challenge_pin_with_source_loss": {
+      "admission": "withheld",
+      "confirmed": 96,
+      "current_candidate": null,
+      "current_checkpoint_pin": null,
+      "decision": "misses",
+      "first_bundle_sha256": "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b",
+      "first_candidate": 18,
+      "first_checkpoint_pin": "9331eafeb31cd7424a820f7686020db9ad3c8e29420b5d5111b0898b8f7e986f",
+      "first_replay": {
+        "broadcast": 26,
+        "cancelled_before_send": 1,
+        "candidate": 18,
+        "confirmed_attempts": 96,
+        "confirmed_by_arm": {
+          "candidate": 18,
+          "frozen_r21": 26,
+          "independent_comparator": 26,
+          "schedule_broadcast": 26
+        },
+        "decision": "misses",
+        "grant": "valid",
+        "issue_detail": [],
+        "issues": [],
+        "observer_channel_entries": {
+          "registry": 3,
+          "route": 94
+        },
+        "savings": "4/13",
+        "source": "loss",
+        "traffic": "meets"
+      },
+      "grant": "valid",
+      "issues": [
+        "challenge_pin_mismatch"
+      ],
+      "post_score_bundles": [],
+      "pre_score_bundles": [
+        "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b"
+      ],
+      "published": "recorded",
+      "read_history_sha256": null,
+      "read_verified": false,
+      "source": "loss"
+    }
+  },
+  "empirical_primary_credit": 0,
+  "observed_field_assignments": 0,
+  "scope": "disclosed_synthetic_current_read_authorization"
+}
