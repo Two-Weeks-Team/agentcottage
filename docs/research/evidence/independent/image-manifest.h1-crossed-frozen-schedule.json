@@ -1,0 +1,174 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "summary",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-frozen-schedule/qualification/summary.json",
+      "head": "dcfb2bc40530af34cde50819cd92fa01e624a04b",
+      "sha256": "11edfa612dbe57e1fd1695df0713689fe1071b24bd650a942e8bed4cdc408d6f",
+      "provenance": "Four exact scoped synthetic control outcomes."
+    },
+    {
+      "id": "first",
+      "kind": "first_traces",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-frozen-schedule/qualification/first.tar.gz",
+      "head": "dcfb2bc40530af34cde50819cd92fa01e624a04b",
+      "sha256": "0773d95117cb7a18ada9239b3e461543e432e8bad5fe301bd180765f2dfbaf1d",
+      "provenance": "122 exact first invocation receipts and source records."
+    },
+    {
+      "id": "red",
+      "kind": "first_traces",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-frozen-schedule/qualification/red.tar.gz",
+      "head": "dcfb2bc40530af34cde50819cd92fa01e624a04b",
+      "sha256": "311c8d4708fe3ec7b4584037438efec6db4f358adc714488f925dbe8b5afd6d3",
+      "provenance": "Preserved prior refusal and new-command red control."
+    },
+    {
+      "id": "patch",
+      "kind": "build_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-frozen-schedule/frozen-schedule-admission.patch",
+      "head": "dcfb2bc40530af34cde50819cd92fa01e624a04b",
+      "sha256": "cab61e2eff104d67b4cd59917e5ba74308de8034ae8f86dc0ab5c8256f55dd2c",
+      "provenance": "Exact stacked patch for the frozen schedule join."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-frozen-schedule/qualification/SHA256SUMS",
+      "head": "dcfb2bc40530af34cde50819cd92fa01e624a04b",
+      "sha256": "2ee9744d6bafd743331f6b18388a39c1ee6c0fe82b6ac48b213157e4422dd95b",
+      "provenance": "Patch and artifact digest set."
+    },
+    {
+      "id": "plan",
+      "kind": "design",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-frozen-schedule/PLAN.md",
+      "head": "dcfb2bc40530af34cde50819cd92fa01e624a04b",
+      "sha256": "f9bb26ce6166886ac6642955dae7924defdfae99127d55bb890fb39767558d8f",
+      "provenance": "Frozen sequence, baseline and expected comparisons."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-frozen-schedule/qualification/render.py",
+      "head": "dcfb2bc40530af34cde50819cd92fa01e624a04b",
+      "sha256": "90b785449bb58e2e6b4486bacb8480568544a87dcade9ef5750df46e099987af",
+      "provenance": "Renderer uses only the retained development summary."
+    },
+    {
+      "id": "image",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-frozen-schedule/qualification/frozen-qualification.png",
+      "head": "dcfb2bc40530af34cde50819cd92fa01e624a04b",
+      "sha256": "3ec5b121248e272206b6c4511164061dca52147ff418d32909df055dd5d077ac",
+      "provenance": "Byte-reproduced static qualification figure."
+    },
+    {
+      "id": "log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-frozen-schedule/qualification/verification.log",
+      "head": "dcfb2bc40530af34cde50819cd92fa01e624a04b",
+      "sha256": "b2dec5c2a79401d4945fb9bb92d2ed6d042151fa33d6b043d58b349fe99809a1",
+      "provenance": "Locked builds, suite, replays and artifact comparisons."
+    },
+    {
+      "id": "render-log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-frozen-schedule/qualification/render.log",
+      "head": "dcfb2bc40530af34cde50819cd92fa01e624a04b",
+      "sha256": "4d3eca3ccd789a0ea3982b1512dc16b67bbabb85b9cd0bc9680f49354ff5c72d",
+      "provenance": "Portable render and image comparisons."
+    },
+    {
+      "id": "record",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-crossed-frozen-schedule/qualification/README.md",
+      "head": "dcfb2bc40530af34cde50819cd92fa01e624a04b",
+      "sha256": "82a19caea6a17b7146d5d97acda1e340afc738cd11e307c4c09f5b28c06c6e8a",
+      "provenance": "Local verifier record and remaining scope."
+    }
+  ],
+  "commands": [
+    {
+      "id": "run",
+      "purpose": "replay",
+      "status": "historical_record",
+      "shell": "timeout 55 python -B \"$review/docs/research/development/h1-crossed-frozen-schedule/qualify.py\" \"$binary\" \"$frozen\" \"$projection\" \"$diagnostic_archive\" \"$reached_archive\" \"$out\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Runs the already disclosed synthetic schedule cell in the pinned source archive."
+    },
+    {
+      "id": "render",
+      "purpose": "render",
+      "status": "historical_record",
+      "shell": "env MPLCONFIGDIR=./.mpl timeout 25 python -B docs/research/development/h1-crossed-frozen-schedule/qualification/render.py docs/research/development/h1-crossed-frozen-schedule/qualification/summary.json ./frozen-qualification-replay.png",
+      "record_refs": [
+        "render-log"
+      ],
+      "limits": "Run with Python 3.12.4 and Matplotlib 3.10.8 from the archive root."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "frozen-schedule-carrier-development",
+      "claim_id": "H1-DEV-ACTUAL-FROZEN-SCHEDULE-JOIN",
+      "statement": "The already disclosed signed R2.1 schedule run qualifies three H1 comparisons at 18 versus 26 charges. A reached late duplicate or exact modern replacement qualifies zero. Changing literal frozen input halts grading. All four controls preserve the 94 physical attempts.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Fixed synthetic reached-only fixture with the unchanged frozen schedule binary",
+      "status": "verified",
+      "run_id": "crossed-frozen-schedule-qualification-20261208",
+      "exact_head": "dcfb2bc40530af34cde50819cd92fa01e624a04b",
+      "source_refs": [
+        "summary",
+        "first",
+        "red",
+        "patch",
+        "plan"
+      ],
+      "manifest_refs": [
+        "checksums"
+      ],
+      "command_ids": [
+        "run",
+        "render"
+      ],
+      "data_selector": "All four control rows in the exact summary, with paired comparison count, charged attempts and H2 availability.",
+      "limits": "No empirical primary credit. The fourth arm is a disclosed synthetic companion record. Actual custody, capture, field efficiency and external review remain open.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T01:43:48Z",
+        "sanitization": "Contains only disclosed synthetic outcome aggregates."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree that ran the qualification",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T01:44:01Z",
+        "outcome": "passed",
+        "checks": "Opened the figure, matched all four comparisons and denominators to the source, and verified two renders byte for byte.",
+        "attestation_refs": [
+          "log",
+          "render-log",
+          "record"
+        ]
+      }
+    }
+  ]
+}
