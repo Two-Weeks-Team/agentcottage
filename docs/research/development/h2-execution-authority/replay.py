@@ -6,12 +6,14 @@ from pathlib import Path
 import sqlite3
 import sys
 
+from guard import execute
 from ledger import advance, connect, transition
 from test_guard import ContendingAuthority, ORACLE, encode, inputs, observation, prepare, run
 
 
-def observe_case(reader, worker, target, authority, receipt):
-    execution = run(worker, target, authority, receipt)
+def observe_case(reader, worker, target, authority, receipt, *, pin=None):
+    actual_pin = sha256(receipt).hexdigest()
+    execution = execute(worker, target, authority, receipt, pin if pin is not None else actual_pin)
     read = observation(reader, target)
     physical = target / "effect.json"
     if read["bytes"] is None:
@@ -21,7 +23,7 @@ def observe_case(reader, worker, target, authority, receipt):
         assert physical.read_bytes() == read["bytes"].encode()
         assert sha256(physical.read_bytes()).hexdigest() == read["sha256"]
         day = json.loads(read["bytes"])["day"]
-    return {"receipt": receipt.decode(), "receipt_sha256": sha256(receipt).hexdigest(),
+    return {"receipt": receipt.decode(), "receipt_sha256": actual_pin,
             "execution": execution, "readback": read, "observed_day": day}
 
 
@@ -36,9 +38,10 @@ def standard_cases(reader, worker, inquiry, output):
     target, authority, old = prepare(output, "restore", inquiry)
     advance(authority, "refused")
     advance(authority, "granted")
-    cases["restore_old_inquiry"] = observe_case(reader, worker, target, authority, old)
+    pins = ORACLE["restore_receipt_pins"]
+    cases["restore_old_inquiry"] = observe_case(reader, worker, target, authority, old, pin=pins["epoch_4"])
     newer = encode({**json.loads(old), "epoch": 6})
-    cases["restore_new_inquiry"] = observe_case(reader, worker, target, authority, newer)
+    cases["restore_new_inquiry"] = observe_case(reader, worker, target, authority, newer, pin=pins["epoch_6"])
     for name, case in cases.items():
         execution = case["execution"]
         actual = {"grant": execution["grant"], "started": execution["started"], "observed_day": case["observed_day"]}

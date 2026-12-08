@@ -121,17 +121,29 @@ class AuthorityBoundary(unittest.TestCase):
         reader, worker, inquiry = inputs()
         with TemporaryDirectory() as scratch:
             target, authority, prior = prepare(Path(scratch), "restore", inquiry)
+            pins = ORACLE["restore_receipt_pins"]
             advance(authority, "refused")
             advance(authority, "granted")
-            old_result = run(worker, target, authority, prior)
+            old_result = execute(worker, target, authority, prior, pins["epoch_4"])
             self.assertFalse(old_result["started"])
             self.assertEqual(old_result["grant"], "stale")
             self.assertEqual((old_result["requested_epoch"], old_result["observed_epoch"]), (4, 6))
             self.assertIsNone(observation(reader, target)["bytes"])
             new_receipt = encode({**json.loads(prior), "epoch": 6})
-            result = run(worker, target, authority, new_receipt)
+            result = execute(worker, target, authority, new_receipt, pins["epoch_6"])
             self.assertTrue(result["started"])
             self.assertEqual(json.loads(observation(reader, target)["bytes"])["day"], ORACLE["inquiry_day"])
+
+    def test_new_epoch_bytes_with_the_original_pin_cannot_start(self):
+        reader, worker, inquiry = inputs()
+        with TemporaryDirectory() as scratch:
+            target, authority, prior = prepare(Path(scratch), "restore", inquiry)
+            advance(authority, "refused")
+            advance(authority, "granted")
+            rebound = encode({**json.loads(prior), "epoch": 6})
+            with self.assertRaisesRegex(ValueError, "inquiry digest mismatch"):
+                execute(worker, target, authority, rebound, ORACLE["restore_receipt_pins"]["epoch_4"])
+            self.assertIsNone(observation(reader, target)["bytes"])
 
     def test_authority_writer_first_holds_effect_then_old_request_is_stale(self):
         reader, worker, inquiry = inputs()
