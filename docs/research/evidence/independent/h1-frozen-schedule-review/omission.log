@@ -1,0 +1,11 @@
+cwd: /tmp/agentcottage-frozen-join-replay.9l11lOWA
+timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/h1-frozen-schedule-review/check_omission.py docs/research/r2/target/release/agentcottage-research /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-frozen-schedule/qualification/first.tar.gz ./review-omission-b
+{"accepted_processes":47,"cli_exit":1,"confirmed_physical_attempts":94,"h1_graded":false,"h2_graded":false,"kind":"frozen_phase_mismatch","run":"relay-0001-erased-1-complete.schedule_broadcast.public-closure-0","stdout_sha256":"43eda2e3edfda901af4917caf403de56959b87c15abe8691e7d57d2bdeaed85f"}
+exit=0
+diff -qr /tmp/agentcottage-frozen-join.uBV5o67m/review-omission-a /tmp/agentcottage-frozen-join-replay.9l11lOWA/review-omission-b
+exit=0
+shasum -a 256 /tmp/agentcottage-frozen-join-replay.9l11lOWA/review-omission-b/summary.json /tmp/agentcottage-frozen-join-replay.9l11lOWA/docs/research/r2/target/release/agentcottage-research /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-frozen-schedule/qualification/first.tar.gz
+d6d5da1a3ff902442646c6780086c9e55db65f7aa657db0118f797f2e5a690f5  /tmp/agentcottage-frozen-join-replay.9l11lOWA/review-omission-b/summary.json
+003baa82c0cc5c99f714d095dc4472974a93e28f717641a88fa0e6327cae03df  /tmp/agentcottage-frozen-join-replay.9l11lOWA/docs/research/r2/target/release/agentcottage-research
+0773d95117cb7a18ada9239b3e461543e432e8bad5fe301bd180765f2dfbaf1d  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-frozen-schedule/qualification/first.tar.gz
+exit=0

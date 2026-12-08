@@ -1,0 +1,7 @@
+cwd: disposable render root with repository-relative files
+env MPLCONFIGDIR=./.mpl timeout 25 python -B docs/research/development/h1-frozen-selective-crossed/render.py docs/research/development/h1-frozen-selective-crossed/summary.json ./frozen-selective-replay.png
+Matplotlib is building the font cache; this may take a moment.
+exit=0
+replay exit=0, cmp exit=0
+cb43721232cf97fc8ed7278de2fd9eddd73b18e8e01b8dc77da7c391f31394fc  ./frozen-selective-replay.png
+cb43721232cf97fc8ed7278de2fd9eddd73b18e8e01b8dc77da7c391f31394fc  ./frozen-selective-second.png

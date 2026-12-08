@@ -1,0 +1,21 @@
+/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -c import\ cryptography,sys,matplotlib\;\ print\(sys.version,cryptography.__version__,matplotlib.__version__\)
+3.12.4 (main, Jun 25 2024, 18:57:13) [Clang 15.0.0 (clang-1500.3.9.4)] 48.0.0 3.10.8
+exit=0
+cmp /tmp/agentcottage-frozen-join.uBV5o67m/docs/research/r2/target/release/agentcottage-research /tmp/agentcottage-frozen-join-replay.9l11lOWA/docs/research/r2/target/release/agentcottage-research
+exit=0
+cwd: /tmp/agentcottage-frozen-join-replay.9l11lOWA
+timeout 55 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-frozen-selective-crossed/replay.py docs/research/r2/target/release/agentcottage-research /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen /tmp/agentcottage-crossed-carrier.ILoawqIG/frozen-projection.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-frozen-schedule/qualification/first.tar.gz /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-registry-claim-reconstruction/argv-and-streams.jsonl ./frozen-selective-repeat
+{"canonical":{"charges":{"candidate":18,"frozen_r21":16,"independent_comparator":26,"schedule_broadcast":26},"comparisons":3,"disposition":"passed","exit":1,"h2_assigned":48,"physical":86,"registry_attempts":4,"registry_issues":[],"stdout_sha256":"b9b5b19fb07ea7369c7f5e80e677f18c88a7a270bed535e0477209be650bd240"},"empirical_primary_credit":0,"historical_missing_reads_repaired":0,"historical_physical_attempts":94,"new_modeled_registry_attempts":3,"retired_routes_in_new_fixture":11,"scope":"disclosed_synthetic_complete_registry_frozen_selective","whitespace":{"charges":{"candidate":18,"frozen_r21":16,"independent_comparator":26,"schedule_broadcast":26},"comparisons":0,"disposition":"inconclusive","exit":1,"h2_assigned":48,"physical":86,"registry_attempts":4,"registry_issues":[{"kind":"registry_reply_mismatch","request_sha256":"ec2b914f40a1ecb2e828a6005ebb3feb8ca79d8a473af9f78fd919dbc62f8e91","run":"relay-0001-erased-1-complete.frozen_r21.public-closure-2"}],"stdout_sha256":"b971192e23f9edc812c8de2ffb6f1cff745f0af28b1922833b8f9184b2e3adc0"}}
+exit=0
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+diff -qr /tmp/agentcottage-frozen-join.uBV5o67m/frozen-selective-first /tmp/agentcottage-frozen-join-replay.9l11lOWA/frozen-selective-repeat
+exit=0
+shasum -a 256 /tmp/agentcottage-frozen-join.uBV5o67m/frozen-selective-first/summary.json /tmp/agentcottage-frozen-join-replay.9l11lOWA/docs/research/r2/target/release/agentcottage-research /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen /tmp/agentcottage-crossed-carrier.ILoawqIG/frozen-projection.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-frozen-schedule/qualification/first.tar.gz /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-registry-claim-reconstruction/argv-and-streams.jsonl
+652ab1709be0b9ec6cc1075f00aaa0c9d337771201e7dd7a09938f5a18c69c18  /tmp/agentcottage-frozen-join.uBV5o67m/frozen-selective-first/summary.json
+003baa82c0cc5c99f714d095dc4472974a93e28f717641a88fa0e6327cae03df  /tmp/agentcottage-frozen-join-replay.9l11lOWA/docs/research/r2/target/release/agentcottage-research
+9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83  /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen
+c5a959ecf2d45f0e7468644a724823a67c9937cf70f306263dadc6e92f4e2dbe  /tmp/agentcottage-crossed-carrier.ILoawqIG/frozen-projection.py
+0773d95117cb7a18ada9239b3e461543e432e8bad5fe301bd180765f2dfbaf1d  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-frozen-schedule/qualification/first.tar.gz
+4f9837561619b9855dc8db3aac0b5dbf9f577225a163697f97e6aecfe69dd9a6  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-registry-claim-reconstruction/argv-and-streams.jsonl
+exit=0
+     101
