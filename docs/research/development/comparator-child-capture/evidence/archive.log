@@ -1,0 +1,26 @@
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+head=101c79805fe40641e47cb449125dbbc027359998
++zsh:10> mkdir /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact
++zsh:11> git archive 101c79805fe40641e47cb449125dbbc027359998 -- docs/research/development/comparator-child-capture
++zsh:12> tar -xf /private/tmp/agentcottage-comparator-capture.YgqCxHc5/verifier.tar -C /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact
++zsh:13> exact=/private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact/docs/research/development/comparator-child-capture
++zsh:14> timeout 20 python3 -B /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact/docs/research/development/comparator-child-capture/capture.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact-capture
++zsh:15> cmp /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact/docs/research/development/comparator-child-capture/evidence/first-capture.json /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact-capture/capture.json
++zsh:16> sha=+zsh:16> shasum -a 256 /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact-capture/capture.json
++zsh:16> sha=+zsh:16> cut -d ' ' -f 1
++zsh:16> sha=fe1f2ae4dd1e84a4ee2209a47cb1284e3d765268ad903df5abdc0b5228ccb537
++zsh:17> timeout 20 python3 -B /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact/docs/research/development/comparator-child-capture/verify.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact-capture/capture.json fe1f2ae4dd1e84a4ee2209a47cb1284e3d765268ad903df5abdc0b5228ccb537
++zsh:18> cmp /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact/docs/research/development/comparator-child-capture/evidence/first-report.json /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact-report.json
++zsh:19> timeout 20 python3 -B /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact/docs/research/development/comparator-child-capture/test_verify.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact-capture/capture.json -v
+test_observed_stand_in (__main__.CaptureOracle.test_observed_stand_in) ... ok
+test_repinned_invalid_controls (__main__.CaptureOracle.test_repinned_invalid_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.575s
+
+OK
++zsh:20> shasum -a 256 /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact-capture/capture.json /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact-report.json
+fe1f2ae4dd1e84a4ee2209a47cb1284e3d765268ad903df5abdc0b5228ccb537  /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact-capture/capture.json
+ee7c4e66aa5521d170a8a473f8c64a6735622cddfc5a74d34e3179905e616108  /private/tmp/agentcottage-comparator-capture.YgqCxHc5/exact-report.json
++zsh:21> set +x
+clean export, replay, byte comparisons and all test controls exited 0
