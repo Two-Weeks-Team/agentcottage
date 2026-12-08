@@ -23,3 +23,14 @@ class PilotAdmission(unittest.TestCase):
                 self.assertEqual(row["operating_authorization_verified"], 0)
                 self.assertEqual(row["empirical_episodes_admitted"], 0)
                 self.assertEqual(row["real_starts_requested"], 0)
+
+    def test_shared_subject_namespace_and_explicit_withdrawal_status(self):
+        oracle = json.loads(Path(__file__).with_name("binding-oracle.json").read_bytes())
+        report, _ = replay(Path(os.environ["H3_DISCLOSED_RELEASE"]), Path(os.environ["H3_DISCLOSED_PLAN"]), binding=True)
+        self.assertEqual(report["empirical_episodes_admitted"], 0)
+        self.assertEqual(report["cases"].keys(), oracle["cases"].keys())
+        for name, case in oracle["cases"].items():
+            with self.subTest(case=name):
+                row = report["cases"][name]
+                self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+                self.assertEqual(row["real_starts_requested"], 0)

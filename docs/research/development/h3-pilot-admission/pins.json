@@ -12,6 +12,7 @@
     "role_public_keys": {
       "enrollment_steward": "9ae22ca75caf86f4371354cfc99b08cfc895db8605842ef655dfe5889e853aa7",
       "scope_approver": "712702a62a36a0d4ff5569b1e688387f8f9dce46c237e16c4c679448ebe3aa5a"
-    }
+    },
+    "subject_namespace": "synthetic-pilot-subject-linkage"
   }
 }

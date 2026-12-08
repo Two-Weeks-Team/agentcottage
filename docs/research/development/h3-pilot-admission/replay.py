@@ -94,22 +94,29 @@ def mutations(rows, envelope, case):
     return rows, envelope
 
 
-def replay(binary, fixture):
+def replay(binary, fixture, binding=False):
     pins = json.loads((HERE / "pins.json").read_bytes())
     plan_bytes = fixture.read_bytes()
     validated = checked_structure(binary, plan_bytes, pins)
     plan = json.loads(plan_bytes)
     rows, envelope, first_at = fixture_bodies(plan)
     results, receipts = {}, {}
-    for name, case in json.loads((HERE / "oracle.json").read_bytes())["cases"].items():
+    oracle = "binding-oracle.json" if binding else "oracle.json"
+    namespace = pins["authority"]["subject_namespace"]
+    for name, case in json.loads((HERE / oracle).read_bytes())["cases"].items():
         modified_roster, modified_scope = mutations(rows, envelope, case)
-        enrollment = sign("enrollment_steward", pins, {"rows": modified_roster}, first_at - 1,
+        if case.get("missing_withdrawal_disposition"):
+            del modified_roster[0]["withdrawn_at_ms"]
+        roster = {"rows": modified_roster, "subject_namespace": "other-namespace" if case.get("enrollment_namespace_wrong") else namespace}
+        modified_scope["subject_namespace"] = "other-namespace" if case.get("scope_namespace_wrong") else namespace
+        enrollment = sign("enrollment_steward", pins, roster, first_at - 1,
                           corrupt=case.get("bad_signature", False))
         scope = sign("scope_approver", pins, modified_scope, first_at if case.get("late_scope") else first_at - 1,
                      phase="confirmation" if case.get("wrong_phase") else "feasibility")
         results[name] = assess(plan_bytes, validated, pins, enrollment, scope)
         receipts[name] = {"enrollment": json.loads(enrollment), "scope": json.loads(scope)}
-    return {"scope": "synthetic_h3_pilot_pre_admission", "locked_structure": validated,
+    label = "synthetic_h3_subject_linkage_preflight" if binding else "synthetic_h3_pilot_pre_admission"
+    return {"scope": label, "locked_structure": validated,
             "empirical_episodes_admitted": 0, "real_starts_requested": 0, "cases": results}, receipts
 
 
@@ -118,8 +125,9 @@ if __name__ == "__main__":
     parser.add_argument("binary", type=Path)
     parser.add_argument("fixture", type=Path)
     parser.add_argument("--receipts", type=Path)
+    parser.add_argument("--binding", action="store_true", help="Replay the subject linkage and withdrawal encoding controls")
     args = parser.parse_args()
-    report, signed = replay(args.binary, args.fixture)
+    report, signed = replay(args.binary, args.fixture, binding=args.binding)
     if args.receipts:
         args.receipts.write_text(json.dumps(signed, sort_keys=True, indent=2) + "\n")
     print(json.dumps(report, sort_keys=True, indent=2))

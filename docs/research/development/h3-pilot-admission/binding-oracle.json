@@ -1,0 +1,10 @@
+{
+  "columns": ["admission", "blocks", "episodes", "slots", "issues"],
+  "cases": {
+    "same_independently_pinned_subject_linkage": {"expected": ["qualified_fixture", 6, 18, 36, []]},
+    "role_scope_uses_foreign_subject_namespace": {"scope_namespace_wrong": true, "measurement_operator": true, "expected": ["withheld", 6, 18, 36, ["scope_namespace_mismatch"]]},
+    "enrollment_uses_foreign_subject_namespace": {"enrollment_namespace_wrong": true, "expected": ["withheld", 6, 18, 36, ["enrollment_namespace_mismatch"]]},
+    "withheld_scope_preserves_separately_bound_withdrawal": {"scope_namespace_wrong": true, "withdrawal": true, "expected": ["withheld", 6, 18, 36, ["known_withdrawal", "scope_namespace_mismatch"]]},
+    "withdrawal_disposition_omitted": {"missing_withdrawal_disposition": true, "expected": ["withheld", 6, 18, 36, ["enrollment_structure_invalid", "missing_enrollment"]]}
+  }
+}
