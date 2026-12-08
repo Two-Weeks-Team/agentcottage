@@ -18,6 +18,8 @@ View order leaves the result unchanged. One view or an extra undeclared view wit
 
 For the prospective Stage 1 handoff, both fixture alternatives share the same launch assignments, windows and registry stop reference. The recorded registry closes with three dispositions and the alternate closes empty. The eventual scorer needs an independently recorded, durable first observation commitment and a process for retaining both versions when scoped receipts disagree. [Exact closure comparison and proposed handoff](OBSERVATION-HANDOFF.md)
 
+The first project-internal replay confirmed the recorded results and identified a malformed cost row that aborted the report before the 96 confirmed charges and independent safety failures were returned. The correction validates row shape and preserves the available facts while withholding the score. The regression first failed with an exception. The corrected archive passed four test methods across 20 fixture cases plus the optimized interpreter check. The separate signed pending example retains 96 confirmed contacts, zero canceled reservations and one unresolved boundary while withholding the comparison. [Initial independent review](../../evidence/independent/h1-observer-cost-join-review/INITIAL-REVIEW-RESPONSE.json) · [Malformed-input report](malformed.json) · [Regression Red](malformed-red.log) · [Pending-boundary report](pending.json) · [Final exact commands and exits](final-verification.log)
+
 ## Reproduce
 
 Use Python 3.12.4, cryptography 48.0.0 and Matplotlib 3.10.8 with DejaVu Sans. The first report and view report are byte-identical in the exact replay. The prior standalone signature and coverage report is also byte-identical.
@@ -26,7 +28,7 @@ Use Python 3.12.4, cryptography 48.0.0 and Matplotlib 3.10.8 with DejaVu Sans. T
 set -eu
 lane=docs/research/development/h1-observer-cost-join
 prior=docs/research/evidence/independent/h1-transport-coverage
-head=5026bef65d02d6bbbdcbbab9241e947ad49f10dc
+head=c8a66c78185dcc63426f7e6da084e1548fad8b6d
 source=dd5f82e028a369d8374ffcb0aab15e492ba923f5
 source_path=docs/research/development/h1-transport-coverage/first.tar.gz
 scratch=$(mktemp -d)
@@ -44,6 +46,12 @@ timeout 15 python3 -B replay.py "$scratch/reference" > "$scratch/first.json"
 timeout 15 python3 -B replay.py "$scratch/reference" --view-scope > "$scratch/views.json"
 cmp "$scratch/first.json" first.json
 cmp "$scratch/views.json" views.json
+timeout 15 python3 -B replay.py "$scratch/reference" --malformed > "$scratch/malformed.json"
+timeout 12 python3 -B pending_replay.py "$scratch/reference" > "$scratch/pending.json"
+timeout 10 python3 -B inspect_closure.py "$scratch/reference" "$scratch/source.tar.gz" > "$scratch/closure.json"
+cmp "$scratch/malformed.json" malformed.json
+cmp "$scratch/pending.json" pending.json
+cmp "$scratch/closure.json" closure-comparison.json
 timeout 45 python3 -B render.py "$scratch/first.json" "$scratch/figure.png"
 cmp "$scratch/figure.png" observer-cost-join.png
 ```

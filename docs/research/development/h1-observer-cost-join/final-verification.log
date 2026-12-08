@@ -1,0 +1,37 @@
++zsh:10> git archive c8a66c78185dcc63426f7e6da084e1548fad8b6d -- docs/research/development/h1-observer-cost-join docs/research/evidence/independent/h1-transport-coverage
++zsh:11> tar -xf /tmp/agentcottage-field-receipt.AEAa7P/final.tar -C /tmp/agentcottage-field-receipt.AEAa7P/final
++zsh:12> timeout 12 python3 -B /tmp/agentcottage-field-receipt.AEAa7P/final/docs/research/evidence/independent/h1-transport-coverage/check_coverage.py /tmp/agentcottage-field-receipt.AEAa7P/reference
++zsh:13> cmp /tmp/agentcottage-field-receipt.AEAa7P/final-prior.json /tmp/agentcottage-field-receipt.AEAa7P/final/docs/research/evidence/independent/h1-transport-coverage/first.json
++zsh:14> cd /tmp/agentcottage-field-receipt.AEAa7P/final/docs/research/development/h1-observer-cost-join
++zsh:14> AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-field-receipt.AEAa7P/reference timeout 12 python3 -B -m unittest -v test_join
+test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) ... ok
+test_malformed_rows_preserve_observed_charges_and_independent_safety (test_join.CostJoin.test_malformed_rows_preserve_observed_charges_and_independent_safety) ... ok
+test_missing_or_extra_views_withhold_scoring (test_join.CostJoin.test_missing_or_extra_views_withhold_scoring) ... ok
+test_optimized_python_cannot_skip_observer_validation (test_join.CostJoin.test_optimized_python_cannot_skip_observer_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.153s
+
+OK
++zsh:14> timeout 15 python3 -B replay.py /tmp/agentcottage-field-receipt.AEAa7P/reference
++zsh:14> timeout 15 python3 -B replay.py /tmp/agentcottage-field-receipt.AEAa7P/reference --view-scope
++zsh:14> timeout 15 python3 -B replay.py /tmp/agentcottage-field-receipt.AEAa7P/reference --malformed
++zsh:14> timeout 12 python3 -B pending_replay.py /tmp/agentcottage-field-receipt.AEAa7P/reference
++zsh:14> timeout 10 python3 -B inspect_closure.py /tmp/agentcottage-field-receipt.AEAa7P/reference /tmp/agentcottage-field-receipt.AEAa7P/first.tar.gz
++zsh:14> cmp /tmp/agentcottage-field-receipt.AEAa7P/final-first.json first.json
++zsh:14> cmp /tmp/agentcottage-field-receipt.AEAa7P/final-views.json views.json
++zsh:14> cmp /tmp/agentcottage-field-receipt.AEAa7P/final-malformed.json malformed.json
++zsh:14> cmp /tmp/agentcottage-field-receipt.AEAa7P/final-pending.json pending.json
++zsh:14> cmp /tmp/agentcottage-field-receipt.AEAa7P/final-closure.json closure-comparison.json
++zsh:14> timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B render.py /tmp/agentcottage-field-receipt.AEAa7P/final-first.json /tmp/agentcottage-field-receipt.AEAa7P/final-figure.png
++zsh:14> cmp /tmp/agentcottage-field-receipt.AEAa7P/final-figure.png observer-cost-join.png
++zsh:15> shasum -a 256 /tmp/agentcottage-field-receipt.AEAa7P/final-prior.json /tmp/agentcottage-field-receipt.AEAa7P/final-first.json /tmp/agentcottage-field-receipt.AEAa7P/final-views.json /tmp/agentcottage-field-receipt.AEAa7P/final-malformed.json /tmp/agentcottage-field-receipt.AEAa7P/final-pending.json /tmp/agentcottage-field-receipt.AEAa7P/final-closure.json /tmp/agentcottage-field-receipt.AEAa7P/final-figure.png
+fdceb0fb9ab75f754a23b23882683b88d1b48ddccbdd46f15de41649ee85cd64  /tmp/agentcottage-field-receipt.AEAa7P/final-prior.json
+318f7dd37f2c40ab3e2c6418b1a76943847c49da00e55a6467b708a4362bb2b5  /tmp/agentcottage-field-receipt.AEAa7P/final-first.json
+a357cc55ecf276dc028b1ea327586f83e9bd7a636eae991b485b9240462025fc  /tmp/agentcottage-field-receipt.AEAa7P/final-views.json
+ade81d95735c234bc74605daf9866dbcb44884384fdd95f3eba657b4c5e28cc4  /tmp/agentcottage-field-receipt.AEAa7P/final-malformed.json
+3f086d6b6fad60bcb0bc45e9b26f4f86be6291b10b0d463a197282b55c50c0b1  /tmp/agentcottage-field-receipt.AEAa7P/final-pending.json
+cfc8a83d61553d03842e38a412ca159a524a384e701bb5133a7478e665bcc47e  /tmp/agentcottage-field-receipt.AEAa7P/final-closure.json
+85c0b5ca84b68225e6882c2b2ebcd5c0bc7669239b3d0e170c35257babbe79f3  /tmp/agentcottage-field-receipt.AEAa7P/final-figure.png
++zsh:16> set +x
+exit=0
