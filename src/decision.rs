@@ -1,5 +1,6 @@
 use crate::{
-    Error, FixtureCaller, Ledger, WikiOperation, WikiScope, Window, attention, sha256, wiki,
+    Error, FixtureCaller, Ledger, WikiOperation, WikiScope, Window, appointment, attention, sha256,
+    wiki,
 };
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 
@@ -131,22 +132,7 @@ impl Ledger {
         owner: &FixtureCaller,
         grant: &CaseStartGrant,
     ) -> Result<(), Error> {
-        let inserted = self.connection.execute(
-            "INSERT INTO case_start_grants (id, case_id, principal, valid_from, valid_until)
-             SELECT ?1, id, ?4, ?5, ?6 FROM decision_cases WHERE id = ?2 AND owner = ?3",
-            params![
-                grant.id,
-                grant.case_id,
-                owner.0,
-                grant.principal,
-                grant.window.from,
-                grant.window.until,
-            ],
-        )?;
-        if inserted == 0 {
-            return Err(Error::CaseDenied);
-        }
-        Ok(())
+        record_start_grant(&self.connection, owner, grant)
     }
 
     pub fn revoke_case_start(&self, owner: &FixtureCaller, grant_id: &str) -> Result<(), Error> {
@@ -283,6 +269,29 @@ pub(crate) fn require_owner(case: &ActiveCase, owner: &FixtureCaller) -> Result<
     }
 }
 
+pub(crate) fn record_start_grant(
+    connection: &Connection,
+    owner: &FixtureCaller,
+    grant: &CaseStartGrant,
+) -> Result<(), Error> {
+    let inserted = connection.execute(
+        "INSERT INTO case_start_grants (id, case_id, principal, valid_from, valid_until)
+             SELECT ?1, id, ?4, ?5, ?6 FROM decision_cases WHERE id = ?2 AND owner = ?3",
+        params![
+            grant.id,
+            grant.case_id,
+            owner.0,
+            grant.principal,
+            grant.window.from,
+            grant.window.until,
+        ],
+    )?;
+    if inserted == 0 {
+        return Err(Error::CaseDenied);
+    }
+    Ok(())
+}
+
 fn require_start_grant(
     connection: &Connection,
     case_id: &str,
@@ -307,7 +316,7 @@ fn require_start_grant(
     if !allowed {
         return Err(Error::CaseGrantDenied);
     }
-    Ok(())
+    appointment::check_grant_authority(connection, grant_id, now)
 }
 
 pub(crate) fn resolve_source(

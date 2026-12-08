@@ -147,7 +147,7 @@ pub(crate) fn check_budget_capacity(
     Ok(())
 }
 
-fn cost_receipt(
+pub(crate) fn cost_receipt(
     connection: &Connection,
     execution_id: &str,
 ) -> rusqlite::Result<Option<CostReceipt>> {

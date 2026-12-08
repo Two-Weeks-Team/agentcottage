@@ -1,17 +1,21 @@
+mod appointment;
 mod artifact;
 mod attention;
 mod budget;
 mod claim;
 mod decision;
 mod execution;
+mod settlement;
 mod wiki;
 
+pub use appointment::*;
 pub use artifact::*;
 pub use attention::*;
 pub use budget::*;
 pub use claim::*;
 pub use decision::*;
 pub use execution::*;
+pub use settlement::*;
 pub use wiki::*;
 
 use rusqlite::{Connection, Transaction, TransactionBehavior};
@@ -20,7 +24,8 @@ use std::{path::Path, time::Duration};
 const BASELINE_SCHEMA_VERSION: i64 = 2;
 const DECISION_SCHEMA_VERSION: i64 = 3;
 const EXECUTION_SCHEMA_VERSION: i64 = 4;
-const SCHEMA_VERSION: i64 = 5;
+const ATTENTION_SCHEMA_VERSION: i64 = 5;
+const SCHEMA_VERSION: i64 = 6;
 
 #[derive(Debug, Clone)]
 pub struct FixtureCaller(String);
@@ -71,8 +76,11 @@ impl Ledger {
         if version < EXECUTION_SCHEMA_VERSION {
             tx.execute_batch(include_str!("execution.sql"))?;
         }
-        if version < SCHEMA_VERSION {
+        if version < ATTENTION_SCHEMA_VERSION {
             tx.execute_batch(include_str!("attention.sql"))?;
+        }
+        if version < SCHEMA_VERSION {
+            tx.execute_batch(include_str!("appointments.sql"))?;
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
@@ -143,10 +151,26 @@ pub enum Error {
     ExecutionApprovalBound,
     #[error("execution unavailable to this principal")]
     ExecutionUnavailable,
+    #[error("role or appointment unavailable to this principal")]
+    AppointmentUnavailable,
+    #[error("the role already has a current appointment")]
+    RoleOccupied,
+    #[error("appointment is outside its term, fenced or in a stale authority epoch")]
+    AppointmentInactive,
+    #[error("the grant or execution plan exceeds the appointed role scope")]
+    AppointmentScopeMismatch,
+    #[error("the role authority epoch has reached its limit")]
+    AuthorityEpochExhausted,
+    #[error("connector acknowledgment must match the current cutoff and approved connector")]
+    ConnectorDenied,
     #[error("effect observation requires the approved independent observer")]
     ObserverDenied,
     #[error("effect observation does not match the approved target and result")]
     EffectMismatch,
+    #[error("effect report requires an exact target and valid, current reconciliation evidence")]
+    InvalidEffectReport,
+    #[error("effect report ID is bound to a different observation")]
+    EffectReportConflict,
     #[error("execution budget unavailable to this case owner")]
     BudgetUnavailable,
     #[error("the execution exceeds the available budget")]
