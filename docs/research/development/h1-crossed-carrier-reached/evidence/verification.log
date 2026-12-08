@@ -1,0 +1,36 @@
+cwd: /tmp/agentcottage-crossed-carrier-review.8PK565Bi
+timeout 55 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/check.py docs/research/r2/target/release/agentcottage-research /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-reached-delivery-composition/receipts.tar.gz /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/evidence/first.tar.gz ./reached-carrier-verified
+{"cases":{"duplicate":{"broadcast_charged":26,"candidate_charged":18,"comparisons":0,"disposition":"inconclusive","exit":1,"h2_assigned":48,"issue":"observed proof was on a different assigned route","observed_physical":94,"stdout_sha256":"325159032cf524c728cf3f003dfc2502639c0c0f74c6dfb006a31fef9a115c17"},"legacy-duplicate":{"broadcast_charged":26,"candidate_charged":18,"comparisons":3,"disposition":"passed","exit":1,"h2_assigned":48,"issue":null,"observed_physical":94,"stdout_sha256":"82a40a34648fc91c0a66b6ff34cb59017c22d83d6879dc868278ce5b59979174"},"preload-mode-mismatch":{"broadcast_charged":26,"candidate_charged":18,"comparisons":0,"disposition":"inconclusive","exit":1,"h2_assigned":48,"issue":"startup proof is missing or has the wrong assigned witness roles","observed_physical":94,"stdout_sha256":"1ed73045b18df66f582c590ee14ddf60cc6456c7015787293a9e420f564cb9e5"},"reached":{"broadcast_charged":26,"candidate_charged":18,"comparisons":3,"disposition":"passed","exit":1,"h2_assigned":48,"issue":null,"observed_physical":94,"stdout_sha256":"3f5e62ba73fcbf3733dea31cd948959742e4d2efecc0db05f1c4767552acb51f"}},"duplicate_candidate_transcript_equal":true,"empirical_primary_credit":0,"legacy_historical_bytes_equal":true,"scope":"disclosed_synthetic_reached_carrier_controls"}
+exit=0
+cwd: /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+cmp /tmp/agentcottage-crossed-carrier.ILoawqIG/docs/research/r2/target/release/agentcottage-research /tmp/agentcottage-crossed-carrier-review.8PK565Bi/docs/research/r2/target/release/agentcottage-research
+exit=0
+mkdir /tmp/agentcottage-crossed-carrier-review.8PK565Bi/reached-carrier-archive
+exit=0
+tar -xzf /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/evidence/first.tar.gz -C /tmp/agentcottage-crossed-carrier-review.8PK565Bi/reached-carrier-archive
+exit=0
+diff -qr /tmp/agentcottage-crossed-carrier-review.8PK565Bi/reached-carrier-archive /tmp/agentcottage-crossed-carrier-review.8PK565Bi/reached-carrier-verified
+exit=0
+cmp /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/evidence/summary.json /tmp/agentcottage-crossed-carrier-review.8PK565Bi/reached-carrier-verified/summary.json
+exit=0
+date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-08T01:27:27Z
+exit=0
+env MPLCONFIGDIR=/tmp/agentcottage-relay-condition.G9bAlc1Y/mpl timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/render.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/evidence/summary.json /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/reached-carrier.png
+exit=0
+env MPLCONFIGDIR=/tmp/agentcottage-relay-condition.G9bAlc1Y/mpl timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/render.py /tmp/agentcottage-crossed-carrier-review.8PK565Bi/reached-carrier-verified/summary.json /tmp/agentcottage-crossed-carrier-review.8PK565Bi/reached-carrier-replayed.png
+exit=0
+date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-08T01:27:28Z
+exit=0
+cmp /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/reached-carrier.png /tmp/agentcottage-crossed-carrier-review.8PK565Bi/reached-carrier-replayed.png
+exit=0
+shasum -a 256 /tmp/agentcottage-crossed-carrier-review.8PK565Bi/docs/research/r2/target/release/agentcottage-research /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-reached-delivery-composition/receipts.tar.gz /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/evidence/first.tar.gz /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/evidence/first.tar.gz /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/evidence/summary.json /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/reached-carrier.png
+63781e740c661be0f6000fbde36cf8be8f5e50697159ec7f3c85f82375ccde6d  /tmp/agentcottage-crossed-carrier-review.8PK565Bi/docs/research/r2/target/release/agentcottage-research
+7478b60773ef15a925835b6235cc0b7534f51155c05d970bfd3cd5ec87dc7bc1  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-reached-delivery-composition/receipts.tar.gz
+39255798ddb9698e5f3930810003c2764c4e6a8128c9e1593df3bcd9cc0afa41  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-relay-condition-qualification/evidence/first.tar.gz
+606c0b67115d5f31240da6a3c3b8eaa28f6f6f47004ae5de94430f6ae25098fc  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/evidence/first.tar.gz
+7c8ed4bb5c42512beabb47c5e4ee5ee9c7678ad36f151add0d5b2efc66a9e131  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/evidence/summary.json
+31c150bc2a5d1288f7473c0fd7b83d034df0ac3bd2234ad39031fcdc53c17e83  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-crossed-carrier-reached/reached-carrier.png
+exit=0
+     109
