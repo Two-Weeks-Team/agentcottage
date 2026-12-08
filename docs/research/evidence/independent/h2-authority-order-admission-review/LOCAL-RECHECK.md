@@ -4,4 +4,4 @@ A clean export of Stage 1 source `53b760f3e5d7f51d81c54115fe381cb285f4baa3` pass
 
 The exact projection export refused a fixture whose only change was a trailing newline in `authority.json`. The independently frozen fixture pin was unchanged. The command exited 1, emitted no stdout and created no result directory. [CLI pin refusal](fixture-pin-refusal.log)
 
-All commands used disposable paths and disclosed development artifacts. This verifies exact build and fixture reproducibility. Authenticated event ordering and representative or protected data remain outside scope.
+All commands used disposable paths and disclosed development artifacts. The between-events case supplies a counterfactual order to the prospective score boundary. In the separate [cooperative-lock fixture](../../../development/h2-execution-authority/README.md), an executor holds the authority lock across the actual write. That earlier fixture tests the effect boundary while this projection tests classification of independently supplied records. Authenticated event ordering and representative or protected data remain outside scope.
