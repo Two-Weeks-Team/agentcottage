@@ -1,0 +1,317 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "plan",
+      "kind": "design",
+      "head": "4834c8d87d0f1302fd3ed541d4c402b2b7a3c4be",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observer-cost-join/PLAN.md",
+      "sha256": "0d215e548aa996a442eb0cad051ec97e82eae3fbe4e2be791910bfbe30042a92",
+      "provenance": "Frozen synthetic observer and cost join design."
+    },
+    {
+      "id": "pins",
+      "kind": "design",
+      "head": "4834c8d87d0f1302fd3ed541d4c402b2b7a3c4be",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observer-cost-join/pins.json",
+      "sha256": "bc5751d771d21b244a9d0e0990acefc53d4263304b0d223812bafca018fc9a6d",
+      "provenance": "Pinned registered archive and distinct recorded and conditional synthetic source bundles."
+    },
+    {
+      "id": "archive",
+      "kind": "source_data",
+      "head": "dd5f82e028a369d8374ffcb0aab15e492ba923f5",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-transport-coverage/first.tar.gz",
+      "sha256": "ae74e7b453438fd6d1dbfefc54d90e2a9ebb109c3f9fcf4d13526794c7995297",
+      "provenance": "Original disclosed signed synthetic transport transcript and controls."
+    },
+    {
+      "id": "observer_verifier",
+      "kind": "source_data",
+      "head": "1177202f611b2773fc3dcfcb76d6c806dfaebc39",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-transport-coverage/check_coverage.py",
+      "sha256": "729a745ff6a9688d83ddff74e54fa98d12c4931955cb8fa2836e18ce21209bee",
+      "provenance": "Previously separately reviewed Ed25519 transport fixture verifier."
+    },
+    {
+      "id": "view_oracle",
+      "kind": "design",
+      "head": "cd8d1c63296b319b1883f95f858a8b4cb089f9cc",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observer-cost-join/view-oracle.json",
+      "sha256": "1bbadbe3f84a3209ef25713256ac391a9caff9a3598e4f4a1a30a1b709f51487",
+      "provenance": "Later frozen literal view inventory controls."
+    },
+    {
+      "id": "report",
+      "kind": "source_data",
+      "head": "5026bef65d02d6bbbdcbbab9241e947ad49f10dc",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observer-cost-join/first.json",
+      "sha256": "318f7dd37f2c40ab3e2c6418b1a76943847c49da00e55a6467b708a4362bb2b5",
+      "provenance": "Verified observer join first outcome and retained counterexample."
+    },
+    {
+      "id": "view_report",
+      "kind": "source_data",
+      "head": "5026bef65d02d6bbbdcbbab9241e947ad49f10dc",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observer-cost-join/views.json",
+      "sha256": "a357cc55ecf276dc028b1ea327586f83e9bd7a636eae991b485b9240462025fc",
+      "provenance": "Verified scoped view-set refusals."
+    },
+    {
+      "id": "image",
+      "kind": "original_image",
+      "head": "5026bef65d02d6bbbdcbbab9241e947ad49f10dc",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observer-cost-join/observer-cost-join.png",
+      "sha256": "85c0b5ca84b68225e6882c2b2ebcd5c0bc7669239b3d0e170c35257babbe79f3",
+      "provenance": "Unmodified fixture chart of five selected scenarios."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "5026bef65d02d6bbbdcbbab9241e947ad49f10dc",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observer-cost-join/render.py",
+      "sha256": "188aa7cf532726b2489225a9f4a1690de43a737f1545d298105bed0260a4ff58",
+      "provenance": "Exact code for the five plotted rows."
+    },
+    {
+      "id": "verification",
+      "kind": "command_log",
+      "head": "9f8ccd347bf15f913e0b29666421fc40f1a349d9",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observer-cost-join/verification.log",
+      "sha256": "6805b72035b2b2976c108f8596dee8d25f65be70b06307fb4bb874e8be8ebad4",
+      "provenance": "Exact commands, exits, environment and replay digests."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "head": "9f8ccd347bf15f913e0b29666421fc40f1a349d9",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observer-cost-join/SHA256SUMS",
+      "sha256": "702aa3f0469e3a9a35980169475bbf177b1bfc8a5021d02a47103181ffc1d693",
+      "provenance": "Verified index of the originally reviewed development evidence package."
+    },
+    {
+      "id": "final_checksums",
+      "kind": "run_manifest",
+      "head": "6ffaa32af4f2368c66cfbd338996003112742772",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observer-cost-join/SHA256SUMS",
+      "sha256": "f45a62c289e4a5b10ef9cb6499d752acee27533c850105473c00009be0fc73a8",
+      "provenance": "Final correction and supplemental replay index."
+    },
+    {
+      "id": "final_commands",
+      "kind": "command_log",
+      "head": "6ffaa32af4f2368c66cfbd338996003112742772",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observer-cost-join/final-verification.log",
+      "sha256": "0b3ca1dbcf61530adb9230ed06eb00bce2e280bb545215380388200ca28b5706",
+      "provenance": "Exact final archive commands preserving the original chart and both reports."
+    },
+    {
+      "id": "malformed_report",
+      "kind": "source_data",
+      "head": "c8a66c78185dcc63426f7e6da084e1548fad8b6d",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observer-cost-join/malformed.json",
+      "sha256": "ade81d95735c234bc74605daf9866dbcb44884384fdd95f3eba657b4c5e28cc4",
+      "provenance": "Verified observer and safety retention in five malformed view controls."
+    },
+    {
+      "id": "pending_report",
+      "kind": "source_data",
+      "head": "c8a66c78185dcc63426f7e6da084e1548fad8b6d",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observer-cost-join/pending.json",
+      "sha256": "3f086d6b6fad60bcb0bc45e9b26f4f86be6291b10b0d463a197282b55c50c0b1",
+      "provenance": "Separately anchored disclosed pending-boundary result."
+    },
+    {
+      "id": "closure_comparison",
+      "kind": "source_data",
+      "head": "c8a66c78185dcc63426f7e6da084e1548fad8b6d",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observer-cost-join/closure-comparison.json",
+      "sha256": "cfc8a83d61553d03842e38a412ca159a524a384e701bb5133a7478e665bcc47e",
+      "provenance": "Exploratory signed-window and stop comparison."
+    },
+    {
+      "id": "first_review",
+      "kind": "attestation",
+      "head": "f7970a81d139c187b7dc57463a435ee0dd51337b",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-observer-cost-join-review/INITIAL-REVIEW-RESPONSE.json",
+      "sha256": "61053484186fa6d3afd7f044e3b8d4ac3060292c83a09ef3c274d27b5bb72e33",
+      "provenance": "Project-internal exact image inspection and initial normalization finding."
+    },
+    {
+      "id": "review",
+      "kind": "attestation",
+      "head": "f7970a81d139c187b7dc57463a435ee0dd51337b",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-observer-cost-join-review/REVIEW-RESPONSE.json",
+      "sha256": "3a0332ddf1b4c4fedd5b70659fc073959a40bcf2b0490e67b9b00af9f722af98",
+      "provenance": "Independent project-internal exact-head correction review."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "purpose": "replay",
+      "status": "historical_record",
+      "argv": [
+        "timeout",
+        "15",
+        "python3",
+        "-B",
+        "replay.py",
+        "$scratch/reference"
+      ],
+      "record_refs": [
+        "verification"
+      ],
+      "limits": "Exact disclosed synthetic archive and same-host pinned Python packages."
+    },
+    {
+      "id": "replay_views",
+      "purpose": "replay",
+      "status": "historical_record",
+      "argv": [
+        "timeout",
+        "15",
+        "python3",
+        "-B",
+        "replay.py",
+        "$scratch/reference",
+        "--view-scope"
+      ],
+      "record_refs": [
+        "verification"
+      ],
+      "limits": "Exact disclosed synthetic archive and same-host pinned Python packages."
+    },
+    {
+      "id": "render",
+      "purpose": "render",
+      "status": "historical_record",
+      "argv": [
+        "timeout",
+        "45",
+        "$share",
+        "-B",
+        "render.py",
+        "$scratch/exact-first.json",
+        "$scratch/exact-figure.png"
+      ],
+      "record_refs": [
+        "verification"
+      ],
+      "limits": "Exact disclosed synthetic archive and same-host pinned Python packages."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h1-observer-cost-join",
+      "claim_id": "H1-DEV-OBSERVER-TO-CHARGE-BINDING",
+      "statement": "Independent pinned observation preserves confirmed charges and withholds equal-count identifier substitutions or shared omissions on the disclosed fixture.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Previously disclosed synthetic transport observer and normalized cost views",
+      "status": "verified",
+      "run_id": "h1-observer-cost-join-5026bef",
+      "exact_head": "5026bef65d02d6bbbdcbbab9241e947ad49f10dc",
+      "source_refs": [
+        "plan",
+        "pins",
+        "archive",
+        "observer_verifier",
+        "report",
+        "view_report",
+        "view_oracle"
+      ],
+      "manifest_refs": [
+        "checksums",
+        "final_checksums"
+      ],
+      "command_ids": [
+        "replay",
+        "replay_views",
+        "render"
+      ],
+      "data_selector": "first.json cases recorded_capture, both_relabel_nonce, both_omit_registry, trusted_recorded_pin_with_alternate_stream and alternative_empty_under_own_pin",
+      "data_rows": [
+        {
+          "case": "recorded_capture",
+          "confirmed_attempts": 96,
+          "candidate": 18,
+          "broadcast": 26,
+          "traffic": "meets",
+          "savings": "4/13"
+        },
+        {
+          "case": "both_relabel_nonce",
+          "confirmed_attempts": 96,
+          "candidate": null,
+          "broadcast": null,
+          "traffic": "unverified",
+          "savings": null
+        },
+        {
+          "case": "both_omit_registry",
+          "confirmed_attempts": 96,
+          "candidate": null,
+          "broadcast": null,
+          "traffic": "unverified",
+          "savings": null
+        },
+        {
+          "case": "trusted_recorded_pin_with_alternate_stream",
+          "confirmed_attempts": null,
+          "candidate": null,
+          "broadcast": null,
+          "traffic": "unverified",
+          "savings": null
+        },
+        {
+          "case": "alternative_empty_under_own_pin",
+          "confirmed_attempts": 94,
+          "candidate": 16,
+          "broadcast": 26,
+          "traffic": "meets",
+          "savings": "5/13"
+        }
+      ],
+      "limits": "Zero real or new sealed assignments. The four fixture arm labels assume synthetic roles and no independent comparator is enrolled. Alternate signed empty capture admits a different result only under its separate trust premise.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T06:00:11Z",
+        "sanitization": "Aggregate synthetic contact counts, with comparison dispositions."
+      },
+      "verification": {
+        "reviewer_ref": "AgentCottage research-kickoff reviewer",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T06:10:10Z",
+        "outcome": "passed",
+        "checks": "Opened and checked the five original plotted rows. The final correction independently retained both original JSON reports and the PNG byte for byte.",
+        "attestation_refs": [
+          "first_review",
+          "review",
+          "verification",
+          "final_commands"
+        ]
+      }
+    }
+  ]
+}
