@@ -1,6 +1,6 @@
 use crate::{
-    CaseApproval, ClaimAttempt, ClaimRequest, Error, FixtureCaller, Ledger, NativeTarget,
-    TargetSnapshot, budget, claim, decision,
+    AppointmentAuthority, CaseApproval, ClaimAttempt, ClaimRequest, Error, FixtureCaller, Ledger,
+    NativeTarget, TargetSnapshot, appointment, budget, claim, decision, settlement,
 };
 use rusqlite::{Connection, OptionalExtension, Row, params};
 
@@ -34,6 +34,7 @@ pub struct ExecutionIntent {
 pub struct StartReceipt {
     pub execution_id: String,
     pub started_at: i64,
+    pub authority: Option<AppointmentAuthority>,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -82,6 +83,7 @@ impl Ledger {
         }
         let tx = self.write_transaction()?;
         decision::record_approval(&tx, owner, approval, now)?;
+        appointment::check_plan_scope(&tx, &approval.grant_id, plan)?;
         let executor: String = tx.query_row(
             "SELECT principal FROM case_start_grants WHERE id = ?1",
             [&approval.grant_id],
@@ -206,13 +208,18 @@ impl Ledger {
         let execution = require_execution(&tx, &request.id)?;
         require_execution_binding(&execution, executor, request)?;
         let execution_id = request.id.clone();
+        let authority = appointment::approval_authority(&tx, &request.approval_id)?;
         if let Some(started_at) = execution.started_at {
             return Ok(StartAttempt::Replay(StartReceipt {
                 execution_id,
                 started_at,
+                authority,
             }));
         }
         if execution.cancelled_at.is_some() || now < execution.prepared_at {
+            if let Some(authority) = &authority {
+                appointment::check_authority(&tx, authority, now)?;
+            }
             return Err(Error::InvalidTransition);
         }
         verify_start(&tx, executor, request, current_target, now)?;
@@ -229,6 +236,7 @@ impl Ledger {
         Ok(StartAttempt::Started(StartReceipt {
             execution_id,
             started_at: now,
+            authority,
         }))
     }
 
@@ -270,26 +278,24 @@ impl Ledger {
         let id = &observation.execution_id;
         let target = &observation.target;
         let execution = require_execution(&tx, id)?;
-        if observer.0 != execution.observer || observer.0 == execution.executor {
-            return Err(Error::ObserverDenied);
-        }
-        if execution
-            .started_at
-            .is_none_or(|started_at| now < started_at)
-        {
-            return Err(Error::InvalidTransition);
-        }
-        let native = &execution.intent.request.native_target;
-        if observation.device != native.device
-            || observation.physical_id != native.physical_id
-            || target.id != execution.intent.target.id
-            || target.digest != execution.intent.effect_digest
-        {
+        require_observer(
+            &execution,
+            observer,
+            &observation.device,
+            &observation.physical_id,
+            &target.id,
+            now,
+        )?;
+        if target.digest != execution.intent.effect_digest {
             return Err(Error::EffectMismatch);
         }
         if let Some(receipt) = effect_receipt(&tx, id)? {
             return Ok(EffectAttempt::Replay(receipt));
         }
+        if settlement::has_authoritative_absence(&tx, id)? {
+            return Err(Error::InvalidTransition);
+        }
+        settlement::check_observation_order(&tx, id, now)?;
         tx.execute(
             "INSERT INTO effect_receipts
                 (execution_id, observer, device, physical_id, target_id, digest, observed_at)
@@ -360,15 +366,15 @@ fn load_plan(connection: &Connection, id: &str) -> Result<ExecutionPlan, Error> 
     ).optional()?.ok_or(Error::ExecutionPlanUnavailable)
 }
 
-struct StoredExecution {
-    intent: ExecutionIntent,
+pub(crate) struct StoredExecution {
+    pub(crate) intent: ExecutionIntent,
     executor: String,
-    owner: String,
+    pub(crate) owner: String,
     budget_id: String,
     observer: String,
     prepared_at: i64,
-    started_at: Option<i64>,
-    cancelled_at: Option<i64>,
+    pub(crate) started_at: Option<i64>,
+    pub(crate) cancelled_at: Option<i64>,
 }
 
 const EXECUTION_QUERY: &str =
@@ -422,11 +428,14 @@ fn load_execution(connection: &Connection, id: &str) -> rusqlite::Result<Option<
         .optional()
 }
 
-fn require_execution(connection: &Connection, id: &str) -> Result<StoredExecution, Error> {
+pub(crate) fn require_execution(
+    connection: &Connection,
+    id: &str,
+) -> Result<StoredExecution, Error> {
     load_execution(connection, id)?.ok_or(Error::ExecutionUnavailable)
 }
 
-fn close_claim(connection: &Connection, id: &str) -> Result<(), Error> {
+pub(crate) fn close_claim(connection: &Connection, id: &str) -> Result<(), Error> {
     let updated = connection.execute(
         "UPDATE claims SET execution_closed = 1 WHERE request_id = ?1 AND execution_closed = 0",
         [id],
@@ -437,7 +446,10 @@ fn close_claim(connection: &Connection, id: &str) -> Result<(), Error> {
     Ok(())
 }
 
-fn effect_receipt(connection: &Connection, id: &str) -> rusqlite::Result<Option<EffectReceipt>> {
+pub(crate) fn effect_receipt(
+    connection: &Connection,
+    id: &str,
+) -> rusqlite::Result<Option<EffectReceipt>> {
     connection
         .query_row(
             "SELECT observer, device, physical_id, target_id, digest, observed_at
@@ -461,4 +473,28 @@ fn effect_receipt(connection: &Connection, id: &str) -> rusqlite::Result<Option<
             },
         )
         .optional()
+}
+
+pub(crate) fn require_observer(
+    execution: &StoredExecution,
+    observer: &FixtureCaller,
+    device: &str,
+    physical_id: &str,
+    target_id: &str,
+    now: i64,
+) -> Result<(), Error> {
+    if observer.0 != execution.observer || observer.0 == execution.executor {
+        return Err(Error::ObserverDenied);
+    }
+    if execution.started_at.is_none_or(|start| now < start) {
+        return Err(Error::InvalidTransition);
+    }
+    let native = &execution.intent.request.native_target;
+    if device != native.device
+        || physical_id != native.physical_id
+        || target_id != execution.intent.target.id
+    {
+        return Err(Error::EffectMismatch);
+    }
+    Ok(())
 }

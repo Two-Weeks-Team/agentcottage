@@ -52,6 +52,27 @@ impl Harness {
     }
 
     fn request(&self, name: &str, worktree: &str, reserve: i64) -> ExecutionRequest {
+        self.request_with_appointment(name, worktree, reserve, None)
+    }
+
+    fn request_with_appointment(
+        &self,
+        name: &str,
+        worktree: &str,
+        reserve: i64,
+        appointment: Option<&str>,
+    ) -> ExecutionRequest {
+        self.request_at(name, worktree, reserve, appointment, 11)
+    }
+
+    fn request_at(
+        &self,
+        name: &str,
+        worktree: &str,
+        reserve: i64,
+        appointment: Option<&str>,
+        approved_at: i64,
+    ) -> ExecutionRequest {
         let mut ledger = self.ledger();
         let native_target = NativeTarget {
             device: "mac".into(),
@@ -106,17 +127,19 @@ impl Harness {
                 },
             )
             .unwrap();
-        ledger
-            .grant_case_start(
-                &caller("owner"),
-                &CaseStartGrant {
-                    id: grant_id.clone(),
-                    case_id: name.into(),
-                    principal: name.into(),
-                    window: WINDOW,
-                },
-            )
-            .unwrap();
+        let grant = CaseStartGrant {
+            id: grant_id.clone(),
+            case_id: name.into(),
+            principal: name.into(),
+            window: WINDOW,
+        };
+        if let Some(appointment) = appointment {
+            ledger
+                .grant_appointment_start(&caller("owner"), appointment, &grant, approved_at)
+                .unwrap();
+        } else {
+            ledger.grant_case_start(&caller("owner"), &grant).unwrap();
+        }
         for route in [name.to_owned(), format!("alias-{name}")] {
             ledger
                 .register_route(
@@ -151,7 +174,7 @@ impl Harness {
                     observer: "observer".into(),
                     effect_digest: sha256(AFTER),
                 },
-                11,
+                approved_at,
             )
             .unwrap();
 
@@ -346,6 +369,7 @@ fn crash_after_effect_preserves_claim_and_replay_returns_one_original_start() {
     let original_start = StartReceipt {
         execution_id: request.id.clone(),
         started_at: 13,
+        authority: None,
     };
 
     let mut ledger = harness.ledger();
@@ -741,4 +765,523 @@ fn an_outbox_write_failure_rolls_back_the_claim_and_reservation() {
         start(&mut ledger, &request, BEFORE, 13),
         Ok(StartAttempt::Started(_))
     ));
+}
+
+fn role_fixture(ledger: &mut Ledger, principal: &str, until: i64) {
+    ledger
+        .create_role(
+            &caller("owner"),
+            &RoleSpec {
+                id: "editor".into(),
+                purpose: "update-readme".into(),
+                target_id: "one/README.md".into(),
+                device: "mac".into(),
+                physical_id: "one".into(),
+                budget_id: "period".into(),
+            },
+        )
+        .unwrap();
+    add_appointment(ledger, principal, "appointment", until, 10);
+}
+
+fn add_appointment(ledger: &mut Ledger, principal: &str, id: &str, until: i64, now: i64) {
+    ledger
+        .appoint(
+            &caller("owner"),
+            &AppointmentSpec {
+                id: id.into(),
+                role_id: "editor".into(),
+                principal: principal.into(),
+                connector: "connector".into(),
+                window: Window { from: 10, until },
+            },
+            now,
+        )
+        .unwrap();
+}
+
+fn offboard(ledger: &mut Ledger, now: i64) -> CutoffReceipt {
+    ledger
+        .fence_appointment(
+            &caller("owner"),
+            "appointment",
+            AppointmentFence::Offboard,
+            now,
+        )
+        .unwrap()
+}
+
+fn execution_status(ledger: &Ledger, req: &ExecutionRequest) -> ExecutionStatus {
+    ledger.execution_status(&caller("owner"), &req.id).unwrap()
+}
+
+#[test]
+fn offboarding_and_start_race_respects_commit_order_at_the_same_tick() {
+    let harness = Harness::new(20);
+    role_fixture(&mut harness.ledger(), "worker", 90);
+    let req = harness.request_with_appointment("worker", "one", 6, Some("appointment"));
+    prepare(&mut harness.ledger(), &req).unwrap();
+
+    let barrier = Barrier::new(2);
+    let (attempt, cutoff) = thread::scope(|scope| {
+        let startup = scope.spawn(|| {
+            let mut authority = harness.ledger();
+            barrier.wait();
+            start(&mut authority, &req, BEFORE, 13)
+        });
+        let fence = scope.spawn(|| {
+            let mut authority = harness.ledger();
+            barrier.wait();
+            offboard(&mut authority, 13)
+        });
+        (startup.join().unwrap(), fence.join().unwrap())
+    });
+    let mut reopened = harness.ledger();
+    let state = execution_status(&reopened, &req);
+    match attempt {
+        Ok(StartAttempt::Started(receipt)) => {
+            let authority = receipt.authority.as_ref().unwrap();
+            assert_eq!(authority.appointment_id, "appointment");
+            assert_eq!(authority.epoch + 1, cutoff.epoch);
+            assert_eq!(state.target, TargetSettlement::InFlight);
+            assert_eq!(state.cost, CostSettlement::Unreported);
+            assert_eq!(
+                start(&mut reopened, &req, BEFORE, 13).unwrap(),
+                StartAttempt::Replay(receipt)
+            );
+        }
+        Err(Error::AppointmentInactive) => {
+            assert_eq!(state.target, TargetSettlement::Cancelled);
+            assert_eq!(state.cost, CostSettlement::Released);
+            assert!(matches!(
+                start(&mut reopened, &req, BEFORE, 13),
+                Err(Error::AppointmentInactive)
+            ));
+        }
+        other => panic!("unexpected start outcome: {other:?}"),
+    }
+    assert_eq!(offboard(&mut reopened, 19), cutoff);
+}
+
+#[test]
+fn pre_cutoff_start_effect_cost_and_connector_status_stay_independent_after_restart() {
+    let harness = Harness::new(20);
+    let mut authority = harness.ledger();
+    role_fixture(&mut authority, "worker", 90);
+    let request = harness.request_with_appointment("worker", "one", 6, Some("appointment"));
+    prepare(&mut authority, &request).unwrap();
+    let StartAttempt::Started(receipt) = start(&mut authority, &request, BEFORE, 13).unwrap()
+    else {
+        panic!("expected initial start");
+    };
+    let cutoff = offboard(&mut authority, 13);
+    assert_eq!(receipt.started_at, cutoff.recorded_at);
+    assert_eq!(receipt.authority.as_ref().unwrap().epoch + 1, cutoff.epoch);
+    drop(authority);
+
+    let mut reopened = harness.ledger();
+    let status = reopened
+        .appointment_status(&caller("owner"), "appointment")
+        .unwrap();
+    assert_eq!(status.state, AppointmentState::Offboarded);
+    assert_eq!(status.cutoff, Some(cutoff.clone()));
+    assert_eq!(status.connector, ConnectorStatus::Pending);
+    assert_eq!(
+        reopened
+            .pending_connector_revocations(&caller("connector"))
+            .unwrap(),
+        vec![ConnectorRevocation {
+            cutoff: cutoff.clone(),
+            in_flight: vec![request.id.clone()]
+        }],
+    );
+    assert!(
+        reopened
+            .pending_connector_revocations(&caller("worker"))
+            .unwrap()
+            .is_empty()
+    );
+    assert_eq!(
+        execution_status(&reopened, &request).target,
+        TargetSettlement::InFlight
+    );
+
+    settle(&mut reopened, &cost(&request, "final-cost", 4)).unwrap();
+    assert_eq!(
+        reopened
+            .appointment_status(&caller("owner"), "appointment")
+            .unwrap()
+            .connector,
+        ConnectorStatus::Pending
+    );
+    assert_eq!(
+        execution_status(&reopened, &request).target,
+        TargetSettlement::InFlight
+    );
+    assert!(matches!(
+        execution_status(&reopened, &request).cost,
+        CostSettlement::Settled(_)
+    ));
+    assert!(matches!(
+        reopened.acknowledge_appointment_connector(&caller("worker"), &cutoff, 17),
+        Err(Error::ConnectorDenied)
+    ));
+    reopened
+        .acknowledge_appointment_connector(&caller("connector"), &cutoff, 17)
+        .unwrap();
+    assert_eq!(
+        execution_status(&reopened, &request).target,
+        TargetSettlement::InFlight
+    );
+    reopened
+        .observe_execution_effect(
+            &caller("observer"),
+            &EffectObservation {
+                execution_id: request.id.clone(),
+                device: "mac".into(),
+                physical_id: "one".into(),
+                target: target(&request, AFTER),
+            },
+            18,
+        )
+        .unwrap();
+    drop(reopened);
+
+    let reopened = harness.ledger();
+    assert!(
+        reopened
+            .pending_connector_revocations(&caller("connector"))
+            .unwrap()
+            .is_empty()
+    );
+    assert_eq!(
+        reopened
+            .appointment_status(&caller("owner"), "appointment")
+            .unwrap()
+            .connector,
+        ConnectorStatus::Revoked { at: 17 }
+    );
+    assert_eq!(
+        execution_status(&reopened, &request).target,
+        TargetSettlement::Confirmed
+    );
+    assert!(matches!(
+        execution_status(&reopened, &request).cost,
+        CostSettlement::Settled(_)
+    ));
+}
+
+#[test]
+fn post_cutoff_start_is_denied_and_the_released_claim_can_go_to_a_successor() {
+    let harness = Harness::new(6);
+    let mut ledger = harness.ledger();
+    role_fixture(&mut ledger, "old", 90);
+    let old = harness.request_with_appointment("old", "one", 6, Some("appointment"));
+    let intent = prepare(&mut ledger, &old).unwrap();
+    let cutoff = offboard(&mut ledger, 13);
+    add_appointment(&mut ledger, "new", "successor", 90, 13);
+    let next = harness.request_at("new", "one", 6, Some("successor"), 13);
+    drop(ledger);
+
+    let mut reopened = harness.ledger();
+    assert_eq!(
+        execution_status(&reopened, &old).target,
+        TargetSettlement::Cancelled
+    );
+    assert_eq!(
+        execution_status(&reopened, &old).cost,
+        CostSettlement::Released
+    );
+    assert!(matches!(
+        start(&mut reopened, &intent.request, BEFORE, 13),
+        Err(Error::AppointmentInactive)
+    ));
+    prepare_at(&mut reopened, &next, 13).unwrap();
+    let StartAttempt::Started(receipt) = start(&mut reopened, &next, BEFORE, 13).unwrap() else {
+        panic!("expected successor start");
+    };
+    let authority = receipt.authority.unwrap();
+    assert_eq!(authority.appointment_id, "successor");
+    assert_eq!(authority.epoch, cutoff.epoch);
+}
+
+#[test]
+fn expired_appointment_and_revoked_grant_each_deny_a_prepared_start() {
+    for expiry_is_appointment in [true, false] {
+        let harness = Harness::new(6);
+        let mut ledger = harness.ledger();
+        role_fixture(
+            &mut ledger,
+            "worker",
+            if expiry_is_appointment { 14 } else { 90 },
+        );
+        let request = harness.request_with_appointment("worker", "one", 6, Some("appointment"));
+        prepare(&mut ledger, &request).unwrap();
+        if !expiry_is_appointment {
+            ledger
+                .revoke_case_start(&caller("owner"), "grant-worker")
+                .unwrap();
+        }
+        drop(ledger);
+        let mut reopened = harness.ledger();
+        let outcome = start(&mut reopened, &request, BEFORE, 14);
+        if expiry_is_appointment {
+            assert!(matches!(outcome, Err(Error::AppointmentInactive)));
+        } else {
+            assert!(matches!(outcome, Err(Error::CaseGrantDenied)));
+        }
+        assert_eq!(execution_status(&reopened, &request).start, None);
+    }
+}
+
+#[test]
+fn suspension_advances_the_epoch_and_offboarding_keeps_its_own_cutoff() {
+    let harness = Harness::new(6);
+    let mut ledger = harness.ledger();
+    role_fixture(&mut ledger, "worker", 90);
+    let req = harness.request_with_appointment("worker", "one", 6, Some("appointment"));
+    prepare(&mut ledger, &req).unwrap();
+    let suspended = ledger
+        .fence_appointment(
+            &caller("owner"),
+            "appointment",
+            AppointmentFence::Suspend,
+            13,
+        )
+        .unwrap();
+    assert!(matches!(
+        start(&mut ledger, &req, BEFORE, 13),
+        Err(Error::AppointmentInactive)
+    ));
+    let offboarded = offboard(&mut ledger, 14);
+    assert_eq!(offboarded.epoch, suspended.epoch + 1);
+    assert!(matches!(
+        ledger.acknowledge_appointment_connector(&caller("connector"), &suspended, 15),
+        Err(Error::ConnectorDenied)
+    ));
+    assert_eq!(
+        ledger
+            .appointment_status(&caller("owner"), "appointment")
+            .unwrap()
+            .cutoff,
+        Some(offboarded)
+    );
+}
+
+fn effect_report(
+    req: &ExecutionRequest,
+    id: &str,
+    finding: EffectFinding,
+) -> ExecutionEffectReport {
+    ExecutionEffectReport {
+        id: id.into(),
+        execution_id: req.id.clone(),
+        device: req.native_target.device.clone(),
+        physical_id: req.native_target.physical_id.clone(),
+        target_id: target(req, BEFORE).id,
+        finding,
+    }
+}
+
+#[test]
+fn unknown_and_mismatched_observations_keep_the_physical_hold_across_restart() {
+    let harness = Harness::new(12);
+    let mut ledger = harness.ledger();
+    role_fixture(&mut ledger, "worker", 90);
+    let first = harness.request_with_appointment("worker", "one", 5, Some("appointment"));
+    prepare(&mut ledger, &first).unwrap();
+    let StartAttempt::Started(receipt) = start(&mut ledger, &first, BEFORE, 13).unwrap() else {
+        panic!("expected original start");
+    };
+    offboard(&mut ledger, 13);
+    add_appointment(&mut ledger, "backup", "successor", 90, 13);
+    let backup = harness.request_at("backup", "one", 5, Some("successor"), 13);
+    let unknown = effect_report(
+        &first,
+        "unknown",
+        EffectFinding::Unknown("receiver disconnected".into()),
+    );
+    assert!(matches!(
+        ledger.record_execution_effect_report(&caller("worker"), &unknown, 14),
+        Err(Error::ObserverDenied)
+    ));
+    ledger
+        .record_execution_effect_report(&caller("observer"), &unknown, 14)
+        .unwrap();
+    drop(ledger);
+
+    let mut reopened = harness.ledger();
+    assert_eq!(
+        execution_status(&reopened, &first).target,
+        TargetSettlement::Held(EffectUncertainty::Unknown)
+    );
+    assert!(matches!(
+        prepare_at(&mut reopened, &backup, 16),
+        Err(Error::PhysicalTargetBusy)
+    ));
+    let mismatch = effect_report(
+        &first,
+        "mismatch",
+        EffectFinding::Mismatch(sha256(b"unexpected")),
+    );
+    reopened
+        .record_execution_effect_report(&caller("observer"), &mismatch, 15)
+        .unwrap();
+    drop(reopened);
+
+    let mut reopened = harness.ledger();
+    assert_eq!(
+        execution_status(&reopened, &first).target,
+        TargetSettlement::Held(EffectUncertainty::Mismatch)
+    );
+    assert_eq!(
+        reopened
+            .execution_effect_reports(&caller("owner"), &first.id)
+            .unwrap()
+            .len(),
+        2
+    );
+    assert_eq!(
+        start(&mut reopened, &first, BEFORE, 16).unwrap(),
+        StartAttempt::Replay(receipt)
+    );
+    assert!(matches!(
+        prepare_at(&mut reopened, &backup, 16),
+        Err(Error::PhysicalTargetBusy)
+    ));
+    observe(&mut reopened, &first, AFTER, "observer").unwrap();
+    assert_eq!(
+        execution_status(&reopened, &first).target,
+        TargetSettlement::Confirmed
+    );
+    assert_eq!(
+        execution_status(&reopened, &first).cost,
+        CostSettlement::Unreported
+    );
+    assert!(prepare_at(&mut reopened, &backup, 16).is_ok());
+}
+
+#[test]
+fn authoritative_absence_releases_only_the_target_and_cannot_reissue_the_start() {
+    let harness = Harness::new(8);
+    let mut ledger = harness.ledger();
+    role_fixture(&mut ledger, "worker", 90);
+    let first = harness.request_with_appointment("worker", "one", 5, Some("appointment"));
+    prepare(&mut ledger, &first).unwrap();
+    start(&mut ledger, &first, BEFORE, 13).unwrap();
+    offboard(&mut ledger, 13);
+    add_appointment(&mut ledger, "backup", "successor", 90, 13);
+    let backup = harness.request_at("backup", "one", 5, Some("successor"), 13);
+    let no_proof = effect_report(
+        &first,
+        "invalid",
+        EffectFinding::AuthoritativeAbsence(" ".into()),
+    );
+    assert!(matches!(
+        ledger.record_execution_effect_report(&caller("observer"), &no_proof, 14),
+        Err(Error::InvalidEffectReport)
+    ));
+    let absence = effect_report(
+        &first,
+        "terminal-read-back",
+        EffectFinding::AuthoritativeAbsence("receiver-terminal-absence-receipt".into()),
+    );
+    let original = ledger
+        .record_execution_effect_report(&caller("observer"), &absence, 14)
+        .unwrap();
+    drop(ledger);
+
+    let mut reopened = harness.ledger();
+    assert_eq!(
+        reopened
+            .record_execution_effect_report(&caller("observer"), &absence, 16)
+            .unwrap(),
+        original
+    );
+    assert_eq!(
+        execution_status(&reopened, &first).target,
+        TargetSettlement::Absent
+    );
+    assert_eq!(
+        execution_status(&reopened, &first).cost,
+        CostSettlement::Unreported
+    );
+    assert!(matches!(
+        start(&mut reopened, &first, BEFORE, 16),
+        Ok(StartAttempt::Replay(_))
+    ));
+    assert!(matches!(
+        observe(&mut reopened, &first, AFTER, "observer"),
+        Err(Error::InvalidTransition)
+    ));
+    assert!(matches!(
+        prepare_at(&mut reopened, &backup, 16),
+        Err(Error::BudgetExceeded)
+    ));
+    settle(&mut reopened, &cost(&first, "old-cost", 3)).unwrap();
+    assert!(prepare_at(&mut reopened, &backup, 16).is_ok());
+}
+
+#[test]
+fn role_scope_prevents_issuing_a_grant_for_an_unrelated_target() {
+    let harness = Harness::new(12);
+    let mut ledger = harness.ledger();
+    role_fixture(&mut ledger, "worker", 90);
+    harness.request("worker", "two", 5);
+    let grant = CaseStartGrant {
+        id: "outside-role".into(),
+        case_id: "worker".into(),
+        principal: "worker".into(),
+        window: WINDOW,
+    };
+    assert!(matches!(
+        ledger.grant_appointment_start(&caller("owner"), "appointment", &grant, 12),
+        Err(Error::AppointmentScopeMismatch)
+    ));
+    ledger.grant_case_start(&caller("owner"), &grant).unwrap();
+}
+
+#[test]
+fn migrating_schema_five_preserves_the_attention_and_budget_tables() {
+    let directory = tempdir().unwrap();
+    let path = directory.path().join("schema-five.sqlite3");
+    {
+        let database = rusqlite::Connection::open(&path).unwrap();
+        database
+            .execute_batch(include_str!("../src/schema.sql"))
+            .unwrap();
+        database
+            .execute_batch(include_str!("../src/decisions.sql"))
+            .unwrap();
+        database
+            .execute_batch(include_str!("../src/execution.sql"))
+            .unwrap();
+        database
+            .execute_batch(include_str!("../src/attention.sql"))
+            .unwrap();
+        database.pragma_update(None, "user_version", 5).unwrap();
+        database
+            .execute_batch(
+                "INSERT INTO decision_cases VALUES
+                ('existing', 'owner', 'scheduler', 'release', 'update-readme',
+                 'one/README.md', 1, 100, 20);
+             INSERT INTO attention_questions (id, case_id, fact, opened_at)
+                VALUES ('existing-question', 'existing', 'Relevant release date', 10);
+             INSERT INTO execution_budgets VALUES ('period', 'owner', 'accountant', 6);",
+            )
+            .unwrap();
+    }
+    let mut ledger = Ledger::open(&path).unwrap();
+    let question = ledger
+        .attention_result(&caller("owner"), "existing-question", 12)
+        .unwrap();
+    assert_eq!(question.fact, "Relevant release date");
+    role_fixture(&mut ledger, "worker", 90);
+    assert_eq!(
+        ledger
+            .appointment_status(&caller("owner"), "appointment")
+            .unwrap()
+            .state,
+        AppointmentState::Active
+    );
 }
