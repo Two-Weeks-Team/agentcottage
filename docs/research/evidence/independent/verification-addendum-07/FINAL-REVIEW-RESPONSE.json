@@ -1,0 +1,12 @@
+{
+  "scope": "project_internal",
+  "draft_head": "70d84daaba8e9b73677594e32e6509e403835899",
+  "completion": {
+    "requestId": "76751ac9-4538-4990-8efe-a4d562a76ac5",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**통과. 남은 Critical 0건 · Important 0건 · Minor 0건.** `2026-12-08T05:31:14Z`에 수정 head `70d84daaba8e9b73677594e32e6509e403835899`를 최초 head `b2556aa0ddc7933bcff2f46d68bb1f45a6ad814e`와 대조했습니다.\n\nH2 문구는 인증된 시도 단위 쓰기 이벤트로 동일 바이트 재쓰기를 확인할 수 있다는 점과, 독립적으로 관측한 양 끝점을 갖춘 검증된 독점 쓰기 구간으로 관측된 상태 변화를 귀속할 수 있다는 점을 구분합니다. 구간 전후 바이트가 같으면 동일 바이트 쓰기의 발생 여부는 미해결로 남습니다. 원고 변경은 26행에 한정됐으며, 기술 컷오프·수치·승인 범위·열린 게이트는 그대로입니다. [원고](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-07.md:26)\n\n| 확인 명령 | Exit 및 결과 |\n|---|---|\n| `git rev-parse --verify`, `git merge-base --is-ancestor`, `git diff --check`, `git diff`, `git archive` | 모두 `0`. 조립 스크립트와 선택 목록도 동일 |\n| `python3 -B prepare.py`, `python3 -B pack.py`, `cmp`, `diff -qr` | 모두 `0`. 새 임시 경로의 재조립본이 수정 보관본과 바이트 일치 |\n| `shasum -a 256 -c SHA256SUMS`, 독립 패킷 대조 | 모두 `0`. 외부 **157개**, 내장 06 **102개**, 시작 키트 **13개** 통과 |\n\n초기 패킷 대비 변경된 항목은 **원고, `catalogue.json`, `SHA256SUMS`** 세 개뿐입니다. 네 PNG와 내장 06, 시작 키트는 바이트 단위로 동일했습니다.\n\n| 산출물 | SHA-256 |\n|---|---|\n| 수정 07 패킷 | `84f7eca41759b7369cd7bb86c0f043bfc8d632c56469566e082577ee98c4c868` |\n| 수정 원고 | `3f538f7737eb1de1a6949762909868b37d63bea398ee3e8f8cce16e9a6365266` |\n| 내장 06 | `c2386da753d6ccdc72689bc3dd37eadcfc722b9f612d93851d80c8277c41fdb8` |\n| 내장 시작 키트 | `8923d8b6b5effdcc5952f6ebc9aa8598c50621935886e3f142ab78e89584071d` |"
+}

@@ -1,0 +1,32 @@
+{
+  "draft_head": "70d84daaba8e9b73677594e32e6509e403835899",
+  "empirical_endpoints_added": 0,
+  "exact_files": 153,
+  "figure_source_pins": 43,
+  "historical_source_pins": 9,
+  "protected_originals_included": 0,
+  "relative_links_verified": 20,
+  "local_git_metadata_path": "agentcottage-private-review/AgentCottage-private-review-addendum-07-70d84da.tar.gz",
+  "archive_sha256": "84f7eca41759b7369cd7bb86c0f043bfc8d632c56469566e082577ee98c4c868",
+  "catalogue_sha256": "6e7c86d2b34fa1134d3412d7ca8f185b7753652fdc64b118f1398e640a9ace54",
+  "manuscript_sha256": "3f538f7737eb1de1a6949762909868b37d63bea398ee3e8f8cce16e9a6365266",
+  "mode": "0o600",
+  "archive_bytes": 8216808,
+  "previous_archive_sha256": "c2386da753d6ccdc72689bc3dd37eadcfc722b9f612d93851d80c8277c41fdb8",
+  "operator_archive_sha256": "8923d8b6b5effdcc5952f6ebc9aa8598c50621935886e3f142ab78e89584071d",
+  "technical_evidence_cutoff": "67686fb1289f4fc1e70b99d17a450ea367712f40",
+  "external_review": "open",
+  "outer_checksum_files": 157,
+  "predecessor_checksum_files": 102,
+  "operator_checksum_files": 13,
+  "matching_builds": 2,
+  "matching_figures": 4,
+  "command_exit": 0,
+  "initial_archive_sha256": "71eed510a274c10b8c20042119e016506b44c36835d336107a1fcbd01e7dca49",
+  "initial_tamper_check_exit": 1,
+  "changed_members_from_initial": [
+    "SHA256SUMS",
+    "catalogue.json",
+    "supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-07.md"
+  ]
+}

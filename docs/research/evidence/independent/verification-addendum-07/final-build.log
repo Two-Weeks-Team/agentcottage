@@ -1,0 +1,48 @@
++zsh:16> git diff --check b2556aa0ddc7933bcff2f46d68bb1f45a6ad814e 70d84daaba8e9b73677594e32e6509e403835899
++zsh:17> git diff --exit-code b2556aa0ddc7933bcff2f46d68bb1f45a6ad814e 70d84daaba8e9b73677594e32e6509e403835899 -- docs/research/evidence/independent/verification-addendum-07/prepare.py docs/research/evidence/independent/verification-addendum-07/selection.json docs/research/evidence/independent/stage1-shared-development-broker/pack.py
++zsh:18> run=final-a
++zsh:19> timeout 45 python3 -B docs/research/evidence/independent/verification-addendum-07/prepare.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation 70d84daaba8e9b73677594e32e6509e403835899 /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-8b57abc.tar.gz /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-operator-startup-kit-ea6f36a.tar.gz /tmp/agentcottage-addendum-07.fH7lzFSe/final-a
++zsh:20> timeout 35 python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /tmp/agentcottage-addendum-07.fH7lzFSe/final-a /tmp/agentcottage-addendum-07.fH7lzFSe/final-a.tar.gz
++zsh:18> run=final-b
++zsh:19> timeout 45 python3 -B docs/research/evidence/independent/verification-addendum-07/prepare.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation 70d84daaba8e9b73677594e32e6509e403835899 /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-8b57abc.tar.gz /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-operator-startup-kit-ea6f36a.tar.gz /tmp/agentcottage-addendum-07.fH7lzFSe/final-b
++zsh:20> timeout 35 python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /tmp/agentcottage-addendum-07.fH7lzFSe/final-b /tmp/agentcottage-addendum-07.fH7lzFSe/final-b.tar.gz
++zsh:22> cmp /tmp/agentcottage-addendum-07.fH7lzFSe/final-a.json /tmp/agentcottage-addendum-07.fH7lzFSe/final-b.json
++zsh:23> cmp /tmp/agentcottage-addendum-07.fH7lzFSe/final-a.tar.gz /tmp/agentcottage-addendum-07.fH7lzFSe/final-b.tar.gz
++zsh:24> mkdir /tmp/agentcottage-addendum-07.fH7lzFSe/final-envelope
++zsh:25> tar -xzf /tmp/agentcottage-addendum-07.fH7lzFSe/final-a.tar.gz -C /tmp/agentcottage-addendum-07.fH7lzFSe/final-envelope
++zsh:26> cd /tmp/agentcottage-addendum-07.fH7lzFSe/final-envelope
++zsh:26> shasum -a 256 -c SHA256SUMS
++zsh:27> basename /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-8b57abc.tar.gz
++zsh:27> cmp /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-8b57abc.tar.gz /tmp/agentcottage-addendum-07.fH7lzFSe/final-envelope/AgentCottage-private-review-addendum-06-8b57abc.tar.gz
++zsh:28> basename /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-operator-startup-kit-ea6f36a.tar.gz
++zsh:28> cmp /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-operator-startup-kit-ea6f36a.tar.gz /tmp/agentcottage-addendum-07.fH7lzFSe/final-envelope/AgentCottage-operator-startup-kit-ea6f36a.tar.gz
++zsh:29> diff_rc=0
++zsh:30> diff -qr /tmp/agentcottage-addendum-07.fH7lzFSe/envelope /tmp/agentcottage-addendum-07.fH7lzFSe/final-envelope
++zsh:30> diff_rc=1
++zsh:31> test 1 -eq 1
++zsh:32> wc -l
++zsh:32> tr -d '[:space:]'
++zsh:32> test 3 '=' 3
++zsh:33> rg -q 'catalogue.json.*differ' /tmp/agentcottage-addendum-07.fH7lzFSe/final-diff.log
++zsh:34> rg -q 'SHA256SUMS.*differ' /tmp/agentcottage-addendum-07.fH7lzFSe/final-diff.log
++zsh:35> rg -q 'INDEPENDENT-VERIFICATION-ADDENDUM-07.md.*differ' /tmp/agentcottage-addendum-07.fH7lzFSe/final-diff.log
++zsh:36> cmp docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-07.md /tmp/agentcottage-addendum-07.fH7lzFSe/final-envelope/supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-07.md
++zsh:37> test ! -e /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-07-70d84da.tar.gz
++zsh:38> install -m 0600 /tmp/agentcottage-addendum-07.fH7lzFSe/final-a.tar.gz /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-07-70d84da.tar.gz
++zsh:39> cmp /tmp/agentcottage-addendum-07.fH7lzFSe/final-a.tar.gz /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-07-70d84da.tar.gz
++zsh:40> shasum -a 256 /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-07-70d84da.tar.gz /tmp/agentcottage-addendum-07.fH7lzFSe/final-envelope/catalogue.json docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-07.md /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-8b57abc.tar.gz /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-operator-startup-kit-ea6f36a.tar.gz
+84f7eca41759b7369cd7bb86c0f043bfc8d632c56469566e082577ee98c4c868  /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-07-70d84da.tar.gz
+6e7c86d2b34fa1134d3412d7ca8f185b7753652fdc64b118f1398e640a9ace54  /tmp/agentcottage-addendum-07.fH7lzFSe/final-envelope/catalogue.json
+3f538f7737eb1de1a6949762909868b37d63bea398ee3e8f8cce16e9a6365266  docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-07.md
+c2386da753d6ccdc72689bc3dd37eadcfc722b9f612d93851d80c8277c41fdb8  /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-8b57abc.tar.gz
+8923d8b6b5effdcc5952f6ebc9aa8598c50621935886e3f142ab78e89584071d  /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-operator-startup-kit-ea6f36a.tar.gz
++zsh:41> cat /tmp/agentcottage-addendum-07.fH7lzFSe/final-diff.log
+Files /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/SHA256SUMS and /tmp/agentcottage-addendum-07.fH7lzFSe/final-envelope/SHA256SUMS differ
+Files /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/catalogue.json and /tmp/agentcottage-addendum-07.fH7lzFSe/final-envelope/catalogue.json differ
+Files /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-07.md and /tmp/agentcottage-addendum-07.fH7lzFSe/final-envelope/supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-07.md differ
++zsh:42> wc -l /tmp/agentcottage-addendum-07.fH7lzFSe/final-checksums.log /tmp/agentcottage-addendum-07.fH7lzFSe/prior-checksums.log /tmp/agentcottage-addendum-07.fH7lzFSe/operator-checksums.log
+     157 /tmp/agentcottage-addendum-07.fH7lzFSe/final-checksums.log
+     102 /tmp/agentcottage-addendum-07.fH7lzFSe/prior-checksums.log
+      13 /tmp/agentcottage-addendum-07.fH7lzFSe/operator-checksums.log
+     272 total
+exit=0
