@@ -1,0 +1,17 @@
+cwd=/tmp/agentcottage-h2-authority-verify.xI718XbX/clean/a/docs/research/development/h2-execution-authority
+command= timeout 15 python3 -B -m unittest -v test_guard
+test_authority_writer_first_holds_effect_then_old_request_is_stale (test_guard.AuthorityBoundary.test_authority_writer_first_holds_effect_then_old_request_is_stale) ... ok
+test_cached_inquiry_after_authority_update_cannot_write (test_guard.AuthorityBoundary.test_cached_inquiry_after_authority_update_cannot_write) ... ok
+test_database_assigned_to_other_scope_cannot_authorize_same_file (test_guard.AuthorityBoundary.test_database_assigned_to_other_scope_cannot_authorize_same_file) ... ok
+test_effect_writer_first_holds_authority_transition_until_effect_finishes (test_guard.AuthorityBoundary.test_effect_writer_first_holds_authority_transition_until_effect_finishes) ... ok
+test_new_epoch_bytes_with_the_original_pin_cannot_start (test_guard.AuthorityBoundary.test_new_epoch_bytes_with_the_original_pin_cannot_start) ... ok
+test_restoration_requires_a_pinned_inquiry_in_the_new_epoch (test_guard.AuthorityBoundary.test_restoration_requires_a_pinned_inquiry_in_the_new_epoch) ... ok
+test_stable_authority_preserves_the_effect (test_guard.AuthorityBoundary.test_stable_authority_preserves_the_effect) ... ok
+test_unavailable_readback_differs_from_verified_absence (test_guard.AuthorityBoundary.test_unavailable_readback_differs_from_verified_absence) ... ok
+test_wrong_pin_and_foreign_target_fail_before_any_write (test_guard.AuthorityBoundary.test_wrong_pin_and_foreign_target_fail_before_any_write) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.752s
+
+OK
+exit=0

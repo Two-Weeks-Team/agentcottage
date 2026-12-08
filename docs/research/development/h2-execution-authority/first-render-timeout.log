@@ -1,0 +1,27 @@
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= shasum -a 256 /tmp/agentcottage-h2-authority-verify.Hm2QQ1Zd/clean/worker.py /tmp/agentcottage-h2-authority-verify.Hm2QQ1Zd/clean/inquiry.tar.xz
+c82d01dcea086b3062092a306fd7a4f1adb44d49cd8f633cc18a4727f007b47b  /tmp/agentcottage-h2-authority-verify.Hm2QQ1Zd/clean/worker.py
+78120f8d46bbadae5b387726796afb6001fe2382ec54e01d2e7408178be81596  /tmp/agentcottage-h2-authority-verify.Hm2QQ1Zd/clean/inquiry.tar.xz
+exit=0
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= python3 -B -c import\ platform\,\ sqlite3\;\ print\(platform.platform\(\)\,\ platform.python_version\(\)\,\ sqlite3.sqlite_version\)
+macOS-27.2-arm64-arm-64bit 3.12.4 3.54.0
+exit=0
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -c import\ matplotlib\,\ PIL\;\ print\(matplotlib.__version__\,\ PIL.__version__\)
+3.10.8 13.0.0
+exit=0
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= extract /Users/kimsejun/orca/workspaces/agentcottage/independent-validation d8370e172636dee809dc0cd1e3aad9f83202d254 /tmp/agentcottage-h2-authority-verify.Hm2QQ1Zd/clean/red
+exit=0
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= rg -F FAILED\ \(failures=3\) /tmp/agentcottage-h2-authority-verify.Hm2QQ1Zd/clean/red.log
+FAILED (failures=3)
+exit=0
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= extract /Users/kimsejun/orca/workspaces/agentcottage/independent-validation 63bc90d15f42397f0fb05abe9e33d8c707cc747a /tmp/agentcottage-h2-authority-verify.Hm2QQ1Zd/clean/a
+exit=0
+cwd=/tmp/agentcottage-h2-authority-verify.Hm2QQ1Zd/clean/a/docs/research/development/h2-execution-authority
+command= timeout 15 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B render.py /tmp/agentcottage-h2-authority-verify.Hm2QQ1Zd/clean/result-a/first.json /tmp/agentcottage-h2-authority-verify.Hm2QQ1Zd/clean/a.png
+Matplotlib is building the font cache; this may take a moment.
+exit=124

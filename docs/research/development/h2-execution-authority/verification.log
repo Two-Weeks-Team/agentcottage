@@ -1,0 +1,46 @@
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= cp /tmp/agentcottage-h3-draw-provenance.57JeNu0w/plot-config/fontlist-v390.json /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/matplotlib
+exit=0
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= shasum -a 256 /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/worker.py /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/inquiry.tar.xz
+c82d01dcea086b3062092a306fd7a4f1adb44d49cd8f633cc18a4727f007b47b  /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/worker.py
+78120f8d46bbadae5b387726796afb6001fe2382ec54e01d2e7408178be81596  /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/inquiry.tar.xz
+exit=0
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= python3 -B -c import\ platform\,\ sqlite3\;\ print\(platform.platform\(\)\,\ platform.python_version\(\)\,\ sqlite3.sqlite_version\)
+macOS-27.2-arm64-arm-64bit 3.12.4 3.54.0
+exit=0
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -c import\ matplotlib\,\ PIL\;\ print\(matplotlib.__version__\,\ PIL.__version__\)
+3.10.8 13.0.0
+exit=0
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= extract /Users/kimsejun/orca/workspaces/agentcottage/independent-validation d8370e172636dee809dc0cd1e3aad9f83202d254 /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/red
+exit=0
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= rg -F FAILED\ \(failures=3\) /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/red.log
+FAILED (failures=3)
+exit=0
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= extract /Users/kimsejun/orca/workspaces/agentcottage/independent-validation 01045d23af3e0805256e3ed6723b750921698c63 /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/a
+exit=0
+cwd=/tmp/agentcottage-h2-authority-verify.xI718XbX/clean/a/docs/research/development/h2-execution-authority
+command= timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B render.py /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/result-a/first.json /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/a.png
+exit=0
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= extract /Users/kimsejun/orca/workspaces/agentcottage/independent-validation 01045d23af3e0805256e3ed6723b750921698c63 /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/b
+exit=0
+cwd=/tmp/agentcottage-h2-authority-verify.xI718XbX/clean/b/docs/research/development/h2-execution-authority
+command= timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B render.py /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/result-b/first.json /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/b.png
+exit=0
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= cmp /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/result-a/first.json /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/result-b/first.json
+exit=0
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= cmp /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/a.png /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/b.png
+exit=0
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+command= shasum -a 256 /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/result-a/first.json /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/a.png
+22d230c6b5c23eace07c544cda5102ac6716e384622f4196addf8e1d9f7ae49c  /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/result-a/first.json
+ebbd6cffff4a0d074e6e7908b396d3b4c51e9d9d50d3f029059878feacfb2a8a  /tmp/agentcottage-h2-authority-verify.xI718XbX/clean/a.png
+exit=0
