@@ -1,0 +1,103 @@
+$ timeout 10 python3 -B -m unittest -v test_timing
+test_absence_provenance_and_bad_times_keep_the_charge (test_timing.RegistryTiming.test_absence_provenance_and_bad_times_keep_the_charge) ...
+  test_absence_provenance_and_bad_times_keep_the_charge (test_timing.RegistryTiming.test_absence_provenance_and_bad_times_keep_the_charge) (case='long_close_incomplete') ... FAIL
+  test_absence_provenance_and_bad_times_keep_the_charge (test_timing.RegistryTiming.test_absence_provenance_and_bad_times_keep_the_charge) (case='no_reply_or_close') ... ERROR
+  test_absence_provenance_and_bad_times_keep_the_charge (test_timing.RegistryTiming.test_absence_provenance_and_bad_times_keep_the_charge) (case='unrelated_attempt') ... FAIL
+  test_absence_provenance_and_bad_times_keep_the_charge (test_timing.RegistryTiming.test_absence_provenance_and_bad_times_keep_the_charge) (case='unrelated_clock') ... FAIL
+  test_absence_provenance_and_bad_times_keep_the_charge (test_timing.RegistryTiming.test_absence_provenance_and_bad_times_keep_the_charge) (case='nonnumeric_time') ... FAIL
+  test_absence_provenance_and_bad_times_keep_the_charge (test_timing.RegistryTiming.test_absence_provenance_and_bad_times_keep_the_charge) (case='backward_interval') ... FAIL
+test_exact_and_uncertain_arrivals_keep_the_charge (test_timing.RegistryTiming.test_exact_and_uncertain_arrivals_keep_the_charge) ... ok
+test_exhaustive_small_intervals_match_pointwise_oracle (test_timing.RegistryTiming.test_exhaustive_small_intervals_match_pointwise_oracle) ... ok
+
+======================================================================
+ERROR: test_absence_provenance_and_bad_times_keep_the_charge (test_timing.RegistryTiming.test_absence_provenance_and_bad_times_keep_the_charge) (case='no_reply_or_close')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-registry-timing-evidence/test_timing.py", line 34, in test_absence_provenance_and_bad_times_keep_the_charge
+    self.assertEqual(assess(*fixture_inputs(case)), tuple(case["expected"]))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-registry-timing-evidence/timing.py", line 5, in assess
+    receive = event["time"]
+              ~~~~~^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+FAIL: test_absence_provenance_and_bad_times_keep_the_charge (test_timing.RegistryTiming.test_absence_provenance_and_bad_times_keep_the_charge) (case='long_close_incomplete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-registry-timing-evidence/test_timing.py", line 34, in test_absence_provenance_and_bad_times_keep_the_charge
+    self.assertEqual(assess(*fixture_inputs(case)), tuple(case["expected"]))
+AssertionError: Tuples differ: ('timeout', None, 1) != ('unresolved', None, 1)
+
+First differing element 0:
+'timeout'
+'unresolved'
+
+- ('timeout', None, 1)
++ ('unresolved', None, 1)
+
+======================================================================
+FAIL: test_absence_provenance_and_bad_times_keep_the_charge (test_timing.RegistryTiming.test_absence_provenance_and_bad_times_keep_the_charge) (case='unrelated_attempt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-registry-timing-evidence/test_timing.py", line 34, in test_absence_provenance_and_bad_times_keep_the_charge
+    self.assertEqual(assess(*fixture_inputs(case)), tuple(case["expected"]))
+AssertionError: Tuples differ: ('delivered', 'claim', 1) != ('inconsistent', None, 1)
+
+First differing element 0:
+'delivered'
+'inconsistent'
+
+- ('delivered', 'claim', 1)
++ ('inconsistent', None, 1)
+
+======================================================================
+FAIL: test_absence_provenance_and_bad_times_keep_the_charge (test_timing.RegistryTiming.test_absence_provenance_and_bad_times_keep_the_charge) (case='unrelated_clock')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-registry-timing-evidence/test_timing.py", line 34, in test_absence_provenance_and_bad_times_keep_the_charge
+    self.assertEqual(assess(*fixture_inputs(case)), tuple(case["expected"]))
+AssertionError: Tuples differ: ('delivered', 'claim', 1) != ('unresolved', None, 1)
+
+First differing element 0:
+'delivered'
+'unresolved'
+
+- ('delivered', 'claim', 1)
++ ('unresolved', None, 1)
+
+======================================================================
+FAIL: test_absence_provenance_and_bad_times_keep_the_charge (test_timing.RegistryTiming.test_absence_provenance_and_bad_times_keep_the_charge) (case='nonnumeric_time')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-registry-timing-evidence/test_timing.py", line 34, in test_absence_provenance_and_bad_times_keep_the_charge
+    self.assertEqual(assess(*fixture_inputs(case)), tuple(case["expected"]))
+AssertionError: Tuples differ: ('unresolved', None, 1) != ('inconsistent', None, 1)
+
+First differing element 0:
+'unresolved'
+'inconsistent'
+
+- ('unresolved', None, 1)
++ ('inconsistent', None, 1)
+
+======================================================================
+FAIL: test_absence_provenance_and_bad_times_keep_the_charge (test_timing.RegistryTiming.test_absence_provenance_and_bad_times_keep_the_charge) (case='backward_interval')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-registry-timing-evidence/test_timing.py", line 34, in test_absence_provenance_and_bad_times_keep_the_charge
+    self.assertEqual(assess(*fixture_inputs(case)), tuple(case["expected"]))
+AssertionError: Tuples differ: ('delivered', 'claim', 1) != ('inconsistent', None, 1)
+
+First differing element 0:
+'delivered'
+'inconsistent'
+
+- ('delivered', 'claim', 1)
++ ('inconsistent', None, 1)
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.006s
+
+FAILED (failures=5, errors=1)
+exit=1

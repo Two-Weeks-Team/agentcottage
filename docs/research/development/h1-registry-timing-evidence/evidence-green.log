@@ -1,0 +1,10 @@
+$ timeout 10 python3 -B -m unittest -v test_timing
+test_absence_provenance_and_bad_times_keep_the_charge (test_timing.RegistryTiming.test_absence_provenance_and_bad_times_keep_the_charge) ... ok
+test_exact_and_uncertain_arrivals_keep_the_charge (test_timing.RegistryTiming.test_exact_and_uncertain_arrivals_keep_the_charge) ... ok
+test_exhaustive_small_intervals_match_pointwise_oracle (test_timing.RegistryTiming.test_exhaustive_small_intervals_match_pointwise_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+OK
+exit=0
