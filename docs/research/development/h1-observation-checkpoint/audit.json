@@ -1,0 +1,205 @@
+{
+  "cases": {
+    "corrupt_current_replay_keeps_first_and_safety": {
+      "admission": "withheld",
+      "confirmed": 96,
+      "current_candidate": null,
+      "current_checkpoint_pin": "21d5ac8fc52ae88d768c3839a28c2b797fd5d618e71f8604e35614888bbfee8d",
+      "decision": "misses",
+      "first_bundle_sha256": "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b",
+      "first_candidate": 18,
+      "first_checkpoint_pin": "9331eafeb31cd7424a820f7686020db9ad3c8e29420b5d5111b0898b8f7e986f",
+      "first_replay": {
+        "broadcast": 26,
+        "cancelled_before_send": 1,
+        "candidate": 18,
+        "confirmed_attempts": 96,
+        "confirmed_by_arm": {
+          "candidate": 18,
+          "frozen_r21": 26,
+          "independent_comparator": 26,
+          "schedule_broadcast": 26
+        },
+        "decision": "misses",
+        "grant": "violation",
+        "issue_detail": [],
+        "issues": [],
+        "observer_channel_entries": {
+          "registry": 3,
+          "route": 94
+        },
+        "savings": "4/13",
+        "source": "loss",
+        "traffic": "meets"
+      },
+      "grant": "violation",
+      "issues": [
+        "receipt_signature_invalid"
+      ],
+      "post_score_bundles": [],
+      "pre_score_bundles": [
+        "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b"
+      ],
+      "published": "recorded",
+      "source": "loss",
+      "submitted": "recorded"
+    },
+    "repeated_score_boundary_in_current_history": {
+      "admission": "withheld",
+      "confirmed": 96,
+      "current_candidate": null,
+      "current_checkpoint_pin": "c52aeb34797a0334710e6fab7ac1e1ec9e3f4b1765779bb6745912075b2adb6f",
+      "decision": "inconclusive",
+      "first_bundle_sha256": "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b",
+      "first_candidate": 18,
+      "first_checkpoint_pin": "9331eafeb31cd7424a820f7686020db9ad3c8e29420b5d5111b0898b8f7e986f",
+      "first_replay": {
+        "broadcast": 26,
+        "cancelled_before_send": 1,
+        "candidate": 18,
+        "confirmed_attempts": 96,
+        "confirmed_by_arm": {
+          "candidate": 18,
+          "frozen_r21": 26,
+          "independent_comparator": 26,
+          "schedule_broadcast": 26
+        },
+        "decision": "meets",
+        "grant": "valid",
+        "issue_detail": [],
+        "issues": [],
+        "observer_channel_entries": {
+          "registry": 3,
+          "route": 94
+        },
+        "savings": "4/13",
+        "source": "exact",
+        "traffic": "meets"
+      },
+      "grant": "valid",
+      "issues": [
+        "current_boundary_invalid"
+      ],
+      "post_score_bundles": [],
+      "pre_score_bundles": [
+        "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b"
+      ],
+      "published": "recorded",
+      "source": "exact",
+      "submitted": "recorded"
+    },
+    "retrospective_valid_current_history": {
+      "admission": "admitted",
+      "confirmed": 96,
+      "current_candidate": 18,
+      "current_checkpoint_pin": "c182e67dffc6e14ece45f840e1b586ce70b8d8b48ea4e40ab9aa059354f2c05a",
+      "decision": "meets",
+      "first_bundle_sha256": "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b",
+      "first_candidate": 18,
+      "first_checkpoint_pin": "9331eafeb31cd7424a820f7686020db9ad3c8e29420b5d5111b0898b8f7e986f",
+      "first_replay": {
+        "broadcast": 26,
+        "cancelled_before_send": 1,
+        "candidate": 18,
+        "confirmed_attempts": 96,
+        "confirmed_by_arm": {
+          "candidate": 18,
+          "frozen_r21": 26,
+          "independent_comparator": 26,
+          "schedule_broadcast": 26
+        },
+        "decision": "meets",
+        "grant": "valid",
+        "issue_detail": [],
+        "issues": [],
+        "observer_channel_entries": {
+          "registry": 3,
+          "route": 94
+        },
+        "savings": "4/13",
+        "source": "exact",
+        "traffic": "meets"
+      },
+      "grant": "valid",
+      "issues": [],
+      "post_score_bundles": [
+        "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b"
+      ],
+      "pre_score_bundles": [
+        "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b"
+      ],
+      "published": "recorded",
+      "source": "exact",
+      "submitted": "recorded"
+    },
+    "retrospective_without_current_history": {
+      "admission": "withheld",
+      "confirmed": 96,
+      "current_candidate": null,
+      "current_checkpoint_pin": null,
+      "decision": "inconclusive",
+      "first_bundle_sha256": "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b",
+      "first_candidate": 18,
+      "first_checkpoint_pin": "9331eafeb31cd7424a820f7686020db9ad3c8e29420b5d5111b0898b8f7e986f",
+      "first_replay": {
+        "broadcast": 26,
+        "cancelled_before_send": 1,
+        "candidate": 18,
+        "confirmed_attempts": 96,
+        "confirmed_by_arm": {
+          "candidate": 18,
+          "frozen_r21": 26,
+          "independent_comparator": 26,
+          "schedule_broadcast": 26
+        },
+        "decision": "meets",
+        "grant": "valid",
+        "issue_detail": [],
+        "issues": [],
+        "observer_channel_entries": {
+          "registry": 3,
+          "route": 94
+        },
+        "savings": "4/13",
+        "source": "exact",
+        "traffic": "meets"
+      },
+      "grant": "valid",
+      "issues": [
+        "audit_history_required"
+      ],
+      "post_score_bundles": [],
+      "pre_score_bundles": [
+        "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b"
+      ],
+      "published": "recorded",
+      "source": "exact",
+      "submitted": "recorded"
+    },
+    "signed_current_scope_points_to_foreign_capture": {
+      "admission": "withheld",
+      "confirmed": null,
+      "current_candidate": null,
+      "current_checkpoint_pin": null,
+      "decision": "inconclusive",
+      "first_bundle_sha256": "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b",
+      "first_candidate": null,
+      "first_checkpoint_pin": "2272dfc0914ea68f151a75b00fef50ac2486289292c2f984fc37fb9728e27e6c",
+      "first_replay": null,
+      "grant": "valid",
+      "issues": [
+        "capture_scope_mismatch"
+      ],
+      "post_score_bundles": [],
+      "pre_score_bundles": [
+        "a3100db2e936cbddc81d1aff851b1ca8d91d951513f9940485b3fc87f73cf98b"
+      ],
+      "published": "recorded",
+      "source": "exact",
+      "submitted": "recorded"
+    }
+  },
+  "empirical_primary_credit": 0,
+  "observed_field_assignments": 0,
+  "scope": "disclosed_synthetic_checkpoint_audit"
+}

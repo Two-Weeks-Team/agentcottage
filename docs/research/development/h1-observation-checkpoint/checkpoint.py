@@ -70,9 +70,9 @@ def captures(entries):
     return sorted({entry["bundle_sha256"] for entry in entries if entry["kind"] == "capture"})
 
 
-def audit_current(first_entries, current, current_pin, scope, selected):
+def audit_current(first_entries, current, current_pin, scope, selected, require_current):
     if current is None and current_pin is None:
-        return None, []
+        return ("audit_history_required" if require_current else None), []
     try:
         entries = receipt_entries(current, current_pin, scope)
     except ReceiptRefusal as error:
@@ -116,9 +116,15 @@ def assess(scope, first, first_pin, current, current_pin, labels, capture, bundl
     if selected != digest(canonical(bundle)):
         return {**result, "issues": ["capture_not_first"]}
 
+    expected_scope = json.loads(scope)
+    for field in ("scope", "plan", "roster"):
+        expected_digest = expected_scope.get(f"{field}_sha256")
+        if not is_digest(expected_digest) or bundle.get(f"{field}.json") != expected_digest:
+            return {**result, "issues": ["capture_scope_mismatch"]}
+
     replay = JOIN.assess(capture, bundle, views, safety)
     result.update(confirmed=replay["confirmed_attempts"], first_candidate=replay["candidate"], first_replay=replay)
-    issue, later_digests = audit_current(entries, current, current_pin, scope, selected)
+    issue, later_digests = audit_current(entries, current, current_pin, scope, selected, require_current)
     issues = sorted(set(replay["issues"]) | ({issue} if issue else set()))
     result.update(post_score_bundles=later_digests, issues=issues)
     if not issues:

@@ -1,0 +1,53 @@
+command=AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-observation-checkpoint.IPOLB1/reference timeout 12 python3 -B -m unittest -v test_checkpoint
+exit=1
+test_capture_scope_and_required_retrospective_audit (test_checkpoint.ObservationCheckpoint.test_capture_scope_and_required_retrospective_audit) ...
+  test_capture_scope_and_required_retrospective_audit (test_checkpoint.ObservationCheckpoint.test_capture_scope_and_required_retrospective_audit) (case='signed_current_scope_points_to_foreign_capture') ... FAIL
+  test_capture_scope_and_required_retrospective_audit (test_checkpoint.ObservationCheckpoint.test_capture_scope_and_required_retrospective_audit) (case='retrospective_without_current_history') ... FAIL
+test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) ... ok
+
+======================================================================
+FAIL: test_capture_scope_and_required_retrospective_audit (test_checkpoint.ObservationCheckpoint.test_capture_scope_and_required_retrospective_audit) (case='signed_current_scope_points_to_foreign_capture')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-observation-checkpoint.IPOLB1/audit-red/docs/research/development/h1-observation-checkpoint/test_checkpoint.py", line 27, in assert_scenarios
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['admitted', 'recorded', 96, 18, 18, 'meets', []] != ['withheld', 'recorded', None, None, None, [38 chars]ch']]
+
+First differing element 0:
+'admitted'
+'withheld'
+
+- ['admitted', 'recorded', 96, 18, 18, 'meets', []]
++ ['withheld',
++  'recorded',
++  None,
++  None,
++  None,
++  'inconclusive',
++  ['capture_scope_mismatch']]
+
+======================================================================
+FAIL: test_capture_scope_and_required_retrospective_audit (test_checkpoint.ObservationCheckpoint.test_capture_scope_and_required_retrospective_audit) (case='retrospective_without_current_history')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-observation-checkpoint.IPOLB1/audit-red/docs/research/development/h1-observation-checkpoint/test_checkpoint.py", line 27, in assert_scenarios
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['admitted', 'recorded', 96, 18, 18, 'meets', []] != ['withheld', 'recorded', 96, None, 18, 'inc[34 chars]ed']]
+
+First differing element 0:
+'admitted'
+'withheld'
+
+- ['admitted', 'recorded', 96, 18, 18, 'meets', []]
++ ['withheld',
++  'recorded',
++  96,
++  None,
++  18,
++  'inconclusive',
++  ['audit_history_required']]
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.075s
+
+FAILED (failures=2)
