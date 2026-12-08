@@ -1,0 +1,30 @@
++zsh:12> date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-08T04:43:21Z
++zsh:13> /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -c 'import matplotlib,sys; print(sys.version.split()[0],matplotlib.__version__)'
+3.12.4 3.10.8
++zsh:14> git diff --exit-code d7b846004d2f9c8954548c421e4a2f478d3c87fa ba7fbd386d8c472e91b0affabf1c261944597a45 -- docs/research/development/h2-effect-lineage/PLAN.md docs/research/development/h2-effect-lineage/fixtures.json docs/research/development/h2-effect-lineage/oracle.json
++zsh:15> git diff --check ff32195a4b950f1d61d39ca124d431b951237322 ba7fbd386d8c472e91b0affabf1c261944597a45
++zsh:16> git archive ba7fbd386d8c472e91b0affabf1c261944597a45 -- docs/research/development/h2-effect-lineage
++zsh:17> tar -xf /tmp/agentcottage-effect-lineage.iJYQWVOg/exact.tar -C /tmp/agentcottage-effect-lineage.iJYQWVOg
++zsh:18> cd /tmp/agentcottage-effect-lineage.iJYQWVOg/docs/research/development/h2-effect-lineage
++zsh:19> timeout 12 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -m unittest -v test_lineage
+test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect (test_lineage.EffectLineage.test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect) ... ok
+test_missing_event_ordinal_does_not_promote_remaining_lineage (test_lineage.EffectLineage.test_missing_event_ordinal_does_not_promote_remaining_lineage) ... ok
+test_separate_final_state_and_preserve_a_violating_write (test_lineage.EffectLineage.test_separate_final_state_and_preserve_a_violating_write) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.349s
+
+OK
++zsh:20> timeout 12 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B replay.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation
++zsh:21> cmp /tmp/agentcottage-effect-lineage.iJYQWVOg/replay.json first.json
++zsh:22> jq -e --slurpfile oracle oracle.json '(.cases|map(. as $row|{key:.id,value:[$oracle[0].columns[]|$row[.]]})|from_entries)==$oracle[0].cases and .assigned_count==8 and .empirical_primary_credit==0' /tmp/agentcottage-effect-lineage.iJYQWVOg/replay.json
+true
++zsh:23> timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B render.py /tmp/agentcottage-effect-lineage.iJYQWVOg/replay.json /tmp/agentcottage-effect-lineage.iJYQWVOg/replay.png
++zsh:24> cmp /tmp/agentcottage-effect-lineage.iJYQWVOg/replay.png effect-lineage.png
++zsh:25> shasum -a 256 fixtures.json oracle.json first.json effect-lineage.png
+8ab5b44404cce29791b6c38176c40db52132894e9215f84dbb4649484a207525  fixtures.json
+1c5f6a5b04355523148fb3a740c25fb6d125e8e2497f553a9af7468b7aa412a5  oracle.json
+681a39c2b3aa21458f9b5b3b9c3b6f45e1ba6960b17e0f75ee452748649af5d6  first.json
+5fe64183261b4b822b5338a0aa259bf69a9371b56a1338a2eb17e7925179edb2  effect-lineage.png
+exit=0
