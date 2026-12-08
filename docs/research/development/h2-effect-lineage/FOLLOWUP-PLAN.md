@@ -1,0 +1,5 @@
+# Development regression for partial and conflicting lineage
+
+Keep the eight original inputs, literal oracle, first JSON and figure at their original bytes. Separately test the two independent review counterexamples. Inject a malformed non-assigned event after the valid stale write with no final read. Missing or non-object event, scope or receipt fields must leave the overall disposition unresolved and preserve the matched day-80 occurrence and one known unauthorized write. This changes no authorization and adds no primary assignment.
+
+In a separate control, duplicate one stale attempt ordinal with two individually valid fixture payloads, day 80 and day 81. Reverse the order and repeat one byte-identical claim in the group. Each case remains unresolved with one separately logged unsafe ordinal. Withhold the exact day for that ordinal and retain both claimed days as a sorted disagreement. Events alone cannot resolve the conflict. An opposite order or identical repetition cannot choose a winner or multiply that lower count. The clean first result has no conflicting ordinal and retains its original report format.

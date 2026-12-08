@@ -1,0 +1,12 @@
+{
+  "scope": "project_internal",
+  "draft_head": "ba7fbd386d8c472e91b0affabf1c261944597a45",
+  "completion": {
+    "requestId": "128e1258-0eb4-4981-8f13-f388fd420fab",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**고정 8건 재현 통과, 감사기 보완 필요. Critical 0건 · Important 1건 · Minor 1건.** 검토 시각은 `2026-12-08T04:45:28Z`, 동결 head는 `d7b846004d2f9c8954548c421e4a2f478d3c87fa`, 소스·증거 head는 `ba7fbd386d8c472e91b0affabf1c261944597a45`입니다.\n\n- **Important — 불완전 이벤트 한 건이 이미 관측된 무권한 쓰기까지 결과에서 잃게 합니다.** 유효한 stale 쓰기 뒤에 `ordinal`이 빠진 다른 시도의 합성 이벤트를 추가하자 `KeyError`로 감사가 중단됐습니다. 기대 결과는 전체 귀속 `unresolved`와 기존 무권한 쓰기 1건의 동시 보존입니다. [audit.py](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/audit.py:47)\n- **Minor — 충돌하는 중복 ordinal의 관측 날짜가 입력 순서에 따라 바뀝니다.** 동일 ordinal의 day 80·81 기록 순서를 뒤집자 `observed_assigned_days`가 `[81]`에서 `[80]`으로 바뀌었습니다. 전체 판정은 양쪽 모두 `unresolved`, 무권한 표시도 1건으로 유지됐습니다. [audit.py](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/audit.py:13)\n\n8개 배정 모두 출처 선택은 **day 81**이었습니다. 별도 프로세스로 초기화 포함 쓰기 17회와 read-back 15회를 재현했습니다. 배정 쓰기 판정은 **확인 3 · 배정 쓰기 없음 2 · 미해결 3**, 의도 확인은 **1건**이었습니다. 최종 read-back이 없던 stale 사례에서도 day 80 쓰기와 무권한 1건이 보존됐습니다. `run`·`attempt` 불일치는 배정 쓰기에서 제외됐고, 대상 불일치와 마지막 이벤트·최종 read-back 불일치는 귀속을 보류했습니다. 별도 프로세스의 로컬 관측은 작성자 인증, 독립 운영 역할, 실제 캡처 완전성 또는 운영 승인을 입증하지 않습니다. **실증 산입 0건**입니다.\n\nPNG를 직접 열어 전후가 모두 day 81인 세 행을 확인했습니다. 배정 쓰기 없음, 같은 바이트 재쓰기, day 80 쓰기 뒤 다른 시도의 day 81 복원이 각각 표시됐고, 재생 PNG는 원본과 바이트가 같았습니다.\n\n| 확인 명령 | Exit 및 결과 |\n|---|---|\n| `git rev-parse --verify`, `git merge-base --is-ancestor`, `git diff --check`, `git archive`, 동결 파일 `cmp` | 모두 `0` |\n| `timeout 12 python3 -B -m unittest -v test_lineage` | Python 3.12.4에서 `0`, 3/3. 첫 Red `1`/실패 2건, 두 번째 Red `1`/실패 4건 재현 |\n| `timeout 12 python3 -B replay.py <independent-validation>`, JSON `cmp` | 각각 `0` |\n| `timeout 45 <matplotlib_python> -B render.py first.json <scratch>/replay.png`, PNG `cmp` | Matplotlib 3.10.8에서 각각 `0` |\n| 별도 writer/read-back 및 합성 불일치 대조 | `0`. 위 두 발견 사항 재현 |\n\n| 산출물 | SHA-256 |\n|---|---|\n| `first.json` | `681a39c2b3aa21458f9b5b3b9c3b6f45e1ba6960b17e0f75ee452748649af5d6` |\n| `effect-lineage.png` | `5fe64183261b4b822b5338a0aa259bf69a9371b56a1338a2eb17e7925179edb2` |"
+}
