@@ -1,0 +1,393 @@
+diff --git a/docs/research/r2/src/batch_admission/matrix.rs b/docs/research/r2/src/batch_admission/matrix.rs
+index 8995d25..9080a1b 100644
+--- a/docs/research/r2/src/batch_admission/matrix.rs
++++ b/docs/research/r2/src/batch_admission/matrix.rs
+@@ -2,14 +2,14 @@
+
+ use super::{Capture, Frame, Plan, Report as ProfileReport, Transport, audit};
+ use crate::{
+-    crossed::Oracle,
++    crossed::{self, Oracle},
+     signed::{Attachment, Trust, decode_hex, digest_hex},
+     stream::{ReplyBody, captured_preloaded_scope},
+ };
+ use serde::{Deserialize, Serialize};
+ use std::collections::{BTreeMap, BTreeSet};
+
+-#[derive(Deserialize)]
++#[derive(Deserialize, Serialize)]
+ #[serde(deny_unknown_fields)]
+ pub(crate) struct MatrixPlan {
+     schema: String,
+@@ -21,7 +21,7 @@ pub(crate) struct MatrixPlan {
+     cases: Vec<FrozenCase>,
+ }
+
+-#[derive(Deserialize)]
++#[derive(Deserialize, Serialize)]
+ #[serde(deny_unknown_fields)]
+ struct FrozenCase {
+     case_id: String,
+@@ -31,7 +31,7 @@ struct FrozenCase {
+
+ #[derive(Clone, Copy, Debug, Deserialize, Eq, Ord, PartialEq, PartialOrd, Serialize)]
+ #[serde(rename_all = "snake_case")]
+-enum Mode {
++pub(crate) enum Mode {
+     Route,
+     PartialPreload,
+     FullPreload,
+@@ -148,9 +148,21 @@ fn qualify_cell(
+     oracle: &Oracle,
+     oracle_pin: &str,
+ ) -> Result<ProfileReport, String> {
+-    let plan = &cell.plan;
+-    let capture = &cell.capture;
+-    if plan.oracle_sha256 != frozen.oracle_sha256
++    check_bound_delivery(frozen, &cell.plan, oracle_pin)?;
++    let score = audit(
++        &cell.plan,
++        &cell.capture,
++        &cell.transport,
++        oracle,
++        oracle_pin,
++    )?;
++    check_carriers(frozen, cell.key, &cell.plan, &cell.capture)?;
++    Ok(score)
++}
++
++fn check_bound_delivery(frozen: &MatrixPlan, plan: &Plan, oracle_pin: &str) -> Result<(), String> {
++    if frozen.oracle_sha256 != oracle_pin
++        || plan.oracle_sha256 != frozen.oracle_sha256
+         || plan.batch_sha256 != frozen.batch_sha256
+         || plan.witness_trust_sha256 != frozen.witness_trust_sha256
+         || plan.preparation_request_sha256 != frozen.preparation_request_sha256
+@@ -163,7 +175,15 @@ fn qualify_cell(
+     {
+         return Err("delivery profile disagrees with the common frozen inputs".into());
+     }
+-    let score = audit(plan, capture, &cell.transport, oracle, oracle_pin)?;
++    Ok(())
++}
++
++fn check_carriers(
++    frozen: &MatrixPlan,
++    key: Key,
++    plan: &Plan,
++    capture: &Capture,
++) -> Result<(), String> {
+     let trust =
+         Trust::from_pinned_bytes(capture.trust_json.as_bytes(), &frozen.witness_trust_sha256)?;
+     // The base audit has already regenerated and verified these exact bytes.
+@@ -200,11 +220,11 @@ fn qualify_cell(
+             .iter()
+             .position(|root| root == &case.case_id);
+         let prepared = slot.map(|index| &prepared.rows[index].prepared);
+-        let wants_preload = slot.is_some_and(|index| cell.key.mode.preloads(index));
++        let wants_preload = slot.is_some_and(|index| key.mode.preloads(index));
+         if wants_preload {
+-            if !prepared.is_some_and(|proof| {
+-                roles_match(&preloaded, cell.key.erased_witness, proof, &trust)
+-            }) {
++            if !prepared
++                .is_some_and(|proof| roles_match(&preloaded, key.erased_witness, proof, &trust))
++            {
+                 return Err(
+                     "startup proof is missing or has the wrong assigned witness roles".into(),
+                 );
+@@ -212,7 +232,7 @@ fn qualify_cell(
+         } else if !preloaded.is_empty() {
+             return Err("unexpected startup proof for the assigned delivery mode".into());
+         }
+-        let carrier = slot.map(|index| usize::from(cell.key.mask & (1 << index) != 0));
++        let carrier = slot.map(|index| usize::from(key.mask & (1 << index) != 0));
+         let replies: Vec<_> = captured
+             .schedule_broadcast
+             .frames
+@@ -237,7 +257,7 @@ fn qualify_cell(
+                     return Err("sensitivity profile lost an ordinary receipt".to_owned());
+                 };
+                 if carrier == Some(index) {
+-                    if !prepared.is_some_and(|proof| roles_match(&attachments, cell.key.erased_witness, proof, &trust)) {
++                    if !prepared.is_some_and(|proof| roles_match(&attachments, key.erased_witness, proof, &trust)) {
+                         return Err("observed carrier proof disagrees with the assigned mask or witness roles".into());
+                     }
+                 } else if !attachments.is_empty() {
+@@ -253,7 +273,48 @@ fn qualify_cell(
+             return Err("ordinary replies disagree with the shared sensitivity world".into());
+         }
+     }
+-    Ok(score)
++    Ok(())
++}
++
++impl MatrixPlan {
++    pub(crate) fn valid_inventory(&self, oracle_pin: &str) -> bool {
++        let cases: BTreeSet<_> = self.cases.iter().map(|row| &row.case_id).collect();
++        let closure: BTreeSet<_> = self.closure_roots.iter().collect();
++        self.schema == "agentcottage.h1.sensitivity-matrix-plan.v1"
++            && self.oracle_sha256 == oracle_pin
++            && cases.len() == 12
++            && cases.len() == self.cases.len()
++            && closure.len() == 4
++            && closure.is_subset(&cases)
++            && self.cases.iter().all(|case| {
++                decode_hex::<32>(&case.directory_sha256).is_some()
++                    && decode_hex::<32>(&case.ordinary_replies_sha256).is_some()
++            })
++    }
++
++    pub(crate) fn matches_closure_order(&self, plan: &crossed::Plan) -> bool {
++        self.closure_roots
++            .iter()
++            .eq(plan.closure.iter().map(|row| &row.id))
++    }
++
++    /// The caller must first replay the exact capture and authenticate the condition.
++    pub(crate) fn qualify_delivery(
++        &self,
++        assigned: crossed::Key,
++        mode: Mode,
++        plan: &Plan,
++        capture: &Capture,
++        oracle_pin: &str,
++    ) -> Result<(), String> {
++        check_bound_delivery(self, plan, oracle_pin)?;
++        let key = Key {
++            mode,
++            mask: assigned.mask,
++            erased_witness: assigned.erased_witness,
++        };
++        check_carriers(self, key, plan, capture)
++    }
+ }
+
+ pub(crate) fn audit_matrix(
+@@ -263,20 +324,9 @@ pub(crate) fn audit_matrix(
+     oracle: &Oracle,
+     oracle_pin: &str,
+ ) -> Result<MatrixReport, String> {
+-    let cases: BTreeSet<_> = plan.cases.iter().map(|row| &row.case_id).collect();
+-    let closure: BTreeSet<_> = plan.closure_roots.iter().collect();
+-    if plan.schema != "agentcottage.h1.sensitivity-matrix-plan.v1"
+-        || observations.schema != "agentcottage.h1.sensitivity-matrix-capture.v1"
++    if observations.schema != "agentcottage.h1.sensitivity-matrix-capture.v1"
+         || observations.matrix_plan_sha256 != plan_pin
+-        || plan.oracle_sha256 != oracle_pin
+-        || cases.len() != 12
+-        || cases.len() != plan.cases.len()
+-        || closure.len() != 4
+-        || !closure.is_subset(&cases)
+-        || plan.cases.iter().any(|case| {
+-            decode_hex::<32>(&case.directory_sha256).is_none()
+-                || decode_hex::<32>(&case.ordinary_replies_sha256).is_none()
+-        })
++        || !plan.valid_inventory(oracle_pin)
+     {
+         return Err("invalid sensitivity matrix plan or frozen input binding".into());
+     }
+diff --git a/docs/research/r2/src/h1_cost_capture/condition.rs b/docs/research/r2/src/h1_cost_capture/condition.rs
+index bdd4aba..37249ee 100644
+--- a/docs/research/r2/src/h1_cost_capture/condition.rs
++++ b/docs/research/r2/src/h1_cost_capture/condition.rs
+@@ -1,5 +1,6 @@
+ use super::{Capture, Roster, source};
+ use crate::{
++    batch_admission::{self, matrix},
+     broker_reply::reference,
+     crossed::{Key, Plan, Registry, Runs},
+     linked_capture::attestation::Binding,
+@@ -87,6 +88,7 @@ impl Report {
+     }
+ }
+
++#[derive(Clone, Copy)]
+ pub(crate) struct CaptureScope<'a> {
+     pub(crate) plan: &'a Plan,
+     pub(crate) oracle_pin: &'a str,
+@@ -96,6 +98,59 @@ pub(crate) struct CaptureScope<'a> {
+     pub(crate) evidence: &'a source::Evidence<'a>,
+ }
+
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++pub(crate) struct SignedCarrier {
++    condition: CarrierCondition,
++    signature: String,
++}
++
++#[derive(Deserialize, Serialize)]
++#[serde(deny_unknown_fields)]
++pub(crate) struct CarrierCondition {
++    schema: String,
++    key: Key,
++    mode: matrix::Mode,
++    rules: matrix::MatrixPlan,
++}
++
++impl SignedCarrier {
++    pub(crate) fn authenticate(
++        &self,
++        scope: CaptureScope<'_>,
++    ) -> Result<&CarrierCondition, String> {
++        let condition = &self.condition;
++        let binding = Binding {
++            domain: "agentcottage.h1.carrier-condition-custody-signature.v1",
++            plan_sha256: scope.evidence.cost_binding.plan_sha256,
++            roster_sha256: scope.evidence.cost_binding.roster_sha256,
++            broker_cell_sha256: scope.evidence.broker_pin,
++        };
++        let (_, key) = scope.roster.custodian.identity_key()?;
++        if condition.schema != "agentcottage.h1.carrier-condition-development.v1"
++            || !matches!(scope.runs.cells.as_slice(), [cell] if cell.key == condition.key)
++            || !condition.rules.valid_inventory(scope.oracle_pin)
++            || !condition.rules.matches_closure_order(scope.plan)
++            || !binding.verify("custodian", &key, condition, &self.signature)?
++        {
++            return Err("invalid carrier condition scope or custody signature".into());
++        }
++        Ok(condition)
++    }
++}
++
++impl CarrierCondition {
++    pub(crate) fn qualify(
++        &self,
++        plan: &batch_admission::Plan,
++        capture: &batch_admission::Capture,
++        oracle_pin: &str,
++    ) -> Result<(), String> {
++        self.rules
++            .qualify_delivery(self.key, self.mode, plan, capture, oracle_pin)
++    }
++}
++
+ pub(crate) fn reconcile(
+     signed: &SignedInventory,
+     scope: CaptureScope<'_>,
+diff --git a/docs/research/r2/src/h1_cost_capture/joint.rs b/docs/research/r2/src/h1_cost_capture/joint.rs
+index 237305b..b0afc7c 100644
+--- a/docs/research/r2/src/h1_cost_capture/joint.rs
++++ b/docs/research/r2/src/h1_cost_capture/joint.rs
+@@ -84,6 +84,7 @@ pub(crate) struct DeliveryBoundPlan {
+     delivery_plan_sha256: String,
+     delivery_capture_sha256: String,
+     delivery_transport_sha256: String,
++    pub(crate) carrier: Option<super::condition::SignedCarrier>,
+     conditioned: ConditionBoundPlan,
+ }
+
+@@ -93,8 +94,15 @@ impl DeliveryBoundPlan {
+         plan_pin: &str,
+         capture_pin: &str,
+         transport_pin: &str,
++        require_carrier: bool,
+     ) -> Result<(), String> {
+-        if self.schema != "agentcottage.h1h2.crossed-batch-delivery-plan.v1"
++        let expected = if require_carrier {
++            "agentcottage.h1h2.crossed-carrier-development-plan.v1"
++        } else {
++            "agentcottage.h1h2.crossed-batch-delivery-plan.v1"
++        };
++        if self.schema != expected
++            || self.carrier.is_some() != require_carrier
+             || self.delivery_plan_sha256 != plan_pin
+             || self.delivery_capture_sha256 != capture_pin
+             || self.delivery_transport_sha256 != transport_pin
+@@ -249,7 +257,11 @@ pub(crate) fn admit(input: Input<'_>, inquiry: Inquiry<'_>) -> Result<Report, St
+             inventory_pin,
+         } => (
+             plan.conditioned.verify_inventory(inventory_pin)?,
+-            "agentcottage.h1h2.crossed-batch-delivery-capture-signature.v1",
++            if plan.carrier.is_some() {
++                "agentcottage.h1h2.crossed-carrier-capture-signature.v1"
++            } else {
++                "agentcottage.h1h2.crossed-batch-delivery-capture-signature.v1"
++            },
+         ),
+     };
+     let observations = input.observations;
+diff --git a/docs/research/r2/src/main.rs b/docs/research/r2/src/main.rs
+index d2dccad..0600263 100644
+--- a/docs/research/r2/src/main.rs
++++ b/docs/research/r2/src/main.rs
+@@ -219,13 +219,14 @@ fn execute(args: &[String]) -> Result<u8, String> {
+                 || (command == "score-h1-crossed-condition-admitted-development" && transport.len() == 12)
+                 || (command == "score-h1-h2-crossed-joint-development" && transport.len() == 16)
+                 || (command == "score-h1-h2-crossed-comparator-startup-development" && transport.len() == 20)
+-                || (command == "score-h1-h2-crossed-batch-delivery-development" && transport.len() == 24)
++                || (matches!(command.as_str(), "score-h1-h2-crossed-batch-delivery-development" | "score-h1-h2-crossed-carrier-development") && transport.len() == 24)
+                 || (matches!(command.as_str(), "score-h1-h2-crossed-composed-development" | "score-h1-h2-crossed-proof-replay-development" | "score-h1-h2-crossed-cold-start-development") && transport.len() == 18) =>
+         {
+             let require_proof_replay = command == "score-h1-h2-crossed-proof-replay-development";
+             let require_cold_start = command == "score-h1-h2-crossed-cold-start-development";
+             let require_comparator = command == "score-h1-h2-crossed-comparator-startup-development";
+-            let require_batch_delivery = command == "score-h1-h2-crossed-batch-delivery-development";
++            let require_carrier = command == "score-h1-h2-crossed-carrier-development";
++            let require_batch_delivery = require_carrier || command == "score-h1-h2-crossed-batch-delivery-development";
+             let plan = read_pinned_private(plan, plan_pin, "H1 crossed plan")?;
+             let oracle = read_pinned_private(oracle, oracle_pin, "H1 crossed oracle")?;
+             let runs = read_pinned_private(runs, runs_pin, "H1 crossed runs")?;
+@@ -284,17 +285,18 @@ fn execute(args: &[String]) -> Result<u8, String> {
+                     let source_audit =
+                         h1_cost_capture::source::audit(&source_evidence, &roster, &capture, &runs)?;
+                     source_verified = source_audit.permits_score();
++                    let condition_scope = h1_cost_capture::condition::CaptureScope {
++                        plan: &plan,
++                        oracle_pin,
++                        runs: &runs,
++                        roster: &roster,
++                        capture: &capture,
++                        evidence: &source_evidence,
++                    };
+                     if source_verified && let Some((inventory, inventory_pin)) = inventory_input {
+                         condition_report = Some(h1_cost_capture::condition::reconcile(
+                             &read_pinned_private(inventory, inventory_pin, "registry inventory")?,
+-                            h1_cost_capture::condition::CaptureScope {
+-                                plan: &plan,
+-                                oracle_pin,
+-                                runs: &runs,
+-                                roster: &roster,
+-                                capture: &capture,
+-                                evidence: &source_evidence,
+-                            },
++                            condition_scope,
+                             &source_audit,
+                         )?);
+                     }
+@@ -353,13 +355,18 @@ fn execute(args: &[String]) -> Result<u8, String> {
+                                     supplemental_inputs else {
+                                     return Err("missing delivery input references".into());
+                                 };
+-                                frozen.verify_delivery_pins(batch_plan_pin, batch_pin, batch_transport_pin)?;
++                                frozen.verify_delivery_pins(batch_plan_pin, batch_pin, batch_transport_pin, require_carrier)?;
++                                let carrier = frozen.carrier.as_ref()
++                                    .map(|signed| signed.authenticate(condition_scope)).transpose()?;
+                                 delivery_report = Some((|| {
+                                     let batch_plan = read_pinned_private(batch_plan, batch_plan_pin, "bound batch delivery plan")?;
+                                     let batch = read_pinned_private(batch, batch_pin, "bound batch delivery capture")?;
+                                     let batch_transport = read_pinned_private(batch_transport, batch_transport_pin, "bound batch delivery transport")?;
+                                     let report = batch_admission::audit(&batch_plan, &batch, &batch_transport, &oracle, oracle_pin)?;
+                                     capture.match_batch_delivery(&batch_plan, &batch, &source, &runs)?;
++                                    if let Some(condition) = carrier {
++                                        condition.qualify(&batch_plan, &batch, oracle_pin)?;
++                                    }
+                                     Ok::<_, String>(report)
+                                 })());
+                                 PlanInput::DeliveryBound { plan: frozen, inventory_pin }
+@@ -499,8 +506,13 @@ fn execute(args: &[String]) -> Result<u8, String> {
+                             };
+                         }
+                         if require_batch_delivery {
+-                            output["schema"] = serde_json::json!("agentcottage.h1h2.crossed-batch-delivery-development.v1");
+-                            output["scope"] = serde_json::json!("synthetic_shared_batch_delivery_and_effect_capture");
++                            let (schema, scope) = if require_carrier {
++                                ("agentcottage.h1h2.crossed-carrier-development.v1", "synthetic_shared_carrier_delivery_and_effect_capture")
++                            } else {
++                                ("agentcottage.h1h2.crossed-batch-delivery-development.v1", "synthetic_shared_batch_delivery_and_effect_capture")
++                            };
++                            output["schema"] = serde_json::json!(schema);
++                            output["scope"] = serde_json::json!(scope);
+                             output["delivery"] = match delivery_report {
+                                 Some(Ok(report)) => serde_json::json!({"audit": report}),
+                                 Some(Err(reason)) => serde_json::json!({"issue": reason}),
