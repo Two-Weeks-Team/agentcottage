@@ -99,6 +99,15 @@
       "head": "dcfb2bc40530af34cde50819cd92fa01e624a04b",
       "sha256": "82a19caea6a17b7146d5d97acda1e340afc738cd11e307c4c09f5b28c06c6e8a",
       "provenance": "Local verifier record and remaining scope."
+    },
+    {
+      "id": "separate-review",
+      "kind": "attestation",
+      "head": "d0f52b3823096f262527d43d9d4b155861dd702e",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-frozen-schedule-review/REVIEW-RESPONSE.json",
+      "sha256": "e5d54c2fd0e6a1762a74ca11ed70facd878c74f474c814f9053dd06d3adcbcac",
+      "provenance": "Completed project-internal exact patch, scenario and visual review."
     }
   ],
   "commands": [
@@ -158,15 +167,16 @@
         "sanitization": "Contains only disclosed synthetic outcome aggregates."
       },
       "verification": {
-        "reviewer_ref": "Dedicated independent-validation worktree that ran the qualification",
+        "reviewer_ref": "Existing AgentCottage research-kickoff coordinator",
         "independence_scope": "project_internal",
-        "checked_utc": "2026-12-08T01:44:01Z",
+        "checked_utc": "2026-12-08T01:49:37Z",
         "outcome": "passed",
-        "checks": "Opened the figure, matched all four comparisons and denominators to the source, and verified two renders byte for byte.",
+        "checks": "Opened the original PNG, compared four cases with exact CLI stdout, independently rebuilt and rerendered it byte for byte.",
         "attestation_refs": [
           "log",
           "render-log",
-          "record"
+          "record",
+          "separate-review"
         ]
       }
     }

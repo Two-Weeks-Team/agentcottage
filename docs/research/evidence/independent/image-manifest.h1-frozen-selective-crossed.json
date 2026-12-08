@@ -1,0 +1,154 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "summary",
+      "kind": "source_data",
+      "head": "d0f52b3823096f262527d43d9d4b155861dd702e",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-frozen-selective-crossed/summary.json",
+      "sha256": "652ab1709be0b9ec6cc1075f00aaa0c9d337771201e7dd7a09938f5a18c69c18",
+      "provenance": "Exact synthetic fixture outcomes for both signed bodies."
+    },
+    {
+      "id": "first",
+      "kind": "first_traces",
+      "head": "d0f52b3823096f262527d43d9d4b155861dd702e",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-frozen-selective-crossed/first.tar.gz",
+      "sha256": "d13afa48beb13a07938ad3ef9cf38b0abfd590dce8e49bcd9ce83b75495851ea",
+      "provenance": "101 source, meter, process and score files."
+    },
+    {
+      "id": "plan",
+      "kind": "design",
+      "head": "d0f52b3823096f262527d43d9d4b155861dd702e",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-frozen-selective-crossed/PLAN.md",
+      "sha256": "819685e8f56d6cc191a3c96281b45268da73b5cca72e151f256316e2be934d8c",
+      "provenance": "Frozen claims, 12 roots, cost delta and required results."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "head": "d0f52b3823096f262527d43d9d4b155861dd702e",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-frozen-selective-crossed/SHA256SUMS",
+      "sha256": "6fe767f35dd3fb6bcbaf258edbe3eef858b3a8e461590e03bd5f2bb95b9d1a76",
+      "provenance": "Summary, script, archive and display digests."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "d0f52b3823096f262527d43d9d4b155861dd702e",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-frozen-selective-crossed/render.py",
+      "sha256": "2711c28c52456eb376621b3841ed009b499e4602e6c5cee762201bf4dcf4ff45",
+      "provenance": "Fixture-only static renderer."
+    },
+    {
+      "id": "image",
+      "kind": "original_image",
+      "head": "d0f52b3823096f262527d43d9d4b155861dd702e",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-frozen-selective-crossed/frozen-selective.png",
+      "sha256": "cb43721232cf97fc8ed7278de2fd9eddd73b18e8e01b8dc77da7c391f31394fc",
+      "provenance": "Byte-identical plot across two local replays."
+    },
+    {
+      "id": "log",
+      "kind": "command_log",
+      "head": "d0f52b3823096f262527d43d9d4b155861dd702e",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-frozen-selective-crossed/verification.log",
+      "sha256": "0ef8424b44040a15ab88e8b5cedcdce5a75d40670bb25ff4a1c4cb4b6510d945",
+      "provenance": "Pinned CLI and replay comparisons with digest and exit."
+    },
+    {
+      "id": "render-log",
+      "kind": "command_log",
+      "head": "d0f52b3823096f262527d43d9d4b155861dd702e",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-frozen-selective-crossed/render.log",
+      "sha256": "8e59e42cfb1ad20aec6c796dca759b39fb92f2694d1f99adff4e0121b4a5a7bc",
+      "provenance": "Portable render command and two-image byte comparison."
+    },
+    {
+      "id": "scope",
+      "kind": "attestation",
+      "head": "d0f52b3823096f262527d43d9d4b155861dd702e",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-frozen-selective-crossed/README.md",
+      "sha256": "d6721dc66a4496ac2e359d67cb11a334e93a917ee07bdcf3b6e4cf7fe766043d",
+      "provenance": "Development scope and result interpretation."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 55 python -B \"$review/docs/research/development/h1-frozen-selective-crossed/replay.py\" \"$scorer\" \"$frozen\" \"$projection\" \"$admitted\" \"$claims\" \"$out\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Runs one disclosed synthetic fixed crossed assignment."
+    },
+    {
+      "id": "render",
+      "status": "historical_record",
+      "purpose": "render",
+      "shell": "env MPLCONFIGDIR=./.mpl timeout 25 python -B docs/research/development/h1-frozen-selective-crossed/render.py docs/research/development/h1-frozen-selective-crossed/summary.json ./frozen-selective-replay.png",
+      "record_refs": [
+        "render-log"
+      ],
+      "limits": "Run from the clean render root in Python 3.12.4 with Matplotlib 3.10.8."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "frozen-selective-complete-registry-crossed",
+      "claim_id": "H1-DEV-FROZEN-SELECTIVE-COMPLETE",
+      "statement": "Both frozen binaries retain exact sources in a disclosed complete-registry crossed cell. The candidate uses 18, frozen schedule 26, and frozen selective 16 charged contacts. A nonliteral registry claim with identical normalized child bytes withholds the three comparisons and preserves 86 costs and 48 H2 assignments.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Public synthetic one-cell complete-registry evidence",
+      "status": "verified",
+      "run_id": "signed-frozen-selective-complete-registry-20261208",
+      "exact_head": "d0f52b3823096f262527d43d9d4b155861dd702e",
+      "source_refs": [
+        "summary",
+        "first",
+        "plan"
+      ],
+      "manifest_refs": [
+        "checksums"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "data_selector": "The canonical cost row and both raw claim comparisons in summary.json.",
+      "limits": "The fourth arm remains modeled. Original missing requests stay missing. Empirical primary credit is zero.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T01:53:14Z",
+        "sanitization": "Only selected synthetic aggregates."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree that ran this fixture",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T01:54:24Z",
+        "outcome": "passed",
+        "checks": "Opened the final figure, matched all charges and paired counts to the pinned summary, and checked two renders byte for byte.",
+        "attestation_refs": [
+          "log",
+          "render-log",
+          "scope"
+        ]
+      }
+    }
+  ]
+}
