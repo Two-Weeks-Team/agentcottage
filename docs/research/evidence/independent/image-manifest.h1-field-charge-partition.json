@@ -1,0 +1,280 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "plan",
+      "kind": "design",
+      "head": "84c887de414ea43ce0e18bed788480fe2fb83757",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-charge-partition/PLAN.md",
+      "sha256": "a0217ce2773e98567c86a91e4764d4616c65fba21b3970c4f36e11be3a9ca298",
+      "provenance": "Frozen synthetic observation and charging premises."
+    },
+    {
+      "id": "fixture",
+      "kind": "design",
+      "head": "84c887de414ea43ce0e18bed788480fe2fb83757",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-charge-partition/fixture.json",
+      "sha256": "f247dfdac4c08d9d96101aed49fc191ebff8ca9bb084fbcfdf2745e93ed88390",
+      "provenance": "Frozen original case matrix."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "head": "84c887de414ea43ce0e18bed788480fe2fb83757",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-charge-partition/oracle.json",
+      "sha256": "f3433d77e759706b4b88c82e69c375f57eee14ba934ab8a893bad128b3cd284d",
+      "provenance": "Frozen literal admission and arithmetic oracle."
+    },
+    {
+      "id": "roster",
+      "kind": "design",
+      "head": "8cade732c953e5a79af39991d1c850a929ec956d",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-charge-partition/inventory-controls.json",
+      "sha256": "b11ee19f55e4062cead331d81a5532a3455ee342a6772eaae1433cbabb9c83d8",
+      "provenance": "Separately frozen three roster cases and literal outcomes."
+    },
+    {
+      "id": "first",
+      "kind": "source_data",
+      "head": "2c9f5f78c6632ef9fa66690e0f606cd71a2b8446",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-charge-partition/first.json",
+      "sha256": "8bcf34be6e1f7614005fbd260a85db152ee2ea8f718409650e3f86f6fe023824",
+      "provenance": "Fourteen controls from afa60792258088a7e1a1d2ceb2c41afe4ed758ee with unchanged replay bytes."
+    },
+    {
+      "id": "inventory",
+      "kind": "source_data",
+      "head": "2c9f5f78c6632ef9fa66690e0f606cd71a2b8446",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-charge-partition/inventory.json",
+      "sha256": "d74c4b6572ed22e34ae2427fafc283586ab64467f900fa99a52771ca5b93cd12",
+      "provenance": "Additional roster cases with closure disagreements."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "2c9f5f78c6632ef9fa66690e0f606cd71a2b8446",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-charge-partition/render.py",
+      "sha256": "b63ee7106efea6212021d9dab54e2a965f76ce0fdf42ff3069d612e861c1f52c",
+      "provenance": "Exact Matplotlib renderer for both JSON reports."
+    },
+    {
+      "id": "figure",
+      "kind": "original_image",
+      "head": "2c9f5f78c6632ef9fa66690e0f606cd71a2b8446",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-charge-partition/charge-partition.png",
+      "sha256": "ca2ad2cdb29dd176fac2b431ab9951ffae08a02658001b3e9c2f62bba4cb6efd",
+      "provenance": "Reviewed PNG from both synthetic reports."
+    },
+    {
+      "id": "runlog",
+      "kind": "command_log",
+      "head": "048e4748f46f4524949e9671ead43efcc9df72dd",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-charge-partition/verification.log",
+      "sha256": "983ef10e6889baffb74314fa0813ed4d5ff545761d7ff995c005992e08f151f0",
+      "provenance": "Exact verified archive commands and exits."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "head": "048e4748f46f4524949e9671ead43efcc9df72dd",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-charge-partition/SHA256SUMS",
+      "sha256": "e10cd4c5e152a90c643e45b224ef4f82f7529b264e8dd118698ecd312d9ca8bc",
+      "provenance": "Exact development evidence file digests."
+    },
+    {
+      "id": "support_oracle",
+      "kind": "design",
+      "head": "6ad99e5cc630eb2625454fbbe2d7cd68fc7656d8",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-charge-partition/support-controls.json",
+      "sha256": "4bbba31aa8bf11b85c30d23d1ae6441ccd6b9e90b319ee1caa6cf072f1aa8bc6",
+      "provenance": "Frozen literal outcomes for the out-of-support and identity controls."
+    },
+    {
+      "id": "support",
+      "kind": "source_data",
+      "head": "82742bbf5d3e131ce5171cea3ad0238a9c445c4c",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-charge-partition/support.json",
+      "sha256": "77df1da358e2dba580a9ac9e2eb9b8fbedb43114547e635fddc60102ae8bc58c",
+      "provenance": "Four support and provenance boundary controls. These cases extend the text evidence."
+    },
+    {
+      "id": "final_runlog",
+      "kind": "command_log",
+      "head": "048e4748f46f4524949e9671ead43efcc9df72dd",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-charge-partition/final-verification.log",
+      "sha256": "7664e5d515d9e8bda8b432a80a925ba1d24361a2a9362718faaae02cb61d03fa",
+      "provenance": "Commands, exits and digests through the supported-cost correction."
+    },
+    {
+      "id": "initial_review",
+      "kind": "attestation",
+      "head": "048e4748f46f4524949e9671ead43efcc9df72dd",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-field-charge-partition-review/INITIAL-REVIEW-RESPONSE.json",
+      "sha256": "d0a326a75858edd34b097ed108ea12123160caa87d9e77a626c659ef91d9ee92",
+      "provenance": "Independent internal image inspection and source findings at the original figure head."
+    },
+    {
+      "id": "internal_review",
+      "kind": "attestation",
+      "head": "048e4748f46f4524949e9671ead43efcc9df72dd",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-field-charge-partition-review/REVIEW-RESPONSE.json",
+      "sha256": "11ec41521e4124ed2d74832ff78894913d33a7de7eed170430106b31022bb08b",
+      "provenance": "Exact-head project-internal review."
+    }
+  ],
+  "commands": [
+    {
+      "id": "first_replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "argv": [
+        "timeout",
+        "15",
+        "python3",
+        "-B",
+        "replay.py"
+      ],
+      "record_refs": [
+        "runlog"
+      ],
+      "limits": "Exact original disclosed fixture and pinned development accounting helpers."
+    },
+    {
+      "id": "roster_replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "argv": [
+        "timeout",
+        "15",
+        "python3",
+        "-B",
+        "replay.py",
+        "--inventory"
+      ],
+      "record_refs": [
+        "runlog"
+      ],
+      "limits": "Exact additional roster fixture only."
+    },
+    {
+      "id": "render",
+      "status": "historical_record",
+      "purpose": "render",
+      "shell": "timeout 45 \"$python\" -B render.py \"$scratch/exact-first.json\" \"$scratch/exact-inventory.json\" \"$scratch/exact-figure.png\"",
+      "record_refs": [
+        "runlog"
+      ],
+      "limits": "Same host, Python 3.12.4, Matplotlib 3.10.8 and DejaVu Sans."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h1-field-charge-partition",
+      "claim_id": "H1-DEV-EXACT-ONCE-CHARGES",
+      "statement": "An agreed or favorable submitted cost total can conceal omitted or misallocated physical sends in the fixed synthetic field model.",
+      "scope": "conditional_arithmetic",
+      "scope_label": "Fixed synthetic field charge partition and cost arithmetic",
+      "status": "verified",
+      "run_id": "h1-field-charge-partition-2c9f5f7",
+      "exact_head": "2c9f5f78c6632ef9fa66690e0f606cd71a2b8446",
+      "source_refs": [
+        "plan",
+        "fixture",
+        "oracle",
+        "roster",
+        "first",
+        "inventory"
+      ],
+      "manifest_refs": [
+        "checksums"
+      ],
+      "command_ids": [
+        "first_replay",
+        "roster_replay",
+        "render"
+      ],
+      "data_rows": [
+        {
+          "case": "eight_closed",
+          "audited_savings": "4/13",
+          "unaudited_submitted_savings": "4/13",
+          "traffic": "meets"
+        },
+        {
+          "case": "ten_closed",
+          "audited_savings": "15/52",
+          "unaudited_submitted_savings": "15/52",
+          "traffic": "misses"
+        },
+        {
+          "case": "same_endpoint_retry",
+          "audited_savings": "31/104",
+          "unaudited_submitted_savings": "31/104",
+          "traffic": "misses"
+        },
+        {
+          "case": "omitted_two",
+          "audited_savings": null,
+          "unaudited_submitted_savings": "4/13",
+          "traffic": "unverified_partition"
+        },
+        {
+          "case": "scope_swap_same_totals",
+          "audited_savings": null,
+          "unaudited_submitted_savings": "4/13",
+          "traffic": "unverified_partition"
+        },
+        {
+          "case": "overlap",
+          "audited_savings": null,
+          "unaudited_submitted_savings": "7/26",
+          "traffic": "unverified_partition"
+        },
+        {
+          "case": "both_omit_charged",
+          "audited_savings": null,
+          "unaudited_submitted_savings": "4/13",
+          "traffic": "unverified_partition"
+        }
+      ],
+      "derivation": "Admitted savings use one minus audited candidate divided by audited broadcast contacts. An orange cross uses submitted-only arithmetic on an inadmissible comparison.",
+      "limits": "Conditional on the synthetic fixed four-cluster frame, separately pinned attempt IDs and assigned preparation roster. Zero field assignments and no primary empirical credit.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "figure",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T05:48:48Z",
+        "sanitization": "Aggregated fixed synthetic contacts and cost arithmetic."
+      },
+      "verification": {
+        "reviewer_ref": "AgentCottage research-kickoff reviewer",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T05:54:11Z",
+        "outcome": "passed",
+        "checks": "Both original JSON reports, support follow-up and the seven-row PNG reproduced byte for byte at the checked head. The plotted values match the admitted or explicitly withheld data.",
+        "attestation_refs": [
+          "initial_review",
+          "internal_review",
+          "runlog",
+          "final_runlog"
+        ]
+      }
+    }
+  ]
+}
