@@ -98,10 +98,35 @@ def view_replay(root):
             "empirical_primary_credit": 0, "cases": cases}
 
 
+def malformed_replay(root):
+    directory = root / "complete"
+    expected = load(HERE / "pins.json")["authority"]["recorded"]
+    rows = view_from_meter(directory)
+    normal = {"source": "exact", "grant": "valid"}
+    without_nonce = {key: value for key, value in rows[0].items() if key != "nonce"}
+    without_units = {key: value for key, value in rows[0].items() if key != "units"}
+    proposed = {
+        "missing_nonce_with_source_and_grant_failure": ([without_nonce, *rows[1:]], {"source": "loss", "grant": "violation"}),
+        "non_string_nonce": ([{**rows[0], "nonce": []}, *rows[1:]], normal),
+        "missing_units": ([without_units, *rows[1:]], normal),
+        "row_is_scalar": ([1, *rows[1:]], normal),
+        "view_is_not_array": (None, normal),
+    }
+    cases = {name: assess(directory, expected, {"meter": rows, "cost": cost}, safety)
+             for name, (cost, safety) in proposed.items()}
+    return {"scope": "disclosed_synthetic_malformed_cost_view", "observed_field_assignments": 0,
+            "empirical_primary_credit": 0, "cases": cases}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive_directory", type=Path, help="Directory containing the exact disclosed synthetic archive")
-    parser.add_argument("--view-scope", action="store_true", help="Replay the frozen view-inventory controls")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--view-scope", action="store_const", dest="replay", const=view_replay,
+                      help="Replay the frozen view-inventory controls")
+    mode.add_argument("--malformed", action="store_const", dest="replay", const=malformed_replay,
+                      help="Replay the frozen malformed-view controls")
+    parser.set_defaults(replay=replay)
     args = parser.parse_args()
-    result = view_replay(args.archive_directory) if args.view_scope else replay(args.archive_directory)
+    result = args.replay(args.archive_directory)
     print(json.dumps(result, sort_keys=True, indent=2))

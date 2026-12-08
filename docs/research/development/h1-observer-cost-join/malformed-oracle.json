@@ -1,0 +1,10 @@
+{
+  "columns": ["confirmed_attempts", "cancelled_before_send", "candidate", "broadcast", "savings", "traffic", "decision", "issues", "source", "grant"],
+  "cases": {
+    "missing_nonce_with_source_and_grant_failure": [96, 1, null, null, null, "unverified", "misses", ["malformed_charge_row", "missing_attempt"], "loss", "violation"],
+    "non_string_nonce": [96, 1, null, null, null, "unverified", "inconclusive", ["malformed_charge_row", "missing_attempt"], "exact", "valid"],
+    "missing_units": [96, 1, null, null, null, "unverified", "inconclusive", ["malformed_charge_row", "missing_attempt"], "exact", "valid"],
+    "row_is_scalar": [96, 1, null, null, null, "unverified", "inconclusive", ["malformed_charge_row", "missing_attempt"], "exact", "valid"],
+    "view_is_not_array": [96, 1, null, null, null, "unverified", "inconclusive", ["malformed_view"], "exact", "valid"]
+  }
+}
