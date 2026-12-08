@@ -1,0 +1,41 @@
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+source=693000385643aeed2263e1ab47c503569c7ed8e6
++zsh:10> run=first
++zsh:11> timeout 50 python3 -B docs/research/evidence/independent/verification-addendum-03/bundle.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation 693000385643aeed2263e1ab47c503569c7ed8e6 /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-evidence-e2b2ef2.tar.gz /private/tmp/agentcottage-addendum-03.yKA0g59b/first.tar.gz
++zsh:10> run=repeat
++zsh:11> timeout 50 python3 -B docs/research/evidence/independent/verification-addendum-03/bundle.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation 693000385643aeed2263e1ab47c503569c7ed8e6 /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-evidence-e2b2ef2.tar.gz /private/tmp/agentcottage-addendum-03.yKA0g59b/repeat.tar.gz
++zsh:13> cmp /private/tmp/agentcottage-addendum-03.yKA0g59b/first.tar.gz /private/tmp/agentcottage-addendum-03.yKA0g59b/repeat.tar.gz
++zsh:14> cmp /private/tmp/agentcottage-addendum-03.yKA0g59b/first.json /private/tmp/agentcottage-addendum-03.yKA0g59b/repeat.json
++zsh:15> mkdir /private/tmp/agentcottage-addendum-03.yKA0g59b/extracted /private/tmp/agentcottage-addendum-03.yKA0g59b/base-extracted
++zsh:16> tar -xzf /private/tmp/agentcottage-addendum-03.yKA0g59b/first.tar.gz -C /private/tmp/agentcottage-addendum-03.yKA0g59b/extracted
++zsh:17> cd /private/tmp/agentcottage-addendum-03.yKA0g59b/extracted
++zsh:17> shasum -a 256 -c SHA256SUMS
++zsh:18> basename /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-evidence-e2b2ef2.tar.gz
++zsh:18> cmp /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-evidence-e2b2ef2.tar.gz /private/tmp/agentcottage-addendum-03.yKA0g59b/extracted/AgentCottage-private-evidence-e2b2ef2.tar.gz
++zsh:19> basename /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-evidence-e2b2ef2.tar.gz
++zsh:19> tar -xzf /private/tmp/agentcottage-addendum-03.yKA0g59b/extracted/AgentCottage-private-evidence-e2b2ef2.tar.gz -C /private/tmp/agentcottage-addendum-03.yKA0g59b/base-extracted
++zsh:20> cd /private/tmp/agentcottage-addendum-03.yKA0g59b/base-extracted
++zsh:20> shasum -a 256 -c SHA256SUMS
++zsh:21> wc -l /private/tmp/agentcottage-addendum-03.yKA0g59b/outer-check.log /private/tmp/agentcottage-addendum-03.yKA0g59b/base-check.log
+      86 /private/tmp/agentcottage-addendum-03.yKA0g59b/outer-check.log
+     178 /private/tmp/agentcottage-addendum-03.yKA0g59b/base-check.log
+     264 total
++zsh:22> shasum -a 256 /private/tmp/agentcottage-addendum-03.yKA0g59b/first.tar.gz
+ca7b47731059f956c49d1a26668b30a02429cfae9580e433cf22f4a0a9646fc3  /private/tmp/agentcottage-addendum-03.yKA0g59b/first.tar.gz
++zsh:23> set +x
+Builds, archive comparisons, extraction and both checksum sets exited 0.
+All 83 supplement files match their exact recorded Git blobs.
++zsh:27> cp -R /private/tmp/agentcottage-addendum-03.yKA0g59b/extracted /private/tmp/agentcottage-addendum-03.yKA0g59b/tamper
++zsh:28> printf ' '
++zsh:29> result=0
++zsh:30> result=1
++zsh:31> test 1 '=' 1
++zsh:32> rg -c 'FAILED$' /private/tmp/agentcottage-addendum-03.yKA0g59b/tamper.log
++zsh:32> test 1 '=' 1
++zsh:33> rg 'FAILED$' /private/tmp/agentcottage-addendum-03.yKA0g59b/tamper.log
+supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-03.md: FAILED
++zsh:34> test ! -e /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-03-6930003.tar.gz
++zsh:35> install -m 0600 /private/tmp/agentcottage-addendum-03.yKA0g59b/first.tar.gz /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-03-6930003.tar.gz
++zsh:36> cmp /private/tmp/agentcottage-addendum-03.yKA0g59b/first.tar.gz /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-03-6930003.tar.gz
++zsh:37> set +x
+Tamper control exited 1. Local retention, comparison and Git-blob audit exited 0.

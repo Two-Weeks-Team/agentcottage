@@ -1,0 +1,25 @@
+{
+  "archive_bytes": 5714497,
+  "archive_comparison_exit": 0,
+  "archive_sha256": "ca7b47731059f956c49d1a26668b30a02429cfae9580e433cf22f4a0a9646fc3",
+  "base_checksum_exit": 0,
+  "base_checksum_files": 178,
+  "exact_git_blob_verification_exit": 0,
+  "exact_supplement_files": 83,
+  "extraction_exit": 0,
+  "final_external_review": "open",
+  "first_build_exit": 0,
+  "independent_review_of_addendum": "open",
+  "local_git_metadata_path": "agentcottage-private-review/AgentCottage-private-review-addendum-03-6930003.tar.gz",
+  "outer_checksum_exit": 0,
+  "outer_checksum_files": 86,
+  "previous_archive_sha256": "dcb34d99c909a3e37791d039b45f98941de9c2f9c17be74e445e78bf0aac4f7b",
+  "protected_originals_included": 0,
+  "repeat_build_exit": 0,
+  "source_head": "693000385643aeed2263e1ab47c503569c7ed8e6",
+  "tamper_control": {
+    "exit": 1,
+    "failed_member": "supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-03.md"
+  },
+  "transferred_externally": false
+}

@@ -18,3 +18,18 @@ timeout 30 python3 -B "$review/verify.py" > "$scratch/verification.json"
 cmp "$review/verification.json" "$scratch/verification.json"
 (cd "$review" && shasum -a 256 -c SHA256SUMS)
 ```
+
+## Verified local packet
+
+The package at source head `693000385643aeed2263e1ab47c503569c7ed8e6` contains 83 exact supplement files and the byte-identical prior archive. Both independent build invocations produced the same 5,714,497-byte file. All 86 outer and 178 prior checksum entries passed after extraction. A one-byte change to a copied draft triggered the expected checksum failure. The retained file has mode `0600` in the current worktree's Git metadata. [Receipt with exact path and digest](packet-receipt.json) · [Build and failure transcript](packet.log)
+
+```sh
+set -eu
+review=docs/research/evidence/independent/verification-addendum-03
+private_dir="$(git rev-parse --absolute-git-dir)/agentcottage-private-review"
+base="$private_dir/AgentCottage-private-evidence-e2b2ef2.tar.gz"
+scratch=$(mktemp -d)
+timeout 50 python3 -B "$review/bundle.py" "$PWD" 693000385643aeed2263e1ab47c503569c7ed8e6 \
+  "$base" "$scratch/replay.tar.gz"
+cmp "$scratch/replay.tar.gz" "$private_dir/AgentCottage-private-review-addendum-03-6930003.tar.gz"
+```
