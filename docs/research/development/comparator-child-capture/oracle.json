@@ -1,0 +1,14 @@
+{
+  "valid": {"exit": 0, "observed_child_inputs": 3, "charged_reached_requests": 3, "independent_comparator_credit": 0},
+  "invalid": {
+    "normalized_only": "literal child receipt missing",
+    "same_parsed_response": "literal reply differs",
+    "omitted_input": "contact count differs",
+    "swapped_inputs": "dispatch binding differs",
+    "startup_with_reply": "proof-free startup differs",
+    "other_launch_binary": "launch binary differs",
+    "other_launch_adapter": "launch adapter differs",
+    "other_run": "run binding differs",
+    "missing_terminal": "terminal observation differs"
+  }
+}

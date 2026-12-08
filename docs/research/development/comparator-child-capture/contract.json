@@ -1,0 +1,23 @@
+{
+  "schema": "agentcottage.comparator-child-capture.contract.development.v1",
+  "scope": "synthetic_schedule_process_stand_in",
+  "run": "shared-complete-0-public-closure-0-ndjson-boundary",
+  "policy": "schedule_broadcast",
+  "root": "public-closure-0",
+  "archive_head": "c7d7b26c94c614c7b279d17b8cb7d0b3f4c92ae6",
+  "archive_sha256": "487ec4a6500d28985eca822d3e283aaae810912941ae239c0fb5de795a2625e8",
+  "archive_case": "complete-0/public-closure-0",
+  "prior_contact_log_sha256": "6d79c4c92268fd5bf7420e728207283aff662fabe2816adec648e973ffd17244",
+  "prior_stream_sha256": "95683cddec533fd56a306bde8749a3e4c52d39aa356fe8814a2ead573eecb733",
+  "binary_source": "53b760f3e5d7f51d81c54115fe381cb285f4baa3",
+  "binary_sha256": "ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b",
+  "driver_source": "0bab6d0c6469164be4f4bfe096b54a0222084138",
+  "driver_sha256": "6cdfb0705a3229837b3a6a229b2ec133e5aff6418895d63912ff8f3d82b1888a",
+  "driver_helper_sha256": "e0a6be67c96be132d03e1fca24a8f7eb9a827c2e1eb7ac0721e8dedf2331c8e4",
+  "routes": ["closure-0-route-0", "closure-0-route-1", "closure-0-route-2"],
+  "observed_reply_sha256": [
+    "500e79fd7d7a0888f80d91722e5463f015777f204627eb8ec9cf8e18bb2ab166",
+    "4c52ae14419dd9ee9a6031b27c0a2cfc6cf01300986da7ee16d5fa850eb7959d",
+    "9dc97d9e491642b5fbedc3dad721f734b25e07dafdee4c3d94c6893dde903181"
+  ]
+}
