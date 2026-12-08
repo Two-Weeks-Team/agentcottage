@@ -1,0 +1,14 @@
+{
+  "frozen_r21_registry_results": {
+    "delivered": 288,
+    "timeout": 292
+  },
+  "local_contact_totals": {
+    "candidate": 2618,
+    "frozen_r21": 3342,
+    "frozen_schedule_broadcast": 3770,
+    "schedule_broadcast": 3770
+  },
+  "neutral_directory_trust_and_ordinary_offers_exact": 1740,
+  "scope": "disclosed_synthetic_offer_and_accounting_audit"
+}

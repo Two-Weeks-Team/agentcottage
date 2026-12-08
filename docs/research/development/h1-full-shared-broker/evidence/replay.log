@@ -1,0 +1,50 @@
+Exact replay head c4b6432a6a7bdd67edbb4f3d676ee3834faca82f
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+argv: git archive c4b6432a6a7bdd67edbb4f3d676ee3834faca82f -- docs/research/development/h1-full-shared-broker
+argv: tar -xf /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/exact.tar -C /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/exact
+argv: timeout 10 python3 -B /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/exact/docs/research/development/h1-full-shared-broker/test_grid.py -v
+test_each_registry_witness_and_mask_appears_once (__main__.AssignedProfiles.test_each_registry_witness_and_mask_appears_once) ... ok
+test_total_loss_is_a_separately_retained_control (__main__.AssignedProfiles.test_total_loss_is_a_separately_retained_control) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+argv: timeout 100 python3 -B /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/exact/docs/research/development/h1-full-shared-broker/replay_grid.py --repo /Users/kimsejun/orca/workspaces/agentcottage/independent-validation --modern /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 --frozen /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen --inputs /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat-inputs-1 --out /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat/1 --witness 1
+{"old_path_files_byte_identical": 672, "profiles": 49, "root_cases": 588, "witness": 1}
+exit=0
+argv: timeout 100 python3 -B /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/exact/docs/research/development/h1-full-shared-broker/replay_grid.py --repo /Users/kimsejun/orca/workspaces/agentcottage/independent-validation --modern /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 --frozen /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen --inputs /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat-inputs-2 --out /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat/2 --witness 2
+{"old_path_files_byte_identical": 0, "profiles": 48, "root_cases": 576, "witness": 2}
+exit=0
+argv: timeout 100 python3 -B /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/exact/docs/research/development/h1-full-shared-broker/replay_grid.py --repo /Users/kimsejun/orca/workspaces/agentcottage/independent-validation --modern /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 --frozen /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen --inputs /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat-inputs-3 --out /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat/3 --witness 3
+{"old_path_files_byte_identical": 0, "profiles": 48, "root_cases": 576, "witness": 3}
+exit=0
+argv: python3 -B /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/exact/docs/research/development/h1-full-shared-broker/summarize.py /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat
+exit=0
+argv: timeout 60 python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat.tar.gz
+exit=0
+argv: timeout 25 python3 -B docs/research/development/h1-full-shared-broker/audit_offers.py docs/research/development/h1-full-shared-broker/evidence/first.tar.gz
+exit=0
+argv: timeout 25 python3 -B docs/research/development/h1-full-shared-broker/audit_offers.py /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat.tar.gz
+exit=0
+argv: env MPLCONFIGDIR=/private/tmp/agentcottage-h1-full-cross.r1EdJDaA/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/exact/docs/research/development/h1-full-shared-broker/render.py /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat/summary.json /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat.png
+exit=0
+Repeat render UTC interval
+2026-12-08T00:47:15Z
+2026-12-08T00:47:15Z
++zsh:21> mkdir /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/extracted
++zsh:22> tar -xzf docs/research/development/h1-full-shared-broker/evidence/first.tar.gz -C /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/extracted
++zsh:23> diff -qr /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/first /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat
++zsh:24> diff -qr /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/first /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/extracted
++zsh:25> cmp docs/research/development/h1-full-shared-broker/evidence/summary.json /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat/summary.json
++zsh:26> cmp docs/research/development/h1-full-shared-broker/evidence/first.tar.gz /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat.tar.gz
++zsh:27> cmp docs/research/development/h1-full-shared-broker/evidence/offer-audit.json /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat-offer-audit.json
++zsh:28> cmp docs/research/development/h1-full-shared-broker/full-broker.png /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/repeat.png
++zsh:29> shasum -a 256 docs/research/development/h1-full-shared-broker/evidence/summary.json docs/research/development/h1-full-shared-broker/evidence/first.tar.gz docs/research/development/h1-full-shared-broker/evidence/offer-audit.json docs/research/development/h1-full-shared-broker/full-broker.png
+b4079bf9f6ee7148bda517935a3f5f1831ff4ac09fb4a2c07752f8a056ccee45  docs/research/development/h1-full-shared-broker/evidence/summary.json
+2b9e7317a415fea0c499dbbfe1408bc4675e8f5038c27e653a2ed3cf2e07ee03  docs/research/development/h1-full-shared-broker/evidence/first.tar.gz
+11b1e8f11e3e41a9251314cf30b364e756eeb4547ed6f9e35e86368bcd7cd330  docs/research/development/h1-full-shared-broker/evidence/offer-audit.json
+80169ad1754dd857a792df95ed9a9b5a401465102048087097983089c8a68068  docs/research/development/h1-full-shared-broker/full-broker.png
++zsh:30> set +x
+19,147 restored files, complete repeat, independent offer audit and figure all matched.
+exit=0
