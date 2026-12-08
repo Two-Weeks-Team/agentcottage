@@ -1,0 +1,478 @@
+mod anchor;
+
+pub use anchor::*;
+
+use crate::{
+    Error, ExecutionIntent, ExecutionRequest, FixtureCaller, Ledger, StartAttempt, TargetSnapshot,
+    appointment, execution, sha256,
+};
+use ed25519_dalek::{Signer, SigningKey};
+use rusqlite::{Connection, OptionalExtension, params};
+use serde::{Deserialize, Serialize};
+use std::path::{Path, PathBuf};
+
+const START_SECONDS: i64 = 30;
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct M2ObservedCheckout {
+    pub canonical_worktree: PathBuf,
+    pub baseline_head: String,
+    pub digest: [u8; 32],
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct M2Preparation {
+    pub anchor_digest: [u8; 32],
+    pub receiver_nonce: [u8; 32],
+    pub receiver_journal: PathBuf,
+    pub checkout: M2ObservedCheckout,
+    pub prepared_at: i64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct M2BaselineProof {
+    pub anchor_digest: [u8; 32],
+    pub preparation_digest: [u8; 32],
+    pub checkout: M2ObservedCheckout,
+    pub observed_at: i64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct M2StartRequest {
+    pub anchor_digest: [u8; 32],
+    pub preparation_digest: [u8; 32],
+    pub request_id: [u8; 32],
+    pub epoch: i64,
+    pub issued_at: i64,
+    pub expires_at: i64,
+    pub checkout: M2ObservedCheckout,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct M2StartReceipt {
+    pub anchor_digest: [u8; 32],
+    pub signer_pin: [u8; 32],
+    pub preparation_digest: [u8; 32],
+    pub baseline_digest: [u8; 32],
+    pub request_digest: [u8; 32],
+    pub request_id: [u8; 32],
+    pub receiver_nonce: [u8; 32],
+    pub execution_id: String,
+    pub epoch: i64,
+    pub issued_at: i64,
+    pub expires_at: i64,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum M2StartAttempt {
+    Issued(Vec<u8>),
+    /// Exact historical bytes. A replay cannot authorize another start.
+    Replay(Vec<u8>),
+}
+
+impl Ledger {
+    /// Admits an executor preparation and independently signed baseline on the trusted origin.
+    /// The adapter supplies the authenticated connection and the origin clock.
+    pub fn prepare_m2_origin(
+        &mut self,
+        anchor: &VerifiedM2Anchor,
+        connection: &M2Connection,
+        preparation: &M2Envelope,
+        baseline: &M2Envelope,
+        clock: impl Fn() -> Result<i64, Error>,
+    ) -> Result<ExecutionIntent, Error> {
+        let (prepared, observed) = verify_preparation(anchor, preparation, baseline)?;
+        let scope = &anchor.scope;
+        let tx = self.write_transaction()?;
+        require_origin(&tx, anchor, connection)?;
+        let now = clock()?;
+        require_lease(anchor, now)?;
+        let preparation_digest = preparation.digest();
+        let baseline_digest = baseline.digest();
+        if observed.observed_at > now {
+            return Err(Error::M2PreparationMismatch);
+        }
+
+        if let Some(existing) = load_preparation(&tx, &scope.execution.id)? {
+            existing.verify_evidence(anchor)?;
+            if existing.preparation_digest != preparation_digest
+                || existing.baseline_digest != baseline_digest
+            {
+                return Err(Error::M2PreparationMismatch);
+            }
+            return Ok(execution::require_execution(&tx, &scope.execution.id)?.intent);
+        }
+        if execution::load_execution(&tx, &scope.execution.id)?.is_some() {
+            return Err(Error::M2PreparationMismatch);
+        }
+
+        let executor = FixtureCaller::from_trusted_adapter(&scope.actors.executor);
+        let target = approved_target(anchor);
+        let intent = execution::prepare_execution_on(
+            &tx,
+            &executor,
+            &scope.execution,
+            &target,
+            &[&scope.connection.route_id],
+            now,
+        )?;
+        let execution = execution::require_execution(&tx, &scope.execution.id)?;
+        if execution.owner != scope.actors.owner
+            || execution.observer != scope.actors.observer
+            || execution.max_units != 0
+            || execution.intent.effect_digest != scope.checkout.after_digest
+            || appointment::approval_authority(&tx, &scope.execution.approval_id)?.as_ref()
+                != Some(&scope.authority)
+        {
+            return Err(Error::M2PreparationMismatch);
+        }
+        tx.execute(
+            "INSERT INTO m2_origin_preparations
+                (execution_id, anchor_digest, signer_pin, preparation_digest, receiver_nonce,
+                 baseline_digest, preparation_envelope, baseline_envelope, ready_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+            params![
+                scope.execution.id,
+                anchor.digest(),
+                anchor.pin,
+                preparation_digest,
+                prepared.receiver_nonce,
+                baseline_digest,
+                anchor::encode(preparation)?,
+                anchor::encode(baseline)?,
+                now,
+            ],
+        )?;
+        let commit_time = clock()?;
+        if commit_time < now {
+            return Err(Error::M2RequestExpired);
+        }
+        require_lease(anchor, commit_time)?;
+        tx.commit()?;
+        Ok(intent)
+    }
+
+    /// Consumes one fresh authenticated start and stores the exact signed receipt in the same commit.
+    /// The clock belongs to the trusted origin adapter and is sampled under the write lock.
+    pub fn issue_m2_start(
+        &mut self,
+        anchor: &VerifiedM2Anchor,
+        connection: &M2Connection,
+        envelope: &M2Envelope,
+        owner_key: &SigningKey,
+        clock: impl Fn() -> Result<i64, Error>,
+    ) -> Result<M2StartAttempt, Error> {
+        if owner_key.verifying_key().to_bytes() != anchor.keys.owner {
+            return Err(Error::M2SignatureDenied);
+        }
+        let request: M2StartRequest =
+            anchor::open(M2_REQUEST_DOMAIN, envelope, &anchor.keys.executor)?;
+        let tx = self.write_transaction()?;
+        require_origin(&tx, anchor, connection)?;
+        let prepared = require_preparation(&tx, anchor)?;
+        validate_request(anchor, &prepared, &request)?;
+
+        if let Some(bytes) = recover_on(&tx, anchor, &prepared, &request, envelope)? {
+            return Ok(M2StartAttempt::Replay(bytes));
+        }
+        let now = clock()?;
+        require_fresh(&request, now)?;
+        let scope = &anchor.scope;
+        let outcome = execution::consume_execution_start_on(
+            &tx,
+            &FixtureCaller::from_trusted_adapter(&scope.actors.executor),
+            &scope.execution,
+            &approved_target(anchor),
+            now,
+        )?;
+        let StartAttempt::Started(start) = outcome else {
+            return Err(Error::M2RequestConflict);
+        };
+        if start.authority.as_ref() != Some(&scope.authority) {
+            return Err(Error::M2RequestConflict);
+        }
+
+        let request_digest = envelope.digest();
+        let receipt = M2StartReceipt {
+            anchor_digest: anchor.digest(),
+            signer_pin: anchor.pin,
+            preparation_digest: prepared.preparation_digest,
+            baseline_digest: prepared.baseline_digest,
+            request_digest,
+            request_id: request.request_id,
+            receiver_nonce: prepared.receiver_nonce,
+            execution_id: start.execution_id,
+            epoch: request.epoch,
+            issued_at: start.started_at,
+            expires_at: request.expires_at,
+        };
+        let payload = anchor::encode(&receipt)?;
+        let signature = owner_key
+            .sign(&m2_signature_message(M2_RECEIPT_DOMAIN, &payload))
+            .to_bytes()
+            .to_vec();
+        let bytes = anchor::encode(&M2Envelope { payload, signature })?;
+        tx.execute(
+            "INSERT INTO m2_origin_starts
+                (execution_id, request_id, request_digest, request_envelope, receipt, receipt_digest)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+            params![scope.execution.id, request.request_id, request_digest,
+                anchor::encode(envelope)?, bytes, sha256(&bytes)],
+        )?;
+        let commit_time = clock()?;
+        if commit_time < now {
+            return Err(Error::M2RequestExpired);
+        }
+        require_fresh(&request, commit_time)?;
+        tx.commit()?;
+        Ok(M2StartAttempt::Issued(bytes))
+    }
+
+    /// Returns the original signed bytes for the exact historical request, including after expiration.
+    pub fn recover_m2_start(
+        &self,
+        anchor: &VerifiedM2Anchor,
+        connection: &M2Connection,
+        envelope: &M2Envelope,
+    ) -> Result<Vec<u8>, Error> {
+        let request: M2StartRequest =
+            anchor::open(M2_REQUEST_DOMAIN, envelope, &anchor.keys.executor)?;
+        let tx = self.connection.unchecked_transaction()?;
+        require_origin(&tx, anchor, connection)?;
+        let prepared = require_preparation(&tx, anchor)?;
+        validate_request(anchor, &prepared, &request)?;
+        recover_on(&tx, anchor, &prepared, &request, envelope)?.ok_or(Error::M2ReceiptUnavailable)
+    }
+}
+
+pub(crate) fn require_unanchored(
+    connection: &Connection,
+    request: &ExecutionRequest,
+) -> Result<(), Error> {
+    let enrolled: bool = connection.query_row(
+        "SELECT EXISTS (
+            SELECT 1 FROM m2_origin_preparations m
+            JOIN execution_outbox e ON e.id = m.execution_id
+            WHERE m.execution_id = ?1 OR e.approval_id = ?2
+        )",
+        params![request.id, request.approval_id],
+        |row| row.get(0),
+    )?;
+    if enrolled {
+        return Err(Error::M2SignedStartRequired);
+    }
+    Ok(())
+}
+
+fn require_origin(
+    ledger: &Connection,
+    anchor: &VerifiedM2Anchor,
+    connection: &M2Connection,
+) -> Result<(), Error> {
+    if *connection != anchor.scope.connection {
+        return Err(Error::M2OriginMismatch);
+    }
+    let path = Path::new(ledger.path().ok_or(Error::M2OriginMismatch)?);
+    if path != anchor.scope.origin_journal || path.canonicalize().ok().as_deref() != Some(path) {
+        return Err(Error::M2OriginMismatch);
+    }
+    Ok(())
+}
+
+fn approved_target(anchor: &VerifiedM2Anchor) -> TargetSnapshot {
+    TargetSnapshot {
+        id: anchor.scope.checkout.target_id.clone(),
+        digest: anchor.scope.checkout.before_digest,
+    }
+}
+
+fn matches_checkout(anchor: &VerifiedM2Anchor, observed: &M2ObservedCheckout) -> bool {
+    let expected = &anchor.scope.checkout;
+    observed.canonical_worktree == expected.canonical_worktree
+        && observed.baseline_head == expected.baseline_head
+        && observed.digest == expected.before_digest
+}
+
+fn verify_preparation(
+    anchor: &VerifiedM2Anchor,
+    preparation: &M2Envelope,
+    baseline: &M2Envelope,
+) -> Result<(M2Preparation, M2BaselineProof), Error> {
+    let prepared: M2Preparation =
+        anchor::open(M2_PREPARATION_DOMAIN, preparation, &anchor.keys.executor)?;
+    let observed: M2BaselineProof =
+        anchor::open(M2_BASELINE_DOMAIN, baseline, &anchor.keys.observer)?;
+    if prepared.anchor_digest != anchor.digest()
+        || observed.anchor_digest != anchor.digest()
+        || observed.preparation_digest != preparation.digest()
+        || prepared.receiver_nonce == [0; 32]
+        || prepared.receiver_journal != anchor.scope.receiver_journal
+        || prepared.prepared_at < anchor.scope.lease.from
+        || observed.observed_at < prepared.prepared_at
+        || observed.observed_at >= anchor.scope.lease.until
+        || !matches_checkout(anchor, &prepared.checkout)
+        || prepared.checkout != observed.checkout
+    {
+        return Err(Error::M2PreparationMismatch);
+    }
+    Ok((prepared, observed))
+}
+
+fn require_lease(anchor: &VerifiedM2Anchor, now: i64) -> Result<(), Error> {
+    let lease = anchor.scope.lease;
+    if !(lease.from..lease.until).contains(&now) {
+        return Err(Error::M2RequestExpired);
+    }
+    Ok(())
+}
+
+fn validate_request(
+    anchor: &VerifiedM2Anchor,
+    prepared: &StoredPreparation,
+    request: &M2StartRequest,
+) -> Result<(), Error> {
+    if request.anchor_digest != anchor.digest()
+        || request.preparation_digest != prepared.preparation_digest
+        || request.request_id == [0; 32]
+        || request.epoch != anchor.scope.authority.epoch
+        || !matches_checkout(anchor, &request.checkout)
+    {
+        return Err(Error::M2RequestConflict);
+    }
+    if request.issued_at < prepared.ready_at
+        || request.issued_at < anchor.scope.lease.from
+        || request.expires_at > anchor.scope.lease.until
+        || request.expires_at <= request.issued_at
+        || request.expires_at.saturating_sub(request.issued_at) > START_SECONDS
+    {
+        return Err(Error::M2RequestExpired);
+    }
+    Ok(())
+}
+
+fn require_fresh(request: &M2StartRequest, now: i64) -> Result<(), Error> {
+    if !(request.issued_at..request.expires_at).contains(&now) {
+        return Err(Error::M2RequestExpired);
+    }
+    Ok(())
+}
+
+struct StoredPreparation {
+    anchor_digest: [u8; 32],
+    signer_pin: [u8; 32],
+    preparation_digest: [u8; 32],
+    receiver_nonce: [u8; 32],
+    baseline_digest: [u8; 32],
+    ready_at: i64,
+    preparation_bytes: Vec<u8>,
+    baseline_bytes: Vec<u8>,
+}
+
+impl StoredPreparation {
+    fn verify_evidence(&self, anchor: &VerifiedM2Anchor) -> Result<(), Error> {
+        if self.anchor_digest != anchor.digest() || self.signer_pin != anchor.pin {
+            return Err(Error::M2PreparationMismatch);
+        }
+        let preparation = anchor::decode_envelope(&self.preparation_bytes)?;
+        let baseline = anchor::decode_envelope(&self.baseline_bytes)?;
+        let (prepared, observed) = verify_preparation(anchor, &preparation, &baseline)?;
+        if preparation.digest() != self.preparation_digest
+            || baseline.digest() != self.baseline_digest
+            || prepared.receiver_nonce != self.receiver_nonce
+            || !(observed.observed_at..anchor.scope.lease.until).contains(&self.ready_at)
+        {
+            return Err(Error::M2PreparationMismatch);
+        }
+        Ok(())
+    }
+}
+
+fn load_preparation(
+    connection: &Connection,
+    id: &str,
+) -> rusqlite::Result<Option<StoredPreparation>> {
+    connection.query_row(
+        "SELECT anchor_digest, signer_pin, preparation_digest, receiver_nonce, baseline_digest, ready_at,
+                preparation_envelope, baseline_envelope
+         FROM m2_origin_preparations WHERE execution_id = ?1",
+        [id],
+        |row| Ok(StoredPreparation {
+            anchor_digest: row.get(0)?, signer_pin: row.get(1)?, preparation_digest: row.get(2)?,
+            receiver_nonce: row.get(3)?, baseline_digest: row.get(4)?, ready_at: row.get(5)?,
+            preparation_bytes: row.get(6)?, baseline_bytes: row.get(7)?,
+        }),
+    ).optional()
+}
+
+fn require_preparation(
+    connection: &Connection,
+    anchor: &VerifiedM2Anchor,
+) -> Result<StoredPreparation, Error> {
+    let preparation = load_preparation(connection, &anchor.scope.execution.id)?
+        .ok_or(Error::M2PreparationMismatch)?;
+    preparation.verify_evidence(anchor)?;
+    Ok(preparation)
+}
+
+struct StoredStart {
+    id: String,
+    started_at: i64,
+    request_digest: [u8; 32],
+    request_envelope: Vec<u8>,
+    bytes: Vec<u8>,
+    digest: [u8; 32],
+}
+
+fn recover_on(
+    connection: &Connection,
+    anchor: &VerifiedM2Anchor,
+    prepared: &StoredPreparation,
+    request: &M2StartRequest,
+    envelope: &M2Envelope,
+) -> Result<Option<Vec<u8>>, Error> {
+    let stored = connection.query_row(
+        "SELECT s.execution_id, e.started_at, s.request_digest, s.request_envelope, s.receipt, s.receipt_digest
+         FROM m2_origin_starts s JOIN execution_outbox e ON e.id = s.execution_id
+         WHERE s.request_id = ?1",
+        [request.request_id],
+        |row| Ok(StoredStart {
+            id: row.get(0)?, started_at: row.get(1)?, request_digest: row.get(2)?,
+            request_envelope: row.get(3)?, bytes: row.get(4)?, digest: row.get(5)?,
+        }),
+    ).optional()?;
+    let Some(stored) = stored else {
+        return Ok(None);
+    };
+    if stored.id != anchor.scope.execution.id || stored.request_digest != envelope.digest() {
+        return Err(Error::M2RequestConflict);
+    }
+    if stored.request_envelope != anchor::encode(envelope)?
+        || stored.digest != sha256(&stored.bytes)
+    {
+        return Err(Error::M2ReceiptUnavailable);
+    }
+    let signed = anchor::decode_envelope(&stored.bytes)?;
+    let receipt: M2StartReceipt = anchor::open(M2_RECEIPT_DOMAIN, &signed, &anchor.keys.owner)?;
+    let expected = M2StartReceipt {
+        anchor_digest: anchor.digest(),
+        signer_pin: anchor.pin,
+        preparation_digest: prepared.preparation_digest,
+        baseline_digest: prepared.baseline_digest,
+        request_digest: stored.request_digest,
+        request_id: request.request_id,
+        receiver_nonce: prepared.receiver_nonce,
+        execution_id: stored.id,
+        epoch: request.epoch,
+        issued_at: stored.started_at,
+        expires_at: request.expires_at,
+    };
+    if receipt != expected || require_fresh(request, receipt.issued_at).is_err() {
+        return Err(Error::M2ReceiptUnavailable);
+    }
+    Ok(Some(stored.bytes))
+}

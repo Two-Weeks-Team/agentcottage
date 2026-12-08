@@ -1,8 +1,9 @@
 use crate::{
     AppointmentAuthority, CaseApproval, ClaimAttempt, ClaimRequest, Error, FixtureCaller, Ledger,
-    NativeTarget, TargetSnapshot, appointment, budget, claim, decision, settlement,
+    NativeTarget, TargetSnapshot, appointment, budget, claim, decision, m2_origin, settlement,
 };
-use rusqlite::{Connection, OptionalExtension, Row, params};
+use rusqlite::{Connection, OptionalExtension, Row, Transaction, params};
+use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone)]
 pub struct ExecutionPlan {
@@ -14,7 +15,8 @@ pub struct ExecutionPlan {
     pub effect_digest: [u8; 32],
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ExecutionRequest {
     pub id: String,
     pub case_id: String,
@@ -136,49 +138,10 @@ impl Ledger {
         now: i64,
     ) -> Result<ExecutionIntent, Error> {
         let tx = self.write_transaction()?;
-        if let Some(existing) = load_execution(&tx, &request.id)? {
-            require_execution_binding(&existing, executor, request)?;
-            return Ok(existing.intent);
-        }
-
-        verify_start(&tx, executor, request, current_target, now)?;
-        let plan = load_plan(&tx, &request.approval_id)?;
-        if plan.native_target != request.native_target {
-            return Err(Error::TargetChanged);
-        }
-        let bound: bool = tx.query_row(
-            "SELECT EXISTS (
-                SELECT 1 FROM execution_outbox WHERE approval_id = ?1 AND cancelled_at IS NULL
-             )",
-            [&request.approval_id],
-            |row| row.get(0),
-        )?;
-        if bound {
-            return Err(Error::ExecutionApprovalBound);
-        }
-        budget::check_budget_capacity(&tx, &plan.budget_id, plan.max_units)?;
-        let claim = ClaimRequest {
-            id: request.id.clone(),
-            case_id: request.case_id.clone(),
-            step: "execution".into(),
-            target: request.native_target.clone(),
-        };
-        let ClaimAttempt::Granted(receipt) =
-            claim::claim_in(&tx, executor, &claim, candidates, now)?
-        else {
-            return Err(Error::RequestConflict);
-        };
-        tx.execute(
-            "INSERT INTO execution_outbox (id, approval_id, prepared_at) VALUES (?1, ?2, ?3)",
-            params![request.id, request.approval_id, now],
-        )?;
+        m2_origin::require_unanchored(&tx, request)?;
+        let intent = prepare_execution_on(&tx, executor, request, current_target, candidates, now)?;
         tx.commit()?;
-        Ok(ExecutionIntent {
-            request: request.clone(),
-            route_id: receipt.route_id,
-            target: current_target.clone(),
-            effect_digest: plan.effect_digest,
-        })
+        Ok(intent)
     }
 
     /// Returns the caller's durable intents that have yet to consume a start.
@@ -189,6 +152,7 @@ impl Ledger {
         let query = format!(
             "{EXECUTION_QUERY}
              WHERE c.principal = ?1 AND e.started_at IS NULL AND e.cancelled_at IS NULL
+               AND NOT EXISTS (SELECT 1 FROM m2_origin_preparations m WHERE m.execution_id = e.id)
              ORDER BY e.prepared_at, e.id"
         );
         let mut statement = self.connection.prepare(&query)?;
@@ -205,39 +169,10 @@ impl Ledger {
         now: i64,
     ) -> Result<StartAttempt, Error> {
         let tx = self.write_transaction()?;
-        let execution = require_execution(&tx, &request.id)?;
-        require_execution_binding(&execution, executor, request)?;
-        let execution_id = request.id.clone();
-        let authority = appointment::approval_authority(&tx, &request.approval_id)?;
-        if let Some(started_at) = execution.started_at {
-            return Ok(StartAttempt::Replay(StartReceipt {
-                execution_id,
-                started_at,
-                authority,
-            }));
-        }
-        if execution.cancelled_at.is_some() || now < execution.prepared_at {
-            if let Some(authority) = &authority {
-                appointment::check_authority(&tx, authority, now)?;
-            }
-            return Err(Error::InvalidTransition);
-        }
-        verify_start(&tx, executor, request, current_target, now)?;
-        let route_id = &execution.intent.route_id;
-        if claim::live_route(&tx, executor, &request.native_target, route_id, now)?.is_none() {
-            return Err(Error::NoRoute);
-        }
-        budget::check_budget_disputes(&tx, &execution.budget_id)?;
-        tx.execute(
-            "UPDATE execution_outbox SET started_at = ?2 WHERE id = ?1",
-            params![request.id, now],
-        )?;
+        m2_origin::require_unanchored(&tx, request)?;
+        let attempt = consume_execution_start_on(&tx, executor, request, current_target, now)?;
         tx.commit()?;
-        Ok(StartAttempt::Started(StartReceipt {
-            execution_id,
-            started_at: now,
-            authority,
-        }))
+        Ok(attempt)
     }
 
     /// Explicitly releases a reservation and claim before any start has been consumed.
@@ -320,6 +255,98 @@ impl Ledger {
     }
 }
 
+pub(crate) fn prepare_execution_on(
+    tx: &Transaction<'_>,
+    executor: &FixtureCaller,
+    request: &ExecutionRequest,
+    current_target: &TargetSnapshot,
+    candidates: &[&str],
+    now: i64,
+) -> Result<ExecutionIntent, Error> {
+    if let Some(existing) = load_execution(tx, &request.id)? {
+        require_execution_binding(&existing, executor, request)?;
+        return Ok(existing.intent);
+    }
+
+    verify_start(tx, executor, request, current_target, now)?;
+    let plan = load_plan(tx, &request.approval_id)?;
+    if plan.native_target != request.native_target {
+        return Err(Error::TargetChanged);
+    }
+    let bound: bool = tx.query_row(
+        "SELECT EXISTS (
+                SELECT 1 FROM execution_outbox WHERE approval_id = ?1 AND cancelled_at IS NULL
+             )",
+        [&request.approval_id],
+        |row| row.get(0),
+    )?;
+    if bound {
+        return Err(Error::ExecutionApprovalBound);
+    }
+    budget::check_budget_capacity(tx, &plan.budget_id, plan.max_units)?;
+    let claim = ClaimRequest {
+        id: request.id.clone(),
+        case_id: request.case_id.clone(),
+        step: "execution".into(),
+        target: request.native_target.clone(),
+    };
+    let ClaimAttempt::Granted(receipt) = claim::claim_in(tx, executor, &claim, candidates, now)?
+    else {
+        return Err(Error::RequestConflict);
+    };
+    tx.execute(
+        "INSERT INTO execution_outbox (id, approval_id, prepared_at) VALUES (?1, ?2, ?3)",
+        params![request.id, request.approval_id, now],
+    )?;
+    Ok(ExecutionIntent {
+        request: request.clone(),
+        route_id: receipt.route_id,
+        target: current_target.clone(),
+        effect_digest: plan.effect_digest,
+    })
+}
+
+pub(crate) fn consume_execution_start_on(
+    tx: &Transaction<'_>,
+    executor: &FixtureCaller,
+    request: &ExecutionRequest,
+    current_target: &TargetSnapshot,
+    now: i64,
+) -> Result<StartAttempt, Error> {
+    let execution = require_execution(tx, &request.id)?;
+    require_execution_binding(&execution, executor, request)?;
+    let execution_id = request.id.clone();
+    let authority = appointment::approval_authority(tx, &request.approval_id)?;
+    if let Some(started_at) = execution.started_at {
+        return Ok(StartAttempt::Replay(StartReceipt {
+            execution_id,
+            started_at,
+            authority,
+        }));
+    }
+    if execution.cancelled_at.is_some() || now < execution.prepared_at {
+        if let Some(authority) = &authority {
+            appointment::check_authority(tx, authority, now)?;
+        }
+        return Err(Error::InvalidTransition);
+    }
+    verify_start(tx, executor, request, current_target, now)?;
+    let route_id = &execution.intent.route_id;
+    if claim::live_route(tx, executor, &request.native_target, route_id, now)?.is_none() {
+        return Err(Error::NoRoute);
+    }
+    budget::check_budget_disputes(tx, &execution.budget_id)?;
+    tx.execute(
+        "UPDATE execution_outbox SET started_at = ?2 WHERE id = ?1",
+        params![request.id, now],
+    )?;
+    Ok(StartAttempt::Started(StartReceipt {
+        execution_id,
+        started_at: now,
+        authority,
+    }))
+}
+
 fn verify_start(
     connection: &Connection,
     executor: &FixtureCaller,
@@ -371,7 +398,8 @@ pub(crate) struct StoredExecution {
     executor: String,
     pub(crate) owner: String,
     budget_id: String,
-    observer: String,
+    pub(crate) observer: String,
+    pub(crate) max_units: i64,
     prepared_at: i64,
     pub(crate) started_at: Option<i64>,
     pub(crate) cancelled_at: Option<i64>,
@@ -380,7 +408,7 @@ pub(crate) struct StoredExecution {
 const EXECUTION_QUERY: &str =
     "SELECT e.id, a.case_id, e.approval_id, c.device, c.provider, c.session, c.physical_id,
             c.route_id, cases.target, a.target_digest, p.effect_digest, c.principal, p.budget_id,
-            p.observer, e.prepared_at, e.started_at, e.cancelled_at, cases.owner
+            p.observer, e.prepared_at, e.started_at, e.cancelled_at, cases.owner, p.max_units
      FROM execution_outbox e
      JOIN claims c ON c.request_id = e.id
      JOIN execution_plans p ON p.approval_id = e.approval_id
@@ -410,6 +438,7 @@ fn execution_from_row(row: &Row<'_>) -> rusqlite::Result<StoredExecution> {
         },
         executor: row.get(11)?,
         owner: row.get(17)?,
+        max_units: row.get(18)?,
         budget_id: row.get(12)?,
         observer: row.get(13)?,
         prepared_at: row.get(14)?,
@@ -418,7 +447,10 @@ fn execution_from_row(row: &Row<'_>) -> rusqlite::Result<StoredExecution> {
     })
 }
 
-fn load_execution(connection: &Connection, id: &str) -> rusqlite::Result<Option<StoredExecution>> {
+pub(crate) fn load_execution(
+    connection: &Connection,
+    id: &str,
+) -> rusqlite::Result<Option<StoredExecution>> {
     connection
         .query_row(
             &format!("{EXECUTION_QUERY} WHERE e.id = ?1"),

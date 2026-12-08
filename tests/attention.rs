@@ -500,6 +500,6 @@ fn upgrading_schema_four_retains_existing_cases_and_budgets() {
         migrated
             .pragma_query_value(None, "user_version", |row| row.get::<_, i64>(0))
             .unwrap(),
-        6
+        7
     );
 }
