@@ -1,0 +1,117 @@
+$ timeout 15 python3 -B test_kit.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz -v
+test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) ...
+  test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='terminal') ... FAIL
+  test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='label') ... FAIL
+  test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='policy') ... FAIL
+  test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='extra_dir') ... FAIL
+  test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='missing_frame') ... FAIL
+  test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='reformatted') ... FAIL
+  test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='changed_trust') ... FAIL
+  test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='extra_field') ... FAIL
+  test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='symlink') ... FAIL
+test_exact_payload_contains_twelve_equal_root_frames (__main__.OperatorKit.test_exact_payload_contains_twelve_equal_root_frames) ... FAIL
+test_self_consistent_checksums_do_not_admit_replies_or_changed_startup (__main__.OperatorKit.test_self_consistent_checksums_do_not_admit_replies_or_changed_startup) ...
+  test_self_consistent_checksums_do_not_admit_replies_or_changed_startup (__main__.OperatorKit.test_self_consistent_checksums_do_not_admit_replies_or_changed_startup) (name='extra_reply') ... FAIL
+  test_self_consistent_checksums_do_not_admit_replies_or_changed_startup (__main__.OperatorKit.test_self_consistent_checksums_do_not_admit_replies_or_changed_startup) (name='changed_directory') ... FAIL
+
+======================================================================
+FAIL: test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='terminal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-operator-startup-kit/test_kit.py", line 75, in test_allowlist_and_literal_binding_reject_additional_rehashed_controls
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='label')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-operator-startup-kit/test_kit.py", line 75, in test_allowlist_and_literal_binding_reject_additional_rehashed_controls
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='policy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-operator-startup-kit/test_kit.py", line 75, in test_allowlist_and_literal_binding_reject_additional_rehashed_controls
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='extra_dir')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-operator-startup-kit/test_kit.py", line 75, in test_allowlist_and_literal_binding_reject_additional_rehashed_controls
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='missing_frame')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-operator-startup-kit/test_kit.py", line 75, in test_allowlist_and_literal_binding_reject_additional_rehashed_controls
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='reformatted')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-operator-startup-kit/test_kit.py", line 75, in test_allowlist_and_literal_binding_reject_additional_rehashed_controls
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='changed_trust')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-operator-startup-kit/test_kit.py", line 75, in test_allowlist_and_literal_binding_reject_additional_rehashed_controls
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='extra_field')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-operator-startup-kit/test_kit.py", line 75, in test_allowlist_and_literal_binding_reject_additional_rehashed_controls
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_allowlist_and_literal_binding_reject_additional_rehashed_controls (__main__.OperatorKit.test_allowlist_and_literal_binding_reject_additional_rehashed_controls) (name='symlink')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-operator-startup-kit/test_kit.py", line 75, in test_allowlist_and_literal_binding_reject_additional_rehashed_controls
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_exact_payload_contains_twelve_equal_root_frames (__main__.OperatorKit.test_exact_payload_contains_twelve_equal_root_frames)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-operator-startup-kit/test_kit.py", line 28, in test_exact_payload_contains_twelve_equal_root_frames
+    self.assertEqual((folder / "startups/public-closure-0.ndjson").read_bytes().count(b"\n"), 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_self_consistent_checksums_do_not_admit_replies_or_changed_startup (__main__.OperatorKit.test_self_consistent_checksums_do_not_admit_replies_or_changed_startup) (name='extra_reply')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-operator-startup-kit/test_kit.py", line 45, in test_self_consistent_checksums_do_not_admit_replies_or_changed_startup
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_self_consistent_checksums_do_not_admit_replies_or_changed_startup (__main__.OperatorKit.test_self_consistent_checksums_do_not_admit_replies_or_changed_startup) (name='changed_directory')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/stage1-operator-startup-kit/test_kit.py", line 45, in test_self_consistent_checksums_do_not_admit_replies_or_changed_startup
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.501s
+
+FAILED (failures=12)
+exit=1
