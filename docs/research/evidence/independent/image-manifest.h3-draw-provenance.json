@@ -1,0 +1,154 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "summary",
+      "kind": "source_data",
+      "head": "277d12453d5f220384d32c64686a1cd547951120",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-draw-provenance/summary.json",
+      "sha256": "1d4d0bfae4c5239478e9cb6e23db93a295f35a1b8cd0372a4b0ab41013b4019f",
+      "provenance": "Fixed-grid and failure dispositions tied to exact output digests."
+    },
+    {
+      "id": "first",
+      "kind": "first_traces",
+      "head": "277d12453d5f220384d32c64686a1cd547951120",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-draw-provenance/first.tar.xz",
+      "sha256": "67716c90e75d3e9b7a79cddaaaa95d79d7dec769e91af6e96c1e9d144f9572b2",
+      "provenance": "122 exact files including complete, short, duplicate and swapped draw captures."
+    },
+    {
+      "id": "plan",
+      "kind": "design",
+      "head": "7df8a352824b69f93c5bfc7852d505937a23727d",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-draw-provenance/PLAN.md",
+      "sha256": "15a03a5c2112a7fc1090f86ce3908f6da9cc0e44a0c0ce62647d015ca04be85e",
+      "provenance": "Prospective draw deck and proof boundary."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "head": "7df8a352824b69f93c5bfc7852d505937a23727d",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-draw-provenance/contract.json",
+      "sha256": "57e3b10fa84719f3fab5680424697167e247bef9f26b5c8cdfca00da7e44f817",
+      "provenance": "Prospectively pinned horizon, counts and assigned grid."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "head": "277d12453d5f220384d32c64686a1cd547951120",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-draw-provenance/SHA256SUMS",
+      "sha256": "41a354079e60694dbb247dbfb1cd0c9fc107375d9969710acc3b15d146408feb",
+      "provenance": "Checksums across replay, first traces and rendering."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "277d12453d5f220384d32c64686a1cd547951120",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-draw-provenance/render.py",
+      "sha256": "0effe04cdbd5753fe88af2e25189d0ec79a852b952b6dc9c573df95caa7777d6",
+      "provenance": "Static comparison of ordered validation and aggregate score."
+    },
+    {
+      "id": "image",
+      "kind": "original_image",
+      "head": "277d12453d5f220384d32c64686a1cd547951120",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-draw-provenance/draw-provenance.png",
+      "sha256": "1ec37f758963bf2a01bda57ad33c6cee204f43b9ac2bc8c645e7ccca89331c13",
+      "provenance": "Verified figure generated from the pinned development result."
+    },
+    {
+      "id": "log",
+      "kind": "command_log",
+      "head": "277d12453d5f220384d32c64686a1cd547951120",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-draw-provenance/verification.log",
+      "sha256": "5cb76c77dacf26a751eb7ef88f44e7cc9a262ed038d82b605dfae3483f3bb765",
+      "provenance": "Locked CLI test, replay and byte comparisons with exact commands."
+    },
+    {
+      "id": "report",
+      "kind": "attestation",
+      "head": "277d12453d5f220384d32c64686a1cd547951120",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-draw-provenance/README.md",
+      "sha256": "ac4199035921f3d8035a272b590d1d2d6ace9dd53532d49364bfb1564185b042",
+      "provenance": "Scope and limitations of the synthetic observation."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 50 python -B docs/research/development/h3-draw-provenance/replay.py \"$selector\" docs/research/development/h3-draw-provenance/contract.json \"$out\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Deterministic disclosed fixture and frozen numerical screen."
+    },
+    {
+      "id": "render",
+      "status": "historical_record",
+      "purpose": "render",
+      "shell": "env MPLCONFIGDIR=\"$mpl\" timeout 30 python -B docs/research/development/h3-draw-provenance/render.py \"$out/summary.json\" \"$image\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Static rendering with Matplotlib 3.10.8 under Python 3.12.4."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h3-draw-provenance-development",
+      "claim_id": "H3-DEV-ORDERED-DRAW-CORRESPONDENCE",
+      "statement": "A duplicate draw and swapped masks preserve aggregate input and numerical output, but fail frozen ordered record verification. A short and a missing capture retain the full grid assignment and withhold numerical selection.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Ordered deterministic H3 development fixture",
+      "status": "verified",
+      "run_id": "ordered-h3-fixture-20261208",
+      "exact_head": "277d12453d5f220384d32c64686a1cd547951120",
+      "source_refs": [
+        "summary",
+        "first",
+        "plan",
+        "oracle"
+      ],
+      "manifest_refs": [
+        "checksums"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "data_selector": "All four rows of the synthetic development summary.",
+      "limits": "Provides no evidence of independent Bernoulli draws, real power, pilot calibration or enrollment.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T02:12:43Z",
+        "sanitization": "Only disclosed synthetic provenance and numerical outcomes."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree that ran the fixture",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T02:13:47Z",
+        "outcome": "passed",
+        "checks": "Opened figure, compared all rows with exact summary and matched both images byte for byte.",
+        "attestation_refs": [
+          "log",
+          "report"
+        ]
+      }
+    }
+  ]
+}
