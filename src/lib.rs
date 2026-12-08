@@ -1,4 +1,5 @@
 mod artifact;
+mod attention;
 mod budget;
 mod claim;
 mod decision;
@@ -6,6 +7,7 @@ mod execution;
 mod wiki;
 
 pub use artifact::*;
+pub use attention::*;
 pub use budget::*;
 pub use claim::*;
 pub use decision::*;
@@ -17,7 +19,8 @@ use std::{path::Path, time::Duration};
 
 const BASELINE_SCHEMA_VERSION: i64 = 2;
 const DECISION_SCHEMA_VERSION: i64 = 3;
-const SCHEMA_VERSION: i64 = 4;
+const EXECUTION_SCHEMA_VERSION: i64 = 4;
+const SCHEMA_VERSION: i64 = 5;
 
 #[derive(Debug, Clone)]
 pub struct FixtureCaller(String);
@@ -65,8 +68,11 @@ impl Ledger {
         if version < DECISION_SCHEMA_VERSION {
             tx.execute_batch(include_str!("decisions.sql"))?;
         }
-        if version < SCHEMA_VERSION {
+        if version < EXECUTION_SCHEMA_VERSION {
             tx.execute_batch(include_str!("execution.sql"))?;
+        }
+        if version < SCHEMA_VERSION {
+            tx.execute_batch(include_str!("attention.sql"))?;
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
@@ -119,6 +125,18 @@ pub enum Error {
     SourceChanged,
     #[error("the target identity or digest differs from the approved target")]
     TargetChanged,
+    #[error(
+        "attention requires source routes with unambiguous endpoints and a distinct witness roster"
+    )]
+    InvalidAttentionQuestion,
+    #[error("attention question unavailable")]
+    AttentionQuestionUnavailable,
+    #[error("attention contact unavailable for this operation")]
+    AttentionContactUnavailable,
+    #[error(
+        "coverage proof must match the current question and be attested by an enrolled witness"
+    )]
+    CoverageDenied,
     #[error("the approval has no execution plan")]
     ExecutionPlanUnavailable,
     #[error("the approval is bound to another execution")]

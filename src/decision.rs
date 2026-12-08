@@ -1,4 +1,6 @@
-use crate::{Error, FixtureCaller, Ledger, WikiOperation, WikiScope, Window, sha256, wiki};
+use crate::{
+    Error, FixtureCaller, Ledger, WikiOperation, WikiScope, Window, attention, sha256, wiki,
+};
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 
 #[derive(Debug, Clone)]
@@ -40,6 +42,8 @@ pub enum HoldReason {
     StaleSource,
     #[error("the governing source has conflicting replies at the same revision")]
     ConflictingSource,
+    #[error("the case has unresolved decision-relevant questions")]
+    AttentionPending,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -104,22 +108,7 @@ impl Ledger {
         source_owner: &FixtureCaller,
         observation: &SourceObservation,
     ) -> Result<(), Error> {
-        self.connection.execute(
-            "INSERT INTO source_observations
-                (owner, document, revision, observed_at, effective_from, effective_until, body)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
-             ON CONFLICT DO NOTHING",
-            params![
-                source_owner.0,
-                observation.document,
-                observation.revision,
-                observation.observed_at,
-                observation.effective.from,
-                observation.effective.until,
-                observation.body,
-            ],
-        )?;
-        Ok(())
+        record_source_in(&self.connection, source_owner, observation)
     }
 
     pub fn resolve_case(
@@ -131,6 +120,9 @@ impl Ledger {
         let tx = self.connection.unchecked_transaction()?;
         let case = active_case(&tx, case_id, now)?;
         require_owner(&case, owner)?;
+        if !attention::case_attention_ready(&tx, &case, now)? {
+            return Ok(Decision::Hold(HoldReason::AttentionPending));
+        }
         resolve_source(&tx, &case, now)
     }
 
@@ -248,14 +240,18 @@ pub(crate) fn verify_case_start(
     require_source_version(connection, &case, approval.source, now)
 }
 
-struct ActiveCase {
-    owner: FixtureCaller,
-    scope: WikiScope,
-    target: String,
-    max_source_age: i64,
+pub(crate) struct ActiveCase {
+    pub(crate) owner: FixtureCaller,
+    pub(crate) scope: WikiScope,
+    pub(crate) target: String,
+    pub(crate) max_source_age: i64,
 }
 
-fn active_case(connection: &Connection, id: &str, now: i64) -> Result<ActiveCase, Error> {
+pub(crate) fn active_case(
+    connection: &Connection,
+    id: &str,
+    now: i64,
+) -> Result<ActiveCase, Error> {
     connection
         .query_row(
             "SELECT owner, source_owner, source_document, purpose, target, max_source_age
@@ -279,7 +275,7 @@ fn active_case(connection: &Connection, id: &str, now: i64) -> Result<ActiveCase
         .ok_or(Error::CaseDenied)
 }
 
-fn require_owner(case: &ActiveCase, owner: &FixtureCaller) -> Result<(), Error> {
+pub(crate) fn require_owner(case: &ActiveCase, owner: &FixtureCaller) -> Result<(), Error> {
     if case.owner.0 == owner.0 {
         Ok(())
     } else {
@@ -314,7 +310,11 @@ fn require_start_grant(
     Ok(())
 }
 
-fn resolve_source(connection: &Connection, case: &ActiveCase, now: i64) -> Result<Decision, Error> {
+pub(crate) fn resolve_source(
+    connection: &Connection,
+    case: &ActiveCase,
+    now: i64,
+) -> Result<Decision, Error> {
     wiki::require_grant(
         connection,
         &case.owner,
@@ -360,6 +360,9 @@ fn require_source_version(
     expected: SourceVersion,
     now: i64,
 ) -> Result<(), Error> {
+    if !attention::case_attention_ready(connection, case, now)? {
+        return Err(Error::DecisionHeld(HoldReason::AttentionPending));
+    }
     match resolve_source(connection, case, now)? {
         Decision::Ready(source) if source.version == expected => Ok(()),
         Decision::Ready(_) => Err(Error::SourceChanged),
@@ -397,4 +400,27 @@ fn load_approval(
         )
         .optional()?
         .ok_or(Error::CaseApprovalUnavailable)
+}
+
+pub(crate) fn record_source_in(
+    connection: &Connection,
+    source_owner: &FixtureCaller,
+    observation: &SourceObservation,
+) -> Result<(), Error> {
+    connection.execute(
+        "INSERT INTO source_observations
+                (owner, document, revision, observed_at, effective_from, effective_until, body)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+             ON CONFLICT DO NOTHING",
+        params![
+            source_owner.0,
+            observation.document,
+            observation.revision,
+            observation.observed_at,
+            observation.effective.from,
+            observation.effective.until,
+            observation.body,
+        ],
+    )?;
+    Ok(())
 }
