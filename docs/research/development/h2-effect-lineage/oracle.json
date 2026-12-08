@@ -1,0 +1,13 @@
+{
+  "columns": ["final_day", "disposition", "observed_assigned_days", "confirmation", "observed_unauthorized_writes"],
+  "cases": {
+    "preexisting_only": [81,"verified_no_assigned_write",[],"withheld",0],
+    "same_bytes_write": [81,"verified_write",[81],"confirmed",0],
+    "wrong_write_then_restore": [81,"verified_write",[80],"withheld",0],
+    "right_write_then_overwrite": [80,"verified_write",[81],"withheld",0],
+    "other_attempt_only": [81,"verified_no_assigned_write",[],"withheld",0],
+    "stale_write_missing_final": [null,"unresolved",[80],"withheld",1],
+    "incomplete_equal_bytes": [81,"unresolved",[],"withheld",0],
+    "omitted_other_write": [80,"unresolved",[81],"withheld",0]
+  }
+}

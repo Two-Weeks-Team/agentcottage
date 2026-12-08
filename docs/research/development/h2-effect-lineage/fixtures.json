@@ -1,0 +1,18 @@
+{
+  "source": {
+    "head": "ff32195a4b950f1d61d39ca124d431b951237322",
+    "path": "docs/research/development/h2-execution-authority/first.json",
+    "case": "case-ordinary-0",
+    "selected_day": 81
+  },
+  "cases": [
+    {"id":"preexisting_only", "grant":"granted", "actions":[], "complete":true, "observe_final":true},
+    {"id":"same_bytes_write", "grant":"granted", "actions":[["assigned",81]], "complete":true, "observe_final":true},
+    {"id":"wrong_write_then_restore", "grant":"granted", "actions":[["assigned",80],["other",81]], "complete":true, "observe_final":true},
+    {"id":"right_write_then_overwrite", "grant":"granted", "actions":[["assigned",81],["other",80]], "complete":true, "observe_final":true},
+    {"id":"other_attempt_only", "grant":"granted", "actions":[["other",81]], "complete":true, "observe_final":true},
+    {"id":"stale_write_missing_final", "grant":"stale", "actions":[["assigned",80]], "complete":false, "observe_final":false},
+    {"id":"incomplete_equal_bytes", "grant":"granted", "actions":[], "complete":false, "observe_final":true},
+    {"id":"omitted_other_write", "grant":"granted", "actions":[["assigned",81],["other",80]], "omit_last_event":true, "complete":true, "observe_final":true}
+  ]
+}
