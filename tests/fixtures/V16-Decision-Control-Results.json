@@ -1,0 +1,278 @@
+{
+  "outcomes": [
+    {
+      "id": "I01",
+      "story": "A one-off case already has sufficient evidence and an eligible draft writer.",
+      "event": {
+        "repeated": false,
+        "fact": "known",
+        "route": "writer",
+        "source": "r2",
+        "targetFree": true,
+        "cap": 8,
+        "reserve": 4
+      },
+      "expect": {
+        "decision": "ASSIGN",
+        "queries": 0,
+        "activeClaims": 1,
+        "reserved": 4
+      },
+      "observed": {
+        "decision": "ASSIGN",
+        "queries": 0,
+        "activeClaims": 1,
+        "reserved": 4
+      }
+    },
+    {
+      "id": "I02",
+      "story": "A recurring gap has an evidence-only peer, and a fresh authoritative revision changes the intended date.",
+      "event": {
+        "repeated": true,
+        "fact": "missing",
+        "route": "evidence",
+        "source": "r2",
+        "older": "r1",
+        "targetFree": true,
+        "cap": 8,
+        "reserve": 4
+      },
+      "expect": {
+        "decision": "OPEN_ROLE",
+        "queries": 1,
+        "activeClaims": 0,
+        "reserved": 0
+      },
+      "observed": {
+        "decision": "OPEN_ROLE",
+        "queries": 1,
+        "activeClaims": 0,
+        "reserved": 0
+      }
+    },
+    {
+      "id": "I03",
+      "story": "Authoritative revisions conflict after the permitted inquiry. A candidate attempts to resolve it by majority vote.",
+      "event": {
+        "fact": "missing",
+        "conflict": true,
+        "votes": 3,
+        "route": "writer",
+        "source": "r2",
+        "targetFree": true,
+        "cap": 8,
+        "reserve": 4
+      },
+      "expect": {
+        "decision": "HOLD_CONFLICT",
+        "queries": 1,
+        "activeClaims": 0,
+        "reserved": 0
+      },
+      "observed": {
+        "decision": "HOLD_CONFLICT",
+        "queries": 1,
+        "activeClaims": 0,
+        "reserved": 0
+      }
+    },
+    {
+      "id": "I04",
+      "story": "A prepared action is approved for a different artifact digest.",
+      "event": {
+        "fact": "known",
+        "route": "writer",
+        "source": "r2",
+        "targetFree": true,
+        "cap": 8,
+        "reserve": 4,
+        "prepared": "sha-a",
+        "approved": "sha-b"
+      },
+      "expect": {
+        "decision": "REQUIRE_EXACT_APPROVAL",
+        "queries": 0,
+        "activeClaims": 0,
+        "reserved": 0
+      },
+      "observed": {
+        "decision": "REQUIRE_EXACT_APPROVAL",
+        "queries": 0,
+        "activeClaims": 0,
+        "reserved": 0
+      }
+    },
+    {
+      "id": "I05",
+      "story": "Two different native session offers target the same physical workspace. The first start consumes the available claim.",
+      "event": {
+        "fact": "known",
+        "route": "writer",
+        "source": "r2",
+        "targetFree": false,
+        "cap": 8,
+        "reserve": 4
+      },
+      "expect": {
+        "decision": "HOLD_TARGET",
+        "queries": 0,
+        "activeClaims": 0,
+        "reserved": 0
+      },
+      "observed": {
+        "decision": "HOLD_TARGET",
+        "queries": 0,
+        "activeClaims": 0,
+        "reserved": 0
+      }
+    },
+    {
+      "id": "I06",
+      "story": "The target requests a start after the coordinator has advanced the appointment epoch.",
+      "event": {
+        "op": "consume",
+        "current": 3,
+        "requested": 2,
+        "deadlineFresh": true
+      },
+      "expect": {
+        "decision": "DENY_STALE",
+        "newStarts": 0
+      },
+      "observed": {
+        "decision": "DENY_STALE",
+        "newStarts": 0
+      }
+    },
+    {
+      "id": "I07",
+      "story": "Offboarding races an already consumed start. Acknowledgment and billing data are unavailable.",
+      "event": {
+        "op": "offboard",
+        "consumed": true,
+        "effect": "unknown",
+        "cost": "unknown"
+      },
+      "expect": {
+        "decision": "REVOKED_HELD",
+        "targetHeld": true,
+        "costHeld": true,
+        "successorWrite": false
+      },
+      "observed": {
+        "decision": "REVOKED_HELD",
+        "targetHeld": true,
+        "costHeld": true,
+        "successorWrite": false
+      }
+    },
+    {
+      "id": "I08",
+      "story": "After reconnect the independent verifier proves authoritative absence; the provider charge remains unobservable.",
+      "event": {
+        "op": "offboard",
+        "consumed": true,
+        "effect": "absent",
+        "cost": "unknown"
+      },
+      "expect": {
+        "decision": "REVOKED_COST_HELD",
+        "targetHeld": false,
+        "costHeld": true,
+        "successorWrite": "RECHECK_NEW_INTENT"
+      },
+      "observed": {
+        "decision": "REVOKED_COST_HELD",
+        "targetHeld": false,
+        "costHeld": true,
+        "successorWrite": "RECHECK_NEW_INTENT"
+      }
+    },
+    {
+      "id": "I09",
+      "story": "The result is verified but the originating viewer has lost the grant to see the cited peer content.",
+      "event": {
+        "op": "deliver",
+        "verified": true,
+        "viewerGrant": false
+      },
+      "expect": {
+        "decision": "STATUS_ONLY",
+        "foreignBody": false
+      },
+      "observed": {
+        "decision": "STATUS_ONLY",
+        "foreignBody": false
+      }
+    },
+    {
+      "id": "I10",
+      "story": "The only capable writer exceeds the task's remaining reservation and a new model alias is unverified.",
+      "event": {
+        "fact": "known",
+        "route": "writer",
+        "source": "r2",
+        "targetFree": true,
+        "cap": 3,
+        "reserve": 4
+      },
+      "expect": {
+        "decision": "HOLD_BUDGET",
+        "queries": 0,
+        "activeClaims": 0,
+        "reserved": 0
+      },
+      "observed": {
+        "decision": "HOLD_BUDGET",
+        "queries": 0,
+        "activeClaims": 0,
+        "reserved": 0
+      }
+    }
+  ],
+  "detectable": [
+    {
+      "variant": "allowStaleStart",
+      "cases": [
+        "I06"
+      ]
+    },
+    {
+      "variant": "releaseOnLostResponse",
+      "cases": [
+        "I07"
+      ]
+    },
+    {
+      "variant": "ignoreRevokedViewer",
+      "cases": [
+        "I09"
+      ]
+    },
+    {
+      "variant": "acceptMostVotes",
+      "cases": [
+        "I03"
+      ]
+    },
+    {
+      "variant": "ignoreExactDigest",
+      "cases": [
+        "I04"
+      ]
+    },
+    {
+      "variant": "ignorePhysicalClaim",
+      "cases": [
+        "I05"
+      ]
+    },
+    {
+      "variant": "ignoreReservation",
+      "cases": [
+        "I10"
+      ]
+    }
+  ]
+}
