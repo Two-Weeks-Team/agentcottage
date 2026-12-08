@@ -1,0 +1,23 @@
+{
+  "archive_sha256": "ca7b47731059f956c49d1a26668b30a02429cfae9580e433cf22f4a0a9646fc3",
+  "base_checksums_verified": 178,
+  "catalogue_sha256": "3fa76c8081dc16e7eebfa3322bbdf614ebb50784bc891fead97f4b04adbf4b6c",
+  "checked_utc": "2026-12-08T00:31:11Z",
+  "completion": {
+    "outcome": "success",
+    "status": "done",
+    "turn": "own"
+  },
+  "disposition": "passed",
+  "exact_supplement_git_blobs_verified": 83,
+  "final_external_review": "open",
+  "new_empirical_endpoints_admitted": 0,
+  "opened_figure_utc": "2026-12-08T00:27:47Z",
+  "outer_checksums_verified": 86,
+  "request_id": "027c30a7-3847-4488-8ddc-c3906968d66f",
+  "response": "**통과.** 부록 03의 네 개발 결과를 원본 기록에서 재집계했고, 수정이 필요한 불일치를 발견하지 않았습니다. 원고·증거 head는 `693000385643aeed2263e1ab47c503569c7ed8e6`, 제출 head는 `445830a18e78dede8b1798f8e0b01d560f842fcd`입니다. PNG는 `2026-12-08T00:27:47Z`에 직접 열었고, `2026-12-08T00:31:11Z`에 검증을 마쳤습니다.\n\n| 개발 결과 | 독립 대조 |\n|---|---|\n| **H1 공유 브로커** | 7개 프로필 × 12개 루트 × 3개 경로의 출처·권한 **252쌍**이 오라클과 일치했습니다. 그림의 7행, 브로드캐스트 **26회**, 상한 **18회**가 원본과 일치했습니다. 후보는 여섯 프로필에서 **16/18회**, 전체 증거 손실에서 **26회**였고, 동결 R2.1은 레지스트리 상태별 **16/23/30회**였습니다. 그림은 상주 합성 증거와 준비 연락 **0회**를 명시합니다. 두 손실 조건의 **18→19회**는 추가 연락 1회를 가정한 산술입니다. |\n| **비교군 경계** | 일정 브로드캐스트 대역의 도달 입력 **3건**이 브로커의 원본 바이트와 일치했습니다. Boolean 순번을 포함한 거부 대조 **10건**이 기록됐고, 독립 비교군 산입은 **0건**입니다. |\n| **M2** | 서로 다른 만료 권한 요청 **2건**에 같은 거부 바이트가 반환됐습니다. 관찰자 바인딩 **2건**과 거부 대조 **7건**, 철회 전 임시 대상 효과 **1건**, 철회 후 추가 효과 **0건**, 원본 시작·인수 영수증 복구가 일치했습니다. |\n| **H3** | 배정 슬롯 **36개**, 평가 결합 **1건**, 대기 **1건**, 미관찰 에피소드 **16개**를 확인했습니다. 중단 행의 복구 시간은 **10,000ms**, 비용 범위는 **40–60 최소 화폐 단위**, 완결된 보정 블록은 **0개**였습니다. |\n\n**패키지 보존도 확인했습니다.** 기존 아카이브는 신규 패키지에 바이트 단위로 동일하게 포함됐습니다. `catalogue.json`의 **83/83** 항목이 원고·증거 head의 Git 객체와 일치했고, 외부 패키지 **86/86**과 기존 아카이브 **178/178** 체크섬이 일치했습니다. [패키지 영수증](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/verification-addendum-03/packet-receipt.json)\n\n- 신규 패키지 SHA-256 `ca7b47731059f956c49d1a26668b30a02429cfae9580e433cf22f4a0a9646fc3`\n- Catalogue SHA-256 `3fa76c8081dc16e7eebfa3322bbdf614ebb50784bc891fead97f4b04adbf4b6c`\n\n`git rev-parse`, `git show`, `git cat-file -e`, `git diff`와 Python의 메모리 내 아카이브·SHA-256·수치 검증은 종료 코드 **0**이었습니다. 새 실증 산입은 **0건**이며, 최종 외부 검토는 열린 상태입니다. 이번 통과는 프로젝트 내부의 읽기 전용 검토에 한정합니다.",
+  "reviewed_draft_and_packet_source_head": "693000385643aeed2263e1ab47c503569c7ed8e6",
+  "reviewed_submission_head": "445830a18e78dede8b1798f8e0b01d560f842fcd",
+  "reviewer_orca_session": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+  "scope": "project-internal read-only independent review of working addendum 03 and its local packet"
+}

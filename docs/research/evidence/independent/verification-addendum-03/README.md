@@ -1,6 +1,6 @@
 # Working addendum 03 source verification
 
-The working draft records four development results above the preserved cutoff of addendum 02. The source check verifies 17 directly pinned Git blobs, eight relative links and eight figure-source pins. The new draft has project-internal source verification by its author. Its separate exact-head review and the final external review remain open. The check admits zero new empirical endpoints. [Working draft](../../../manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-03.md) · [Source pins](source-pins.json) · [Checked result](verification.json)
+The working draft records four development results above the preserved cutoff of addendum 02. The author source check verifies 17 directly pinned Git blobs, eight relative links and eight figure-source pins. Both the author check and subsequent project-internal reviewer admit zero new empirical endpoints. The final external review remains open. [Working draft](../../../manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-03.md) · [Source pins](source-pins.json) · [Checked result before separate review](verification.json)
 
 The read-only repository sample from `2026-12-08T00:21:56Z` to `2026-12-08T00:21:59Z` confirmed private visibility, the existing registered methods ref, the kickoff `main` and the already reviewed draft #53 at `aee851c`. The sampled issue list was empty. The record concerns the visible private repository metadata. The latest separate authenticated operating admission remains in the coordinator's retained record. [Sampled repository commands](repository-recheck.json) · [Coordinator's earlier operating check](../historical-preservation-recheck/COORDINATOR-RESPONSE.json)
 
@@ -22,6 +22,8 @@ cmp "$review/verification.json" "$scratch/verification.json"
 ## Verified local packet
 
 The package at source head `693000385643aeed2263e1ab47c503569c7ed8e6` contains 83 exact supplement files and the byte-identical prior archive. Both independent build invocations produced the same 5,714,497-byte file. All 86 outer and 178 prior checksum entries passed after extraction. A one-byte change to a copied draft triggered the expected checksum failure. The retained file has mode `0600` in the current worktree's Git metadata. [Receipt with exact path and digest](packet-receipt.json) · [Build and failure transcript](packet.log)
+
+The existing project reviewer accepted exact draft and packet source `6930003` and submission `445830a` at `2026-12-08T00:31:11Z`. The reviewer opened the H1 PNG, reconciled all four development results, rechecked the packet and catalogue SHA-256 digests and verified all 83 Git files and 264 checksums. The later review receipt is recorded alongside the original packet receipt. The reviewed archive retains its original bytes. [Separate project-internal review](REVIEW-RESPONSE.json)
 
 ```sh
 set -eu
