@@ -1,0 +1,48 @@
+$ timeout 12 python3 -B -m unittest -v test_lineage
+test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect (test_lineage.EffectLineage.test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect) ...
+  test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect (test_lineage.EffectLineage.test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect) (case='preexisting_only') ... FAIL
+  test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect (test_lineage.EffectLineage.test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect) (case='wrong_write_then_restore') ... FAIL
+
+======================================================================
+FAIL: test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect (test_lineage.EffectLineage.test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect) (case='preexisting_only')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 24, in test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect
+    self.check_expected(row)
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 14, in check_expected
+    self.assertEqual([row[column] for column in ORACLE["columns"]], ORACLE["cases"][row["id"]])
+AssertionError: Lists differ: [81, 'verified_write', [81], 'confirmed', 0] != [81, 'verified_no_assigned_write', [], 'withheld', 0]
+
+First differing element 1:
+'verified_write'
+'verified_no_assigned_write'
+
+- [81, 'verified_write', [81], 'confirmed', 0]
++ [81, 'verified_no_assigned_write', [], 'withheld', 0]
+
+======================================================================
+FAIL: test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect (test_lineage.EffectLineage.test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect) (case='wrong_write_then_restore')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 24, in test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect
+    self.check_expected(row)
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 14, in check_expected
+    self.assertEqual([row[column] for column in ORACLE["columns"]], ORACLE["cases"][row["id"]])
+AssertionError: Lists differ: [81, 'verified_write', [81], 'confirmed', 0] != [81, 'verified_write', [80], 'withheld', 0]
+
+First differing element 2:
+[81]
+[80]
+
+- [81, 'verified_write', [81], 'confirmed', 0]
+?                          ^    ^^^^ ^^
+
++ [81, 'verified_write', [80], 'withheld', 0]
+?                          ^    ^ ^^^ +
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.436s
+
+FAILED (failures=2)
+exit=1
