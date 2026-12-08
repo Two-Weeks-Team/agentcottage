@@ -1,0 +1,3 @@
+# Verify the request-required command reference correction
+
+Important 1 교정 `398f8ee8ac2432dc2dfdbd692dd875b4fec30cf8`을 최초 초안 `316d86ca395d9e2264087be1cc8ebe2069c5e46b`과 읽기 전용으로 대조하세요. 개정 초안 SHA-256은 `56c86029f921dd6e9558879530e260c829a69a972c24f74211a172eacd62467a`입니다. `m2-source-bindings.json`의 다섯 `aee851c` Git 문서와 잠금 릴리스 `5a2a4e7`을 연결해, 요청 필수 `sign-start-request`·`issue-request`와 철회 뒤 동일 preparation의 신선한 요청 및 검증 명령이 정확한지 확인하세요. 구형 절차로 연결되는 두 링크가 사라졌는지, 순서, 대상, 기간, 증빙 및 현재 미승인 상태가 유지되는지를 검토하세요. 정확한 명령, exit와 남은 Critical/Important 수를 보고하세요. 원격 접근, 봉인 자료, 역할 등록, 새 워커 및 기존 Claude 초안이나 PR의 수정은 필요 없습니다.

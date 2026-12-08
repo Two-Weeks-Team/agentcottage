@@ -1,0 +1,13 @@
+{
+  "scope": "Separate internal read-only review of the corrected prospective amendment",
+  "prior_review_head": "316d86ca395d9e2264087be1cc8ebe2069c5e46b",
+  "review_head": "398f8ee8ac2432dc2dfdbd692dd875b4fec30cf8",
+  "completion": {
+    "requestId": "e331280d-f760-41ae-810e-873511af5743",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**Important 1 종결. 남은 Critical 0건, Important 0건입니다.** 최초 초안 `316d86ca395d9e2264087be1cc8ebe2069c5e46b`과 교정본 `398f8ee8ac2432dc2dfdbd692dd875b4fec30cf8`을 `2026-12-08T02:33:46Z`에 대조했습니다. 교정본 SHA-256은 `56c86029f921dd6e9558879530e260c829a69a972c24f74211a172eacd62467a`입니다.\n\n구형 `issue` 절차로 연결되던 두 링크가 제거됐습니다. `m2-source-bindings.json`의 `aee851c8e3a3714a056a48d5325200a960f596fc` 문서 5개의 SHA-256이 모두 일치했고, 해당 커밋의 M2 크레이트는 잠금 릴리스 `5a2a4e7c2dd55adeadb7509e448021c6923f308b`와 동일한 Git 트리입니다. 아래 명령의 인자 순서도 릴리스 CLI 정의와 일치합니다.\n\n```text\nm2-wire sign-start-request BUNDLE PIN PREPARED.json EXECUTOR_KEY\nm2-wire issue-request BUNDLE PIN ORIGIN_DB PREPARED.json REQUEST.json OWNER_KEY\nm2-wire revoke BUNDLE PIN ORIGIN_DB PREPARED.json\nm2-wire verify-revocation-denial BUNDLE PIN PREPARED.json DENIED.json\n```\n\n철회 뒤에는 동일한 `PREPARED.json`에 새 `REQUEST.json`을 서명해 기한 내에 `issue-request`로 제출합니다. 기존 검증기는 preparation과 epoch의 서명 거부를 검증하며, 개별 요청과 반환된 거부의 대응에는 별도 인증 포착이 필요하다는 조건이 유지됐습니다.\n\n**검증 명령과 종료 코드.** `git diff --check`, 바인딩에 기록된 `git show` 5개와 SHA-256 대조, `git diff --exit-code 5a2a4e7c2dd55adeadb7509e448021c6923f308b aee851c8e3a3714a056a48d5325200a960f596fc -- docs/research/m2-rehearsal`, `git cat-file -e` 링크 9개 및 `python3 -B` 교차 검증은 모두 `0`이었습니다.\n\n실행 순서 6단계, `README.md` 한 번의 53바이트 추가, 10분·60분·30초 경계, 네 역할과 증빙 요건은 유지됐습니다. **운영 승인 참조는 0건이며 실제 M2 실행은 계속 미승인 상태입니다.**"
+}

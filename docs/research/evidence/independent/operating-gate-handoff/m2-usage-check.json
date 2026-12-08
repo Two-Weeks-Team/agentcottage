@@ -1,0 +1,37 @@
+{
+  "binary_sha256": "be61ca8ba416969bc9207fb6480415aaaef6a9c09d0e725ce772008955e8a688",
+  "pinned_source": {
+    "argv": [
+      "git",
+      "show",
+      "5a2a4e7c2dd55adeadb7509e448021c6923f308b:docs/research/m2-rehearsal/src/bin/m2-wire.rs"
+    ],
+    "exit": 0,
+    "matched_entries": [
+      "(\"sign-start-request\", [prepared, executor_key]) => {",
+      "(\"issue-request\", [database, prepared, request, owner_key]) => {",
+      "(\"verify-revocation-denial\", [prepared, denial]) => {",
+      "(\"revoke\", [database, prepared]) => {"
+    ]
+  },
+  "release_cli_tests_verified": [
+    "origin_cli_persists_one_start_and_emits_a_verifiable_refusal_on_stderr",
+    "origin_cli_enforces_expiring_executor_request_on_enrolled_anchor"
+  ],
+  "scope": "Exact request-required command syntax grounded in the pinned CLI and its locked tests",
+  "usage_probe": {
+    "argv": [
+      "timeout",
+      "6",
+      "/private/tmp/agentcottage-independent-m2-release.A3uuSq/a/target/release/m2-wire"
+    ],
+    "exit": 2,
+    "incorrect_first_usage_assertion": {
+      "python_exit": 1,
+      "reason": "The program prints OPERATION without listing command names."
+    },
+    "stderr": "usage: m2-wire OPERATION BUNDLE_DIR PINNED_SIGNERS_SHA256 INPUT\u2026\n",
+    "stdout": ""
+  },
+  "verified_operating_documents": 5
+}
