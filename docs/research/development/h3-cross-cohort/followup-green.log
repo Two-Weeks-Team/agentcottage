@@ -1,0 +1,11 @@
+$ timeout 12 python3 -B -m unittest -v test_audit
+test_duplicate_episode_disallows_linkage_and_preserves_the_full_denominator (test_audit.CohortLinkage.test_duplicate_episode_disallows_linkage_and_preserves_the_full_denominator) ... ok
+test_every_outcome_preserves_assigned_denominators_and_fixture_scope (test_audit.CohortLinkage.test_every_outcome_preserves_assigned_denominators_and_fixture_scope) ... ok
+test_exact_outcomes_use_subject_linkage_and_keep_missingness (test_audit.CohortLinkage.test_exact_outcomes_use_subject_linkage_and_keep_missingness) ... ok
+test_normal_entry_refuses_without_the_locked_structure_validator (test_audit.CohortLinkage.test_normal_entry_refuses_without_the_locked_structure_validator) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.061s
+
+OK
+exit=0

@@ -10,12 +10,17 @@ FIXTURE_NAMESPACE = "development-h3-linkage-v1"
 
 def assignment(raw):
     plan = json.loads(raw)
-    episodes = {row["id"]: row["operator_id"] for block in plan["blocks"] for row in block["episodes"]}
-    slots = sum(len(block["episodes"]) * len(block["cases"]) for block in plan["blocks"])
-    return plan, episodes, slots
+    blocks = plan["blocks"]
+    declared = [row for block in blocks for row in block["episodes"]]
+    episodes = {row["id"]: row["operator_id"] for row in declared}
+    counts = {"blocks": len(blocks), "episodes": len(declared),
+              "slots": sum(len(block["episodes"]) * len(block["cases"]) for block in blocks)}
+    return plan, episodes, counts
 
 
-def bound_subjects(raw, plan, episodes, receipt):
+def bound_subjects(raw, plan, episodes, counts, receipt):
+    if len(episodes) != counts["episodes"]:
+        return [], ["duplicate_assigned_episode"]
     if not isinstance(receipt, dict) or receipt.get("namespace") != FIXTURE_NAMESPACE:
         return [], ["unverified_comparison_namespace"]
     if receipt.get("plan_sha256") != sha256(raw).hexdigest() or receipt.get("cohort") != plan["cohort_id"]:
@@ -46,10 +51,10 @@ def bound_subjects(raw, plan, episodes, receipt):
 
 
 def assess(pilot_raw, confirm_raw, bindings):
-    pilot, pilot_episodes, pilot_slots = assignment(pilot_raw)
-    confirm, confirm_episodes, confirm_slots = assignment(confirm_raw)
-    pilot_subjects, pilot_issues = bound_subjects(pilot_raw, pilot, pilot_episodes, bindings.get("pilot"))
-    confirm_subjects, confirm_issues = bound_subjects(confirm_raw, confirm, confirm_episodes, bindings.get("confirmation"))
+    pilot, pilot_episodes, pilot_counts = assignment(pilot_raw)
+    confirm, confirm_episodes, confirm_counts = assignment(confirm_raw)
+    pilot_subjects, pilot_issues = bound_subjects(pilot_raw, pilot, pilot_episodes, pilot_counts, bindings.get("pilot"))
+    confirm_subjects, confirm_issues = bound_subjects(confirm_raw, confirm, confirm_episodes, confirm_counts, bindings.get("confirmation"))
     repeat = len(set(pilot_subjects) & set(confirm_subjects))
     within = len(pilot_subjects) - len(set(pilot_subjects)) + len(confirm_subjects) - len(set(confirm_subjects))
     diagnostics = [f"pilot:{issue}" for issue in pilot_issues] + [f"confirmation:{issue}" for issue in confirm_issues]
@@ -63,7 +68,7 @@ def assess(pilot_raw, confirm_raw, bindings):
         "disposition": disposition,
         "cross_cohort_repeats": repeat, "within_cohort_repeats": within,
         "pilot_matched_episodes": len(pilot_subjects), "confirmation_matched_episodes": len(confirm_subjects),
-        "pilot_assigned": {"blocks": len(pilot["blocks"]), "episodes": len(pilot_episodes), "slots": pilot_slots},
-        "confirmation_assigned": {"blocks": len(confirm["blocks"]), "episodes": len(confirm_episodes), "slots": confirm_slots},
+        "pilot_assigned": pilot_counts,
+        "confirmation_assigned": confirm_counts,
         "diagnostics": diagnostics,
     }
