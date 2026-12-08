@@ -1,0 +1,13 @@
+{
+  "scope": "project_internal",
+  "evidence_head": "3d6321cbf110917e7b6ea6fccb5f7174417a42ed",
+  "replay_head": "7727ee1dc6951a2413bd84ab2b8d910a36ca6c34",
+  "completion": {
+    "requestId": "4643c4ae-b63f-406c-960a-b35002fad47d",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**통과. Critical 0건, Important 0건.** 2026-12-08T03:53:05Z에 공개 합성 M2 증거를 프로젝트 내부에서 독립 검토했습니다. PNG를 직접 열어 두 패널을 읽었고, 재생 JSON으로 다시 만든 PNG도 보존본과 바이트 단위로 일치했습니다. 새 실증 산입은 **0건**입니다.\n\n| 재계산 항목 | 보존 캡처 | 시각 간격 캡처 |\n|---|---:|---:|\n| 관찰된 거부 건수 | 2 | 2 |\n| 고유 owner 서명 거부 바이트 | 1 | 2 |\n| 호환 가능한 요청–거부 간선 | 4/4 | 4/4 |\n| 가능한 완전 일대일 대응 | 2/2 | 2/2 |\n| 관찰자 서명으로 확인된 정확한 대응 | 2/2 | 2/2 |\n\n- **시각과 누락.** 각 캡처에서 최초 요청 발행을 0초로 두면 두 요청 모두 `[0, 30)`초에 유효했습니다. 보존 캡처의 거부는 0·0초, 시각 간격 캡처는 0·1초였습니다. 늦은 거부도 두 요청에 모두 들어갑니다. 별도 산술 대조에서 만료 시각은 제외되고 다음 요청의 발행 시각은 포함됐습니다. 비중첩 구간에서는 조건부 대응 1개, 거부가 한 건 누락되면 미해결, 다른 preparation의 거부에는 호환 간선 0개였습니다. `correspondence.py:6–19`, `test_correspondence.py:33–47`\n- **서명과 효과.** 기본 owner 영수증에는 preparation digest, 요청·현재 epoch, 거부 시각이 서명됩니다. 정확한 요청 ID와 관찰된 발생 횟수는 그 영수증만으로 확정할 수 없습니다. 합성 관찰자 서명은 시도 라벨과 anchor·signer 집합, preparation·요청·거부의 정확한 바이트를 묶습니다. 캡처마다 OpenSSH로 기본 서명 6개와 관찰자 서명 2개를 재검증했습니다. 두 Rust 재생 모두 원래 시작과 인수 영수증 쌍을 바이트 그대로 회복했고, 승인된 추가 쓰기 1건 및 철회 후 추가 효과 0건을 확인했습니다. 독립 운영 전송, 원격 오프라인 시도의 종결, 실제 인수는 미확인입니다. `wire.rs:45–51,557–574`, `audit_capture.py:41–71`, `probe.rs:139–154`\n\n| 확인 명령 | Exit 및 결과 |\n|---|---|\n| `git rev-parse --verify`, `git merge-base --is-ancestor`, `git diff --check`, `git archive`, `shasum -a 256 -c SHA256SUMS` | 모두 `0` |\n| 기존 및 시각 간격 `bash -x replay.sh`, 내부 `cargo test --locked --offline` | 각각 `0`, Rust **23/23**씩 통과 |\n| `python3 -B -m unittest -v test_correspondence` | 재생 head `0`, **4/4**. Red `1`, 예상대로 가능한 대응을 2개 대신 1개로 계산 |\n| `python3 -B audit_order.py`, 독립 간선 열거, `render.py`, `cmp` | 모두 `0`. 기존 요약·감사 JSON, 안정 JSON, PNG 바이트 일치 |\n\n**검토한 Git 객체**\n\n- 동결 `1adc34b6944e8498a830bc3d3e533a71a687a6c9` · Red `0f44c47ea11a70135add01d00af787083bd2749b`\n- 재생 `7727ee1dc6951a2413bd84ab2b8d910a36ca6c34` · 증거 `3d6321cbf110917e7b6ea6fccb5f7174417a42ed`\n- 이전 공개 증거 `3ddcbfaf2fa6adeac9b611cb33613619fb42a90c` · Wire `5a2a4e7c2dd55adeadb7509e448021c6923f308b`\n\n**SHA-256**\n\n| 파일 | 검증값 |\n|---|---|\n| `first-clock-gap-capture.json` | `b5104e5ac2b357690b00bebf515161a584a6c4dc2fa6014db887e59ce12d562b` |\n| `first.json` | `d46fc7d9b2211670a1672c4e5fa0e37cb01e3574460bca57255e880635e5db0f` |\n| `refusal-correspondence.png` | `a07b229f1d2ab65231e09bf3b6d7ad5aefa4564ac95bd2a86b29638fc9f8151b` |"
+}
