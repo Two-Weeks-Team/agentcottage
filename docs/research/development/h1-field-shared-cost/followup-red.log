@@ -1,0 +1,19 @@
+$ timeout 12 python3 -B -m unittest -v test_audit
+test_complete_draw_enumeration_detects_reweighting_bias (test_audit.SharedPreparation.test_complete_draw_enumeration_detects_reweighting_bias) ... ok
+test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) ... ok
+test_shared_beneficiary_order_has_no_accounting_meaning (test_audit.SharedPreparation.test_shared_beneficiary_order_has_no_accounting_meaning) ... FAIL
+
+======================================================================
+FAIL: test_shared_beneficiary_order_has_no_accounting_meaning (test_audit.SharedPreparation.test_shared_beneficiary_order_has_no_accounting_meaning)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-shared-cost/test_audit.py", line 29, in test_shared_beneficiary_order_has_no_accounting_meaning
+    self.assertEqual(reversed_record, base)
+AssertionError: {'candidate': [71, 72], 'broadcast': [104, 105], 'prepara[609 chars]ch']} != {'candidate': [72, 72], 'broadcast': [105, 105], 'prepara[576 chars]: []}
+Diff is 1911 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+FAILED (failures=1)
+exit=1

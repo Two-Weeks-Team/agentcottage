@@ -30,6 +30,8 @@ def case(fixture, changes, heterogeneous=None):
             "beneficiaries": ["broadcast"] if changes.get("reallocate") == index else beneficiaries,
             "outcome": "addressed_failed" if index == 0 and addressed else "addressed" if index < addressed else "not_addressed",
         }
+        if index == 0 and "first_record_beneficiaries" in changes:
+            record["beneficiaries"] = changes["first_record_beneficiaries"]
         records.append(record)
         if changes.get("duplicate") == index:
             records.append(record.copy())
