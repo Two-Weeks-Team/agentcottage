@@ -1,0 +1,26 @@
+{
+  "scope": "disclosed_synthetic_full_broker_cross",
+  "base_head": "c7d7b26c94c614c7b279d17b8cb7d0b3f4c92ae6",
+  "base_path": "docs/research/evidence/independent/stage1-shared-development-broker",
+  "base_replay_sha256": "9db3f9386bbbfb02f9110b9be91865816f3d8f4d2cd6ab0b9ee7723bdfa89362",
+  "base_pins_sha256": "a8e18ea38c2f82b417447c90440a1822d692c5636f488aa702c7197e670e5b5f",
+  "base_first_archive_sha256": "487ec4a6500d28985eca822d3e283aaae810912941ae239c0fb5de795a2625e8",
+  "witness_omissions": [1, 2, 3],
+  "loss_masks": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "registry": [
+    {"name": "complete", "timeout_mask": 0, "expected_selective_contacts": 16},
+    {"name": "intermittent", "timeout_mask": 5, "expected_selective_contacts": 23},
+    {"name": "unavailable", "timeout_mask": 15, "expected_selective_contacts": 30}
+  ],
+  "total_proof_loss": {"witness_omission": 1, "archive_profile": "03-undistributed", "registry": "unavailable"},
+  "oracle": {
+    "crossed_profiles": 144,
+    "root_sites": 12,
+    "schedule_contacts": 26,
+    "budget_cap": 18,
+    "candidate_counts_without_total_loss": {"16": 9, "17": 36, "18": 54, "19": 36, "20": 9},
+    "candidate_passes_for_hypothetical_extra_contacts_0_1_2": [99, 45, 9],
+    "total_loss_candidate": 26,
+    "primary_profiles_credited": 0
+  }
+}
