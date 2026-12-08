@@ -1,0 +1,228 @@
+use crate::{Error, FixtureCaller, Ledger, Window};
+use rusqlite::{Connection, OptionalExtension, params};
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct WikiScope {
+    pub owner: String,
+    pub document: String,
+    pub case_id: String,
+    pub purpose: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum WikiOperation {
+    Read,
+    /// Permits storing and retrieving a snapshot while a read grant is also active.
+    Cache,
+    /// A distinct grant scope. The fixture has no cross-wiki write operation.
+    Write,
+}
+
+impl WikiOperation {
+    fn as_str(self) -> &'static str {
+        match self {
+            Self::Read => "read",
+            Self::Cache => "cache",
+            Self::Write => "write",
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct WikiGrant {
+    pub id: String,
+    pub principal: String,
+    pub scope: WikiScope,
+    pub operation: WikiOperation,
+    pub window: Window,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct WikiEvidence {
+    pub scope: WikiScope,
+    pub version: i64,
+    pub recorded_at: i64,
+    pub body: String,
+}
+
+impl Ledger {
+    pub fn publish_wiki_page(
+        &self,
+        caller: &FixtureCaller,
+        document: &str,
+        version: i64,
+        recorded_at: i64,
+        body: &str,
+    ) -> Result<(), Error> {
+        self.connection.execute(
+            "INSERT INTO wiki_pages (owner, document, version, recorded_at, body)
+             VALUES (?1, ?2, ?3, ?4, ?5)",
+            params![caller.0, document, version, recorded_at, body],
+        )?;
+        Ok(())
+    }
+
+    pub fn grant_wiki_access(
+        &self,
+        caller: &FixtureCaller,
+        grant: &WikiGrant,
+    ) -> Result<(), Error> {
+        let scope = &grant.scope;
+        if caller.0 != scope.owner {
+            return Err(Error::WikiDenied);
+        }
+        self.connection.execute(
+            "INSERT INTO wiki_grants
+                (id, principal, owner, document, case_id, purpose, operation, valid_from, valid_until)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+            params![
+                grant.id, grant.principal, scope.owner, scope.document, scope.case_id, scope.purpose,
+                grant.operation.as_str(), grant.window.from, grant.window.until,
+            ],
+        )?;
+        Ok(())
+    }
+
+    pub fn revoke_wiki_access(&self, caller: &FixtureCaller, id: &str) -> Result<(), Error> {
+        let changed = self.connection.execute(
+            "UPDATE wiki_grants SET revoked = 1 WHERE id = ?1 AND owner = ?2",
+            params![id, caller.0],
+        )?;
+        if changed == 0 {
+            return Err(Error::WikiDenied);
+        }
+        Ok(())
+    }
+
+    pub fn read_wiki(
+        &self,
+        caller: &FixtureCaller,
+        scope: &WikiScope,
+        operation: WikiOperation,
+        now: i64,
+    ) -> Result<WikiEvidence, Error> {
+        if operation != WikiOperation::Read {
+            return Err(Error::WikiDenied);
+        }
+        let tx = self.connection.unchecked_transaction()?;
+        require_grant(&tx, caller, scope, WikiOperation::Read, now)?;
+        read_page(&tx, scope)
+    }
+
+    pub fn ingest_wiki(
+        &mut self,
+        caller: &FixtureCaller,
+        scope: &WikiScope,
+        now: i64,
+    ) -> Result<WikiEvidence, Error> {
+        let tx = self.write_transaction()?;
+        require_grant(&tx, caller, scope, WikiOperation::Read, now)?;
+        require_grant(&tx, caller, scope, WikiOperation::Cache, now)?;
+        let evidence = read_page(&tx, scope)?;
+        tx.execute(
+            "INSERT INTO local_evidence
+                (principal, owner, document, case_id, purpose, version, recorded_at, body)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
+             ON CONFLICT (principal, owner, document, case_id, purpose, version) DO NOTHING",
+            params![
+                caller.0,
+                scope.owner,
+                scope.document,
+                scope.case_id,
+                scope.purpose,
+                evidence.version,
+                evidence.recorded_at,
+                evidence.body,
+            ],
+        )?;
+        tx.commit()?;
+        Ok(evidence)
+    }
+
+    pub fn local_evidence(
+        &self,
+        caller: &FixtureCaller,
+        scope: &WikiScope,
+        now: i64,
+    ) -> Result<Vec<WikiEvidence>, Error> {
+        // Grant checks and snapshot delivery observe the same SQLite read snapshot.
+        let tx = self.connection.unchecked_transaction()?;
+        require_grant(&tx, caller, scope, WikiOperation::Read, now)?;
+        require_grant(&tx, caller, scope, WikiOperation::Cache, now)?;
+        let mut query = tx.prepare(
+            "SELECT version, recorded_at, body FROM local_evidence
+             WHERE principal = ?1 AND owner = ?2 AND document = ?3
+               AND case_id = ?4 AND purpose = ?5
+             ORDER BY version",
+        )?;
+        let rows = query.query_map(
+            params![
+                caller.0,
+                scope.owner,
+                scope.document,
+                scope.case_id,
+                scope.purpose
+            ],
+            |row| {
+                Ok(WikiEvidence {
+                    scope: scope.clone(),
+                    version: row.get(0)?,
+                    recorded_at: row.get(1)?,
+                    body: row.get(2)?,
+                })
+            },
+        )?;
+        Ok(rows.collect::<rusqlite::Result<Vec<_>>>()?)
+    }
+}
+
+fn require_grant(
+    connection: &Connection,
+    caller: &FixtureCaller,
+    scope: &WikiScope,
+    operation: WikiOperation,
+    now: i64,
+) -> Result<(), Error> {
+    let allowed: bool = connection.query_row(
+        "SELECT EXISTS (
+            SELECT 1 FROM wiki_grants
+            WHERE principal = ?1 AND owner = ?2 AND document = ?3 AND case_id = ?4
+              AND purpose = ?5 AND operation = ?6
+              AND valid_from <= ?7 AND ?7 < valid_until AND revoked = 0
+         )",
+        params![
+            caller.0,
+            scope.owner,
+            scope.document,
+            scope.case_id,
+            scope.purpose,
+            operation.as_str(),
+            now,
+        ],
+        |row| row.get(0),
+    )?;
+    if !allowed {
+        return Err(Error::WikiDenied);
+    }
+    Ok(())
+}
+
+fn read_page(connection: &Connection, scope: &WikiScope) -> Result<WikiEvidence, Error> {
+    connection
+        .query_row(
+            "SELECT version, recorded_at, body FROM wiki_pages
+             WHERE owner = ?1 AND document = ?2
+             ORDER BY version DESC LIMIT 1",
+            params![scope.owner, scope.document],
+            |row| {
+                Ok(WikiEvidence {
+                    scope: scope.clone(),
+                    version: row.get(0)?,
+                    recorded_at: row.get(1)?,
+                    body: row.get(2)?,
+                })
+            },
+        )
+        .optional()?
+        .ok_or(Error::WikiDenied)
+}

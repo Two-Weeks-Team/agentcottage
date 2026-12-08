@@ -27,7 +27,7 @@ AgentCottage is in development. The verified Rust and SQLite baseline is a local
 
 ### Try the local fixture
 
-Use Rust and a C compiler for bundled SQLite. Run these commands from the extracted Rust baseline source directory.
+Use Rust and a C compiler for bundled SQLite. Run these commands from the repository root.
 
 ```sh
 cargo run --locked -- --help
