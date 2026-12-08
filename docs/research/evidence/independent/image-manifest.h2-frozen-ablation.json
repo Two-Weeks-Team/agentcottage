@@ -1,0 +1,154 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "summary",
+      "kind": "source_data",
+      "head": "70f1ec0143bb76f6ec9a511ac2e6a284391cad79",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-frozen-ablation/summary.json",
+      "sha256": "d648b50a256b796542db8fb9d8c5c6bdca8728864994355caef452ea5bd3bfd5",
+      "provenance": "All three frozen inquiry counts and explicit confirmation judgments."
+    },
+    {
+      "id": "first",
+      "kind": "first_traces",
+      "head": "70f1ec0143bb76f6ec9a511ac2e6a284391cad79",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-frozen-ablation/first.tar.xz",
+      "sha256": "78120f8d46bbadae5b387726796afb6001fe2382ec54e01d2e7408178be81596",
+      "provenance": "162 literal output files, local fixtures and source traces."
+    },
+    {
+      "id": "plan",
+      "kind": "design",
+      "head": "961851b1acfee2e3ecda4810c03cf51f9c884aa0",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-frozen-ablation/PLAN.md",
+      "sha256": "56014f28fc0b1b53690421e520b51c2c918f6efa7e746bcfc5da733afb7d41c4",
+      "provenance": "Frozen direct inquiry and separate actual local effect method."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "head": "961851b1acfee2e3ecda4810c03cf51f9c884aa0",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-frozen-ablation/oracle.json",
+      "sha256": "814263a190a9a6dfefea13d6e75dfe6214ee78455888250c402720551b335811",
+      "provenance": "Prospectively pinned paths, roles, counts and known controls."
+    },
+    {
+      "id": "manifest",
+      "kind": "run_manifest",
+      "head": "6cb57c28b8410d1ffd8eb4a3ebc821191acdf974",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-frozen-ablation/SHA256SUMS",
+      "sha256": "74bbae7ab8ae013b6c669fe7d03e67a938ea83d6097453594c869d67b36b12eb",
+      "provenance": "Image, commands, source and replay hashes."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "70f1ec0143bb76f6ec9a511ac2e6a284391cad79",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-frozen-ablation/render.py",
+      "sha256": "51518265b66e5a312679739f099c35de6ba047eda13e748e7d02212729b334a7",
+      "provenance": "Static presentation of synthetic inquiry and model claim distinctions."
+    },
+    {
+      "id": "png",
+      "kind": "original_image",
+      "head": "70f1ec0143bb76f6ec9a511ac2e6a284391cad79",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-frozen-ablation/frozen-ablation.png",
+      "sha256": "1e84a3b6ea0cf2dc8ee5a7a97a9cac3a0344ffdc7f039ac278f111dcfb0b5c47",
+      "provenance": "Byte-identical clean-archive figure."
+    },
+    {
+      "id": "log",
+      "kind": "command_log",
+      "head": "6cb57c28b8410d1ffd8eb4a3ebc821191acdf974",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-frozen-ablation/verification.log",
+      "sha256": "0f132cbe8fb14188c26a906f3c34b8807a3838a04da120d651c1df066a87bc39",
+      "provenance": "Exact replay and archived score commands and exits."
+    },
+    {
+      "id": "report",
+      "kind": "attestation",
+      "head": "6cb57c28b8410d1ffd8eb4a3ebc821191acdf974",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h2-frozen-ablation/README.md",
+      "sha256": "e6848cbfecd141e8a1119ce69eef2fde0964eccb04add0acd1dc84dcacee2f60",
+      "provenance": "Development scope and response boundary."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 58 python -B docs/research/development/h2-frozen-ablation/replay.py docs/research/development/h2-frozen-ablation/oracle.json \"$archive\" \"$binary\" \"$projection\" \"$worker\" \"$out\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Public development data and isolated disposable target processes."
+    },
+    {
+      "id": "render",
+      "status": "historical_record",
+      "purpose": "render",
+      "shell": "env MPLCONFIGDIR=\"$mpl\" timeout 25 python -B docs/research/development/h2-frozen-ablation/render.py \"$out/summary.json\" \"$image\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Matplotlib 3.10.8 on Python 3.12.4."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "frozen-h2-schedule-ablation",
+      "claim_id": "H2-DEV-FROZEN-ABLATIONS-AND-MODEL-CONFIRMATION",
+      "statement": "The signed frozen schedule, unversioned source and executor claim produce 32, 27 and 32 exact decisions on the same disclosed 32-root workload. Both raw claim and emitted confirmation have one exact error in the modeled wrong-claim control, with different flags.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Frozen schedule inquiry and modeled confirmation on disclosed fixtures",
+      "status": "verified",
+      "run_id": "frozen-ablation-development-20261208",
+      "exact_head": "70f1ec0143bb76f6ec9a511ac2e6a284391cad79",
+      "source_refs": [
+        "summary",
+        "first",
+        "plan",
+        "oracle"
+      ],
+      "manifest_refs": [
+        "manifest"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "data_selector": "Source decision counts over the three arms and the ordinary-0 modeled claim contrast.",
+      "limits": "Disclosed synthetic workload and optional disposable target effects. No contribution to the registered empirical H2 trial.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "png",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T02:56:33Z",
+        "sanitization": "Only disclosed modeled claims and fixture inquiry counts."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree that ran the fixture",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T02:57:47Z",
+        "outcome": "passed",
+        "checks": "Opened the completed chart and matched exact counts and flags against the source and clean-archive render.",
+        "attestation_refs": [
+          "log",
+          "report"
+        ]
+      }
+    }
+  ]
+}
