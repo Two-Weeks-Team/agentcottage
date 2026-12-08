@@ -1,0 +1,55 @@
++zsh:12> git archive a7c8f28bcf10c666f6aa5d92a0ee38881af4392b -- docs/research/development/h1-current-history-read docs/research/development/h1-observation-checkpoint docs/research/development/h1-observer-cost-join docs/research/evidence/independent/h1-transport-coverage
++zsh:13> tar -xf /tmp/agentcottage-current-history-read.hLOe8R/final.tar -C /tmp/agentcottage-current-history-read.hLOe8R/final
++zsh:14> cd /tmp/agentcottage-current-history-read.hLOe8R/final/docs/research/development/h1-current-history-read
++zsh:14> AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-current-history-read.hLOe8R/reference timeout 12 python3 -B -m unittest -v test_read_gate
+test_authenticated_current_acquisition_and_prior_findings (test_read_gate.CurrentHistoryRead.test_authenticated_current_acquisition_and_prior_findings) ... ok
+test_authority_duplicate_keys_cannot_select_a_reader (test_read_gate.CurrentHistoryRead.test_authority_duplicate_keys_cannot_select_a_reader) ... ok
+test_authorization_role_pins_and_unambiguous_challenge_encoding (test_read_gate.CurrentHistoryRead.test_authorization_role_pins_and_unambiguous_challenge_encoding) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.121s
+
+OK
++zsh:14> timeout 15 python3 -B replay.py /tmp/agentcottage-current-history-read.hLOe8R/reference --receipts /tmp/agentcottage-current-history-read.hLOe8R/final-new-receipts.json
++zsh:14> timeout 15 python3 -B replay.py /tmp/agentcottage-current-history-read.hLOe8R/reference --authorization --receipts /tmp/agentcottage-current-history-read.hLOe8R/final-new-auth-receipts.json
++zsh:14> timeout 15 python3 -B replay.py /tmp/agentcottage-current-history-read.hLOe8R/reference --authority-structure --receipts /tmp/agentcottage-current-history-read.hLOe8R/final-new-structure-receipts.json
++zsh:14> cmp /tmp/agentcottage-current-history-read.hLOe8R/final-new-first.json first.json
++zsh:14> cmp /tmp/agentcottage-current-history-read.hLOe8R/final-new-auth.json authorization.json
++zsh:14> cmp /tmp/agentcottage-current-history-read.hLOe8R/final-new-receipts.json receipts.json
++zsh:14> cmp /tmp/agentcottage-current-history-read.hLOe8R/final-new-auth-receipts.json authorization-receipts.json
++zsh:14> cmp /tmp/agentcottage-current-history-read.hLOe8R/final-new-structure.json authority-structure.json
++zsh:14> cmp /tmp/agentcottage-current-history-read.hLOe8R/final-new-structure-receipts.json authority-structure-receipts.json
++zsh:14> timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B render.py /tmp/agentcottage-current-history-read.hLOe8R/final-new-first.json /tmp/agentcottage-current-history-read.hLOe8R/final-new-figure.png
++zsh:14> cmp /tmp/agentcottage-current-history-read.hLOe8R/final-new-figure.png current-history-read.png
++zsh:15> cd /tmp/agentcottage-current-history-read.hLOe8R/final/docs/research/development/h1-observation-checkpoint
++zsh:15> AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-current-history-read.hLOe8R/reference timeout 12 python3 -B -m unittest -v test_checkpoint
+test_capture_scope_and_required_retrospective_audit (test_checkpoint.ObservationCheckpoint.test_capture_scope_and_required_retrospective_audit) ... ok
+test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.063s
+
+OK
++zsh:15> timeout 15 python3 -B replay.py /tmp/agentcottage-current-history-read.hLOe8R/reference
++zsh:15> cmp /tmp/agentcottage-current-history-read.hLOe8R/final-existing-checkpoint.json first.json
++zsh:16> cd /tmp/agentcottage-current-history-read.hLOe8R/final/docs/research/development/h1-observer-cost-join
++zsh:16> AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-current-history-read.hLOe8R/reference timeout 12 python3 -B -m unittest -v test_join
+test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) ... ok
+test_malformed_rows_preserve_observed_charges_and_independent_safety (test_join.CostJoin.test_malformed_rows_preserve_observed_charges_and_independent_safety) ... ok
+test_missing_or_extra_views_withhold_scoring (test_join.CostJoin.test_missing_or_extra_views_withhold_scoring) ... ok
+test_optimized_python_cannot_skip_observer_validation (test_join.CostJoin.test_optimized_python_cannot_skip_observer_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.170s
+
+OK
++zsh:17> shasum -a 256 /tmp/agentcottage-current-history-read.hLOe8R/final-new-first.json /tmp/agentcottage-current-history-read.hLOe8R/final-new-auth.json /tmp/agentcottage-current-history-read.hLOe8R/final-new-receipts.json /tmp/agentcottage-current-history-read.hLOe8R/final-new-auth-receipts.json /tmp/agentcottage-current-history-read.hLOe8R/final-new-structure.json /tmp/agentcottage-current-history-read.hLOe8R/final-new-structure-receipts.json /tmp/agentcottage-current-history-read.hLOe8R/final-new-figure.png
+558b81e4af9b4aec2fac86a44c99f7c017b5fc6a37604571b3c91c4188acb64c  /tmp/agentcottage-current-history-read.hLOe8R/final-new-first.json
+6e17e273bc1ccf601ecb398a85a322329e8433dd17a5f0ae0146b37d514a874a  /tmp/agentcottage-current-history-read.hLOe8R/final-new-auth.json
+312e84b3cf3797a0cb27b9400f2c52e7e90ef17451ab80a359af9af72a82b054  /tmp/agentcottage-current-history-read.hLOe8R/final-new-receipts.json
+0683545d59b7d95520008171e571fdd5d502c257e33263c85e8eab72413ca9dc  /tmp/agentcottage-current-history-read.hLOe8R/final-new-auth-receipts.json
+e882bbbf3df3ce99d0cc2023ce02d65dd5b9e27e43d61a931b1461a877a4a73c  /tmp/agentcottage-current-history-read.hLOe8R/final-new-structure.json
+e013abc4c4ee2b2b35878621cf966a3506af1862af718338538f5eb8ae27b1cd  /tmp/agentcottage-current-history-read.hLOe8R/final-new-structure-receipts.json
+6ac1fa5a740d12455c741c8ae7dea26eb648aae84d9cb6d4da7f009322d04273  /tmp/agentcottage-current-history-read.hLOe8R/final-new-figure.png
++zsh:18> set +x
+exit=0

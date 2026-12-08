@@ -18,6 +18,8 @@ This local setup models trusted roles, a trusted audit clock and independently s
 
 ![Six synthetic signed current history read cases and comparison outcomes](current-history-read.png)
 
+The initial project-internal review found that a correctly pinned authority document could contain two role fields. The parser selected the final role. The correction rejects duplicate object keys at every depth of the authority document and preserves an unambiguous authority even when its JSON has indentation. The new controls reject contradictory, identical and nested duplicates. The contradictory role control retains 96 recorded contacts, the first 18/26 and both independently confirmed safety failures. The original reports, receipts and figure retain exact bytes. The updated archive passes three test methods covering 23 cases. [Initial internal review](../../evidence/independent/h1-current-history-read-review/INITIAL-REVIEW-RESPONSE.json) · [Additional frozen controls](AUTHORITY-STRUCTURE-FOLLOWUP.md) · [Structure report](authority-structure.json) · [Exact input bytes](authority-structure-receipts.json) · [Review regression Red](authority-structure-red.log) · [Final exact replay](final-verification.log)
+
 ## Reproduce
 
 Use Python 3.12.4, cryptography 48.0.0 and Matplotlib 3.10.8 with DejaVu Sans.
@@ -28,7 +30,7 @@ lane=docs/research/development/h1-current-history-read
 parent=docs/research/development/h1-observation-checkpoint
 join=docs/research/development/h1-observer-cost-join
 prior=docs/research/evidence/independent/h1-transport-coverage
-head=8f35087517d9aaf14d1a4f1ccf9957b85e7419e5
+head=a7c8f28bcf10c666f6aa5d92a0ee38881af4392b
 source=dd5f82e028a369d8374ffcb0aab15e492ba923f5
 source_path=docs/research/development/h1-transport-coverage/first.tar.gz
 scratch=$(mktemp -d)
@@ -46,6 +48,9 @@ cmp "$scratch/first.json" first.json
 cmp "$scratch/authorization.json" authorization.json
 cmp "$scratch/receipts.json" receipts.json
 cmp "$scratch/authorization-receipts.json" authorization-receipts.json
+timeout 15 python3 -B replay.py "$scratch/reference" --authority-structure --receipts "$scratch/authority-structure-receipts.json" > "$scratch/authority-structure.json"
+cmp "$scratch/authority-structure.json" authority-structure.json
+cmp "$scratch/authority-structure-receipts.json" authority-structure-receipts.json
 timeout 45 python3 -B render.py "$scratch/first.json" "$scratch/figure.png"
 cmp "$scratch/figure.png" current-history-read.png
 ```
