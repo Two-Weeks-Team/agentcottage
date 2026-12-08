@@ -1,0 +1,70 @@
++zsh:21> git diff --check aaa0e4e066a2bd4680702affa4e4c4e303f2014e 8b57abc0d143981a66ad05fbda5ae70c7f1366a9
++zsh:22> git diff --exit-code aaa0e4e066a2bd4680702affa4e4c4e303f2014e 8b57abc0d143981a66ad05fbda5ae70c7f1366a9 -- docs/research/evidence/independent/verification-addendum-06/prepare.py docs/research/evidence/independent/verification-addendum-06/selection.json docs/research/evidence/independent/stage1-shared-development-broker/pack.py
++zsh:23> pass=final-a
++zsh:24> timeout 35 python3 -B docs/research/evidence/independent/verification-addendum-06/prepare.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation 8b57abc0d143981a66ad05fbda5ae70c7f1366a9 /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-05-f5271ee.tar.gz /tmp/agentcottage-addendum-06.6vEaWpes/final-a
++zsh:25> timeout 35 python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /tmp/agentcottage-addendum-06.6vEaWpes/final-a /tmp/agentcottage-addendum-06.6vEaWpes/final-a.tar.gz
++zsh:23> pass=final-b
++zsh:24> timeout 35 python3 -B docs/research/evidence/independent/verification-addendum-06/prepare.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation 8b57abc0d143981a66ad05fbda5ae70c7f1366a9 /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-05-f5271ee.tar.gz /tmp/agentcottage-addendum-06.6vEaWpes/final-b
++zsh:25> timeout 35 python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /tmp/agentcottage-addendum-06.6vEaWpes/final-b /tmp/agentcottage-addendum-06.6vEaWpes/final-b.tar.gz
++zsh:27> cmp /tmp/agentcottage-addendum-06.6vEaWpes/final-a-verified.json /tmp/agentcottage-addendum-06.6vEaWpes/final-b-verified.json
++zsh:28> cmp /tmp/agentcottage-addendum-06.6vEaWpes/final-a.tar.gz /tmp/agentcottage-addendum-06.6vEaWpes/final-b.tar.gz
++zsh:29> mkdir /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope /tmp/agentcottage-addendum-06.6vEaWpes/initial-envelope /tmp/agentcottage-addendum-06.6vEaWpes/final-prior
++zsh:30> tar -xzf /tmp/agentcottage-addendum-06.6vEaWpes/final-a.tar.gz -C /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope
++zsh:31> tar -xzf /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-aaa0e4e.tar.gz -C /tmp/agentcottage-addendum-06.6vEaWpes/initial-envelope
++zsh:32> cd /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope
++zsh:32> shasum -a 256 -c SHA256SUMS
++zsh:33> basename /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-05-f5271ee.tar.gz
++zsh:33> cmp /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-05-f5271ee.tar.gz /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/AgentCottage-private-review-addendum-05-f5271ee.tar.gz
++zsh:34> basename /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-05-f5271ee.tar.gz
++zsh:34> tar -xzf /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/AgentCottage-private-review-addendum-05-f5271ee.tar.gz -C /tmp/agentcottage-addendum-06.6vEaWpes/final-prior
++zsh:35> cd /tmp/agentcottage-addendum-06.6vEaWpes/final-prior
++zsh:35> shasum -a 256 -c SHA256SUMS
++zsh:36> changes_exit=0
++zsh:37> diff -qr /tmp/agentcottage-addendum-06.6vEaWpes/initial-envelope /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope
++zsh:37> changes_exit=1
++zsh:38> test 1 -eq 1
++zsh:39> cat /tmp/agentcottage-addendum-06.6vEaWpes/final-packet-diff.log
+Files /tmp/agentcottage-addendum-06.6vEaWpes/initial-envelope/SHA256SUMS and /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/SHA256SUMS differ
+Files /tmp/agentcottage-addendum-06.6vEaWpes/initial-envelope/catalogue.json and /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/catalogue.json differ
+Files /tmp/agentcottage-addendum-06.6vEaWpes/initial-envelope/supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-06.md and /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-06.md differ
++zsh:40> wc -l
++zsh:40> tr -d '[:space:]'
++zsh:40> test 3 -eq 3
++zsh:41> rg -q 'catalogue.json.*differ' /tmp/agentcottage-addendum-06.6vEaWpes/final-packet-diff.log
++zsh:42> rg -q 'SHA256SUMS.*differ' /tmp/agentcottage-addendum-06.6vEaWpes/final-packet-diff.log
++zsh:43> rg -q 'INDEPENDENT-VERIFICATION-ADDENDUM-06.md.*differ' /tmp/agentcottage-addendum-06.6vEaWpes/final-packet-diff.log
++zsh:44> cmp docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-06.md /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-06.md
++zsh:45> python_bin=/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python
++zsh:46> base=/tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/supplement/docs/research/development
++zsh:47> spec=h1-registry-deadline:registry-deadline
++zsh:48> directory=h1-registry-deadline
++zsh:49> figure=registry-deadline
++zsh:50> timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/supplement/docs/research/development/h1-registry-deadline/render.py /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/supplement/docs/research/development/h1-registry-deadline/first.json /tmp/agentcottage-addendum-06.6vEaWpes/final-registry-deadline.png
++zsh:51> cmp /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/supplement/docs/research/development/h1-registry-deadline/registry-deadline.png /tmp/agentcottage-addendum-06.6vEaWpes/final-registry-deadline.png
++zsh:47> spec=m2-refusal-order-audit:refusal-correspondence
++zsh:48> directory=m2-refusal-order-audit
++zsh:49> figure=refusal-correspondence
++zsh:50> timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/supplement/docs/research/development/m2-refusal-order-audit/render.py /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/supplement/docs/research/development/m2-refusal-order-audit/first.json /tmp/agentcottage-addendum-06.6vEaWpes/final-refusal-correspondence.png
++zsh:51> cmp /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/supplement/docs/research/development/m2-refusal-order-audit/refusal-correspondence.png /tmp/agentcottage-addendum-06.6vEaWpes/final-refusal-correspondence.png
++zsh:47> spec=h3-blind-chronology:blind-chronology
++zsh:48> directory=h3-blind-chronology
++zsh:49> figure=blind-chronology
++zsh:50> timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/supplement/docs/research/development/h3-blind-chronology/render.py /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/supplement/docs/research/development/h3-blind-chronology/first.json /tmp/agentcottage-addendum-06.6vEaWpes/final-blind-chronology.png
++zsh:51> cmp /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/supplement/docs/research/development/h3-blind-chronology/blind-chronology.png /tmp/agentcottage-addendum-06.6vEaWpes/final-blind-chronology.png
++zsh:53> test ! -e /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-8b57abc.tar.gz
++zsh:54> install -m 0600 /tmp/agentcottage-addendum-06.6vEaWpes/final-a.tar.gz /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-8b57abc.tar.gz
++zsh:55> cmp /tmp/agentcottage-addendum-06.6vEaWpes/final-a.tar.gz /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-8b57abc.tar.gz
++zsh:56> shasum -a 256 /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-8b57abc.tar.gz /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-aaa0e4e.tar.gz /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-05-f5271ee.tar.gz docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-06.md /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/catalogue.json /tmp/agentcottage-addendum-06.6vEaWpes/final-blind-chronology.png /tmp/agentcottage-addendum-06.6vEaWpes/final-refusal-correspondence.png /tmp/agentcottage-addendum-06.6vEaWpes/final-registry-deadline.png
+c2386da753d6ccdc72689bc3dd37eadcfc722b9f612d93851d80c8277c41fdb8  /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-8b57abc.tar.gz
+5e7b64e452fa4feb44e9597fe5a7808a313a24a719d2ca3e41da4bcd83af9e9e  /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-aaa0e4e.tar.gz
+6352c8847a8255b6d9bdd5831655c5b2646118f386ed7fa3c2a29cc05bebcc76  /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-05-f5271ee.tar.gz
+27d44ba093e747e87a9d6c38b3e70963f88aaf1043f2e3f1b1eb6f0be8e52d4f  docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-06.md
+4d9e24b70329402d120fe8939a2d27150e72674cb05634700d9c5b25ca341a5f  /tmp/agentcottage-addendum-06.6vEaWpes/final-envelope/catalogue.json
+44187b8626e77674563074b8c69c7836bfff953f29b8f3f36ac3bfa8890532d3  /tmp/agentcottage-addendum-06.6vEaWpes/final-blind-chronology.png
+a07b229f1d2ab65231e09bf3b6d7ad5aefa4564ac95bd2a86b29638fc9f8151b  /tmp/agentcottage-addendum-06.6vEaWpes/final-refusal-correspondence.png
+c56e0edcb7f07b1809978e52e89bcfd5ff9d75043100dc4cd4fba7d58068275f  /tmp/agentcottage-addendum-06.6vEaWpes/final-registry-deadline.png
++zsh:57> wc -l /tmp/agentcottage-addendum-06.6vEaWpes/final-checksums.log /tmp/agentcottage-addendum-06.6vEaWpes/final-prior-checksums.log
+     102 /tmp/agentcottage-addendum-06.6vEaWpes/final-checksums.log
+      95 /tmp/agentcottage-addendum-06.6vEaWpes/final-prior-checksums.log
+     197 total
+exit=0

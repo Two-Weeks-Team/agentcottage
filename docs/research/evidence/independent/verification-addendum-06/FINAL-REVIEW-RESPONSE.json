@@ -1,0 +1,12 @@
+{
+  "scope": "project_internal",
+  "draft_head": "8b57abc0d143981a66ad05fbda5ae70c7f1366a9",
+  "completion": {
+    "requestId": "327c0dd6-a5f2-4414-adf9-396db7fbff14",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**통과. 남은 Critical 0건 · Important 0건 · Minor 0건.** `2026-12-08T04:29:34Z`에 수정 head `8b57abc0d143981a66ad05fbda5ae70c7f1366a9`를 초기 head `aaa0e4e066a2bd4680702affa4e4c4e303f2014e`와 대조했습니다.\n\n- **M2 34행**은 로컬 하네스가 요청·거부 바이트를 포착하고 별도 합성 관찰자 키로 그 대응을 서명했다고 명시합니다. [원고](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-06.md:34)\n- **H3 40행**은 고정 합성 자료에서 산출한 시간·비용 범위임을 명시합니다. 원고에서 바뀐 줄은 이 두 줄뿐이며 기술 조건, 수치, 판정은 유지됐습니다. [원고](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-06.md:40)\n\n| 확인 명령 | Exit 및 결과 |\n|---|---|\n| `git rev-parse --verify`, `git merge-base --is-ancestor`, `git diff --check`, `git diff`, `git archive` | `0`. 두 문구 수정과 조립 스크립트·선택 목록 보존 확인 |\n| `python3 -B prepare.py`, `python3 -B pack.py`, `cmp`, `diff -qr` | `0`. 새 임시 경로에서 재조립한 패킷과 수정 보관본이 바이트 단위로 일치 |\n| `shasum -a 256 -c SHA256SUMS`, 독립 파일 대조 | `0`. 외부 **102개**, 내장 05 **95개** 통과. 초기 패킷 대비 변경은 원고, `catalogue.json`, `SHA256SUMS` 세 개이며, PNG 세 장과 내장 05는 바이트 동일 |\n\n| 산출물 | SHA-256 |\n|---|---|\n| 수정 06 패킷 | `c2386da753d6ccdc72689bc3dd37eadcfc722b9f612d93851d80c8277c41fdb8` |\n| 수정 원고 | `27d44ba093e747e87a9d6c38b3e70963f88aaf1043f2e3f1b1eb6f0be8e52d4f` |\n| 내장 05 최종본 | `6352c8847a8255b6d9bdd5831655c5b2646118f386ed7fa3c2a29cc05bebcc76` |"
+}
