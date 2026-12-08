@@ -1,0 +1,12 @@
+{
+  "scope": "project_internal",
+  "draft_head": "f87ce59299e7369d477bda839baf2b8cb408a21b",
+  "completion": {
+    "requestId": "bf1f5965-7028-4aaf-8857-48d511b33569",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**수혜군 순서 관련 Minor는 해소됐습니다. 남은 Critical 0건 · Important 0건 · Minor 1건.** `2026-12-08T05:42:00Z`에 고정 Git 아카이브에서 확인했습니다.\n\n지난 리뷰와 같은 입력을 재실행했습니다. 최종 코드에서는 수혜군 순서만 바꿔도 성공·실패 연락 모두 **물리 비용 1, 각 군의 standalone 귀속 1씩**을 유지했습니다. 공용 연락 사례의 전체 보고서도 바이트 단위로 일치했습니다. 수혜군 이름을 중복하거나 실제 수혜군을 바꾸면 해당 슬롯과 결합 판정은 계속 보류됩니다. 최초 **11개 대조와 네 draw**, 기존 두 보고서, 최초 JSON·PNG는 바이트 단위로 보존됐습니다.\n\n| 확인 명령 | Exit 및 결과 |\n|---|---|\n| `git rev-parse --verify`, `git merge-base --is-ancestor`, `git diff --check`, `git archive`, 동결 파일 `cmp` | 모두 `0` |\n| `timeout 12 python3 -B -m unittest -v test_audit` | 최종 `0`, **3/3**. 회귀 Red `1`, 예상된 순서 대조 실패 1건 |\n| 이전 독립 probe, 기존 `test_sampling`·고정 비용 `test_audit.py`, 두 `--report` 및 `cmp` | 모두 `0`. 기존 시험 **14/14 및 4/4** |\n| `timeout 12 python3 -B replay.py`, `timeout 45 … render.py`, JSON·PNG `cmp` | 모두 `0` |\n| `shasum -a 256 -c SHA256SUMS` | 최초 매니페스트 커밋 `0`, **13/13**. 최종 아카이브 `1`, **10/13** |\n\n**남은 Minor:** `SHA256SUMS`에 `audit.py`, `replay.py`, `test_audit.py`의 최초 해시가 남아 있어 최종 아카이브에서 세 항목이 실패합니다. 최초 매니페스트와 결과물 해시는 검증됐습니다. [SHA256SUMS](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-shared-cost/SHA256SUMS:5)\n\n- 이전 `ccae77fe79b4dc8630484847d98ba047d8dabbb3` · 최종 `f87ce59299e7369d477bda839baf2b8cb408a21b`\n- 회귀 동결 `381cc8c2792e9ea6e18d6fdf59a107f149e7c28a` · Red `7a30e130a5d8aef49405827fb9e19efc3b541e7a`\n\n| 산출물 | SHA-256 |\n|---|---|\n| `first.json` | `6347f4b8d37f36688b18afd76d986afaf3a878bee6396dda9bf061a15baf9f8e` |\n| `shared-cost.png` | `122671b985ed9cef18535ab54d9593ea20a137f782256f6d5a8034becfe3121a` |"
+}

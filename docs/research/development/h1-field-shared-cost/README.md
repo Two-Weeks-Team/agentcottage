@@ -19,6 +19,8 @@ Duplicate, foreign and differently allocated ledger records retain independently
 
 The first red omitted frame-level traffic and failed eleven assertions. The clean candidate passed two development tests over the eleven controls and full four-draw enumeration. Fourteen prior sampling tests and four fixed-inventory tests also passed. The earlier report, new first result and new figure reproduced byte for byte. [First red](red.log) · [Exact commands and exits](verification.log)
 
+The project-internal reviewer independently reproduced the first report and figure. The review found that reordering the same beneficiaries changed the combined decision. The correction compares unique beneficiary sets, preserves the same physical and standalone charges in either order, and still withholds on repeated or different beneficiaries. The order regression failed in one test at Red and the revised archive passed all three development tests, all fourteen sampling tests and all four fixed-budget tests. The original machine report, figure and prior sampling report reproduced byte for byte. The final review found stale hash entries for the three updated Python files. This package refreshes the checksum index and preserves its original version at `ad834b5cbbcfe8875aa02f747076f22afc89b179`. [Initial review](../../evidence/independent/h1-field-shared-cost-review/INITIAL-REVIEW-RESPONSE.json) · [Follow-up plan](FOLLOWUP-PLAN.md) · [Regression Red](followup-red.log) · [Exact revised replay](followup-verification.log) · [Follow-up review](../../evidence/independent/h1-field-shared-cost-review/FINAL-REVIEW-RESPONSE.json)
+
 ## Reproduce
 
 Run from this checkout with Python 3.12.4. Matplotlib 3.10.8 and the existing same-host fonts render the figure. The two adjacent development modules are taken from the same exact archive.
@@ -28,7 +30,7 @@ set -eu
 lane=docs/research/development/h1-field-shared-cost
 prior=docs/research/development/h1-field-sampling
 fixed=docs/research/development/h1-field-cost-bounds
-head=ccae77fe79b4dc8630484847d98ba047d8dabbb3
+head=f87ce59299e7369d477bda839baf2b8cb408a21b
 scratch=$(mktemp -d)
 git archive "$head" -- "$lane" "$prior" "$fixed" > "$scratch/exact.tar"
 tar -xf "$scratch/exact.tar" -C "$scratch"

@@ -1,0 +1,3 @@
+# H1 field preparation exact beneficiary follow-up
+
+`/Users/kimsejun/orca/workspaces/agentcottage/independent-validation`의 `docs/research/development/h1-field-shared-cost`, 최종 `f87ce59299e7369d477bda839baf2b8cb408a21b`, 이전 `ccae77fe79b4dc8630484847d98ba047d8dabbb3`, 회귀 동결 `381cc8c2792e9ea6e18d6fdf59a107f149e7c28a`, Red `7a30e13`을 exact archive에서 비교하세요. 지난 Minor의 수혜군 순서 변경을 다시 실행해 물리 1 및 양 standalone 귀속이 유지되고 같은 전체 보고서가 나오는지, 수혜군 중복과 실제 변경은 이전처럼 보류하는지 확인하세요. 신규 3개 테스트, 최초 11개 대조, 네 draw와 기존 보고서, 최초 JSON/PNG 바이트를 보존하고 exact commands·exit·해시·findings를 회신하세요. 실제 권한, 표본, 기기, Claude 초안, PR, 내역 원본은 그대로 두세요.
