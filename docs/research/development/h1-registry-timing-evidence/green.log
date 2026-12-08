@@ -1,0 +1,8 @@
+$ timeout 10 python3 -B -m unittest -v test_timing
+test_exact_and_uncertain_arrivals_keep_the_charge (test_timing.RegistryTiming.test_exact_and_uncertain_arrivals_keep_the_charge) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+exit=0
