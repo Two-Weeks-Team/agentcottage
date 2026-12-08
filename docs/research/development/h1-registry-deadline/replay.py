@@ -2,6 +2,7 @@
 
 import gzip
 from hashlib import sha256
+import importlib.util
 from io import BytesIO
 import json
 from pathlib import Path
@@ -118,10 +119,10 @@ def main(repo, modern, frozen, output):
     for path, pin in pins["broker_files"].items():
         checkout_blob(repo, f"{pins['broker_head']}:{pins['broker_path']}/{path}", pin, base / path)
     checkout_blob(repo, f"{pins['grid_head']}:{pins['grid_path']}", pins["grid_sha256"], base / "grid.py")
-    sys.path.insert(0, str(base))
-    import replay as shared
-    import grid
-    sys.path.pop(0)
+    spec = importlib.util.spec_from_file_location("shared_broker", base / "replay.py")
+    shared = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(shared)
+    grid = shared.import_file("full_grid", base / "grid.py")
 
     fixture = oracle["fixture"]
     author_pins = json.loads((base / "pins.json").read_bytes())
