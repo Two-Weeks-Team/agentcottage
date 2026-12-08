@@ -1,0 +1,154 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "source",
+      "kind": "source_data",
+      "head": "fe59359cbaa8a07eb360542843a2f92404484d21",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-sampling/first.json",
+      "sha256": "2aa838bd294c1302555346614038d7247172a5a2d583d381621ddf70010372d6",
+      "provenance": "Exact ratios, synthetic disposition controls and finite-frame enumeration."
+    },
+    {
+      "id": "plan",
+      "kind": "design",
+      "head": "ef5f02bd10768283fce2ec7bd76fae3ae700d78c",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-sampling/PLAN.md",
+      "sha256": "040ddc7d3ade1ad4fbf54858a04933c3bc9d6ad6968cb0ef73338bf2dca5fd6b",
+      "provenance": "Frozen finite-frame uncertainty plan and noncensus check."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "head": "ef5f02bd10768283fce2ec7bd76fae3ae700d78c",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-sampling/oracle.json",
+      "sha256": "175248c9c8ee2adc7181a80f8297c14c89f5d06c07e9fda1440cefa8534a701c",
+      "provenance": "Prespecified cases and independent analytic expectations."
+    },
+    {
+      "id": "test",
+      "kind": "first_traces",
+      "head": "fe59359cbaa8a07eb360542843a2f92404484d21",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-sampling/green.log",
+      "sha256": "14c09b0540455a0193444628e912eb556381452a192837fa6a08b64b081f52e1",
+      "provenance": "Fourteen development tests including the complete and missing-sample enumerations."
+    },
+    {
+      "id": "manifest",
+      "kind": "run_manifest",
+      "head": "6384a06c8bd69f955663a468ef1d408f34584c58",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-sampling/SHA256SUMS",
+      "sha256": "8bc37e1dfce838326cabd925d915dfaaccfa3362511831dc4abcf205cac040f7",
+      "provenance": "First result, renderer, image, plan and replay pins."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "fe59359cbaa8a07eb360542843a2f92404484d21",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-sampling/render.py",
+      "sha256": "3f3c65d57f707b2f25316b8bc5eaf755bb89487404cfd06c19e09e54c148f90f",
+      "provenance": "Static selection of four scoped synthetic cases."
+    },
+    {
+      "id": "png",
+      "kind": "original_image",
+      "head": "fe59359cbaa8a07eb360542843a2f92404484d21",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-sampling/sampling-bounds.png",
+      "sha256": "08e0f9f41ab83132ed93cf9c94bd7bad305f29df50c801605481c43663720072",
+      "provenance": "Matched clean-archive render."
+    },
+    {
+      "id": "log",
+      "kind": "command_log",
+      "head": "6384a06c8bd69f955663a468ef1d408f34584c58",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-sampling/verification.log",
+      "sha256": "06c941232111a739dc59842c20642d275e78023e76377828aa488b1657b90559",
+      "provenance": "Exact replay and prior byte-preservation commands and exits."
+    },
+    {
+      "id": "local",
+      "kind": "attestation",
+      "head": "6384a06c8bd69f955663a468ef1d408f34584c58",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-field-sampling/README.md",
+      "sha256": "ed21d694f92a14832d171baf0e2e0276a34339f6496997b06cc32914f9de3e76",
+      "provenance": "Local build, scope and admission limits."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 15 python -B docs/research/development/h1-field-sampling/test_sampling.py --report > \"$out/first.json\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Independent deterministic enumeration on public synthetic cases."
+    },
+    {
+      "id": "render",
+      "status": "historical_record",
+      "purpose": "render",
+      "shell": "env MPLCONFIGDIR=\"$mpl\" timeout 25 python -B docs/research/development/h1-field-sampling/render.py \"$out/first.json\" \"$output\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Python 3.12.4 and Matplotlib 3.10.8."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h1-field-sampling-development",
+      "claim_id": "H1-DEV-FINITE-FRAME-UNCERTAINTY",
+      "statement": "A 30.77 percent point estimate from a synthetic sample can remain inconclusive at the 30 percent threshold, whereas the prespecified informative synthetic sample has a lower bound of 9551/26000.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Synthetic finite-frame traffic and uncertainty examples",
+      "status": "verified",
+      "run_id": "h1-field-bounds-synthetic-20261208",
+      "exact_head": "fe59359cbaa8a07eb360542843a2f92404484d21",
+      "source_refs": [
+        "source",
+        "plan",
+        "oracle",
+        "test"
+      ],
+      "manifest_refs": [
+        "manifest"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "data_selector": "Four explicitly named cells in first.json.",
+      "limits": "Separate one-sided statistical bounds and exact census values in constructed examples. Zero field observations or empirical credit.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "png",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T02:41:24Z",
+        "sanitization": "Only constructed traffic totals and their modeled bounds."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree that ran the fixture",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T02:43:24Z",
+        "outcome": "passed",
+        "checks": "Opened the finished PNG, checked the four cases against the report and matched the exact clean-archive render.",
+        "attestation_refs": [
+          "local",
+          "log"
+        ]
+      }
+    }
+  ]
+}
