@@ -133,7 +133,7 @@ impl M2Receiver {
         }
         let now = clock()?;
         require_receiver_fresh(&start, now)?;
-        verify_apply_route(anchor, connection, &input, &binding, now)?;
+        verify_apply_route(anchor, connection, &input, &start, &binding, now)?;
         let name = stage_name()?;
         let staged = checkout.stage(&name, &original, input.append)?;
         let stage_id = staged.identity();
@@ -142,7 +142,7 @@ impl M2Receiver {
             return Err(Error::M2RequestExpired);
         }
         require_receiver_fresh(&start, ready_at)?;
-        verify_apply_route(anchor, connection, &input, &binding, ready_at)?;
+        verify_apply_route(anchor, connection, &input, &start, &binding, ready_at)?;
         let candidate = signed_terminal(
             &binding,
             M2TerminalOutcome::Applied,
@@ -189,7 +189,7 @@ impl M2Receiver {
             return Err(Error::M2RequestExpired);
         }
         require_receiver_fresh(&start, apply_at)?;
-        verify_apply_route(anchor, connection, &input, &binding, apply_at)?;
+        verify_apply_route(anchor, connection, &input, &start, &binding, apply_at)?;
         checkout.install(&name)?;
         let bytes = recover_on(&tx, anchor, &start, &binding, &armed)?;
         tx.commit()?;
@@ -426,6 +426,7 @@ fn verify_apply_route(
     anchor: &VerifiedM2Anchor,
     connection: &M2Connection,
     input: &M2Apply<'_>,
+    start: &M2StartReceipt,
     binding: &M2StartBinding,
     now: i64,
 ) -> Result<(), Error> {
@@ -435,6 +436,7 @@ fn verify_apply_route(
         input.route_proof,
         binding.start_digest,
         true,
+        start.issued_at..start.expires_at,
         now,
     )?;
     Ok(())
