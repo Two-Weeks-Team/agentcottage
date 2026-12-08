@@ -17,6 +17,7 @@ CHECK_SPEC = importlib.util.spec_from_file_location("historical_observer_verifie
 CHECK = importlib.util.module_from_spec(CHECK_SPEC)
 CHECK_SPEC.loader.exec_module(CHECK)
 
+EXPECTED_VIEWS = {"meter", "cost"}
 CAPTURE_FILES = {"plan.json", "roster.json", "scope.json", "observations.json", "cost.json"}
 
 
@@ -80,9 +81,9 @@ def observer_attempts(captured):
 
 def compare_views(charged, cancelled, pending, views):
     detail = set()
-    for name, rows in views.items():
+    for name in EXPECTED_VIEWS & views.keys():
         seen = set()
-        for row in rows:
+        for row in views[name]:
             nonce = row["nonce"]
             if nonce in seen:
                 detail.add(("duplicate_attempt", name, nonce))
@@ -108,11 +109,13 @@ def assess(directory, expected, views, safety):
         return assessment(None, None, {}, safety, {"untrusted_capture_bytes"})
     try:
         channels, charged, cancelled, pending = observer_attempts(captured)
-    except (AssertionError, InvalidSignature, KeyError, TypeError, ValueError):
+    except (AssertionError, InvalidSignature, KeyError, OSError, TypeError, ValueError):
         return assessment(None, None, {}, safety, {"observer_invalid"})
 
     findings = compare_views(charged, cancelled, pending, views)
     issues = {issue for issue, _, _ in findings}
+    if views.keys() != EXPECTED_VIEWS:
+        issues.add("view_set_mismatch")
     counts = Counter(row["arm"] for row in charged.values())
     if not issues and counts["schedule_broadcast"] == 0:
         issues.add("broadcast_denominator_zero")

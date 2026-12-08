@@ -1,0 +1,82 @@
+{
+  "cases": {
+    "additional_undeclared_view": {
+      "broadcast": null,
+      "cancelled_before_send": 1,
+      "candidate": null,
+      "confirmed_attempts": 96,
+      "confirmed_by_arm": {
+        "candidate": 18,
+        "frozen_r21": 26,
+        "independent_comparator": 26,
+        "schedule_broadcast": 26
+      },
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issue_detail": [],
+      "issues": [
+        "view_set_mismatch"
+      ],
+      "observer_channel_entries": {
+        "registry": 3,
+        "route": 94
+      },
+      "savings": null,
+      "source": "exact",
+      "traffic": "unverified"
+    },
+    "missing_both_with_known_source_loss": {
+      "broadcast": null,
+      "cancelled_before_send": 1,
+      "candidate": null,
+      "confirmed_attempts": 96,
+      "confirmed_by_arm": {
+        "candidate": 18,
+        "frozen_r21": 26,
+        "independent_comparator": 26,
+        "schedule_broadcast": 26
+      },
+      "decision": "misses",
+      "grant": "valid",
+      "issue_detail": [],
+      "issues": [
+        "view_set_mismatch"
+      ],
+      "observer_channel_entries": {
+        "registry": 3,
+        "route": 94
+      },
+      "savings": null,
+      "source": "loss",
+      "traffic": "unverified"
+    },
+    "missing_meter": {
+      "broadcast": null,
+      "cancelled_before_send": 1,
+      "candidate": null,
+      "confirmed_attempts": 96,
+      "confirmed_by_arm": {
+        "candidate": 18,
+        "frozen_r21": 26,
+        "independent_comparator": 26,
+        "schedule_broadcast": 26
+      },
+      "decision": "inconclusive",
+      "grant": "valid",
+      "issue_detail": [],
+      "issues": [
+        "view_set_mismatch"
+      ],
+      "observer_channel_entries": {
+        "registry": 3,
+        "route": 94
+      },
+      "savings": null,
+      "source": "exact",
+      "traffic": "unverified"
+    }
+  },
+  "empirical_primary_credit": 0,
+  "observed_field_assignments": 0,
+  "scope": "disclosed_synthetic_cost_view_inventory"
+}

@@ -1,0 +1,58 @@
+command=AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-field-receipt.AEAa7P/reference timeout 12 python3 -B -m unittest -v test_join
+exit=1
+test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) ... ok
+test_missing_or_extra_views_withhold_scoring (test_join.CostJoin.test_missing_or_extra_views_withhold_scoring) ...
+  test_missing_or_extra_views_withhold_scoring (test_join.CostJoin.test_missing_or_extra_views_withhold_scoring) (case='missing_meter') ... FAIL
+  test_missing_or_extra_views_withhold_scoring (test_join.CostJoin.test_missing_or_extra_views_withhold_scoring) (case='missing_both_with_known_source_loss') ... FAIL
+  test_missing_or_extra_views_withhold_scoring (test_join.CostJoin.test_missing_or_extra_views_withhold_scoring) (case='additional_undeclared_view') ... FAIL
+test_optimized_python_cannot_skip_observer_validation (test_join.CostJoin.test_optimized_python_cannot_skip_observer_validation) ... ok
+
+======================================================================
+FAIL: test_missing_or_extra_views_withhold_scoring (test_join.CostJoin.test_missing_or_extra_views_withhold_scoring) (case='missing_meter')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-receipt.AEAa7P/view-red/docs/research/development/h1-observer-cost-join/test_join.py", line 35, in test_missing_or_extra_views_withhold_scoring
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: [96, 1, 18, 26, '4/13', 'meets', 'meets', []] != [96, 1, None, None, None, 'unverified', 'inconclusive', ['view_set_mismatch']]
+
+First differing element 2:
+18
+None
+
+- [96, 1, 18, 26, '4/13', 'meets', 'meets', []]
++ [96, 1, None, None, None, 'unverified', 'inconclusive', ['view_set_mismatch']]
+
+======================================================================
+FAIL: test_missing_or_extra_views_withhold_scoring (test_join.CostJoin.test_missing_or_extra_views_withhold_scoring) (case='missing_both_with_known_source_loss')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-receipt.AEAa7P/view-red/docs/research/development/h1-observer-cost-join/test_join.py", line 35, in test_missing_or_extra_views_withhold_scoring
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: [96, 1, 18, 26, '4/13', 'meets', 'misses', []] != [96, 1, None, None, None, 'unverified', 'misses', ['view_set_mismatch']]
+
+First differing element 2:
+18
+None
+
+- [96, 1, 18, 26, '4/13', 'meets', 'misses', []]
++ [96, 1, None, None, None, 'unverified', 'misses', ['view_set_mismatch']]
+
+======================================================================
+FAIL: test_missing_or_extra_views_withhold_scoring (test_join.CostJoin.test_missing_or_extra_views_withhold_scoring) (case='additional_undeclared_view')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-receipt.AEAa7P/view-red/docs/research/development/h1-observer-cost-join/test_join.py", line 35, in test_missing_or_extra_views_withhold_scoring
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: [96, 1, 18, 26, '4/13', 'meets', 'meets', []] != [96, 1, None, None, None, 'unverified', 'inconclusive', ['view_set_mismatch']]
+
+First differing element 2:
+18
+None
+
+- [96, 1, 18, 26, '4/13', 'meets', 'meets', []]
++ [96, 1, None, None, None, 'unverified', 'inconclusive', ['view_set_mismatch']]
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.157s
+
+FAILED (failures=3)
