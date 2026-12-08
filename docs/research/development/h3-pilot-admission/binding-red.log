@@ -1,0 +1,75 @@
+H3_DISCLOSED_RELEASE=/tmp/agentcottage-h3-pilot-admission.8H29MF/target/release/agentcottage-h3-feasibility H3_DISCLOSED_PLAN=/tmp/agentcottage-h3-pilot-admission.8H29MF/plan.json timeout 15 python3 -B -m unittest -v test_admit
+exit=1
+test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) ... ok
+test_shared_subject_namespace_and_explicit_withdrawal_status (test_admit.PilotAdmission.test_shared_subject_namespace_and_explicit_withdrawal_status) ...
+  test_shared_subject_namespace_and_explicit_withdrawal_status (test_admit.PilotAdmission.test_shared_subject_namespace_and_explicit_withdrawal_status) (case='role_scope_uses_foreign_subject_namespace') ... FAIL
+  test_shared_subject_namespace_and_explicit_withdrawal_status (test_admit.PilotAdmission.test_shared_subject_namespace_and_explicit_withdrawal_status) (case='enrollment_uses_foreign_subject_namespace') ... FAIL
+  test_shared_subject_namespace_and_explicit_withdrawal_status (test_admit.PilotAdmission.test_shared_subject_namespace_and_explicit_withdrawal_status) (case='withheld_scope_preserves_separately_bound_withdrawal') ... FAIL
+  test_shared_subject_namespace_and_explicit_withdrawal_status (test_admit.PilotAdmission.test_shared_subject_namespace_and_explicit_withdrawal_status) (case='withdrawal_disposition_omitted') ... FAIL
+
+======================================================================
+FAIL: test_shared_subject_namespace_and_explicit_withdrawal_status (test_admit.PilotAdmission.test_shared_subject_namespace_and_explicit_withdrawal_status) (case='role_scope_uses_foreign_subject_namespace')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/binding-red/docs/research/development/h3-pilot-admission/test_admit.py", line 35, in test_shared_subject_namespace_and_explicit_withdrawal_status
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['withheld', 6, 18, 36, ['role_subject_collision']] != ['withheld', 6, 18, 36, ['scope_namespace_mismatch']]
+
+First differing element 4:
+['role_subject_collision']
+['scope_namespace_mismatch']
+
+- ['withheld', 6, 18, 36, ['role_subject_collision']]
++ ['withheld', 6, 18, 36, ['scope_namespace_mismatch']]
+
+======================================================================
+FAIL: test_shared_subject_namespace_and_explicit_withdrawal_status (test_admit.PilotAdmission.test_shared_subject_namespace_and_explicit_withdrawal_status) (case='enrollment_uses_foreign_subject_namespace')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/binding-red/docs/research/development/h3-pilot-admission/test_admit.py", line 35, in test_shared_subject_namespace_and_explicit_withdrawal_status
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['enrollment_namespace_mismatch']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['enrollment_namespace_mismatch']]
+
+======================================================================
+FAIL: test_shared_subject_namespace_and_explicit_withdrawal_status (test_admit.PilotAdmission.test_shared_subject_namespace_and_explicit_withdrawal_status) (case='withheld_scope_preserves_separately_bound_withdrawal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/binding-red/docs/research/development/h3-pilot-admission/test_admit.py", line 35, in test_shared_subject_namespace_and_explicit_withdrawal_status
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['withheld', 6, 18, 36, ['known_withdrawal']] != ['withheld', 6, 18, 36, ['known_withdrawal', 'scope_namespace_mismatch']]
+
+First differing element 4:
+['known_withdrawal']
+['known_withdrawal', 'scope_namespace_mismatch']
+
+- ['withheld', 6, 18, 36, ['known_withdrawal']]
++ ['withheld', 6, 18, 36, ['known_withdrawal', 'scope_namespace_mismatch']]
+?                                            ++++++++++++++++++++++++++++
+
+
+======================================================================
+FAIL: test_shared_subject_namespace_and_explicit_withdrawal_status (test_admit.PilotAdmission.test_shared_subject_namespace_and_explicit_withdrawal_status) (case='withdrawal_disposition_omitted')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-h3-pilot-admission.8H29MF/binding-red/docs/research/development/h3-pilot-admission/test_admit.py", line 35, in test_shared_subject_namespace_and_explicit_withdrawal_status
+    self.assertEqual([row[key] for key in oracle["columns"]], case["expected"])
+AssertionError: Lists differ: ['qualified_fixture', 6, 18, 36, []] != ['withheld', 6, 18, 36, ['enrollment_structure_invalid', 'missing_enrollment']]
+
+First differing element 0:
+'qualified_fixture'
+'withheld'
+
+- ['qualified_fixture', 6, 18, 36, []]
++ ['withheld', 6, 18, 36, ['enrollment_structure_invalid', 'missing_enrollment']]
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.371s
+
+FAILED (failures=4)

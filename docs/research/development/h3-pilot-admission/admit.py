@@ -73,6 +73,9 @@ def verified_statement(payload, role, pins, first_start, issues):
         return None
     if type(statement["frozen_at_ms"]) is not int or not 0 <= statement["frozen_at_ms"] < first_start:
         issues.add(f"late_{label}_commitment")
+    if statement["body"].get("subject_namespace") != pins["authority"]["subject_namespace"]:
+        issues.add(f"{label}_namespace_mismatch")
+        return None
     return statement["body"]
 
 
@@ -86,7 +89,8 @@ def validate_enrollment(body, assigned, issues):
         if (not isinstance(row, dict)
                 or not all(nonempty(row.get(key)) for key in ("episode", "operator", "subject", *ENROLLMENT_REFERENCE_FIELDS))
                 or any(type(row.get(key)) is not int for key in ("valid_from_ms", "valid_until_ms"))
-                or (row.get("withdrawn_at_ms") is not None and type(row["withdrawn_at_ms"]) is not int)):
+                or "withdrawn_at_ms" not in row
+                or (row["withdrawn_at_ms"] is not None and type(row["withdrawn_at_ms"]) is not int)):
             issues.add("enrollment_structure_invalid")
             continue
         episode_id = row["episode"]
@@ -153,7 +157,15 @@ def assess(plan_bytes, structure, pins, enrollment, scope):
     first = min(block["window_start_unix_ms"] for block in blocks)
     last = max(block["window_end_unix_ms"] for block in blocks)
     issues = set()
-    if pins["authority"].get("scope") != "development_fixture" or len(set(pins["authority"]["role_public_keys"].values())) != 2:
+    authority = pins["authority"]
+    keys = authority["role_public_keys"]
+    try:
+        encoded_keys = {bytes.fromhex(value) for value in keys.values()}
+    except (TypeError, ValueError):
+        return {**result, "issues": ["fixture_authority_invalid"]}
+    if (authority.get("scope") != "development_fixture" or not nonempty(authority.get("subject_namespace"))
+            or keys.keys() != {"enrollment_steward", "scope_approver"} or len(encoded_keys) != 2
+            or any(len(key) != 32 for key in encoded_keys)):
         return {**result, "issues": ["fixture_authority_invalid"]}
     enrolled = verified_statement(enrollment, "enrollment_steward", pins, first, issues)
     allowed = verified_statement(scope, "scope_approver", pins, first, issues)

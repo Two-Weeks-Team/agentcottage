@@ -1,0 +1,76 @@
+{
+  "cases": {
+    "enrollment_uses_foreign_subject_namespace": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "enrollment_namespace_mismatch"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "role_scope_uses_foreign_subject_namespace": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "scope_namespace_mismatch"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "same_independently_pinned_subject_linkage": {
+      "admission": "qualified_fixture",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "withdrawal_disposition_omitted": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "enrollment_structure_invalid",
+        "missing_enrollment"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    },
+    "withheld_scope_preserves_separately_bound_withdrawal": {
+      "admission": "withheld",
+      "blocks": 6,
+      "empirical_episodes_admitted": 0,
+      "episodes": 18,
+      "issues": [
+        "known_withdrawal",
+        "scope_namespace_mismatch"
+      ],
+      "operating_authorization_verified": 0,
+      "real_starts_requested": 0,
+      "slots": 36
+    }
+  },
+  "empirical_episodes_admitted": 0,
+  "locked_structure": {
+    "assigned_cases": 36,
+    "assigned_episodes": 18,
+    "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+    "cohort_id": "fixture-cohort",
+    "matched_blocks": 6,
+    "minimum_matched_blocks": 6,
+    "scope": "feasibility_assignment_structure"
+  },
+  "real_starts_requested": 0,
+  "scope": "synthetic_h3_subject_linkage_preflight"
+}

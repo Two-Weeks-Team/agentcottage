@@ -1,0 +1,4086 @@
+{
+  "complete_synthetic_scope": {
+    "enrollment": {
+      "signature": "09cc2d41a4d6a1239c34299dd4753dcae07cdea3b6853f66949097ea1fd9c7b604ece80750a91c997cb32054b922a68c183782910de2977f97ad2f0b79adcb06",
+      "statement": {
+        "body": {
+          "rows": [
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-0",
+              "operator": "private-operator-0-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-1",
+              "operator": "private-operator-0-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-2",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-2",
+              "operator": "private-operator-0-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-3",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-0",
+              "operator": "private-operator-1-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-4",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-1",
+              "operator": "private-operator-1-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-5",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-2",
+              "operator": "private-operator-1-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-6",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-0",
+              "operator": "private-operator-2-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-7",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-1",
+              "operator": "private-operator-2-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-8",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-2",
+              "operator": "private-operator-2-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-9",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-0",
+              "operator": "private-operator-3-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-10",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-1",
+              "operator": "private-operator-3-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-11",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-2",
+              "operator": "private-operator-3-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-12",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-0",
+              "operator": "private-operator-4-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-13",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-1",
+              "operator": "private-operator-4-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-14",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-2",
+              "operator": "private-operator-4-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-15",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-0",
+              "operator": "private-operator-5-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-16",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-1",
+              "operator": "private-operator-5-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-17",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-2",
+              "operator": "private-operator-5-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-18",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            }
+          ],
+          "subject_namespace": "synthetic-pilot-subject-linkage"
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "enrollment_steward"
+      }
+    },
+    "scope": {
+      "signature": "64194a3d998204ff2aa5b99f43e9707e6702cebb21028db8b2baee55e7d8d501021a6fc0660dd76e501c94426d03c866dcf5239cefbfe9ca867954c83c3fe40e",
+      "statement": {
+        "body": {
+          "commitments": {
+            "assignment_commitment_ref": "fixture-commitment",
+            "cost_basis_ref": "fixture-rates",
+            "roster_commitment_ref": "fixture-roster",
+            "rules_ref": "fixture-rules"
+          },
+          "coordinator_alias": "fixture-steward",
+          "cost_scope_ref": "synthetic-independent-ledger",
+          "currency": "KRW",
+          "evaluation_scope_ref": "synthetic-blinded-evaluation-assignment",
+          "history": {
+            "cutoff_unix": 900,
+            "delivery_ref": "fixture-custody",
+            "scope_ref": "fixture-scope",
+            "snapshot_sha256": "f94b0bb2e8cda8c5639e4afeab152548a0e4b7aca393e5dfee02272470194299"
+          },
+          "max_total_active_ms": 10800000,
+          "max_total_cost_minor": 36000,
+          "roles": {
+            "coordinator": "synthetic-coordinator-subject",
+            "evaluator": "synthetic-evaluator-subject",
+            "recorder": "synthetic-measurement-subject"
+          },
+          "subject_namespace": "synthetic-pilot-subject-linkage",
+          "time_scope_ref": "synthetic-independent-measurement",
+          "window_end_ms": 1700000,
+          "window_start_ms": 1000000
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "scope_approver"
+      }
+    }
+  },
+  "consent_expires_during_work": {
+    "enrollment": {
+      "signature": "fac353b22bb430d327d996c0bd064b02e6c9705655e9e23fcac7cbda0253f4374268a0936468e773c4181782b577823f59e3e8e4650890055bb5f80643e0520d",
+      "statement": {
+        "body": {
+          "rows": [
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-0",
+              "operator": "private-operator-0-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1001000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-1",
+              "operator": "private-operator-0-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-2",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-2",
+              "operator": "private-operator-0-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-3",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-0",
+              "operator": "private-operator-1-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-4",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-1",
+              "operator": "private-operator-1-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-5",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-2",
+              "operator": "private-operator-1-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-6",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-0",
+              "operator": "private-operator-2-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-7",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-1",
+              "operator": "private-operator-2-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-8",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-2",
+              "operator": "private-operator-2-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-9",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-0",
+              "operator": "private-operator-3-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-10",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-1",
+              "operator": "private-operator-3-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-11",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-2",
+              "operator": "private-operator-3-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-12",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-0",
+              "operator": "private-operator-4-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-13",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-1",
+              "operator": "private-operator-4-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-14",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-2",
+              "operator": "private-operator-4-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-15",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-0",
+              "operator": "private-operator-5-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-16",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-1",
+              "operator": "private-operator-5-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-17",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-2",
+              "operator": "private-operator-5-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-18",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            }
+          ],
+          "subject_namespace": "synthetic-pilot-subject-linkage"
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "enrollment_steward"
+      }
+    },
+    "scope": {
+      "signature": "64194a3d998204ff2aa5b99f43e9707e6702cebb21028db8b2baee55e7d8d501021a6fc0660dd76e501c94426d03c866dcf5239cefbfe9ca867954c83c3fe40e",
+      "statement": {
+        "body": {
+          "commitments": {
+            "assignment_commitment_ref": "fixture-commitment",
+            "cost_basis_ref": "fixture-rates",
+            "roster_commitment_ref": "fixture-roster",
+            "rules_ref": "fixture-rules"
+          },
+          "coordinator_alias": "fixture-steward",
+          "cost_scope_ref": "synthetic-independent-ledger",
+          "currency": "KRW",
+          "evaluation_scope_ref": "synthetic-blinded-evaluation-assignment",
+          "history": {
+            "cutoff_unix": 900,
+            "delivery_ref": "fixture-custody",
+            "scope_ref": "fixture-scope",
+            "snapshot_sha256": "f94b0bb2e8cda8c5639e4afeab152548a0e4b7aca393e5dfee02272470194299"
+          },
+          "max_total_active_ms": 10800000,
+          "max_total_cost_minor": 36000,
+          "roles": {
+            "coordinator": "synthetic-coordinator-subject",
+            "evaluator": "synthetic-evaluator-subject",
+            "recorder": "synthetic-measurement-subject"
+          },
+          "subject_namespace": "synthetic-pilot-subject-linkage",
+          "time_scope_ref": "synthetic-independent-measurement",
+          "window_end_ms": 1700000,
+          "window_start_ms": 1000000
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "scope_approver"
+      }
+    }
+  },
+  "different_alias_same_subject": {
+    "enrollment": {
+      "signature": "2cdfd38c5c696ab460a42b111a29390f636b73be08d5a2c169526941a4f2b1cba19e246ceaacdfadec6cbde5b9bcd868498927f451a568806d12d4205e05c50d",
+      "statement": {
+        "body": {
+          "rows": [
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-0",
+              "operator": "private-operator-0-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-1",
+              "operator": "private-operator-0-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-2",
+              "operator": "private-operator-0-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-3",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-0",
+              "operator": "private-operator-1-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-4",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-1",
+              "operator": "private-operator-1-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-5",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-2",
+              "operator": "private-operator-1-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-6",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-0",
+              "operator": "private-operator-2-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-7",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-1",
+              "operator": "private-operator-2-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-8",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-2",
+              "operator": "private-operator-2-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-9",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-0",
+              "operator": "private-operator-3-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-10",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-1",
+              "operator": "private-operator-3-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-11",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-2",
+              "operator": "private-operator-3-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-12",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-0",
+              "operator": "private-operator-4-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-13",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-1",
+              "operator": "private-operator-4-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-14",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-2",
+              "operator": "private-operator-4-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-15",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-0",
+              "operator": "private-operator-5-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-16",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-1",
+              "operator": "private-operator-5-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-17",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-2",
+              "operator": "private-operator-5-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-18",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            }
+          ],
+          "subject_namespace": "synthetic-pilot-subject-linkage"
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "enrollment_steward"
+      }
+    },
+    "scope": {
+      "signature": "64194a3d998204ff2aa5b99f43e9707e6702cebb21028db8b2baee55e7d8d501021a6fc0660dd76e501c94426d03c866dcf5239cefbfe9ca867954c83c3fe40e",
+      "statement": {
+        "body": {
+          "commitments": {
+            "assignment_commitment_ref": "fixture-commitment",
+            "cost_basis_ref": "fixture-rates",
+            "roster_commitment_ref": "fixture-roster",
+            "rules_ref": "fixture-rules"
+          },
+          "coordinator_alias": "fixture-steward",
+          "cost_scope_ref": "synthetic-independent-ledger",
+          "currency": "KRW",
+          "evaluation_scope_ref": "synthetic-blinded-evaluation-assignment",
+          "history": {
+            "cutoff_unix": 900,
+            "delivery_ref": "fixture-custody",
+            "scope_ref": "fixture-scope",
+            "snapshot_sha256": "f94b0bb2e8cda8c5639e4afeab152548a0e4b7aca393e5dfee02272470194299"
+          },
+          "max_total_active_ms": 10800000,
+          "max_total_cost_minor": 36000,
+          "roles": {
+            "coordinator": "synthetic-coordinator-subject",
+            "evaluator": "synthetic-evaluator-subject",
+            "recorder": "synthetic-measurement-subject"
+          },
+          "subject_namespace": "synthetic-pilot-subject-linkage",
+          "time_scope_ref": "synthetic-independent-measurement",
+          "window_end_ms": 1700000,
+          "window_start_ms": 1000000
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "scope_approver"
+      }
+    }
+  },
+  "evaluator_aliases_coordinator": {
+    "enrollment": {
+      "signature": "09cc2d41a4d6a1239c34299dd4753dcae07cdea3b6853f66949097ea1fd9c7b604ece80750a91c997cb32054b922a68c183782910de2977f97ad2f0b79adcb06",
+      "statement": {
+        "body": {
+          "rows": [
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-0",
+              "operator": "private-operator-0-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-1",
+              "operator": "private-operator-0-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-2",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-2",
+              "operator": "private-operator-0-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-3",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-0",
+              "operator": "private-operator-1-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-4",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-1",
+              "operator": "private-operator-1-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-5",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-2",
+              "operator": "private-operator-1-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-6",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-0",
+              "operator": "private-operator-2-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-7",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-1",
+              "operator": "private-operator-2-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-8",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-2",
+              "operator": "private-operator-2-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-9",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-0",
+              "operator": "private-operator-3-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-10",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-1",
+              "operator": "private-operator-3-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-11",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-2",
+              "operator": "private-operator-3-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-12",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-0",
+              "operator": "private-operator-4-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-13",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-1",
+              "operator": "private-operator-4-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-14",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-2",
+              "operator": "private-operator-4-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-15",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-0",
+              "operator": "private-operator-5-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-16",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-1",
+              "operator": "private-operator-5-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-17",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-2",
+              "operator": "private-operator-5-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-18",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            }
+          ],
+          "subject_namespace": "synthetic-pilot-subject-linkage"
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "enrollment_steward"
+      }
+    },
+    "scope": {
+      "signature": "459c19cf5e872f0bbfb572fe248cfca02b77c4e0895870167821654991a334476437e614caf92f771987bedf516944de04c657397d6e0a12e73c206cbf8f6c0c",
+      "statement": {
+        "body": {
+          "commitments": {
+            "assignment_commitment_ref": "fixture-commitment",
+            "cost_basis_ref": "fixture-rates",
+            "roster_commitment_ref": "fixture-roster",
+            "rules_ref": "fixture-rules"
+          },
+          "coordinator_alias": "fixture-steward",
+          "cost_scope_ref": "synthetic-independent-ledger",
+          "currency": "KRW",
+          "evaluation_scope_ref": "synthetic-blinded-evaluation-assignment",
+          "history": {
+            "cutoff_unix": 900,
+            "delivery_ref": "fixture-custody",
+            "scope_ref": "fixture-scope",
+            "snapshot_sha256": "f94b0bb2e8cda8c5639e4afeab152548a0e4b7aca393e5dfee02272470194299"
+          },
+          "max_total_active_ms": 10800000,
+          "max_total_cost_minor": 36000,
+          "roles": {
+            "coordinator": "synthetic-coordinator-subject",
+            "evaluator": "synthetic-coordinator-subject",
+            "recorder": "synthetic-measurement-subject"
+          },
+          "subject_namespace": "synthetic-pilot-subject-linkage",
+          "time_scope_ref": "synthetic-independent-measurement",
+          "window_end_ms": 1700000,
+          "window_start_ms": 1000000
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "scope_approver"
+      }
+    }
+  },
+  "grants_operating_scope_withdrawn_one_operator": {
+    "enrollment": {
+      "signature": "ceffc4495e1c5d23fe25e5f9c67d32126c65e98ff462e60d62ad39ac1b3d3fc02df54b60d7b3c8ce3c779745c7fa6369e8e6dc940c51ddaf7d2f9579162b5301",
+      "statement": {
+        "body": {
+          "rows": [
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-0",
+              "operator": "private-operator-0-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": 999000
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-1",
+              "operator": "private-operator-0-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-2",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-2",
+              "operator": "private-operator-0-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-3",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-0",
+              "operator": "private-operator-1-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-4",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-1",
+              "operator": "private-operator-1-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-5",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-2",
+              "operator": "private-operator-1-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-6",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-0",
+              "operator": "private-operator-2-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-7",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-1",
+              "operator": "private-operator-2-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-8",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-2",
+              "operator": "private-operator-2-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-9",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-0",
+              "operator": "private-operator-3-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-10",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-1",
+              "operator": "private-operator-3-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-11",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-2",
+              "operator": "private-operator-3-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-12",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-0",
+              "operator": "private-operator-4-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-13",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-1",
+              "operator": "private-operator-4-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-14",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-2",
+              "operator": "private-operator-4-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-15",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-0",
+              "operator": "private-operator-5-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-16",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-1",
+              "operator": "private-operator-5-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-17",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-2",
+              "operator": "private-operator-5-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-18",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            }
+          ],
+          "subject_namespace": "synthetic-pilot-subject-linkage"
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "enrollment_steward"
+      }
+    },
+    "scope": {
+      "signature": "9b19d5b6fb705c9d559ea5d5afc8678f5bf11dacf1d10660a41ecbdec4917be3ae55ab67453e48bf00ce99ccfe590547f5a91a9822c13b8cb49e1daf0e13490e",
+      "statement": {
+        "body": {
+          "commitments": {
+            "assignment_commitment_ref": "fixture-commitment",
+            "cost_basis_ref": "fixture-rates",
+            "roster_commitment_ref": "fixture-roster",
+            "rules_ref": "fixture-rules"
+          },
+          "coordinator_alias": "fixture-steward",
+          "cost_scope_ref": "synthetic-independent-ledger",
+          "currency": "KRW",
+          "evaluation_scope_ref": "synthetic-blinded-evaluation-assignment",
+          "history": {
+            "cutoff_unix": 900,
+            "delivery_ref": "fixture-custody",
+            "scope_ref": "fixture-scope",
+            "snapshot_sha256": "f94b0bb2e8cda8c5639e4afeab152548a0e4b7aca393e5dfee02272470194299"
+          },
+          "max_total_active_ms": 10800000,
+          "max_total_cost_minor": 35999,
+          "roles": {
+            "coordinator": "synthetic-coordinator-subject",
+            "evaluator": "synthetic-evaluator-subject",
+            "recorder": "synthetic-measurement-subject"
+          },
+          "subject_namespace": "synthetic-pilot-subject-linkage",
+          "time_scope_ref": "synthetic-independent-measurement",
+          "window_end_ms": 1700000,
+          "window_start_ms": 1000000
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "scope_approver"
+      }
+    }
+  },
+  "measurement_aliases_operator": {
+    "enrollment": {
+      "signature": "09cc2d41a4d6a1239c34299dd4753dcae07cdea3b6853f66949097ea1fd9c7b604ece80750a91c997cb32054b922a68c183782910de2977f97ad2f0b79adcb06",
+      "statement": {
+        "body": {
+          "rows": [
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-0",
+              "operator": "private-operator-0-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-1",
+              "operator": "private-operator-0-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-2",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-2",
+              "operator": "private-operator-0-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-3",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-0",
+              "operator": "private-operator-1-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-4",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-1",
+              "operator": "private-operator-1-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-5",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-2",
+              "operator": "private-operator-1-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-6",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-0",
+              "operator": "private-operator-2-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-7",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-1",
+              "operator": "private-operator-2-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-8",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-2",
+              "operator": "private-operator-2-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-9",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-0",
+              "operator": "private-operator-3-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-10",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-1",
+              "operator": "private-operator-3-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-11",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-2",
+              "operator": "private-operator-3-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-12",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-0",
+              "operator": "private-operator-4-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-13",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-1",
+              "operator": "private-operator-4-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-14",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-2",
+              "operator": "private-operator-4-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-15",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-0",
+              "operator": "private-operator-5-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-16",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-1",
+              "operator": "private-operator-5-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-17",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-2",
+              "operator": "private-operator-5-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-18",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            }
+          ],
+          "subject_namespace": "synthetic-pilot-subject-linkage"
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "enrollment_steward"
+      }
+    },
+    "scope": {
+      "signature": "222576af5229b2f3ccadb84b8e7d71fa9376ad5040c80f1f083a6410f938a4407f5383b09725e6eafcc3d0634aca9941a5369beffac72012658a9e337f55490d",
+      "statement": {
+        "body": {
+          "commitments": {
+            "assignment_commitment_ref": "fixture-commitment",
+            "cost_basis_ref": "fixture-rates",
+            "roster_commitment_ref": "fixture-roster",
+            "rules_ref": "fixture-rules"
+          },
+          "coordinator_alias": "fixture-steward",
+          "cost_scope_ref": "synthetic-independent-ledger",
+          "currency": "KRW",
+          "evaluation_scope_ref": "synthetic-blinded-evaluation-assignment",
+          "history": {
+            "cutoff_unix": 900,
+            "delivery_ref": "fixture-custody",
+            "scope_ref": "fixture-scope",
+            "snapshot_sha256": "f94b0bb2e8cda8c5639e4afeab152548a0e4b7aca393e5dfee02272470194299"
+          },
+          "max_total_active_ms": 10800000,
+          "max_total_cost_minor": 36000,
+          "roles": {
+            "coordinator": "synthetic-coordinator-subject",
+            "evaluator": "synthetic-evaluator-subject",
+            "recorder": "synthetic-subject-1"
+          },
+          "subject_namespace": "synthetic-pilot-subject-linkage",
+          "time_scope_ref": "synthetic-independent-measurement",
+          "window_end_ms": 1700000,
+          "window_start_ms": 1000000
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "scope_approver"
+      }
+    }
+  },
+  "mismatched_confirmation_phase": {
+    "enrollment": {
+      "signature": "09cc2d41a4d6a1239c34299dd4753dcae07cdea3b6853f66949097ea1fd9c7b604ece80750a91c997cb32054b922a68c183782910de2977f97ad2f0b79adcb06",
+      "statement": {
+        "body": {
+          "rows": [
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-0",
+              "operator": "private-operator-0-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-1",
+              "operator": "private-operator-0-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-2",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-2",
+              "operator": "private-operator-0-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-3",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-0",
+              "operator": "private-operator-1-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-4",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-1",
+              "operator": "private-operator-1-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-5",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-2",
+              "operator": "private-operator-1-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-6",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-0",
+              "operator": "private-operator-2-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-7",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-1",
+              "operator": "private-operator-2-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-8",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-2",
+              "operator": "private-operator-2-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-9",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-0",
+              "operator": "private-operator-3-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-10",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-1",
+              "operator": "private-operator-3-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-11",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-2",
+              "operator": "private-operator-3-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-12",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-0",
+              "operator": "private-operator-4-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-13",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-1",
+              "operator": "private-operator-4-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-14",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-2",
+              "operator": "private-operator-4-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-15",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-0",
+              "operator": "private-operator-5-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-16",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-1",
+              "operator": "private-operator-5-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-17",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-2",
+              "operator": "private-operator-5-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-18",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            }
+          ],
+          "subject_namespace": "synthetic-pilot-subject-linkage"
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "enrollment_steward"
+      }
+    },
+    "scope": {
+      "signature": "82191c62a14174276d303d1fbbf142f3d7554c4e48f76036f1fe3ea596a7623a4010c598be7f3887b3f35f661394fc2a5309d14769b7120090db17c56d830f02",
+      "statement": {
+        "body": {
+          "commitments": {
+            "assignment_commitment_ref": "fixture-commitment",
+            "cost_basis_ref": "fixture-rates",
+            "roster_commitment_ref": "fixture-roster",
+            "rules_ref": "fixture-rules"
+          },
+          "coordinator_alias": "fixture-steward",
+          "cost_scope_ref": "synthetic-independent-ledger",
+          "currency": "KRW",
+          "evaluation_scope_ref": "synthetic-blinded-evaluation-assignment",
+          "history": {
+            "cutoff_unix": 900,
+            "delivery_ref": "fixture-custody",
+            "scope_ref": "fixture-scope",
+            "snapshot_sha256": "f94b0bb2e8cda8c5639e4afeab152548a0e4b7aca393e5dfee02272470194299"
+          },
+          "max_total_active_ms": 10800000,
+          "max_total_cost_minor": 36000,
+          "roles": {
+            "coordinator": "synthetic-coordinator-subject",
+            "evaluator": "synthetic-evaluator-subject",
+            "recorder": "synthetic-measurement-subject"
+          },
+          "subject_namespace": "synthetic-pilot-subject-linkage",
+          "time_scope_ref": "synthetic-independent-measurement",
+          "window_end_ms": 1700000,
+          "window_start_ms": 1000000
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "confirmation",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "scope_approver"
+      }
+    }
+  },
+  "mismatched_qualification_record": {
+    "enrollment": {
+      "signature": "cb7d1055153b39a2c758d20187b5c074ed77ac420b208d5e8c12076c942dc11c5de9200fd0ee68f6b5e5c3cdaf3c138a9618ef3a05cc85bba6431c2c05c87702",
+      "statement": {
+        "body": {
+          "rows": [
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-0",
+              "operator": "private-operator-0-0",
+              "qualification_ref": "other-fixture-qualification",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-1",
+              "operator": "private-operator-0-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-2",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-2",
+              "operator": "private-operator-0-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-3",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-0",
+              "operator": "private-operator-1-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-4",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-1",
+              "operator": "private-operator-1-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-5",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-2",
+              "operator": "private-operator-1-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-6",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-0",
+              "operator": "private-operator-2-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-7",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-1",
+              "operator": "private-operator-2-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-8",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-2",
+              "operator": "private-operator-2-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-9",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-0",
+              "operator": "private-operator-3-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-10",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-1",
+              "operator": "private-operator-3-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-11",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-2",
+              "operator": "private-operator-3-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-12",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-0",
+              "operator": "private-operator-4-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-13",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-1",
+              "operator": "private-operator-4-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-14",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-2",
+              "operator": "private-operator-4-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-15",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-0",
+              "operator": "private-operator-5-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-16",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-1",
+              "operator": "private-operator-5-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-17",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-2",
+              "operator": "private-operator-5-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-18",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            }
+          ],
+          "subject_namespace": "synthetic-pilot-subject-linkage"
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "enrollment_steward"
+      }
+    },
+    "scope": {
+      "signature": "64194a3d998204ff2aa5b99f43e9707e6702cebb21028db8b2baee55e7d8d501021a6fc0660dd76e501c94426d03c866dcf5239cefbfe9ca867954c83c3fe40e",
+      "statement": {
+        "body": {
+          "commitments": {
+            "assignment_commitment_ref": "fixture-commitment",
+            "cost_basis_ref": "fixture-rates",
+            "roster_commitment_ref": "fixture-roster",
+            "rules_ref": "fixture-rules"
+          },
+          "coordinator_alias": "fixture-steward",
+          "cost_scope_ref": "synthetic-independent-ledger",
+          "currency": "KRW",
+          "evaluation_scope_ref": "synthetic-blinded-evaluation-assignment",
+          "history": {
+            "cutoff_unix": 900,
+            "delivery_ref": "fixture-custody",
+            "scope_ref": "fixture-scope",
+            "snapshot_sha256": "f94b0bb2e8cda8c5639e4afeab152548a0e4b7aca393e5dfee02272470194299"
+          },
+          "max_total_active_ms": 10800000,
+          "max_total_cost_minor": 36000,
+          "roles": {
+            "coordinator": "synthetic-coordinator-subject",
+            "evaluator": "synthetic-evaluator-subject",
+            "recorder": "synthetic-measurement-subject"
+          },
+          "subject_namespace": "synthetic-pilot-subject-linkage",
+          "time_scope_ref": "synthetic-independent-measurement",
+          "window_end_ms": 1700000,
+          "window_start_ms": 1000000
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "scope_approver"
+      }
+    }
+  },
+  "missing_independent_cost_reference": {
+    "enrollment": {
+      "signature": "09cc2d41a4d6a1239c34299dd4753dcae07cdea3b6853f66949097ea1fd9c7b604ece80750a91c997cb32054b922a68c183782910de2977f97ad2f0b79adcb06",
+      "statement": {
+        "body": {
+          "rows": [
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-0",
+              "operator": "private-operator-0-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-1",
+              "operator": "private-operator-0-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-2",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-2",
+              "operator": "private-operator-0-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-3",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-0",
+              "operator": "private-operator-1-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-4",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-1",
+              "operator": "private-operator-1-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-5",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-2",
+              "operator": "private-operator-1-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-6",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-0",
+              "operator": "private-operator-2-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-7",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-1",
+              "operator": "private-operator-2-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-8",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-2",
+              "operator": "private-operator-2-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-9",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-0",
+              "operator": "private-operator-3-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-10",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-1",
+              "operator": "private-operator-3-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-11",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-2",
+              "operator": "private-operator-3-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-12",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-0",
+              "operator": "private-operator-4-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-13",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-1",
+              "operator": "private-operator-4-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-14",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-2",
+              "operator": "private-operator-4-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-15",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-0",
+              "operator": "private-operator-5-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-16",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-1",
+              "operator": "private-operator-5-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-17",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-2",
+              "operator": "private-operator-5-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-18",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            }
+          ],
+          "subject_namespace": "synthetic-pilot-subject-linkage"
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "enrollment_steward"
+      }
+    },
+    "scope": {
+      "signature": "68d839d3efdc09f760d9879c8f78ffb820fdaf9849385a816e61b769f81ecb8a427661e80121e5ee4ff83ef026802119446db12e7faa393b97e50ff01be1b600",
+      "statement": {
+        "body": {
+          "commitments": {
+            "assignment_commitment_ref": "fixture-commitment",
+            "cost_basis_ref": "fixture-rates",
+            "roster_commitment_ref": "fixture-roster",
+            "rules_ref": "fixture-rules"
+          },
+          "coordinator_alias": "fixture-steward",
+          "currency": "KRW",
+          "evaluation_scope_ref": "synthetic-blinded-evaluation-assignment",
+          "history": {
+            "cutoff_unix": 900,
+            "delivery_ref": "fixture-custody",
+            "scope_ref": "fixture-scope",
+            "snapshot_sha256": "f94b0bb2e8cda8c5639e4afeab152548a0e4b7aca393e5dfee02272470194299"
+          },
+          "max_total_active_ms": 10800000,
+          "max_total_cost_minor": 36000,
+          "roles": {
+            "coordinator": "synthetic-coordinator-subject",
+            "evaluator": "synthetic-evaluator-subject",
+            "recorder": "synthetic-measurement-subject"
+          },
+          "subject_namespace": "synthetic-pilot-subject-linkage",
+          "time_scope_ref": "synthetic-independent-measurement",
+          "window_end_ms": 1700000,
+          "window_start_ms": 1000000
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "scope_approver"
+      }
+    }
+  },
+  "missing_one_operator_consent": {
+    "enrollment": {
+      "signature": "3d325c35bdaed29e2e32863ace64ee47f26505c530e16ce1c8fd4883a67403abd97d884f6f850b6acd8486f23d2fadf73c86fb6ea990cbcad700ab4cf8eaae08",
+      "statement": {
+        "body": {
+          "rows": [
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-0",
+              "operator": "private-operator-0-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-1",
+              "operator": "private-operator-0-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-2",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-2",
+              "operator": "private-operator-0-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-3",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-0",
+              "operator": "private-operator-1-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-4",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-1",
+              "operator": "private-operator-1-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-5",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-2",
+              "operator": "private-operator-1-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-6",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-0",
+              "operator": "private-operator-2-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-7",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-1",
+              "operator": "private-operator-2-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-8",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-2",
+              "operator": "private-operator-2-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-9",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-0",
+              "operator": "private-operator-3-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-10",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-1",
+              "operator": "private-operator-3-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-11",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-2",
+              "operator": "private-operator-3-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-12",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-0",
+              "operator": "private-operator-4-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-13",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-1",
+              "operator": "private-operator-4-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-14",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-2",
+              "operator": "private-operator-4-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-15",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-0",
+              "operator": "private-operator-5-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-16",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-1",
+              "operator": "private-operator-5-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-17",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            }
+          ],
+          "subject_namespace": "synthetic-pilot-subject-linkage"
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "enrollment_steward"
+      }
+    },
+    "scope": {
+      "signature": "64194a3d998204ff2aa5b99f43e9707e6702cebb21028db8b2baee55e7d8d501021a6fc0660dd76e501c94426d03c866dcf5239cefbfe9ca867954c83c3fe40e",
+      "statement": {
+        "body": {
+          "commitments": {
+            "assignment_commitment_ref": "fixture-commitment",
+            "cost_basis_ref": "fixture-rates",
+            "roster_commitment_ref": "fixture-roster",
+            "rules_ref": "fixture-rules"
+          },
+          "coordinator_alias": "fixture-steward",
+          "cost_scope_ref": "synthetic-independent-ledger",
+          "currency": "KRW",
+          "evaluation_scope_ref": "synthetic-blinded-evaluation-assignment",
+          "history": {
+            "cutoff_unix": 900,
+            "delivery_ref": "fixture-custody",
+            "scope_ref": "fixture-scope",
+            "snapshot_sha256": "f94b0bb2e8cda8c5639e4afeab152548a0e4b7aca393e5dfee02272470194299"
+          },
+          "max_total_active_ms": 10800000,
+          "max_total_cost_minor": 36000,
+          "roles": {
+            "coordinator": "synthetic-coordinator-subject",
+            "evaluator": "synthetic-evaluator-subject",
+            "recorder": "synthetic-measurement-subject"
+          },
+          "subject_namespace": "synthetic-pilot-subject-linkage",
+          "time_scope_ref": "synthetic-independent-measurement",
+          "window_end_ms": 1700000,
+          "window_start_ms": 1000000
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "scope_approver"
+      }
+    }
+  },
+  "scope_approver_frozen_at_work_open": {
+    "enrollment": {
+      "signature": "09cc2d41a4d6a1239c34299dd4753dcae07cdea3b6853f66949097ea1fd9c7b604ece80750a91c997cb32054b922a68c183782910de2977f97ad2f0b79adcb06",
+      "statement": {
+        "body": {
+          "rows": [
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-0",
+              "operator": "private-operator-0-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-1",
+              "operator": "private-operator-0-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-2",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-2",
+              "operator": "private-operator-0-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-3",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-0",
+              "operator": "private-operator-1-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-4",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-1",
+              "operator": "private-operator-1-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-5",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-2",
+              "operator": "private-operator-1-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-6",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-0",
+              "operator": "private-operator-2-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-7",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-1",
+              "operator": "private-operator-2-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-8",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-2",
+              "operator": "private-operator-2-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-9",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-0",
+              "operator": "private-operator-3-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-10",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-1",
+              "operator": "private-operator-3-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-11",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-2",
+              "operator": "private-operator-3-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-12",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-0",
+              "operator": "private-operator-4-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-13",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-1",
+              "operator": "private-operator-4-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-14",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-2",
+              "operator": "private-operator-4-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-15",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-0",
+              "operator": "private-operator-5-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-16",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-1",
+              "operator": "private-operator-5-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-17",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-2",
+              "operator": "private-operator-5-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-18",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            }
+          ],
+          "subject_namespace": "synthetic-pilot-subject-linkage"
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "enrollment_steward"
+      }
+    },
+    "scope": {
+      "signature": "114bd40f375ee7ed1d8cfc458a1f54ed07f2a2b495fe39075c4c20c8d4f4b901646511f69e5838f805183ab1a62f9d277cba4ed21e81a8d6931bbe7de1247904",
+      "statement": {
+        "body": {
+          "commitments": {
+            "assignment_commitment_ref": "fixture-commitment",
+            "cost_basis_ref": "fixture-rates",
+            "roster_commitment_ref": "fixture-roster",
+            "rules_ref": "fixture-rules"
+          },
+          "coordinator_alias": "fixture-steward",
+          "cost_scope_ref": "synthetic-independent-ledger",
+          "currency": "KRW",
+          "evaluation_scope_ref": "synthetic-blinded-evaluation-assignment",
+          "history": {
+            "cutoff_unix": 900,
+            "delivery_ref": "fixture-custody",
+            "scope_ref": "fixture-scope",
+            "snapshot_sha256": "f94b0bb2e8cda8c5639e4afeab152548a0e4b7aca393e5dfee02272470194299"
+          },
+          "max_total_active_ms": 10800000,
+          "max_total_cost_minor": 36000,
+          "roles": {
+            "coordinator": "synthetic-coordinator-subject",
+            "evaluator": "synthetic-evaluator-subject",
+            "recorder": "synthetic-measurement-subject"
+          },
+          "subject_namespace": "synthetic-pilot-subject-linkage",
+          "time_scope_ref": "synthetic-independent-measurement",
+          "window_end_ms": 1700000,
+          "window_start_ms": 1000000
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 1000000,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "scope_approver"
+      }
+    }
+  },
+  "scope_budget_below_frozen_bounds": {
+    "enrollment": {
+      "signature": "09cc2d41a4d6a1239c34299dd4753dcae07cdea3b6853f66949097ea1fd9c7b604ece80750a91c997cb32054b922a68c183782910de2977f97ad2f0b79adcb06",
+      "statement": {
+        "body": {
+          "rows": [
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-0",
+              "operator": "private-operator-0-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-1",
+              "operator": "private-operator-0-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-2",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-2",
+              "operator": "private-operator-0-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-3",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-0",
+              "operator": "private-operator-1-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-4",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-1",
+              "operator": "private-operator-1-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-5",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-2",
+              "operator": "private-operator-1-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-6",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-0",
+              "operator": "private-operator-2-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-7",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-1",
+              "operator": "private-operator-2-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-8",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-2",
+              "operator": "private-operator-2-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-9",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-0",
+              "operator": "private-operator-3-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-10",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-1",
+              "operator": "private-operator-3-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-11",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-2",
+              "operator": "private-operator-3-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-12",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-0",
+              "operator": "private-operator-4-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-13",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-1",
+              "operator": "private-operator-4-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-14",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-2",
+              "operator": "private-operator-4-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-15",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-0",
+              "operator": "private-operator-5-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-16",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-1",
+              "operator": "private-operator-5-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-17",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-2",
+              "operator": "private-operator-5-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-18",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            }
+          ],
+          "subject_namespace": "synthetic-pilot-subject-linkage"
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "enrollment_steward"
+      }
+    },
+    "scope": {
+      "signature": "9b19d5b6fb705c9d559ea5d5afc8678f5bf11dacf1d10660a41ecbdec4917be3ae55ab67453e48bf00ce99ccfe590547f5a91a9822c13b8cb49e1daf0e13490e",
+      "statement": {
+        "body": {
+          "commitments": {
+            "assignment_commitment_ref": "fixture-commitment",
+            "cost_basis_ref": "fixture-rates",
+            "roster_commitment_ref": "fixture-roster",
+            "rules_ref": "fixture-rules"
+          },
+          "coordinator_alias": "fixture-steward",
+          "cost_scope_ref": "synthetic-independent-ledger",
+          "currency": "KRW",
+          "evaluation_scope_ref": "synthetic-blinded-evaluation-assignment",
+          "history": {
+            "cutoff_unix": 900,
+            "delivery_ref": "fixture-custody",
+            "scope_ref": "fixture-scope",
+            "snapshot_sha256": "f94b0bb2e8cda8c5639e4afeab152548a0e4b7aca393e5dfee02272470194299"
+          },
+          "max_total_active_ms": 10800000,
+          "max_total_cost_minor": 35999,
+          "roles": {
+            "coordinator": "synthetic-coordinator-subject",
+            "evaluator": "synthetic-evaluator-subject",
+            "recorder": "synthetic-measurement-subject"
+          },
+          "subject_namespace": "synthetic-pilot-subject-linkage",
+          "time_scope_ref": "synthetic-independent-measurement",
+          "window_end_ms": 1700000,
+          "window_start_ms": 1000000
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "scope_approver"
+      }
+    }
+  },
+  "scope_window_closes_early": {
+    "enrollment": {
+      "signature": "09cc2d41a4d6a1239c34299dd4753dcae07cdea3b6853f66949097ea1fd9c7b604ece80750a91c997cb32054b922a68c183782910de2977f97ad2f0b79adcb06",
+      "statement": {
+        "body": {
+          "rows": [
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-0",
+              "operator": "private-operator-0-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-1",
+              "operator": "private-operator-0-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-2",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-2",
+              "operator": "private-operator-0-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-3",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-0",
+              "operator": "private-operator-1-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-4",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-1",
+              "operator": "private-operator-1-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-5",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-2",
+              "operator": "private-operator-1-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-6",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-0",
+              "operator": "private-operator-2-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-7",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-1",
+              "operator": "private-operator-2-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-8",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-2",
+              "operator": "private-operator-2-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-9",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-0",
+              "operator": "private-operator-3-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-10",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-1",
+              "operator": "private-operator-3-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-11",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-2",
+              "operator": "private-operator-3-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-12",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-0",
+              "operator": "private-operator-4-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-13",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-1",
+              "operator": "private-operator-4-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-14",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-2",
+              "operator": "private-operator-4-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-15",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-0",
+              "operator": "private-operator-5-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-16",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-1",
+              "operator": "private-operator-5-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-17",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-2",
+              "operator": "private-operator-5-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-18",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            }
+          ],
+          "subject_namespace": "synthetic-pilot-subject-linkage"
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "enrollment_steward"
+      }
+    },
+    "scope": {
+      "signature": "7c42d393c0c24e383f0117f2d522b2c022080fe74d6be9d150ae9373388eec1a29fa187b22ae6ad5c16fac4e1b26a9ed9e4d94eda3c6394747d89e132c970702",
+      "statement": {
+        "body": {
+          "commitments": {
+            "assignment_commitment_ref": "fixture-commitment",
+            "cost_basis_ref": "fixture-rates",
+            "roster_commitment_ref": "fixture-roster",
+            "rules_ref": "fixture-rules"
+          },
+          "coordinator_alias": "fixture-steward",
+          "cost_scope_ref": "synthetic-independent-ledger",
+          "currency": "KRW",
+          "evaluation_scope_ref": "synthetic-blinded-evaluation-assignment",
+          "history": {
+            "cutoff_unix": 900,
+            "delivery_ref": "fixture-custody",
+            "scope_ref": "fixture-scope",
+            "snapshot_sha256": "f94b0bb2e8cda8c5639e4afeab152548a0e4b7aca393e5dfee02272470194299"
+          },
+          "max_total_active_ms": 10800000,
+          "max_total_cost_minor": 36000,
+          "roles": {
+            "coordinator": "synthetic-coordinator-subject",
+            "evaluator": "synthetic-evaluator-subject",
+            "recorder": "synthetic-measurement-subject"
+          },
+          "subject_namespace": "synthetic-pilot-subject-linkage",
+          "time_scope_ref": "synthetic-independent-measurement",
+          "window_end_ms": 1699999,
+          "window_start_ms": 1000000
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "scope_approver"
+      }
+    }
+  },
+  "valid_roster_shape_invalid_enrollment_signature": {
+    "enrollment": {
+      "signature": "19cc2d41a4d6a1239c34299dd4753dcae07cdea3b6853f66949097ea1fd9c7b604ece80750a91c997cb32054b922a68c183782910de2977f97ad2f0b79adcb06",
+      "statement": {
+        "body": {
+          "rows": [
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-0",
+              "operator": "private-operator-0-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-1",
+              "operator": "private-operator-0-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-2",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-2",
+              "operator": "private-operator-0-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-3",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-0",
+              "operator": "private-operator-1-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-4",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-1",
+              "operator": "private-operator-1-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-5",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-2",
+              "operator": "private-operator-1-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-6",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-0",
+              "operator": "private-operator-2-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-7",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-1",
+              "operator": "private-operator-2-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-8",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-2",
+              "operator": "private-operator-2-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-9",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-0",
+              "operator": "private-operator-3-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-10",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-1",
+              "operator": "private-operator-3-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-11",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-2",
+              "operator": "private-operator-3-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-12",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-0",
+              "operator": "private-operator-4-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-13",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-1",
+              "operator": "private-operator-4-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-14",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-2",
+              "operator": "private-operator-4-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-15",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-0",
+              "operator": "private-operator-5-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-16",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-1",
+              "operator": "private-operator-5-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-17",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-2",
+              "operator": "private-operator-5-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-18",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            }
+          ],
+          "subject_namespace": "synthetic-pilot-subject-linkage"
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "enrollment_steward"
+      }
+    },
+    "scope": {
+      "signature": "64194a3d998204ff2aa5b99f43e9707e6702cebb21028db8b2baee55e7d8d501021a6fc0660dd76e501c94426d03c866dcf5239cefbfe9ca867954c83c3fe40e",
+      "statement": {
+        "body": {
+          "commitments": {
+            "assignment_commitment_ref": "fixture-commitment",
+            "cost_basis_ref": "fixture-rates",
+            "roster_commitment_ref": "fixture-roster",
+            "rules_ref": "fixture-rules"
+          },
+          "coordinator_alias": "fixture-steward",
+          "cost_scope_ref": "synthetic-independent-ledger",
+          "currency": "KRW",
+          "evaluation_scope_ref": "synthetic-blinded-evaluation-assignment",
+          "history": {
+            "cutoff_unix": 900,
+            "delivery_ref": "fixture-custody",
+            "scope_ref": "fixture-scope",
+            "snapshot_sha256": "f94b0bb2e8cda8c5639e4afeab152548a0e4b7aca393e5dfee02272470194299"
+          },
+          "max_total_active_ms": 10800000,
+          "max_total_cost_minor": 36000,
+          "roles": {
+            "coordinator": "synthetic-coordinator-subject",
+            "evaluator": "synthetic-evaluator-subject",
+            "recorder": "synthetic-measurement-subject"
+          },
+          "subject_namespace": "synthetic-pilot-subject-linkage",
+          "time_scope_ref": "synthetic-independent-measurement",
+          "window_end_ms": 1700000,
+          "window_start_ms": 1000000
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "scope_approver"
+      }
+    }
+  },
+  "withdrawn_before_assigned_start": {
+    "enrollment": {
+      "signature": "ceffc4495e1c5d23fe25e5f9c67d32126c65e98ff462e60d62ad39ac1b3d3fc02df54b60d7b3c8ce3c779745c7fa6369e8e6dc940c51ddaf7d2f9579162b5301",
+      "statement": {
+        "body": {
+          "rows": [
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-0",
+              "operator": "private-operator-0-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": 999000
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-1",
+              "operator": "private-operator-0-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-2",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-2",
+              "operator": "private-operator-0-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-3",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-0",
+              "operator": "private-operator-1-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-4",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-1",
+              "operator": "private-operator-1-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-5",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-2",
+              "operator": "private-operator-1-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-6",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-0",
+              "operator": "private-operator-2-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-7",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-1",
+              "operator": "private-operator-2-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-8",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-2",
+              "operator": "private-operator-2-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-9",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-0",
+              "operator": "private-operator-3-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-10",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-1",
+              "operator": "private-operator-3-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-11",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-2",
+              "operator": "private-operator-3-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-12",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-0",
+              "operator": "private-operator-4-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-13",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-1",
+              "operator": "private-operator-4-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-14",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-2",
+              "operator": "private-operator-4-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-15",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-0",
+              "operator": "private-operator-5-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-16",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-1",
+              "operator": "private-operator-5-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-17",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-2",
+              "operator": "private-operator-5-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-18",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            }
+          ],
+          "subject_namespace": "synthetic-pilot-subject-linkage"
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "enrollment_steward"
+      }
+    },
+    "scope": {
+      "signature": "64194a3d998204ff2aa5b99f43e9707e6702cebb21028db8b2baee55e7d8d501021a6fc0660dd76e501c94426d03c866dcf5239cefbfe9ca867954c83c3fe40e",
+      "statement": {
+        "body": {
+          "commitments": {
+            "assignment_commitment_ref": "fixture-commitment",
+            "cost_basis_ref": "fixture-rates",
+            "roster_commitment_ref": "fixture-roster",
+            "rules_ref": "fixture-rules"
+          },
+          "coordinator_alias": "fixture-steward",
+          "cost_scope_ref": "synthetic-independent-ledger",
+          "currency": "KRW",
+          "evaluation_scope_ref": "synthetic-blinded-evaluation-assignment",
+          "history": {
+            "cutoff_unix": 900,
+            "delivery_ref": "fixture-custody",
+            "scope_ref": "fixture-scope",
+            "snapshot_sha256": "f94b0bb2e8cda8c5639e4afeab152548a0e4b7aca393e5dfee02272470194299"
+          },
+          "max_total_active_ms": 10800000,
+          "max_total_cost_minor": 36000,
+          "roles": {
+            "coordinator": "synthetic-coordinator-subject",
+            "evaluator": "synthetic-evaluator-subject",
+            "recorder": "synthetic-measurement-subject"
+          },
+          "subject_namespace": "synthetic-pilot-subject-linkage",
+          "time_scope_ref": "synthetic-independent-measurement",
+          "window_end_ms": 1700000,
+          "window_start_ms": 1000000
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "scope_approver"
+      }
+    }
+  },
+  "wrong_history_allowed": {
+    "enrollment": {
+      "signature": "09cc2d41a4d6a1239c34299dd4753dcae07cdea3b6853f66949097ea1fd9c7b604ece80750a91c997cb32054b922a68c183782910de2977f97ad2f0b79adcb06",
+      "statement": {
+        "body": {
+          "rows": [
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-0",
+              "operator": "private-operator-0-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-1",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-1",
+              "operator": "private-operator-0-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-2",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-0-2",
+              "operator": "private-operator-0-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-3",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-0",
+              "operator": "private-operator-1-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-4",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-1",
+              "operator": "private-operator-1-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-5",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-1-2",
+              "operator": "private-operator-1-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-6",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-0",
+              "operator": "private-operator-2-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-7",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-1",
+              "operator": "private-operator-2-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-8",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-2-2",
+              "operator": "private-operator-2-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-9",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-0",
+              "operator": "private-operator-3-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-10",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-1",
+              "operator": "private-operator-3-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-11",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-3-2",
+              "operator": "private-operator-3-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-12",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-0",
+              "operator": "private-operator-4-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-13",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-1",
+              "operator": "private-operator-4-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-14",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-4-2",
+              "operator": "private-operator-4-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-15",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-0",
+              "operator": "private-operator-5-0",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-16",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-1",
+              "operator": "private-operator-5-1",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-17",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            },
+            {
+              "authority_ref": "fixture-approval",
+              "consent_ref": "fixture-consent",
+              "episode": "private-episode-5-2",
+              "operator": "private-operator-5-2",
+              "qualification_ref": "fixture-qualified",
+              "subject": "synthetic-subject-18",
+              "valid_from_ms": 999000,
+              "valid_until_ms": 1701000,
+              "withdrawn_at_ms": null
+            }
+          ],
+          "subject_namespace": "synthetic-pilot-subject-linkage"
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "enrollment_steward"
+      }
+    },
+    "scope": {
+      "signature": "a11fca9cc49f791cd71d97ba0c50b5c9676de73981a1093a4949bd3841a13dbf334d8e1ec95d6ac3cbdd7bad8b293550ea5221d0fde52e32afd2e38596b65409",
+      "statement": {
+        "body": {
+          "commitments": {
+            "assignment_commitment_ref": "fixture-commitment",
+            "cost_basis_ref": "fixture-rates",
+            "roster_commitment_ref": "fixture-roster",
+            "rules_ref": "fixture-rules"
+          },
+          "coordinator_alias": "fixture-steward",
+          "cost_scope_ref": "synthetic-independent-ledger",
+          "currency": "KRW",
+          "evaluation_scope_ref": "synthetic-blinded-evaluation-assignment",
+          "history": {
+            "cutoff_unix": 900,
+            "delivery_ref": "fixture-custody",
+            "scope_ref": "fixture-scope",
+            "snapshot_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "max_total_active_ms": 10800000,
+          "max_total_cost_minor": 36000,
+          "roles": {
+            "coordinator": "synthetic-coordinator-subject",
+            "evaluator": "synthetic-evaluator-subject",
+            "recorder": "synthetic-measurement-subject"
+          },
+          "subject_namespace": "synthetic-pilot-subject-linkage",
+          "time_scope_ref": "synthetic-independent-measurement",
+          "window_end_ms": 1700000,
+          "window_start_ms": 1000000
+        },
+        "cohort_id": "fixture-cohort",
+        "domain": "agentcottage.development.h3-pilot-admission.v1",
+        "frozen_at_ms": 999999,
+        "phase": "feasibility",
+        "plan_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+        "role": "scope_approver"
+      }
+    }
+  }
+}
