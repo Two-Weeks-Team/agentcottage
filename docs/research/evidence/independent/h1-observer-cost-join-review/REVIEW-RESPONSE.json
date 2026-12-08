@@ -1,0 +1,20 @@
+{
+  "scope": "project_internal",
+  "checked_utc": "2026-12-08T06:10:10Z",
+  "draft_head": "6ffaa32af4f2368c66cfbd338996003112742772",
+  "completion": {
+    "requestId": "44424991-2715-454c-9405-baa33db05d29",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "shared",
+    "outcome": "success"
+  },
+  "related_completion": {
+    "requestId": "edf33b39-2dd6-4df0-bdae-365fc34ac3be",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "shared",
+    "outcome": "success"
+  },
+  "response": "**기존 Important 해결 확인. 남은 Critical 0 / Important 0 / Minor 0.** `2026-12-08T06:10:10Z`에 정확한 Git 아카이브에서 읽기 전용으로 재현했습니다.\n\n- 최종 패키지 `6ffaa32af4f2368c66cfbd338996003112742772`\n- 수정 코드 `c8a66c78185dcc63426f7e6da084e1548fad8b6d`\n- 회귀 Red `6d010ff9fb34be08dfff42ab9e1ef1e04a490a94`\n\n이전 독립 대조와 동일하게 `cost` 첫 행의 `nonce`만 제거했습니다. Red는 `KeyError('nonce')`로 종료했고, 수정본은 그 행을 `row:1`로 기록하면서 **확인된 연락 96건, 출처 손실, grant 위반**을 모두 보존했습니다. 비용 비교는 보류하고 종합 판정은 실패로 유지했습니다. `nonce` 누락·비문자 `nonce`·`units` 누락·스칼라 행·배열이 아닌 장부의 다섯 대조 모두 확인된 96건을 보존하고 비용 비교를 보류했습니다. [join.py](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-observer-cost-join/join.py:83)\n\n별도로 서명을 재검증한 pending 캡처는 **확정 96건·미결 1건·취소 0건**을 유지하며 비교를 보류했습니다. 탐색적 대조에서 두 서명본은 같은 scope, 개시·종료 시각과 stop 참조를 공유했고, 경로 스트림은 94건으로 동일했지만 레지스트리 처분은 **3 대 0**이었습니다. 이 차이는 같은 scope와 stop만으로 어느 캡처가 완전한지 확정할 수 없음을 보여줍니다. 신규 실증 산입은 0건입니다.\n\n| 확인 명령 | 종료 |\n|---|---|\n| `git archive`, `git cat-file blob`, `tar`, `shasum -a 256 -c SHA256SUMS` | `0`, 잠금 항목 27/27 일치 |\n| `timeout 12 python3 -B -m unittest -v test_join` | Red `1`, 재현 오류 1건. 수정본 `0`, 4개 메서드와 대조 20건 통과 |\n| 위 테스트의 `-O` 자식 프로세스 및 별도 `-O replay.py \"$reference\" --malformed` | `0`, 관측 검증 거부 및 비교값 미출력. 이미 알려진 안전 실패 보존 |\n| `check_coverage.py`, `replay.py` 기본·`--view-scope`·`--malformed`, `pending_replay.py`, `inspect_closure.py`, `render.py` 및 결과 `cmp` | 모두 `0`. 기존 JSON 두 개와 PNG도 이전 패키지와 바이트 동일 |\n\n| 객체 | SHA-256 |\n|---|---|\n| 기존 공개 범위 합성 원본 `first.tar.gz` | `ae74e7b453438fd6d1dbfefc54d90e2a9ebb109c3f9fcf4d13526794c7995297` |\n| `SHA256SUMS` | `f45a62c289e4a5b10ef9cb6499d752acee27533c850105473c00009be0fc73a8` |\n| `first.json` | `318f7dd37f2c40ab3e2c6418b1a76943847c49da00e55a6467b708a4362bb2b5` |\n| `views.json` | `a357cc55ecf276dc028b1ea327586f83e9bd7a636eae991b485b9240462025fc` |\n| `observer-cost-join.png` | `85c0b5ca84b68225e6882c2b2ebcd5c0bc7669239b3d0e170c35257babbe79f3` |\n| `malformed.json` | `ade81d95735c234bc74605daf9866dbcb44884384fdd95f3eba657b4c5e28cc4` |\n| `pending.json` | `3f086d6b6fad60bcb0bc45e9b26f4f86be6291b10b0d463a197282b55c50c0b1` |\n| `closure-comparison.json` | `cfc8a83d61553d03842e38a412ca159a524a384e701bb5133a7478e665bcc47e` |"
+}
