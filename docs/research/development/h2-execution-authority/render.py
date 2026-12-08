@@ -51,7 +51,7 @@ def render(source, output):
     figure.text(0.05, 0.86, "Disclosed synthetic fixture   ·   All receipts preserve the day 81 source selection",
                 fontsize=11, color=muted)
     table = axis.table(cellText=table_rows,
-                       colLabels=["Condition", "Requested → current epoch", "Guard reason", "Legacy grade", "File readback"],
+                       colLabels=["Condition", "Epochs\nRequested → current", "Guard reason", "Legacy grade", "File readback"],
                        cellLoc="left", colLoc="left", colWidths=[0.24, 0.24, 0.16, 0.16, 0.20],
                        bbox=[0, 0, 1, 1])
     table.auto_set_font_size(False)
