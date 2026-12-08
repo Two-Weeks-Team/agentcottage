@@ -117,6 +117,51 @@
       "locator": "docs/research/development/h2-authority-order-admission/README.md",
       "sha256": "b91e3a505f82035d26b52c4f0c857dd19edea893f1765f5ecf53a8b6ec4698dd",
       "provenance": "Exact commands, interpretation and assignment coverage."
+    },
+    {
+      "id": "locked_rebuild",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "head": "519ef2adb1cd32c386e74c1743871c476776fbc2",
+      "locator": "docs/research/evidence/independent/h2-authority-order-admission-review/locked-build.log",
+      "sha256": "aa0ed60556dc2f36c63af2fdfb3080bfe923b60e90469d478702bdc5a76e9430",
+      "provenance": "Fresh locked offline build tested all 80 original Stage 1 tests and matched the executable pin."
+    },
+    {
+      "id": "fresh_replay",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "head": "519ef2adb1cd32c386e74c1743871c476776fbc2",
+      "locator": "docs/research/evidence/independent/h2-authority-order-admission-review/fresh-binary-replay.log",
+      "sha256": "05a7b056e3f8ba4b2b4137029b13c4897e6df5892444c602c9d2ae9b282b5c73",
+      "provenance": "Fresh binary produced the same score and ordered dossier."
+    },
+    {
+      "id": "pin_refusal",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "head": "519ef2adb1cd32c386e74c1743871c476776fbc2",
+      "locator": "docs/research/evidence/independent/h2-authority-order-admission-review/fixture-pin-refusal.log",
+      "sha256": "3c1e27533ac0edd35ad19f0ac61c541472887518cb367463509664891c06287c",
+      "provenance": "Changing only trailing whitespace fails the approved synthetic fixture pin before output."
+    },
+    {
+      "id": "local_manifest",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "head": "519ef2adb1cd32c386e74c1743871c476776fbc2",
+      "locator": "docs/research/evidence/independent/h2-authority-order-admission-review/LOCAL-SHA256SUMS",
+      "sha256": "f1cb73b9105ab30a60c2b070e325cf527b9913b72118e139b2ec6bbf7115ad13",
+      "provenance": "SHA-256 entries for the separate fresh-build, replay and pin controls."
+    },
+    {
+      "id": "internal_review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "head": "a028fa147ca817993811407caec5eac13d939f3e",
+      "locator": "docs/research/evidence/independent/h2-authority-order-admission-review/REVIEW-RESPONSE.json",
+      "sha256": "c759a5868ab08074420cd1b134329690dbf374d53fae95472d8c6ca45df0ea00",
+      "provenance": "Independent project-internal clean replay, visual verification and ordered verdict cross-check."
     }
   ],
   "commands": [
@@ -127,7 +172,10 @@
       "shell": "timeout 25 python3 -B replay.py \"$AGENTCOTTAGE_H2_PARITY\" \"$binary\" \"$out\"",
       "record_refs": [
         "commands",
-        "red"
+        "red",
+        "locked_rebuild",
+        "fresh_replay",
+        "pin_refusal"
       ],
       "limits": "Read-only reuse of one previously disclosed signed development assembly and locked scorer."
     },
@@ -162,7 +210,8 @@
       ],
       "manifest_refs": [
         "manifest",
-        "release"
+        "release",
+        "local_manifest"
       ],
       "command_ids": [
         "replay",
@@ -179,14 +228,15 @@
         "sanitization": "Only disclosed fixture conditions and derived classifications."
       },
       "verification": {
-        "reviewer_ref": "Dedicated independent-validation implementation session",
+        "reviewer_ref": "Existing AgentCottage research-kickoff reviewer",
         "independence_scope": "project_internal",
-        "checked_utc": "2026-12-08T03:24:20Z",
+        "checked_utc": "2026-12-08T03:28:39Z",
         "outcome": "passed",
-        "checks": "Opened PNG and matched seven conditions to the first JSON and identical second clean render.",
+        "checks": "Opened the rendered image and independently matched all seven rows, denominator and dispositions to the exact frozen score and both clean ordered replays.",
         "attestation_refs": [
+          "internal_review",
           "commands",
-          "report"
+          "fresh_replay"
         ]
       }
     }
