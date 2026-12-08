@@ -1,0 +1,8 @@
+{
+  "schema": "agentcottage.development.h1-observation-checkpoint-scope.v1",
+  "scope_sha256": "bc98bf8aa52c20eb5df913b33dddcb56605cc03ad396027ac2155edc3e0d71d6",
+  "plan_sha256": "adc67dda941214815a709d255b5edbaa8b424d5d4e883a766f007f8e58d90339",
+  "roster_sha256": "db9273cb79874363fa70892161652da70129e7844196a27fb8b929b9779dce78",
+  "observer_input_pins_sha256": "bc5751d771d21b244a9d0e0990acefc53d4263304b0d223812bafca018fc9a6d",
+  "receipt_key_public_hex": "8206327c462fad03ac67d749a584dc850a86f48ea5277380e62a4fe7427a3953"
+}

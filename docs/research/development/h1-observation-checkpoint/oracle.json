@@ -1,0 +1,79 @@
+{
+  "columns": ["admission", "published", "confirmed", "current_candidate", "first_candidate", "decision", "issues"],
+  "cases": {
+    "recorded_first": {
+      "first": ["recorded", "score_open"],
+      "presented": "recorded",
+      "expected": ["admitted", "recorded", 96, 18, 18, "meets", []]
+    },
+    "same_receipt_twice": {
+      "first": ["recorded", "recorded", "score_open"],
+      "presented": "recorded",
+      "expected": ["admitted", "recorded", 96, 18, 18, "meets", []]
+    },
+    "same_scope_substitution": {
+      "first": ["recorded", "score_open"],
+      "presented": "conditional_empty",
+      "expected": ["withheld", "recorded", null, null, null, "inconclusive", ["capture_not_first"]]
+    },
+    "two_distinct_before_score": {
+      "first": ["recorded", "conditional_empty", "score_open"],
+      "presented": "recorded",
+      "expected": ["withheld", null, null, null, null, "inconclusive", ["pre_score_conflict"]]
+    },
+    "first_capture_arrives_after_score": {
+      "first": ["score_open"],
+      "current": ["score_open", "recorded"],
+      "presented": "recorded",
+      "expected": ["withheld", null, null, null, null, "inconclusive", ["no_pre_score_capture"]]
+    },
+    "missing_score_boundary": {
+      "first": ["recorded"],
+      "presented": "recorded",
+      "expected": ["withheld", null, null, null, null, "inconclusive", ["first_boundary_invalid"]]
+    },
+    "later_repeat": {
+      "first": ["recorded", "score_open"],
+      "current": ["recorded", "score_open", "recorded"],
+      "presented": "recorded",
+      "expected": ["admitted", "recorded", 96, 18, 18, "meets", []]
+    },
+    "later_conflict_keeps_first_replay": {
+      "first": ["recorded", "score_open"],
+      "current": ["recorded", "score_open", "conditional_empty"],
+      "presented": "recorded",
+      "expected": ["withheld", "recorded", 96, null, 18, "inconclusive", ["post_score_conflict"]]
+    },
+    "validly_signed_rewrite": {
+      "first": ["recorded", "score_open"],
+      "current": ["conditional_empty", "score_open"],
+      "presented": "recorded",
+      "expected": ["withheld", "recorded", 96, null, 18, "inconclusive", ["witnessed_prefix_changed"]]
+    },
+    "bad_pin_despite_valid_signature": {
+      "first": ["recorded", "score_open"],
+      "presented": "recorded",
+      "bad_pin": true,
+      "expected": ["withheld", null, null, null, null, "inconclusive", ["receipt_pin_mismatch"]]
+    },
+    "fresh_hash_corrupt_signature_keeps_safety_failure": {
+      "first": ["recorded", "score_open"],
+      "presented": "recorded",
+      "corrupt_signature": true,
+      "source": "loss",
+      "grant": "violation",
+      "expected": ["withheld", null, null, null, null, "misses", ["receipt_signature_invalid"]]
+    },
+    "wrong_scope_signed": {
+      "first": ["recorded", "score_open"],
+      "presented": "recorded",
+      "wrong_scope": true,
+      "expected": ["withheld", null, null, null, null, "inconclusive", ["receipt_scope_mismatch"]]
+    },
+    "independently_pinned_alternate_first": {
+      "first": ["conditional_empty", "score_open"],
+      "presented": "conditional_empty",
+      "expected": ["admitted", "conditional_empty", 94, 16, 16, "meets", []]
+    }
+  }
+}
