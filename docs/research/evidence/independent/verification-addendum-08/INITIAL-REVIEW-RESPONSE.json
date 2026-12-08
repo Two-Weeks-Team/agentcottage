@@ -1,0 +1,13 @@
+{
+  "scope": "project_internal",
+  "checked_utc": "2026-12-08T06:47:40Z",
+  "draft_head": "84d9c5d0e28d71470385d4b360a2f57afe471ab5",
+  "completion": {
+    "requestId": "979d8307-f30c-435d-adc9-0d96ffe37021",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**패킷 재현과 수치 검증은 통과했습니다. 원고 문구 두 곳은 보완이 필요합니다. Critical 0 / Important 0 / Minor 2.** `2026-12-08T06:47:40Z`에 검토를 마쳤습니다.\n\n- 패킷 빌드 `84d9c5d0e28d71470385d4b360a2f57afe471ab5`\n- 기술 근거 컷오프 `ac31314e595311cab93bb9b76f6fd7ff4aea5f7c`\n\n### 원고 발견 사항\n\n1. **Minor — 출처 손실과 grant 위반이 관측된 조건을 구분해야 합니다.** 20행은 두 장부의 공통 누락에서 두 종류의 실패가 보존된 것으로 읽힙니다. `support.json`에서 grant 위반이 보존된 사례는 **후보 연락 누락**이었고, 출처 손실이 보존된 사례는 **방송 연락 추가**였습니다. 두 사례 모두 동결된 비용 범위를 벗어나 비교가 보류됐습니다. [원고 20행](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-08.md:20)\n2. **Minor — 06:32:22 UTC 조회의 주체를 바로잡아야 합니다.** 연결된 기록은 기존 자료를 확인한 프로젝트 내부 독립 검토입니다. “The coordinator’s … check”를 “The project-internal review …”로 바꾸면 근거와 일치합니다. 조회 범위 내 새 참조 0건과 인덱스의 한계는 원고에 반영돼 있습니다. [원고 44행](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-08.md:44)\n\n### 수치와 범위\n\n- 준비비용 **72/104는 30.77%로 통과**, **74/104는 28.85%로 실패**입니다. 미확인 준비 연락 두 건의 절감 구간은 **28.85–30.77%**로 30% 기준을 가로지릅니다.\n- 원래 서명 캡처 **96건·18/26**과 별도 핀으로 채택한 **94건·16/26**을 확인했습니다. 뒤늦은 충돌이나 감사 이력 누락에서는 최초 **18/26**을 보존하고 현재 비교를 보류했습니다. 오래된 장부에 새 서명을 붙인 반례는 **18/26**을 허용했습니다.\n- R2 **29/36**과 R2.1 **19/26**의 역사적 H1 기각, 두 역사적 H2 픽스처 비교의 지지 판정이 유지됩니다. 신규 실증 산입은 **0건**입니다. 실제 H1·H2·paired M2·H3와 외부 검토는 열린 상태입니다.\n\n### 재현과 무결성\n\n| 확인 명령 | Exit |\n|---|---|\n| `git archive`, `git merge-base --is-ancestor`, `timeout 45 python3 -B prepare.py …`, `timeout 45 python3 -B pack.py …`, 보관본 `cmp` | `0`, 재조립본과 보관본 바이트 동일 |\n| `tar -xzf`, `shasum -a 256 -c SHA256SUMS`, 내장 07 보관본 및 원고 `cmp` | `0`, 외부 **218/218**, 내장 07 **157/157** |\n| 카탈로그의 `git cat-file blob`과 해시·바이트 독립 대조 | `0`, Git 원본 **214**, 그림 출처 핀 **88**, 별도 버전 **4**, 역사 핀 **9**, 직접 링크 **22** |\n| `timeout 60 sh …/replay.sh \"$packet\" \"$replay\"` | `0`, 시험 메서드 **15개** 통과. JSON·영수증·PNG 바이트 일치 |\n\n재생한 PNG **다섯 장을 모두 직접 열어** 수치와 조건부 범위를 확인했습니다.\n\n| 객체 | SHA-256 |\n|---|---|\n| Addendum 08 패킷 | `f9e8c77250461558b9408e57fb3263b855758f5a30d22faab7afe6db9684f1e8` |\n| 내장 Addendum 07 패킷 | `84f7eca41759b7369cd7bb86c0f043bfc8d632c56469566e082577ee98c4c868` |\n| Addendum 08 원고 | `d2eb489b8cd9ca5e318d8f66c8be3392612d60756370e6382dd0e6f119e39045` |\n| `catalogue.json` | `dc4c9a7728106738600b5635a53d032bfba177de1743f52cc7705050b46dd6d5` |"
+}
