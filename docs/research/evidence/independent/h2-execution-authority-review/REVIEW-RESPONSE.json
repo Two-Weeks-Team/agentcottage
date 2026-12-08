@@ -1,0 +1,13 @@
+{
+  "scope": "project_internal",
+  "evidence_head": "a9e3addf3a007ffc1460a3a4986e9103b38efee0",
+  "replay_head": "01045d23af3e0805256e3ed6723b750921698c63",
+  "completion": {
+    "requestId": "30755dc0-8cf8-44f4-947c-322853bae186",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**프로젝트 내부 합성 검토 통과. Critical 0건, Important 0건, 실증 산입 0건입니다.** 청정 재생 `01045d23af3e0805256e3ed6723b750921698c63` 두 건이 산출물 `a9e3addf3a007ffc1460a3a4986e9103b38efee0`의 JSON과 PNG를 바이트 단위로 재현했습니다. PNG는 `2026-12-08T03:16:36Z`에 직접 열어 여섯 조건과 두 잠금 순서를 대조했습니다.\n\n- **권한 갱신이 먼저.** 갱신자가 `BEGIN IMMEDIATE`를 잡은 동안 실행자는 현재 권한을 읽기 전에 `SQLITE_BUSY`를 받았습니다. 별도 읽기 프로세스가 그 구간의 파일 부재를 확인했습니다. 갱신 커밋 뒤에는 잠금 안에서 epoch 5의 `granted`를 읽었고, epoch 4 요청은 `stale`로 거부됐습니다. 파일은 계속 부재였습니다.\n- **효과 실행이 먼저.** 실행자가 잠금 안에서 epoch 4의 `granted`를 읽은 뒤 실제 임시 파일에 day 81을 썼습니다. 갱신자는 **쓰기 직전과 직후**, 실행자가 잠금을 풀기 전에 각각 `SQLITE_BUSY`를 받았습니다. 이후 epoch 5 철회가 커밋되자 재시도는 새 시작 없이 거부됐고, 기존 파일 바이트와 SHA-256이 그대로였습니다. 이때 현재 guard 사유는 `refused`, 동일 입력의 레거시 분류는 `stale`이었습니다.\n- **재승인과 읽기 증거.** 현재 epoch 6에서 epoch 4 영수증은 `stale`이었습니다. epoch 6 바이트에 기존 pin을 붙이면 다이제스트 불일치로 거부됐고, 미리 고정한 새 pin과 일치할 때 day 81이 기록됐습니다. 행렬의 쓰기 2건과 잠금 순서 대조의 쓰기 1건을 구분했습니다. 검증된 부재는 관찰 프로세스가 `exit 0`과 `bytes: null`을 반환한 경우입니다. 관찰 불가는 `exit 2`와 빈 stdout으로 재현됐습니다.\n\n**명령과 종료 코드.** `bash verify.sh \"$repo\" 01045d23af3e0805256e3ed6723b750921698c63 \"$scratch\" \"$plot_python\"`은 `0`이었습니다. 두 청정 추출에서 각각 `timeout 15 python3 -B -m unittest -v test_guard` **9개**, `timeout 30 python3 -B replay.py`, `timeout 45 … -B render.py`, `cmp` 및 18개 `shasum -a 256 -c`는 모두 `0`이었습니다. 별도 순서 계측도 `0`이었습니다. Red `d8370e172636dee809dc0cd1e3aad9f83202d254`는 예상대로 `exit 1`이었고, 2개 테스트의 실패 하위 사례 3건에서 캐시된 권한으로 day 81이 실제 기록됐습니다.\n\n| 검증한 파일 | SHA-256 |\n|---|---|\n| 최초·재생 JSON | `22d230c6b5c23eace07c544cda5102ac6716e384622f4196addf8e1d9f7ae49c` |\n| 원본·재렌더 PNG | `ebbd6cffff4a0d074e6e7908b396d3b4c51e9d9d50d3f029059878feacfb2a8a` |\n| 고정 작업자 | `c82d01dcea086b3062092a306fd7a4f1adb44d49cd8f633cc18a4727f007b47b` |\n| 고정 문의 아카이브 | `78120f8d46bbadae5b387726796afb6001fe2382ec54e01d2e7408178be81596` |\n\n출처 선택은 기존 day 81을 고정했고, 효과는 실제 임시 파일에서 확인했으며, 권한은 별도 SQLite 기록에서 읽었습니다. 관찰은 별도 로컬 프로세스에서 수행됐고 역할과 pin 제공자는 합성 픽스처입니다. 이 결과는 협조적인 단일 호스트의 쓰기 순서를 검증합니다. 인증된 독립 운영, 다중 호스트 동작, DB와 파일시스템의 장애 원자성은 별도 검증 범위입니다."
+}
