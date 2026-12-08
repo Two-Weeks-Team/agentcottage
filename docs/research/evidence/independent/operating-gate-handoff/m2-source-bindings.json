@@ -1,0 +1,82 @@
+{
+  "crate_diff_exit": 0,
+  "draft_sha256": "56c86029f921dd6e9558879530e260c829a69a972c24f74211a172eacd62467a",
+  "scope": "Read-only exact references for the prospective request-required M2 procedure",
+  "source_head": "aee851c8e3a3714a056a48d5325200a960f596fc",
+  "sources": [
+    {
+      "exit": 0,
+      "head": "aee851c8e3a3714a056a48d5325200a960f596fc",
+      "locator": "docs/research/M2-WIRE-RECEIPTS.md",
+      "read_argv": [
+        "git",
+        "show",
+        "aee851c8e3a3714a056a48d5325200a960f596fc:docs/research/M2-WIRE-RECEIPTS.md"
+      ],
+      "reviewed_content_checked": [
+        "sign-start-request PREPARED.json EXECUTOR_KEY",
+        "issue-request ORIGIN_DB PREPARED.json REQUEST.json OWNER_KEY"
+      ],
+      "sha256": "20e36bfcf2d277f6db9799ff7eb1591b0e4b9027fbb76d52b34f71d860c01367"
+    },
+    {
+      "exit": 0,
+      "head": "aee851c8e3a3714a056a48d5325200a960f596fc",
+      "locator": "docs/research/M2-REVOCATION-EVIDENCE.md",
+      "read_argv": [
+        "git",
+        "show",
+        "aee851c8e3a3714a056a48d5325200a960f596fc:docs/research/M2-REVOCATION-EVIDENCE.md"
+      ],
+      "reviewed_content_checked": [
+        "revoke BUNDLE PIN ORIGIN_DB PREPARED.json",
+        "verify-revocation-denial BUNDLE PIN PREPARED.json DENIED.json"
+      ],
+      "sha256": "1d5762e578ceba774d420f2dfa37bb0bc6c28c990512dac0f3ad370313100759"
+    },
+    {
+      "exit": 0,
+      "head": "aee851c8e3a3714a056a48d5325200a960f596fc",
+      "locator": "docs/research/M2-RUN-ANCHOR.md",
+      "read_argv": [
+        "git",
+        "show",
+        "aee851c8e3a3714a056a48d5325200a960f596fc:docs/research/M2-RUN-ANCHOR.md"
+      ],
+      "reviewed_content_checked": [
+        "start_request_required"
+      ],
+      "sha256": "fd24d962addb67ce741449fa1cef320170060bb5374312c9259ea6615a92fe6a"
+    },
+    {
+      "exit": 0,
+      "head": "aee851c8e3a3714a056a48d5325200a960f596fc",
+      "locator": "docs/research/M2-ENROLLED-JOURNALS.md",
+      "read_argv": [
+        "git",
+        "show",
+        "aee851c8e3a3714a056a48d5325200a960f596fc:docs/research/M2-ENROLLED-JOURNALS.md"
+      ],
+      "reviewed_content_checked": [
+        "canonical",
+        "separate"
+      ],
+      "sha256": "e68a0ecabd1122f246b59ce5789e98ebe47cda0adbc51ccc6b5224669ab65c77"
+    },
+    {
+      "exit": 0,
+      "head": "aee851c8e3a3714a056a48d5325200a960f596fc",
+      "locator": "docs/research/M2-PREFLIGHT.md",
+      "read_argv": [
+        "git",
+        "show",
+        "aee851c8e3a3714a056a48d5325200a960f596fc:docs/research/M2-PREFLIGHT.md"
+      ],
+      "reviewed_content_checked": [
+        "Before restoring access, verify definitive non-delivery"
+      ],
+      "sha256": "24f2ccc4c2db6b1b22ac0cb987c8d01eee0ef4d2f7a8a8f20625df1db1b9003b"
+    }
+  ],
+  "wire_release_source": "5a2a4e7c2dd55adeadb7509e448021c6923f308b"
+}
