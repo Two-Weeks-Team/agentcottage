@@ -39,11 +39,12 @@ def render(first, audit, output):
     for index, (name, label) in enumerate(rows):
         row = scenarios[name]
         first_count, current = row["first_candidate"], row["current_candidate"]
+        broadcast = (row["first_replay"] or {}).get("broadcast")
         ax.axhline(index + 0.46, color="#d5dee6", lw=0.7)
         ax.text(0, index, label, va="center")
-        ax.text(0.60, index, "Unavailable" if first_count is None else f"{first_count} vs 26",
+        ax.text(0.60, index, "Unavailable" if first_count is None else f"{first_count} vs {broadcast}",
                 va="center", color="#405263")
-        ax.text(0.79, index, "Withheld" if current is None else f"{current} vs 26", va="center",
+        ax.text(0.79, index, "Withheld" if current is None else f"{current} vs {broadcast}", va="center",
                 color="#9e4228" if current is None else "#275b80")
     fig.text(0.08, 0.075, "The separately committed empty registry is a capture-completeness counterexample.",
              color="#405263", fontsize=10)
