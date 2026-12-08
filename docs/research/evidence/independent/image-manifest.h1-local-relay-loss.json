@@ -1,0 +1,217 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "summary",
+      "kind": "source_data",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-local-relay-loss/evidence/summary.json",
+      "head": "373f1afee5ca29d34a198440df641891267f5e86",
+      "sha256": "218f79d295bdbf40ee4eacf3323f443e61f36872b1bed1e1d3c82cbe82a85a23",
+      "provenance": "Outcomes, charged attempts and target exactness for all sixteen disclosed controls."
+    },
+    {
+      "id": "streams",
+      "kind": "first_traces",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-local-relay-loss/evidence/first.tar.gz",
+      "head": "373f1afee5ca29d34a198440df641891267f5e86",
+      "sha256": "1ad8d64aea249b07ad67b243d779adfd4e109ff4355a670e26d0111449425f2b",
+      "provenance": "First raw retained process streams and separate truth overlays."
+    },
+    {
+      "id": "manifest",
+      "kind": "run_manifest",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-local-relay-loss/SHA256SUMS",
+      "head": "373f1afee5ca29d34a198440df641891267f5e86",
+      "sha256": "814a895b08449b4c866c44404b370e5d0ad7aea6da5db584c70cf36bb35a950c",
+      "provenance": "Exact local first archive and replay artifact digests."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-local-relay-loss/oracle.json",
+      "head": "373f1afee5ca29d34a198440df641891267f5e86",
+      "sha256": "1dd974ccbe1fef827afec7dea948bff2a5857ba96a6dbae4a65bf649bd572d38",
+      "provenance": "Prospective fixed receipt truth and output oracle."
+    },
+    {
+      "id": "image",
+      "kind": "original_image",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-local-relay-loss/relay-loss.png",
+      "head": "373f1afee5ca29d34a198440df641891267f5e86",
+      "sha256": "7aa99f45880c5734563ba9c46108ffd83992c7245fa3be58d873c1da6e55b747",
+      "provenance": "Visually checked deterministic PNG."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-local-relay-loss/render.py",
+      "head": "373f1afee5ca29d34a198440df641891267f5e86",
+      "sha256": "7894612e0330431fdcc1d85d23785e6ceeb12337ddb4cb539e29d1c97b0d42bd",
+      "provenance": "Matplotlib renderer from the summary JSON."
+    },
+    {
+      "id": "log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-local-relay-loss/evidence/first-run.log",
+      "head": "373f1afee5ca29d34a198440df641891267f5e86",
+      "sha256": "9d8659bc4469f6e515ed7b2bd0ffad0095fa0081f5e6be6b5882b13a83b7cd9f",
+      "provenance": "Original launch and checked figure render commands and exits."
+    },
+    {
+      "id": "replay-log",
+      "kind": "command_log",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-local-relay-loss/evidence/replay.log",
+      "head": "373f1afee5ca29d34a198440df641891267f5e86",
+      "sha256": "19bbeca60a1301b251699e2e479bae3b54cd0b06131f17646d0645f86c42195d",
+      "provenance": "Clean archive replay and byte-verification commands."
+    },
+    {
+      "id": "review",
+      "kind": "attestation",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-local-relay-loss/README.md",
+      "head": "373f1afee5ca29d34a198440df641891267f5e86",
+      "sha256": "8221da290f73c4e2472d0daf37cacb74637eba53069410b208db381f026b8392",
+      "provenance": "Project-internal local verification and scope."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 75 python3 -B docs/research/development/h1-local-relay-loss/replay.py --repo \"$PWD\" --modern \"$modern\" --frozen \"$frozen\" --inputs \"$scratch/inputs\" --out \"$scratch/replay\"",
+      "record_refs": [
+        "log",
+        "replay-log"
+      ],
+      "limits": "Runs sixteen bounded, disclosed synthetic localized relay profiles."
+    },
+    {
+      "id": "render",
+      "status": "executed",
+      "purpose": "render",
+      "argv": [
+        "env",
+        "MPLCONFIGDIR=/private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/mpl",
+        "timeout",
+        "30",
+        "/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python",
+        "-B",
+        "docs/research/development/h1-local-relay-loss/render.py",
+        "/private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/first/summary.json",
+        "/private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/checked-first.png"
+      ],
+      "cwd": "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation",
+      "environment_refs": [
+        "log"
+      ],
+      "started_utc": "2026-12-08T00:57:19Z",
+      "finished_utc": "2026-12-08T00:57:20Z",
+      "exit_code": 0,
+      "output_refs": [
+        "image"
+      ],
+      "record_refs": [
+        "log",
+        "replay-log"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "localized-cost-and-quorum",
+      "claim_id": "H1-DEV-LOCAL-RELAY-COST",
+      "statement": "Localized double attachment loss retains 12/12 exact sources at 18 or 19 candidate contacts. With both replies unavailable, a truthful quorum on the third reached response restores the targeted candidate selection and gives 18 contacts at both widths.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Local process replay under scoped, synthetic same-root relay faults",
+      "status": "verified",
+      "run_id": "localized-relay-loss-sixteen-controls",
+      "exact_head": "373f1afee5ca29d34a198440df641891267f5e86",
+      "source_refs": [
+        "summary",
+        "streams",
+        "oracle"
+      ],
+      "manifest_refs": [
+        "manifest"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "data_selector": "Unavailable registry profiles with attachments_only, two_timeouts or late_quorum, grouped by root width.",
+      "limits": "The late pair is a truthful fixture attachment outside the registered two-carrier envelope. Actual acquisition, delivery and effect remain unmeasured.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T00:57:20Z",
+        "sanitization": "Deterministic values from disclosed synthetic fault cases."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree, author of the fault rehearsal",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T00:59:38Z",
+        "outcome": "passed",
+        "checks": "Opened the corrected PNG, checked both represented widths, contact cap, target decisions and truth column labels, and repeated the PNG byte for byte.",
+        "attestation_refs": [
+          "review",
+          "replay-log"
+        ]
+      }
+    },
+    {
+      "entry_id": "localized-indistinguishable-worlds",
+      "claim_id": "H1-DEV-LOCAL-HIDDEN-TRUTH",
+      "statement": "Paired worlds with distinct governing days yielded identical observed process streams. The modern candidate abstained and the frozen schedule baseline selected day 80 in both worlds.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Synthetic counterexample to exact selection under incomplete replies",
+      "status": "verified",
+      "run_id": "localized-relay-loss-sixteen-controls",
+      "exact_head": "373f1afee5ca29d34a198440df641891267f5e86",
+      "source_refs": [
+        "summary",
+        "streams",
+        "oracle"
+      ],
+      "manifest_refs": [
+        "manifest"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "data_selector": "The width-four unavailable registry pair two_timeouts and hidden_newer is plotted; the archive retains the same test on width three.",
+      "limits": "Both no-proof worlds use the same publicly disclosed ordinary input template, with truth stored in a separate fixture overlay. Real root frequencies and effect safety remain open.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T00:57:20Z",
+        "sanitization": "Deterministic values from disclosed synthetic fault cases."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation worktree, author of the fault rehearsal",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T00:59:38Z",
+        "outcome": "passed",
+        "checks": "Opened the corrected PNG, checked both represented widths, contact cap, target decisions and truth column labels, and repeated the PNG byte for byte.",
+        "attestation_refs": [
+          "review",
+          "replay-log"
+        ]
+      }
+    }
+  ]
+}
