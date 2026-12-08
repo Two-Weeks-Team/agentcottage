@@ -1,0 +1,212 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "plan",
+      "kind": "design",
+      "head": "fe4f26ce3a52cd9b393f70b3d64a4a0695621de2",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-offline-close/PLAN.md",
+      "sha256": "29ed71c7d1bca19f52ea8b1a237484e86204fa0ebaf57a96d1c291fef46a20a6",
+      "provenance": "Frozen synthetic terminal status, chronology and journal constraints."
+    },
+    {
+      "id": "fixture",
+      "kind": "design",
+      "head": "fe4f26ce3a52cd9b393f70b3d64a4a0695621de2",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-offline-close/fixture.json",
+      "sha256": "0cb8dfcede72e844c5d94e332b15c3eb037a0890a514c48608a12d59a07b8473",
+      "provenance": "Sixteen literal synthetic evidence records under the same modeled clock."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "head": "fe4f26ce3a52cd9b393f70b3d64a4a0695621de2",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-offline-close/oracle.json",
+      "sha256": "24ddd07fdc142212e81a21ecdbd06243a1c7c73638f009bb6a96185bf8f39556",
+      "provenance": "Precommitted decisions on terminal state and journal disposition."
+    },
+    {
+      "id": "first",
+      "kind": "source_data",
+      "head": "aba805c4bacfe4f47ff754330efee06ee4b20cb3",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-offline-close/first.json",
+      "sha256": "e9e02d2ce69bed0c957192199172e901271b9d737a90ff9213802d906a5b9da2",
+      "provenance": "First replay outputs and retained modeled start digest."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "aba805c4bacfe4f47ff754330efee06ee4b20cb3",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-offline-close/render.py",
+      "sha256": "a3fddbc82364ea350eb40d764dc364ffb827fee6cc1d55ca0f539608dfdd1ad5",
+      "provenance": "Renderer of the four public fixture intervals."
+    },
+    {
+      "id": "png",
+      "kind": "original_image",
+      "head": "aba805c4bacfe4f47ff754330efee06ee4b20cb3",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-offline-close/offline-close.png",
+      "sha256": "259b01da3835f0dc1bc450084dfa963225fd4ea0877d0b819ae307b17511c321",
+      "provenance": "Opened timeline from the four selected synthetic cases."
+    },
+    {
+      "id": "log",
+      "kind": "command_log",
+      "head": "d450f01dc0c08f79240670089b74642aab4a4af3",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-offline-close/verification.log",
+      "sha256": "cb3049fc072960b0feb3ae7f9fc8d5dfef6eadfbe281d28fab6714c6e974bf40",
+      "provenance": "Clean archive replay with exact commands, exits and hashes."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "head": "c10ef94bc3de2437695a69b641e3aedd5e634aa1",
+      "locator_type": "repository",
+      "locator": "docs/research/development/m2-offline-close/SHA256SUMS",
+      "sha256": "a1b0b97e17938a724e5228c7faac0f9cfc9bc9f2eaf6f81968d3aa6204333ed2",
+      "provenance": "Digest list for source and checks."
+    },
+    {
+      "id": "admission",
+      "kind": "attestation",
+      "head": "d450f01dc0c08f79240670089b74642aab4a4af3",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/m2-offline-close-review/ADMISSION-RESPONSE.json",
+      "sha256": "9e4e72dcede283027d343ecf75b3fc070af3034bf73c51385bea7b94d6cc2668",
+      "provenance": "Read-only project-internal M2 admission reference check."
+    },
+    {
+      "id": "reviewer",
+      "kind": "attestation",
+      "head": "c10ef94bc3de2437695a69b641e3aedd5e634aa1",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/m2-offline-close-review/REVIEW-RESPONSE.json",
+      "sha256": "4c7d0806f4227d32a88d5bba6ea1c1fb4080fdcc8f9c07d74ba02ecbdbcfd603",
+      "provenance": "Independent exact archive replay and visual and interval audit."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "argv": [
+        "timeout",
+        "12",
+        "python3",
+        "-B",
+        "replay.py"
+      ],
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Python 3.12.4. Disclosed synthetic cases only."
+    },
+    {
+      "id": "render",
+      "status": "historical_record",
+      "purpose": "render",
+      "shell": "timeout 45 \"$python\" -B render.py \"$scratch/replay.json\" \"$scratch/replay.png\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Matplotlib 3.10.8 and the same-host fonts."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "m2-offline-terminal-and-journal",
+      "claim_id": "M2-DEV-OFFLINE-CLOSURE-SCOPE",
+      "statement": "The illustrated case with closure proven before restoration and a fresh unused journal qualifies as a fixture. A known committed start with pending closure retains a halt.",
+      "scope": "conditional_arithmetic",
+      "scope_label": "Synthetic M2 offline-proof and journal timeline",
+      "status": "verified",
+      "run_id": "m2-offline-close-aba805c",
+      "exact_head": "aba805c4bacfe4f47ff754330efee06ee4b20cb3",
+      "source_refs": [
+        "plan",
+        "fixture",
+        "oracle",
+        "first"
+      ],
+      "manifest_refs": [
+        "checksums"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "data_rows": [
+        {
+          "case": "durable_cancel",
+          "terminal_start": 20,
+          "terminal_end": 21,
+          "restore_start": 30,
+          "restore_end": 31,
+          "journal_start": 40,
+          "journal_end": 41,
+          "result": "qualified_fixture"
+        },
+        {
+          "case": "late_terminal",
+          "terminal_start": 32,
+          "terminal_end": 34,
+          "restore_start": 30,
+          "restore_end": 31,
+          "journal_start": 40,
+          "journal_end": 41,
+          "result": "await_reconciliation"
+        },
+        {
+          "case": "overlapping_restore",
+          "terminal_start": 29,
+          "terminal_end": 30,
+          "restore_start": 30,
+          "restore_end": 31,
+          "journal_start": 40,
+          "journal_end": 41,
+          "result": "await_reconciliation"
+        },
+        {
+          "case": "committed_with_pending_terminal",
+          "terminal_start": null,
+          "terminal_end": null,
+          "restore_start": 30,
+          "restore_end": 31,
+          "journal_start": 40,
+          "journal_end": 41,
+          "result": "halt_committed_start"
+        }
+      ],
+      "derivation": "Use strict interval separation to verify the synthetic terminal before restoration and the fresh journal after restoration. When a same-scope held journal records a committed start, retain halt independently.",
+      "limits": "All events and recorder labels are fixtures. Supports no live route termination, observer enrollment or target effect claim.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "png",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T05:17:13Z",
+        "sanitization": "Disclosed fixture conditions and intervals only."
+      },
+      "verification": {
+        "reviewer_ref": "Existing AgentCottage research-kickoff reviewer",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T05:20:01Z",
+        "outcome": "passed",
+        "checks": "Opened retained and reproduced PNGs, checked four illustrated intervals, sixteen literal outcomes and the independent 100-case interval oracle.",
+        "attestation_refs": [
+          "reviewer",
+          "log",
+          "admission"
+        ]
+      }
+    }
+  ]
+}
