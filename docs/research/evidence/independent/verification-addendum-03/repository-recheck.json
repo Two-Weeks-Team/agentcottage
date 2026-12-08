@@ -1,0 +1,123 @@
+{
+  "scope": "read-only authenticated private repository metadata sample",
+  "start_utc": "2026-12-08T00:21:56Z",
+  "end_utc": "2026-12-08T00:21:59Z",
+  "commands": {
+    "visibility": {
+      "argv": [
+        "gh",
+        "repo",
+        "view",
+        "Two-Weeks-Team/agentcottage",
+        "--json",
+        "isPrivate,defaultBranchRef"
+      ],
+      "exit": 0,
+      "value": {
+        "defaultBranchRef": {
+          "name": "main"
+        },
+        "isPrivate": true
+      }
+    },
+    "issues": {
+      "argv": [
+        "gh",
+        "issue",
+        "list",
+        "--repo",
+        "Two-Weeks-Team/agentcottage",
+        "--state",
+        "all",
+        "--limit",
+        "100",
+        "--json",
+        "number,title,state"
+      ],
+      "exit": 0,
+      "value": []
+    },
+    "latest_drafts": {
+      "argv": [
+        "gh",
+        "pr",
+        "list",
+        "--repo",
+        "Two-Weeks-Team/agentcottage",
+        "--state",
+        "open",
+        "--limit",
+        "8",
+        "--json",
+        "number,title,isDraft,headRefOid"
+      ],
+      "exit": 0,
+      "value": [
+        {
+          "headRefOid": "aee851c8e3a3714a056a48d5325200a960f596fc",
+          "isDraft": true,
+          "number": 53,
+          "title": "Record paired M2 clock and checkout preflight"
+        },
+        {
+          "headRefOid": "7c82ee4c313e171de304106349319daba9c795f8",
+          "isDraft": true,
+          "number": 52,
+          "title": "Record AgentCottage experiment readiness and evidence boundaries"
+        },
+        {
+          "headRefOid": "53869076d5574b736337c8114c9dd68e657d883b",
+          "isDraft": true,
+          "number": 51,
+          "title": "Pin the Stage 1 candidate and historical comparator builds"
+        },
+        {
+          "headRefOid": "2901a64f8ebedb90d040389333aff178c1e21399",
+          "isDraft": true,
+          "number": 50,
+          "title": "Pin the reproducible M2 release and paired read-only baseline"
+        },
+        {
+          "headRefOid": "cae77dbbce9d6ae8cb92c32c3ec32f59cec968a7",
+          "isDraft": true,
+          "number": 49,
+          "title": "Keep H3 assignments private during blinded evaluation"
+        },
+        {
+          "headRefOid": "5a2a4e7c2dd55adeadb7509e448021c6923f308b",
+          "isDraft": true,
+          "number": 48,
+          "title": "Bind the enrolled M2 start to a short-lived executor request"
+        },
+        {
+          "headRefOid": "d9a238da8c8a3dfcdc5e373917fd7d701abfdd10",
+          "isDraft": true,
+          "number": 47,
+          "title": "Record AgentCottage manuscript v1.1 with the scoped H1 improvement"
+        },
+        {
+          "headRefOid": "aa65608db1d0cf4f9555a5027b1f3a995f4e25db",
+          "isDraft": true,
+          "number": 46,
+          "title": "Order the native successor handoff before the revocation probe"
+        }
+      ]
+    },
+    "refs": {
+      "argv": [
+        "git",
+        "ls-remote",
+        "--exit-code",
+        "--refs",
+        "origin",
+        "refs/heads/main",
+        "refs/heads/ComBba/agentcottage-stage1-methods-v0.11"
+      ],
+      "exit": 0,
+      "value": [
+        "d54d8a9736b106cf8db53d9ca88387e7996ff225\trefs/heads/ComBba/agentcottage-stage1-methods-v0.11",
+        "1460755873575c1ef73734065f27cad6402078ad\trefs/heads/main"
+      ]
+    }
+  }
+}

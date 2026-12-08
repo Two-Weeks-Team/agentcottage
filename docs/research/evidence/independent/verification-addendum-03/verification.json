@@ -1,0 +1,16 @@
+{
+  "direct_source_pins": 17,
+  "document_sha256": "f90aa9478865310b3824fa0ca0a6cc23fcf8714f62c20403b34707f7834df52a",
+  "final_external_review": "open",
+  "image_source_pins": 8,
+  "new_draft_independent_review": "open",
+  "new_empirical_endpoints_admitted": 0,
+  "prospective": {
+    "H1": "inconclusive_open",
+    "H2": "inconclusive_open",
+    "H3": "inconclusive_open",
+    "M2": "open"
+  },
+  "relative_links_checked": 8,
+  "scope": "project-internal source verification of working addendum 03"
+}

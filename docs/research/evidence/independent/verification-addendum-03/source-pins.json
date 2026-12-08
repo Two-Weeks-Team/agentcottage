@@ -1,0 +1,87 @@
+[
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/R2-FIRST-RESULT.md",
+    "sha256": "a50c0c84fdd56304bec3d403d4bfac6388696151e09f0842e4a41c6098be821f"
+  },
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/2026-12-07-R21-FIRST-RESULT.md",
+    "sha256": "b96eb49a63f3bc3fcb56e680cede0689d67563b75d79d1b8eea43f448cf2090c"
+  },
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-02.md",
+    "sha256": "65bb662aed4498f8e7dd07a580624720e0cae55995fd66758ded8413cb00a882"
+  },
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/methods-commitment/REGISTRATION-RECEIPT.md",
+    "sha256": "c4e4ad9bdf9890d429c065aa39c933e5b2e23532370578a29e6ebd5661cf1287"
+  },
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/evidence/independent/verification-addendum-02/REVIEW-RESPONSE.json",
+    "sha256": "8e72b55c303a385d31261a2e39c94c25241d8e11fea7dcc752935505e8867212"
+  },
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/evidence/independent/release-preflights/first.json",
+    "sha256": "85cb39f070cf100d34de12666df99c42d28677dd64129de92add2f42dd08fd1e"
+  },
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/evidence/independent/stage1-shared-development-broker/summary.json",
+    "sha256": "5113f1463fadc47ae13bd9ee36746f925dbad5da8f170344077cf34dda269678"
+  },
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/evidence/independent/image-manifest.stage1-shared-development-broker.json",
+    "sha256": "3233aa5b5a6eb87c6819d81a39e9b61a02ae4a4b6fb5847de04f9dcf6af350f8"
+  },
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/development/comparator-child-capture/evidence/first-report.json",
+    "sha256": "ee7c4e66aa5521d170a8a473f8c64a6735622cddfc5a74d34e3179905e616108"
+  },
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/development/comparator-child-capture/oracle.json",
+    "sha256": "724eb260b2ec98c4672b82e4b5824889195064a199821813c9e0bb3ee2ed2dc6"
+  },
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/development/comparator-child-capture/evidence/dispatch-red.log",
+    "sha256": "fdec79a580b2df22227c91500bfe81361f60e72352f26d8619a5ff5ce4355b22"
+  },
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/development/m2-refusal-exchange/evidence/first.json",
+    "sha256": "5d7743145e17f6b8b10c69c9a3252e553e67700a7f440d25971cd03cabb79d7b"
+  },
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/development/m2-refusal-exchange/evidence/first-capture.json",
+    "sha256": "751e57ef0d73e4f63debbdf618ba0834c2ca06943903162a734301aa3c4ecbda"
+  },
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/development/h3-observation-composition/evidence/first-result.json",
+    "sha256": "a4cd0faa7516b3aecb5cf0faa66e31267a7c5d0bfb7f49eba154c213c420de32"
+  },
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/development/h3-observation-composition/evidence/first-admission.json",
+    "sha256": "238c789f40040884d089a91617a0c4b7d47830134edb46efa14125fa6d4c5669"
+  },
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/development/h3-observation-composition/evidence/observations.json",
+    "sha256": "1118446b226941431f9bdfbdcc6559ef6debbcf0fab0bfe72fbafbcae944e98f"
+  },
+  {
+    "head": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+    "locator": "docs/research/development/h3-observation-composition/evidence/release-refusals.log",
+    "sha256": "775c594d8459bd70e6015677e0edad61e601df3d0fa61001cad2d1e52f8d92a8"
+  }
+]

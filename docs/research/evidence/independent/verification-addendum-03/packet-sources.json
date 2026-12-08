@@ -1,0 +1,22 @@
+{
+  "technical_evidence_cutoff": "3ddcbfaf2fa6adeac9b611cb33613619fb42a90c",
+  "base_archive": "AgentCottage-private-evidence-e2b2ef2.tar.gz",
+  "base_sha256": "dcb34d99c909a3e37791d039b45f98941de9c2f9c17be74e445e78bf0aac4f7b",
+  "paths": [
+    "docs/research/IMPROVEMENT-GOAL.md",
+    "docs/research/R2-FIRST-RESULT.md",
+    "docs/research/2026-12-07-R21-FIRST-RESULT.md",
+    "docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-02.md",
+    "docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-03.md",
+    "docs/research/methods-commitment/REGISTRATION-RECEIPT.md",
+    "docs/research/evidence/independent/release-preflights/first.json",
+    "docs/research/evidence/independent/verification-addendum-02/REVIEW-RESPONSE.json",
+    "docs/research/evidence/independent/verification-addendum-03",
+    "docs/research/evidence/independent/stage1-shared-development-broker",
+    "docs/research/evidence/independent/image-manifest.stage1-shared-development-broker.json",
+    "docs/research/evidence/independent/image-manifest.schema.json",
+    "docs/research/development/comparator-child-capture",
+    "docs/research/development/h3-observation-composition",
+    "docs/research/development/m2-refusal-exchange"
+  ]
+}
