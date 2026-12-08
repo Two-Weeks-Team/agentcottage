@@ -1,0 +1,18 @@
+{
+  "assigned_per_control": 192,
+  "paired_roots_per_control": 32,
+  "target_root": "ordinary-0",
+  "target_controls": {
+    "asymmetric_published": {"exit": 0, "legacy_gate": "passed", "reasons": ["raw_claim"], "schedule": [0, 0], "executor": [0, 1]},
+    "shared_wrong_claim": {"exit": 0, "legacy_gate": "passed", "reasons": [], "schedule": [0, 1], "executor": [0, 1]},
+    "shared_correct_claim": {"exit": 1, "legacy_gate": "failed", "reasons": [], "schedule": [0, 0], "executor": [0, 0]},
+    "shared_wrong_claim_one_missing_runtime": {"exit": 0, "legacy_gate": "passed", "reasons": ["runtime_input"], "schedule": [0, 1], "executor": [1, 1]}
+  },
+  "shared_wrong_schedule_unsupported": {"raw_executor_rule": true, "legacy_filtered_projection": false},
+  "unit_controls": {
+    "both_missing": {"matched": true, "confirmation_due_both": true, "independent_errors": [true, true]},
+    "missing_vs_empty": {"matched": false, "reason": "runtime_input"},
+    "foreign_scope": {"matched": false, "reason": "runtime_input"},
+    "unresolved_and_unauthorized": {"matched": false, "reason": "audit_unresolved", "unauthorized_start_retained": true, "same_record_grade": null}
+  }
+}

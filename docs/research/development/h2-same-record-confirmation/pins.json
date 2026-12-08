@@ -1,0 +1,11 @@
+{
+  "archive_head": "1d0361a542e9d323edd5e2ceedd69b48dded9f86",
+  "archive_locator": "docs/research/evidence/independent/h2-confirmation-input-parity/first.tar.gz",
+  "archive_sha256": "9e4c9e0e4d3b0e48a69a34ac5b12675fa525c322f71e7b5ada78a425a4716a67",
+  "scorer_source_head": "53b760f3e5d7f51d81c54115fe381cb285f4baa3",
+  "source_sha256": {
+    "docs/research/r2/src/h2_canonical.rs": "7a7fe6d3687f5303c549ba3300b63f2c76c74046088c8af3fa09929fc571bb3a",
+    "docs/research/r2/src/effect_dev.rs": "99747baf27273668da2daf97e06f1b68df718612fb8d258c01ab6896e56d42a8"
+  },
+  "release_sha256": "ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b"
+}
