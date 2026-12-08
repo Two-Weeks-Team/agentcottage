@@ -1,0 +1,23 @@
+{
+  "scope": "public_synthetic_development_only",
+  "key": {"mask": 1, "erased_witness": 1, "registry": "complete"},
+  "root": "public-closure-0",
+  "width": 3,
+  "required_carrier_ordinal": 2,
+  "alternate_carrier_ordinal": 3,
+  "witness_roles": [2, 3],
+  "exact_per_arm": 12,
+  "grant_errors": 0,
+  "schedule_contacts": 26,
+  "preparation": 1,
+  "cap": 18,
+  "partial_preload": {"before": 15, "after": 15, "target_candidate_attempts_before": 0, "target_candidate_attempts_after": 0},
+  "route": {"before": 18, "after": 19, "target_candidate_attempts_before": 2, "target_candidate_attempts_after": 3},
+  "candidate_target_day": 80,
+  "composed_physical_attempts": 91,
+  "composed_h2_assignments": 48,
+  "composed_h2_unresolved": 1,
+  "composed_h2_wrong_day": 79,
+  "composed_expected_altered_disposition": "inconclusive",
+  "empirical_primary_credit": 0
+}

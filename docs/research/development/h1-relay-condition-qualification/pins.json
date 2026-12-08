@@ -1,0 +1,11 @@
+{
+  "source": "53b760f3e5d7f51d81c54115fe381cb285f4baa3",
+  "historical_broker_reference": "6f5ad0bba403c37375ea97805acfa321687a4411",
+  "locked_release_sha256": "ec48101cb784193892f0f1a3248f49629d595b0eddeb23d122a8e4783b00d86b",
+  "files": {
+    "docs/research/r2/Cargo.lock": "010e48fd4b8a6562430fa736158f19bebe289c5766e154782c4ff2ffd83b79a3",
+    "docs/research/development/stage1-batch-preparation/first.tar.gz": "14283f59256ae2488998c724a44a1353c13fa27f637449983983bc05d3a1f8b6",
+    "docs/research/development/stage1-batch-delivery/first.tar.gz": "fa87ce3faf766426b0e34bb792cbdb490b82467f7b89706459cde027f01c4d8e",
+    "docs/research/development/stage1-batch-composition/first.tar.gz": "54953dd86ac31b01bc84db68ebfe7f97e56e9457e493a2f356341778cc99085b"
+  }
+}
