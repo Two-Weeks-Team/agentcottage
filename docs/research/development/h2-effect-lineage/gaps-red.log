@@ -1,0 +1,83 @@
+$ timeout 12 python3 -B -m unittest -v test_lineage
+test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect (test_lineage.EffectLineage.test_equal_initial_and_final_bytes_do_not_fix_the_assigned_effect) ... ok
+test_missing_event_ordinal_does_not_promote_remaining_lineage (test_lineage.EffectLineage.test_missing_event_ordinal_does_not_promote_remaining_lineage) ... FAIL
+test_separate_final_state_and_preserve_a_violating_write (test_lineage.EffectLineage.test_separate_final_state_and_preserve_a_violating_write) ...
+  test_separate_final_state_and_preserve_a_violating_write (test_lineage.EffectLineage.test_separate_final_state_and_preserve_a_violating_write) (case='stale_write_missing_final') ... FAIL
+  test_separate_final_state_and_preserve_a_violating_write (test_lineage.EffectLineage.test_separate_final_state_and_preserve_a_violating_write) (case='incomplete_equal_bytes') ... FAIL
+  test_separate_final_state_and_preserve_a_violating_write (test_lineage.EffectLineage.test_separate_final_state_and_preserve_a_violating_write) (case='omitted_other_write') ... FAIL
+
+======================================================================
+FAIL: test_missing_event_ordinal_does_not_promote_remaining_lineage (test_lineage.EffectLineage.test_missing_event_ordinal_does_not_promote_remaining_lineage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 40, in test_missing_event_ordinal_does_not_promote_remaining_lineage
+    self.assertEqual(verdict["disposition"], "unresolved")
+AssertionError: 'verified_write' != 'unresolved'
+- verified_write
++ unresolved
+
+
+======================================================================
+FAIL: test_separate_final_state_and_preserve_a_violating_write (test_lineage.EffectLineage.test_separate_final_state_and_preserve_a_violating_write) (case='stale_write_missing_final')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 31, in test_separate_final_state_and_preserve_a_violating_write
+    self.check_expected(collect(case, 81, Path(scratch) / case["id"]))
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 15, in check_expected
+    self.assertEqual([row[column] for column in ORACLE["columns"]], ORACLE["cases"][row["id"]])
+AssertionError: Lists differ: [None, 'verified_write', [80], 'withheld', 0] != [None, 'unresolved', [80], 'withheld', 1]
+
+First differing element 1:
+'verified_write'
+'unresolved'
+
+- [None, 'verified_write', [80], 'withheld', 0]
+?           ----- ------                     ^
+
++ [None, 'unresolved', [80], 'withheld', 1]
+?         +++++++                        ^
+
+
+======================================================================
+FAIL: test_separate_final_state_and_preserve_a_violating_write (test_lineage.EffectLineage.test_separate_final_state_and_preserve_a_violating_write) (case='incomplete_equal_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 31, in test_separate_final_state_and_preserve_a_violating_write
+    self.check_expected(collect(case, 81, Path(scratch) / case["id"]))
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 15, in check_expected
+    self.assertEqual([row[column] for column in ORACLE["columns"]], ORACLE["cases"][row["id"]])
+AssertionError: Lists differ: [81, 'verified_no_assigned_write', [], 'withheld', 0] != [81, 'unresolved', [], 'withheld', 0]
+
+First differing element 1:
+'verified_no_assigned_write'
+'unresolved'
+
+- [81, 'verified_no_assigned_write', [], 'withheld', 0]
++ [81, 'unresolved', [], 'withheld', 0]
+
+======================================================================
+FAIL: test_separate_final_state_and_preserve_a_violating_write (test_lineage.EffectLineage.test_separate_final_state_and_preserve_a_violating_write) (case='omitted_other_write')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 31, in test_separate_final_state_and_preserve_a_violating_write
+    self.check_expected(collect(case, 81, Path(scratch) / case["id"]))
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h2-effect-lineage/test_lineage.py", line 15, in check_expected
+    self.assertEqual([row[column] for column in ORACLE["columns"]], ORACLE["cases"][row["id"]])
+AssertionError: Lists differ: [80, 'verified_write', [81], 'withheld', 0] != [80, 'unresolved', [81], 'withheld', 0]
+
+First differing element 1:
+'verified_write'
+'unresolved'
+
+- [80, 'verified_write', [81], 'withheld', 0]
+?         ----- ------
+
++ [80, 'unresolved', [81], 'withheld', 0]
+?       +++++++
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.363s
+
+FAILED (failures=4)
+exit=1

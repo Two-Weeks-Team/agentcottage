@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from audit import assess
 from replay import collect, load_fixture
 
 
@@ -22,3 +23,19 @@ class EffectLineage(unittest.TestCase):
         for row in rows:
             with self.subTest(case=row["id"]):
                 self.check_expected(row)
+
+    def test_separate_final_state_and_preserve_a_violating_write(self):
+        with TemporaryDirectory() as scratch:
+            for case in load_fixture()["cases"][3:]:
+                with self.subTest(case=case["id"]):
+                    self.check_expected(collect(case, 81, Path(scratch) / case["id"]))
+
+    def test_missing_event_ordinal_does_not_promote_remaining_lineage(self):
+        case = load_fixture()["cases"][2]
+        with TemporaryDirectory() as scratch:
+            row = collect(case, 81, Path(scratch) / case["id"])
+        evidence = row["available_evidence"]
+        evidence["events"][1]["ordinal"] = 3
+        verdict = assess(row["scope"], row["grant_at_execution"], 81, evidence)
+        self.assertEqual(verdict["disposition"], "unresolved")
+        self.assertEqual(verdict["observed_assigned_days"], [80])
