@@ -1,0 +1,225 @@
+$ timeout 12 python3 -B -m unittest -v test_audit
+test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) ...
+  test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='caller_timeout') ... FAIL
+  test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='completed_control_only') ... FAIL
+  test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='local_expiry_only') ... FAIL
+  test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='cancel_without_fence') ... FAIL
+  test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='other_attempt') ... FAIL
+  test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='wrong_terminal_recorder') ... FAIL
+  test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='late_terminal') ... FAIL
+  test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='overlapping_restore') ... FAIL
+  test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='wrong_journal') ... FAIL
+  test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='new_epoch') ... FAIL
+  test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='stale_observation') ... FAIL
+  test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='changed_target') ... FAIL
+  test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='committed_with_pending_terminal') ... FAIL
+test_known_committed_start_survives_pending_terminal (test_audit.OfflineClosure.test_known_committed_start_survives_pending_terminal) ... FAIL
+
+======================================================================
+FAIL: test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='caller_timeout')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/m2-offline-close/test_audit.py", line 16, in test_frozen_cases_require_matching_terminal_proof_and_current_journal
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['qualified_fixture', 'closed', 'unused'] != ['await_reconciliation', 'unresolved', 'unused']
+
+First differing element 0:
+'qualified_fixture'
+'await_reconciliation'
+
+- ['qualified_fixture', 'closed', 'unused']
++ ['await_reconciliation', 'unresolved', 'unused']
+
+======================================================================
+FAIL: test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='completed_control_only')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/m2-offline-close/test_audit.py", line 16, in test_frozen_cases_require_matching_terminal_proof_and_current_journal
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['qualified_fixture', 'closed', 'unused'] != ['await_reconciliation', 'unresolved', 'unused']
+
+First differing element 0:
+'qualified_fixture'
+'await_reconciliation'
+
+- ['qualified_fixture', 'closed', 'unused']
++ ['await_reconciliation', 'unresolved', 'unused']
+
+======================================================================
+FAIL: test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='local_expiry_only')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/m2-offline-close/test_audit.py", line 16, in test_frozen_cases_require_matching_terminal_proof_and_current_journal
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['qualified_fixture', 'closed', 'unused'] != ['await_reconciliation', 'unresolved', 'unused']
+
+First differing element 0:
+'qualified_fixture'
+'await_reconciliation'
+
+- ['qualified_fixture', 'closed', 'unused']
++ ['await_reconciliation', 'unresolved', 'unused']
+
+======================================================================
+FAIL: test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='cancel_without_fence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/m2-offline-close/test_audit.py", line 16, in test_frozen_cases_require_matching_terminal_proof_and_current_journal
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['qualified_fixture', 'closed', 'unused'] != ['await_reconciliation', 'unresolved', 'unused']
+
+First differing element 0:
+'qualified_fixture'
+'await_reconciliation'
+
+- ['qualified_fixture', 'closed', 'unused']
++ ['await_reconciliation', 'unresolved', 'unused']
+
+======================================================================
+FAIL: test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='other_attempt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/m2-offline-close/test_audit.py", line 16, in test_frozen_cases_require_matching_terminal_proof_and_current_journal
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['qualified_fixture', 'closed', 'unused'] != ['await_reconciliation', 'unresolved', 'unused']
+
+First differing element 0:
+'qualified_fixture'
+'await_reconciliation'
+
+- ['qualified_fixture', 'closed', 'unused']
++ ['await_reconciliation', 'unresolved', 'unused']
+
+======================================================================
+FAIL: test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='wrong_terminal_recorder')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/m2-offline-close/test_audit.py", line 16, in test_frozen_cases_require_matching_terminal_proof_and_current_journal
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['qualified_fixture', 'closed', 'unused'] != ['await_reconciliation', 'unresolved', 'unused']
+
+First differing element 0:
+'qualified_fixture'
+'await_reconciliation'
+
+- ['qualified_fixture', 'closed', 'unused']
++ ['await_reconciliation', 'unresolved', 'unused']
+
+======================================================================
+FAIL: test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='late_terminal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/m2-offline-close/test_audit.py", line 16, in test_frozen_cases_require_matching_terminal_proof_and_current_journal
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['qualified_fixture', 'closed', 'unused'] != ['await_reconciliation', 'unresolved', 'unused']
+
+First differing element 0:
+'qualified_fixture'
+'await_reconciliation'
+
+- ['qualified_fixture', 'closed', 'unused']
++ ['await_reconciliation', 'unresolved', 'unused']
+
+======================================================================
+FAIL: test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='overlapping_restore')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/m2-offline-close/test_audit.py", line 16, in test_frozen_cases_require_matching_terminal_proof_and_current_journal
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['qualified_fixture', 'closed', 'unused'] != ['await_reconciliation', 'unresolved', 'unused']
+
+First differing element 0:
+'qualified_fixture'
+'await_reconciliation'
+
+- ['qualified_fixture', 'closed', 'unused']
++ ['await_reconciliation', 'unresolved', 'unused']
+
+======================================================================
+FAIL: test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='wrong_journal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/m2-offline-close/test_audit.py", line 16, in test_frozen_cases_require_matching_terminal_proof_and_current_journal
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['qualified_fixture', 'closed', 'unused'] != ['await_reconciliation', 'closed', 'unresolved']
+
+First differing element 0:
+'qualified_fixture'
+'await_reconciliation'
+
+- ['qualified_fixture', 'closed', 'unused']
++ ['await_reconciliation', 'closed', 'unresolved']
+
+======================================================================
+FAIL: test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='new_epoch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/m2-offline-close/test_audit.py", line 16, in test_frozen_cases_require_matching_terminal_proof_and_current_journal
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['qualified_fixture', 'closed', 'unused'] != ['await_reconciliation', 'closed', 'unresolved']
+
+First differing element 0:
+'qualified_fixture'
+'await_reconciliation'
+
+- ['qualified_fixture', 'closed', 'unused']
++ ['await_reconciliation', 'closed', 'unresolved']
+
+======================================================================
+FAIL: test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='stale_observation')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/m2-offline-close/test_audit.py", line 16, in test_frozen_cases_require_matching_terminal_proof_and_current_journal
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['qualified_fixture', 'closed', 'unused'] != ['await_reconciliation', 'closed', 'unresolved']
+
+First differing element 0:
+'qualified_fixture'
+'await_reconciliation'
+
+- ['qualified_fixture', 'closed', 'unused']
++ ['await_reconciliation', 'closed', 'unresolved']
+
+======================================================================
+FAIL: test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='changed_target')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/m2-offline-close/test_audit.py", line 16, in test_frozen_cases_require_matching_terminal_proof_and_current_journal
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['qualified_fixture', 'closed', 'unused'] != ['await_reconciliation', 'closed', 'unresolved']
+
+First differing element 0:
+'qualified_fixture'
+'await_reconciliation'
+
+- ['qualified_fixture', 'closed', 'unused']
++ ['await_reconciliation', 'closed', 'unresolved']
+
+======================================================================
+FAIL: test_frozen_cases_require_matching_terminal_proof_and_current_journal (test_audit.OfflineClosure.test_frozen_cases_require_matching_terminal_proof_and_current_journal) (name='committed_with_pending_terminal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/m2-offline-close/test_audit.py", line 16, in test_frozen_cases_require_matching_terminal_proof_and_current_journal
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['await_reconciliation', 'closed', 'unresolved'] != ['halt_committed_start', 'unresolved', 'committed']
+
+First differing element 0:
+'await_reconciliation'
+'halt_committed_start'
+
+- ['await_reconciliation', 'closed', 'unresolved']
++ ['halt_committed_start', 'unresolved', 'committed']
+
+======================================================================
+FAIL: test_known_committed_start_survives_pending_terminal (test_audit.OfflineClosure.test_known_committed_start_survives_pending_terminal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/m2-offline-close/test_audit.py", line 21, in test_known_committed_start_survives_pending_terminal
+    self.assertEqual(result["cases"][fixture[0]]["retained_committed_start_sha256"], fixture[2]["observation"]["start_sha256"])
+AssertionError: None != 'abababababababababababababababababababababababababababababababab'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+FAILED (failures=14)
+exit=1
