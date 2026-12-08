@@ -1,0 +1,116 @@
+{
+  "assignment_sha256": "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+  "cohort_id": "fixture-cohort",
+  "episodes": [
+    {
+      "cases": [],
+      "charges": [
+        {
+          "allocation_id": "fixture-context-recovery",
+          "category": "remediation",
+          "evidence_ref": "fixture-context-bill-1",
+          "minor_units": 40
+        }
+      ],
+      "episode_id": "private-episode-0-0",
+      "evaluation_ref": "sha256:16a26401a38a853183c5490c005cc8ba4f44b101afd0a704dea7cedeee8cdcc5",
+      "evaluator_id": "fixture-independent-evaluator",
+      "events": [
+        {
+          "actor_id": "context-actor",
+          "category": "oversight",
+          "end_unix_ms": 1040000,
+          "evidence_ref": "fixture-clock-context-1",
+          "start_unix_ms": 1000000
+        },
+        {
+          "actor_id": "context-actor",
+          "category": "passive_wait",
+          "end_unix_ms": 1120000,
+          "evidence_ref": "fixture-clock-context-2",
+          "start_unix_ms": 1040000
+        },
+        {
+          "actor_id": "context-actor",
+          "category": "manual_recovery",
+          "end_unix_ms": 1130000,
+          "evidence_ref": "fixture-clock-context-3",
+          "start_unix_ms": 1120000
+        }
+      ],
+      "incidents": [
+        {
+          "evidence_ref": "fixture-context-open-cost",
+          "kind": "unknown_charging",
+          "unresolved": true
+        }
+      ],
+      "ledger_ref": "fixture-open-context-ledger",
+      "measurement_ref": "fixture-clock-context",
+      "missing_active_upper_ms": 0,
+      "missing_cost_upper_minor": 20,
+      "quota_usage": [
+        {
+          "evidence_ref": "fixture-context-quota",
+          "quantity": 3,
+          "unit": "synthetic-call"
+        }
+      ],
+      "status": "stopped",
+      "stop": {
+        "effective_unix_ms": 1120000,
+        "evidence_ref": "fixture-context-stop"
+      }
+    },
+    {
+      "cases": [
+        {
+          "completion_unix_ms": 1050000,
+          "outcome": "acceptable",
+          "proof_ref": "fixture-blind-proof",
+          "slot": "standard"
+        }
+      ],
+      "charges": [],
+      "episode_id": "private-episode-0-1",
+      "evaluation_ref": "sha256:16a26401a38a853183c5490c005cc8ba4f44b101afd0a704dea7cedeee8cdcc5",
+      "evaluator_id": "fixture-independent-evaluator",
+      "events": [
+        {
+          "actor_id": "staffed-actor",
+          "category": "setup",
+          "end_unix_ms": 1000000,
+          "evidence_ref": "fixture-clock-staffed-1",
+          "start_unix_ms": 990000
+        },
+        {
+          "actor_id": "staffed-actor",
+          "category": "oversight",
+          "end_unix_ms": 1030000,
+          "evidence_ref": "fixture-clock-staffed-2",
+          "start_unix_ms": 1000000
+        },
+        {
+          "actor_id": "staffed-actor",
+          "category": "passive_wait",
+          "end_unix_ms": 1050000,
+          "evidence_ref": "fixture-clock-staffed-3",
+          "start_unix_ms": 1030000
+        }
+      ],
+      "incidents": [],
+      "ledger_ref": "fixture-closed-empty-staffed-ledger",
+      "measurement_ref": "fixture-clock-staffed",
+      "missing_active_upper_ms": 0,
+      "missing_cost_upper_minor": 0,
+      "quota_usage": [],
+      "status": "completed",
+      "stop": null
+    }
+  ],
+  "evaluator_agreement_ref": null,
+  "evidence_kind": "development_fixture",
+  "isolation_ref": null,
+  "schema": "agentcottage.h3.feasibility-observations.v1",
+  "unblinding_ref": "fixture-only-closed-evaluation-batch"
+}

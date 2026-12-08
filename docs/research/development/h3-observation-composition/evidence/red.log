@@ -1,0 +1,16 @@
+argv: python3 -B docs/research/development/h3-observation-composition/test_verify.py /private/tmp/agentcottage-h3-compose.lKTXIe6a/first ProjectionOracle.test_admitted_projection -v
+test_admitted_projection (__main__.ProjectionOracle.test_admitted_projection) ... FAIL
+
+======================================================================
+FAIL: test_admitted_projection (__main__.ProjectionOracle.test_admitted_projection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-observation-composition/test_verify.py", line 29, in test_admitted_projection
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : b"/Users/kimsejun/.pyenv/versions/3.12.4/bin/python3: can't open file '/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-observation-composition/verify.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.032s
+
+FAILED (failures=1)
+exit=1

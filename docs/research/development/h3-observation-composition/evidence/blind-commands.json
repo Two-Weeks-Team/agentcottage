@@ -1,0 +1,32 @@
+[
+  {
+    "argv_tail": [
+      "prepare-blinded-evaluation",
+      "plan.json",
+      "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+      "export.json",
+      "ac77533a3c53789a5fc27eff78b704dcac84222f0f9802939760bb217ad57c31",
+      "review.hex",
+      "ff312f8e5727b446f64f30d17061f61363881caf0f6149605901a35f5cec8758"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "a6e6888c321f02623211e0c62fa462b5578b4a761a5e2b3dd5584b217a57198d"
+  },
+  {
+    "argv_tail": [
+      "reconcile-blinded-evaluation",
+      "plan.json",
+      "b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629",
+      "export.json",
+      "ac77533a3c53789a5fc27eff78b704dcac84222f0f9802939760bb217ad57c31",
+      "review.hex",
+      "ff312f8e5727b446f64f30d17061f61363881caf0f6149605901a35f5cec8758",
+      "assessment.json",
+      "69b76bbf08cbcf044270aec5b02446081d4d5c148e62f96a943fa29191ff2533"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "16a26401a38a853183c5490c005cc8ba4f44b101afd0a704dea7cedeee8cdcc5"
+  }
+]
