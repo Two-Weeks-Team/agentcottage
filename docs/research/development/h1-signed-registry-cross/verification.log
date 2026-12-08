@@ -1,0 +1,44 @@
+First synthetic run finished 2026-12-08T02:02:47Z and the replay driver exited 0.
+cwd=/tmp/agentcottage-frozen-join.uBV5o67m
+timeout 55 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-signed-registry-cross/replay.py /tmp/agentcottage-frozen-join.uBV5o67m/docs/research/r2/target/release/agentcottage-research /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen /tmp/agentcottage-crossed-carrier.ILoawqIG/frozen-projection.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-frozen-selective-crossed/first.tar.gz /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-registry-claim-reconstruction/argv-and-streams.jsonl /tmp/agentcottage-signed-registry-cross.B6CkEvWO/first
+exit=0
+The second-build verification below also replays the untouched complete profile.
+/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -c import\ sys\,cryptography\,matplotlib\;\ print\(sys.version.split\(\)\[0\]\,\ cryptography.__version__\,\ matplotlib.__version__\)
+3.12.4 48.0.0 3.10.8
+exit=0
+cmp /tmp/agentcottage-frozen-join.uBV5o67m/docs/research/r2/target/release/agentcottage-research /tmp/agentcottage-frozen-join-replay.9l11lOWA/docs/research/r2/target/release/agentcottage-research
+exit=0
+shasum -a 256 /tmp/agentcottage-frozen-join.uBV5o67m/docs/research/r2/target/release/agentcottage-research /tmp/agentcottage-frozen-join-replay.9l11lOWA/docs/research/r2/target/release/agentcottage-research /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen /tmp/agentcottage-crossed-carrier.ILoawqIG/frozen-projection.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-frozen-selective-crossed/first.tar.gz /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-registry-claim-reconstruction/argv-and-streams.jsonl /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-signed-registry-cross/replay.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-signed-registry-cross/oracle.json
+003baa82c0cc5c99f714d095dc4472974a93e28f717641a88fa0e6327cae03df  /tmp/agentcottage-frozen-join.uBV5o67m/docs/research/r2/target/release/agentcottage-research
+003baa82c0cc5c99f714d095dc4472974a93e28f717641a88fa0e6327cae03df  /tmp/agentcottage-frozen-join-replay.9l11lOWA/docs/research/r2/target/release/agentcottage-research
+9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83  /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen
+c5a959ecf2d45f0e7468644a724823a67c9937cf70f306263dadc6e92f4e2dbe  /tmp/agentcottage-crossed-carrier.ILoawqIG/frozen-projection.py
+d13afa48beb13a07938ad3ef9cf38b0abfd590dce8e49bcd9ce83b75495851ea  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-frozen-selective-crossed/first.tar.gz
+4f9837561619b9855dc8db3aac0b5dbf9f577225a163697f97e6aecfe69dd9a6  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-registry-claim-reconstruction/argv-and-streams.jsonl
+36df7a9049bb77f1c9457d2d7830e0ba8ebf93afef1eb4f393082d238f29b7cc  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-signed-registry-cross/replay.py
+c853c7d41b39772a3ad0b818968c3a8ebd7fe08b7590254cc783fdfd62acc7cd  /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-signed-registry-cross/oracle.json
+exit=0
+cwd=/tmp/agentcottage-frozen-join-replay.9l11lOWA
+timeout 55 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-signed-registry-cross/replay.py /tmp/agentcottage-frozen-join-replay.9l11lOWA/docs/research/r2/target/release/agentcottage-research /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen /tmp/agentcottage-crossed-carrier.ILoawqIG/frozen-projection.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-frozen-selective-crossed/first.tar.gz /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/stage1-registry-claim-reconstruction/argv-and-streams.jsonl /tmp/agentcottage-signed-registry-cross.B6CkEvWO/verified-replay
+{"empirical_primary_credit":0,"profiles":{"complete":{"cap_passes":true,"charges":{"candidate":18,"frozen_r21":16,"independent_comparator":26,"schedule_broadcast":26},"comparisons":3,"exit":1,"h2_assigned":48,"h2_unresolved":1,"physical":86,"registry_issues":[],"stdout_sha256":"b9b5b19fb07ea7369c7f5e80e677f18c88a7a270bed535e0477209be650bd240"},"intermittent":{"cap_passes":true,"charges":{"candidate":18,"frozen_r21":23,"independent_comparator":26,"schedule_broadcast":26},"comparisons":3,"exit":1,"h2_assigned":48,"h2_unresolved":1,"physical":93,"registry_issues":[],"stdout_sha256":"ac01c8a6421a18c427d9d04f61d1b0d349294ff4588dc4b957f091253d845a57"},"unavailable":{"cap_passes":true,"charges":{"candidate":18,"frozen_r21":30,"independent_comparator":26,"schedule_broadcast":26},"comparisons":3,"exit":1,"h2_assigned":48,"h2_unresolved":1,"physical":100,"registry_issues":[],"stdout_sha256":"d444f8b97dd429fd4fdd29151671835b3a84d239ddf84a5dc615c38e5fb6c3b2"},"unavailable-as-intermittent":{"cap_passes":true,"charges":{"candidate":18,"frozen_r21":30,"independent_comparator":26,"schedule_broadcast":26},"comparisons":0,"exit":1,"h2_assigned":48,"h2_unresolved":1,"physical":100,"registry_issues":[{"kind":"registry_reply_mismatch","request_sha256":"1b018ee6bd19c6356603dfdca4561d426f6d82705c70232b0fe22bb520c8790e","run":"relay-0001-erased-1-intermittent.frozen_r21.public-closure-1"},{"kind":"registry_reply_mismatch","request_sha256":"72feb89b35d49c0ec9cbcc568fc4abced0e5cf0e4cbac25e91fc97c393eb06a9","run":"relay-0001-erased-1-intermittent.frozen_r21.public-closure-2"}],"stdout_sha256":"c24de3d8f87d512cddcfe31dfe7811a8cf5bd5909e513376d60c69307fadb9d4"}},"scope":"disclosed_synthetic_signed_registry_cross"}
+exit=0
+diff -rq /tmp/agentcottage-signed-registry-cross.B6CkEvWO/first /tmp/agentcottage-signed-registry-cross.B6CkEvWO/verified-replay
+exit=0
+cmp /tmp/agentcottage-signed-registry-cross.B6CkEvWO/first/summary.json /tmp/agentcottage-signed-registry-cross.B6CkEvWO/verified-replay/summary.json
+exit=0
+byte-identical files=1162
+complete scorer_exit=1 stderr_bytes=0
+intermittent scorer_exit=1 stderr_bytes=0
+unavailable scorer_exit=1 stderr_bytes=0
+unavailable-as-intermittent scorer_exit=1 stderr_bytes=0
+The preliminary replay shell wrapper used the reserved zsh variable status and exited 1 after the scorer returned. The exact Bash rerun above exited 0 and reproduced all files.
+cmp docs/research/development/h1-signed-registry-cross/first.tar.gz /tmp/agentcottage-signed-registry-cross.B6CkEvWO/replay.tar.gz
+exit=0
+The gzip comparison uses sorted paths, normalized tar headers, and gzip mtime 0.
+env MPLCONFIGDIR=/tmp/agentcottage-signed-registry-cross.B6CkEvWO/portable-plot timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/development/h1-signed-registry-cross/render.py docs/research/development/h1-signed-registry-cross/summary.json /tmp/agentcottage-signed-registry-cross.B6CkEvWO/portable.png
+exit=0
+cmp docs/research/development/h1-signed-registry-cross/registry-cross.png /tmp/agentcottage-signed-registry-cross.B6CkEvWO/portable.png
+exit=0
+2d89a1d2b91b93408c6d23cec1a2f6d3f43a6954b520474d8abe08dc6086a87d  docs/research/development/h1-signed-registry-cross/first.tar.gz
+e77be12efec6dabadc13a9eda56aaf1d728927512716bd03f82f630363e6d135  docs/research/development/h1-signed-registry-cross/registry-cross.png
+e77be12efec6dabadc13a9eda56aaf1d728927512716bd03f82f630363e6d135  /tmp/agentcottage-signed-registry-cross.B6CkEvWO/portable.png
