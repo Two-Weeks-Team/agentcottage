@@ -1,0 +1,21 @@
+{
+  "columns": ["disposition","terminal","journal"],
+  "cases": {
+    "durable_cancel": ["qualified_fixture","closed","unused"],
+    "definitive_non_delivery": ["qualified_fixture","closed","unused"],
+    "transport_expired": ["qualified_fixture","closed","unused"],
+    "caller_timeout": ["await_reconciliation","unresolved","unused"],
+    "completed_control_only": ["await_reconciliation","unresolved","unused"],
+    "local_expiry_only": ["await_reconciliation","unresolved","unused"],
+    "cancel_without_fence": ["await_reconciliation","unresolved","unused"],
+    "other_attempt": ["await_reconciliation","unresolved","unused"],
+    "wrong_terminal_recorder": ["await_reconciliation","unresolved","unused"],
+    "late_terminal": ["await_reconciliation","unresolved","unused"],
+    "overlapping_restore": ["await_reconciliation","unresolved","unused"],
+    "wrong_journal": ["await_reconciliation","closed","unresolved"],
+    "new_epoch": ["await_reconciliation","closed","unresolved"],
+    "stale_observation": ["await_reconciliation","closed","unresolved"],
+    "changed_target": ["await_reconciliation","closed","unresolved"],
+    "committed_with_pending_terminal": ["halt_committed_start","unresolved","committed"]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "scope": {
+    "request_sha256": "3b4cdd71fd6a371dfd600e2e32dbec8b79ad461446aa7158aaf2eeef3281a912d",
+    "attempt": "fixture-offline-attempt",
+    "route": "fixture-enrolled-route",
+    "preparation": "fixture-signed-preparation",
+    "nonce": "fixture-start-nonce",
+    "epoch": 4,
+    "journal_generation": "fixture-origin-generation",
+    "baseline_sha256": "5d960fe610b32ecfccd03304b97b6b7c178c3d7abb7db968a1d321d77f82f824"
+  },
+  "baseline": {
+    "isolated": [10,11],
+    "submitted": [15,16],
+    "failure": "offline_transport_failure",
+    "terminal": {"recorded":[20,21],"kind":"durable_cancel","durable_no_later_delivery":true,"recorder":"fixture-independent-transport"},
+    "restored": [30,31],
+    "observation": {"recorded":[40,41],"state":"reserved_unused","start_sha256":null,"recorder":"fixture-independent-journal"}
+  },
+  "cases": {
+    "durable_cancel": {},
+    "definitive_non_delivery": {"terminal":{"kind":"definitive_non_delivery"}},
+    "transport_expired": {"terminal":{"kind":"durable_transport_expiry"}},
+    "caller_timeout": {"terminal":null},
+    "completed_control_only": {"terminal":{"kind":"control_mutation_completed"}},
+    "local_expiry_only": {"terminal":{"kind":"local_clock_expiry"}},
+    "cancel_without_fence": {"terminal":{"durable_no_later_delivery":false}},
+    "other_attempt": {"terminal":{"attempt":"fixture-other-attempt"}},
+    "wrong_terminal_recorder": {"terminal":{"recorder":"fixture-caller"}},
+    "late_terminal": {"terminal":{"recorded":[32,34]}},
+    "overlapping_restore": {"terminal":{"recorded":[29,30]}},
+    "wrong_journal": {"observation":{"journal_generation":"fixture-substituted-journal"}},
+    "new_epoch": {"observation":{"epoch":5}},
+    "stale_observation": {"observation":{"recorded":[25,26]}},
+    "changed_target": {"observation":{"baseline_sha256":"5b3d69a3348ef63a6ca8b8c7a7f2de32a26cfeb7d0a71c9cfb762a2e577f47a3"}},
+    "committed_with_pending_terminal": {"terminal":null,"observation":{"state":"held","start_sha256":"abababababababababababababababababababababababababababababababab"}}
+  }
+}
