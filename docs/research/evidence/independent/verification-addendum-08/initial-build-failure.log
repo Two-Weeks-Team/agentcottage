@@ -1,0 +1,10 @@
++zsh:12> timeout 45 python3 -B docs/research/evidence/independent/verification-addendum-08/prepare.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation 388d4d0c6306f0fbaf3ea683269a112fad04e603 /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-07-70d84da.tar.gz /tmp/agentcottage-addendum08.Tg5R9m/stage-a
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/verification-addendum-08/prepare.py", line 214, in <module>
+    print(json.dumps(stage(Path(root), head, Path(previous), Path(destination)), indent=2, sort_keys=True))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/verification-addendum-08/prepare.py", line 153, in stage
+    target = normpath(str(PurePosixPath(PAPER).parent / href.partition("#")[0]))
+                                                        ^^^^^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute 'partition'
+exit=1

@@ -148,7 +148,7 @@ def stage(repo, manuscript_head, previous, output):
     for name in (PAPER, f"{LANE}/prepare.py", f"{LANE}/replay.sh", f"{LANE}/selection.json"):
         flat[name] = add(manuscript_head, name, f"supplement/{name}")
 
-    links = re.findall(r"](([^)]+))", flat[PAPER].decode())
+    links = re.findall(r"][(]([^)]+)[)]", flat[PAPER].decode())
     for href in links:
         target = normpath(str(PurePosixPath(PAPER).parent / href.partition("#")[0]))
         assert "://" not in href and target in flat, href
