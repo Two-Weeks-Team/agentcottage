@@ -1,0 +1,184 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "plan",
+      "kind": "design",
+      "head": "2a1973377d2ad1c4977dbc958618d6a6703f080f",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-deadline/PLAN.md",
+      "sha256": "34fae3c32c702847bd15ad61feb3c7e8b02d2154f0a36c0acdb50c70314ca681",
+      "provenance": "Prespecified direct-registry timing controls and fixture limits."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "head": "2a1973377d2ad1c4977dbc958618d6a6703f080f",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-deadline/oracle.json",
+      "sha256": "898e2760edfa64149c26dd6b3561098ad5d96f1d42bbf9a160eb4f7ef956124f",
+      "provenance": "Literal candidate, frozen selective and schedule contact oracle."
+    },
+    {
+      "id": "pins",
+      "kind": "build_manifest",
+      "head": "c9ed0bd7b8fa5bf862b53f92761432d1808e3622",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-deadline/pins.json",
+      "sha256": "0fc1edebbefa86c3d2d7e86bce048562b5a63288c307050f490cff982fbe71f8",
+      "provenance": "Exact source scripts and previously verified release binary digests."
+    },
+    {
+      "id": "old_broker",
+      "kind": "source_data",
+      "head": "c7d7b26c94c614c7b279d17b8cb7d0b3f4c92ae6",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz",
+      "sha256": "487ec4a6500d28985eca822d3e283aaae810912941ae239c0fb5de795a2625e8",
+      "provenance": "Disclosed earlier three-path replay with 288 preserved overlapping files."
+    },
+    {
+      "id": "first",
+      "kind": "first_traces",
+      "head": "269db637147752808eb9ebb136282ce5f3b0a24d",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-deadline/first.json",
+      "sha256": "b69260742e4edd156a9ab05ef0b80facbf518173b768c7248558c7247758ddaa",
+      "provenance": "Five fixture outcomes and actual registry disposition and coverage checks."
+    },
+    {
+      "id": "streams",
+      "kind": "first_traces",
+      "head": "269db637147752808eb9ebb136282ce5f3b0a24d",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-deadline/first.tar.gz",
+      "sha256": "3d5b9293ce6457a546bafc10153953ab2a1e7ba4c22c4caecc357c8f7d7f8852",
+      "provenance": "Literal late offers, child inputs, outputs, terminal actions and contact records on the five disclosed fixtures."
+    },
+    {
+      "id": "red",
+      "kind": "command_log",
+      "head": "a0d271aae3f991c89b57872b28610271773fc97b",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-deadline/red.log",
+      "sha256": "d193d6f46b6b442a07f978854a6ad398fc7a4b72a5a1b7090a461f865c653810",
+      "provenance": "Failure when an inclusive cutoff allows the equality case."
+    },
+    {
+      "id": "replay",
+      "kind": "command_log",
+      "head": "269db637147752808eb9ebb136282ce5f3b0a24d",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-deadline/verification.log",
+      "sha256": "db79e5cbcbaec73b0dcaec7f4e9aef82e5a433e114f0882063e009dded66ed7e",
+      "provenance": "Clean reproduction of 663 files, exact outputs and rendered chart."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "head": "269db637147752808eb9ebb136282ce5f3b0a24d",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-deadline/SHA256SUMS",
+      "sha256": "711806124523cbfdd30e2ce5e688b89935d437289e57c71be78d04f3627131be",
+      "provenance": "SHA-256 list for the replay, result, evidence capture, figure and preflight controls."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "c9ed0bd7b8fa5bf862b53f92761432d1808e3622",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-deadline/render.py",
+      "sha256": "19e829b3283d1a3dc17e64ec722263e91868139366ba1fdf3ff0c335ff67fa43",
+      "provenance": "Renders actual charged contact counts in the disclosed synthetic conditions."
+    },
+    {
+      "id": "png",
+      "kind": "original_image",
+      "head": "269db637147752808eb9ebb136282ce5f3b0a24d",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-deadline/registry-deadline.png",
+      "sha256": "c56e0edcb7f07b1809978e52e89bcfd5ff9d75043100dc4cd4fba7d58068275f",
+      "provenance": "Opened final clean re-render with separate legend and scope caption."
+    },
+    {
+      "id": "report",
+      "kind": "attestation",
+      "head": "269db637147752808eb9ebb136282ce5f3b0a24d",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-registry-deadline/README.md",
+      "sha256": "f4737356db3a7a4233c54cf5f6565c354e2edce3996a21816b8fd63d47b78a79",
+      "provenance": "Fixture limits, costs, exact commands and open operating gates."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "shell": "timeout 95 \"$fixture_python\" -B \"$exact/replay.py\" \"$repo\" \"$modern\" \"$frozen\" \"$scratch/replay\"",
+      "record_refs": [
+        "replay",
+        "red"
+      ],
+      "limits": "Five synthetic deadline controls on known source fixtures with previously verified local binaries."
+    },
+    {
+      "id": "render",
+      "status": "historical_record",
+      "purpose": "render",
+      "shell": "timeout 25 \"$fixture_python\" -B \"$exact/render.py\" \"$scratch/replay/captured/first.json\" \"$scratch/replay.png\"",
+      "record_refs": [
+        "replay"
+      ],
+      "limits": "Matplotlib 3.10.8 and the same-host font inventory."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h1-direct-registry-deadline",
+      "claim_id": "H1-DEV-REGISTRY-DEADLINE-CONTACTS",
+      "statement": "The frozen selective policy uses 16, 19, 20, 23 and 30 contacts as registry claims reach the modeled cutoff. The candidate uses 18 and frozen schedule uses 26 in each case. Four registry attempts are charged per scenario and all three policies preserve 12 exact sources.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Synthetic direct-registry cutoff and the fixed 12-root workload",
+      "status": "verified",
+      "run_id": "h1-registry-deadline-20261208",
+      "exact_head": "c9ed0bd7b8fa5bf862b53f92761432d1808e3622",
+      "source_refs": [
+        "plan",
+        "oracle",
+        "old_broker",
+        "first",
+        "streams"
+      ],
+      "manifest_refs": [
+        "pins",
+        "checksums"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "data_selector": "first.json cases.* charges, registry dispositions, verified sources and grants, and matched prior files.",
+      "limits": "Fixture time convention and one fixed mask and witness. Zero measured latency, field savings or independent-comparator credit.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "png",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T04:14:31Z",
+        "sanitization": "Disclosed aggregate fixture contacts and outcomes only."
+      },
+      "verification": {
+        "reviewer_ref": "Dedicated independent-validation implementation session",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T04:15:16Z",
+        "outcome": "passed",
+        "checks": "Opened the final figure and matched its contacts, scopes and units to the first result and byte-identical clean render.",
+        "attestation_refs": [
+          "replay",
+          "report"
+        ]
+      }
+    }
+  ]
+}
