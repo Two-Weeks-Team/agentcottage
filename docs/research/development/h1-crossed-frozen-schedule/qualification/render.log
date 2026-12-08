@@ -1,0 +1,7 @@
+cwd: clean render directory with repository-relative inputs
+env MPLCONFIGDIR=./.mpl timeout 25 python -B docs/research/development/h1-crossed-frozen-schedule/qualification/render.py docs/research/development/h1-crossed-frozen-schedule/qualification/summary.json ./frozen-qualification-replay.png
+Matplotlib is building the font cache; this may take a moment.
+exit=0
+replay exit=0, cmp exit=0
+3ec5b121248e272206b6c4511164061dca52147ff418d32909df055dd5d077ac  ./frozen-qualification-replay.png
+3ec5b121248e272206b6c4511164061dca52147ff418d32909df055dd5d077ac  ./frozen-qualification-second.png

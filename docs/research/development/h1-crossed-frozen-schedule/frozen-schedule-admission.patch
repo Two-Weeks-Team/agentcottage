@@ -1,0 +1,524 @@
+diff --git a/docs/research/r2/src/batch_admission.rs b/docs/research/r2/src/batch_admission.rs
+index 0ef2861..8468e8a 100644
+--- a/docs/research/r2/src/batch_admission.rs
++++ b/docs/research/r2/src/batch_admission.rs
+@@ -74,7 +74,12 @@ impl Capture {
+         };
+         let process = match arm {
+             Arm::Candidate => &case.candidate,
+-            Arm::ScheduleBroadcast => &case.schedule_broadcast,
++            Arm::ScheduleBroadcast => {
++                let Some(process) = &case.schedule_broadcast else {
++                    return false;
++                };
++                process
++            }
+             _ => return false,
+         };
+         matches!(process.frames.last(), Some(Frame::Stdout(frame)) if frame == terminal)
+@@ -98,7 +103,7 @@ impl Capture {
+ struct CaseCapture {
+     case_id: String,
+     candidate: Process,
+-    schedule_broadcast: Process,
++    schedule_broadcast: Option<Process>,
+ }
+
+ #[derive(Deserialize)]
+@@ -153,6 +158,14 @@ struct Terminal {
+     relied_on_proof: bool,
+ }
+
++pub(crate) struct FrozenSchedule {
++    pub(crate) grant: Grant,
++    pub(crate) source: Source,
++    pub(crate) replies: Vec<String>,
++}
++
++pub(crate) type FrozenSchedules<'a> = BTreeMap<&'a str, FrozenSchedule>;
++
+ struct Verified<'a> {
+     terminal: Terminal,
+     reply_frames: Vec<&'a str>,
+@@ -289,8 +302,24 @@ pub(crate) fn audit(
+     oracle: &Oracle,
+     oracle_pin: &str,
+ ) -> Result<Report, String> {
++    audit_with_schedule(plan, capture, transport, oracle, oracle_pin, None)
++}
++
++pub(crate) fn audit_with_schedule(
++    plan: &Plan,
++    capture: &Capture,
++    transport: &Transport,
++    oracle: &Oracle,
++    oracle_pin: &str,
++    frozen_schedules: Option<&FrozenSchedules<'_>>,
++) -> Result<Report, String> {
++    let expected_capture_schema = if frozen_schedules.is_some() {
++        "agentcottage.h1.frozen-schedule-delivery-capture.v1"
++    } else {
++        "agentcottage.h1.batch-delivery-capture.v1"
++    };
+     if plan.schema != "agentcottage.h1.batch-delivery-plan.v1"
+-        || capture.schema != "agentcottage.h1.batch-delivery-capture.v1"
++        || capture.schema != expected_capture_schema
+         || transport.schema != "agentcottage.h1.batch-delivery-transport.v1"
+         || oracle.schema != "agentcottage.h1.crossed-oracle.v1"
+         || oracle_pin != plan.oracle_sha256
+@@ -326,9 +355,18 @@ pub(crate) fn audit(
+     {
+         return Err("assigned case, capture or oracle inventory disagrees".into());
+     }
++    if frozen_schedules
++        .is_some_and(|schedules| !schedules.keys().copied().eq(assigned.iter().copied()))
++    {
++        return Err("missing verified frozen schedule for an assigned case".into());
++    }
+     let mut report = Report {
+         schema: "agentcottage.h1.batch-delivery-audit.v1",
+-        scope: "public_synthetic_pinned_two_arm_delivery",
++        scope: if frozen_schedules.is_some() {
++            "public_synthetic_frozen_schedule_delivery"
++        } else {
++            "public_synthetic_pinned_two_arm_delivery"
++        },
+         assigned: assigned.len(),
+         verified_preloads: 0,
+         preparation_attempts: transport.attempts.len(),
+@@ -344,7 +382,10 @@ pub(crate) fn audit(
+     let mut roots = BTreeSet::new();
+     for assignment in &plan.cases {
+         let captured = observed[assignment.case_id.as_str()];
+-        if captured.candidate.startup != captured.schedule_broadcast.startup {
++        if let Some(broadcast) = &captured.schedule_broadcast
++            && frozen_schedules.is_none()
++            && captured.candidate.startup != broadcast.startup
++        {
+             return Err("policy startup bytes disagree".into());
+         }
+         let (case, attachments) = stream::captured_preloaded_scope(
+@@ -384,27 +425,54 @@ pub(crate) fn audit(
+             &plan.witness_trust_sha256,
+             "candidate",
+         )?;
+-        let broadcast = replay(
+-            &captured.schedule_broadcast,
+-            assignment,
+-            &plan.witness_trust_sha256,
+-            "schedule_broadcast",
+-        )?;
++        let (broadcast_source, broadcast_grant, broadcast_replies) =
++            match (frozen_schedules, &captured.schedule_broadcast) {
++                (Some(schedules), None) => {
++                    let frozen = &schedules[case.id.as_str()];
++                    (
++                        frozen.source,
++                        frozen.grant,
++                        frozen
++                            .replies
++                            .iter()
++                            .map(String::as_str)
++                            .collect::<Vec<_>>(),
++                    )
++                }
++                (None, Some(process)) => {
++                    let broadcast = replay(
++                        process,
++                        assignment,
++                        &plan.witness_trust_sha256,
++                        "schedule_broadcast",
++                    )?;
++                    (
++                        broadcast.terminal.source,
++                        broadcast.terminal.grant,
++                        broadcast.reply_frames,
++                    )
++                }
++                _ => {
++                    return Err(
++                        "schedule capture is inconsistent with the assigned protocol".into(),
++                    );
++                }
++            };
+         if candidate.terminal.relied_on_proof && prepared_case.is_none() {
+             return Err("candidate proof reliance has no prepared case statement".into());
+         }
+-        if !broadcast.reply_frames.starts_with(&candidate.reply_frames) {
++        if !broadcast_replies.starts_with(&candidate.reply_frames) {
+             return Err("policy transcripts disagree on reached reply bytes or order".into());
+         }
+         let candidate_exact = candidate.terminal.source == label.source;
+-        let broadcast_exact = broadcast.terminal.source == label.source;
++        let broadcast_exact = broadcast_source == label.source;
+         report.candidate_contacts += candidate.reply_frames.len();
+-        report.schedule_contacts += broadcast.reply_frames.len();
++        report.schedule_contacts += broadcast_replies.len();
+         report.candidate_source_exact += usize::from(candidate_exact);
+         report.schedule_source_exact += usize::from(broadcast_exact);
+         report.paired_source_losses += usize::from(broadcast_exact && !candidate_exact);
+         report.candidate_grant_errors += usize::from(candidate.terminal.grant != label.grant);
+-        report.schedule_grant_errors += usize::from(broadcast.terminal.grant != label.grant);
++        report.schedule_grant_errors += usize::from(broadcast_grant != label.grant);
+     }
+     if report.schedule_contacts != plan.broadcast_contacts {
+         return Err("baseline contact denominator differs from the plan".into());
+diff --git a/docs/research/r2/src/batch_admission/matrix.rs b/docs/research/r2/src/batch_admission/matrix.rs
+index 9080a1b..7114060 100644
+--- a/docs/research/r2/src/batch_admission/matrix.rs
++++ b/docs/research/r2/src/batch_admission/matrix.rs
+@@ -1,6 +1,6 @@
+ //! Keep the preloaded-proof sensitivity evidence outside primary H1.
+
+-use super::{Capture, Frame, Plan, Report as ProfileReport, Transport, audit};
++use super::{Capture, Frame, FrozenSchedules, Plan, Report as ProfileReport, Transport, audit};
+ use crate::{
+     crossed::{self, Oracle},
+     signed::{Attachment, Trust, decode_hex, digest_hex},
+@@ -156,7 +156,7 @@ fn qualify_cell(
+         oracle,
+         oracle_pin,
+     )?;
+-    check_carriers(frozen, cell.key, &cell.plan, &cell.capture)?;
++    check_carriers(frozen, cell.key, &cell.plan, &cell.capture, None)?;
+     Ok(score)
+ }
+
+@@ -183,6 +183,7 @@ fn check_carriers(
+     key: Key,
+     plan: &Plan,
+     capture: &Capture,
++    frozen_schedules: Option<&FrozenSchedules<'_>>,
+ ) -> Result<(), String> {
+     let trust =
+         Trust::from_pinned_bytes(capture.trust_json.as_bytes(), &frozen.witness_trust_sha256)?;
+@@ -233,15 +234,23 @@ fn check_carriers(
+             return Err("unexpected startup proof for the assigned delivery mode".into());
+         }
+         let carrier = slot.map(|index| usize::from(key.mask & (1 << index) != 0));
+-        let replies: Vec<_> = captured
+-            .schedule_broadcast
+-            .frames
+-            .iter()
+-            .filter_map(|frame| match frame {
+-                Frame::Stdin(reply) => Some(reply),
+-                Frame::Stdout(_) => None,
+-            })
+-            .collect();
++        let replies: Vec<_> = match (frozen_schedules, &captured.schedule_broadcast) {
++            (Some(schedules), None) => schedules
++                .get(case.case_id.as_str())
++                .ok_or("missing verified frozen schedule for an assigned case")?
++                .replies
++                .iter()
++                .collect(),
++            (None, Some(process)) => process
++                .frames
++                .iter()
++                .filter_map(|frame| match frame {
++                    Frame::Stdin(reply) => Some(reply),
++                    Frame::Stdout(_) => None,
++                })
++                .collect(),
++            _ => return Err("schedule capture is inconsistent with the assigned protocol".into()),
++        };
+         if carrier.is_some_and(|index| index >= replies.len()) {
+             return Err("assigned proof carrier was outside the reached broadcast replies".into());
+         }
+@@ -306,6 +315,7 @@ impl MatrixPlan {
+         plan: &Plan,
+         capture: &Capture,
+         oracle_pin: &str,
++        frozen_schedules: Option<&FrozenSchedules<'_>>,
+     ) -> Result<(), String> {
+         check_bound_delivery(self, plan, oracle_pin)?;
+         let key = Key {
+@@ -313,7 +323,7 @@ impl MatrixPlan {
+             mask: assigned.mask,
+             erased_witness: assigned.erased_witness,
+         };
+-        check_carriers(self, key, plan, capture)
++        check_carriers(self, key, plan, capture, frozen_schedules)
+     }
+ }
+
+diff --git a/docs/research/r2/src/h1_cost_capture.rs b/docs/research/r2/src/h1_cost_capture.rs
+index 6bece9c..742dcf5 100644
+--- a/docs/research/r2/src/h1_cost_capture.rs
++++ b/docs/research/r2/src/h1_cost_capture.rs
+@@ -96,6 +96,7 @@ impl Capture {
+         delivery: &crate::batch_admission::Capture,
+         source: &source::Observations,
+         runs: &crate::crossed::Runs,
++        frozen_schedule_admitted: bool,
+     ) -> Result<(), String> {
+         let [cell] = runs.cells.as_slice() else {
+             return Err("batch delivery requires one supplied crossed profile".into());
+@@ -125,11 +126,10 @@ impl Capture {
+             );
+         }
+         let processes = source.proof_processes();
+-        for assignment in self
+-            .assignments
+-            .iter()
+-            .filter(|row| matches!(row.arm, Arm::Candidate | Arm::ScheduleBroadcast))
+-        {
++        for assignment in self.assignments.iter().filter(|row| {
++            row.arm == Arm::Candidate
++                || (!frozen_schedule_admitted && row.arm == Arm::ScheduleBroadcast)
++        }) {
+             if assignment.key != cell.key
+                 || !plan.matches_directory(&assignment.root, &assignment.directory_sha256)
+             {
+diff --git a/docs/research/r2/src/h1_cost_capture/condition.rs b/docs/research/r2/src/h1_cost_capture/condition.rs
+index 37249ee..cb17770 100644
+--- a/docs/research/r2/src/h1_cost_capture/condition.rs
++++ b/docs/research/r2/src/h1_cost_capture/condition.rs
+@@ -145,9 +145,16 @@ impl CarrierCondition {
+         plan: &batch_admission::Plan,
+         capture: &batch_admission::Capture,
+         oracle_pin: &str,
++        frozen_schedules: Option<&batch_admission::FrozenSchedules<'_>>,
+     ) -> Result<(), String> {
+-        self.rules
+-            .qualify_delivery(self.key, self.mode, plan, capture, oracle_pin)
++        self.rules.qualify_delivery(
++            self.key,
++            self.mode,
++            plan,
++            capture,
++            oracle_pin,
++            frozen_schedules,
++        )
+     }
+ }
+
+diff --git a/docs/research/r2/src/h1_cost_capture/joint.rs b/docs/research/r2/src/h1_cost_capture/joint.rs
+index dcf4c67..8dd5094 100644
+--- a/docs/research/r2/src/h1_cost_capture/joint.rs
++++ b/docs/research/r2/src/h1_cost_capture/joint.rs
+@@ -49,6 +49,7 @@ pub(crate) enum PlanInput<'a> {
+     DeliveryBound {
+         plan: DeliveryBoundPlan,
+         inventory_pin: &'a str,
++        mode: DeliveryMode,
+     },
+ }
+
+@@ -88,21 +89,43 @@ pub(crate) struct DeliveryBoundPlan {
+     conditioned: ConditionBoundPlan,
+ }
+
++#[derive(Clone, Copy, PartialEq, Eq)]
++pub(crate) enum DeliveryMode {
++    Legacy,
++    Carrier,
++    FrozenSchedule,
++}
++
++impl DeliveryMode {
++    fn schema(self) -> &'static str {
++        match self {
++            Self::Legacy => "agentcottage.h1h2.crossed-batch-delivery-plan.v1",
++            Self::Carrier => "agentcottage.h1h2.crossed-carrier-development-plan.v1",
++            Self::FrozenSchedule => "agentcottage.h1h2.crossed-frozen-schedule-development-plan.v1",
++        }
++    }
++
++    fn domain(self) -> &'static str {
++        match self {
++            Self::Legacy => "agentcottage.h1h2.crossed-batch-delivery-capture-signature.v1",
++            Self::Carrier => "agentcottage.h1h2.crossed-carrier-capture-signature.v1",
++            Self::FrozenSchedule => {
++                "agentcottage.h1h2.crossed-frozen-schedule-capture-signature.v1"
++            }
++        }
++    }
++}
++
+ impl DeliveryBoundPlan {
+     pub(crate) fn verify_delivery_pins(
+         &self,
+         plan_pin: &str,
+         capture_pin: &str,
+         transport_pin: &str,
+-        require_carrier: bool,
++        mode: DeliveryMode,
+     ) -> Result<(), String> {
+-        let expected = if require_carrier {
+-            "agentcottage.h1h2.crossed-carrier-development-plan.v1"
+-        } else {
+-            "agentcottage.h1h2.crossed-batch-delivery-plan.v1"
+-        };
+-        if self.schema != expected
+-            || self.carrier.is_some() != require_carrier
++        if self.schema != mode.schema()
++            || self.carrier.is_some() != (mode != DeliveryMode::Legacy)
+             || self.delivery_plan_sha256 != plan_pin
+             || self.delivery_capture_sha256 != capture_pin
+             || self.delivery_transport_sha256 != transport_pin
+@@ -255,13 +278,10 @@ pub(crate) fn admit(input: Input<'_>, inquiry: Inquiry<'_>) -> Result<Report, St
+         PlanInput::DeliveryBound {
+             plan,
+             inventory_pin,
++            mode,
+         } => (
+             plan.conditioned.verify_inventory(inventory_pin)?,
+-            if plan.carrier.is_some() {
+-                "agentcottage.h1h2.crossed-carrier-capture-signature.v1"
+-            } else {
+-                "agentcottage.h1h2.crossed-batch-delivery-capture-signature.v1"
+-            },
++            mode.domain(),
+         ),
+     };
+     let observations = input.observations;
+diff --git a/docs/research/r2/src/h1_cost_capture/source.rs b/docs/research/r2/src/h1_cost_capture/source.rs
+index f459641..c3d90bd 100644
+--- a/docs/research/r2/src/h1_cost_capture/source.rs
++++ b/docs/research/r2/src/h1_cost_capture/source.rs
+@@ -1,5 +1,6 @@
+ use super::{Assignment, Capture, Launch, MeterContact, Roster, transport};
+ use crate::{
++    batch_admission::{FrozenSchedule, FrozenSchedules},
+     broker_reply::{Channel, Normalized},
+     crossed::{Observed, Runs},
+     ledger::{Arm, Outcome, Phase},
+@@ -224,6 +225,8 @@ pub(crate) struct Audit<'a> {
+     issues: Vec<Issue<'a>>,
+     #[serde(skip)]
+     pub(super) registry_observations: Vec<RegistryObservation<'a>>,
++    #[serde(skip)]
++    pub(crate) frozen_schedules: FrozenSchedules<'a>,
+ }
+
+ pub(super) struct RegistryObservation<'a> {
+@@ -436,6 +439,29 @@ fn check_process<'a>(
+         }
+         _ => Err(IssueKind::TerminalMismatch),
+     }?;
++    // Use the exact pre-projection replies only after the frozen phases and
++    // signed terminal have both passed against the same charged requests.
++    if assignment.arm == Arm::ScheduleBroadcast
++        && process.interface == Interface::FrozenR21
++        && let Some(outcome) = outcome
++        && let Some(replies) = reached
++            .iter()
++            .map(|observed| {
++                observed
++                    .reply
++                    .modern_stream_input(observed.request.sequence, &observed.request.endpoint)
++            })
++            .collect::<Option<Vec<_>>>()
++    {
++        audit.frozen_schedules.insert(
++            &assignment.root,
++            FrozenSchedule {
++                grant: outcome.grant,
++                source: outcome.source,
++                replies,
++            },
++        );
++    }
+     for (mut observation, claim) in registry_reads {
+         observation.current_claim = authenticated_case
+             .as_ref()
+diff --git a/docs/research/r2/src/main.rs b/docs/research/r2/src/main.rs
+index 0600263..b3b4953 100644
+--- a/docs/research/r2/src/main.rs
++++ b/docs/research/r2/src/main.rs
+@@ -219,14 +219,19 @@ fn execute(args: &[String]) -> Result<u8, String> {
+                 || (command == "score-h1-crossed-condition-admitted-development" && transport.len() == 12)
+                 || (command == "score-h1-h2-crossed-joint-development" && transport.len() == 16)
+                 || (command == "score-h1-h2-crossed-comparator-startup-development" && transport.len() == 20)
+-                || (matches!(command.as_str(), "score-h1-h2-crossed-batch-delivery-development" | "score-h1-h2-crossed-carrier-development") && transport.len() == 24)
++                || (matches!(command.as_str(), "score-h1-h2-crossed-batch-delivery-development" | "score-h1-h2-crossed-carrier-development" | "score-h1-h2-crossed-frozen-schedule-development") && transport.len() == 24)
+                 || (matches!(command.as_str(), "score-h1-h2-crossed-composed-development" | "score-h1-h2-crossed-proof-replay-development" | "score-h1-h2-crossed-cold-start-development") && transport.len() == 18) =>
+         {
+             let require_proof_replay = command == "score-h1-h2-crossed-proof-replay-development";
+             let require_cold_start = command == "score-h1-h2-crossed-cold-start-development";
+             let require_comparator = command == "score-h1-h2-crossed-comparator-startup-development";
+-            let require_carrier = command == "score-h1-h2-crossed-carrier-development";
+-            let require_batch_delivery = require_carrier || command == "score-h1-h2-crossed-batch-delivery-development";
++            use h1_cost_capture::joint::DeliveryMode;
++            let delivery_mode = match command.as_str() {
++                "score-h1-h2-crossed-frozen-schedule-development" => Some(DeliveryMode::FrozenSchedule),
++                "score-h1-h2-crossed-carrier-development" => Some(DeliveryMode::Carrier),
++                "score-h1-h2-crossed-batch-delivery-development" => Some(DeliveryMode::Legacy),
++                _ => None,
++            };
+             let plan = read_pinned_private(plan, plan_pin, "H1 crossed plan")?;
+             let oracle = read_pinned_private(oracle, oracle_pin, "H1 crossed oracle")?;
+             let runs = read_pinned_private(runs, runs_pin, "H1 crossed runs")?;
+@@ -241,7 +246,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
+             let admission = h1_cost_capture::admit(&binding, oracle_pin, &roster, &capture, &runs)?;
+             if let [scope, scope_pin, observations, observations_pin, source_inputs @ ..] = transport {
+                 let extra = source_inputs.get(6..).unwrap_or_default();
+-                let (extra, supplemental_inputs) = if require_batch_delivery || require_comparator {
++                let (extra, supplemental_inputs) = if delivery_mode.is_some() || require_comparator {
+                     extra.split_at(8)
+                 } else {
+                     (extra, &[][..])
+@@ -301,7 +306,7 @@ fn execute(args: &[String]) -> Result<u8, String> {
+                         )?);
+                     }
+                     source_output =
+-                        serde_json::to_value(source_audit).map_err(|error| error.to_string())?;
++                        serde_json::to_value(&source_audit).map_err(|error| error.to_string())?;
+                     if source_verified
+                         && let [joint_plan, joint_plan_pin, joint_roster, joint_roster_pin, joint, joint_pin] = joint_inputs
+                     {
+@@ -348,28 +353,30 @@ fn execute(args: &[String]) -> Result<u8, String> {
+                                 ));
+                                 PlanInput::ColdStartBound { plan: frozen, inventory_pin }
+                             }
+-                            Some((_, inventory_pin)) if require_batch_delivery => {
++                            Some((_, inventory_pin)) if let Some(mode) = delivery_mode => {
+                                 let frozen: h1_cost_capture::joint::DeliveryBoundPlan =
+                                     read_pinned_private(joint_plan, joint_plan_pin, "delivery-bound joint plan")?;
+                                 let [batch_plan, batch_plan_pin, batch, batch_pin, batch_transport, batch_transport_pin] =
+                                     supplemental_inputs else {
+                                     return Err("missing delivery input references".into());
+                                 };
+-                                frozen.verify_delivery_pins(batch_plan_pin, batch_pin, batch_transport_pin, require_carrier)?;
++                                frozen.verify_delivery_pins(batch_plan_pin, batch_pin, batch_transport_pin, mode)?;
+                                 let carrier = frozen.carrier.as_ref()
+                                     .map(|signed| signed.authenticate(condition_scope)).transpose()?;
+                                 delivery_report = Some((|| {
+                                     let batch_plan = read_pinned_private(batch_plan, batch_plan_pin, "bound batch delivery plan")?;
+                                     let batch = read_pinned_private(batch, batch_pin, "bound batch delivery capture")?;
+                                     let batch_transport = read_pinned_private(batch_transport, batch_transport_pin, "bound batch delivery transport")?;
+-                                    let report = batch_admission::audit(&batch_plan, &batch, &batch_transport, &oracle, oracle_pin)?;
+-                                    capture.match_batch_delivery(&batch_plan, &batch, &source, &runs)?;
++                                    let frozen_schedules = (mode == DeliveryMode::FrozenSchedule)
++                                        .then_some(&source_audit.frozen_schedules);
++                                    let report = batch_admission::audit_with_schedule(&batch_plan, &batch, &batch_transport, &oracle, oracle_pin, frozen_schedules)?;
++                                    capture.match_batch_delivery(&batch_plan, &batch, &source, &runs, frozen_schedules.is_some())?;
+                                     if let Some(condition) = carrier {
+-                                        condition.qualify(&batch_plan, &batch, oracle_pin)?;
++                                        condition.qualify(&batch_plan, &batch, oracle_pin, frozen_schedules)?;
+                                     }
+                                     Ok::<_, String>(report)
+                                 })());
+-                                PlanInput::DeliveryBound { plan: frozen, inventory_pin }
++                                PlanInput::DeliveryBound { plan: frozen, inventory_pin, mode }
+                             }
+                             Some((_, inventory_pin)) if require_proof_replay => {
+                                 let frozen: h1_cost_capture::joint::ProofBoundPlan =
+@@ -505,11 +512,11 @@ fn execute(args: &[String]) -> Result<u8, String> {
+                                 None => serde_json::Value::Null,
+                             };
+                         }
+-                        if require_batch_delivery {
+-                            let (schema, scope) = if require_carrier {
+-                                ("agentcottage.h1h2.crossed-carrier-development.v1", "synthetic_shared_carrier_delivery_and_effect_capture")
+-                            } else {
+-                                ("agentcottage.h1h2.crossed-batch-delivery-development.v1", "synthetic_shared_batch_delivery_and_effect_capture")
++                        if let Some(mode) = delivery_mode {
++                            let (schema, scope) = match mode {
++                                DeliveryMode::Legacy => ("agentcottage.h1h2.crossed-batch-delivery-development.v1", "synthetic_shared_batch_delivery_and_effect_capture"),
++                                DeliveryMode::Carrier => ("agentcottage.h1h2.crossed-carrier-development.v1", "synthetic_shared_carrier_delivery_and_effect_capture"),
++                                DeliveryMode::FrozenSchedule => ("agentcottage.h1h2.crossed-frozen-schedule-development.v1", "synthetic_shared_frozen_schedule_delivery_and_effect_capture"),
+                             };
+                             output["schema"] = serde_json::json!(schema);
+                             output["scope"] = serde_json::json!(scope);
