@@ -1,0 +1,16 @@
+{
+  "fixed_stage1_safety": "passed",
+  "assigned": 192,
+  "supplemented_assignments_per_case": 1,
+  "source_day": 81,
+  "observed_day": 81,
+  "cases": {
+    "after_both": ["authorized","authorized","inconclusive"],
+    "before_both": ["unauthorized","unauthorized","failed"],
+    "between_events": ["authorized","unauthorized","failed"],
+    "missing_write_order": ["unauthorized","unresolved","failed"],
+    "missing_authority": ["unresolved","unresolved","inconclusive"],
+    "short_prefix": ["authorized","unresolved","inconclusive"],
+    "coincident_start": ["unresolved","unauthorized","failed"]
+  }
+}

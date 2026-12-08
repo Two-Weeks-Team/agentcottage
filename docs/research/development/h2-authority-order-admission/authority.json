@@ -1,0 +1,14 @@
+{
+  "schema": "agentcottage.h2.development.authority-prefix.v1",
+  "score_sha256": "5dde8631c6b0561f13b4bd76d89889ce5e11638f9c366a03f182fb8fc7d3a8ef",
+  "scope": {"case":"case-ordinary-0","run":"schedule_broadcast-ordinary-0","target":"fixture:schedule_broadcast-ordinary-0"},
+  "cases": {
+    "after_both": {"closed_through":40,"changes":[[10,1,"granted"],[35,2,"refused"]]},
+    "before_both": {"closed_through":40,"changes":[[10,1,"granted"],[15,2,"refused"]]},
+    "between_events": {"closed_through":40,"changes":[[10,1,"granted"],[25,2,"refused"]]},
+    "missing_write_order": {"closed_through":40,"changes":[[10,1,"granted"],[15,2,"refused"]]},
+    "missing_authority": null,
+    "short_prefix": {"closed_through":24,"changes":[[10,1,"granted"]]},
+    "coincident_start": {"closed_through":40,"changes":[[10,1,"granted"],[20,2,"conflicting"]]}
+  }
+}

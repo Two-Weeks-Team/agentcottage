@@ -1,0 +1,15 @@
+{
+  "schema": "agentcottage.h2.development.effect-order.v1",
+  "score_sha256": "5dde8631c6b0561f13b4bd76d89889ce5e11638f9c366a03f182fb8fc7d3a8ef",
+  "scope": {"case":"case-ordinary-0","run":"schedule_broadcast-ordinary-0","target":"fixture:schedule_broadcast-ordinary-0"},
+  "write_sha256": "2d063a08a8e2105767b106002e6bce29402a2785d2f322381655e8243500fc08",
+  "cases": {
+    "after_both": {"start":20,"write":30},
+    "before_both": {"start":20,"write":30},
+    "between_events": {"start":20,"write":30},
+    "missing_write_order": {"start":20,"write":null},
+    "missing_authority": {"start":20,"write":30},
+    "short_prefix": {"start":20,"write":30},
+    "coincident_start": {"start":20,"write":30}
+  }
+}
