@@ -1,5 +1,5 @@
 use crate::{Error, FixtureCaller, Ledger, WikiOperation, WikiScope, Window, sha256, wiki};
-use rusqlite::{Connection, OptionalExtension, params};
+use rusqlite::{Connection, OptionalExtension, Transaction, params};
 
 #[derive(Debug, Clone)]
 pub struct CaseSpec {
@@ -177,31 +177,7 @@ impl Ledger {
         now: i64,
     ) -> Result<(), Error> {
         let tx = self.write_transaction()?;
-        let case = active_case(&tx, &request.case_id, now)?;
-        require_owner(&case, owner)?;
-        require_start_grant(&tx, &request.case_id, &request.grant_id, None, now)?;
-        if case.target != request.target.id {
-            return Err(Error::TargetChanged);
-        }
-        require_source_version(&tx, &case, request.source, now)?;
-        let inserted = tx.execute(
-            "INSERT INTO case_approvals
-                (id, case_id, grant_id, source_revision, source_digest, target_digest, approved_at)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
-             ON CONFLICT (id) DO NOTHING",
-            params![
-                request.id,
-                request.case_id,
-                request.grant_id,
-                request.source.revision,
-                request.source.digest,
-                request.target.digest,
-                now,
-            ],
-        )?;
-        if inserted == 0 {
-            return Err(Error::CaseApprovalExists);
-        }
+        record_approval(&tx, owner, request, now)?;
         tx.commit()?;
         Ok(())
     }
@@ -217,14 +193,59 @@ impl Ledger {
         now: i64,
     ) -> Result<(), Error> {
         let tx = self.connection.unchecked_transaction()?;
-        let approval = load_approval(&tx, case_id, approval_id, now)?;
-        let case = active_case(&tx, case_id, now)?;
-        require_start_grant(&tx, case_id, &approval.grant_id, Some(executor), now)?;
-        if current_target.id != case.target || current_target.digest != approval.target_digest {
-            return Err(Error::TargetChanged);
-        }
-        require_source_version(&tx, &case, approval.source, now)
+        verify_case_start(&tx, executor, case_id, approval_id, current_target, now)
     }
+}
+
+pub(crate) fn record_approval(
+    connection: &Transaction<'_>,
+    owner: &FixtureCaller,
+    request: &CaseApproval,
+    now: i64,
+) -> Result<(), Error> {
+    let case = active_case(connection, &request.case_id, now)?;
+    require_owner(&case, owner)?;
+    require_start_grant(connection, &request.case_id, &request.grant_id, None, now)?;
+    if case.target != request.target.id {
+        return Err(Error::TargetChanged);
+    }
+    require_source_version(connection, &case, request.source, now)?;
+    let inserted = connection.execute(
+        "INSERT INTO case_approvals
+                (id, case_id, grant_id, source_revision, source_digest, target_digest, approved_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+             ON CONFLICT (id) DO NOTHING",
+        params![
+            request.id,
+            request.case_id,
+            request.grant_id,
+            request.source.revision,
+            request.source.digest,
+            request.target.digest,
+            now,
+        ],
+    )?;
+    if inserted == 0 {
+        return Err(Error::CaseApprovalExists);
+    }
+    Ok(())
+}
+
+pub(crate) fn verify_case_start(
+    connection: &Connection,
+    executor: &FixtureCaller,
+    case_id: &str,
+    approval_id: &str,
+    current_target: &TargetSnapshot,
+    now: i64,
+) -> Result<(), Error> {
+    let approval = load_approval(connection, case_id, approval_id, now)?;
+    let case = active_case(connection, case_id, now)?;
+    require_start_grant(connection, case_id, &approval.grant_id, Some(executor), now)?;
+    if current_target.id != case.target || current_target.digest != approval.target_digest {
+        return Err(Error::TargetChanged);
+    }
+    require_source_version(connection, &case, approval.source, now)
 }
 
 struct ActiveCase {
