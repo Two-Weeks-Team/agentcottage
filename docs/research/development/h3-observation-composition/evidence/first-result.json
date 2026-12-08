@@ -1,0 +1,77 @@
+{
+  "assigned_slots": 36,
+  "complete_blocks": 0,
+  "empirical_episodes_admitted": 0,
+  "first_block": {
+    "current_context": {
+      "active": {
+        "high": 50000,
+        "low": 50000
+      },
+      "cost": {
+        "high": 60,
+        "low": 40
+      },
+      "passive_ms": 80000,
+      "verified_acceptable": 0
+    },
+    "history_matched": {
+      "active": {
+        "high": 600000,
+        "low": 0
+      },
+      "cost": {
+        "high": 2000,
+        "low": 0
+      },
+      "passive_ms": 0,
+      "verified_acceptable": 0
+    },
+    "staffed": {
+      "active": {
+        "high": 40000,
+        "low": 40000
+      },
+      "cost": {
+        "high": 0,
+        "low": 0
+      },
+      "passive_ms": 20000,
+      "verified_acceptable": 1
+    }
+  },
+  "first_block_contrasts": {
+    "current_context": {
+      "cost": {
+        "high": "-40",
+        "low": "-60"
+      },
+      "quality": {
+        "high": "-22",
+        "low": "-22"
+      },
+      "time": {
+        "high": "0",
+        "low": "0"
+      }
+    },
+    "history_matched": {
+      "cost": {
+        "high": "0",
+        "low": "-2000"
+      },
+      "quality": {
+        "high": "-22",
+        "low": "-22"
+      },
+      "time": {
+        "high": "200000",
+        "low": "-2200000"
+      }
+    }
+  },
+  "paired_blocks": 6,
+  "scope": "synthetic_h3_test_module_only",
+  "unresolved_critical_incidents": 1,
+  "verified_fixture_cases": 1
+}

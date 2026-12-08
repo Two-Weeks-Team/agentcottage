@@ -1,0 +1,50 @@
++ set -eu
++++ dirname -- docs/research/development/h3-observation-composition/replay.sh
+++ CDPATH=
+++ cd -- docs/research/development/h3-observation-composition
+++ pwd
++ lane=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-observation-composition
++ repo=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
++ binary=/private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility
++ out=/private/tmp/agentcottage-h3-compose.lKTXIe6a/composed
++ mkdir /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed
++ timeout 35 python3 -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-observation-composition/prepare_fixture.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/fixture
++ plan=/private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/fixture/plan.json
++ observation=/private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/fixture/observations.json
+++ shasum -a 256 /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/fixture/plan.json
+++ cut -d ' ' -f 1
++ plan_sha=b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629
+++ shasum -a 256 /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/fixture/observations.json
+++ cut -d ' ' -f 1
++ observation_sha=1118446b226941431f9bdfbdcc6559ef6debbcf0fab0bfe72fbafbcae944e98f
++ timeout 20 python3 -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-observation-composition/verify.py /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/fixture /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/fixture/observations.json 1118446b226941431f9bdfbdcc6559ef6debbcf0fab0bfe72fbafbcae944e98f
++ timeout 20 python3 -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-observation-composition/test_verify.py /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/fixture -v
++ for operation in describe prepare-contrasts
++ result=0
++ timeout 10 /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility describe /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/fixture/plan.json b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629 /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/fixture/observations.json 1118446b226941431f9bdfbdcc6559ef6debbcf0fab0bfe72fbafbcae944e98f
++ result=2
++ printf '%s\n' 2
++ test 2 = 2
++ test '!' -s /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/describe.stdout
++ rg -qx 'descriptive feasibility requires independently observed work episodes' /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/describe.stderr
++ for operation in describe prepare-contrasts
++ result=0
++ timeout 10 /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility prepare-contrasts /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/fixture/plan.json b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629 /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/fixture/observations.json 1118446b226941431f9bdfbdcc6559ef6debbcf0fab0bfe72fbafbcae944e98f
++ result=2
++ printf '%s\n' 2
++ test 2 = 2
++ test '!' -s /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/prepare-contrasts.stdout
++ rg -qx 'descriptive feasibility requires independently observed work episodes' /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/prepare-contrasts.stderr
++ crate=docs/research/h3-feasibility
+++ python3 -B -c 'import json,sys; print(json.load(open(sys.argv[1]))["h3_source"])' /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-observation-composition/contract.json
++ head=aee851c8e3a3714a056a48d5325200a960f596fc
++ mkdir /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/source
++ git -C /Users/kimsejun/orca/workspaces/agentcottage/independent-validation archive aee851c8e3a3714a056a48d5325200a960f596fc -- docs/research/h3-feasibility
++ tar -xf /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/rust-source.tar -C /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/source
++ cat /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-observation-composition/probe.rs
++ H3_COMPOSITION_PLAN=/private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/fixture/plan.json
++ H3_COMPOSITION_OBSERVATIONS=/private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/fixture/observations.json
++ timeout 60 cargo test --locked --offline --manifest-path /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/source/docs/research/h3-feasibility/Cargo.toml --target-dir /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/target -- --nocapture
++ rg -N '^synthetic-composition ' /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/rust.log
++ cut -d ' ' -f 2-
++ timeout 10 python3 -B /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h3-observation-composition/check_probe.py /private/tmp/agentcottage-h3-compose.lKTXIe6a/composed/first-probe.json

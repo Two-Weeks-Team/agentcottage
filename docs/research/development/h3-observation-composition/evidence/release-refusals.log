@@ -1,0 +1,6 @@
+argv: /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility describe /private/tmp/agentcottage-h3-compose.lKTXIe6a/first/plan.json b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629 /private/tmp/agentcottage-h3-compose.lKTXIe6a/first/observations.json 1118446b226941431f9bdfbdcc6559ef6debbcf0fab0bfe72fbafbcae944e98f
+exit=2, stdout_bytes=       0
+descriptive feasibility requires independently observed work episodes
+argv: /private/tmp/agentcottage-h3-allocation-freeze.JSyk7X/target/release/agentcottage-h3-feasibility prepare-contrasts /private/tmp/agentcottage-h3-compose.lKTXIe6a/first/plan.json b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629 /private/tmp/agentcottage-h3-compose.lKTXIe6a/first/observations.json 1118446b226941431f9bdfbdcc6559ef6debbcf0fab0bfe72fbafbcae944e98f
+exit=2, stdout_bytes=       0
+descriptive feasibility requires independently observed work episodes

@@ -1,0 +1,9 @@
+argv: python3 -B docs/research/development/h3-observation-composition/test_verify.py /private/tmp/agentcottage-h3-compose.lKTXIe6a/first -v
+test_admitted_projection (__main__.ProjectionOracle.test_admitted_projection) ... ok
+test_repinned_source_disagreements (__main__.ProjectionOracle.test_repinned_source_disagreements) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.469s
+
+OK
+exit=0
