@@ -1,0 +1,27 @@
+{
+  "scope": "working_addendum_disclosed_development_and_separately_scored_history",
+  "technical_evidence_cutoff": "a3ba6b5c2fb4d68c502267198117df90e6a5949f",
+  "empirical_endpoints_added": 0,
+  "external_review": "open",
+  "H1": {
+    "historical_R2_combined_gate": "rejected",
+    "historical_R21_combined_gate": "rejected",
+    "working_prospective_verdict": "inconclusive",
+    "comparison_study": "open",
+    "representative_field_study": "open"
+  },
+  "H2": {
+    "historical_R2_fixture_comparison": "supported",
+    "historical_R21_fixture_comparison": "supported",
+    "working_prospective_verdict": "inconclusive",
+    "fresh_comparison_and_all_assigned_safety": "open"
+  },
+  "M2": {
+    "paired_one_effect_and_successor": "open"
+  },
+  "H3": {
+    "working_prospective_verdict": "inconclusive",
+    "consented_feasibility_and_coverage_calibration": "open",
+    "real_confirmation": "open"
+  }
+}

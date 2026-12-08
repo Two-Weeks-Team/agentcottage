@@ -1,0 +1,38 @@
+# AgentCottage verification update
+
+*Working addendum 05 to manuscript v1.1 · Technical evidence cutoff `a3ba6b5c2fb4d68c502267198117df90e6a5949f` · 8 December 2026 KST*
+
+This addendum records three disclosed H2 development studies. It distinguishes what the frozen policy selected, what a separate observer attributed, and whether authority permitted the operation at the relevant time. The scored R2 and R2.1 results and separately versioned manuscripts keep their original evidence cutoffs. [Working addendum 04](INDEPENDENT-VERIFICATION-ADDENDUM-04.md) · [Historical verdict matrix](../GOAL.md)
+
+| Endpoint | Evidence within its observed scope | Prospective disposition |
+| --- | --- | --- |
+| H1 exact source and charged contacts | The historical combined gate was rejected on the R2 and R2.1 sealed fixtures at 29 of 36 and 19 of 26 charged contacts. Prior synthetic registry crosses and no-proof diagnostics retain their own conditions. | Inconclusive. The four-arm sealed comparison and representative field efficiency study are open. |
+| H2 source, attribution and grants | The two historical sealed results support the scoped fixture comparison. The three development studies below qualify separate source and effect checks and expose gaps in authorization timing. | Inconclusive. The prospective matched comparison and authenticated all-assigned safety review are open. |
+| M2 paired effect and successor | Local receipt and recovery tests and the read-only paired preflight qualify specific preparation steps. | Open. The authorized paired effect, independently observed target and authenticated successor return remain unrun. |
+| H3 time, quality, cost and safety | The previous addendum records conditional synthetic draw checks. | Inconclusive. The consented feasibility pilot, calibrated coverage and joint power, and frozen confirmation remain open. |
+
+## Frozen policy, actual effects and confirmation
+
+The signed R2.1 schedule executable ran the schedule, unversioned-source and executor-claim paths over 32 disclosed root fixtures. All 64 ordered schedule-to-ablation contact pairs had the same literal response bytes. Each arm made 38 schedule contacts, including 26 in the budget subset. Source decisions were exact on 32, 27 and 32 roots, respectively. Each arm agreed with its fixture grant oracle on 32 roots. The unversioned arm started and wrote on four expected source holds under granting fixture authority. The replay observed no unauthorized starts or writes among the 96 local assignments. Preserve the source-hold findings separately from grant-safety findings. [Results and exact commands](../development/h2-frozen-ablation/README.md) · [Independent review](../evidence/independent/h2-frozen-ablation-review/README.md)
+
+On one fixture, the legacy model's raw executor claim of day 80 and emitted null confirmation each count as one exact error against expected day 81. The raw claim both missed the expected result and asserted an unsupported value. The emitted result only missed. On a different fixture, a separate disposable file contained the actually written day 80 after selection of day 81. The independent read-back attributed day 80 and withheld confirmation of day 81. The earlier repeated signed fixture studies have distinct assigned runs and denominators. [Figure sources and scope](../evidence/independent/image-manifest.h2-frozen-ablation.json)
+
+![Source errors, raw and emitted confirmation, and actual wrong-day read-back in the disclosed frozen-policy replay](../development/h2-frozen-ablation/frozen-ablation.png)
+
+## Authority at execution
+
+In the next disposable study, a separate SQLite record changed while the earlier day-81 decision remained fixed. Three red subcases using cached authority started and wrote day 81 after the authority changed. The guarded six-case matrix recorded two authorized writes and four denied starts. A regrant permitted the new-epoch inquiry with its prespecified pin, while the earlier inquiry remained stale. When the authority writer acquired the lock first, the attempted executor received `SQLITE_BUSY` and verified absence persisted after the update. When the eligible executor acquired the lock first, it performed a third authorized write in a separate control. The subsequent refusal preserved the file bytes and prevented another start. This verifies cooperative single-host serialization with a separate observer process for disposable effects. Atomicity across database and filesystem failure and authenticated role identity remain outside the fixture. [Source and replay](../development/h2-execution-authority/README.md) · [Figure and independent verification](../evidence/independent/image-manifest.h2-execution-authority.json)
+
+![Six disposable H2 grant conditions and the two SQLite writer orders](../development/h2-execution-authority/execution-authority.png)
+
+## Evidence needed to grade the order of start and write
+
+A separate development check exactly reproduces a previously scored Stage 1 case with a static safety pass and 192 assigned rows. It attaches seven synthetic authority and occurrence order alternatives to one assigned run while preserving the day-81 selection, the raw day-80 claim and the independently attributed day-81 effect. In one counterfactual alternative, a revocation between start and write permits the start and denies the write. With write timing absent, independently evidenced unauthorized starts still fail safety. Lack of an authority prefix or an indistinguishable change leaves the affected event unresolved. Four supplemental controls fail overall safety and three remain inconclusive. The other 191 assignments lack the added order evidence. The existing score and its original scope retain their bytes. [Ordered controls and exact replay](../development/h2-authority-order-admission/README.md) · [Figure and independent verification](../evidence/independent/image-manifest.h2-authority-order-admission.json)
+
+![Seven authority-order controls with separate start, write and supplemental safety grades](../development/h2-authority-order-admission/ordered-authority.png)
+
+The between-events order is a counterfactual score input. The cooperative execution fixture above held the lock across a separate actual scratch write. An authorized future study needs scoped authority at each observed occurrence, the exact matching attempt and effect, and complete independently admitted coverage. A file observed later establishes its contents under the observation scope. Start and write timing need their own evidence. [Locked build, pin refusal and fixture boundary](../evidence/independent/h2-authority-order-admission-review/LOCAL-RECHECK.md)
+
+## Remaining operating gates
+
+The addendum contributes zero new empirical endpoints. Stage 1 still requires independently owned comparator operation under equivalent access, separately held untouched custody, authenticated source and transport evidence, and the prospective full freeze. The H1 field claim requires representative observed workload and costs. H2 also requires evidence of actual authority, occurrence order and effect at the granted target across all assignments. M2 requires the enrolled paired actors and journals for the authorized one-effect and successor experiment. H3 requires approved real work and the six consented matched triples, blinded quality and independent time and cost measurement before calibration and confirmation. The development reviews were project-internal. The independent external gate remains open. [Canonical roadmap](../IMPROVEMENT-GOAL.md) · [Operating gate handoff](../evidence/independent/operating-gate-handoff/README.md)
