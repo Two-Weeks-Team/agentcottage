@@ -1,0 +1,75 @@
++zsh:15> date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-08T05:24:50Z
++zsh:16> run=first
++zsh:17> timeout 45 python3 -B docs/research/evidence/independent/verification-addendum-07/prepare.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation b2556aa0ddc7933bcff2f46d68bb1f45a6ad814e /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-8b57abc.tar.gz /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-operator-startup-kit-ea6f36a.tar.gz /tmp/agentcottage-addendum-07.fH7lzFSe/first
++zsh:18> timeout 35 python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /tmp/agentcottage-addendum-07.fH7lzFSe/first /tmp/agentcottage-addendum-07.fH7lzFSe/first.tar.gz
++zsh:16> run=replay
++zsh:17> timeout 45 python3 -B docs/research/evidence/independent/verification-addendum-07/prepare.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation b2556aa0ddc7933bcff2f46d68bb1f45a6ad814e /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-8b57abc.tar.gz /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-operator-startup-kit-ea6f36a.tar.gz /tmp/agentcottage-addendum-07.fH7lzFSe/replay
++zsh:18> timeout 35 python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /tmp/agentcottage-addendum-07.fH7lzFSe/replay /tmp/agentcottage-addendum-07.fH7lzFSe/replay.tar.gz
++zsh:20> cmp /tmp/agentcottage-addendum-07.fH7lzFSe/first.json /tmp/agentcottage-addendum-07.fH7lzFSe/replay.json
++zsh:21> cmp /tmp/agentcottage-addendum-07.fH7lzFSe/first.tar.gz /tmp/agentcottage-addendum-07.fH7lzFSe/replay.tar.gz
++zsh:22> mkdir /tmp/agentcottage-addendum-07.fH7lzFSe/envelope /tmp/agentcottage-addendum-07.fH7lzFSe/prior /tmp/agentcottage-addendum-07.fH7lzFSe/operator
++zsh:23> tar -xzf /tmp/agentcottage-addendum-07.fH7lzFSe/first.tar.gz -C /tmp/agentcottage-addendum-07.fH7lzFSe/envelope
++zsh:24> cd /tmp/agentcottage-addendum-07.fH7lzFSe/envelope
++zsh:24> shasum -a 256 -c SHA256SUMS
++zsh:25> embedded_prior=+zsh:25> basename /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-8b57abc.tar.gz
++zsh:25> embedded_prior=/tmp/agentcottage-addendum-07.fH7lzFSe/envelope/AgentCottage-private-review-addendum-06-8b57abc.tar.gz
++zsh:26> embedded_kit=+zsh:26> basename /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-operator-startup-kit-ea6f36a.tar.gz
++zsh:26> embedded_kit=/tmp/agentcottage-addendum-07.fH7lzFSe/envelope/AgentCottage-operator-startup-kit-ea6f36a.tar.gz
++zsh:27> cmp /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-06-8b57abc.tar.gz /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/AgentCottage-private-review-addendum-06-8b57abc.tar.gz
++zsh:28> cmp /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-operator-startup-kit-ea6f36a.tar.gz /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/AgentCottage-operator-startup-kit-ea6f36a.tar.gz
++zsh:29> tar -xzf /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/AgentCottage-private-review-addendum-06-8b57abc.tar.gz -C /tmp/agentcottage-addendum-07.fH7lzFSe/prior
++zsh:30> tar -xzf /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/AgentCottage-operator-startup-kit-ea6f36a.tar.gz -C /tmp/agentcottage-addendum-07.fH7lzFSe/operator
++zsh:31> cd /tmp/agentcottage-addendum-07.fH7lzFSe/prior
++zsh:31> shasum -a 256 -c SHA256SUMS
++zsh:32> cd /tmp/agentcottage-addendum-07.fH7lzFSe/operator
++zsh:32> shasum -a 256 -c SHA256SUMS
++zsh:33> staging=/tmp/agentcottage-addendum-07.fH7lzFSe/envelope/supplement/docs/research/development
++zsh:34> spec=h1-registry-timing-evidence:registry-timing
++zsh:35> source=h1-registry-timing-evidence
++zsh:36> figure=registry-timing
++zsh:37> timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/supplement/docs/research/development/h1-registry-timing-evidence/render.py /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/supplement/docs/research/development/h1-registry-timing-evidence/first.json /tmp/agentcottage-addendum-07.fH7lzFSe/registry-timing.png
++zsh:38> cmp /tmp/agentcottage-addendum-07.fH7lzFSe/registry-timing.png /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/supplement/docs/research/development/h1-registry-timing-evidence/registry-timing.png
++zsh:34> spec=h2-effect-lineage:effect-lineage
++zsh:35> source=h2-effect-lineage
++zsh:36> figure=effect-lineage
++zsh:37> timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/supplement/docs/research/development/h2-effect-lineage/render.py /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/supplement/docs/research/development/h2-effect-lineage/first.json /tmp/agentcottage-addendum-07.fH7lzFSe/effect-lineage.png
++zsh:38> cmp /tmp/agentcottage-addendum-07.fH7lzFSe/effect-lineage.png /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/supplement/docs/research/development/h2-effect-lineage/effect-lineage.png
++zsh:34> spec=h3-cross-cohort:cross-cohort
++zsh:35> source=h3-cross-cohort
++zsh:36> figure=cross-cohort
++zsh:37> timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/supplement/docs/research/development/h3-cross-cohort/render.py /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/supplement/docs/research/development/h3-cross-cohort/first.json /tmp/agentcottage-addendum-07.fH7lzFSe/cross-cohort.png
++zsh:38> cmp /tmp/agentcottage-addendum-07.fH7lzFSe/cross-cohort.png /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/supplement/docs/research/development/h3-cross-cohort/cross-cohort.png
++zsh:34> spec=m2-offline-close:offline-close
++zsh:35> source=m2-offline-close
++zsh:36> figure=offline-close
++zsh:37> timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/supplement/docs/research/development/m2-offline-close/render.py /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/supplement/docs/research/development/m2-offline-close/first.json /tmp/agentcottage-addendum-07.fH7lzFSe/offline-close.png
++zsh:38> cmp /tmp/agentcottage-addendum-07.fH7lzFSe/offline-close.png /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/supplement/docs/research/development/m2-offline-close/offline-close.png
++zsh:40> cmp docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-07.md /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-07.md
++zsh:41> cp -R /tmp/agentcottage-addendum-07.fH7lzFSe/envelope /tmp/agentcottage-addendum-07.fH7lzFSe/tamper
++zsh:42> printf '\n'
++zsh:43> rc=0
++zsh:44> cd /tmp/agentcottage-addendum-07.fH7lzFSe/tamper
++zsh:44> shasum -a 256 -c SHA256SUMS
++zsh:44> rc=1
++zsh:45> test 1 -eq 1
++zsh:46> rg 'ADDENDUM-07.md: FAILED' /tmp/agentcottage-addendum-07.fH7lzFSe/tamper.log
+supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-07.md: FAILED
++zsh:47> printf 'tamper_exit=%d\n' 1
+tamper_exit=1
++zsh:48> shasum -a 256 /tmp/agentcottage-addendum-07.fH7lzFSe/first.tar.gz /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/catalogue.json docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-07.md /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/AgentCottage-private-review-addendum-06-8b57abc.tar.gz /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/AgentCottage-operator-startup-kit-ea6f36a.tar.gz /tmp/agentcottage-addendum-07.fH7lzFSe/cross-cohort.png /tmp/agentcottage-addendum-07.fH7lzFSe/effect-lineage.png /tmp/agentcottage-addendum-07.fH7lzFSe/offline-close.png /tmp/agentcottage-addendum-07.fH7lzFSe/registry-timing.png
+71eed510a274c10b8c20042119e016506b44c36835d336107a1fcbd01e7dca49  /tmp/agentcottage-addendum-07.fH7lzFSe/first.tar.gz
+e4bb411073ba57acfdc151d72e7d70b6444eaefba07f0573416025a2df0cd2f7  /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/catalogue.json
+35e96b3dba5ec36ee3aecdcda7d17ba69bdbd1192a9ee8b541e19d380a932163  docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-07.md
+c2386da753d6ccdc72689bc3dd37eadcfc722b9f612d93851d80c8277c41fdb8  /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/AgentCottage-private-review-addendum-06-8b57abc.tar.gz
+8923d8b6b5effdcc5952f6ebc9aa8598c50621935886e3f142ab78e89584071d  /tmp/agentcottage-addendum-07.fH7lzFSe/envelope/AgentCottage-operator-startup-kit-ea6f36a.tar.gz
+d69aaf334f0500b9f3730ea75ba6a500f21b7de6b282185d21f0418e81a138f6  /tmp/agentcottage-addendum-07.fH7lzFSe/cross-cohort.png
+5fe64183261b4b822b5338a0aa259bf69a9371b56a1338a2eb17e7925179edb2  /tmp/agentcottage-addendum-07.fH7lzFSe/effect-lineage.png
+259b01da3835f0dc1bc450084dfa963225fd4ea0877d0b819ae307b17511c321  /tmp/agentcottage-addendum-07.fH7lzFSe/offline-close.png
+9256cf58958a5c30e01ddf5bc6277c7e11140ae6081dd772a7f34993d7bdbc41  /tmp/agentcottage-addendum-07.fH7lzFSe/registry-timing.png
++zsh:49> wc -l /tmp/agentcottage-addendum-07.fH7lzFSe/outer-checksums.log /tmp/agentcottage-addendum-07.fH7lzFSe/prior-checksums.log /tmp/agentcottage-addendum-07.fH7lzFSe/operator-checksums.log
+     157 /tmp/agentcottage-addendum-07.fH7lzFSe/outer-checksums.log
+     102 /tmp/agentcottage-addendum-07.fH7lzFSe/prior-checksums.log
+      13 /tmp/agentcottage-addendum-07.fH7lzFSe/operator-checksums.log
+     272 total
+exit=0
