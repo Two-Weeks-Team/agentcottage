@@ -1,0 +1,12 @@
+{
+  "scope": "project_internal",
+  "draft_head": "ea6f36a967311f851ab4ba997ed99a4fd3924ee4",
+  "completion": {
+    "requestId": "f697a812-1f2d-4d10-ac01-e69e653e3a7d",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**통과. Critical 0건 · Important 0건 · Minor 0건.** `2026-12-08T04:57:58Z`에 실행 head `ea6f36a967311f851ab4ba997ed99a4fd3924ee4`와 선행 동결 `9f0b9292c045624c4c6f4615f882de67e4f6118e`를 대조했습니다.\n\n공개 브로커 원본에서 **7조건 × 2군 × 12루트 = 168개** 시작 입력을 독립 대조했습니다. 각 루트의 14개 입력은 바이트가 같았고, 내부 directory·trust 바이트와 해시는 `complete-0`의 별도 고정 파일에 일치했습니다. 패킷에는 **단일 NDJSON 프레임 12개**, 허가된 합성 일정 라우트 **26개**, 고정 안내 **1개**, 체크섬 **13개**가 있습니다. 기존 공개 stand-in의 `public-closure-0` 시작 프레임도 바이트 단위로 일치했습니다.\n\n| 확인 명령 | Exit 및 결과 |\n|---|---|\n| `git rev-parse --verify`, `git merge-base --is-ancestor`, `git diff --check`, `git archive`, `shasum -a 256 -c` | 모두 `0` |\n| `timeout 15 python3 -B test_kit.py <broker-archive> -v` | Python 3.12.4에서 `0`, **3/3**. 재해시된 reply·terminal·label·policy 추가, 프레임 누락, 외부 심볼릭 링크, directory·trust·프레임 변경을 거부 |\n| 같은 명령으로 두 Red 재생 | 각각 `1`, 기존 실패 **2건과 12건** 재현 |\n| `kit.py build`, `kit.py verify`, 기존 `pack.py`, `cmp`, `diff -qr` | 모두 `0`. 새 임시 경로에서 재조립한 패킷과 보관본이 바이트 일치 |\n| 독립 재해시 대조 | 정규 형식으로 다시 직렬화한 directory·trust·프레임 변경과 안내문 변경을 모두 exit `2`, 빈 stdout으로 거부 |\n\n| 산출물 | SHA-256 |\n|---|---|\n| `AgentCottage-operator-startup-kit-ea6f36a.tar.gz` | `8923d8b6b5effdcc5952f6ebc9aa8598c50621935886e3f142ab78e89584071d` |\n| 패킷 내부 `SHA256SUMS` | `91600e9cfd30a04c7acde0301324e6e16bf897deee15c5851de84e300db0d05e` |\n| 공개 브로커 원본 | `487ec4a6500d28985eca822d3e283aaae810912941ae239c0fb5de795a2625e8` |\n\n키트는 공개 합성 시작 입력에 한정됩니다. 실제 승인·운영자 교육·정책 실행·독립 비교군 점수는 기록되지 않았고, 실증 산입은 **0건**입니다. `04:52:18Z` 운영 승인 확인의 결론은 당시 조회한 기록에 한정됩니다."
+}
