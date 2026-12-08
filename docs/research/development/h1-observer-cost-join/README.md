@@ -16,6 +16,8 @@ View order leaves the result unchanged. One view or an extra undeclared view wit
 
 ![Confirmed contacts and withheld comparison outcomes on the disclosed synthetic observer fixture](observer-cost-join.png)
 
+For the prospective Stage 1 handoff, both fixture alternatives share the same launch assignments, windows and registry stop reference. The recorded registry closes with three dispositions and the alternate closes empty. The eventual scorer needs an independently recorded, durable first observation commitment and a process for retaining both versions when scoped receipts disagree. [Exact closure comparison and proposed handoff](OBSERVATION-HANDOFF.md)
+
 ## Reproduce
 
 Use Python 3.12.4, cryptography 48.0.0 and Matplotlib 3.10.8 with DejaVu Sans. The first report and view report are byte-identical in the exact replay. The prior standalone signature and coverage report is also byte-identical.
