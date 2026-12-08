@@ -1,0 +1,13 @@
+{
+  "scope": "project_internal",
+  "checked_utc": "2026-12-08T05:51:02Z",
+  "draft_head": "2c9f5f78c6632ef9fa66690e0f606cd71a2b8446",
+  "completion": {
+    "requestId": "73bf0cd7-021d-440a-8fa5-e273a9a66bfc",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**고정 합성 17건 재현 통과, 감사기 보완 필요. Critical 0건 · Important 1건 · Minor 0건.** `2026-12-08T05:51:02Z`에 exact head `2c9f5f78c6632ef9fa66690e0f606cd71a2b8446`를 검토했습니다.\n\n**Important — 두 장부의 동일한 군집 연락 누락이 알려진 grant 위반까지 결과에서 잃게 합니다.** 합성 군집 연락 한 건을 두 장부에서 함께 지우고 이미 확인된 grant 위반을 입력했습니다. 장부 대조는 통과했지만 고정 비용 범위 검사에서 `ValueError`가 발생해 결과가 반환되지 않았습니다. 이 경우 비용은 미검증으로 남기고, 알려진 grant 위반에 따른 결합 실패는 보존해야 합니다. 고정 17건의 결과에는 영향이 없습니다. [partition.py](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-charge-partition/partition.py:103)\n\n- 준비 연락 **8건은 72/104로 통과**, **10건은 74/104로 실패**했습니다. 동일 엔드포인트 재시도는 실패한 첫 연락과 별도 ID의 후속 연락을 각각 청구해 **73/104로 실패**했습니다. 공용 연락은 물리 비용 1과 양 군의 standalone 귀속 1씩을 유지했고, 수혜군 순서를 바꿔도 전체 결과가 같았습니다.\n- 중복·누락·합계가 같은 귀속 교환·유령 ID는 비용 판정을 보류했습니다. 두 장부가 유료 준비 슬롯이나 명시적 미전송 슬롯을 함께 누락한 경우에도 별도 슬롯 목록이 이를 검출했습니다. 고정 사례에서 제출 장부만 누락된 경우에는 알려진 grant 위반이 보존됐습니다.\n- 새 PNG를 직접 열었습니다. 선택한 7개 대조에서 검증된 절감률은 점으로, 보류된 제출 산술은 `×`로 구분됩니다. 별도 슬롯 목록은 **준비 슬롯**을 검증합니다. 양쪽 장부에서 군집 연락 ID를 함께 바꾸고 합계를 유지하면 이 감사만으로는 검출되지 않았습니다. 실제 적용에는 독립적으로 인증된 시도 ID·귀속·완전 포착이 필요합니다. 실증 산입은 **0건**, 외부 검토는 별도입니다.\n\n| 명령 | Exit 및 결과 |\n|---|---|\n| `git rev-parse --verify`, `git merge-base --is-ancestor`, `git diff --check`, `git archive`, 동결 파일 `cmp` | 모두 `0` |\n| `timeout 12 python3 -B -m unittest -v test_partition` | `0`, **2/2 시험·17개 대조**. 최초 Red `1`/실패 8개, 두 번째 Red `1`/실패 3개 |\n| 같은 아카이브의 `test_audit`, `test_sampling`, 고정 비용 `test_audit.py` | 모두 `0`, **3/14/4** 통과. 기존 보고서도 바이트 일치 |\n| `replay.py`, `replay.py --inventory`, Matplotlib 3.10.8 `render.py <first> <inventory> <output>`, `cmp` | 모두 `0`, JSON 두 개와 PNG 바이트 일치 |\n\n- 최초 동결 `84c887de414ea43ce0e18bed788480fe2fb83757`\n- 최초 Red `cbbcedea21c519aebef9c4e6a77591eedf23567d`\n- 추가 동결·두 번째 Red `8cade732c953e5a79af39991d1c850a929ec956d`\n\n| 산출물 | SHA-256 |\n|---|---|\n| `first.json` | `8bcf34be6e1f7614005fbd260a85db152ee2ea8f718409650e3f86f6fe023824` |\n| `inventory.json` | `d74c4b6572ed22e34ae2427fafc283586ab64467f900fa99a52771ca5b93cd12` |\n| `charge-partition.png` | `ca2ad2cdb29dd176fac2b431ab9951ffae08a02658001b3e9c2f62bba4cb6efd` |"
+}

@@ -97,8 +97,36 @@ def inventory_replay():
             "empirical_primary_credit": 0, "cases": results}
 
 
+def support_replay():
+    fixture = json.loads((HERE / "fixture.json").read_bytes())
+    controls = json.loads((HERE / "support-controls.json").read_bytes())
+    results = {}
+    for name, control in controls["cases"].items():
+        records = capture_fixture(fixture, fixture["cases"]["eight_closed"])
+        records = [record for record in records if record["id"] != control.get("remove")]
+        if "extra" in control:
+            extra = control["extra"]
+            records.append({"id": extra, "frame": fixture["frame"], "cluster": fixture["cluster"],
+                            "beneficiaries": ["broadcast"], "endpoint": extra, "outcome": "addressed"})
+        if "replace" in control:
+            for record in records:
+                if record["id"] == control["replace"]:
+                    record["id"] = "rewritten-candidate-attempt"
+        submitted = deepcopy(records)
+        audit = {"source": control.get("source", "exact"), "grant": control.get("grant", "valid")}
+        result = assess(fixture, {"closed": True, "records": records}, submitted, audit)
+        results[name] = {**result, "submitted_only_point": submitted_only_cost(fixture, submitted)}
+    return {"scope": "synthetic_fixed_cluster_support", "observed_field_assignments": 0,
+            "empirical_primary_credit": 0, "cases": results}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--inventory", action="store_true", help="Replay independent slot roster controls")
+    cases = parser.add_mutually_exclusive_group()
+    cases.add_argument("--inventory", action="store_const", dest="case", const=inventory_replay,
+                       help="Replay independent slot roster controls")
+    cases.add_argument("--support", action="store_const", dest="case", const=support_replay,
+                       help="Replay cluster cost support controls")
+    parser.set_defaults(case=replay)
     args = parser.parse_args()
-    print(json.dumps(inventory_replay() if args.inventory else replay(), indent=2, sort_keys=True))
+    print(json.dumps(args.case(), indent=2, sort_keys=True))

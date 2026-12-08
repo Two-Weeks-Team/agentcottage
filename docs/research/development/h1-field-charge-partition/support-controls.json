@@ -1,0 +1,23 @@
+{
+  "columns": ["traffic", "decision", "physical_charges", "candidate_point", "broadcast_point", "savings", "issues", "source", "grant", "submitted_only_point"],
+  "cases": {
+    "candidate_omission_and_grant_violation": {
+      "remove": "candidate-0",
+      "grant": "violation",
+      "expected": ["unverified_partition", "misses", 49, null, null, null, ["sample_cost_outside_support"], "exact", "violation", "9/26"]
+    },
+    "candidate_omission_without_known_violation": {
+      "remove": "candidate-0",
+      "expected": ["unverified_partition", "inconclusive", 49, null, null, null, ["sample_cost_outside_support"], "exact", "valid", "9/26"]
+    },
+    "broadcast_expansion_and_source_loss": {
+      "extra": "broadcast-26",
+      "source": "loss",
+      "expected": ["unverified_partition", "misses", 51, null, null, null, ["sample_cost_outside_support"], "loss", "valid", "1/3"]
+    },
+    "mutually_consistent_identity_substitution": {
+      "replace": "candidate-0",
+      "expected": ["meets", "meets", 50, "72", "104", "4/13", [], "exact", "valid", "4/13"]
+    }
+  }
+}
