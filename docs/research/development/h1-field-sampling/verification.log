@@ -1,0 +1,50 @@
+The first red command exited 1 with two failing assertions and one passing census control.
+git archive fe59359cbaa8a07eb360542843a2f92404484d21 -- docs/research/development/h1-field-sampling docs/research/development/h1-field-cost-bounds | tar -xf - -C /tmp/agentcottage-field-sampling.21whfetu/archive
+exit=0
+cwd=/tmp/agentcottage-field-sampling.21whfetu/archive
+(cd docs/research/development/h1-field-sampling && timeout 15 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -m unittest -v test_sampling)
+test_census_recovers_equality_without_synthetic_upper_ceiling (test_sampling.SamplingBoundary.test_census_recovers_equality_without_synthetic_upper_ceiling) ... ok
+test_complete_census_preserves_exact_gate (test_sampling.SamplingBoundary.test_complete_census_preserves_exact_gate) ... ok
+test_contradicted_support_stops_admission (test_sampling.SamplingBoundary.test_contradicted_support_stops_admission) ... ok
+test_exact_enumeration_covers_prespecified_frames_in_both_directions (test_sampling.SamplingBoundary.test_exact_enumeration_covers_prespecified_frames_in_both_directions) ... ok
+test_favorable_point_estimate_does_not_certify_sample (test_sampling.SamplingBoundary.test_favorable_point_estimate_does_not_certify_sample) ... ok
+test_literal_strata_report_expected_cost_and_gating (test_sampling.SamplingBoundary.test_literal_strata_report_expected_cost_and_gating) ... ok
+test_missing_and_unknown_audits_stay_assigned (test_sampling.SamplingBoundary.test_missing_and_unknown_audits_stay_assigned) ... ok
+test_missing_ceiling_withholds_sample_inference_even_with_exact_selected_row (test_sampling.SamplingBoundary.test_missing_ceiling_withholds_sample_inference_even_with_exact_selected_row) ... ok
+test_noncensus_margin_improves_on_the_completion_box (test_sampling.SamplingBoundary.test_noncensus_margin_improves_on_the_completion_box) ... ok
+test_omitted_unassigned_or_repeated_cluster_stops_admission (test_sampling.SamplingBoundary.test_omitted_unassigned_or_repeated_cluster_stops_admission) ... ok
+test_proven_source_loss_beats_favorable_cost (test_sampling.SamplingBoundary.test_proven_source_loss_beats_favorable_cost) ... ok
+test_same_cost_with_unobserved_grant_is_inconclusive (test_sampling.SamplingBoundary.test_same_cost_with_unobserved_grant_is_inconclusive) ... ok
+test_unequal_sampling_weights_apply_before_ratio (test_sampling.SamplingBoundary.test_unequal_sampling_weights_apply_before_ratio) ... ok
+test_zero_and_unverified_broadcast_stay_distinct (test_sampling.SamplingBoundary.test_zero_and_unverified_broadcast_stay_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.217s
+
+OK
+exit=0
+timeout 15 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/development/h1-field-sampling/test_sampling.py --report
+exit=0
+env MPLCONFIGDIR=/tmp/agentcottage-h3-draw-provenance.57JeNu0w/plot-config timeout 25 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/development/h1-field-sampling/render.py /tmp/agentcottage-field-sampling.21whfetu/archive.json /tmp/agentcottage-field-sampling.21whfetu/archive.png
+exit=0
+cmp /tmp/agentcottage-field-sampling.21whfetu/archive.json /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-sampling/first.json
+cmp /tmp/agentcottage-field-sampling.21whfetu/archive.png /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-sampling/sampling-bounds.png
+both exit=0
+(cd docs/research/development/h1-field-cost-bounds && timeout 15 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B test_audit.py -v)
+test_finite_sweep_matches_every_completed_world_range (__main__.FieldCostBounds.test_finite_sweep_matches_every_completed_world_range) ... ok
+test_frozen_literal_cases (__main__.FieldCostBounds.test_frozen_literal_cases) ... ok
+test_missing_capture_does_not_certify_threshold (__main__.FieldCostBounds.test_missing_capture_does_not_certify_threshold) ... ok
+test_rejects_invalid_assignment_weight_or_range (__main__.FieldCostBounds.test_rejects_invalid_assignment_weight_or_range) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.095s
+
+OK
+exit=0
+timeout 15 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/development/h1-field-cost-bounds/test_audit.py --report
+exit=0
+cmp /tmp/agentcottage-field-sampling.21whfetu/archive-prior.json /Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-cost-bounds/evidence/first.json
+exit=0
+2aa838bd294c1302555346614038d7247172a5a2d583d381621ddf70010372d6  docs/research/development/h1-field-sampling/first.json
+08e0f9f41ab83132ed93cf9c94bd7bad305f29df50c801605481c43663720072  docs/research/development/h1-field-sampling/sampling-bounds.png
+df47a65e0021ef54eea382029fdb09918a8cff090f2d21462284b5008cf16c70  docs/research/development/h1-field-cost-bounds/traffic.py

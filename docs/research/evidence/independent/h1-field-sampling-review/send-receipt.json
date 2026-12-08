@@ -1,0 +1,29 @@
+{
+  "id": "1aa41ed6-1bb3-4a50-8e41-6a21759dcf7f",
+  "ok": true,
+  "result": {
+    "status": "accepted",
+    "receipt": {
+      "v": 1,
+      "kind": "chat",
+      "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+      "requestId": "c4262b11-f958-43a4-802f-82d6040631ac",
+      "delivery": "admitted_submitted",
+      "chat": {
+        "sessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+        "operationId": "1796697760011-a3df410ffe3a327c8c095754ab1a9c3d",
+        "fingerprint": "a058a8ded3d3eed4bfee3485e3ac4b91b5ff9d12c204b99912444aceb07d46fc",
+        "epoch": "a91b11ed-5d26-41a6-8cbb-8dc163f39996",
+        "fence": 20,
+        "commandFingerprint": "43ea6e7586dfb9108d1d5e8d733174cfdf87358c6d44767542293c67a10d9156"
+      }
+    },
+    "mutation": {
+      "requestId": "c4262b11-f958-43a4-802f-82d6040631ac",
+      "replayed": false
+    }
+  },
+  "_meta": {
+    "runtimeId": "8fb7a4c2-b9b3-4130-bd5e-85413f1d4d5e"
+  }
+}
