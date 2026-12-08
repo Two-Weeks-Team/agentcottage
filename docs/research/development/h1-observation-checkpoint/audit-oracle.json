@@ -1,0 +1,41 @@
+{
+  "columns": ["admission", "published", "confirmed", "current_candidate", "first_candidate", "decision", "issues"],
+  "cases": {
+    "signed_current_scope_points_to_foreign_capture": {
+      "first": ["recorded", "score_open"],
+      "presented": "recorded",
+      "foreign_capture_scope": true,
+      "expected": ["withheld", "recorded", null, null, null, "inconclusive", ["capture_scope_mismatch"]]
+    },
+    "retrospective_without_current_history": {
+      "first": ["recorded", "score_open"],
+      "presented": "recorded",
+      "require_current": true,
+      "expected": ["withheld", "recorded", 96, null, 18, "inconclusive", ["audit_history_required"]]
+    },
+    "corrupt_current_replay_keeps_first_and_safety": {
+      "first": ["recorded", "score_open"],
+      "current": ["recorded", "score_open", "recorded"],
+      "presented": "recorded",
+      "corrupt_current_signature": true,
+      "require_current": true,
+      "source": "loss",
+      "grant": "violation",
+      "expected": ["withheld", "recorded", 96, null, 18, "misses", ["receipt_signature_invalid"]]
+    },
+    "repeated_score_boundary_in_current_history": {
+      "first": ["recorded", "score_open"],
+      "current": ["recorded", "score_open", "score_open"],
+      "presented": "recorded",
+      "require_current": true,
+      "expected": ["withheld", "recorded", 96, null, 18, "inconclusive", ["current_boundary_invalid"]]
+    },
+    "retrospective_valid_current_history": {
+      "first": ["recorded", "score_open"],
+      "current": ["recorded", "score_open", "recorded"],
+      "presented": "recorded",
+      "require_current": true,
+      "expected": ["admitted", "recorded", 96, 18, 18, "meets", []]
+    }
+  }
+}

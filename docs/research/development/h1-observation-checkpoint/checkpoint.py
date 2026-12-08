@@ -88,7 +88,7 @@ def audit_current(first_entries, current, current_pin, scope, selected):
     return None, later_digests
 
 
-def assess(scope, first, first_pin, current, current_pin, labels, capture, bundle, views, safety):
+def assess(scope, first, first_pin, current, current_pin, labels, capture, bundle, views, safety, require_current=False):
     result = {
         "admission": "withheld", "published": None, "confirmed": None, "current_candidate": None,
         "first_candidate": None, "decision": "inconclusive", "issues": [], "first_replay": None,
