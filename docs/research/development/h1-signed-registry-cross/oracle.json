@@ -1,0 +1,25 @@
+{
+  "scope": "disclosed_synthetic_signed_registry_cross",
+  "archived_complete_sha256": "d13afa48beb13a07938ad3ef9cf38b0abfd590dce8e49bcd9ce83b75495851ea",
+  "fixed_roots": 12,
+  "schedule_units": 26,
+  "cap": 18,
+  "relay_loss_mask": 1,
+  "erased_witness": 1,
+  "closure_route_counts": [3, 3, 4, 4],
+  "intermittent_claim_roots": ["public-closure-1", "public-closure-2"],
+  "each_arm_exact": 12,
+  "each_arm_grant_errors": 0,
+  "candidate_charged": 18,
+  "modeled_fourth_charged": 26,
+  "h2_assignments": 48,
+  "h2_unresolved": 1,
+  "independently_attributed_day": 79,
+  "primary_empirical_credit": 0,
+  "profiles": {
+    "complete": {"frozen_routes": 12, "frozen_registry": 4, "registry_timeouts": 0, "physical": 86, "comparisons": 3},
+    "intermittent": {"frozen_routes": 19, "frozen_registry": 4, "registry_timeouts": 2, "physical": 93, "comparisons": 3},
+    "unavailable": {"frozen_routes": 26, "frozen_registry": 4, "registry_timeouts": 4, "physical": 100, "comparisons": 3},
+    "unavailable-as-intermittent": {"frozen_routes": 26, "frozen_registry": 4, "registry_timeouts": 4, "physical": 100, "comparisons": 0}
+  }
+}
