@@ -1,0 +1,303 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "design",
+      "kind": "design",
+      "head": "4f0dfae915cb1061ad71c8d3980403e6c791100e",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/PLAN.md",
+      "sha256": "581c0210e721dbefbeedb8009e20d047d2edc0bf21b9d8349fd090180276d12b",
+      "provenance": "Frozen receipt and scope model."
+    },
+    {
+      "id": "scope",
+      "kind": "design",
+      "head": "4f0dfae915cb1061ad71c8d3980403e6c791100e",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/scope.json",
+      "sha256": "3c507da2906f759b58678b2f7ba3716347d302bdb0cb166bfb45eebe6971451f",
+      "provenance": "Synthetic pre-score scope and receipt key."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "head": "4f0dfae915cb1061ad71c8d3980403e6c791100e",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/oracle.json",
+      "sha256": "1a611a3f0eda68b16acdd8261c1632b425bbb956fb6395c2ccf4400b3a81d9d9",
+      "provenance": "Literal prereplay checkpoint dispositions."
+    },
+    {
+      "id": "audit_oracle",
+      "kind": "design",
+      "head": "54cae62ee28e5827e74c64f3aa53a9c5e85cfff0",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/audit-oracle.json",
+      "sha256": "793c448c330ce0f70acace58467854d9834c1fa7cd4dfb3554a99580ae209713",
+      "provenance": "Literal retrospective and scope cases."
+    },
+    {
+      "id": "transport_archive",
+      "kind": "source_data",
+      "head": "dd5f82e028a369d8374ffcb0aab15e492ba923f5",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-transport-coverage/first.tar.gz",
+      "sha256": "ae74e7b453438fd6d1dbfefc54d90e2a9ebb109c3f9fcf4d13526794c7995297",
+      "provenance": "Signed disclosed transport fixture with both registry alternatives."
+    },
+    {
+      "id": "join",
+      "kind": "source_data",
+      "head": "7318611c17e479a1a021a33ebfd18fa6d3e5dddc",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observer-cost-join/join.py",
+      "sha256": "9a40c0c0c4852253ed367414c3df4e45fb4e346ebc9602673afb413e3c153284",
+      "provenance": "The previously reviewed observer and cost reconciliation."
+    },
+    {
+      "id": "first",
+      "kind": "source_data",
+      "head": "f81a347093321992ef5bef814fba92d4055ab9b7",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/first.json",
+      "sha256": "0dc6fcb7d7da680aef430c7c0e557d91e6911e1e66547b31779d18eb351e33ad",
+      "provenance": "First synthetic report and retained original replay data."
+    },
+    {
+      "id": "audit",
+      "kind": "source_data",
+      "head": "f81a347093321992ef5bef814fba92d4055ab9b7",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/audit.json",
+      "sha256": "80e288616414770ec87f31c5d6ed297d1cb4ce80e3f92f01022c55c384d8acd5",
+      "provenance": "Supplemental audit conditions and results."
+    },
+    {
+      "id": "receipts",
+      "kind": "source_data",
+      "head": "f81a347093321992ef5bef814fba92d4055ab9b7",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/receipts.json",
+      "sha256": "8708d2926e118b68ac93ce5ec6ac280c9ffda034d28799b6b8d5eb532c8806fb",
+      "provenance": "Signed synthetic first and current receipts with their expected pins."
+    },
+    {
+      "id": "audit_receipts",
+      "kind": "source_data",
+      "head": "f81a347093321992ef5bef814fba92d4055ab9b7",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/audit-receipts.json",
+      "sha256": "86a9ed6b9141b78790fa527ad6e781421ca05fc912d7f36b7d8feab7064ab08f",
+      "provenance": "Signed scope and retrospective receipts with their expected pins."
+    },
+    {
+      "id": "renderer",
+      "kind": "renderer",
+      "head": "f81a347093321992ef5bef814fba92d4055ab9b7",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/render.py",
+      "sha256": "9e538d720b133af3d48b44df521d87b13f242f46a67d3eb2967d100d63a5d96c",
+      "provenance": "Renderer reads candidate and broadcast counts from reported data."
+    },
+    {
+      "id": "image",
+      "kind": "original_image",
+      "head": "f81a347093321992ef5bef814fba92d4055ab9b7",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/checkpoint.png",
+      "sha256": "3cce3c6954a0612404a95c7d4f39d1b92533b1189a178d51cdcf667175352a13",
+      "provenance": "Seven-row synthetic comparative admission table."
+    },
+    {
+      "id": "log",
+      "kind": "command_log",
+      "head": "fec9b9f38fbec3308dad344f0e9b788f6fe70170",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/verification.log",
+      "sha256": "47c37db4526ac3ba37d31a5929767799b6922da7edcbd420054b7007dffb009a",
+      "provenance": "Exact commands, exits and replay digests."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "head": "fec9b9f38fbec3308dad344f0e9b788f6fe70170",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/SHA256SUMS",
+      "sha256": "f3edfb25024710e9526c52b9fd1b184a69a4e9a95394fcc7db8a8c368d8b84b0",
+      "provenance": "Integrity index for the exact primary reviewed package."
+    },
+    {
+      "id": "final_checksums",
+      "kind": "run_manifest",
+      "head": "3c57ee7e9f632f6b4fdd6f615589756755bd3790",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/SHA256SUMS",
+      "sha256": "78a93175e7b428a3de3f6a34f138a3b3350d09481ad8a7a13baa4b4f0d4c72ab",
+      "provenance": "Index for the reviewed package and supplemental freshness documentation."
+    },
+    {
+      "id": "quiet_history",
+      "kind": "source_data",
+      "head": "3c57ee7e9f632f6b4fdd6f615589756755bd3790",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/quiet-history.json",
+      "sha256": "be10b1aecc92cfbcae09c735ca71dad6d0a58b1faf9fdaed62e059e469e62c12",
+      "provenance": "Post-review disclosed synthetic freshness counterexample."
+    },
+    {
+      "id": "handoff",
+      "kind": "design",
+      "head": "3c57ee7e9f632f6b4fdd6f615589756755bd3790",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h1-observation-checkpoint/OPERATING-HANDOFF.md",
+      "sha256": "f4284d8e0318f458e47fec72c0e64408d2a065cce20c5c32039885c1f31270a5",
+      "provenance": "Prospective operating-stage observations needed to establish current-state freshness."
+    },
+    {
+      "id": "internal_review",
+      "kind": "attestation",
+      "head": "3c57ee7e9f632f6b4fdd6f615589756755bd3790",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-observation-checkpoint-review/REVIEW-RESPONSE.json",
+      "sha256": "847a626649110d3221bbaf8556ec5a263d370613ce808cb683192aad0591a7c2",
+      "provenance": "Exact-head project-internal review."
+    }
+  ],
+  "commands": [
+    {
+      "id": "first_replay",
+      "purpose": "replay",
+      "status": "historical_record",
+      "shell": "timeout 15 python3 -B replay.py \"$scratch/reference\" --receipts \"$scratch/exact-receipts.json\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Exact disclosed synthetic fixture, bounded local replay."
+    },
+    {
+      "id": "audit_replay",
+      "purpose": "replay",
+      "status": "historical_record",
+      "shell": "timeout 15 python3 -B replay.py \"$scratch/reference\" --audit --receipts \"$scratch/exact-audit-receipts.json\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Exact disclosed synthetic fixture, bounded local replay."
+    },
+    {
+      "id": "render",
+      "purpose": "render",
+      "status": "historical_record",
+      "shell": "timeout 45 \"$py\" -B render.py \"$scratch/exact-first.json\" \"$scratch/exact-audit.json\" \"$scratch/exact-figure.png\"",
+      "record_refs": [
+        "log"
+      ],
+      "limits": "Exact disclosed synthetic fixture, bounded local replay."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h1-observation-checkpoint",
+      "claim_id": "H1-DEV-FIRST-OBSERVATION-CHECKPOINT",
+      "statement": "A separately pinned first observation checkpoint binds the synthetic score admission and preserves its first replay when a later conflict withholds current comparison.",
+      "scope": "development_fixture_observation",
+      "scope_label": "Disclosed synthetic first and current observation receipts",
+      "status": "verified",
+      "run_id": "h1-observation-checkpoint-f81a347",
+      "exact_head": "f81a347093321992ef5bef814fba92d4055ab9b7",
+      "source_refs": [
+        "design",
+        "scope",
+        "oracle",
+        "audit_oracle",
+        "transport_archive",
+        "first",
+        "audit",
+        "receipts",
+        "audit_receipts"
+      ],
+      "manifest_refs": [
+        "checksums",
+        "final_checksums"
+      ],
+      "command_ids": [
+        "first_replay",
+        "audit_replay",
+        "render"
+      ],
+      "data_selector": "first.json and audit.json cases listed in the data rows",
+      "data_rows": [
+        {
+          "case": "recorded_first",
+          "first_candidate": 18,
+          "current_candidate": 18,
+          "admission": "admitted",
+          "broadcast": 26
+        },
+        {
+          "case": "same_scope_substitution",
+          "first_candidate": null,
+          "current_candidate": null,
+          "admission": "withheld",
+          "broadcast": null
+        },
+        {
+          "case": "two_distinct_before_score",
+          "first_candidate": null,
+          "current_candidate": null,
+          "admission": "withheld",
+          "broadcast": null
+        },
+        {
+          "case": "later_conflict_keeps_first_replay",
+          "first_candidate": 18,
+          "current_candidate": null,
+          "admission": "withheld",
+          "broadcast": 26
+        },
+        {
+          "case": "validly_signed_rewrite",
+          "first_candidate": 18,
+          "current_candidate": null,
+          "admission": "withheld",
+          "broadcast": 26
+        },
+        {
+          "case": "retrospective_without_current_history",
+          "first_candidate": 18,
+          "current_candidate": null,
+          "admission": "withheld",
+          "broadcast": 26
+        },
+        {
+          "case": "independently_pinned_alternate_first",
+          "first_candidate": 16,
+          "current_candidate": 16,
+          "admission": "admitted",
+          "broadcast": 26
+        }
+      ],
+      "limits": "Zero new field, sealed or independent-comparator outcomes. Synthetic trust in receipt ordering and independent pins. No verified complete live capture or fresh live audit acquisition.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "image",
+        "tool_ref": "renderer",
+        "command_id": "render",
+        "created_utc": "2026-12-08T06:17:31Z",
+        "sanitization": "Synthetic comparison counts and admission dispositions."
+      },
+      "verification": {
+        "reviewer_ref": "AgentCottage research-kickoff reviewer",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T06:20:46Z",
+        "outcome": "passed",
+        "checks": "Reproduced the exact signed receipt sets and machine tables and checked the seven rendered rows against them.",
+        "attestation_refs": [
+          "internal_review",
+          "log"
+        ]
+      }
+    }
+  ]
+}
