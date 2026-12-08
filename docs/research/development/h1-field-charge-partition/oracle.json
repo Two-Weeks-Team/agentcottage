@@ -1,0 +1,19 @@
+{
+  "columns": ["traffic", "decision", "physical_charges", "candidate_point", "broadcast_point", "savings", "issues", "submitted_only_point"],
+  "cases": {
+    "eight_closed": ["meets", "meets", 50, "72", "104", "4/13", [], "4/13"],
+    "ten_closed": ["misses", "misses", 52, "74", "104", "15/52", [], "15/52"],
+    "same_endpoint_retry": ["misses", "misses", 51, "73", "104", "31/104", [], "31/104"],
+    "shared_once": ["meets", "meets", 50, "72", "105", "11/35", [], "11/35"],
+    "shared_reordered": ["meets", "meets", 50, "72", "105", "11/35", [], "11/35"],
+    "no_proof": ["misses", "misses", 52, "104", "104", "0", [], "0"],
+    "overlap": ["unverified_partition", "inconclusive", 50, null, null, null, ["duplicate_submission"], "7/26"],
+    "omitted_two": ["unverified_partition", "inconclusive", 52, null, null, null, ["missing_submission"], "4/13"],
+    "scope_swap_same_totals": ["unverified_partition", "inconclusive", 50, null, null, null, ["allocation_mismatch"], "4/13"],
+    "phantom_same_total": ["unverified_partition", "inconclusive", 50, null, null, null, ["missing_submission", "phantom_submission"], "4/13"],
+    "beneficiary_changed": ["unverified_partition", "inconclusive", 50, null, null, null, ["allocation_mismatch"], "4/13"],
+    "open_capture": ["unverified_partition", "inconclusive", 50, null, null, null, ["capture_open"], "4/13"],
+    "capture_duplicate": ["unverified_partition", "inconclusive", 50, null, null, null, ["duplicate_capture"], "4/13"],
+    "omission_and_unsafe": ["unverified_partition", "misses", 52, null, null, null, ["missing_submission"], "4/13"]
+  }
+}

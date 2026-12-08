@@ -1,0 +1,24 @@
+{
+  "frame": "development-field-frame",
+  "cluster": "cluster-a",
+  "population": 4,
+  "candidate": 16,
+  "broadcast": 26,
+  "prep_slots": 10,
+  "cases": {
+    "eight_closed": {},
+    "ten_closed": {"prep_count": 10},
+    "same_endpoint_retry": {"prep_count": 9},
+    "shared_once": {"shared": true},
+    "shared_reordered": {"shared": true, "view_change": "reverse_beneficiaries"},
+    "no_proof": {"prep_count": 0, "candidate": 26},
+    "overlap": {"view_change": "copy_prep_to_cluster"},
+    "omitted_two": {"prep_count": 10, "view_change": "omit_two"},
+    "scope_swap_same_totals": {"view_change": "swap_prep_and_cluster"},
+    "phantom_same_total": {"view_change": "replace_id"},
+    "beneficiary_changed": {"shared": true, "view_change": "remove_beneficiary"},
+    "open_capture": {"closed": false},
+    "capture_duplicate": {"capture_duplicate": true},
+    "omission_and_unsafe": {"prep_count": 10, "view_change": "omit_two", "grant": "violation"}
+  }
+}
