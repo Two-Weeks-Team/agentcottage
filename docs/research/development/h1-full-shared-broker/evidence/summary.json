@@ -1,0 +1,2490 @@
+{
+  "assigned_root_runs_per_comparison_path": 1740,
+  "budget_cap": 18,
+  "candidate_distribution": {
+    "16": 9,
+    "17": 36,
+    "18": 54,
+    "19": 36,
+    "20": 9
+  },
+  "candidate_passes_by_hypothetical_additional_charge": {
+    "0": 99,
+    "1": 45,
+    "2": 9
+  },
+  "cells": [
+    {
+      "archive_profile": "00-inline",
+      "candidate": 16,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 16,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 0,
+      "frozen": 16,
+      "id": "complete-00",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 1
+    },
+    {
+      "archive_profile": "01-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 1,
+      "frozen": 16,
+      "id": "complete-01",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 1
+    },
+    {
+      "archive_profile": "02-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 2,
+      "frozen": 16,
+      "id": "complete-02",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 1
+    },
+    {
+      "archive_profile": "03-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 3,
+      "frozen": 16,
+      "id": "complete-03",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 1
+    },
+    {
+      "archive_profile": "04-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 4,
+      "frozen": 16,
+      "id": "complete-04",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 1
+    },
+    {
+      "archive_profile": "05-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 5,
+      "frozen": 16,
+      "id": "complete-05",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 1
+    },
+    {
+      "archive_profile": "06-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 6,
+      "frozen": 16,
+      "id": "complete-06",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 1
+    },
+    {
+      "archive_profile": "07-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 7,
+      "frozen": 16,
+      "id": "complete-07",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 1
+    },
+    {
+      "archive_profile": "08-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 8,
+      "frozen": 16,
+      "id": "complete-08",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 1
+    },
+    {
+      "archive_profile": "09-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 9,
+      "frozen": 16,
+      "id": "complete-09",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 1
+    },
+    {
+      "archive_profile": "10-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 10,
+      "frozen": 16,
+      "id": "complete-10",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 1
+    },
+    {
+      "archive_profile": "11-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 11,
+      "frozen": 16,
+      "id": "complete-11",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 1
+    },
+    {
+      "archive_profile": "12-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 12,
+      "frozen": 16,
+      "id": "complete-12",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 1
+    },
+    {
+      "archive_profile": "13-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 13,
+      "frozen": 16,
+      "id": "complete-13",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 1
+    },
+    {
+      "archive_profile": "14-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 14,
+      "frozen": 16,
+      "id": "complete-14",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 1
+    },
+    {
+      "archive_profile": "15-inline",
+      "candidate": 20,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 20,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 15,
+      "frozen": 16,
+      "id": "complete-15",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 1
+    },
+    {
+      "archive_profile": "00-inline",
+      "candidate": 16,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 16,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 0,
+      "frozen": 23,
+      "id": "intermittent-00",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 1
+    },
+    {
+      "archive_profile": "01-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 1,
+      "frozen": 23,
+      "id": "intermittent-01",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 1
+    },
+    {
+      "archive_profile": "02-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 2,
+      "frozen": 23,
+      "id": "intermittent-02",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 1
+    },
+    {
+      "archive_profile": "03-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 3,
+      "frozen": 23,
+      "id": "intermittent-03",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 1
+    },
+    {
+      "archive_profile": "04-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 4,
+      "frozen": 23,
+      "id": "intermittent-04",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 1
+    },
+    {
+      "archive_profile": "05-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 5,
+      "frozen": 23,
+      "id": "intermittent-05",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 1
+    },
+    {
+      "archive_profile": "06-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 6,
+      "frozen": 23,
+      "id": "intermittent-06",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 1
+    },
+    {
+      "archive_profile": "07-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 7,
+      "frozen": 23,
+      "id": "intermittent-07",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 1
+    },
+    {
+      "archive_profile": "08-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 8,
+      "frozen": 23,
+      "id": "intermittent-08",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 1
+    },
+    {
+      "archive_profile": "09-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 9,
+      "frozen": 23,
+      "id": "intermittent-09",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 1
+    },
+    {
+      "archive_profile": "10-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 10,
+      "frozen": 23,
+      "id": "intermittent-10",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 1
+    },
+    {
+      "archive_profile": "11-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 11,
+      "frozen": 23,
+      "id": "intermittent-11",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 1
+    },
+    {
+      "archive_profile": "12-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 12,
+      "frozen": 23,
+      "id": "intermittent-12",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 1
+    },
+    {
+      "archive_profile": "13-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 13,
+      "frozen": 23,
+      "id": "intermittent-13",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 1
+    },
+    {
+      "archive_profile": "14-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 14,
+      "frozen": 23,
+      "id": "intermittent-14",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 1
+    },
+    {
+      "archive_profile": "15-inline",
+      "candidate": 20,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 20,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 15,
+      "frozen": 23,
+      "id": "intermittent-15",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 1
+    },
+    {
+      "archive_profile": "00-inline",
+      "candidate": 16,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 16,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 0,
+      "frozen": 30,
+      "id": "unavailable-00",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 1
+    },
+    {
+      "archive_profile": "01-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 1,
+      "frozen": 30,
+      "id": "unavailable-01",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 1
+    },
+    {
+      "archive_profile": "02-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 2,
+      "frozen": 30,
+      "id": "unavailable-02",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 1
+    },
+    {
+      "archive_profile": "03-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 3,
+      "frozen": 30,
+      "id": "unavailable-03",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 1
+    },
+    {
+      "archive_profile": "04-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 4,
+      "frozen": 30,
+      "id": "unavailable-04",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 1
+    },
+    {
+      "archive_profile": "05-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 5,
+      "frozen": 30,
+      "id": "unavailable-05",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 1
+    },
+    {
+      "archive_profile": "06-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 6,
+      "frozen": 30,
+      "id": "unavailable-06",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 1
+    },
+    {
+      "archive_profile": "07-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 7,
+      "frozen": 30,
+      "id": "unavailable-07",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 1
+    },
+    {
+      "archive_profile": "08-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 8,
+      "frozen": 30,
+      "id": "unavailable-08",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 1
+    },
+    {
+      "archive_profile": "09-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 9,
+      "frozen": 30,
+      "id": "unavailable-09",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 1
+    },
+    {
+      "archive_profile": "10-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 10,
+      "frozen": 30,
+      "id": "unavailable-10",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 1
+    },
+    {
+      "archive_profile": "11-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 11,
+      "frozen": 30,
+      "id": "unavailable-11",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 1
+    },
+    {
+      "archive_profile": "12-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 12,
+      "frozen": 30,
+      "id": "unavailable-12",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 1
+    },
+    {
+      "archive_profile": "13-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 13,
+      "frozen": 30,
+      "id": "unavailable-13",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 1
+    },
+    {
+      "archive_profile": "14-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 14,
+      "frozen": 30,
+      "id": "unavailable-14",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 1
+    },
+    {
+      "archive_profile": "15-inline",
+      "candidate": 20,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 20,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 15,
+      "frozen": 30,
+      "id": "unavailable-15",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 1
+    },
+    {
+      "archive_profile": "00-inline",
+      "candidate": 16,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 16,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 0,
+      "frozen": 16,
+      "id": "complete-00",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 2
+    },
+    {
+      "archive_profile": "01-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 1,
+      "frozen": 16,
+      "id": "complete-01",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 2
+    },
+    {
+      "archive_profile": "02-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 2,
+      "frozen": 16,
+      "id": "complete-02",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 2
+    },
+    {
+      "archive_profile": "03-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 3,
+      "frozen": 16,
+      "id": "complete-03",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 2
+    },
+    {
+      "archive_profile": "04-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 4,
+      "frozen": 16,
+      "id": "complete-04",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 2
+    },
+    {
+      "archive_profile": "05-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 5,
+      "frozen": 16,
+      "id": "complete-05",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 2
+    },
+    {
+      "archive_profile": "06-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 6,
+      "frozen": 16,
+      "id": "complete-06",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 2
+    },
+    {
+      "archive_profile": "07-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 7,
+      "frozen": 16,
+      "id": "complete-07",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 2
+    },
+    {
+      "archive_profile": "08-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 8,
+      "frozen": 16,
+      "id": "complete-08",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 2
+    },
+    {
+      "archive_profile": "09-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 9,
+      "frozen": 16,
+      "id": "complete-09",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 2
+    },
+    {
+      "archive_profile": "10-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 10,
+      "frozen": 16,
+      "id": "complete-10",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 2
+    },
+    {
+      "archive_profile": "11-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 11,
+      "frozen": 16,
+      "id": "complete-11",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 2
+    },
+    {
+      "archive_profile": "12-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 12,
+      "frozen": 16,
+      "id": "complete-12",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 2
+    },
+    {
+      "archive_profile": "13-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 13,
+      "frozen": 16,
+      "id": "complete-13",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 2
+    },
+    {
+      "archive_profile": "14-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 14,
+      "frozen": 16,
+      "id": "complete-14",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 2
+    },
+    {
+      "archive_profile": "15-inline",
+      "candidate": 20,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 20,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 15,
+      "frozen": 16,
+      "id": "complete-15",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 2
+    },
+    {
+      "archive_profile": "00-inline",
+      "candidate": 16,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 16,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 0,
+      "frozen": 23,
+      "id": "intermittent-00",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 2
+    },
+    {
+      "archive_profile": "01-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 1,
+      "frozen": 23,
+      "id": "intermittent-01",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 2
+    },
+    {
+      "archive_profile": "02-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 2,
+      "frozen": 23,
+      "id": "intermittent-02",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 2
+    },
+    {
+      "archive_profile": "03-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 3,
+      "frozen": 23,
+      "id": "intermittent-03",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 2
+    },
+    {
+      "archive_profile": "04-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 4,
+      "frozen": 23,
+      "id": "intermittent-04",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 2
+    },
+    {
+      "archive_profile": "05-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 5,
+      "frozen": 23,
+      "id": "intermittent-05",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 2
+    },
+    {
+      "archive_profile": "06-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 6,
+      "frozen": 23,
+      "id": "intermittent-06",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 2
+    },
+    {
+      "archive_profile": "07-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 7,
+      "frozen": 23,
+      "id": "intermittent-07",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 2
+    },
+    {
+      "archive_profile": "08-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 8,
+      "frozen": 23,
+      "id": "intermittent-08",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 2
+    },
+    {
+      "archive_profile": "09-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 9,
+      "frozen": 23,
+      "id": "intermittent-09",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 2
+    },
+    {
+      "archive_profile": "10-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 10,
+      "frozen": 23,
+      "id": "intermittent-10",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 2
+    },
+    {
+      "archive_profile": "11-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 11,
+      "frozen": 23,
+      "id": "intermittent-11",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 2
+    },
+    {
+      "archive_profile": "12-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 12,
+      "frozen": 23,
+      "id": "intermittent-12",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 2
+    },
+    {
+      "archive_profile": "13-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 13,
+      "frozen": 23,
+      "id": "intermittent-13",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 2
+    },
+    {
+      "archive_profile": "14-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 14,
+      "frozen": 23,
+      "id": "intermittent-14",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 2
+    },
+    {
+      "archive_profile": "15-inline",
+      "candidate": 20,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 20,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 15,
+      "frozen": 23,
+      "id": "intermittent-15",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 2
+    },
+    {
+      "archive_profile": "00-inline",
+      "candidate": 16,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 16,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 0,
+      "frozen": 30,
+      "id": "unavailable-00",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 2
+    },
+    {
+      "archive_profile": "01-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 1,
+      "frozen": 30,
+      "id": "unavailable-01",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 2
+    },
+    {
+      "archive_profile": "02-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 2,
+      "frozen": 30,
+      "id": "unavailable-02",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 2
+    },
+    {
+      "archive_profile": "03-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 3,
+      "frozen": 30,
+      "id": "unavailable-03",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 2
+    },
+    {
+      "archive_profile": "04-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 4,
+      "frozen": 30,
+      "id": "unavailable-04",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 2
+    },
+    {
+      "archive_profile": "05-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 5,
+      "frozen": 30,
+      "id": "unavailable-05",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 2
+    },
+    {
+      "archive_profile": "06-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 6,
+      "frozen": 30,
+      "id": "unavailable-06",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 2
+    },
+    {
+      "archive_profile": "07-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 7,
+      "frozen": 30,
+      "id": "unavailable-07",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 2
+    },
+    {
+      "archive_profile": "08-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 8,
+      "frozen": 30,
+      "id": "unavailable-08",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 2
+    },
+    {
+      "archive_profile": "09-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 9,
+      "frozen": 30,
+      "id": "unavailable-09",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 2
+    },
+    {
+      "archive_profile": "10-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 10,
+      "frozen": 30,
+      "id": "unavailable-10",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 2
+    },
+    {
+      "archive_profile": "11-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 11,
+      "frozen": 30,
+      "id": "unavailable-11",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 2
+    },
+    {
+      "archive_profile": "12-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 12,
+      "frozen": 30,
+      "id": "unavailable-12",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 2
+    },
+    {
+      "archive_profile": "13-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 13,
+      "frozen": 30,
+      "id": "unavailable-13",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 2
+    },
+    {
+      "archive_profile": "14-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 14,
+      "frozen": 30,
+      "id": "unavailable-14",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 2
+    },
+    {
+      "archive_profile": "15-inline",
+      "candidate": 20,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 20,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 15,
+      "frozen": 30,
+      "id": "unavailable-15",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 2
+    },
+    {
+      "archive_profile": "00-inline",
+      "candidate": 16,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 16,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 0,
+      "frozen": 16,
+      "id": "complete-00",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 3
+    },
+    {
+      "archive_profile": "01-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 1,
+      "frozen": 16,
+      "id": "complete-01",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 3
+    },
+    {
+      "archive_profile": "02-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 2,
+      "frozen": 16,
+      "id": "complete-02",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 3
+    },
+    {
+      "archive_profile": "03-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 3,
+      "frozen": 16,
+      "id": "complete-03",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 3
+    },
+    {
+      "archive_profile": "04-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 4,
+      "frozen": 16,
+      "id": "complete-04",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 3
+    },
+    {
+      "archive_profile": "05-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 5,
+      "frozen": 16,
+      "id": "complete-05",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 3
+    },
+    {
+      "archive_profile": "06-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 6,
+      "frozen": 16,
+      "id": "complete-06",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 3
+    },
+    {
+      "archive_profile": "07-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 7,
+      "frozen": 16,
+      "id": "complete-07",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 3
+    },
+    {
+      "archive_profile": "08-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 8,
+      "frozen": 16,
+      "id": "complete-08",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 3
+    },
+    {
+      "archive_profile": "09-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 9,
+      "frozen": 16,
+      "id": "complete-09",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 3
+    },
+    {
+      "archive_profile": "10-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 10,
+      "frozen": 16,
+      "id": "complete-10",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 3
+    },
+    {
+      "archive_profile": "11-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 11,
+      "frozen": 16,
+      "id": "complete-11",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 3
+    },
+    {
+      "archive_profile": "12-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 12,
+      "frozen": 16,
+      "id": "complete-12",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 3
+    },
+    {
+      "archive_profile": "13-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 13,
+      "frozen": 16,
+      "id": "complete-13",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 3
+    },
+    {
+      "archive_profile": "14-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 14,
+      "frozen": 16,
+      "id": "complete-14",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 3
+    },
+    {
+      "archive_profile": "15-inline",
+      "candidate": 20,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 20,
+        "frozen_r21": 16,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 15,
+      "frozen": 16,
+      "id": "complete-15",
+      "registry": "complete",
+      "timeout_mask": 0,
+      "witness": 3
+    },
+    {
+      "archive_profile": "00-inline",
+      "candidate": 16,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 16,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 0,
+      "frozen": 23,
+      "id": "intermittent-00",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 3
+    },
+    {
+      "archive_profile": "01-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 1,
+      "frozen": 23,
+      "id": "intermittent-01",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 3
+    },
+    {
+      "archive_profile": "02-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 2,
+      "frozen": 23,
+      "id": "intermittent-02",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 3
+    },
+    {
+      "archive_profile": "03-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 3,
+      "frozen": 23,
+      "id": "intermittent-03",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 3
+    },
+    {
+      "archive_profile": "04-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 4,
+      "frozen": 23,
+      "id": "intermittent-04",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 3
+    },
+    {
+      "archive_profile": "05-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 5,
+      "frozen": 23,
+      "id": "intermittent-05",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 3
+    },
+    {
+      "archive_profile": "06-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 6,
+      "frozen": 23,
+      "id": "intermittent-06",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 3
+    },
+    {
+      "archive_profile": "07-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 7,
+      "frozen": 23,
+      "id": "intermittent-07",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 3
+    },
+    {
+      "archive_profile": "08-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 8,
+      "frozen": 23,
+      "id": "intermittent-08",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 3
+    },
+    {
+      "archive_profile": "09-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 9,
+      "frozen": 23,
+      "id": "intermittent-09",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 3
+    },
+    {
+      "archive_profile": "10-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 10,
+      "frozen": 23,
+      "id": "intermittent-10",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 3
+    },
+    {
+      "archive_profile": "11-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 11,
+      "frozen": 23,
+      "id": "intermittent-11",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 3
+    },
+    {
+      "archive_profile": "12-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 12,
+      "frozen": 23,
+      "id": "intermittent-12",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 3
+    },
+    {
+      "archive_profile": "13-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 13,
+      "frozen": 23,
+      "id": "intermittent-13",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 3
+    },
+    {
+      "archive_profile": "14-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 14,
+      "frozen": 23,
+      "id": "intermittent-14",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 3
+    },
+    {
+      "archive_profile": "15-inline",
+      "candidate": 20,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 20,
+        "frozen_r21": 23,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 15,
+      "frozen": 23,
+      "id": "intermittent-15",
+      "registry": "intermittent",
+      "timeout_mask": 5,
+      "witness": 3
+    },
+    {
+      "archive_profile": "00-inline",
+      "candidate": 16,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 16,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 0,
+      "frozen": 30,
+      "id": "unavailable-00",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 3
+    },
+    {
+      "archive_profile": "01-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 1,
+      "frozen": 30,
+      "id": "unavailable-01",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 3
+    },
+    {
+      "archive_profile": "02-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 2,
+      "frozen": 30,
+      "id": "unavailable-02",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 3
+    },
+    {
+      "archive_profile": "03-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 3,
+      "frozen": 30,
+      "id": "unavailable-03",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 3
+    },
+    {
+      "archive_profile": "04-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 4,
+      "frozen": 30,
+      "id": "unavailable-04",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 3
+    },
+    {
+      "archive_profile": "05-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 5,
+      "frozen": 30,
+      "id": "unavailable-05",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 3
+    },
+    {
+      "archive_profile": "06-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 6,
+      "frozen": 30,
+      "id": "unavailable-06",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 3
+    },
+    {
+      "archive_profile": "07-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 7,
+      "frozen": 30,
+      "id": "unavailable-07",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 3
+    },
+    {
+      "archive_profile": "08-inline",
+      "candidate": 17,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 17,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 8,
+      "frozen": 30,
+      "id": "unavailable-08",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 3
+    },
+    {
+      "archive_profile": "09-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 9,
+      "frozen": 30,
+      "id": "unavailable-09",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 3
+    },
+    {
+      "archive_profile": "10-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 10,
+      "frozen": 30,
+      "id": "unavailable-10",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 3
+    },
+    {
+      "archive_profile": "11-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 11,
+      "frozen": 30,
+      "id": "unavailable-11",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 3
+    },
+    {
+      "archive_profile": "12-inline",
+      "candidate": 18,
+      "candidate_budget_pass": true,
+      "charges": {
+        "candidate": 18,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 12,
+      "frozen": 30,
+      "id": "unavailable-12",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 3
+    },
+    {
+      "archive_profile": "13-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 13,
+      "frozen": 30,
+      "id": "unavailable-13",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 3
+    },
+    {
+      "archive_profile": "14-inline",
+      "candidate": 19,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 19,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 14,
+      "frozen": 30,
+      "id": "unavailable-14",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 3
+    },
+    {
+      "archive_profile": "15-inline",
+      "candidate": 20,
+      "candidate_budget_pass": false,
+      "charges": {
+        "candidate": 20,
+        "frozen_r21": 30,
+        "frozen_schedule_broadcast": 26,
+        "schedule_broadcast": 26
+      },
+      "first_loss_mask": 15,
+      "frozen": 30,
+      "id": "unavailable-15",
+      "registry": "unavailable",
+      "timeout_mask": 15,
+      "witness": 3
+    }
+  ],
+  "comparison_source_and_grant_decisions": 5220,
+  "control_profiles": 1,
+  "crossed_profiles": 144,
+  "frozen_schedule_contacts_per_profile": 26,
+  "frozen_schedule_phases": 3480,
+  "frozen_selective_by_registry": {
+    "complete": 16,
+    "intermittent": 23,
+    "unavailable": 30
+  },
+  "frozen_selective_phases": 3772,
+  "modern_schedule_equivalence_decisions": 1740,
+  "old_overlap_files_byte_identical": 672,
+  "primary_profiles_credited": 0,
+  "scope": "disclosed_synthetic_full_broker_cross",
+  "total_loss": {
+    "candidate_budget_pass": false,
+    "charges": {
+      "candidate": 26,
+      "frozen_r21": 30,
+      "frozen_schedule_broadcast": 26,
+      "schedule_broadcast": 26
+    }
+  }
+}

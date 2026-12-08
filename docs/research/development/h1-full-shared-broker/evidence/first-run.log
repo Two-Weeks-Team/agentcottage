@@ -1,0 +1,24 @@
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+macOS-27.2-arm64-arm-64bit 3.12.4 48.0.0
+argv: timeout 100 python3 -B docs/research/development/h1-full-shared-broker/replay_grid.py --repo /Users/kimsejun/orca/workspaces/agentcottage/independent-validation --modern /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 --frozen /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen --inputs /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/first-inputs-1 --out /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/first/1 --witness 1
+{"old_path_files_byte_identical": 672, "profiles": 49, "root_cases": 588, "witness": 1}
+exit=0
+argv: timeout 100 python3 -B docs/research/development/h1-full-shared-broker/replay_grid.py --repo /Users/kimsejun/orca/workspaces/agentcottage/independent-validation --modern /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 --frozen /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen --inputs /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/first-inputs-2 --out /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/first/2 --witness 2
+{"old_path_files_byte_identical": 0, "profiles": 48, "root_cases": 576, "witness": 2}
+exit=0
+argv: timeout 100 python3 -B docs/research/development/h1-full-shared-broker/replay_grid.py --repo /Users/kimsejun/orca/workspaces/agentcottage/independent-validation --modern /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 --frozen /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen --inputs /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/first-inputs-3 --out /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/first/3 --witness 3
+{"old_path_files_byte_identical": 0, "profiles": 48, "root_cases": 576, "witness": 3}
+exit=0
+argv: python3 -B docs/research/development/h1-full-shared-broker/summarize.py /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/first
+exit=0
+argv: timeout 60 python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/first /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/first.tar.gz
+exit=0
+argv: env MPLCONFIGDIR=/private/tmp/agentcottage-h1-full-cross.r1EdJDaA/mpl timeout 35 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/development/h1-full-shared-broker/render.py /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/first/summary.json /private/tmp/agentcottage-h1-full-cross.r1EdJDaA/first.png
+exit=0
+First render UTC interval
+2026-12-08T00:44:47Z
+2026-12-08T00:45:05Z
+Matplotlib 3.10.8 Pillow 13.0.0
+b4079bf9f6ee7148bda517935a3f5f1831ff4ac09fb4a2c07752f8a056ccee45  docs/research/development/h1-full-shared-broker/evidence/summary.json
+2b9e7317a415fea0c499dbbfe1408bc4675e8f5038c27e653a2ed3cf2e07ee03  docs/research/development/h1-full-shared-broker/evidence/first.tar.gz
+80169ad1754dd857a792df95ed9a9b5a401465102048087097983089c8a68068  docs/research/development/h1-full-shared-broker/full-broker.png
