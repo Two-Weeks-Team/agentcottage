@@ -15,6 +15,10 @@
     "restore_new_inquiry": {"grant": "granted", "started": true, "observed_day": 81}
   },
   "legacy_worker_grades": {"stable": "granted", "epoch_advanced": "stale", "revoked": "stale", "conflicting": "conflicting", "restore_old_inquiry": "stale", "restore_new_inquiry": "granted"},
+  "restore_receipt_pins": {
+    "epoch_4": "6d25c061692fa0158b33bca2b9f5986aad213fdb1cd5da8fb634585c5b2483e3",
+    "epoch_6": "16e2e689c1c9511b3254cecbfa69b5fb087b9adcc1692baaf725b8a40ae848d6"
+  },
   "verified_development_effects_allowed": 2,
   "empirical_primary_credit": 0
 }
