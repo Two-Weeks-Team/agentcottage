@@ -5,11 +5,10 @@ from fractions import Fraction
 import json
 from pathlib import Path
 
-from partition import assess
+from partition import ADDRESSED, assess
 
 
 HERE = Path(__file__).resolve().parent
-ADDRESSED = {"addressed", "addressed_failed"}
 
 
 def capture_fixture(frame, case):

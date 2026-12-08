@@ -9,7 +9,7 @@ from replay import replay
 
 class FieldChargePartition(unittest.TestCase):
     def test_replay_costs_and_admission_match_frozen_oracle(self):
-        oracle = json.loads(Path("oracle.json").read_bytes())
+        oracle = json.loads(Path(__file__).with_name("oracle.json").read_bytes())
         report = replay()
         self.assertEqual(report["observed_field_assignments"], 0)
         self.assertEqual(report["empirical_primary_credit"], 0)

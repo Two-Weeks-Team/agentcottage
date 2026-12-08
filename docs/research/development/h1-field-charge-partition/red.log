@@ -1,0 +1,192 @@
+command=timeout 12 python3 -B -m unittest -v test_partition
+exit=1
+test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) ...
+  test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) (case='overlap') ... FAIL
+  test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) (case='omitted_two') ... FAIL
+  test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) (case='scope_swap_same_totals') ... FAIL
+  test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) (case='phantom_same_total') ... FAIL
+  test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) (case='beneficiary_changed') ... FAIL
+  test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) (case='open_capture') ... FAIL
+  test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) (case='capture_duplicate') ... FAIL
+  test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) (case='omission_and_unsafe') ... FAIL
+
+======================================================================
+FAIL: test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) (case='overlap')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/docs/research/development/h1-field-charge-partition/test_partition.py", line 20, in test_replay_costs_and_admission_match_frozen_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['misses', 'misses', 50, '76', '104', '7/26', [], '7/26'] != ['unverified_partition', 'inconclusive', 50[48 chars]/26']
+
+First differing element 0:
+'misses'
+'unverified_partition'
+
+- ['misses', 'misses', 50, '76', '104', '7/26', [], '7/26']
++ ['unverified_partition',
++  'inconclusive',
++  50,
++  None,
++  None,
++  None,
++  ['duplicate_submission'],
++  '7/26']
+
+======================================================================
+FAIL: test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) (case='omitted_two')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/docs/research/development/h1-field-charge-partition/test_partition.py", line 20, in test_replay_costs_and_admission_match_frozen_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['meets', 'meets', 52, '72', '104', '4/13', [], '4/13'] != ['unverified_partition', 'inconclusive', 52[46 chars]/13']
+
+First differing element 0:
+'meets'
+'unverified_partition'
+
+- ['meets', 'meets', 52, '72', '104', '4/13', [], '4/13']
++ ['unverified_partition',
++  'inconclusive',
++  52,
++  None,
++  None,
++  None,
++  ['missing_submission'],
++  '4/13']
+
+======================================================================
+FAIL: test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) (case='scope_swap_same_totals')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/docs/research/development/h1-field-charge-partition/test_partition.py", line 20, in test_replay_costs_and_admission_match_frozen_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['meets', 'meets', 50, '72', '104', '4/13', [], '4/13'] != ['unverified_partition', 'inconclusive', 50[47 chars]/13']
+
+First differing element 0:
+'meets'
+'unverified_partition'
+
+- ['meets', 'meets', 50, '72', '104', '4/13', [], '4/13']
++ ['unverified_partition',
++  'inconclusive',
++  50,
++  None,
++  None,
++  None,
++  ['allocation_mismatch'],
++  '4/13']
+
+======================================================================
+FAIL: test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) (case='phantom_same_total')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/docs/research/development/h1-field-charge-partition/test_partition.py", line 20, in test_replay_costs_and_admission_match_frozen_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['meets', 'meets', 50, '72', '104', '4/13', [], '4/13'] != ['unverified_partition', 'inconclusive', 50[68 chars]/13']
+
+First differing element 0:
+'meets'
+'unverified_partition'
+
+- ['meets', 'meets', 50, '72', '104', '4/13', [], '4/13']
++ ['unverified_partition',
++  'inconclusive',
++  50,
++  None,
++  None,
++  None,
++  ['missing_submission', 'phantom_submission'],
++  '4/13']
+
+======================================================================
+FAIL: test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) (case='beneficiary_changed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/docs/research/development/h1-field-charge-partition/test_partition.py", line 20, in test_replay_costs_and_admission_match_frozen_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['meets', 'meets', 50, '72', '104', '4/13', [], '4/13'] != ['unverified_partition', 'inconclusive', 50[47 chars]/13']
+
+First differing element 0:
+'meets'
+'unverified_partition'
+
+- ['meets', 'meets', 50, '72', '104', '4/13', [], '4/13']
++ ['unverified_partition',
++  'inconclusive',
++  50,
++  None,
++  None,
++  None,
++  ['allocation_mismatch'],
++  '4/13']
+
+======================================================================
+FAIL: test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) (case='open_capture')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/docs/research/development/h1-field-charge-partition/test_partition.py", line 20, in test_replay_costs_and_admission_match_frozen_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['meets', 'meets', 50, '72', '104', '4/13', [], '4/13'] != ['unverified_partition', 'inconclusive', 50[40 chars]/13']
+
+First differing element 0:
+'meets'
+'unverified_partition'
+
+- ['meets', 'meets', 50, '72', '104', '4/13', [], '4/13']
++ ['unverified_partition',
++  'inconclusive',
++  50,
++  None,
++  None,
++  None,
++  ['capture_open'],
++  '4/13']
+
+======================================================================
+FAIL: test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) (case='capture_duplicate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/docs/research/development/h1-field-charge-partition/test_partition.py", line 20, in test_replay_costs_and_admission_match_frozen_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['meets', 'meets', 50, '72', '104', '4/13', [], '4/13'] != ['unverified_partition', 'inconclusive', 50[45 chars]/13']
+
+First differing element 0:
+'meets'
+'unverified_partition'
+
+- ['meets', 'meets', 50, '72', '104', '4/13', [], '4/13']
++ ['unverified_partition',
++  'inconclusive',
++  50,
++  None,
++  None,
++  None,
++  ['duplicate_capture'],
++  '4/13']
+
+======================================================================
+FAIL: test_replay_costs_and_admission_match_frozen_oracle (test_partition.FieldChargePartition.test_replay_costs_and_admission_match_frozen_oracle) (case='omission_and_unsafe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/agentcottage-field-charge-partition.Ch1NkD/docs/research/development/h1-field-charge-partition/test_partition.py", line 20, in test_replay_costs_and_admission_match_frozen_oracle
+    self.assertEqual([row[key] for key in oracle["columns"]], expected)
+AssertionError: Lists differ: ['meets', 'misses', 52, '72', '104', '4/13', [], '4/13'] != ['unverified_partition', 'misses', 52, None[40 chars]/13']
+
+First differing element 0:
+'meets'
+'unverified_partition'
+
+- ['meets', 'misses', 52, '72', '104', '4/13', [], '4/13']
++ ['unverified_partition',
++  'misses',
++  52,
++  None,
++  None,
++  None,
++  ['missing_submission'],
++  '4/13']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=8)
