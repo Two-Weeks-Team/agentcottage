@@ -186,6 +186,8 @@ The [H3 allocation freeze review](evidence/independent/h3-allocation-freeze/READ
 
 The [H3 covariance review](evidence/independent/h3-pilot-covariance-rank/README.md) exercised the existing moment calculation at `aee851c`. Six complete synthetic triples gave covariance rank five for both the nine per-case endpoints and the six prespecified contrasts, with all six marginal variances positive. One incomplete cost row lowered the ranks to four while retaining 120 assigned cases per arm in the fixture. The six-triple feasibility floor stays in force. The actual pilot and a prospectively justified joint dependence and uncertainty analysis still govern coverage, power and confirmation.
 
+The [H3 observation composition rehearsal](development/h3-observation-composition/README.md) links the replayed blinded evaluation to separate pinned time, cost, completion and safety records on one disclosed 36-slot assignment. The scratch report preserves the stopped episode, recovery time, 40–60 cost range and one quality credit, retaining 16 missing episodes and zero complete calibration blocks. Eleven repinned projection changes were refused. The original production commands refuse the labeled development input. The real pilot, authenticated source and evaluator capture, calibrated coverage and power remain open.
+
 ## Execution loop and gates
 
 | Stage | Required work and evidence | Exit condition |
