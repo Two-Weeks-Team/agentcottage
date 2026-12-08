@@ -11,9 +11,9 @@ The exact disclosed plan remains six matched triples, 18 assigned episodes and 3
 | Absent independent cost evidence reference or malformed signature | Withheld, with 36 assigned slots. |
 | Foreign scope linkage and an independently recorded withdrawal | Both findings stay visible, with 36 assigned slots. |
 
-The fixture caps sum to 10,800,000 active milliseconds and 36,000 currency minor units across all assigned episodes. These figures are simulated caps for the exact assignment. Study limits require actual authorization and available time, cost and qualification evidence held by the approved people. The two suites cover 21 controls across two test methods. The initial structure-only Red failed 15 subcases. The follow-up Red failed four controls before the shared subject linkage and withdrawal disposition were checked. The initial first disposition report remains byte-identical. The first receipt set and the links-and-withdrawal revision retain their own exact signatures and hashes. [First machine report](first.json) · [First receipt set](receipts.json) · [Revised first-set receipts](bound-receipts.json) · [Additional report](binding.json) · [Additional receipts](binding-receipts.json) · [First Red](red.log) · [Linkage Red](binding-red.log)
+The fixture caps sum to 10,800,000 active milliseconds and 36,000 currency minor units across all assigned episodes. These figures are simulated caps for the exact assignment. Study limits require actual authorization and available time, cost and qualification evidence held by the approved people. The three suites cover 25 controls across three test methods. The initial structure-only Red failed 15 subcases. The follow-up Red failed four controls before the shared subject linkage and withdrawal disposition were checked. The project-internal review found that missing qualification could suppress an otherwise authenticated withdrawal. A separate Red failed three subcases. The corrected replay preserves withdrawal with missing qualification or a missing validity bound and withholds the withdrawal finding for a mismatched operator or a bad signature. Each still withholds the modeled start. The two preceding disposition reports and their receipt sets remain byte-identical. The first receipt set and the links-and-withdrawal revision retain their own exact signatures and hashes. [First machine report](first.json) · [First receipt set](receipts.json) · [Revised first-set receipts](bound-receipts.json) · [Additional report](binding.json) · [Additional receipts](binding-receipts.json) · [First Red](red.log) · [Linkage Red](binding-red.log) · [Review finding](../../evidence/independent/h3-pilot-admission-review/INITIAL-REVIEW-RESPONSE.json) · [Withdrawal contract](WITHDRAWAL-FOLLOWUP.md) · [Withdrawal Red](withdrawal-red.log) · [Withdrawal report](withdrawal.json) · [Withdrawal receipts](withdrawal-receipts.json)
 
-Two clean locked release builds produced the same bytes and the previously reviewed binary SHA-256. All 31 Rust tests passed. The same release refused both measured-analysis entry points on the already disclosed development observation, each with exit 2 and empty stdout. This preflight verifies no real role, sample, enrollment, authority, clock or case outcome and adds zero empirical episodes or pilot starts. Actual pilot consent, verified identities and permissions, comparable work and history, independent observation and evaluation, cost scope, and the preregistered pilot-calibrated coverage and power work remain due. The 06:55 UTC operating recheck found zero new usable references in the consulted local records. [Exact verification and read-only prior CLI refusals](verification.log) · [Operating reference recheck](../../evidence/independent/h3-pilot-admission-review/OPERATING-RECHECK-RESPONSE.json)
+Two clean locked release builds produced the same bytes and the previously reviewed binary SHA-256. All 31 Rust tests passed. The same release refused both measured-analysis entry points on the already disclosed development observation, each with exit 2 and empty stdout. This preflight verifies no real role, sample, enrollment, authority, clock or case outcome and adds zero empirical episodes or pilot starts. Actual pilot consent, verified identities and permissions, comparable work and history, independent observation and evaluation, cost scope, and the preregistered pilot-calibrated coverage and power work remain due. The 06:55 UTC operating recheck found zero new usable references in the consulted local records. [Original exact verification](verification.log) · [Corrected replay and CLI refusals](final-verification.log) · [Operating transfer](OPERATING-TRANSFER.md) · [Operating reference recheck](../../evidence/independent/h3-pilot-admission-review/OPERATING-RECHECK-RESPONSE.json)
 
 ![Seven synthetic H3 eligibility controls and their retained assigned-slot denominators](pilot-admission.png)
 
@@ -26,7 +26,7 @@ set -eu
 lane=docs/research/development/h3-pilot-admission
 crate=docs/research/h3-feasibility
 source=aee851c8e3a3714a056a48d5325200a960f596fc
-head=3cf3822a0e9b4b70c3869cb34a0dd54a715f9c90
+head=e1fd508ce4693f237a722adfafd9fda5f9573eba
 scratch=$(mktemp -d)
 mkdir "$scratch/source" "$scratch/exact"
 git archive "$source" -- "$crate" > "$scratch/source.tar"
@@ -42,10 +42,13 @@ binary="$scratch/target/release/agentcottage-h3-feasibility"
 H3_DISCLOSED_RELEASE="$binary" H3_DISCLOSED_PLAN="$scratch/plan.json" timeout 15 python3 -B -m unittest -v test_admit
 timeout 20 python3 -B replay.py "$binary" "$scratch/plan.json" --receipts "$scratch/receipts.json" > "$scratch/first.json"
 timeout 20 python3 -B replay.py "$binary" "$scratch/plan.json" --binding --receipts "$scratch/binding-receipts.json" > "$scratch/binding.json"
+timeout 20 python3 -B replay.py "$binary" "$scratch/plan.json" --withdrawal --receipts "$scratch/withdrawal-receipts.json" > "$scratch/withdrawal.json"
 cmp "$scratch/first.json" first.json
 cmp "$scratch/binding.json" binding.json
 cmp "$scratch/receipts.json" bound-receipts.json
 cmp "$scratch/binding-receipts.json" binding-receipts.json
+cmp "$scratch/withdrawal.json" withdrawal.json
+cmp "$scratch/withdrawal-receipts.json" withdrawal-receipts.json
 timeout 45 python3 -B render.py "$scratch/first.json" "$scratch/binding.json" "$scratch/figure.png"
 cmp "$scratch/figure.png" pilot-admission.png
 ```

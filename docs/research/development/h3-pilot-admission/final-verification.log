@@ -1,0 +1,64 @@
+git archive e1fd508ce4693f237a722adfafd9fda5f9573eba -- docs/research/development/h3-pilot-admission | tar -xf - (exit 0 per stage)
+$ shasum -a 256 /tmp/agentcottage-h3-pilot-admission.8H29MF/plan.json /tmp/agentcottage-h3-pilot-admission.8H29MF/observations.json /tmp/agentcottage-h3-pilot-admission.8H29MF/rebuild-target/release/agentcottage-h3-feasibility
+b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629  /tmp/agentcottage-h3-pilot-admission.8H29MF/plan.json
+1118446b226941431f9bdfbdcc6559ef6debbcf0fab0bfe72fbafbcae944e98f  /tmp/agentcottage-h3-pilot-admission.8H29MF/observations.json
+c438bb831d89e9554c568cd6062006c186504084e881088d3fd90717182b28d9  /tmp/agentcottage-h3-pilot-admission.8H29MF/rebuild-target/release/agentcottage-h3-feasibility
+[exit 0]
+$ cmp /tmp/agentcottage-h3-pilot-admission.8H29MF/target/release/agentcottage-h3-feasibility /tmp/agentcottage-h3-pilot-admission.8H29MF/rebuild-target/release/agentcottage-h3-feasibility
+[exit 0]
+$ /tmp/agentcottage-h3-pilot-admission.8H29MF/rebuild-target/release/agentcottage-h3-feasibility verify-plan /tmp/agentcottage-h3-pilot-admission.8H29MF/plan.json b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629
+{"assigned_cases":36,"assigned_episodes":18,"assignment_sha256":"b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629","cohort_id":"fixture-cohort","matched_blocks":6,"minimum_matched_blocks":6,"scope":"feasibility_assignment_structure"}
+[exit 0]
+$ /tmp/agentcottage-h3-pilot-admission.8H29MF/rebuild-target/release/agentcottage-h3-feasibility describe /tmp/agentcottage-h3-pilot-admission.8H29MF/plan.json b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629 /tmp/agentcottage-h3-pilot-admission.8H29MF/observations.json 1118446b226941431f9bdfbdcc6559ef6debbcf0fab0bfe72fbafbcae944e98f > /tmp/agentcottage-h3-pilot-admission.8H29MF/final-describe.stdout 2> /tmp/agentcottage-h3-pilot-admission.8H29MF/final-describe.stderr
+descriptive feasibility requires independently observed work episodes
+[exit 2]
+$ /tmp/agentcottage-h3-pilot-admission.8H29MF/rebuild-target/release/agentcottage-h3-feasibility prepare-contrasts /tmp/agentcottage-h3-pilot-admission.8H29MF/plan.json b2ec193d3c27adcc9ffd2e2843c5d7fd8d561757536d5cf65b94c639d7659629 /tmp/agentcottage-h3-pilot-admission.8H29MF/observations.json 1118446b226941431f9bdfbdcc6559ef6debbcf0fab0bfe72fbafbcae944e98f > /tmp/agentcottage-h3-pilot-admission.8H29MF/final-prepare-contrasts.stdout 2> /tmp/agentcottage-h3-pilot-admission.8H29MF/final-prepare-contrasts.stderr
+descriptive feasibility requires independently observed work episodes
+[exit 2]
+$ env H3_DISCLOSED_RELEASE=/tmp/agentcottage-h3-pilot-admission.8H29MF/rebuild-target/release/agentcottage-h3-feasibility H3_DISCLOSED_PLAN=/tmp/agentcottage-h3-pilot-admission.8H29MF/plan.json timeout 15 python3 -B -m unittest -v test_admit
+test_exact_locked_structure_retains_denominators_and_checks_enrollment (test_admit.PilotAdmission.test_exact_locked_structure_retains_denominators_and_checks_enrollment) ... ok
+test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity (test_admit.PilotAdmission.test_known_withdrawal_survives_other_invalid_fields_only_with_bound_identity) ... ok
+test_shared_subject_namespace_and_explicit_withdrawal_status (test_admit.PilotAdmission.test_shared_subject_namespace_and_explicit_withdrawal_status) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.490s
+
+OK
+[exit 0]
++ status=0
++ timeout 20 python3 -B replay.py /tmp/agentcottage-h3-pilot-admission.8H29MF/rebuild-target/release/agentcottage-h3-feasibility /tmp/agentcottage-h3-pilot-admission.8H29MF/plan.json --receipts /tmp/agentcottage-h3-pilot-admission.8H29MF/final-first-receipts.json
++ set +x
+[exit 0]
+$ cmp /tmp/agentcottage-h3-pilot-admission.8H29MF/final-first.json first.json
+[exit 0]
+$ cmp /tmp/agentcottage-h3-pilot-admission.8H29MF/final-first-receipts.json bound-receipts.json
+[exit 0]
++ status=0
++ timeout 20 python3 -B replay.py /tmp/agentcottage-h3-pilot-admission.8H29MF/rebuild-target/release/agentcottage-h3-feasibility /tmp/agentcottage-h3-pilot-admission.8H29MF/plan.json --binding --receipts /tmp/agentcottage-h3-pilot-admission.8H29MF/final-binding-receipts.json
++ set +x
+[exit 0]
+$ cmp /tmp/agentcottage-h3-pilot-admission.8H29MF/final-binding.json binding.json
+[exit 0]
+$ cmp /tmp/agentcottage-h3-pilot-admission.8H29MF/final-binding-receipts.json binding-receipts.json
+[exit 0]
++ status=0
++ timeout 20 python3 -B replay.py /tmp/agentcottage-h3-pilot-admission.8H29MF/rebuild-target/release/agentcottage-h3-feasibility /tmp/agentcottage-h3-pilot-admission.8H29MF/plan.json --withdrawal --receipts /tmp/agentcottage-h3-pilot-admission.8H29MF/final-withdrawal-receipts.json
++ set +x
+[exit 0]
+$ cmp /tmp/agentcottage-h3-pilot-admission.8H29MF/final-withdrawal.json withdrawal.json
+[exit 0]
+$ cmp /tmp/agentcottage-h3-pilot-admission.8H29MF/final-withdrawal-receipts.json withdrawal-receipts.json
+[exit 0]
+$ timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B render.py /tmp/agentcottage-h3-pilot-admission.8H29MF/final-first.json /tmp/agentcottage-h3-pilot-admission.8H29MF/final-binding.json /tmp/agentcottage-h3-pilot-admission.8H29MF/final-figure.png
+[exit 0]
+$ cmp /tmp/agentcottage-h3-pilot-admission.8H29MF/final-figure.png pilot-admission.png
+[exit 0]
+$ shasum -a 256 first.json binding.json withdrawal.json bound-receipts.json binding-receipts.json withdrawal-receipts.json pilot-admission.png
+a48e0d375e9489586eaae94b482c7175bc6eb49b0fc31e4a867ed38ab1213f05  first.json
+1b28422d408c0105c1539e22a50dfc59ab57e87652ec25493f60773785441edb  binding.json
+1f49d44e5770b45767479c39491875c71733501084e97d31b00451eee1ec55c2  withdrawal.json
+0a947b8f62c8057a3d3380880aa3c5b7b4e3bd85c65b9ca764bd0716e5658f3b  bound-receipts.json
+168480cdb1e57e2396db80855a7edd92111c21a790ed141cb2b3e61891923f03  binding-receipts.json
+e6d875862e2828c4ecba94e7a57edee4380f2285bd04320e67876e60e31f3b9d  withdrawal-receipts.json
+c1ea7c70a317b5c6e119423729f9a55a912f0a096330952305d8b93e416c5d3b  pilot-admission.png
+[exit 0]
