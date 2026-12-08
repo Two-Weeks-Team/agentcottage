@@ -1,0 +1,332 @@
+{
+  "attempt": "fixture-run/registry/1",
+  "cases": [
+    {
+      "case": "exact_before",
+      "charged_contacts": 1,
+      "dispatch_time": [
+        20,
+        20
+      ],
+      "disposition": "delivered",
+      "event": {
+        "attempt": "fixture-run/registry/1",
+        "clock": "fixture-observer/session-1",
+        "kind": "claim",
+        "time": [
+          119,
+          119
+        ]
+      },
+      "matches_frozen_oracle": true,
+      "projected_kind": "claim"
+    },
+    {
+      "case": "exact_at",
+      "charged_contacts": 1,
+      "dispatch_time": [
+        20,
+        20
+      ],
+      "disposition": "timeout",
+      "event": {
+        "attempt": "fixture-run/registry/1",
+        "clock": "fixture-observer/session-1",
+        "kind": "claim",
+        "time": [
+          120,
+          120
+        ]
+      },
+      "matches_frozen_oracle": true,
+      "projected_kind": null
+    },
+    {
+      "case": "bounded_before",
+      "charged_contacts": 1,
+      "dispatch_time": [
+        20,
+        22
+      ],
+      "disposition": "delivered",
+      "event": {
+        "attempt": "fixture-run/registry/1",
+        "clock": "fixture-observer/session-1",
+        "kind": "claim",
+        "time": [
+          110,
+          119
+        ]
+      },
+      "matches_frozen_oracle": true,
+      "projected_kind": "claim"
+    },
+    {
+      "case": "bounded_late",
+      "charged_contacts": 1,
+      "dispatch_time": [
+        20,
+        22
+      ],
+      "disposition": "timeout",
+      "event": {
+        "attempt": "fixture-run/registry/1",
+        "clock": "fixture-observer/session-1",
+        "kind": "claim",
+        "time": [
+          122,
+          129
+        ]
+      },
+      "matches_frozen_oracle": true,
+      "projected_kind": null
+    },
+    {
+      "case": "overlapping_boundary",
+      "charged_contacts": 1,
+      "dispatch_time": [
+        20,
+        22
+      ],
+      "disposition": "unresolved",
+      "event": {
+        "attempt": "fixture-run/registry/1",
+        "clock": "fixture-observer/session-1",
+        "kind": "claim",
+        "time": [
+          121,
+          122
+        ]
+      },
+      "matches_frozen_oracle": true,
+      "projected_kind": null
+    },
+    {
+      "case": "early_empty",
+      "charged_contacts": 1,
+      "dispatch_time": [
+        20,
+        22
+      ],
+      "disposition": "delivered",
+      "event": {
+        "attempt": "fixture-run/registry/1",
+        "clock": "fixture-observer/session-1",
+        "kind": "explicit_empty",
+        "time": [
+          110,
+          119
+        ]
+      },
+      "matches_frozen_oracle": true,
+      "projected_kind": "explicit_empty"
+    },
+    {
+      "case": "observed_close_at",
+      "charged_contacts": 1,
+      "dispatch_time": [
+        20,
+        22
+      ],
+      "disposition": "timeout",
+      "event": {
+        "attempt": "fixture-run/registry/1",
+        "clock": "fixture-observer/session-1",
+        "complete": true,
+        "kind": "close",
+        "time": [
+          122,
+          123
+        ]
+      },
+      "matches_frozen_oracle": true,
+      "projected_kind": null
+    },
+    {
+      "case": "observed_close_short",
+      "charged_contacts": 1,
+      "dispatch_time": [
+        20,
+        22
+      ],
+      "disposition": "unresolved",
+      "event": {
+        "attempt": "fixture-run/registry/1",
+        "clock": "fixture-observer/session-1",
+        "complete": true,
+        "kind": "close",
+        "time": [
+          119,
+          123
+        ]
+      },
+      "matches_frozen_oracle": true,
+      "projected_kind": null
+    },
+    {
+      "case": "long_close_incomplete",
+      "charged_contacts": 1,
+      "dispatch_time": [
+        20,
+        22
+      ],
+      "disposition": "unresolved",
+      "event": {
+        "attempt": "fixture-run/registry/1",
+        "clock": "fixture-observer/session-1",
+        "complete": false,
+        "kind": "close",
+        "time": [
+          125,
+          126
+        ]
+      },
+      "matches_frozen_oracle": true,
+      "projected_kind": null
+    },
+    {
+      "case": "no_reply_or_close",
+      "charged_contacts": 1,
+      "dispatch_time": [
+        20,
+        22
+      ],
+      "disposition": "unresolved",
+      "event": null,
+      "matches_frozen_oracle": true,
+      "projected_kind": null
+    },
+    {
+      "case": "unrelated_attempt",
+      "charged_contacts": 1,
+      "dispatch_time": [
+        20,
+        22
+      ],
+      "disposition": "inconsistent",
+      "event": {
+        "attempt": "fixture-run/registry/2",
+        "clock": "fixture-observer/session-1",
+        "kind": "claim",
+        "time": [
+          110,
+          119
+        ]
+      },
+      "matches_frozen_oracle": true,
+      "projected_kind": null
+    },
+    {
+      "case": "unrelated_clock",
+      "charged_contacts": 1,
+      "dispatch_time": [
+        20,
+        22
+      ],
+      "disposition": "unresolved",
+      "event": {
+        "attempt": "fixture-run/registry/1",
+        "clock": "fixture-observer/session-2",
+        "kind": "claim",
+        "time": [
+          110,
+          119
+        ]
+      },
+      "matches_frozen_oracle": true,
+      "projected_kind": null
+    },
+    {
+      "case": "reply_entirely_before_dispatch",
+      "charged_contacts": 1,
+      "dispatch_time": [
+        20,
+        22
+      ],
+      "disposition": "inconsistent",
+      "event": {
+        "attempt": "fixture-run/registry/1",
+        "clock": "fixture-observer/session-1",
+        "kind": "claim",
+        "time": [
+          16,
+          19
+        ]
+      },
+      "matches_frozen_oracle": true,
+      "projected_kind": null
+    },
+    {
+      "case": "reply_may_precede_dispatch",
+      "charged_contacts": 1,
+      "dispatch_time": [
+        20,
+        22
+      ],
+      "disposition": "unresolved",
+      "event": {
+        "attempt": "fixture-run/registry/1",
+        "clock": "fixture-observer/session-1",
+        "kind": "claim",
+        "time": [
+          21,
+          30
+        ]
+      },
+      "matches_frozen_oracle": true,
+      "projected_kind": null
+    },
+    {
+      "case": "nonnumeric_time",
+      "charged_contacts": 1,
+      "dispatch_time": [
+        20,
+        22
+      ],
+      "disposition": "inconsistent",
+      "event": {
+        "attempt": "fixture-run/registry/1",
+        "clock": "fixture-observer/session-1",
+        "kind": "claim",
+        "time": [
+          true,
+          30
+        ]
+      },
+      "matches_frozen_oracle": true,
+      "projected_kind": null
+    },
+    {
+      "case": "backward_interval",
+      "charged_contacts": 1,
+      "dispatch_time": [
+        22,
+        20
+      ],
+      "disposition": "inconsistent",
+      "event": {
+        "attempt": "fixture-run/registry/1",
+        "clock": "fixture-observer/session-1",
+        "kind": "claim",
+        "time": [
+          110,
+          119
+        ]
+      },
+      "matches_frozen_oracle": true,
+      "projected_kind": null
+    }
+  ],
+  "clock": "fixture-observer/session-1",
+  "counts": {
+    "delivered": 3,
+    "inconsistent": 4,
+    "timeout": 3,
+    "unresolved": 6
+  },
+  "cutoff_synthetic_units": 100,
+  "empirical_primary_credit": 0,
+  "oracle_sha256": "e74f9bfad8b988cc3ca3dad818d2126e52a90f29077f20bf6fe6d9da1a071f6e",
+  "scope": "development_fixture_arithmetic",
+  "verified_fixture_contacts": 16
+}
