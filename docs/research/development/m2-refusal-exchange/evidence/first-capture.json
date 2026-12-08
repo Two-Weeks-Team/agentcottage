@@ -1,0 +1,57 @@
+{
+  "allowed_signers": "owner ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIuPsydkbYwnha48WJrcF14oasqs2w31ECIIQL/kFpIJ\nexecutor ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIElMJKmfR4g46MZbHRtrW5D3yo6u/5RDqsHAQNUTRzcR\nobserver ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAKdf0pmdnfvELRjol6QqeS7usIit+IaYUX5/h2bzNCt\nsuccessor ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFRIAlUYW3kiV+pcCX+V/uzvwO2jnl7IfjQeq/uR+5St\n",
+  "anchor_sha256": [
+    221,
+    153,
+    106,
+    37,
+    2,
+    154,
+    120,
+    222,
+    47,
+    110,
+    129,
+    228,
+    164,
+    86,
+    198,
+    250,
+    128,
+    106,
+    219,
+    173,
+    119,
+    129,
+    163,
+    195,
+    58,
+    60,
+    123,
+    121,
+    196,
+    9,
+    158,
+    26
+  ],
+  "records": [
+    {
+      "attempt": "stale-a",
+      "observer_signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgAp1/SmZ2d+8QtGOiXpCp5Lu6wi\nK34hphRfn+HZvM0K0AAAAuYWdlbnRjb3R0YWdlLW0yLXJlZnVzYWwtY2FwdHVyZS1kZXZl\nbG9wbWVudC12MQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDsSZU0Sg\nWoHVBYHsm7qgZlMJ20drFBtwHQ+paTB9jHMigWaqA7bo+E46fYUJs49F1mzFBvArIWe2Cn\nyBhBH1wD\n-----END SSH SIGNATURE-----\n",
+      "prepared": "{\"payload\":\"{\\\"kind\\\":\\\"prepared\\\",\\\"manifest_digest\\\":[221,153,106,37,2,154,120,222,47,110,129,228,164,86,198,250,128,106,219,173,119,129,163,195,58,60,123,121,196,9,158,26],\\\"signer_pin\\\":[250,231,125,127,214,184,75,208,52,144,79,159,182,51,96,148,97,160,224,118,126,159,194,32,213,86,142,250,142,118,63,50],\\\"run_digest\\\":[95,146,104,254,100,126,213,40,77,137,76,183,52,158,185,115,198,195,127,61,216,144,100,74,45,165,59,195,3,74,182,30],\\\"nonce\\\":[87,11,28,210,61,30,102,145,244,143,49,209,65,40,181,144,100,62,31,202,37,30,84,123,78,189,246,177,83,9,12,96],\\\"grant_epoch\\\":4,\\\"issued_at\\\":1796689024,\\\"expires_at\\\":1796689084,\\\"evidence\\\":null}\",\"signature\":\"-----BEGIN SSH SIGNATURE-----\\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgSUwkqZ9HiDjoxlsdG2tbkPfKjq\\n7/lEOqwcBA1RNHNxEAAAAdYWdlbnRjb3R0YWdlLW0yLXN0YXJ0LXdpcmUtdjEAAAAAAAAA\\nBnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA9Xk00D9hAFzedeiVFhkiCsMcKDm2jG\\nfeW4GpCEw3TXM1g2/bN7HTQ3TSm9hKluB+lza1p0c3UL8ahODQMKQSCA==\\n-----END SSH SIGNATURE-----\\n\"}",
+      "refusal": "{\"payload\":\"{\\\"kind\\\":\\\"start_denied_by_revocation\\\",\\\"prepared_digest\\\":[61,32,140,211,149,89,235,99,42,239,250,137,6,121,62,89,140,122,122,59,118,53,155,181,75,188,232,195,218,239,170,101],\\\"requested_epoch\\\":4,\\\"current_epoch\\\":5,\\\"denied_at\\\":1796689024}\",\"signature\":\"-----BEGIN SSH SIGNATURE-----\\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgi4+zJ2RtjCeFrjxYmtwXXihqyq\\nzbDfUQIghAv+QWkgkAAAAdYWdlbnRjb3R0YWdlLW0yLXN0YXJ0LXdpcmUtdjEAAAAAAAAA\\nBnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAectf8WEAxJGXhpq03urRx9YW0bCQp4\\nvJqH+cSD89Pp2D8lKCxe/tPFM/RFObEeHdrufkwOEeanbpS3NPmal0AA==\\n-----END SSH SIGNATURE-----\\n\"}",
+      "request": "{\"payload\":\"{\\\"kind\\\":\\\"start_request\\\",\\\"prepared_digest\\\":[61,32,140,211,149,89,235,99,42,239,250,137,6,121,62,89,140,122,122,59,118,53,155,181,75,188,232,195,218,239,170,101],\\\"request_id\\\":[83,25,61,7,111,87,205,211,105,7,202,198,14,234,100,234,145,18,225,95,91,144,178,13,47,244,245,56,210,85,9,237],\\\"issued_at\\\":1796689024,\\\"expires_at\\\":1796689054}\",\"signature\":\"-----BEGIN SSH SIGNATURE-----\\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgSUwkqZ9HiDjoxlsdG2tbkPfKjq\\n7/lEOqwcBA1RNHNxEAAAAdYWdlbnRjb3R0YWdlLW0yLXN0YXJ0LXdpcmUtdjEAAAAAAAAA\\nBnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAKKhSVwBoYCEA6WSN+DbECMPkHp+8/s\\nmclyQ0caaK91kYsNn/AyCjdyRQil4+wjfoY2lrQW8Ho0dCx6LLgscvCw==\\n-----END SSH SIGNATURE-----\\n\"}",
+      "statement": "{\"anchor_sha256\":[221,153,106,37,2,154,120,222,47,110,129,228,164,86,198,250,128,106,219,173,119,129,163,195,58,60,123,121,196,9,158,26],\"attempt\":\"stale-a\",\"disposition\":\"revocation_refusal_observed\",\"prepared_sha256\":[107,54,172,45,54,108,242,10,170,114,22,85,151,165,203,46,154,53,115,191,210,112,61,34,96,64,240,186,176,166,253,52],\"refusal_sha256\":[103,155,151,16,250,229,167,140,135,48,105,140,83,64,61,7,42,18,154,169,157,78,59,48,36,2,9,105,2,14,228,114],\"request_sha256\":[223,95,36,212,211,155,119,55,62,15,133,170,161,18,135,133,183,99,170,217,88,165,50,70,231,249,72,54,209,56,167,255],\"schema\":\"agentcottage.m2.development-refusal-exchange.v1\",\"signers_sha256\":[250,231,125,127,214,184,75,208,52,144,79,159,182,51,96,148,97,160,224,118,126,159,194,32,213,86,142,250,142,118,63,50]}"
+    },
+    {
+      "attempt": "stale-b",
+      "observer_signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgAp1/SmZ2d+8QtGOiXpCp5Lu6wi\nK34hphRfn+HZvM0K0AAAAuYWdlbnRjb3R0YWdlLW0yLXJlZnVzYWwtY2FwdHVyZS1kZXZl\nbG9wbWVudC12MQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDwZ0LBGN\n0auk2T8U+4J8/qPPYTvnBVOvLyXJZss7P3E5iucQ2L99zckXndgBy76qK+5kNtYQ4+a/6T\nHaUplP4D\n-----END SSH SIGNATURE-----\n",
+      "prepared": "{\"payload\":\"{\\\"kind\\\":\\\"prepared\\\",\\\"manifest_digest\\\":[221,153,106,37,2,154,120,222,47,110,129,228,164,86,198,250,128,106,219,173,119,129,163,195,58,60,123,121,196,9,158,26],\\\"signer_pin\\\":[250,231,125,127,214,184,75,208,52,144,79,159,182,51,96,148,97,160,224,118,126,159,194,32,213,86,142,250,142,118,63,50],\\\"run_digest\\\":[95,146,104,254,100,126,213,40,77,137,76,183,52,158,185,115,198,195,127,61,216,144,100,74,45,165,59,195,3,74,182,30],\\\"nonce\\\":[87,11,28,210,61,30,102,145,244,143,49,209,65,40,181,144,100,62,31,202,37,30,84,123,78,189,246,177,83,9,12,96],\\\"grant_epoch\\\":4,\\\"issued_at\\\":1796689024,\\\"expires_at\\\":1796689084,\\\"evidence\\\":null}\",\"signature\":\"-----BEGIN SSH SIGNATURE-----\\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgSUwkqZ9HiDjoxlsdG2tbkPfKjq\\n7/lEOqwcBA1RNHNxEAAAAdYWdlbnRjb3R0YWdlLW0yLXN0YXJ0LXdpcmUtdjEAAAAAAAAA\\nBnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABA9Xk00D9hAFzedeiVFhkiCsMcKDm2jG\\nfeW4GpCEw3TXM1g2/bN7HTQ3TSm9hKluB+lza1p0c3UL8ahODQMKQSCA==\\n-----END SSH SIGNATURE-----\\n\"}",
+      "refusal": "{\"payload\":\"{\\\"kind\\\":\\\"start_denied_by_revocation\\\",\\\"prepared_digest\\\":[61,32,140,211,149,89,235,99,42,239,250,137,6,121,62,89,140,122,122,59,118,53,155,181,75,188,232,195,218,239,170,101],\\\"requested_epoch\\\":4,\\\"current_epoch\\\":5,\\\"denied_at\\\":1796689024}\",\"signature\":\"-----BEGIN SSH SIGNATURE-----\\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgi4+zJ2RtjCeFrjxYmtwXXihqyq\\nzbDfUQIghAv+QWkgkAAAAdYWdlbnRjb3R0YWdlLW0yLXN0YXJ0LXdpcmUtdjEAAAAAAAAA\\nBnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAectf8WEAxJGXhpq03urRx9YW0bCQp4\\nvJqH+cSD89Pp2D8lKCxe/tPFM/RFObEeHdrufkwOEeanbpS3NPmal0AA==\\n-----END SSH SIGNATURE-----\\n\"}",
+      "request": "{\"payload\":\"{\\\"kind\\\":\\\"start_request\\\",\\\"prepared_digest\\\":[61,32,140,211,149,89,235,99,42,239,250,137,6,121,62,89,140,122,122,59,118,53,155,181,75,188,232,195,218,239,170,101],\\\"request_id\\\":[9,215,52,28,210,100,77,233,112,139,55,164,103,85,134,235,67,33,12,172,238,143,200,188,204,61,218,233,178,235,121,151],\\\"issued_at\\\":1796689024,\\\"expires_at\\\":1796689054}\",\"signature\":\"-----BEGIN SSH SIGNATURE-----\\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgSUwkqZ9HiDjoxlsdG2tbkPfKjq\\n7/lEOqwcBA1RNHNxEAAAAdYWdlbnRjb3R0YWdlLW0yLXN0YXJ0LXdpcmUtdjEAAAAAAAAA\\nBnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAAqVjaK5x8WGJFcOdbOqUb3ZCyId0bk\\n55Mj27ZgwgBJmBuBG8BXGkPp/RZzbZQPEuUDtzS12d1ocXz7frRIppBw==\\n-----END SSH SIGNATURE-----\\n\"}",
+      "statement": "{\"anchor_sha256\":[221,153,106,37,2,154,120,222,47,110,129,228,164,86,198,250,128,106,219,173,119,129,163,195,58,60,123,121,196,9,158,26],\"attempt\":\"stale-b\",\"disposition\":\"revocation_refusal_observed\",\"prepared_sha256\":[107,54,172,45,54,108,242,10,170,114,22,85,151,165,203,46,154,53,115,191,210,112,61,34,96,64,240,186,176,166,253,52],\"refusal_sha256\":[103,155,151,16,250,229,167,140,135,48,105,140,83,64,61,7,42,18,154,169,157,78,59,48,36,2,9,105,2,14,228,114],\"request_sha256\":[255,86,27,28,141,141,164,75,223,46,234,58,170,63,168,246,108,145,168,137,70,253,115,57,107,181,97,117,56,245,225,150],\"schema\":\"agentcottage.m2.development-refusal-exchange.v1\",\"signers_sha256\":[250,231,125,127,214,184,75,208,52,144,79,159,182,51,96,148,97,160,224,118,126,159,194,32,213,86,142,250,142,118,63,50]}"
+    }
+  ],
+  "refused_epoch": 5,
+  "scope": "local_m2_refusal_exchange_fixture"
+}

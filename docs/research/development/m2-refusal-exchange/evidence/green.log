@@ -1,0 +1,57 @@
+argv: timeout 60 cargo test --locked --offline --manifest-path /private/tmp/agentcottage-m2-exchange.pO3t8JLU/green/docs/research/m2-rehearsal/Cargo.toml --target-dir /private/tmp/agentcottage-m2-exchange.pO3t8JLU/target-green --lib tests::review_exact_refusal_exchange -- --exact --nocapture
+M2_REFUSAL_CAPTURE_OUTPUT=/private/tmp/agentcottage-m2-exchange.pO3t8JLU/first-capture.json
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.191
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling typenum v1.20.1
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.16
+   Compiling serde_core v1.0.228
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling cc v1.12.0
+   Compiling zmij v1.0.23
+   Compiling rustix v1.1.6
+   Compiling bitflags v2.13.2
+   Compiling foldhash v0.2.0
+   Compiling getrandom v0.4.3
+   Compiling cfg-if v1.0.5
+   Compiling hashbrown v0.17.2
+   Compiling const-oid v0.10.3
+   Compiling serde v1.0.228
+   Compiling thiserror v2.0.21
+   Compiling serde_json v1.0.150
+   Compiling hybrid-array v0.4.15
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling hashlink v0.12.2
+   Compiling once_cell v1.21.4
+   Compiling errno v0.3.15
+   Compiling cpufeatures v0.3.1
+   Compiling itoa v1.0.19
+   Compiling smallvec v1.16.6
+   Compiling fastrand v2.5.0
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling fallible-iterator v0.3.0
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling memchr v2.8.3
+   Compiling libsqlite3-sys v0.40.0
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling tempfile v3.27.0
+   Compiling serde_derive v1.0.228
+   Compiling thiserror-impl v2.0.21
+   Compiling rusqlite v0.43.0
+   Compiling agentcottage-m2-rehearsal v0.1.0 (/private/tmp/agentcottage-m2-exchange.pO3t8JLU/green/docs/research/m2-rehearsal)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.82s
+     Running unittests src/lib.rs (/private/tmp/agentcottage-m2-exchange.pO3t8JLU/target-green/debug/deps/agentcottage_m2_rehearsal-55b63ce46dc7d905)
+
+running 1 test
+refusal-exchange {"authorized_effects":1,"exact_exchange_bindings":2,"exchange_attribution_refusals":["missing_observer","swapped_request","swapped_attempt","rewritten_denial","wrong_signer","wrong_domain","wrong_executor"],"live_device_evidence":false,"new_effects_after_revocation":0,"observed_stale_requests":2,"same_start_recovered":true,"same_successor_pair_recovered":true,"scope":"local_m2_refusal_exchange_fixture","valid_epoch_denials":2}
+test tests::review_exact_refusal_exchange ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 1.22s
+
+exit=0
