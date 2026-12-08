@@ -1,0 +1,100 @@
+mod artifact;
+mod claim;
+mod wiki;
+
+pub use artifact::*;
+pub use claim::*;
+pub use wiki::*;
+
+use rusqlite::{Connection, Transaction, TransactionBehavior};
+use std::{path::Path, time::Duration};
+
+const SCHEMA_VERSION: i64 = 2;
+
+#[derive(Debug, Clone)]
+pub struct FixtureCaller(String);
+
+impl FixtureCaller {
+    /// Constructs a caller from the principal supplied by the trusted fixture adapter.
+    /// The adapter is responsible for authenticating the principal before calling this.
+    pub fn from_trusted_adapter(principal: impl Into<String>) -> Self {
+        Self(principal.into())
+    }
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct Window {
+    /// Inclusive start according to the trusted fixture clock.
+    pub from: i64,
+    /// Exclusive end according to the trusted fixture clock.
+    pub until: i64,
+}
+
+pub struct Ledger {
+    connection: Connection,
+}
+
+impl Ledger {
+    pub fn open(path: impl AsRef<Path>) -> Result<Self, Error> {
+        let connection = Connection::open(std::path::absolute(path)?)?;
+        connection.busy_timeout(Duration::from_secs(5))?;
+        connection.execute_batch("PRAGMA foreign_keys = ON; PRAGMA synchronous = FULL;")?;
+        let mut ledger = Self { connection };
+        let tx = ledger.write_transaction()?;
+        let version: i64 = tx.pragma_query_value(None, "user_version", |row| row.get(0))?;
+        if version != SCHEMA_VERSION {
+            let has_schema: bool =
+                tx.query_row("SELECT EXISTS (SELECT 1 FROM sqlite_schema)", [], |row| {
+                    row.get(0)
+                })?;
+            if version != 0 || has_schema {
+                return Err(Error::UnsupportedSchema(version));
+            }
+            tx.execute_batch(include_str!("schema.sql"))?;
+            tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
+        }
+        tx.commit()?;
+        Ok(ledger)
+    }
+
+    fn write_transaction(&mut self) -> rusqlite::Result<Transaction<'_>> {
+        self.connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)
+    }
+}
+
+#[derive(Debug, thiserror::Error)]
+pub enum Error {
+    #[error("state file error: {0}")]
+    StateFile(#[from] std::io::Error),
+    #[error("SQLite ledger error: {0}")]
+    Sqlite(#[from] rusqlite::Error),
+    #[error("unsupported ledger schema version {0}; use a fresh state file")]
+    UnsupportedSchema(i64),
+    #[error("no live, permitted route for this native session and physical workspace")]
+    NoRoute,
+    #[error("request ID is already bound to a different claim")]
+    RequestConflict,
+    #[error("this case step has an outstanding claim")]
+    CaseBusy,
+    #[error("this native target has an outstanding claim")]
+    TargetBusy,
+    #[error("this physical workspace has an outstanding claim")]
+    PhysicalTargetBusy,
+    #[error("claim unavailable to this principal")]
+    ClaimUnavailable,
+    #[error("claim cannot enter the requested state")]
+    InvalidTransition,
+    #[error("wiki access denied")]
+    WikiDenied,
+    #[error("artifact identity, version, digest or destination does not match")]
+    ArtifactMismatch,
+    #[error("payload does not match the required SHA-256")]
+    DigestMismatch,
+    #[error("approval is missing, revoked, outside its active interval or in a stale epoch")]
+    ApprovalInactive,
+    #[error("artifact version already installed under another approval")]
+    ArtifactAlreadyInstalled,
+    #[error("artifact epoch cannot move backward")]
+    EpochRegression,
+}
