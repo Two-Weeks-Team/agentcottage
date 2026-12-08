@@ -135,6 +135,14 @@ An adapter with no enforceable cost bound cannot start a chargeable automated op
 | **M4. Recurring work pilot** | Compare an on-demand workflow, an on-demand workflow with matched authorized history, and a staffed role. Include setup and supervision cost. | Run a matched, held-out comparison with independently scored outputs. Record each authorization incident, active human time, verified completion, quality, rework, and cost. Apply the preregistered progression criteria below. |
 | **M5. Additional connections and distribution** | Broaden device and provider support after the live and usability gates. Target a signed desktop installer and optional Homebrew CLI distribution. | Clean install, upgrade, and removal on each declared platform. Verify the published checksum, pairing and revocation, compatibility matrix, and recovery on each supported operation. |
 
+### M2 pilot evidence
+
+On December 8, 2026, AI coding agents carried out all four roles in one approved run across two paired Macs (n = 1). The origin ledger recorded one authorized start and one README effect confirmed by the observer's direct readback. After the acknowledgment was withheld, a new receiver process recovered the original receipt byte for byte. The origin recorded the scoped successor's acceptance and recovered it unchanged. Both expected denials occurred. The first request was refused before issuance under the simulated offline condition, and a fresh request using the old epoch received a signed denial after cutoff. [Pilot results](docs/m2/2026-12-08-pilot-results.md)
+
+The evidence covers the protocol sequence on that pair of Macs. The observer used a separate OS account, key, and session. The executor's passwordless sudo allowed access across that account boundary. The successor used a separate key and session under the owner's OS account, weakening handoff independence. The offline trial disabled origin forwarding while the paired transport stayed connected. The observer's direct readback established the file effect. Human role behavior and effort, H1 efficiency gains, H3 role value, and performance across other configurations require separate evidence.
+
+Next, measure H1 contact counts in actual case traffic, including first contacts, retries, and fallback. For M3, test guided connection, approval, and one scoped skill transfer with first-time participants. For M4, compare recurring-work workflows on matched work and measure verified completion, quality, rework, human effort, and cost.
+
 ### Regression tests that define the boundary
 
 | Case | Required assertion |
