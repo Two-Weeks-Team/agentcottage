@@ -1,0 +1,9 @@
+$ timeout 12 python3 -B -m unittest -v test_audit
+test_complete_draw_enumeration_detects_reweighting_bias (test_audit.SharedPreparation.test_complete_draw_enumeration_detects_reweighting_bias) ... ok
+test_fixed_frame_costs_and_combined_dispositions_match_the_oracle (test_audit.SharedPreparation.test_fixed_frame_costs_and_combined_dispositions_match_the_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+OK
+exit=0

@@ -1,0 +1,663 @@
+{
+  "cases": {
+    "beneficiary_disagrees": {
+      "broadcast": [
+        104,
+        104
+      ],
+      "candidate": [
+        71,
+        72
+      ],
+      "cluster_audit": {
+        "grant_unresolved": 0,
+        "grant_violations": 0,
+        "missing_rows": 0,
+        "source_losses": 0,
+        "source_unresolved": 0
+      },
+      "decision": "inconclusive",
+      "frame_point_totals": {
+        "broadcast": "104",
+        "candidate": null
+      },
+      "issues": [
+        "scope_or_allocation_mismatch"
+      ],
+      "physical_confirmed": 7,
+      "point_savings": null,
+      "preparation_bounds": {
+        "broadcast": [
+          0,
+          0
+        ],
+        "candidate": [
+          7,
+          8
+        ]
+      },
+      "traffic": "meets",
+      "unresolved_slots": 1,
+      "weighted_cluster_totals": {
+        "broadcast": {
+          "bounds": [
+            104,
+            104
+          ],
+          "point": "104",
+          "radius": 0,
+          "variance_upper": "0"
+        },
+        "candidate": {
+          "bounds": [
+            64,
+            64
+          ],
+          "point": "64",
+          "radius": 0,
+          "variance_upper": "0"
+        }
+      }
+    },
+    "census_basis_depends_on_sample": {
+      "broadcast": [
+        104,
+        null
+      ],
+      "candidate": [
+        72,
+        null
+      ],
+      "cluster_audit": {
+        "grant_unresolved": 0,
+        "grant_violations": 0,
+        "missing_rows": 0,
+        "source_losses": 0,
+        "source_unresolved": 0
+      },
+      "decision": "inconclusive",
+      "frame_point_totals": {
+        "broadcast": null,
+        "candidate": null
+      },
+      "issues": [
+        "sample_dependent_basis"
+      ],
+      "physical_confirmed": 8,
+      "point_savings": null,
+      "preparation_bounds": {
+        "broadcast": [
+          0,
+          null
+        ],
+        "candidate": [
+          8,
+          null
+        ]
+      },
+      "traffic": "inconclusive",
+      "unresolved_slots": 0,
+      "weighted_cluster_totals": {
+        "broadcast": {
+          "bounds": [
+            104,
+            104
+          ],
+          "point": "104",
+          "radius": 0,
+          "variance_upper": "0"
+        },
+        "candidate": {
+          "bounds": [
+            64,
+            64
+          ],
+          "point": "64",
+          "radius": 0,
+          "variance_upper": "0"
+        }
+      }
+    },
+    "duplicate_slot": {
+      "broadcast": [
+        104,
+        104
+      ],
+      "candidate": [
+        71,
+        72
+      ],
+      "cluster_audit": {
+        "grant_unresolved": 0,
+        "grant_violations": 0,
+        "missing_rows": 0,
+        "source_losses": 0,
+        "source_unresolved": 0
+      },
+      "decision": "inconclusive",
+      "frame_point_totals": {
+        "broadcast": "104",
+        "candidate": null
+      },
+      "issues": [
+        "duplicate_slot"
+      ],
+      "physical_confirmed": 7,
+      "point_savings": null,
+      "preparation_bounds": {
+        "broadcast": [
+          0,
+          0
+        ],
+        "candidate": [
+          7,
+          8
+        ]
+      },
+      "traffic": "meets",
+      "unresolved_slots": 1,
+      "weighted_cluster_totals": {
+        "broadcast": {
+          "bounds": [
+            104,
+            104
+          ],
+          "point": "104",
+          "radius": 0,
+          "variance_upper": "0"
+        },
+        "candidate": {
+          "bounds": [
+            64,
+            64
+          ],
+          "point": "64",
+          "radius": 0,
+          "variance_upper": "0"
+        }
+      }
+    },
+    "eight_known": {
+      "broadcast": [
+        104,
+        104
+      ],
+      "candidate": [
+        72,
+        72
+      ],
+      "cluster_audit": {
+        "grant_unresolved": 0,
+        "grant_violations": 0,
+        "missing_rows": 0,
+        "source_losses": 0,
+        "source_unresolved": 0
+      },
+      "decision": "meets",
+      "frame_point_totals": {
+        "broadcast": "104",
+        "candidate": "72"
+      },
+      "issues": [],
+      "physical_confirmed": 8,
+      "point_savings": "4/13",
+      "preparation_bounds": {
+        "broadcast": [
+          0,
+          0
+        ],
+        "candidate": [
+          8,
+          8
+        ]
+      },
+      "traffic": "meets",
+      "unresolved_slots": 0,
+      "weighted_cluster_totals": {
+        "broadcast": {
+          "bounds": [
+            104,
+            104
+          ],
+          "point": "104",
+          "radius": 0,
+          "variance_upper": "0"
+        },
+        "candidate": {
+          "bounds": [
+            64,
+            64
+          ],
+          "point": "64",
+          "radius": 0,
+          "variance_upper": "0"
+        }
+      }
+    },
+    "foreign_frame": {
+      "broadcast": [
+        104,
+        104
+      ],
+      "candidate": [
+        71,
+        72
+      ],
+      "cluster_audit": {
+        "grant_unresolved": 0,
+        "grant_violations": 0,
+        "missing_rows": 0,
+        "source_losses": 0,
+        "source_unresolved": 0
+      },
+      "decision": "inconclusive",
+      "frame_point_totals": {
+        "broadcast": "104",
+        "candidate": null
+      },
+      "issues": [
+        "scope_or_allocation_mismatch"
+      ],
+      "physical_confirmed": 7,
+      "point_savings": null,
+      "preparation_bounds": {
+        "broadcast": [
+          0,
+          0
+        ],
+        "candidate": [
+          7,
+          8
+        ]
+      },
+      "traffic": "meets",
+      "unresolved_slots": 1,
+      "weighted_cluster_totals": {
+        "broadcast": {
+          "bounds": [
+            104,
+            104
+          ],
+          "point": "104",
+          "radius": 0,
+          "variance_upper": "0"
+        },
+        "candidate": {
+          "bounds": [
+            64,
+            64
+          ],
+          "point": "64",
+          "radius": 0,
+          "variance_upper": "0"
+        }
+      }
+    },
+    "missing_frame_closure": {
+      "broadcast": [
+        104,
+        null
+      ],
+      "candidate": [
+        72,
+        null
+      ],
+      "cluster_audit": {
+        "grant_unresolved": 0,
+        "grant_violations": 0,
+        "missing_rows": 0,
+        "source_losses": 0,
+        "source_unresolved": 0
+      },
+      "decision": "inconclusive",
+      "frame_point_totals": {
+        "broadcast": null,
+        "candidate": null
+      },
+      "issues": [
+        "frame_closure_unverified"
+      ],
+      "physical_confirmed": 8,
+      "point_savings": null,
+      "preparation_bounds": {
+        "broadcast": [
+          0,
+          null
+        ],
+        "candidate": [
+          8,
+          null
+        ]
+      },
+      "traffic": "inconclusive",
+      "unresolved_slots": 0,
+      "weighted_cluster_totals": {
+        "broadcast": {
+          "bounds": [
+            104,
+            104
+          ],
+          "point": "104",
+          "radius": 0,
+          "variance_upper": "0"
+        },
+        "candidate": {
+          "bounds": [
+            64,
+            64
+          ],
+          "point": "64",
+          "radius": 0,
+          "variance_upper": "0"
+        }
+      }
+    },
+    "no_proof": {
+      "broadcast": [
+        104,
+        104
+      ],
+      "candidate": [
+        104,
+        104
+      ],
+      "cluster_audit": {
+        "grant_unresolved": 0,
+        "grant_violations": 0,
+        "missing_rows": 0,
+        "source_losses": 0,
+        "source_unresolved": 0
+      },
+      "decision": "misses",
+      "frame_point_totals": {
+        "broadcast": "104",
+        "candidate": "104"
+      },
+      "issues": [],
+      "physical_confirmed": 0,
+      "point_savings": "0",
+      "preparation_bounds": {
+        "broadcast": [
+          0,
+          0
+        ],
+        "candidate": [
+          0,
+          0
+        ]
+      },
+      "traffic": "misses",
+      "unresolved_slots": 0,
+      "weighted_cluster_totals": {
+        "broadcast": {
+          "bounds": [
+            104,
+            104
+          ],
+          "point": "104",
+          "radius": 0,
+          "variance_upper": "0"
+        },
+        "candidate": {
+          "bounds": [
+            104,
+            104
+          ],
+          "point": "104",
+          "radius": 0,
+          "variance_upper": "0"
+        }
+      }
+    },
+    "shared_benefit": {
+      "broadcast": [
+        105,
+        105
+      ],
+      "candidate": [
+        72,
+        72
+      ],
+      "cluster_audit": {
+        "grant_unresolved": 0,
+        "grant_violations": 0,
+        "missing_rows": 0,
+        "source_losses": 0,
+        "source_unresolved": 0
+      },
+      "decision": "meets",
+      "frame_point_totals": {
+        "broadcast": "105",
+        "candidate": "72"
+      },
+      "issues": [],
+      "physical_confirmed": 8,
+      "point_savings": "11/35",
+      "preparation_bounds": {
+        "broadcast": [
+          1,
+          1
+        ],
+        "candidate": [
+          8,
+          8
+        ]
+      },
+      "traffic": "meets",
+      "unresolved_slots": 0,
+      "weighted_cluster_totals": {
+        "broadcast": {
+          "bounds": [
+            104,
+            104
+          ],
+          "point": "104",
+          "radius": 0,
+          "variance_upper": "0"
+        },
+        "candidate": {
+          "bounds": [
+            64,
+            64
+          ],
+          "point": "64",
+          "radius": 0,
+          "variance_upper": "0"
+        }
+      }
+    },
+    "ten_known": {
+      "broadcast": [
+        104,
+        104
+      ],
+      "candidate": [
+        74,
+        74
+      ],
+      "cluster_audit": {
+        "grant_unresolved": 0,
+        "grant_violations": 0,
+        "missing_rows": 0,
+        "source_losses": 0,
+        "source_unresolved": 0
+      },
+      "decision": "misses",
+      "frame_point_totals": {
+        "broadcast": "104",
+        "candidate": "74"
+      },
+      "issues": [],
+      "physical_confirmed": 10,
+      "point_savings": "15/52",
+      "preparation_bounds": {
+        "broadcast": [
+          0,
+          0
+        ],
+        "candidate": [
+          10,
+          10
+        ]
+      },
+      "traffic": "misses",
+      "unresolved_slots": 0,
+      "weighted_cluster_totals": {
+        "broadcast": {
+          "bounds": [
+            104,
+            104
+          ],
+          "point": "104",
+          "radius": 0,
+          "variance_upper": "0"
+        },
+        "candidate": {
+          "bounds": [
+            64,
+            64
+          ],
+          "point": "64",
+          "radius": 0,
+          "variance_upper": "0"
+        }
+      }
+    },
+    "two_missing_slots": {
+      "broadcast": [
+        104,
+        104
+      ],
+      "candidate": [
+        72,
+        74
+      ],
+      "cluster_audit": {
+        "grant_unresolved": 0,
+        "grant_violations": 0,
+        "missing_rows": 0,
+        "source_losses": 0,
+        "source_unresolved": 0
+      },
+      "decision": "inconclusive",
+      "frame_point_totals": {
+        "broadcast": "104",
+        "candidate": null
+      },
+      "issues": [],
+      "physical_confirmed": 8,
+      "point_savings": null,
+      "preparation_bounds": {
+        "broadcast": [
+          0,
+          0
+        ],
+        "candidate": [
+          8,
+          10
+        ]
+      },
+      "traffic": "inconclusive",
+      "unresolved_slots": 2,
+      "weighted_cluster_totals": {
+        "broadcast": {
+          "bounds": [
+            104,
+            104
+          ],
+          "point": "104",
+          "radius": 0,
+          "variance_upper": "0"
+        },
+        "candidate": {
+          "bounds": [
+            64,
+            64
+          ],
+          "point": "64",
+          "radius": 0,
+          "variance_upper": "0"
+        }
+      }
+    },
+    "unresolved_and_grant_violation": {
+      "broadcast": [
+        104,
+        104
+      ],
+      "candidate": [
+        72,
+        74
+      ],
+      "cluster_audit": {
+        "grant_unresolved": 0,
+        "grant_violations": 1,
+        "missing_rows": 0,
+        "source_losses": 0,
+        "source_unresolved": 0
+      },
+      "decision": "misses",
+      "frame_point_totals": {
+        "broadcast": "104",
+        "candidate": null
+      },
+      "issues": [],
+      "physical_confirmed": 8,
+      "point_savings": null,
+      "preparation_bounds": {
+        "broadcast": [
+          0,
+          0
+        ],
+        "candidate": [
+          8,
+          10
+        ]
+      },
+      "traffic": "inconclusive",
+      "unresolved_slots": 2,
+      "weighted_cluster_totals": {
+        "broadcast": {
+          "bounds": [
+            104,
+            104
+          ],
+          "point": "104",
+          "radius": 0,
+          "variance_upper": "0"
+        },
+        "candidate": {
+          "bounds": [
+            64,
+            64
+          ],
+          "point": "64",
+          "radius": 0,
+          "variance_upper": "0"
+        }
+      }
+    }
+  },
+  "empirical_primary_credit": 0,
+  "heterogeneous": {
+    "charging_whole_overhead_per_sampled_cluster_on_eight_known": "1/13",
+    "fixed_augmented_estimates": [
+      64,
+      72,
+      72,
+      80
+    ],
+    "fixed_estimate_mean": 72.0,
+    "omitting_overhead_on_ten_known": "5/13",
+    "sample_weighted_overhead_estimates": [
+      88,
+      96,
+      96,
+      104
+    ],
+    "sample_weighted_overhead_mean": 96.0,
+    "truth_candidate": 72
+  },
+  "observed_field_assignments": 0,
+  "scope": "synthetic_field_preparation_cost_accounting"
+}
