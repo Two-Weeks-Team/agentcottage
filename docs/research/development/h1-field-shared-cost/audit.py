@@ -12,6 +12,11 @@ SAMPLING = importlib.util.module_from_spec(SAMPLING_SPEC)
 SAMPLING_SPEC.loader.exec_module(SAMPLING)
 
 
+def same_beneficiaries(submitted, frozen):
+    return (isinstance(submitted, list) and len(submitted) == len(frozen)
+            and all(isinstance(arm, str) for arm in submitted) and set(submitted) == set(frozen))
+
+
 def preparation(design, observed):
     slots = design["slots"]
     by_slot = defaultdict(list)
@@ -31,7 +36,7 @@ def preparation(design, observed):
         outcome = None
         if len(records) == 1:
             record = records[0]
-            if (record.get("frame_id") != design["frame_id"] or record.get("beneficiaries") != beneficiaries
+            if (record.get("frame_id") != design["frame_id"] or not same_beneficiaries(record.get("beneficiaries"), beneficiaries)
                     or record.get("outcome") not in ("addressed", "addressed_failed", "not_addressed")):
                 issues.add("scope_or_allocation_mismatch")
             else:
