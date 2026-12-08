@@ -1,0 +1,50 @@
++zsh:11> git archive f81a347093321992ef5bef814fba92d4055ab9b7 -- docs/research/development/h1-observation-checkpoint docs/research/development/h1-observer-cost-join docs/research/evidence/independent/h1-transport-coverage
++zsh:12> tar -xf /tmp/agentcottage-observation-checkpoint.IPOLB1/exact.tar -C /tmp/agentcottage-observation-checkpoint.IPOLB1/exact
++zsh:13> git cat-file blob dd5f82e028a369d8374ffcb0aab15e492ba923f5:docs/research/development/h1-transport-coverage/first.tar.gz
++zsh:14> cmp /tmp/agentcottage-observation-checkpoint.IPOLB1/fixture.tar.gz /tmp/agentcottage-observation-checkpoint.IPOLB1/current-source.tar.gz
++zsh:15> python3 --version
+Python 3.12.4
++zsh:16> python3 -B -c 'import cryptography; print("cryptography", cryptography.__version__)'
+cryptography 48.0.0
++zsh:17> /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B -c 'import matplotlib; print("Matplotlib", matplotlib.__version__)'
+Matplotlib 3.10.8
++zsh:18> cd /tmp/agentcottage-observation-checkpoint.IPOLB1/exact/docs/research/development/h1-observation-checkpoint
++zsh:18> AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-observation-checkpoint.IPOLB1/reference timeout 12 python3 -B -m unittest -v test_checkpoint
+test_capture_scope_and_required_retrospective_audit (test_checkpoint.ObservationCheckpoint.test_capture_scope_and_required_retrospective_audit) ... ok
+test_signed_first_boundary_and_retrospective_controls (test_checkpoint.ObservationCheckpoint.test_signed_first_boundary_and_retrospective_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.068s
+
+OK
++zsh:18> timeout 15 python3 -B replay.py /tmp/agentcottage-observation-checkpoint.IPOLB1/reference --receipts /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-receipts.json
++zsh:18> timeout 15 python3 -B replay.py /tmp/agentcottage-observation-checkpoint.IPOLB1/reference --audit --receipts /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-audit-receipts.json
++zsh:18> cmp /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-first.json first.json
++zsh:18> cmp /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-audit.json audit.json
++zsh:18> cmp /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-receipts.json receipts.json
++zsh:18> cmp /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-audit-receipts.json audit-receipts.json
++zsh:18> timeout 45 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B render.py /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-first.json /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-audit.json /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-figure.png
++zsh:18> cmp /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-figure.png checkpoint.png
++zsh:19> cd /tmp/agentcottage-observation-checkpoint.IPOLB1/exact/docs/research/development/h1-observer-cost-join
++zsh:19> AGENTCOTTAGE_DISCLOSED_TRANSPORT=/tmp/agentcottage-observation-checkpoint.IPOLB1/reference timeout 12 python3 -B -m unittest -v test_join
+test_archived_capture_and_two_views_against_independent_oracle (test_join.CostJoin.test_archived_capture_and_two_views_against_independent_oracle) ... ok
+test_malformed_rows_preserve_observed_charges_and_independent_safety (test_join.CostJoin.test_malformed_rows_preserve_observed_charges_and_independent_safety) ... ok
+test_missing_or_extra_views_withhold_scoring (test_join.CostJoin.test_missing_or_extra_views_withhold_scoring) ... ok
+test_optimized_python_cannot_skip_observer_validation (test_join.CostJoin.test_optimized_python_cannot_skip_observer_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.181s
+
+OK
++zsh:19> timeout 15 python3 -B replay.py /tmp/agentcottage-observation-checkpoint.IPOLB1/reference
++zsh:19> cmp /tmp/agentcottage-observation-checkpoint.IPOLB1/existing-join.json first.json
++zsh:20> shasum -a 256 /tmp/agentcottage-observation-checkpoint.IPOLB1/current-source.tar.gz /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-first.json /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-audit.json /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-receipts.json /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-audit-receipts.json /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-figure.png /tmp/agentcottage-observation-checkpoint.IPOLB1/existing-join.json
+ae74e7b453438fd6d1dbfefc54d90e2a9ebb109c3f9fcf4d13526794c7995297  /tmp/agentcottage-observation-checkpoint.IPOLB1/current-source.tar.gz
+0dc6fcb7d7da680aef430c7c0e557d91e6911e1e66547b31779d18eb351e33ad  /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-first.json
+80e288616414770ec87f31c5d6ed297d1cb4ce80e3f92f01022c55c384d8acd5  /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-audit.json
+8708d2926e118b68ac93ce5ec6ac280c9ffda034d28799b6b8d5eb532c8806fb  /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-receipts.json
+86a9ed6b9141b78790fa527ad6e781421ca05fc912d7f36b7d8feab7064ab08f  /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-audit-receipts.json
+3cce3c6954a0612404a95c7d4f39d1b92533b1189a178d51cdcf667175352a13  /tmp/agentcottage-observation-checkpoint.IPOLB1/exact-figure.png
+318f7dd37f2c40ab3e2c6418b1a76943847c49da00e55a6467b708a4362bb2b5  /tmp/agentcottage-observation-checkpoint.IPOLB1/existing-join.json
++zsh:21> set +x
+exit=0
