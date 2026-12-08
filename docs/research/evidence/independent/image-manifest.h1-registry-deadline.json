@@ -108,6 +108,15 @@
       "locator": "docs/research/development/h1-registry-deadline/README.md",
       "sha256": "f4737356db3a7a4233c54cf5f6565c354e2edce3996a21816b8fd63d47b78a79",
       "provenance": "Fixture limits, costs, exact commands and open operating gates."
+    },
+    {
+      "id": "internal_review",
+      "kind": "attestation",
+      "head": "d54166bf584ba3715b5101eb99eb602c3d62c93f",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h1-registry-deadline-review/REVIEW-RESPONSE.json",
+      "sha256": "a21fd0f0482aed3ea22bda54129a04473e2c8f9533e1da595d524d0a3ee077d6",
+      "provenance": "Separate project-internal replay, raw charge and child-input recount, and visual verification."
     }
   ],
   "commands": [
@@ -169,12 +178,13 @@
         "sanitization": "Disclosed aggregate fixture contacts and outcomes only."
       },
       "verification": {
-        "reviewer_ref": "Dedicated independent-validation implementation session",
+        "reviewer_ref": "Existing AgentCottage research-kickoff reviewer",
         "independence_scope": "project_internal",
-        "checked_utc": "2026-12-08T04:15:16Z",
+        "checked_utc": "2026-12-08T04:18:23Z",
         "outcome": "passed",
-        "checks": "Opened the final figure and matched its contacts, scopes and units to the first result and byte-identical clean render.",
+        "checks": "Independently rebuilt the five policy traces, compared all old overlaps, opened the chart and matched its five contact totals and two reference lines to the raw records.",
         "attestation_refs": [
+          "internal_review",
           "replay",
           "report"
         ]
