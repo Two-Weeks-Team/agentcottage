@@ -1086,13 +1086,16 @@ fn effect_report(
 #[test]
 fn unknown_and_mismatched_observations_keep_the_physical_hold_across_restart() {
     let harness = Harness::new(12);
-    let first = harness.request("worker", "one", 5);
-    let backup = harness.request("backup", "one", 5);
     let mut ledger = harness.ledger();
+    role_fixture(&mut ledger, "worker", 90);
+    let first = harness.request_with_appointment("worker", "one", 5, Some("appointment"));
     prepare(&mut ledger, &first).unwrap();
     let StartAttempt::Started(receipt) = start(&mut ledger, &first, BEFORE, 13).unwrap() else {
         panic!("expected original start");
     };
+    offboard(&mut ledger, 13);
+    add_appointment(&mut ledger, "backup", "successor", 90, 13);
+    let backup = harness.request_at("backup", "one", 5, Some("successor"), 13);
     let unknown = effect_report(
         &first,
         "unknown",
@@ -1113,7 +1116,7 @@ fn unknown_and_mismatched_observations_keep_the_physical_hold_across_restart() {
         TargetSettlement::Held(EffectUncertainty::Unknown)
     );
     assert!(matches!(
-        prepare(&mut reopened, &backup),
+        prepare_at(&mut reopened, &backup, 16),
         Err(Error::PhysicalTargetBusy)
     ));
     let mismatch = effect_report(
@@ -1143,7 +1146,7 @@ fn unknown_and_mismatched_observations_keep_the_physical_hold_across_restart() {
         StartAttempt::Replay(receipt)
     );
     assert!(matches!(
-        prepare(&mut reopened, &backup),
+        prepare_at(&mut reopened, &backup, 16),
         Err(Error::PhysicalTargetBusy)
     ));
     observe(&mut reopened, &first, AFTER, "observer").unwrap();
@@ -1155,17 +1158,20 @@ fn unknown_and_mismatched_observations_keep_the_physical_hold_across_restart() {
         execution_status(&reopened, &first).cost,
         CostSettlement::Unreported
     );
-    assert!(prepare(&mut reopened, &backup).is_ok());
+    assert!(prepare_at(&mut reopened, &backup, 16).is_ok());
 }
 
 #[test]
 fn authoritative_absence_releases_only_the_target_and_cannot_reissue_the_start() {
-    let harness = Harness::new(12);
-    let first = harness.request("worker", "one", 5);
-    let backup = harness.request("backup", "one", 5);
+    let harness = Harness::new(8);
     let mut ledger = harness.ledger();
+    role_fixture(&mut ledger, "worker", 90);
+    let first = harness.request_with_appointment("worker", "one", 5, Some("appointment"));
     prepare(&mut ledger, &first).unwrap();
     start(&mut ledger, &first, BEFORE, 13).unwrap();
+    offboard(&mut ledger, 13);
+    add_appointment(&mut ledger, "backup", "successor", 90, 13);
+    let backup = harness.request_at("backup", "one", 5, Some("successor"), 13);
     let no_proof = effect_report(
         &first,
         "invalid",
@@ -1208,7 +1214,12 @@ fn authoritative_absence_releases_only_the_target_and_cannot_reissue_the_start()
         observe(&mut reopened, &first, AFTER, "observer"),
         Err(Error::InvalidTransition)
     ));
-    assert!(prepare(&mut reopened, &backup).is_ok());
+    assert!(matches!(
+        prepare_at(&mut reopened, &backup, 16),
+        Err(Error::BudgetExceeded)
+    ));
+    settle(&mut reopened, &cost(&first, "old-cost", 3)).unwrap();
+    assert!(prepare_at(&mut reopened, &backup, 16).is_ok());
 }
 
 #[test]
