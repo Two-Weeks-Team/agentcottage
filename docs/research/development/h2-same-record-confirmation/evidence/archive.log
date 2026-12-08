@@ -1,0 +1,27 @@
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+exact_head=80dadfd5e329c717bb3f7ff86031af4917eedba3
+Python 3.12.4
++zsh:11> mkdir /private/tmp/agentcottage-h2-same-record.dttIWnvu/exact
++zsh:12> git archive 80dadfd5e329c717bb3f7ff86031af4917eedba3 -- docs/research/development/h2-same-record-confirmation
++zsh:13> tar -xf /private/tmp/agentcottage-h2-same-record.dttIWnvu/exact.tar -C /private/tmp/agentcottage-h2-same-record.dttIWnvu/exact
++zsh:14> exact=/private/tmp/agentcottage-h2-same-record.dttIWnvu/exact/docs/research/development/h2-same-record-confirmation
++zsh:15> timeout 20 python3 -B /private/tmp/agentcottage-h2-same-record.dttIWnvu/exact/docs/research/development/h2-same-record-confirmation/test_confirmation.py -v
+test_matching_missingness_retains_expected_misses (__main__.ConfirmationControls.test_matching_missingness_retains_expected_misses) ... ok
+test_runtime_absence_empty_and_foreign_are_distinct (__main__.ConfirmationControls.test_runtime_absence_empty_and_foreign_are_distinct) ... ok
+test_unresolved_audit_retains_proven_start_violation (__main__.ConfirmationControls.test_unresolved_audit_retains_proven_start_violation) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
++zsh:16> timeout 55 python3 -B /private/tmp/agentcottage-h2-same-record.dttIWnvu/exact/docs/research/development/h2-same-record-confirmation/replay.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation /private/tmp/agentcottage-h2-same-record.dttIWnvu/parity.tar.gz /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 /private/tmp/agentcottage-h2-same-record.dttIWnvu/repeat
++zsh:17> gzip -dc /private/tmp/agentcottage-h2-same-record.dttIWnvu/exact/docs/research/development/h2-same-record-confirmation/evidence/first.json.gz
++zsh:17> cmp /private/tmp/agentcottage-h2-same-record.dttIWnvu/repeat.json -
++zsh:18> diff -qr /private/tmp/agentcottage-h2-same-record.dttIWnvu/first /private/tmp/agentcottage-h2-same-record.dttIWnvu/repeat
++zsh:19> shasum -a 256 /private/tmp/agentcottage-h2-same-record.dttIWnvu/repeat.json /private/tmp/agentcottage-h2-same-record.dttIWnvu/exact/docs/research/development/h2-same-record-confirmation/evidence/first.json.gz /private/tmp/agentcottage-h2-same-record.dttIWnvu/exact/docs/research/development/h2-same-record-confirmation/evidence/commands.json
+9de6f4f368e34e44b8f71239297b0457cb956c1e9bb93f1166cb49c366e7eefc  /private/tmp/agentcottage-h2-same-record.dttIWnvu/repeat.json
+c1dbc4fbbb6e8360932b6379ee6fd93c120644c3bdadf54697a10986a7b986ad  /private/tmp/agentcottage-h2-same-record.dttIWnvu/exact/docs/research/development/h2-same-record-confirmation/evidence/first.json.gz
+de070ec0e53566df65ed997b5469d6edfee86910c4e3d87b3aae98136578d6a1  /private/tmp/agentcottage-h2-same-record.dttIWnvu/exact/docs/research/development/h2-same-record-confirmation/evidence/commands.json
++zsh:20> set +x
+Three unit tests, four original scorer exits and all byte comparisons verified.
+exit=0
