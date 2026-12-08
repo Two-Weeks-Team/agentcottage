@@ -1,0 +1,249 @@
+{
+  "format_version": "0.1-draft",
+  "sources": [
+    {
+      "id": "plan",
+      "kind": "design",
+      "head": "37db18536fda79325b8ed65444b61bdccdaf28de",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-cross-cohort/PLAN.md",
+      "sha256": "ad2fbcfaa3e3ca2c3ff5540fb27e8f5d5c1b51764e8bd5ed04ac7e5a9836307b",
+      "provenance": "Frozen synthetic cohort and disclosure assumptions."
+    },
+    {
+      "id": "pilot",
+      "kind": "design",
+      "head": "37db18536fda79325b8ed65444b61bdccdaf28de",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-cross-cohort/pilot.json",
+      "sha256": "7bfdceca0752260663900bfb70fe68fc7ca1ebfe8a7b64ee4917626922478e80",
+      "provenance": "Previously disclosed six-block synthetic allocation structure."
+    },
+    {
+      "id": "confirm",
+      "kind": "design",
+      "head": "37db18536fda79325b8ed65444b61bdccdaf28de",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-cross-cohort/confirm.json",
+      "sha256": "147c009fccc45e97755f9f20b59585442fe1f80ffbd979739131b7ecbd8188fa",
+      "provenance": "New twelve-block synthetic confirmation stand-in."
+    },
+    {
+      "id": "bindings",
+      "kind": "design",
+      "head": "37db18536fda79325b8ed65444b61bdccdaf28de",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-cross-cohort/bindings.json",
+      "sha256": "238b50ee7559451e82dd3795340a95b3787e13a0f2c630466afbf9133e60506e",
+      "provenance": "Frozen synthetic linkage and controls."
+    },
+    {
+      "id": "oracle",
+      "kind": "design",
+      "head": "37db18536fda79325b8ed65444b61bdccdaf28de",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-cross-cohort/oracle.json",
+      "sha256": "1bc8a0ef66091e0a02ebfd0c71c6269714cb5e620facd3f1a16c1745e0593b82",
+      "provenance": "Independent literal fixture dispositions and denominator expectations."
+    },
+    {
+      "id": "first",
+      "kind": "source_data",
+      "head": "6b78ccd139049562f7a5a02ed581f430ca9aaabb",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-cross-cohort/first.json",
+      "sha256": "c395bc611c2315542135c39537300b5ad1c6e74b8a4e7d609e3c635e781b1916",
+      "provenance": "First synthetic aggregate linkage dispositions and assigned denominators."
+    },
+    {
+      "id": "render",
+      "kind": "renderer",
+      "head": "6b78ccd139049562f7a5a02ed581f430ca9aaabb",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-cross-cohort/render.py",
+      "sha256": "5dadb44dac9130a9a5d9b0608d3515f8b90d7ac314c2c9be61d8dd027306c162",
+      "provenance": "Renderer for the eight synthetic linkage rows."
+    },
+    {
+      "id": "figure",
+      "kind": "original_image",
+      "head": "6b78ccd139049562f7a5a02ed581f430ca9aaabb",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-cross-cohort/cross-cohort.png",
+      "sha256": "d69aaf334f0500b9f3730ea75ba6a500f21b7de6b282185d21f0418e81a138f6",
+      "provenance": "Rendered linkage outcomes, inspected visually."
+    },
+    {
+      "id": "verify",
+      "kind": "command_log",
+      "head": "c9f2d9637b43dde63e2f17867cbf6a862ed8fde9",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-cross-cohort/verification.log",
+      "sha256": "5990d538eed03e19191f4de4506f4839ef73a1d8561df21dbcb12f05f4b9b81c",
+      "provenance": "Clean archive, frozen input, replays and image checks."
+    },
+    {
+      "id": "checksums",
+      "kind": "run_manifest",
+      "head": "15982370e95dbd7588109aeef136a628a6339efa",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-cross-cohort/SHA256SUMS",
+      "sha256": "b6f3ef03aeb0ebd4500fd4d42d75bdd55697710e59e45203f80f7879fed651a8",
+      "provenance": "SHA-256 list for disclosed source and verified results."
+    },
+    {
+      "id": "followup-replay",
+      "kind": "command_log",
+      "head": "15982370e95dbd7588109aeef136a628a6339efa",
+      "locator_type": "repository",
+      "locator": "docs/research/development/h3-cross-cohort/followup-verification.log",
+      "sha256": "17a5c2befeaaf4cb69c20ef15c000b67c363c527f5c14eafe8604217468307c5",
+      "provenance": "Exact corrected replay, duplicate-plan refusal and first artifacts verified."
+    },
+    {
+      "id": "initial-review",
+      "kind": "attestation",
+      "head": "15982370e95dbd7588109aeef136a628a6339efa",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h3-cross-cohort-review/INITIAL-REVIEW-RESPONSE.json",
+      "sha256": "c81987ff35a38d7497db5aa00fa891d3c6f3564f2f22e6e7cce0f9351cd4db20",
+      "provenance": "Independent project-internal checks of all eight cases and figure."
+    },
+    {
+      "id": "final-review",
+      "kind": "attestation",
+      "head": "15982370e95dbd7588109aeef136a628a6339efa",
+      "locator_type": "repository",
+      "locator": "docs/research/evidence/independent/h3-cross-cohort-review/FINAL-REVIEW-RESPONSE.json",
+      "sha256": "a247ad25e9a90ed088594cfc26dbb2ae647bbd60c8e64fb981e82963fd61b895",
+      "provenance": "Independent follow-up verifies duplicate-plan correction and unchanged figure."
+    }
+  ],
+  "commands": [
+    {
+      "id": "replay",
+      "status": "historical_record",
+      "purpose": "replay",
+      "argv": [
+        "timeout",
+        "12",
+        "python3",
+        "-B",
+        "replay.py"
+      ],
+      "record_refs": [
+        "verify"
+      ],
+      "limits": "Receipts and rosters are synthetic development inputs."
+    },
+    {
+      "id": "render",
+      "status": "historical_record",
+      "purpose": "render",
+      "shell": "timeout 45 \"$python\" -B render.py \"$scratch/replay.json\" \"$scratch/replay.png\"",
+      "record_refs": [
+        "verify"
+      ],
+      "limits": "Matplotlib 3.10.8 and the same-host font inventory."
+    }
+  ],
+  "entries": [
+    {
+      "entry_id": "h3-cross-cohort-linkage-controls",
+      "claim_id": "H3-DEV-SEPARATE-COHORT-LINKAGE",
+      "statement": "Under simulated steward linkage, a subject repeat can be retained across different aliases and alongside missing or disputed linkage.",
+      "scope": "conditional_arithmetic",
+      "scope_label": "Disclosed structures and synthetic subject bindings",
+      "status": "verified",
+      "run_id": "h3-cross-cohort-6b78ccd",
+      "exact_head": "6b78ccd139049562f7a5a02ed581f430ca9aaabb",
+      "source_refs": [
+        "plan",
+        "pilot",
+        "confirm",
+        "bindings",
+        "oracle",
+        "first"
+      ],
+      "manifest_refs": [
+        "checksums"
+      ],
+      "command_ids": [
+        "replay",
+        "render"
+      ],
+      "limits": "This calculation uses simulated aliases and steward tokens. No participant, actual eligibility, cohort size or live episode is certified.",
+      "derivation": "For each assigned episode, count at most one scope-matching mapping with a subject token and compare tokens within the same synthetic namespace. Keep the assigned confirmation denominator at 36 in every control.",
+      "asset": {
+        "kind": "rendered",
+        "original_ref": "figure",
+        "tool_ref": "render",
+        "command_id": "render",
+        "created_utc": "2026-12-08T05:04:34Z",
+        "sanitization": "Aggregate counts and fixture conditions only."
+      },
+      "data_rows": [
+        {
+          "case": "disjoint",
+          "confirmation_assigned": 36,
+          "confirmation_linked": 36,
+          "disposition": "disjoint_fixture"
+        },
+        {
+          "case": "foreign_namespace",
+          "confirmation_assigned": 36,
+          "confirmation_linked": 0,
+          "disposition": "unresolved"
+        },
+        {
+          "case": "foreign_plan",
+          "confirmation_assigned": 36,
+          "confirmation_linked": 0,
+          "disposition": "unresolved"
+        },
+        {
+          "case": "overlap_and_conflicting_row",
+          "confirmation_assigned": 36,
+          "confirmation_linked": 35,
+          "disposition": "known_repeat"
+        },
+        {
+          "case": "overlap_and_missing",
+          "confirmation_assigned": 36,
+          "confirmation_linked": 35,
+          "disposition": "known_repeat"
+        },
+        {
+          "case": "renamed_overlap",
+          "confirmation_assigned": 36,
+          "confirmation_linked": 36,
+          "disposition": "known_repeat"
+        },
+        {
+          "case": "unmatched_episode",
+          "confirmation_assigned": 36,
+          "confirmation_linked": 36,
+          "disposition": "unresolved"
+        },
+        {
+          "case": "within_confirmation_repeat",
+          "confirmation_assigned": 36,
+          "confirmation_linked": 36,
+          "disposition": "known_repeat"
+        }
+      ],
+      "verification": {
+        "reviewer_ref": "Existing AgentCottage research-kickoff reviewer",
+        "independence_scope": "project_internal",
+        "checked_utc": "2026-12-08T05:12:05Z",
+        "outcome": "passed",
+        "checks": "Both views of the eight synthetic dispositions and fixed denominators were reproduced. Corrected replay refuses a duplicate episode and retains the original PNG. Final evidence digest list refreshed after the review.",
+        "attestation_refs": [
+          "initial-review",
+          "final-review",
+          "followup-replay"
+        ]
+      }
+    }
+  ]
+}
