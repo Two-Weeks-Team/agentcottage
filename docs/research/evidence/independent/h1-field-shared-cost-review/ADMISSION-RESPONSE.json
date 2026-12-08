@@ -1,0 +1,13 @@
+{
+  "checked_utc": "2026-12-08T05:34:35Z",
+  "field_new_operating_references_verified": 0,
+  "scope": "existing_consulted_project_records",
+  "completion": {
+    "requestId": "83575b47-7bfc-4e1a-9e59-d74874e112a2",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**AgentCottage H1 대표 현장 수집을 재개할 수 있는 새 승인 참조는 확인된 기록에서 0건입니다.** `2026-12-08T04:08:23Z` 이후를 `2026-12-08T05:34:35Z`에 재확인했습니다.\n\n`independent-validation`의 `2bba7edccd7b61588eed83c0e784ad67827af11c`, 기존 조정 영수증, H1 표본설계 검토 및 AgentCottage로 한정한 로컬 Orca 기록을 대조했습니다. 실제 운영 대상·기간, 표본틀 접근 및 표본 추출·전수 수집 권한, 연락과 상류 준비·갱신 비용을 독립 기록할 권한을 확인할 수 있는 새 참조는 없었습니다. 새 비용 배분 문서는 합성 설계이며 현장 관측은 0건입니다. [기준 조정 기록](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/evidence/independent/operating-admission-refresh/README.md:3) · [비용 배분 계획](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/h1-field-shared-cost/PLAN.md:3)\n\n로컬 Orca 색인에 일부 누락 가능성이 있어 결론은 조회한 기록에 한정됩니다."
+}
