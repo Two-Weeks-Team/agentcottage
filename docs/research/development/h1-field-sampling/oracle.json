@@ -4,6 +4,7 @@
   "literal_decisions": {
     "census_equality": "meets",
     "strong_bounded_sample": "meets",
+    "informative_sample_bound": "meets",
     "no_proof_census": "misses",
     "favorable_point_known_uncertainty": "inconclusive",
     "same_contacts_unknown_grant": "inconclusive",
@@ -16,6 +17,7 @@
   "census_equality_ratio": "3/10",
   "favorable_point_ratio": "4/13",
   "weighted_point_ratio": "1/4",
+  "informative_sample": {"support_only_lower": "7/52", "sampling_lower": "9551/26000", "sampling_upper": "18449/26000", "variance_ceiling": "169000000/333", "radius": 4449},
   "enumeration": {
     "first_stratum_population": 3,
     "second_stratum_population": 2,
