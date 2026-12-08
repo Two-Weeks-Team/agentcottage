@@ -1,0 +1,32 @@
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+head=3c654748d048ad16d23907490b63b1e4706c4e0a
++zsh:10> mkdir /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/exact /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/extracted
++zsh:11> git archive 3c654748d048ad16d23907490b63b1e4706c4e0a -- docs/research/development/h1-local-relay-loss
++zsh:12> tar -xf /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/exact.tar -C /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/exact
++zsh:13> exact=/private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/exact/docs/research/development/h1-local-relay-loss
++zsh:14> timeout 10 python3 -B /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/exact/docs/research/development/h1-local-relay-loss/test_faults.py -v
+test_hidden_revision_changes_truth_without_changing_any_offer (__main__.LocalFaultContract.test_hidden_revision_changes_truth_without_changing_any_offer) ... ok
+test_late_quorum_is_literal_and_only_on_third_route (__main__.LocalFaultContract.test_late_quorum_is_literal_and_only_on_third_route) ... ok
+test_two_missing_attachments_keep_ordinary_reply_bytes_semantics (__main__.LocalFaultContract.test_two_missing_attachments_keep_ordinary_reply_bytes_semantics) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
++zsh:15> timeout 75 python3 -B /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/exact/docs/research/development/h1-local-relay-loss/replay.py --repo /Users/kimsejun/orca/workspaces/agentcottage/independent-validation --modern /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 --frozen /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r21-frozen --inputs /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/repeat-inputs --out /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/repeat
+{"equal_world_files": {"public-closure-0": 108, "public-closure-2": 108}, "primary_profiles_credited": 0, "profiles": 16}
++zsh:16> diff -qr /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/first /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/repeat
++zsh:17> timeout 35 python3 -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/repeat /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/repeat.tar.gz
++zsh:18> cmp /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/exact/docs/research/development/h1-local-relay-loss/evidence/first.tar.gz /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/repeat.tar.gz
++zsh:19> tar -xzf /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/exact/docs/research/development/h1-local-relay-loss/evidence/first.tar.gz -C /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/extracted
++zsh:20> diff -qr /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/first /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/extracted
++zsh:21> date -u +%FT%TZ
++zsh:22> MPLCONFIGDIR=/private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/mpl timeout 30 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/exact/docs/research/development/h1-local-relay-loss/render.py /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/repeat/summary.json /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/repeat.png
++zsh:23> date -u +%FT%TZ
++zsh:24> cmp /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/exact/docs/research/development/h1-local-relay-loss/relay-loss.png /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/repeat.png
++zsh:25> shasum -a 256 /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/repeat/summary.json /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/repeat.tar.gz /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/repeat.png
+218f79d295bdbf40ee4eacf3323f443e61f36872b1bed1e1d3c82cbe82a85a23  /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/repeat/summary.json
+1ad8d64aea249b07ad67b243d779adfd4e109ff4355a670e26d0111449425f2b  /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/repeat.tar.gz
+7aa99f45880c5734563ba9c46108ffd83992c7245fa3be58d873c1da6e55b747  /private/tmp/agentcottage-h1-local-relay-loss.sRXcd9ZE/repeat.png
++zsh:26> set +x
+Clean replay, archive extraction and figure comparisons exited 0.
