@@ -1,0 +1,177 @@
++ py=/private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python
+++ git rev-parse --absolute-git-dir
++ private=/Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review
++ base=/Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-03-6930003.tar.gz
++ for pass in first replay
++ timeout 35 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/verification-addendum-04/prepare.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation 9eec65fc360d266e00f1ab19bfcd39978acb92eb /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-03-6930003.tar.gz /tmp/agentcottage-addendum-04.syhdGPzE/first
++ timeout 35 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /tmp/agentcottage-addendum-04.syhdGPzE/first /tmp/agentcottage-addendum-04.syhdGPzE/first.tar.gz
++ for pass in first replay
++ timeout 35 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/verification-addendum-04/prepare.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation 9eec65fc360d266e00f1ab19bfcd39978acb92eb /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-03-6930003.tar.gz /tmp/agentcottage-addendum-04.syhdGPzE/replay
++ timeout 35 /private/tmp/agentcottage-paper-env.R4k98V1o/venv/bin/python -B docs/research/evidence/independent/stage1-shared-development-broker/pack.py /tmp/agentcottage-addendum-04.syhdGPzE/replay /tmp/agentcottage-addendum-04.syhdGPzE/replay.tar.gz
++ cmp /tmp/agentcottage-addendum-04.syhdGPzE/first.tar.gz /tmp/agentcottage-addendum-04.syhdGPzE/replay.tar.gz
++ cmp /tmp/agentcottage-addendum-04.syhdGPzE/first-summary.json /tmp/agentcottage-addendum-04.syhdGPzE/replay-summary.json
++ mkdir /tmp/agentcottage-addendum-04.syhdGPzE/extracted /tmp/agentcottage-addendum-04.syhdGPzE/prior
++ tar -xzf /tmp/agentcottage-addendum-04.syhdGPzE/first.tar.gz -C /tmp/agentcottage-addendum-04.syhdGPzE/extracted
++ cd /tmp/agentcottage-addendum-04.syhdGPzE/extracted
++ shasum -a 256 -c SHA256SUMS
+AgentCottage-private-review-addendum-03-6930003.tar.gz: OK
+README.md: OK
+catalogue.json: OK
+supplement/docs/research/2026-12-07-R21-FIRST-RESULT.md: OK
+supplement/docs/research/IMPROVEMENT-GOAL.md: OK
+supplement/docs/research/R2-FIRST-RESULT.md: OK
+supplement/docs/research/development/h1-full-shared-broker/README.md: OK
+supplement/docs/research/development/h1-full-shared-broker/evidence/summary.json: OK
+supplement/docs/research/development/h1-signed-registry-cross/PLAN.md: OK
+supplement/docs/research/development/h1-signed-registry-cross/README.md: OK
+supplement/docs/research/development/h1-signed-registry-cross/SHA256SUMS: OK
+supplement/docs/research/development/h1-signed-registry-cross/first.tar.gz: OK
+supplement/docs/research/development/h1-signed-registry-cross/oracle.json: OK
+supplement/docs/research/development/h1-signed-registry-cross/registry-cross.png: OK
+supplement/docs/research/development/h1-signed-registry-cross/render.py: OK
+supplement/docs/research/development/h1-signed-registry-cross/replay.py: OK
+supplement/docs/research/development/h1-signed-registry-cross/summary.json: OK
+supplement/docs/research/development/h1-signed-registry-cross/verification.log: OK
+supplement/docs/research/development/h3-draw-provenance/PLAN.md: OK
+supplement/docs/research/development/h3-draw-provenance/README.md: OK
+supplement/docs/research/development/h3-draw-provenance/SHA256SUMS: OK
+supplement/docs/research/development/h3-draw-provenance/audit.py: OK
+supplement/docs/research/development/h3-draw-provenance/contract.json: OK
+supplement/docs/research/development/h3-draw-provenance/deck.py: OK
+supplement/docs/research/development/h3-draw-provenance/draw-provenance.png: OK
+supplement/docs/research/development/h3-draw-provenance/first.tar.xz: OK
+supplement/docs/research/development/h3-draw-provenance/red.log: OK
+supplement/docs/research/development/h3-draw-provenance/render.py: OK
+supplement/docs/research/development/h3-draw-provenance/replay.py: OK
+supplement/docs/research/development/h3-draw-provenance/summary.json: OK
+supplement/docs/research/development/h3-draw-provenance/test_audit.py: OK
+supplement/docs/research/development/h3-draw-provenance/verification.log: OK
+supplement/docs/research/evidence/independent/experiment-readiness/README.md: OK
+supplement/docs/research/evidence/independent/h1-signed-registry-cross-review/README.md: OK
+supplement/docs/research/evidence/independent/h1-signed-registry-cross-review/REQUEST.md: OK
+supplement/docs/research/evidence/independent/h1-signed-registry-cross-review/REVIEW-RESPONSE.json: OK
+supplement/docs/research/evidence/independent/h1-signed-registry-cross-review/SHA256SUMS: OK
+supplement/docs/research/evidence/independent/h1-signed-registry-cross-review/send-receipt.json: OK
+supplement/docs/research/evidence/independent/image-manifest.h1-signed-registry-cross.json: OK
+supplement/docs/research/evidence/independent/image-manifest.h3-draw-provenance.json: OK
+supplement/docs/research/evidence/independent/image-manifest.schema.json: OK
+supplement/docs/research/evidence/independent/stage1-shared-development-broker/pack.py: OK
+supplement/docs/research/evidence/independent/verification-addendum-04/prepare.py: OK
+supplement/docs/research/evidence/independent/verification-addendum-04/selection.json: OK
+supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-03.md: OK
+supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-04.md: OK
+supplement/docs/research/methods-commitment/REGISTRATION-RECEIPT.md: OK
+++ basename /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-03-6930003.tar.gz
++ cmp /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-03-6930003.tar.gz /tmp/agentcottage-addendum-04.syhdGPzE/extracted/AgentCottage-private-review-addendum-03-6930003.tar.gz
+++ basename /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-03-6930003.tar.gz
++ tar -xzf /tmp/agentcottage-addendum-04.syhdGPzE/extracted/AgentCottage-private-review-addendum-03-6930003.tar.gz -C /tmp/agentcottage-addendum-04.syhdGPzE/prior
++ cd /tmp/agentcottage-addendum-04.syhdGPzE/prior
++ shasum -a 256 -c SHA256SUMS
+AgentCottage-private-evidence-e2b2ef2.tar.gz: OK
+README.md: OK
+catalogue.json: OK
+supplement/docs/research/2026-12-07-R21-FIRST-RESULT.md: OK
+supplement/docs/research/IMPROVEMENT-GOAL.md: OK
+supplement/docs/research/R2-FIRST-RESULT.md: OK
+supplement/docs/research/development/comparator-child-capture/PLAN.md: OK
+supplement/docs/research/development/comparator-child-capture/README.md: OK
+supplement/docs/research/development/comparator-child-capture/SHA256SUMS: OK
+supplement/docs/research/development/comparator-child-capture/capture.py: OK
+supplement/docs/research/development/comparator-child-capture/contract.json: OK
+supplement/docs/research/development/comparator-child-capture/evidence/archive.log: OK
+supplement/docs/research/development/comparator-child-capture/evidence/dispatch-red.log: OK
+supplement/docs/research/development/comparator-child-capture/evidence/first-capture.json: OK
+supplement/docs/research/development/comparator-child-capture/evidence/first-report.json: OK
+supplement/docs/research/development/comparator-child-capture/evidence/green.log: OK
+supplement/docs/research/development/comparator-child-capture/evidence/red.log: OK
+supplement/docs/research/development/comparator-child-capture/evidence/refactor.log: OK
+supplement/docs/research/development/comparator-child-capture/oracle.json: OK
+supplement/docs/research/development/comparator-child-capture/test_verify.py: OK
+supplement/docs/research/development/comparator-child-capture/verify.py: OK
+supplement/docs/research/development/h3-observation-composition/PLAN.md: OK
+supplement/docs/research/development/h3-observation-composition/README.md: OK
+supplement/docs/research/development/h3-observation-composition/SHA256SUMS: OK
+supplement/docs/research/development/h3-observation-composition/check_probe.py: OK
+supplement/docs/research/development/h3-observation-composition/contract.json: OK
+supplement/docs/research/development/h3-observation-composition/evidence/archive.log: OK
+supplement/docs/research/development/h3-observation-composition/evidence/blind-commands.json: OK
+supplement/docs/research/development/h3-observation-composition/evidence/first-admission.json: OK
+supplement/docs/research/development/h3-observation-composition/evidence/first-probe.json: OK
+supplement/docs/research/development/h3-observation-composition/evidence/first-result.json: OK
+supplement/docs/research/development/h3-observation-composition/evidence/first-run.log: OK
+supplement/docs/research/development/h3-observation-composition/evidence/first-rust.log: OK
+supplement/docs/research/development/h3-observation-composition/evidence/green.log: OK
+supplement/docs/research/development/h3-observation-composition/evidence/observations.json: OK
+supplement/docs/research/development/h3-observation-composition/evidence/red.log: OK
+supplement/docs/research/development/h3-observation-composition/evidence/release-refusals.log: OK
+supplement/docs/research/development/h3-observation-composition/oracle.json: OK
+supplement/docs/research/development/h3-observation-composition/prepare_fixture.py: OK
+supplement/docs/research/development/h3-observation-composition/probe.rs: OK
+supplement/docs/research/development/h3-observation-composition/replay.sh: OK
+supplement/docs/research/development/h3-observation-composition/sources.json: OK
+supplement/docs/research/development/h3-observation-composition/test_verify.py: OK
+supplement/docs/research/development/h3-observation-composition/verify.py: OK
+supplement/docs/research/development/m2-refusal-exchange/PLAN.md: OK
+supplement/docs/research/development/m2-refusal-exchange/README.md: OK
+supplement/docs/research/development/m2-refusal-exchange/SHA256SUMS: OK
+supplement/docs/research/development/m2-refusal-exchange/audit_capture.py: OK
+supplement/docs/research/development/m2-refusal-exchange/capture.rs: OK
+supplement/docs/research/development/m2-refusal-exchange/evidence/archive.log: OK
+supplement/docs/research/development/m2-refusal-exchange/evidence/first-audit.json: OK
+supplement/docs/research/development/m2-refusal-exchange/evidence/first-capture.json: OK
+supplement/docs/research/development/m2-refusal-exchange/evidence/first.json: OK
+supplement/docs/research/development/m2-refusal-exchange/evidence/green.log: OK
+supplement/docs/research/development/m2-refusal-exchange/evidence/red.log: OK
+supplement/docs/research/development/m2-refusal-exchange/oracle.json: OK
+supplement/docs/research/development/m2-refusal-exchange/pins.json: OK
+supplement/docs/research/development/m2-refusal-exchange/probe.rs: OK
+supplement/docs/research/development/m2-refusal-exchange/replay.sh: OK
+supplement/docs/research/evidence/independent/image-manifest.schema.json: OK
+supplement/docs/research/evidence/independent/image-manifest.stage1-shared-development-broker.json: OK
+supplement/docs/research/evidence/independent/release-preflights/first.json: OK
+supplement/docs/research/evidence/independent/stage1-shared-development-broker/PLAN.md: OK
+supplement/docs/research/evidence/independent/stage1-shared-development-broker/README.md: OK
+supplement/docs/research/evidence/independent/stage1-shared-development-broker/SHA256SUMS: OK
+supplement/docs/research/evidence/independent/stage1-shared-development-broker/first-preflight.log: OK
+supplement/docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz: OK
+supplement/docs/research/evidence/independent/stage1-shared-development-broker/pack.py: OK
+supplement/docs/research/evidence/independent/stage1-shared-development-broker/pins.json: OK
+supplement/docs/research/evidence/independent/stage1-shared-development-broker/render.py: OK
+supplement/docs/research/evidence/independent/stage1-shared-development-broker/replay.log: OK
+supplement/docs/research/evidence/independent/stage1-shared-development-broker/replay.py: OK
+supplement/docs/research/evidence/independent/stage1-shared-development-broker/shared-broker.png: OK
+supplement/docs/research/evidence/independent/stage1-shared-development-broker/summary.json: OK
+supplement/docs/research/evidence/independent/verification-addendum-02/REVIEW-RESPONSE.json: OK
+supplement/docs/research/evidence/independent/verification-addendum-03/README.md: OK
+supplement/docs/research/evidence/independent/verification-addendum-03/SHA256SUMS: OK
+supplement/docs/research/evidence/independent/verification-addendum-03/bundle.py: OK
+supplement/docs/research/evidence/independent/verification-addendum-03/packet-sources.json: OK
+supplement/docs/research/evidence/independent/verification-addendum-03/repository-recheck.json: OK
+supplement/docs/research/evidence/independent/verification-addendum-03/source-pins.json: OK
+supplement/docs/research/evidence/independent/verification-addendum-03/verification.json: OK
+supplement/docs/research/evidence/independent/verification-addendum-03/verify.py: OK
+supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-02.md: OK
+supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-03.md: OK
+supplement/docs/research/methods-commitment/REGISTRATION-RECEIPT.md: OK
++ cmp /tmp/agentcottage-addendum-04.syhdGPzE/first/catalogue.json /tmp/agentcottage-addendum-04.syhdGPzE/extracted/catalogue.json
++ cp -R /tmp/agentcottage-addendum-04.syhdGPzE/extracted /tmp/agentcottage-addendum-04.syhdGPzE/altered
++ printf '\n'
++ set +e
++ altered_exit=1
++ set -e
++ test 1 -eq 1
++ rg -n 'FAILED.*|WARNING' /tmp/agentcottage-addendum-04.syhdGPzE/tamper.log
+48:supplement/docs/research/manuscript/INDEPENDENT-VERIFICATION-ADDENDUM-04.md: FAILED
+50:shasum: WARNING: 1 computed checksum did NOT match
++ shasum -a 256 /tmp/agentcottage-addendum-04.syhdGPzE/first.tar.gz /tmp/agentcottage-addendum-04.syhdGPzE/first/catalogue.json /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-03-6930003.tar.gz
+e56d749b95553ddffe85df14c896638dc4edf591a9de0c3b7729f6945fd03c73  /tmp/agentcottage-addendum-04.syhdGPzE/first.tar.gz
+50893170f43b276629ad1ff4e1c69685020ddcbd49d170e03298e236f2ec9e03  /tmp/agentcottage-addendum-04.syhdGPzE/first/catalogue.json
+ca7b47731059f956c49d1a26668b30a02429cfae9580e433cf22f4a0a9646fc3  /Users/kimsejun/orca/projects/agentcottage/.git/worktrees/independent-validation/agentcottage-private-review/AgentCottage-private-review-addendum-03-6930003.tar.gz
++ cat /tmp/agentcottage-addendum-04.syhdGPzE/first-summary.json
+{
+  "empirical_endpoints_added": 0,
+  "exact_supplement_files": 44,
+  "figure_source_pins": 18,
+  "head": "9eec65fc360d266e00f1ab19bfcd39978acb92eb",
+  "relative_links_verified": 14
+}
