@@ -1,0 +1,12 @@
+{
+  "scope": "project_internal",
+  "draft_head": "aba805c4bacfe4f47ff754330efee06ee4b20cb3",
+  "completion": {
+    "requestId": "48b49391-e198-4e83-ad56-105acac7c4ac",
+    "orcaSessionId": "40531d9e-10d2-4573-9ec9-3c2c4c11ac43",
+    "status": "done",
+    "turn": "own",
+    "outcome": "success"
+  },
+  "response": "**합성 재현 통과. Critical 0건 · Important 0건 · Minor 0건.** `2026-12-08T05:20:01Z`에 동결 `fe4f26ce3a52cd9b393f70b3d64a4a0695621de2`와 소스·그림 `aba805c4bacfe4f47ff754330efee06ee4b20cb3`를 검토했습니다.\n\n- **16건 판정 일치.** 확정 미전달·후속 전달이 배제된 취소·전송 만료 **3건**이 합성 종료 조건을 충족했습니다. **12건**은 재조정으로 남았고, **1건**은 종료 증거가 없더라도 이미 커밋된 start의 SHA-256을 보존하고 새 시작을 중지했습니다.\n- **순서와 바인딩 확인.** 요청 digest·시도·경로·preparation과 합성 전송 기록원이 일치해야 합니다. 종료 관측이 경로 복구보다 앞서고, 복구 뒤에 동일 저널 세대·preparation·nonce·epoch에서 미사용 예약과 기준 바이트 digest가 확인돼야 합니다. 구간 끝점이 같거나 겹치면 보류됩니다. 대상 확인은 합성 기준 digest까지이며, 실제 파일 식별·서명·시계·저널 연속성·후속 전달 차단은 별도 증거가 필요합니다. [audit.py](/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/m2-offline-close/audit.py:26)\n- **보존 PNG와 재생 PNG를 직접 열었습니다.** 복구 전 취소는 충족, 복구 후 또는 복구와 겹친 종료는 재조정, 기존 start가 있는 사례는 중지로 표시됩니다. 실제 기기 관측·발행한 start·실증 산입은 모두 **0건**입니다. 운영 승인과 실제 전송 검증은 별도입니다.\n\n| 확인 명령 | Exit 및 결과 |\n|---|---|\n| `git rev-parse --verify`, `git merge-base --is-ancestor`, `git diff --check`, `git archive`, 동결 파일 `cmp` | 모두 `0` |\n| `timeout 12 python3 -B -m unittest -v test_audit` | `0`, **3/3** |\n| 독립 구간·바인딩 재계산 | `0`, 구간 관계 **100개** 중 엄격한 선후 15개·보류 85개 |\n| timeout-only Red `a4a2f86255587f1f4d52edc4c1d1a37ad464732c`에서 같은 테스트 | `1`, 예상된 실패 **14개** |\n| `timeout 12 python3 -B replay.py`, Matplotlib 3.10.8 `render.py`, JSON·PNG `cmp` | 모두 `0`, 보존본과 바이트 일치 |\n\n| 산출물 | SHA-256 |\n|---|---|\n| `first.json` | `e9e02d2ce69bed0c957192199172e901271b9d737a90ff9213802d906a5b9da2` |\n| `offline-close.png` | `259b01da3835f0dc1bc450084dfa963225fd4ea0877d0b819ae307b17511c321` |"
+}
