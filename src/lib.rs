@@ -1,18 +1,23 @@
 mod artifact;
+mod budget;
 mod claim;
 mod decision;
+mod execution;
 mod wiki;
 
 pub use artifact::*;
+pub use budget::*;
 pub use claim::*;
 pub use decision::*;
+pub use execution::*;
 pub use wiki::*;
 
 use rusqlite::{Connection, Transaction, TransactionBehavior};
 use std::{path::Path, time::Duration};
 
 const BASELINE_SCHEMA_VERSION: i64 = 2;
-const SCHEMA_VERSION: i64 = 3;
+const DECISION_SCHEMA_VERSION: i64 = 3;
+const SCHEMA_VERSION: i64 = 4;
 
 #[derive(Debug, Clone)]
 pub struct FixtureCaller(String);
@@ -54,11 +59,14 @@ impl Ledger {
                 return Err(Error::UnsupportedSchema(version));
             }
             tx.execute_batch(include_str!("schema.sql"))?;
-        } else if version != BASELINE_SCHEMA_VERSION && version != SCHEMA_VERSION {
+        } else if !(BASELINE_SCHEMA_VERSION..=SCHEMA_VERSION).contains(&version) {
             return Err(Error::UnsupportedSchema(version));
         }
-        if version != SCHEMA_VERSION {
+        if version < DECISION_SCHEMA_VERSION {
             tx.execute_batch(include_str!("decisions.sql"))?;
+        }
+        if version < SCHEMA_VERSION {
+            tx.execute_batch(include_str!("execution.sql"))?;
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
         }
         tx.commit()?;
@@ -111,6 +119,26 @@ pub enum Error {
     SourceChanged,
     #[error("the target identity or digest differs from the approved target")]
     TargetChanged,
+    #[error("the approval has no execution plan")]
+    ExecutionPlanUnavailable,
+    #[error("the approval is bound to another execution")]
+    ExecutionApprovalBound,
+    #[error("execution unavailable to this principal")]
+    ExecutionUnavailable,
+    #[error("effect observation requires the approved independent observer")]
+    ObserverDenied,
+    #[error("effect observation does not match the approved target and result")]
+    EffectMismatch,
+    #[error("execution budget unavailable to this case owner")]
+    BudgetUnavailable,
+    #[error("the execution exceeds the available budget")]
+    BudgetExceeded,
+    #[error("the budget has an unresolved disputed cost report")]
+    BudgetDisputed,
+    #[error("cost settlement requires the approved accountant")]
+    AccountantDenied,
+    #[error("cost report requires a receipt ID and nonnegative units")]
+    InvalidCostReport,
     #[error("artifact identity, version, digest or destination does not match")]
     ArtifactMismatch,
     #[error("payload does not match the required SHA-256")]

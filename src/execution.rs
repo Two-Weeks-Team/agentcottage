@@ -1,0 +1,464 @@
+use crate::{
+    CaseApproval, ClaimAttempt, ClaimRequest, Error, FixtureCaller, Ledger, NativeTarget,
+    TargetSnapshot, budget, claim, decision,
+};
+use rusqlite::{Connection, OptionalExtension, Row, params};
+
+#[derive(Debug, Clone)]
+pub struct ExecutionPlan {
+    pub native_target: NativeTarget,
+    pub budget_id: String,
+    pub max_units: i64,
+    pub observer: String,
+    /// Digest of the exact target bytes expected after the operation.
+    pub effect_digest: [u8; 32],
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ExecutionRequest {
+    pub id: String,
+    pub case_id: String,
+    pub approval_id: String,
+    pub native_target: NativeTarget,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ExecutionIntent {
+    pub request: ExecutionRequest,
+    pub route_id: String,
+    pub target: TargetSnapshot,
+    pub effect_digest: [u8; 32],
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StartReceipt {
+    pub execution_id: String,
+    pub started_at: i64,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum StartAttempt {
+    /// The adapter may invoke the approved effect once.
+    Started(StartReceipt),
+    /// The previous start receipt, with no new authority to invoke the effect.
+    Replay(StartReceipt),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct EffectObservation {
+    pub execution_id: String,
+    pub device: String,
+    pub physical_id: String,
+    pub target: TargetSnapshot,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct EffectReceipt {
+    pub observation: EffectObservation,
+    pub observer: String,
+    pub observed_at: i64,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum EffectAttempt {
+    Confirmed(EffectReceipt),
+    Replay(EffectReceipt),
+}
+
+impl Ledger {
+    /// Records the exact action and its case approval together.
+    pub fn approve_execution(
+        &mut self,
+        owner: &FixtureCaller,
+        approval: &CaseApproval,
+        plan: &ExecutionPlan,
+        now: i64,
+    ) -> Result<(), Error> {
+        if plan.max_units < 0 {
+            return Err(Error::BudgetExceeded);
+        }
+        if plan.effect_digest == approval.target.digest {
+            return Err(Error::EffectMismatch);
+        }
+        let tx = self.write_transaction()?;
+        decision::record_approval(&tx, owner, approval, now)?;
+        let executor: String = tx.query_row(
+            "SELECT principal FROM case_start_grants WHERE id = ?1",
+            [&approval.grant_id],
+            |row| row.get(0),
+        )?;
+        if plan.observer == executor {
+            return Err(Error::ObserverDenied);
+        }
+        let limit: i64 = tx
+            .query_row(
+                "SELECT unit_limit FROM execution_budgets WHERE id = ?1 AND owner = ?2",
+                params![plan.budget_id, owner.0],
+                |row| row.get(0),
+            )
+            .optional()?
+            .ok_or(Error::BudgetUnavailable)?;
+        if plan.max_units > limit {
+            return Err(Error::BudgetExceeded);
+        }
+
+        let target = &plan.native_target;
+        tx.execute(
+            "INSERT INTO execution_plans
+                (approval_id, device, provider, session, physical_id, budget_id,
+                 max_units, observer, effect_digest)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+            params![
+                approval.id,
+                target.device,
+                target.provider,
+                target.session,
+                target.physical_id,
+                plan.budget_id,
+                plan.max_units,
+                plan.observer,
+                plan.effect_digest,
+            ],
+        )?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// Reserves the approved maximum cost and writes the claim and outbox together.
+    pub fn prepare_execution(
+        &mut self,
+        executor: &FixtureCaller,
+        request: &ExecutionRequest,
+        current_target: &TargetSnapshot,
+        candidates: &[&str],
+        now: i64,
+    ) -> Result<ExecutionIntent, Error> {
+        let tx = self.write_transaction()?;
+        if let Some(existing) = load_execution(&tx, &request.id)? {
+            require_execution_binding(&existing, executor, request)?;
+            return Ok(existing.intent);
+        }
+
+        verify_start(&tx, executor, request, current_target, now)?;
+        let plan = load_plan(&tx, &request.approval_id)?;
+        if plan.native_target != request.native_target {
+            return Err(Error::TargetChanged);
+        }
+        let bound: bool = tx.query_row(
+            "SELECT EXISTS (
+                SELECT 1 FROM execution_outbox WHERE approval_id = ?1 AND cancelled_at IS NULL
+             )",
+            [&request.approval_id],
+            |row| row.get(0),
+        )?;
+        if bound {
+            return Err(Error::ExecutionApprovalBound);
+        }
+        budget::check_budget_capacity(&tx, &plan.budget_id, plan.max_units)?;
+        let claim = ClaimRequest {
+            id: request.id.clone(),
+            case_id: request.case_id.clone(),
+            step: "execution".into(),
+            target: request.native_target.clone(),
+        };
+        let ClaimAttempt::Granted(receipt) =
+            claim::claim_in(&tx, executor, &claim, candidates, now)?
+        else {
+            return Err(Error::RequestConflict);
+        };
+        tx.execute(
+            "INSERT INTO execution_outbox (id, approval_id, prepared_at) VALUES (?1, ?2, ?3)",
+            params![request.id, request.approval_id, now],
+        )?;
+        tx.commit()?;
+        Ok(ExecutionIntent {
+            request: request.clone(),
+            route_id: receipt.route_id,
+            target: current_target.clone(),
+            effect_digest: plan.effect_digest,
+        })
+    }
+
+    /// Returns the caller's durable intents that have yet to consume a start.
+    pub fn pending_executions(
+        &self,
+        executor: &FixtureCaller,
+    ) -> Result<Vec<ExecutionIntent>, Error> {
+        let query = format!(
+            "{EXECUTION_QUERY}
+             WHERE c.principal = ?1 AND e.started_at IS NULL AND e.cancelled_at IS NULL
+             ORDER BY e.prepared_at, e.id"
+        );
+        let mut statement = self.connection.prepare(&query)?;
+        let rows = statement.query_map([&executor.0], |row| Ok(execution_from_row(row)?.intent))?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// The trusted adapter re-reads the target and consumes the start immediately before acting.
+    pub fn consume_execution_start(
+        &mut self,
+        executor: &FixtureCaller,
+        request: &ExecutionRequest,
+        current_target: &TargetSnapshot,
+        now: i64,
+    ) -> Result<StartAttempt, Error> {
+        let tx = self.write_transaction()?;
+        let execution = require_execution(&tx, &request.id)?;
+        require_execution_binding(&execution, executor, request)?;
+        let execution_id = request.id.clone();
+        if let Some(started_at) = execution.started_at {
+            return Ok(StartAttempt::Replay(StartReceipt {
+                execution_id,
+                started_at,
+            }));
+        }
+        if execution.cancelled_at.is_some() || now < execution.prepared_at {
+            return Err(Error::InvalidTransition);
+        }
+        verify_start(&tx, executor, request, current_target, now)?;
+        let route_id = &execution.intent.route_id;
+        if claim::live_route(&tx, executor, &request.native_target, route_id, now)?.is_none() {
+            return Err(Error::NoRoute);
+        }
+        budget::check_budget_disputes(&tx, &execution.budget_id)?;
+        tx.execute(
+            "UPDATE execution_outbox SET started_at = ?2 WHERE id = ?1",
+            params![request.id, now],
+        )?;
+        tx.commit()?;
+        Ok(StartAttempt::Started(StartReceipt {
+            execution_id,
+            started_at: now,
+        }))
+    }
+
+    /// Explicitly releases a reservation and claim before any start has been consumed.
+    pub fn cancel_prepared_execution(
+        &mut self,
+        caller: &FixtureCaller,
+        id: &str,
+        now: i64,
+    ) -> Result<(), Error> {
+        let tx = self.write_transaction()?;
+        let execution = require_execution(&tx, id)?;
+        if execution.executor != caller.0 && execution.owner != caller.0 {
+            return Err(Error::ExecutionUnavailable);
+        }
+        if execution.started_at.is_some() || now < execution.prepared_at {
+            return Err(Error::InvalidTransition);
+        }
+        if execution.cancelled_at.is_some() {
+            return Ok(());
+        }
+        tx.execute(
+            "UPDATE execution_outbox SET cancelled_at = ?2 WHERE id = ?1",
+            params![id, now],
+        )?;
+        close_claim(&tx, id)?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    /// Records matching read-back from the approved independent observer and releases the claim.
+    pub fn observe_execution_effect(
+        &mut self,
+        observer: &FixtureCaller,
+        observation: &EffectObservation,
+        now: i64,
+    ) -> Result<EffectAttempt, Error> {
+        let tx = self.write_transaction()?;
+        let id = &observation.execution_id;
+        let target = &observation.target;
+        let execution = require_execution(&tx, id)?;
+        if observer.0 != execution.observer || observer.0 == execution.executor {
+            return Err(Error::ObserverDenied);
+        }
+        if execution
+            .started_at
+            .is_none_or(|started_at| now < started_at)
+        {
+            return Err(Error::InvalidTransition);
+        }
+        let native = &execution.intent.request.native_target;
+        if observation.device != native.device
+            || observation.physical_id != native.physical_id
+            || target.id != execution.intent.target.id
+            || target.digest != execution.intent.effect_digest
+        {
+            return Err(Error::EffectMismatch);
+        }
+        if let Some(receipt) = effect_receipt(&tx, id)? {
+            return Ok(EffectAttempt::Replay(receipt));
+        }
+        tx.execute(
+            "INSERT INTO effect_receipts
+                (execution_id, observer, device, physical_id, target_id, digest, observed_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+            params![
+                id,
+                observer.0,
+                observation.device,
+                observation.physical_id,
+                target.id,
+                target.digest,
+                now,
+            ],
+        )?;
+        close_claim(&tx, id)?;
+        tx.commit()?;
+        Ok(EffectAttempt::Confirmed(EffectReceipt {
+            observation: observation.clone(),
+            observer: observer.0.clone(),
+            observed_at: now,
+        }))
+    }
+}
+
+fn verify_start(
+    connection: &Connection,
+    executor: &FixtureCaller,
+    request: &ExecutionRequest,
+    current_target: &TargetSnapshot,
+    now: i64,
+) -> Result<(), Error> {
+    decision::verify_case_start(
+        connection,
+        executor,
+        &request.case_id,
+        &request.approval_id,
+        current_target,
+        now,
+    )
+}
+
+fn require_execution_binding(
+    execution: &StoredExecution,
+    executor: &FixtureCaller,
+    request: &ExecutionRequest,
+) -> Result<(), Error> {
+    if execution.executor != executor.0 || execution.intent.request != *request {
+        return Err(Error::RequestConflict);
+    }
+    Ok(())
+}
+
+fn load_plan(connection: &Connection, id: &str) -> Result<ExecutionPlan, Error> {
+    connection.query_row(
+        "SELECT device, provider, session, physical_id, budget_id, max_units, observer, effect_digest
+         FROM execution_plans WHERE approval_id = ?1",
+        [id],
+        |row| {
+            Ok(ExecutionPlan {
+                native_target: NativeTarget {
+                    device: row.get(0)?, provider: row.get(1)?, session: row.get(2)?,
+                    physical_id: row.get(3)?,
+                },
+                budget_id: row.get(4)?, max_units: row.get(5)?, observer: row.get(6)?,
+                effect_digest: row.get(7)?,
+            })
+        },
+    ).optional()?.ok_or(Error::ExecutionPlanUnavailable)
+}
+
+struct StoredExecution {
+    intent: ExecutionIntent,
+    executor: String,
+    owner: String,
+    budget_id: String,
+    observer: String,
+    prepared_at: i64,
+    started_at: Option<i64>,
+    cancelled_at: Option<i64>,
+}
+
+const EXECUTION_QUERY: &str =
+    "SELECT e.id, a.case_id, e.approval_id, c.device, c.provider, c.session, c.physical_id,
+            c.route_id, cases.target, a.target_digest, p.effect_digest, c.principal, p.budget_id,
+            p.observer, e.prepared_at, e.started_at, e.cancelled_at, cases.owner
+     FROM execution_outbox e
+     JOIN claims c ON c.request_id = e.id
+     JOIN execution_plans p ON p.approval_id = e.approval_id
+     JOIN case_approvals a ON a.id = e.approval_id
+     JOIN decision_cases cases ON cases.id = a.case_id";
+
+fn execution_from_row(row: &Row<'_>) -> rusqlite::Result<StoredExecution> {
+    Ok(StoredExecution {
+        intent: ExecutionIntent {
+            request: ExecutionRequest {
+                id: row.get(0)?,
+                case_id: row.get(1)?,
+                approval_id: row.get(2)?,
+                native_target: NativeTarget {
+                    device: row.get(3)?,
+                    provider: row.get(4)?,
+                    session: row.get(5)?,
+                    physical_id: row.get(6)?,
+                },
+            },
+            route_id: row.get(7)?,
+            target: TargetSnapshot {
+                id: row.get(8)?,
+                digest: row.get(9)?,
+            },
+            effect_digest: row.get(10)?,
+        },
+        executor: row.get(11)?,
+        owner: row.get(17)?,
+        budget_id: row.get(12)?,
+        observer: row.get(13)?,
+        prepared_at: row.get(14)?,
+        started_at: row.get(15)?,
+        cancelled_at: row.get(16)?,
+    })
+}
+
+fn load_execution(connection: &Connection, id: &str) -> rusqlite::Result<Option<StoredExecution>> {
+    connection
+        .query_row(
+            &format!("{EXECUTION_QUERY} WHERE e.id = ?1"),
+            [id],
+            execution_from_row,
+        )
+        .optional()
+}
+
+fn require_execution(connection: &Connection, id: &str) -> Result<StoredExecution, Error> {
+    load_execution(connection, id)?.ok_or(Error::ExecutionUnavailable)
+}
+
+fn close_claim(connection: &Connection, id: &str) -> Result<(), Error> {
+    let updated = connection.execute(
+        "UPDATE claims SET execution_closed = 1 WHERE request_id = ?1 AND execution_closed = 0",
+        [id],
+    )?;
+    if updated != 1 {
+        return Err(Error::InvalidTransition);
+    }
+    Ok(())
+}
+
+fn effect_receipt(connection: &Connection, id: &str) -> rusqlite::Result<Option<EffectReceipt>> {
+    connection
+        .query_row(
+            "SELECT observer, device, physical_id, target_id, digest, observed_at
+             FROM effect_receipts
+             WHERE execution_id = ?1",
+            [id],
+            |row| {
+                Ok(EffectReceipt {
+                    observer: row.get(0)?,
+                    observation: EffectObservation {
+                        execution_id: id.into(),
+                        device: row.get(1)?,
+                        physical_id: row.get(2)?,
+                        target: TargetSnapshot {
+                            id: row.get(3)?,
+                            digest: row.get(4)?,
+                        },
+                    },
+                    observed_at: row.get(5)?,
+                })
+            },
+        )
+        .optional()
+}

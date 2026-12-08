@@ -1,5 +1,5 @@
 use crate::{Error, FixtureCaller, Ledger, Window};
-use rusqlite::{Connection, OptionalExtension, params};
+use rusqlite::{Connection, OptionalExtension, Transaction, params};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct NativeTarget {
@@ -39,6 +39,7 @@ pub enum ClaimState {
     Claimed,
     Unknown,
     FixtureReconciled,
+    ExecutionClosed,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -93,97 +94,9 @@ impl Ledger {
         now: i64,
     ) -> Result<ClaimAttempt, Error> {
         let tx = self.write_transaction()?;
-        if let Some(existing) = stored_claim(&tx, &request.id)? {
-            if existing.principal != caller.0 || existing.request != *request {
-                return Err(Error::RequestConflict);
-            }
-            return Ok(ClaimAttempt::Replay(existing.receipt));
-        }
-
-        let target = &request.target;
-        let mut selected = None;
-        for candidate in candidates {
-            let profile: Option<String> = tx
-                .query_row(
-                    "SELECT profile FROM routes
-                     WHERE id = ?1 AND principal = ?2 AND device = ?3 AND provider = ?4
-                       AND session = ?5 AND physical_id = ?6
-                       AND can_execute = 1 AND valid_from <= ?7 AND ?7 < valid_until",
-                    params![
-                        candidate,
-                        caller.0,
-                        target.device,
-                        target.provider,
-                        target.session,
-                        target.physical_id,
-                        now,
-                    ],
-                    |row| row.get(0),
-                )
-                .optional()?;
-            if let Some(profile) = profile {
-                selected = Some((*candidate, profile));
-                break;
-            }
-        }
-        let (route_id, profile) = selected.ok_or(Error::NoRoute)?;
-
-        let (case_busy, native_busy, physical_busy): (bool, bool, bool) = tx.query_row(
-            "SELECT EXISTS (
-                SELECT 1 FROM claims WHERE case_id = ?1 AND step = ?2
-                    AND state IN ('claimed', 'unknown')
-             ), EXISTS (
-                SELECT 1 FROM claims WHERE device = ?3 AND provider = ?4 AND session = ?5
-                    AND state IN ('claimed', 'unknown')
-             ), EXISTS (
-                SELECT 1 FROM claims WHERE device = ?3 AND physical_id = ?6
-                    AND state IN ('claimed', 'unknown')
-             )",
-            params![
-                request.case_id,
-                request.step,
-                target.device,
-                target.provider,
-                target.session,
-                target.physical_id,
-            ],
-            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
-        )?;
-        if case_busy {
-            return Err(Error::CaseBusy);
-        }
-        if native_busy {
-            return Err(Error::TargetBusy);
-        }
-        if physical_busy {
-            return Err(Error::PhysicalTargetBusy);
-        }
-
-        tx.execute(
-            "INSERT INTO claims
-                (request_id, principal, case_id, step, device, provider, session,
-                 physical_id, route_id, profile, state)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 'claimed')",
-            params![
-                request.id,
-                caller.0,
-                request.case_id,
-                request.step,
-                target.device,
-                target.provider,
-                target.session,
-                target.physical_id,
-                route_id,
-                profile,
-            ],
-        )?;
+        let attempt = claim_in(&tx, caller, request, candidates, now)?;
         tx.commit()?;
-        Ok(ClaimAttempt::Granted(ClaimReceipt {
-            id: request.id.clone(),
-            route_id: route_id.into(),
-            profile,
-            state: ClaimState::Claimed,
-        }))
+        Ok(attempt)
     }
 
     pub fn mark_unknown(
@@ -217,6 +130,14 @@ impl Ledger {
         to: ClaimState,
     ) -> Result<ClaimReceipt, Error> {
         let tx = self.write_transaction()?;
+        let execution_owned: bool = tx.query_row(
+            "SELECT EXISTS (SELECT 1 FROM execution_outbox WHERE id = ?1)",
+            [id],
+            |row| row.get(0),
+        )?;
+        if execution_owned {
+            return Err(Error::ClaimUnavailable);
+        }
         let mut claim = stored_claim(&tx, id)?
             .filter(|stored| stored.principal == caller.0)
             .ok_or(Error::ClaimUnavailable)?;
@@ -230,6 +151,7 @@ impl Ledger {
             ClaimState::Claimed => "claimed",
             ClaimState::Unknown => "unknown",
             ClaimState::FixtureReconciled => "fixture-reconciled",
+            ClaimState::ExecutionClosed => return Err(Error::InvalidTransition),
         };
         tx.execute(
             "UPDATE claims SET state = ?1 WHERE request_id = ?2",
@@ -239,6 +161,115 @@ impl Ledger {
         claim.receipt.state = to;
         Ok(claim.receipt)
     }
+}
+
+pub(crate) fn claim_in(
+    connection: &Transaction<'_>,
+    caller: &FixtureCaller,
+    request: &ClaimRequest,
+    candidates: &[&str],
+    now: i64,
+) -> Result<ClaimAttempt, Error> {
+    if let Some(existing) = stored_claim(connection, &request.id)? {
+        if existing.principal != caller.0 || existing.request != *request {
+            return Err(Error::RequestConflict);
+        }
+        return Ok(ClaimAttempt::Replay(existing.receipt));
+    }
+
+    let target = &request.target;
+    let mut selected = None;
+    for candidate in candidates {
+        let profile = live_route(connection, caller, target, candidate, now)?;
+        if let Some(profile) = profile {
+            selected = Some((*candidate, profile));
+            break;
+        }
+    }
+    let (route_id, profile) = selected.ok_or(Error::NoRoute)?;
+
+    let (case_busy, native_busy, physical_busy): (bool, bool, bool) = connection.query_row(
+        "SELECT EXISTS (
+                SELECT 1 FROM claims WHERE case_id = ?1 AND step = ?2
+                    AND state IN ('claimed', 'unknown') AND execution_closed = 0
+             ), EXISTS (
+                SELECT 1 FROM claims WHERE device = ?3 AND provider = ?4 AND session = ?5
+                    AND state IN ('claimed', 'unknown') AND execution_closed = 0
+             ), EXISTS (
+                SELECT 1 FROM claims WHERE device = ?3 AND physical_id = ?6
+                    AND state IN ('claimed', 'unknown') AND execution_closed = 0
+             )",
+        params![
+            request.case_id,
+            request.step,
+            target.device,
+            target.provider,
+            target.session,
+            target.physical_id,
+        ],
+        |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+    )?;
+    if case_busy {
+        return Err(Error::CaseBusy);
+    }
+    if native_busy {
+        return Err(Error::TargetBusy);
+    }
+    if physical_busy {
+        return Err(Error::PhysicalTargetBusy);
+    }
+
+    connection.execute(
+        "INSERT INTO claims
+                (request_id, principal, case_id, step, device, provider, session,
+                 physical_id, route_id, profile, state)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 'claimed')",
+        params![
+            request.id,
+            caller.0,
+            request.case_id,
+            request.step,
+            target.device,
+            target.provider,
+            target.session,
+            target.physical_id,
+            route_id,
+            profile,
+        ],
+    )?;
+    Ok(ClaimAttempt::Granted(ClaimReceipt {
+        id: request.id.clone(),
+        route_id: route_id.into(),
+        profile,
+        state: ClaimState::Claimed,
+    }))
+}
+
+pub(crate) fn live_route(
+    connection: &Connection,
+    caller: &FixtureCaller,
+    target: &NativeTarget,
+    candidate: &str,
+    now: i64,
+) -> rusqlite::Result<Option<String>> {
+    connection
+        .query_row(
+            "SELECT profile FROM routes
+             WHERE id = ?1 AND principal = ?2 AND device = ?3 AND provider = ?4
+               AND session = ?5 AND physical_id = ?6
+               AND can_execute = 1 AND valid_from <= ?7 AND ?7 < valid_until",
+            params![
+                candidate,
+                caller.0,
+                target.device,
+                target.provider,
+                target.session,
+                target.physical_id,
+                now,
+            ],
+            |row| row.get(0),
+        )
+        .optional()
 }
 
 struct StoredClaim {
@@ -251,15 +282,16 @@ fn stored_claim(connection: &Connection, id: &str) -> rusqlite::Result<Option<St
     connection
         .query_row(
             "SELECT principal, case_id, step, device, provider, session, physical_id,
-                    route_id, profile, state
+                    route_id, profile, state, execution_closed
              FROM claims WHERE request_id = ?1",
             [id],
             |row| {
                 let state: String = row.get(9)?;
-                let state = match state.as_str() {
-                    "claimed" => ClaimState::Claimed,
-                    "unknown" => ClaimState::Unknown,
-                    "fixture-reconciled" => ClaimState::FixtureReconciled,
+                let state = match (state.as_str(), row.get::<_, bool>(10)?) {
+                    (_, true) => ClaimState::ExecutionClosed,
+                    ("claimed", false) => ClaimState::Claimed,
+                    ("unknown", false) => ClaimState::Unknown,
+                    ("fixture-reconciled", false) => ClaimState::FixtureReconciled,
                     _ => return Err(rusqlite::Error::InvalidQuery),
                 };
                 Ok(StoredClaim {
