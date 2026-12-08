@@ -1,0 +1,10 @@
+{
+  "columns": ["read_verified", "admission", "confirmed", "first_candidate", "current_candidate", "decision", "issues"],
+  "cases": {
+    "pinned_reader_role_does_not_authorize_current_read": {"wrong_role": true, "expected": [false, "withheld", 96, 18, null, "inconclusive", ["authority_scope_mismatch"]]},
+    "duplicate_register_key_in_signed_challenge": {"duplicate_challenge_key": true, "expected": [false, "withheld", 96, 18, null, "inconclusive", ["challenge_structure_invalid"]]},
+    "untrusted_authority_pin": {"wrong_authority_pin": true, "expected": [false, "withheld", 96, 18, null, "inconclusive", ["authority_pin_mismatch"]]},
+    "untrusted_challenge_pin_with_source_loss": {"wrong_challenge_pin": true, "source": "loss", "expected": [false, "withheld", 96, 18, null, "misses", ["challenge_pin_mismatch"]]},
+    "ambiguous_read_receipt_encoding": {"noncanonical_proof": true, "expected": [false, "withheld", 96, 18, null, "inconclusive", ["read_structure_invalid"]]}
+  }
+}

@@ -62,7 +62,7 @@ def cost_views(folder):
     return {"meter": rows, "cost": rows}
 
 
-def replay(root):
+def replay(root, authorization=False):
     scope = (PRIOR / "scope.json").read_bytes()
     scopes = load_json(JOIN_PINS)["authority"]
     labels = {DIGEST(CANONICAL(pin)): label for label, pin in scopes.items()}
@@ -71,7 +71,8 @@ def replay(root):
     first, first_pin = CANONICAL(recorded["first"]), recorded["first_expected_sha256"]
     capture = root / "complete"
     authority_raw = AUTHORITY.read_bytes()
-    oracle = load_json(HERE / "oracle.json")
+    oracle_name = "authorization-oracle.json" if authorization else "oracle.json"
+    oracle = load_json(HERE / oracle_name)
     cases, inputs = {}, {}
     for name, case in oracle["cases"].items():
         authority = authority_raw
@@ -79,29 +80,41 @@ def replay(root):
             degrees = load_json(AUTHORITY)
             degrees["publication_reader_key_hex"] = degrees["first_receipt_writer_key_hex"]
             authority = CANONICAL(degrees)
+        if case.get("wrong_role"):
+            authority = CANONICAL({**json.loads(authority), "reader_role": "history-storage-maintainer"})
         challenge = challenge_bytes(name, scope, first_pin, case.get("wrong_first", False))
+        if case.get("duplicate_challenge_key"):
+            challenge = b'{"register_id":"other-synthetic-register",' + challenge[1:]
         described_challenge = challenge_bytes("fresh_quiet_read", scope, first_pin) if case.get("previous_challenge") else challenge
         read_current = CANONICAL(checkpoints[case["history"]]["current"]) if "history" in case else first
         current = first if case.get("supply_other_current") else read_current
         proof = None if case.get("missing") else proof_bytes(described_challenge, read_current, case)
+        if case.get("noncanonical_proof"):
+            proof += b" "
+        authority_pin = "d" * 64 if case.get("wrong_authority_pin") else DIGEST(authority)
+        challenge_pin = "d" * 64 if case.get("wrong_challenge_pin") else DIGEST(challenge)
         safety = {"source": case.get("source", "exact"), "grant": case.get("grant", "valid")}
         checkpoint = {
             "scope": scope, "first": first, "first_pin": first_pin, "labels": labels,
             "capture": capture, "bundle": scopes["recorded"], "views": cost_views(capture), "safety": safety,
         }
-        result = assess(authority, DIGEST(authority), challenge, DIGEST(challenge), proof,
+        result = assess(authority, authority_pin, challenge, challenge_pin, proof,
                         current, case.get("verify_s", 120), checkpoint)
         cases[name] = result
         inputs[name] = {
-            "authority_sha256": DIGEST(authority), "challenge": json.loads(challenge),
-            "challenge_sha256": DIGEST(challenge), "read_receipt": json.loads(proof) if proof else None,
+            "authority_sha256": authority_pin, "challenge": json.loads(challenge),
+            "challenge_sha256": challenge_pin, "read_receipt": json.loads(proof) if proof else None,
             "received_history_sha256": DIGEST(current), "verify_s": case.get("verify_s", 120),
             "fixture_newer_conflict_sha256": (
                 DIGEST(CANONICAL(checkpoints["later_conflict_keeps_first_replay"]["current"]))
                 if case.get("hidden_conflict") else None
             ),
         }
-    return ({"scope": "disclosed_synthetic_current_history_read", "observed_field_assignments": 0,
+        if authorization:
+            inputs[name].update(authority_raw_utf8=authority.decode(), challenge_raw_utf8=challenge.decode(),
+                                proof_raw_utf8=proof.decode() if proof else None)
+    label = "disclosed_synthetic_current_read_authorization" if authorization else "disclosed_synthetic_current_history_read"
+    return ({"scope": label, "observed_field_assignments": 0,
              "empirical_primary_credit": 0, "cases": cases}, inputs)
 
 
@@ -109,8 +122,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive_directory", type=Path)
     parser.add_argument("--receipts", type=Path)
+    parser.add_argument("--authorization", action="store_true", help="Replay the frozen role and encoding controls")
     args = parser.parse_args()
-    report, inputs = replay(args.archive_directory)
+    report, inputs = replay(args.archive_directory, authorization=args.authorization)
     if args.receipts:
         args.receipts.write_text(json.dumps(inputs, sort_keys=True, indent=2) + "\n")
     print(json.dumps(report, sort_keys=True, indent=2))

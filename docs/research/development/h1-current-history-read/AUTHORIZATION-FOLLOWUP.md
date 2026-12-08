@@ -1,0 +1,3 @@
+# Freeze the role and encoding of the audit challenge
+
+An independently pinned authority document still names the particular role allowed to attest a current read. This extension exercises a changed role name, mismatched outside pins, and a challenge whose duplicate register field would be interpreted differently by parsers. A trusted challenge uses one canonical JSON representation. An unauthorized role or ambiguous challenge withholds the current comparison even when the supplied fixture receipt is signed. Invalid proof encoding remains a separate refusal. First replay and independent source or grant evidence survive. The first machine report and first receipt set retain their original bytes. [Literal additional controls](authorization-oracle.json)
