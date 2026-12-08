@@ -1,0 +1,20 @@
+cwd=/Users/kimsejun/orca/workspaces/agentcottage/independent-validation
+macOS-27.2-arm64-arm-64bit 3.12.4 48.0.0
++zsh:10> timeout 20 python3 -B docs/research/development/comparator-child-capture/capture.py /Users/kimsejun/orca/workspaces/agentcottage/independent-validation /var/folders/hl/_mrxktv17zb7j9y9_4r_0rh00000gn/T/tmp.15NsrH5jBN/qualified/r2-stage1 docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz /private/tmp/agentcottage-comparator-capture.YgqCxHc5/refactor
++zsh:11> cmp docs/research/development/comparator-child-capture/evidence/first-capture.json /private/tmp/agentcottage-comparator-capture.YgqCxHc5/refactor/capture.json
++zsh:12> sha=+zsh:12> shasum -a 256 /private/tmp/agentcottage-comparator-capture.YgqCxHc5/refactor/capture.json
++zsh:12> sha=+zsh:12> cut -d ' ' -f 1
++zsh:12> sha=fe1f2ae4dd1e84a4ee2209a47cb1284e3d765268ad903df5abdc0b5228ccb537
++zsh:13> timeout 20 python3 -B docs/research/development/comparator-child-capture/verify.py docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz /private/tmp/agentcottage-comparator-capture.YgqCxHc5/refactor/capture.json fe1f2ae4dd1e84a4ee2209a47cb1284e3d765268ad903df5abdc0b5228ccb537
++zsh:14> cmp docs/research/development/comparator-child-capture/evidence/first-report.json /private/tmp/agentcottage-comparator-capture.YgqCxHc5/refactor-report.json
++zsh:15> timeout 20 python3 -B docs/research/development/comparator-child-capture/test_verify.py docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz /private/tmp/agentcottage-comparator-capture.YgqCxHc5/refactor/capture.json -v
+test_observed_stand_in (__main__.CaptureOracle.test_observed_stand_in) ... ok
+test_repinned_invalid_controls (__main__.CaptureOracle.test_repinned_invalid_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.605s
+
+OK
++zsh:16> set +x
+capture, byte comparisons, verifier, two test methods and ten refusal controls passed
+exit=0

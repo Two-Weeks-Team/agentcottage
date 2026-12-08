@@ -1,0 +1,18 @@
+argv: python3 -B docs/research/development/comparator-child-capture/test_verify.py docs/research/evidence/independent/stage1-shared-development-broker/first.tar.gz docs/research/development/comparator-child-capture/evidence/first-capture.json -v
+test_observed_stand_in (__main__.CaptureOracle.test_observed_stand_in) ... ok
+test_repinned_invalid_controls (__main__.CaptureOracle.test_repinned_invalid_controls) ...
+  test_repinned_invalid_controls (__main__.CaptureOracle.test_repinned_invalid_controls) (control='boolean_dispatch_ordinal') ... FAIL
+
+======================================================================
+FAIL: test_repinned_invalid_controls (__main__.CaptureOracle.test_repinned_invalid_controls) (control='boolean_dispatch_ordinal')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/kimsejun/orca/workspaces/agentcottage/independent-validation/docs/research/development/comparator-child-capture/test_verify.py", line 73, in test_repinned_invalid_controls
+    self.assertEqual(result.returncode, 2, result.stderr)
+AssertionError: 0 != 2 : b''
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.579s
+
+FAILED (failures=1)
+exit=1

@@ -52,12 +52,11 @@ def verify(archive_path, capture_path, capture_pin):
     turns = child["turns"]
     require(len(turns) == len(contacts) == len(contract["routes"]), "contact count differs")
     accepted = []
-    for ordinal, (turn, contact, endpoint, pin) in enumerate(zip(
-        turns, contacts, contract["routes"], contract["observed_reply_sha256"], strict=True,
+    for ordinal, (turn, prior, contact, endpoint, pin) in enumerate(zip(
+        turns, baseline["turns"], contacts, contract["routes"], contract["observed_reply_sha256"], strict=True,
     ), 1):
-        request = json.loads(turn["request"])
         reply = json.loads(turn["reply"])
-        require(request == {"type": "dispatch", "sequence": ordinal, "route": endpoint}
+        require(turn["request"] == prior["request"]
                 and reply["sequence"] == ordinal and reply["route"] == contact["endpoint"] == endpoint,
                 "dispatch binding differs")
         require(turn["reply"] == contact["offered_json"] and digest(turn["reply"].encode()) == pin,
