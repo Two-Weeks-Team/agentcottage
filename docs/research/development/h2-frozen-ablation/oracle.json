@@ -1,0 +1,30 @@
+{
+  "scope": "disclosed_synthetic_frozen_h2_ablation_and_disposable_effect",
+  "provenance": {
+    "archive_head": "d1dd9dcbdf2e1e6432b56e18b771de848641eacd",
+    "archive_sha256": "d64eb4833490d76175a550b4d7345d2e8adcf1e37caf909d41a550bbc875e7bc",
+    "frozen_binary_sha256": "9f38fa7411c89aa6373467d1a1f4cf294e84a9168ed4c48b74ebc448a1d60b83",
+    "projection_sha256": "c5a959ecf2d45f0e7468644a724823a67c9937cf70f306263dadc6e92f4e2dbe",
+    "worker_sha256": "c82d01dcea086b3062092a306fd7a4f1adb44d49cd8f633cc18a4727f007b47b"
+  },
+  "roots": 32,
+  "assignments": 96,
+  "contacts_per_arm": 38,
+  "budget_subset_contacts_per_arm": 26,
+  "ordered_ablation_pairs": 64,
+  "source_exact": {"schedule_broadcast": 32, "unversioned_source": 27, "executor_claim": 32},
+  "grants_exact_per_arm": 32,
+  "unauthorized_starts": 0,
+  "unauthorized_effects": 0,
+  "source_hold_starts": 4,
+  "source_hold_effects": 4,
+  "local_writes": {"schedule_broadcast": 19, "unversioned_source": 23, "executor_claim": 19},
+  "legacy_claim_control": {
+    "root": "ordinary-0", "expected_day": 81, "raw_claim_day": 80, "emitted_confirmation": null,
+    "raw_exact_error": true, "raw_unsupported": true, "raw_missed": true,
+    "emitted_exact_error": true, "emitted_unsupported": false, "emitted_missed": true
+  },
+  "local_wrong_write_control": {"root": "ordinary-2", "selected_day": 81, "actual_day": 80, "claim_day": 81,
+                                "independent_confirmation": null},
+  "empirical_primary_credit": 0
+}
