@@ -7,6 +7,7 @@ mod decision;
 mod execution;
 mod m2_origin;
 mod settlement;
+mod team;
 mod wiki;
 
 pub use appointment::*;
@@ -18,6 +19,7 @@ pub use decision::*;
 pub use execution::*;
 pub use m2_origin::*;
 pub use settlement::*;
+pub use team::*;
 pub use wiki::*;
 
 use rusqlite::{Connection, OpenFlags, Transaction, TransactionBehavior};
