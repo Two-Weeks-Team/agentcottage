@@ -55,7 +55,7 @@
 | 식별 | schema = team.v1, project_id, room_id, case_id, request_id, operation_id는 문자열이다. revision과 assignment_epoch는 양의 정수다. |
 | 동작 | action은 inspect, prepare, decide, status, cancel로 제한한다. AC05가 추가하는 handoff_offer, handoff_accept, import_skill은 두 쪽이 해당 능력을 확인했을 때만 사용한다. |
 | 범위 | actor_id, device_id, role_id, target_id, source_digest, target_digest, draft_digest, expires_at을 검증한다. 해시는 소문자 SHA-256, 시각은 UTC로 표기한다. 실제 신원은 연결에서 확인한다. |
-| 동의 | decision은 approve, reject, revoke 중 하나로 decide에만 보낸다. 만료와 권한 재검사를 통과한 명시적 동의만 사용한다. 철회 10초 뒤 iPhone은 동일 세션에서 5초 안에 자동 확인한다. 미확인·철회는 시작 불가다. |
+| 동의 | decision은 approve, reject, revoke 중 하나로 decide에만 보낸다. 만료와 권한 재검사를 통과한 명시적 동의만 사용한다. iPhone에서 승인하면 10초 동안 철회할 수 있다. 이 시간이 지나면 승인한 iPhone의 같은 세션에서 5초 안에 해당 승인이 여전히 유효한지 자동으로 확인한다. 이 확인은 새 승인을 부여하지 않는다. 미확인·철회는 시작 불가다. |
 | 효과 | operation_id는 업무 한 번의 논리적 효과를 식별한다. 재전송과 인계에도 유지하며 같은 ID의 다른 본문은 거부한다. 실행 중인 대상의 새 ID 우회도 막는다. 승인 후 근거·담당·기기·대상이 바뀌면 새 검토가 필요하다. |
 | 결과 | prepared → awaiting_decision → pending_undo → ready → started → verifying → verified. 동의와 철회 창은 MacLounge에서 관리하고 실제 시작은 AgentCottage가 단독으로 확정한다. 거부 denied, 사전 보류 held, 이미 시작했으나 불명확한 unknown을 분리한다. |
 | 복구 | status로만 조회하고 이전과 같은 영수증을 반환한다. unknown은 독립 판독 전까지 같은 대상의 실행을 계속 잠근다. 취소가 이미 완료된 변경을 되돌렸다고 표시하지 않는다. |
@@ -179,6 +179,8 @@ cargo test --locked --test public_scope public_scope -- --exact
 
 ```sh
 git add -- docs/public-scope.md CONTRIBUTING.md tests/public_scope.rs
+# 권리 검토를 마치고 라이선스를 확정해 LICENSE를 생성한 경우에만 다음 줄의 주석을 해제한다.
+# git add -- LICENSE
 git diff --cached --check
 git commit -m "docs: document licensing and evidence boundaries"
 ```
@@ -688,7 +690,7 @@ git commit -m "fix: reconcile delegated work after restart"
 [마일스톤 AC07](https://github.com/Two-Weeks-Team/agentcottage/milestone/7) · 기본
 
 - **예정 PR**　[AC07] prepare a verifiable CLI release candidate
-- **선행**　ML06
+- **선행**　ML06 (ML06은 AC06과 ML05 병합 후 진행)
 - **완료 조건**　깨끗한 Mac에서 설치·업데이트·되돌리기·제거를 확인하고 지원할 버전과 알려진 제한을 기록한다. 개인 데이터와 미확인 작업을 보존한다.
 
 ### 파일과 책임
