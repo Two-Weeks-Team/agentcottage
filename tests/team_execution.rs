@@ -886,3 +886,232 @@ fn first_document_start_fences_an_open_v12_connection() {
     assert_eq!(c.count("effect_receipts"), 1);
     assert_eq!(c.count("team_writes"), 1);
 }
+
+fn transfer_document_role(
+    c: &mut Client,
+    role: &str,
+    capabilities: &[&str],
+    now: i64,
+) -> (team_bridge::TeamExtensions, HandoffTerms, CutoffReceipt) {
+    let owner = caller("viewer");
+    let prior =
+        c.db.appointment_status(&owner, &format!("assign-{role}"))
+            .unwrap()
+            .authority;
+    let refs =
+        c.db.project_memory(&owner, "team", "design", "plan", now)
+            .unwrap();
+    let draft =
+        c.db.prepare_handoff(&owner, &prior, "due-01", &refs, now)
+            .unwrap();
+    let names = ["handoff_offer", "handoff_accept"];
+    let caps = team_bridge::TeamExtensions::from_trusted_adapter(&names, &names);
+    let terms = HandoffTerms {
+        id: "transfer".into(),
+        case_id: "due-01".into(),
+        packet_digest: c.db.export_handoff(&owner, &draft, now).unwrap().digest(),
+        successor: AppointmentSpec {
+            id: "new-assignment".into(),
+            role_id: role.into(),
+            principal: "successor".into(),
+            connector: "link".into(),
+            window: Window {
+                from: now,
+                until: 300,
+            },
+        },
+        max_units: 0,
+    };
+    let cut =
+        c.db.handoff_offer(&caps, &owner, &draft, &terms, now)
+            .unwrap();
+    if !capabilities.is_empty() {
+        complete_transfer(c, &caps, &terms, &cut, capabilities, now);
+    }
+    (caps, terms, cut)
+}
+fn complete_transfer(
+    c: &mut Client,
+    caps: &team_bridge::TeamExtensions,
+    terms: &HandoffTerms,
+    cut: &CutoffReceipt,
+    capabilities: &[&str],
+    now: i64,
+) {
+    c.db.acknowledge_appointment_connector(&caller("link"), cut, now)
+        .unwrap();
+    let conn = VerifiedConnection::from_trusted_adapter(
+        caller("successor"),
+        caller("link"),
+        "mac-a",
+        500,
+        capabilities,
+    );
+    c.db.handoff_accept(caps, &caller("successor"), terms, &conn, now)
+        .unwrap();
+}
+
+#[test]
+fn owner_receipts_survive_executor_handoff() {
+    for verified in [false, true] {
+        let mut c = published();
+        let prior = status(&c, verified);
+        let (caps, terms, cut) = transfer_document_role(&mut c, "executor", &[], 25);
+        let (e, f) = late_status(&c, "after-offer", false, 26);
+        let suspended = send(&c, &e, &f);
+        eprintln!("verified {verified} before {prior} after offer {suspended}");
+        assert_eq!(suspended["start"], prior["start"]);
+        assert_eq!(suspended["effect"], prior["effect"]);
+        complete_transfer(&mut c, &caps, &terms, &cut, &["save"], 27);
+        let (e, f) = late_status(&c, "after-accept", false, 28);
+        let received = send(&c, &e, &f);
+        assert_eq!(received["start"], prior["start"]);
+        assert_eq!(received["effect"], prior["effect"]);
+        assert_eq!(send(&c, &e, &f)["replay"], true);
+        let (probe, mut frame) = late_status(&c, "expired-observer", true, 29);
+        frame["observer"]["valid_until"] = json!(29);
+        assert_eq!(send(&c, &probe, &frame)["status"], "denied");
+        let mut changed = e.clone();
+        changed["assignment_epoch"] = json!(3);
+        let mut bad = f.clone();
+        bad["expected"] = changed.clone();
+        assert_eq!(send(&c, &changed, &bad)["status"], "denied");
+        let session = c.session.clone();
+        c.session["appointment_id"] = json!("new-assignment");
+        assert_eq!(send(&c, &changed, &bad)["status"], "denied");
+        c.session = session.clone();
+        c.session["session_id"] = json!("other");
+        bad = f.clone();
+        bad["session_id"] = json!("other");
+        assert_eq!(send(&c, &e, &bad)["status"], "denied");
+        c.session = session;
+        let mut fresh = msg("prepare", "new");
+        fresh["operation_id"] = json!("another");
+        bad = f.clone();
+        bad["expected"] = fresh.clone();
+        assert_eq!(send(&c, &fresh, &bad)["status"], "denied");
+        c.db.revoke_wiki_access_at(&caller("source"), "g", 30)
+            .unwrap();
+        let (e, f) = late_status(&c, "withdrawn", false, 30);
+        assert_eq!(send(&c, &e, &f)["status"], "denied");
+        assert_eq!(c.count("team_writes"), 1);
+        assert_eq!(c.count("effect_receipts"), i64::from(verified));
+        assert_eq!(c.count("cost_receipts"), 0);
+    }
+}
+
+#[test]
+fn accepted_scope_survives_later_document_start() {
+    let mut c = enrolled();
+    let path = c.dir.path().canonicalize().unwrap().join("team.sqlite3");
+    let sql = rusqlite::Connection::open(&path).unwrap();
+    let snapshot = || {
+        sql.query_row(
+            "SELECT user_version, predecessor, successor, accepted_at
+             FROM pragma_user_version, team_offers WHERE id='transfer'",
+            [],
+            |row| {
+                Ok((
+                    row.get::<_, i64>(0)?,
+                    row.get::<_, String>(1)?,
+                    row.get::<_, Option<String>>(2)?,
+                    row.get::<_, Option<i64>>(3)?,
+                ))
+            },
+        )
+        .unwrap()
+    };
+    let (caps, terms, cut) = transfer_document_role(&mut c, "researcher", &[], 12);
+    let pending_offer = snapshot();
+    assert_eq!(pending_offer, (12, "assign-researcher".into(), None, None));
+    c.db = Ledger::open_existing(&path).unwrap();
+    assert_eq!(snapshot(), pending_offer);
+    complete_transfer(&mut c, &caps, &terms, &cut, &["read", "propose"], 12);
+    let accepted = snapshot();
+    assert_eq!(
+        accepted,
+        (
+            14,
+            "assign-researcher".into(),
+            Some("new-assignment".into()),
+            Some(12)
+        )
+    );
+    c.db = Ledger::open_existing(&path).unwrap();
+    assert_eq!(snapshot(), accepted);
+    let d = pending(&mut c);
+    assert_eq!(send(&c, &d, &confirm(&c, &d, 23))["status"], "verifying");
+    assert_eq!(snapshot(), accepted);
+}
+
+#[test]
+fn owner_reads_recorded_outcome_after_pending_offer_cleanup() {
+    let mut c = published();
+    let prior = status(&c, true);
+    assert_eq!(prior["status"], "verified");
+    assert_eq!(prior["effect"]["observer"], "audit");
+    let (_, _, cut) = transfer_document_role(&mut c, "executor", &[], 25);
+    let link = caller("link");
+    c.db.acknowledge_appointment_connector(&link, &cut, 26)
+        .unwrap();
+    let end =
+        c.db.fence_appointment(
+            &caller("viewer"),
+            "assign-executor",
+            AppointmentFence::Offboard,
+            27,
+        )
+        .unwrap();
+    c.db.acknowledge_appointment_connector(&link, &end, 28)
+        .unwrap();
+    let (request, frame) = late_status(&c, "outcome", false, 29);
+    let result = send(&c, &request, &frame);
+    assert_eq!(result["status"], "verified");
+    assert_eq!(result["start"], prior["start"]);
+    assert_eq!(result["effect"], prior["effect"]);
+    assert_eq!(c.count("team_writes"), 1);
+    assert_eq!(c.count("effect_receipts"), 1);
+    assert_eq!(c.count("cost_receipts"), 0);
+}
+
+#[test]
+fn transfer_guard_preserves_independent_readback() {
+    for accept_first in [false, true] {
+        let mut c = published();
+        let (caps, terms, cut) = transfer_document_role(&mut c, "executor", &[], 25);
+        if accept_first {
+            complete_transfer(&mut c, &caps, &terms, &cut, &["save"], 26);
+        }
+        let (e, frame) = late_status(&c, "independent", true, 27);
+        for (field, value) in [
+            ("session_id", json!("session-a")),
+            ("actor_id", json!("worker")),
+            ("assignment_epoch", json!(2)),
+            ("valid_until", json!(27)),
+        ] {
+            let mut bad = frame.clone();
+            bad["observer"][field] = value;
+            assert_eq!(send(&c, &e, &bad)["status"], "denied");
+            assert_eq!(c.count("effect_receipts"), 0);
+        }
+        let observed = send(&c, &e, &frame);
+        eprintln!("after acceptance {accept_first}: {observed}");
+        assert_eq!(observed["status"], "verified");
+        assert_eq!(observed["effect"]["observer"], "audit");
+        assert_eq!(observed["effect"]["observed_at"], 27);
+        let replay = send(&c, &e, &frame);
+        assert_eq!(replay["replay"], true);
+        assert_eq!(replay["effect"], observed["effect"]);
+        if !accept_first {
+            complete_transfer(&mut c, &caps, &terms, &cut, &["save"], 28);
+        }
+        let (query, plain) = late_status(&c, "result", false, 29);
+        let result = send(&c, &query, &plain);
+        assert_eq!(result["start"], observed["start"]);
+        assert_eq!(result["effect"], observed["effect"]);
+        assert_eq!(c.count("team_writes"), 1);
+        assert_eq!(c.count("case_approvals"), 1);
+        assert_eq!(c.count("effect_receipts"), 1);
+        assert_eq!(c.count("cost_receipts"), 0);
+    }
+}

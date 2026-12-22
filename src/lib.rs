@@ -49,6 +49,7 @@ const M2_ENROLLMENT_SCHEMA_VERSION: i64 = 10;
 const TEAM_SCHEMA_VERSION: i64 = 11;
 const PROJECT_SCHEMA_VERSION: i64 = 12;
 const DOCUMENT_SCHEMA_VERSION: i64 = 13;
+const ACCEPTED_HANDOFF_SCHEMA_VERSION: i64 = 14;
 
 #[derive(Debug, Clone)]
 pub struct FixtureCaller(String);
@@ -115,6 +116,12 @@ impl Ledger {
             FunctionFlags::SQLITE_UTF8 | FunctionFlags::SQLITE_INNOCUOUS,
             |_| Ok(1_i64),
         )?;
+        ledger.connection.create_scalar_function(
+            "agentcottage_v14",
+            0,
+            FunctionFlags::SQLITE_UTF8 | FunctionFlags::SQLITE_INNOCUOUS,
+            |_| Ok(1_i64),
+        )?;
         let tx = ledger.write_transaction()?;
         let version: i64 = tx.pragma_query_value(None, "user_version", |row| row.get(0))?;
         if version == 0 {
@@ -129,7 +136,7 @@ impl Ledger {
                 return Err(Error::UnsupportedSchema(version));
             }
             tx.execute_batch(include_str!("schema.sql"))?;
-        } else if !(BASELINE_SCHEMA_VERSION..=DOCUMENT_SCHEMA_VERSION).contains(&version) {
+        } else if !(BASELINE_SCHEMA_VERSION..=ACCEPTED_HANDOFF_SCHEMA_VERSION).contains(&version) {
             return Err(Error::UnsupportedSchema(version));
         }
         if version < DECISION_SCHEMA_VERSION {
@@ -174,6 +181,18 @@ impl Ledger {
         if version >= TEAM_SCHEMA_VERSION {
             tx.prepare("SELECT appointment_id, epoch, max_units FROM team_admissions LIMIT 0")?;
             tx.prepare("SELECT approval_id, appointment_id FROM team_plan_observers LIMIT 0")?;
+            // Older handoff ledgers stored accepted scopes without a version
+            // transition. An outstanding offer alone has no successor scope.
+            if version < ACCEPTED_HANDOFF_SCHEMA_VERSION
+                && tx.table_exists(None, "team_offers")?
+                && tx.query_row(
+                    "SELECT EXISTS(SELECT 1 FROM team_offers WHERE successor IS NOT NULL)",
+                    [],
+                    |row| row.get::<_, bool>(0),
+                )?
+            {
+                tx.pragma_update(None, "user_version", ACCEPTED_HANDOFF_SCHEMA_VERSION)?;
+            }
             install_write_fence(&tx)?;
         }
         tx.commit()?;
@@ -360,6 +379,16 @@ fn ensure_team_schema(tx: &Transaction<'_>) -> rusqlite::Result<()> {
     Ok(())
 }
 
+// A document start may follow an accepted handoff on the same ledger.
+fn require_schema_version(tx: &Transaction<'_>, minimum: i64) -> rusqlite::Result<()> {
+    let version: i64 = tx.pragma_query_value(None, "user_version", |r| r.get(0))?;
+    if version < minimum {
+        tx.pragma_update(None, "user_version", minimum)?;
+        install_write_fence(tx)?;
+    }
+    Ok(())
+}
+
 // Install in the same immediate transaction as activation. SQLite invalidates
 // cached statements on schema changes. This fences old clients, not arbitrary
 // SQL issued by someone with write access to the file.
@@ -373,7 +402,9 @@ fn install_write_fence(tx: &Transaction<'_>) -> rusqlite::Result<()> {
         );",
     )?;
     let version: i64 = tx.pragma_query_value(None, "user_version", |r| r.get(0))?;
-    let marker = if version == DOCUMENT_SCHEMA_VERSION {
+    let marker = if version == ACCEPTED_HANDOFF_SCHEMA_VERSION {
+        "v14"
+    } else if version == DOCUMENT_SCHEMA_VERSION {
         "v13"
     } else if version == PROJECT_SCHEMA_VERSION {
         "v12"

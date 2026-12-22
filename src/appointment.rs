@@ -145,6 +145,19 @@ impl Ledger {
         now: i64,
     ) -> Result<AppointmentAuthority, AssignmentError> {
         let tx = self.write_transaction().map_err(Error::from)?;
+        let authority = Self::admit_team_on(&tx, owner, spec, connection, units, now)?;
+        tx.commit().map_err(Error::from)?;
+        Ok(authority)
+    }
+
+    pub(crate) fn verify_team_on(
+        tx: &Transaction<'_>,
+        owner: &FixtureCaller,
+        spec: &AppointmentSpec,
+        connection: &VerifiedConnection,
+        units: i64,
+        now: i64,
+    ) -> Result<RolePolicy, AssignmentError> {
         let role = tx
             .query_row(
                 "SELECT purpose, target_id, device, physical_id, budget_id
@@ -166,11 +179,23 @@ impl Ledger {
             .ok_or(Error::AppointmentUnavailable)?;
         let policy = RolePolicy::new(role).ok_or(Error::AppointmentScopeMismatch)?;
         policy.eligible(spec, connection, units, now)?;
-        match budget::check_budget_capacity(&tx, &policy.spec().budget_id, units) {
+        Ok(policy)
+    }
+
+    pub(crate) fn admit_team_on(
+        tx: &Transaction<'_>,
+        owner: &FixtureCaller,
+        spec: &AppointmentSpec,
+        connection: &VerifiedConnection,
+        units: i64,
+        now: i64,
+    ) -> Result<AppointmentAuthority, AssignmentError> {
+        let policy = Self::verify_team_on(tx, owner, spec, connection, units, now)?;
+        match budget::check_budget_capacity(tx, &policy.spec().budget_id, units) {
             Err(Error::BudgetDisputed)
                 if units == 0
                     && spec.role_id == "observer"
-                    && needs_readback(&tx, &spec.principal, now)? => {}
+                    && needs_readback(tx, &spec.principal, now)? => {}
             result => result?,
         }
         // The immediate transaction also serializes competing role admissions.
@@ -193,10 +218,9 @@ impl Ledger {
                 return Err(Error::ObserverDenied.into());
             }
         }
-        let authority = Self::appoint_on(&tx, owner, spec, now)?;
+        let authority = Self::appoint_on(tx, owner, spec, now)?;
         authority.assignment_epoch()?;
-        record_admission(&tx, &authority, units)?;
-        tx.commit().map_err(Error::from)?;
+        record_admission(tx, &authority, units)?;
         Ok(authority)
     }
 
@@ -288,6 +312,7 @@ impl Ledger {
         {
             return Err(Error::AppointmentScopeMismatch);
         }
+        crate::handoff::require_accepted_case(&tx, appointment_id, &grant.case_id)?;
         crate::m2_origin::handoff::require_successor_case(&tx, appointment_id, &grant.case_id)?;
         insert_appointment_grant(&tx, owner, &appointment.authority, grant)?;
         tx.commit()?;
@@ -399,6 +424,44 @@ impl Ledger {
         }
         Ok(requests)
     }
+}
+
+pub(crate) fn suspend_for_offer(
+    tx: &Transaction<'_>,
+    owner: &FixtureCaller,
+    prior: &AppointmentAuthority,
+    successor: &AppointmentSpec,
+    now: i64,
+) -> Result<CutoffReceipt, Error> {
+    let old = owned_appointment(tx, owner, &prior.appointment_id)?;
+    require_current(&old, prior.epoch, now)?;
+    if old.role_id != successor.role_id
+        || old.principal == successor.principal
+        || old.authority.appointment_id == successor.id
+        || successor.principal == owner.0
+    {
+        return Err(Error::AppointmentScopeMismatch);
+    }
+    fence_on(tx, &old, AppointmentFence::Suspend, now, None)
+}
+
+pub(crate) fn finish_cutoff(
+    tx: &Transaction<'_>,
+    owner: &FixtureCaller,
+    id: &str,
+    now: i64,
+) -> Result<(), Error> {
+    let old = owned_appointment(tx, owner, id)?;
+    let (cutoff, ack) =
+        load_cutoff(tx, id, AppointmentState::Suspended)?.ok_or(Error::ConnectorDenied)?;
+    if old.state != AppointmentState::Suspended
+        || old.role_epoch != cutoff.epoch
+        || ack.is_none_or(|at| at > now)
+    {
+        return Err(Error::ConnectorDenied);
+    }
+    fence_on(tx, &old, AppointmentFence::Offboard, now, None)?;
+    Ok(())
 }
 
 fn fence_on(
@@ -698,6 +761,17 @@ pub(crate) fn approval_authority(
         .optional()
 }
 
+pub(crate) fn current_team_member(
+    connection: &Connection,
+    authority: &AppointmentAuthority,
+    now: i64,
+) -> Result<(), Error> {
+    let a = load_appointment(connection, &authority.appointment_id)?;
+    require_current(&a, authority.epoch, now)?;
+    admission_limit(connection, authority)?;
+    Ok(())
+}
+
 pub(crate) fn check_authority(
     connection: &Connection,
     authority: &AppointmentAuthority,
@@ -737,28 +811,31 @@ pub(crate) fn bind_plan_scope(
             if plan.max_units > admission_limit(connection, &authority)? {
                 return Err(Error::BudgetExceeded);
             }
-            let inserted = connection.execute(
-                "INSERT INTO team_plan_observers (approval_id, appointment_id)
+            let observer: String = connection
+                .query_row(
+                    "INSERT INTO team_plan_observers (approval_id, appointment_id)
                  SELECT ?1, a.id FROM appointments a JOIN roles r ON a.role_id = r.id
                  JOIN team_admissions t ON t.appointment_id = a.id AND t.epoch = r.epoch
                  WHERE r.id = 'observer' AND a.principal = ?2 AND a.state = 'active'
                    AND a.issued_at <= ?3 AND a.valid_from <= ?3 AND ?3 < a.valid_until
                    AND r.owner = ?4 AND r.purpose = ?5 AND r.target_id = ?6
-                   AND r.device = ?7 AND r.physical_id = ?8",
-                params![
-                    approval.id,
-                    plan.observer,
-                    now,
-                    appointment.owner,
-                    appointment.purpose,
-                    appointment.target_id,
-                    appointment.device,
-                    appointment.physical_id
-                ],
-            )?;
-            if inserted == 0 {
-                return Err(Error::ObserverDenied);
-            }
+                   AND r.device = ?7 AND r.physical_id = ?8
+                 RETURNING appointment_id",
+                    params![
+                        approval.id,
+                        plan.observer,
+                        now,
+                        appointment.owner,
+                        appointment.purpose,
+                        appointment.target_id,
+                        appointment.device,
+                        appointment.physical_id
+                    ],
+                    |row| row.get(0),
+                )
+                .optional()?
+                .ok_or(Error::ObserverDenied)?;
+            crate::handoff::require_accepted_case(connection, &observer, &approval.case_id)?;
         }
     }
     Ok(())
@@ -778,21 +855,18 @@ pub(crate) fn check_plan_observer(
     if admitted_units(connection, &authority)?.is_none() {
         return Ok(());
     }
-    let current: bool = connection.query_row(
-        "SELECT EXISTS (
-            SELECT 1 FROM team_plan_observers o JOIN appointments a ON o.appointment_id = a.id
+    let (observer, case_id): (String, String) = connection.query_row(
+        "SELECT a.id, c.case_id FROM team_plan_observers o JOIN appointments a ON o.appointment_id = a.id
+            JOIN case_approvals c ON c.id = o.approval_id
             JOIN team_admissions t ON t.appointment_id = a.id AND t.epoch = a.issued_epoch
             JOIN roles r ON r.id = a.role_id JOIN execution_plans p ON p.approval_id = o.approval_id
             WHERE o.approval_id = ?1 AND a.state = 'active' AND r.id = 'observer'
               AND a.issued_epoch = r.epoch AND a.principal = p.observer
-              AND a.issued_at <= ?2 AND a.valid_from <= ?2 AND ?2 < a.valid_until)",
+              AND a.issued_at <= ?2 AND a.valid_from <= ?2 AND ?2 < a.valid_until",
         params![approval, now],
-        |row| row.get(0),
-    )?;
-    if !current {
-        return Err(Error::ObserverDenied);
-    }
-    Ok(())
+        |row| Ok((row.get(0)?, row.get(1)?)),
+    ).optional()?.ok_or(Error::ObserverDenied)?;
+    crate::handoff::require_accepted_case(connection, &observer, &case_id)
 }
 
 impl Ledger {
@@ -824,6 +898,11 @@ impl Ledger {
         let next = owned_appointment(&tx, owner, &replacement.appointment_id)?;
         require_current(&next, replacement.epoch, now)?;
         admission_limit(&tx, replacement)?;
+        crate::handoff::require_accepted_case(
+            &tx,
+            &replacement.appointment_id,
+            &execution.intent.request.case_id,
+        )?;
         // There is exactly one current appointment per role. A later epoch
         // of that same immutable role preserves owner, purpose and target.
         if next.role_id != "observer"
@@ -863,23 +942,21 @@ pub(crate) fn check_replacement_observer(
     observer: &FixtureCaller,
     now: i64,
 ) -> Result<(), Error> {
-    if crate::team_schema(connection)?
-        && connection.query_row(
-            "SELECT EXISTS (
-            SELECT 1 FROM team_readbacks b JOIN appointments a ON b.appointment_id=a.id
+    if !crate::team_schema(connection)? {
+        return Err(Error::ObserverDenied);
+    }
+    let (assignment, case_id): (String, String) = connection.query_row(
+            "SELECT a.id, c.case_id FROM team_readbacks b JOIN appointments a ON b.appointment_id=a.id
+            JOIN claims c ON c.request_id=b.execution_id
             JOIN team_admissions t ON t.appointment_id=a.id AND t.epoch=a.issued_epoch
             JOIN roles r ON r.id=a.role_id AND r.epoch=a.issued_epoch
             WHERE b.execution_id=?1 AND a.principal=?2 AND b.authorized_at<=?3
               AND a.state='active' AND r.id='observer'
-              AND a.issued_at<=?3 AND a.valid_from<=?3 AND ?3<a.valid_until)",
+              AND a.issued_at<=?3 AND a.valid_from<=?3 AND ?3<a.valid_until",
             params![id, observer.0, now],
-            |r| r.get::<_, bool>(0),
-        )?
-    {
-        Ok(())
-    } else {
-        Err(Error::ObserverDenied)
-    }
+            |row| Ok((row.get(0)?, row.get(1)?)),
+        ).optional()?.ok_or(Error::ObserverDenied)?;
+    crate::handoff::require_accepted_case(connection, &assignment, &case_id)
 }
 
 fn load_cutoff(
