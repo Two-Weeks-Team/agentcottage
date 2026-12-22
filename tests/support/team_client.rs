@@ -138,35 +138,45 @@ impl Client {
         json!({"sequence":seq,"session_id":self.session["session_id"],"now":12+seq,"utc":"2026-12-22T00:00:00Z","expected":e})
     }
     pub fn run(&self, frames: &[Value], messages: &[Value]) -> Vec<Value> {
-        // Synthetic Mac parent. FD 3 is a separate anonymous pipe. Neither
-        // channel takes shell commands or paths from an envelope.
-        let mut cmd = Command::new("/bin/sh");
-        cmd.current_dir(self.dir.path()).args([
-            "-c",
-            r#"exec 3<&0; printf '%s' "$2" | "$1" bridge --stdio"#,
-            "test",
-            env!("CARGO_BIN_EXE_agent-collaboration-baseline"),
-        ]);
-        let lines = |rows: &[Value]| rows.iter().map(|v| format!("{v}\n")).collect::<String>();
-        let mut child = cmd
-            .arg(lines(messages))
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .spawn()
-            .unwrap();
-        let _ = child
-            .stdin
-            .take()
-            .unwrap()
-            .write_all(format!("{}\n{}", self.session, lines(frames)).as_bytes());
-        let output = child.wait_with_output().unwrap();
-        String::from_utf8(output.stdout)
-            .unwrap()
-            .lines()
-            .map(|s| serde_json::from_str(s).unwrap())
-            .collect()
+        run_at(self.dir.path(), &self.session, frames, messages)
     }
+}
+pub fn run_at(
+    dir: &std::path::Path,
+    session: &Value,
+    frames: &[Value],
+    messages: &[Value],
+) -> Vec<Value> {
+    // Synthetic Mac parent. FD 3 is a separate anonymous pipe. Neither
+    // channel takes shell commands or paths from an envelope.
+    let mut cmd = Command::new("/bin/sh");
+    cmd.current_dir(dir).args([
+        "-c",
+        r#"exec 3<&0; printf '%s' "$2" | "$1" bridge --stdio"#,
+        "test",
+        env!("CARGO_BIN_EXE_agent-collaboration-baseline"),
+    ]);
+    let lines = |rows: &[Value]| rows.iter().map(|v| format!("{v}\n")).collect::<String>();
+    let mut child = cmd
+        .arg(lines(messages))
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let _ = child
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(format!("{}\n{}", session, lines(frames)).as_bytes());
+    let output = child.wait_with_output().unwrap();
+    String::from_utf8(output.stdout)
+        .unwrap()
+        .lines()
+        .map(|s| serde_json::from_str(s).unwrap())
+        .collect()
+}
+impl Client {
     pub fn single(&self, e: &Value) -> Value {
         self.run(&[self.frame(1, e)], std::slice::from_ref(e))
             .remove(0)

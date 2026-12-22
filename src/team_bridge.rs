@@ -7,7 +7,7 @@
 use crate::{
     Decision, FixtureCaller, Ledger,
     appointment::AppointmentAuthority,
-    decision,
+    decision, team_document,
     team_wire::{self, Action, Admission, Choice, Session, TeamEnvelopeV1, WireError},
 };
 use rusqlite::{OptionalExtension, Transaction, params};
@@ -40,6 +40,18 @@ struct Frame {
     now: i64,
     utc: String,
     expected: TeamEnvelopeV1,
+    confirmation: Option<Confirmation>,
+}
+
+// Only the parent can confirm the exact existing decision. This is an
+// attestation of liveness, never an action in the public envelope.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Confirmation {
+    decision_id: String,
+    session_id: String,
+    confirmed_at: i64,
+    valid: bool,
 }
 
 fn stopped() -> io::Error {
@@ -124,12 +136,15 @@ pub fn serve_stdio() -> io::Result<()> {
 struct Reply {
     status: String,
     replay: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    start: Option<team_document::Start>,
 }
 impl Reply {
     fn new(status: &str) -> Self {
         Self {
             status: status.to_owned(),
             replay: false,
+            start: None,
         }
     }
 }
@@ -205,6 +220,9 @@ struct Operation {
     appointment: String,
     origin: String,
     decision_session: Option<String>,
+    binding: Option<team_document::Binding>,
+    decision: Option<(String, i64)>,
+    start: Option<team_document::Start>,
     deadline: String,
     last_tick: i64,
     last_utc: String,
@@ -258,6 +276,7 @@ impl Operation {
                     _ => return Err(WireError::Denied),
                 };
                 self.decision_session = Some(p.session_id.clone());
+                self.decision = Some((e.request_id.clone(), f.now));
                 if e.expires_at < self.deadline {
                     self.deadline = e.expires_at.clone();
                 }
@@ -324,6 +343,9 @@ fn submit(db: &mut Ledger, p: &Parent, f: &Frame) -> Result<Reply, WireError> {
             appointment: p.appointment_id.clone(),
             origin: p.session_id.clone(),
             decision_session: None,
+            binding: None,
+            decision: None,
+            start: None,
             deadline: e.expires_at.clone(),
             last_tick: f.now,
             last_utc: f.utc.clone(),
@@ -332,6 +354,57 @@ fn submit(db: &mut Ledger, p: &Parent, f: &Frame) -> Result<Reply, WireError> {
     };
     let replay = team_wire::admit_on(&tx, &session, e)? == Admission::Replay;
     op.apply(p, f, replay)?;
+    if !replay && e.action == Action::Prepare {
+        // Inspection-only fixtures can still record a proposal, but gaining
+        // an execution grant later requires a completely new preparation.
+        op.binding = match team_document::binding(&tx, e, &op.appointment, f.now) {
+            Ok(binding) => Some(binding),
+            Err(crate::Error::CaseGrantDenied) => None,
+            Err(err) => return Err(err.into()),
+        };
+    }
+    // The current grant must still be the grant reviewed at preparation.
+    // Never make withdrawal depend on the target remaining unchanged.
+    if op.start.is_none()
+        && let Some(bound) = &op.binding
+        && (replay || e.action != Action::Prepare)
+        && e.action != Action::Cancel
+        && e.decision != Some(Choice::Revoke)
+        && team_document::binding(&tx, e, &op.appointment, f.now)? != *bound
+    {
+        return Err(WireError::Denied);
+    }
+    let mut publish = false;
+    if let Some(proof) = &f.confirmation {
+        let (decision_id, accepted) = op.decision.as_ref().ok_or(WireError::Denied)?;
+        if !replay
+            || e.decision != Some(Choice::Approve)
+            || proof.session_id != p.session_id
+            || proof.decision_id != e.request_id
+            || *decision_id != e.request_id
+        {
+            return Err(WireError::Denied);
+        }
+        if op.start.is_none() {
+            if op.status != "pending_undo" {
+                return Err(WireError::Denied);
+            }
+            let elapsed = f.now.checked_sub(*accepted).ok_or(WireError::Denied)?;
+            if !proof.valid || elapsed > 15 {
+                op.status = "cancelled".into();
+            } else if elapsed < 10
+                || proof.confirmed_at > f.now
+                || proof.confirmed_at < accepted.saturating_add(10)
+            {
+                return Ok(Reply::new("held"));
+            } else {
+                let bound = op.binding.as_ref().ok_or(WireError::Denied)?;
+                op.start = Some(team_document::start(&tx, e, bound, f.now)?);
+                op.status = "unknown".into();
+                publish = true;
+            }
+        }
+    }
     tx.execute(
         "INSERT INTO bridge_operations(operation_id,state) VALUES(?1,?2)
        ON CONFLICT(operation_id) DO UPDATE SET state=excluded.state",
@@ -341,7 +414,15 @@ fn submit(db: &mut Ledger, p: &Parent, f: &Frame) -> Result<Reply, WireError> {
         ],
     )?;
     tx.commit()?;
+    // Any post-commit failure leaves the start and physical hold intact.
+    if publish
+        && let (Some(start), Some(binding)) = (&op.start, &op.binding)
+        && start.publish(db, &e.operation_id, binding).is_ok()
+    {
+        op.status = "verifying".into();
+    }
     Ok(Reply {
+        start: op.start,
         status: op.status,
         replay,
     })
