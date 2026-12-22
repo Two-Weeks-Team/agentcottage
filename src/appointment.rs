@@ -1,5 +1,6 @@
 use crate::{
-    CaseStartGrant, Error, ExecutionPlan, FixtureCaller, Ledger, Window, decision, execution,
+    AssignmentError, CaseStartGrant, Error, ExecutionPlan, FixtureCaller, Ledger, RolePolicy,
+    VerifiedConnection, Window, budget, decision, execution,
 };
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 use serde::{Deserialize, Serialize};
@@ -123,7 +124,88 @@ impl Ledger {
         spec: &AppointmentSpec,
         now: i64,
     ) -> Result<AppointmentAuthority, Error> {
+        // The four team roles require an authenticated capability snapshot.
+        if RolePolicy::actions(&spec.role_id).is_some() {
+            return Err(Error::AppointmentScopeMismatch);
+        }
         let tx = self.write_transaction()?;
+        let authority = Self::appoint_on(&tx, owner, spec, now)?;
+        tx.commit()?;
+        Ok(authority)
+    }
+
+    /// Check eligibility against the stored role and current budget in the same
+    /// write transaction as admission. Only execution reserves or spends units.
+    pub fn appoint_team(
+        &mut self,
+        owner: &FixtureCaller,
+        spec: &AppointmentSpec,
+        connection: &VerifiedConnection,
+        units: i64,
+        now: i64,
+    ) -> Result<AppointmentAuthority, AssignmentError> {
+        let tx = self.write_transaction().map_err(Error::from)?;
+        let role = tx
+            .query_row(
+                "SELECT purpose, target_id, device, physical_id, budget_id
+             FROM roles WHERE id = ?1 AND owner = ?2",
+                params![spec.role_id, owner.0],
+                |row| {
+                    Ok(RoleSpec {
+                        id: spec.role_id.clone(),
+                        purpose: row.get(0)?,
+                        target_id: row.get(1)?,
+                        device: row.get(2)?,
+                        physical_id: row.get(3)?,
+                        budget_id: row.get(4)?,
+                    })
+                },
+            )
+            .optional()
+            .map_err(Error::from)?
+            .ok_or(Error::AppointmentUnavailable)?;
+        let policy = RolePolicy::new(role).ok_or(Error::AppointmentScopeMismatch)?;
+        policy.eligible(spec, connection, units, now)?;
+        match budget::check_budget_capacity(&tx, &policy.spec().budget_id, units) {
+            Err(Error::BudgetDisputed)
+                if units == 0
+                    && spec.role_id == "observer"
+                    && needs_readback(&tx, &spec.principal, now)? => {}
+            result => result?,
+        }
+        // The immediate transaction also serializes competing role admissions.
+        let incompatible = match spec.role_id.as_str() {
+            "executor" => Some("observer"),
+            "observer" => Some("executor"),
+            _ => None,
+        };
+        if let Some(other) = incompatible {
+            let conflict: bool = tx
+                .query_row(
+                    "SELECT EXISTS (SELECT 1 FROM appointments
+                 WHERE role_id = ?1 AND principal = ?2 AND state <> 'offboarded'
+                 AND valid_from < ?3 AND ?4 < valid_until)",
+                    params![other, spec.principal, spec.window.until, spec.window.from],
+                    |row| row.get(0),
+                )
+                .map_err(Error::from)?;
+            if conflict {
+                return Err(Error::ObserverDenied.into());
+            }
+        }
+        let authority = Self::appoint_on(&tx, owner, spec, now)?;
+        authority.assignment_epoch()?;
+        record_admission(&tx, &authority, units)?;
+        tx.commit().map_err(Error::from)?;
+        Ok(authority)
+    }
+
+    fn appoint_on(
+        tx: &Transaction<'_>,
+        owner: &FixtureCaller,
+        spec: &AppointmentSpec,
+        now: i64,
+    ) -> Result<AppointmentAuthority, Error> {
         let epoch: i64 = tx
             .query_row(
                 "SELECT epoch FROM roles WHERE id = ?1 AND owner = ?2",
@@ -160,11 +242,31 @@ impl Ledger {
                 spec.window.from, spec.window.until,
             ],
         )?;
-        tx.commit()?;
         Ok(AppointmentAuthority {
             appointment_id: spec.id.clone(),
             epoch,
         })
+    }
+
+    /// Validate a response against the live appointment. This read-only
+    /// check does not grant a start or replace execution-time revalidation.
+    pub fn check_team_action(
+        &self,
+        actor: &FixtureCaller,
+        authority: &AppointmentAuthority,
+        action: &str,
+        now: i64,
+    ) -> Result<(), Error> {
+        let tx = self.connection.unchecked_transaction()?;
+        let appointment = load_appointment(&tx, &authority.appointment_id)?;
+        require_current(&appointment, authority.epoch, now)?;
+        if actor.0 != appointment.principal
+            || !appointment.team_policy().is_some_and(|p| p.permits(action))
+        {
+            return Err(Error::AppointmentScopeMismatch);
+        }
+        admission_limit(&tx, authority)?;
+        Ok(())
     }
 
     pub fn grant_appointment_start(
@@ -177,6 +279,7 @@ impl Ledger {
         let tx = self.write_transaction()?;
         let appointment = owned_appointment(&tx, owner, appointment_id)?;
         require_current(&appointment, appointment.authority.epoch, now)?;
+        appointment.require_save_if_team(&tx)?;
         let case = decision::active_case(&tx, &grant.case_id, now)?;
         decision::require_owner(&case, owner)?;
         if grant.principal != appointment.principal
@@ -371,6 +474,10 @@ pub(crate) fn transfer_handoff_on(
 ) -> Result<(), Error> {
     let prior = owned_appointment(tx, owner, &predecessor.appointment_id)?;
     require_current(&prior, predecessor.epoch, now)?;
+    // Legacy handoffs lack the successor's verified team capabilities.
+    if prior.team_policy().is_some() {
+        return Err(Error::AppointmentScopeMismatch);
+    }
     let cutoff = fence_on(
         tx,
         &prior,
@@ -397,6 +504,64 @@ pub(crate) fn transfer_handoff_on(
     insert_appointment_grant(tx, owner, successor, grant)
 }
 
+// A dispute still blocks new work. Allow a free observer only for a
+// consumed, unresolved team start whose original observer was offboarded.
+// The owner still has to authorize that exact execution after admission.
+fn needs_readback(connection: &Connection, principal: &str, now: i64) -> Result<bool, Error> {
+    if !crate::team_schema(connection)? {
+        return Ok(false);
+    }
+    Ok(connection.query_row(
+        "SELECT EXISTS (
+             SELECT 1 FROM execution_outbox e
+             JOIN claims c ON c.request_id = e.id
+             JOIN team_plan_observers o ON o.approval_id = e.approval_id
+             JOIN appointments a ON a.id = o.appointment_id
+             WHERE e.started_at <= ?1 AND c.execution_closed = 0
+               AND a.role_id = 'observer' AND a.state = 'offboarded'
+               AND c.principal <> ?2 AND a.principal <> ?2
+               AND NOT EXISTS (SELECT 1 FROM team_readbacks b JOIN appointments p ON p.id=b.appointment_id
+                               WHERE b.execution_id=e.id AND p.principal=?2))",
+        params![now,principal],|r|r.get(0))?)
+}
+
+fn record_admission(
+    tx: &Transaction<'_>,
+    authority: &AppointmentAuthority,
+    units: i64,
+) -> Result<(), Error> {
+    crate::ensure_team_schema(tx)?;
+    tx.execute(
+        "INSERT INTO team_admissions (appointment_id, epoch, max_units) VALUES (?1, ?2, ?3)",
+        params![authority.appointment_id, authority.epoch, units],
+    )?;
+    Ok(())
+}
+
+// A matching role name on a pre-team ledger is not proof of admission.
+fn admission_limit(
+    connection: &Connection,
+    authority: &AppointmentAuthority,
+) -> Result<i64, Error> {
+    admitted_units(connection, authority)?.ok_or(Error::AppointmentScopeMismatch)
+}
+
+fn admitted_units(
+    connection: &Connection,
+    authority: &AppointmentAuthority,
+) -> rusqlite::Result<Option<i64>> {
+    if !crate::team_schema(connection)? {
+        return Ok(None);
+    }
+    connection
+        .query_row(
+            "SELECT max_units FROM team_admissions WHERE appointment_id = ?1 AND epoch = ?2",
+            params![authority.appointment_id, authority.epoch],
+            |row| row.get(0),
+        )
+        .optional()
+}
+
 struct StoredAppointment {
     authority: AppointmentAuthority,
     role_id: String,
@@ -412,6 +577,29 @@ struct StoredAppointment {
     device: String,
     physical_id: String,
     budget_id: String,
+}
+
+impl StoredAppointment {
+    fn require_save_if_team(&self, connection: &Connection) -> Result<(), Error> {
+        if let Some(policy) = self.team_policy() {
+            if !policy.permits("save") {
+                return Err(Error::AppointmentScopeMismatch);
+            }
+            admission_limit(connection, &self.authority)?;
+        }
+        Ok(())
+    }
+
+    fn team_policy(&self) -> Option<RolePolicy> {
+        RolePolicy::new(RoleSpec {
+            id: self.role_id.clone(),
+            purpose: self.purpose.clone(),
+            target_id: self.target_id.clone(),
+            device: self.device.clone(),
+            physical_id: self.physical_id.clone(),
+            budget_id: self.budget_id.clone(),
+        })
+    }
 }
 
 fn load_appointment(connection: &Connection, id: &str) -> Result<StoredAppointment, Error> {
@@ -516,7 +704,8 @@ pub(crate) fn check_authority(
     now: i64,
 ) -> Result<(), Error> {
     let appointment = load_appointment(connection, &authority.appointment_id)?;
-    require_current(&appointment, authority.epoch, now)
+    require_current(&appointment, authority.epoch, now)?;
+    appointment.require_save_if_team(connection)
 }
 
 pub(crate) fn check_grant_authority(
@@ -530,12 +719,13 @@ pub(crate) fn check_grant_authority(
     Ok(())
 }
 
-pub(crate) fn check_plan_scope(
-    connection: &Connection,
-    grant: &str,
+pub(crate) fn bind_plan_scope(
+    connection: &Transaction<'_>,
+    approval: &crate::CaseApproval,
     plan: &ExecutionPlan,
+    now: i64,
 ) -> Result<(), Error> {
-    if let Some(authority) = grant_authority(connection, grant)? {
+    if let Some(authority) = grant_authority(connection, &approval.grant_id)? {
         let appointment = load_appointment(connection, &authority.appointment_id)?;
         if plan.budget_id != appointment.budget_id
             || plan.native_target.device != appointment.device
@@ -543,8 +733,153 @@ pub(crate) fn check_plan_scope(
         {
             return Err(Error::AppointmentScopeMismatch);
         }
+        if appointment.team_policy().is_some() {
+            if plan.max_units > admission_limit(connection, &authority)? {
+                return Err(Error::BudgetExceeded);
+            }
+            let inserted = connection.execute(
+                "INSERT INTO team_plan_observers (approval_id, appointment_id)
+                 SELECT ?1, a.id FROM appointments a JOIN roles r ON a.role_id = r.id
+                 JOIN team_admissions t ON t.appointment_id = a.id AND t.epoch = r.epoch
+                 WHERE r.id = 'observer' AND a.principal = ?2 AND a.state = 'active'
+                   AND a.issued_at <= ?3 AND a.valid_from <= ?3 AND ?3 < a.valid_until
+                   AND r.owner = ?4 AND r.purpose = ?5 AND r.target_id = ?6
+                   AND r.device = ?7 AND r.physical_id = ?8",
+                params![
+                    approval.id,
+                    plan.observer,
+                    now,
+                    appointment.owner,
+                    appointment.purpose,
+                    appointment.target_id,
+                    appointment.device,
+                    appointment.physical_id
+                ],
+            )?;
+            if inserted == 0 {
+                return Err(Error::ObserverDenied);
+            }
+        }
     }
     Ok(())
+}
+
+/// A later appointment of the same principal cannot inherit this approval.
+pub(crate) fn check_plan_observer(
+    connection: &Connection,
+    approval: &str,
+    now: i64,
+) -> Result<(), Error> {
+    let Some(authority) = approval_authority(connection, approval)? else {
+        return Ok(());
+    };
+    // v10 allowed names such as "executor". Only a verified admission
+    // binds a plan to a team observer. Starts still require_save_if_team.
+    if admitted_units(connection, &authority)?.is_none() {
+        return Ok(());
+    }
+    let current: bool = connection.query_row(
+        "SELECT EXISTS (
+            SELECT 1 FROM team_plan_observers o JOIN appointments a ON o.appointment_id = a.id
+            JOIN team_admissions t ON t.appointment_id = a.id AND t.epoch = a.issued_epoch
+            JOIN roles r ON r.id = a.role_id JOIN execution_plans p ON p.approval_id = o.approval_id
+            WHERE o.approval_id = ?1 AND a.state = 'active' AND r.id = 'observer'
+              AND a.issued_epoch = r.epoch AND a.principal = p.observer
+              AND a.issued_at <= ?2 AND a.valid_from <= ?2 AND ?2 < a.valid_until)",
+        params![approval, now],
+        |row| row.get(0),
+    )?;
+    if !current {
+        return Err(Error::ObserverDenied);
+    }
+    Ok(())
+}
+
+impl Ledger {
+    /// Authorize a fresh independent readback of one unresolved team start.
+    /// The original approval, start, claim and cost reservation are unchanged.
+    pub fn authorize_execution_readback(
+        &mut self,
+        owner: &FixtureCaller,
+        id: &str,
+        replacement: &AppointmentAuthority,
+        now: i64,
+    ) -> Result<(), Error> {
+        let tx = self.write_transaction()?;
+        let execution = execution::require_execution(&tx, id)?;
+        if execution.owner != owner.0 || !crate::team_schema(&tx)? {
+            return Err(Error::ObserverDenied);
+        }
+        crate::m2_origin::require_fixture_settlement(&tx, id)?;
+        if execution.started_at.is_none_or(|start| now < start)
+            || execution::effect_receipt(&tx, id)?.is_some()
+            || crate::settlement::has_authoritative_absence(&tx, id)?
+        {
+            return Err(Error::InvalidTransition);
+        }
+        crate::settlement::check_observation_order(&tx, id, now)?;
+        let approval = &execution.intent.request.approval_id;
+        let writer = approval_authority(&tx, approval)?.ok_or(Error::ObserverDenied)?;
+        admission_limit(&tx, &writer)?;
+        let next = owned_appointment(&tx, owner, &replacement.appointment_id)?;
+        require_current(&next, replacement.epoch, now)?;
+        admission_limit(&tx, replacement)?;
+        // There is exactly one current appointment per role. A later epoch
+        // of that same immutable role preserves owner, purpose and target.
+        if next.role_id != "observer"
+            || next.principal == execution.executor
+            || next.principal == execution.observer
+        {
+            return Err(Error::ObserverDenied);
+        }
+        let inserted = tx.execute(
+            "INSERT INTO team_readbacks (execution_id,appointment_id,authorized_at)
+             SELECT ?1,?2,?3 FROM team_plan_observers o
+             JOIN appointments a ON a.id=o.appointment_id
+             WHERE o.approval_id=?4 AND a.role_id='observer' AND a.issued_epoch < ?5
+               AND a.state='offboarded' AND NOT EXISTS (
+                 SELECT 1 FROM team_readbacks b JOIN appointments p ON b.appointment_id=p.id
+                 WHERE b.execution_id=?1 AND p.principal=?6)",
+            params![
+                id,
+                replacement.appointment_id,
+                now,
+                approval,
+                replacement.epoch,
+                next.principal
+            ],
+        )?;
+        if inserted != 1 {
+            return Err(Error::ObserverDenied);
+        }
+        tx.commit()?;
+        Ok(())
+    }
+}
+
+pub(crate) fn check_replacement_observer(
+    connection: &Connection,
+    id: &str,
+    observer: &FixtureCaller,
+    now: i64,
+) -> Result<(), Error> {
+    if crate::team_schema(connection)?
+        && connection.query_row(
+            "SELECT EXISTS (
+            SELECT 1 FROM team_readbacks b JOIN appointments a ON b.appointment_id=a.id
+            JOIN team_admissions t ON t.appointment_id=a.id AND t.epoch=a.issued_epoch
+            JOIN roles r ON r.id=a.role_id AND r.epoch=a.issued_epoch
+            WHERE b.execution_id=?1 AND a.principal=?2 AND b.authorized_at<=?3
+              AND a.state='active' AND r.id='observer'
+              AND a.issued_at<=?3 AND a.valid_from<=?3 AND ?3<a.valid_until)",
+            params![id, observer.0, now],
+            |r| r.get::<_, bool>(0),
+        )?
+    {
+        Ok(())
+    } else {
+        Err(Error::ObserverDenied)
+    }
 }
 
 fn load_cutoff(
@@ -578,6 +913,22 @@ fn cancel_unstarted(
     now: i64,
     one_off_case: Option<&str>,
 ) -> Result<(), Error> {
+    if appointment.role_id == "observer" && crate::team_schema(tx)? {
+        let mut cancel = tx.prepare(
+            "UPDATE execution_outbox SET cancelled_at = MAX(prepared_at, ?2)
+             WHERE started_at IS NULL AND cancelled_at IS NULL AND approval_id IN
+                (SELECT approval_id FROM team_plan_observers WHERE appointment_id = ?1)
+             RETURNING id",
+        )?;
+        let ids = cancel
+            .query_map(params![appointment.authority.appointment_id, now], |row| {
+                row.get::<_, String>(0)
+            })?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        for id in ids {
+            execution::close_claim(tx, &id)?;
+        }
+    }
     let mut one_off = tx.prepare(
         "UPDATE case_start_grants SET revoked = 1
          WHERE principal = ?1 AND (?5 IS NULL OR case_id = ?5)

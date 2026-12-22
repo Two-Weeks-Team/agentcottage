@@ -218,8 +218,10 @@ pub(crate) fn verify_case_start(
     now: i64,
 ) -> Result<(), Error> {
     let approval = load_approval(connection, case_id, approval_id, now)?;
+    wiki::require_unrevoked_approval(connection, approval_id, now)?;
     let case = active_case(connection, case_id, now)?;
     require_start_grant(connection, case_id, &approval.grant_id, Some(executor), now)?;
+    appointment::check_plan_observer(connection, approval_id, now)?;
     if current_target.id != case.target || current_target.digest != approval.target_digest {
         return Err(Error::TargetChanged);
     }

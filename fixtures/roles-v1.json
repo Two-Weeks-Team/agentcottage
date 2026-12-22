@@ -1,0 +1,9 @@
+{
+  "actions": ["read", "propose", "save", "readback", "approve"],
+  "roles": {
+    "researcher": [true, true, false, false, false],
+    "reviewer": [true, true, false, false, false],
+    "executor": [false, false, true, false, false],
+    "observer": [false, false, false, true, false]
+  }
+}

@@ -211,10 +211,17 @@ fn seed_ledger(
             accountant: run.actors.owner.clone(),
         },
     )?;
+    // Keep the signed spec and digest intact. Reserved names in a legacy
+    // M2 enrollment identify a local role, never a team admission.
+    let local_role = if crate::RolePolicy::actions(&spec.role_id).is_some() {
+        format!("m2:{}", spec.role_id)
+    } else {
+        spec.role_id.clone()
+    };
     ledger.create_role(
         &owner,
         &RoleSpec {
-            id: spec.role_id.clone(),
+            id: local_role.clone(),
             purpose: spec.purpose.clone(),
             target_id: run.checkout.target_id.clone(),
             device: native.device.clone(),
@@ -226,7 +233,7 @@ fn seed_ledger(
         &owner,
         &AppointmentSpec {
             id: run.authority.appointment_id.clone(),
-            role_id: spec.role_id.clone(),
+            role_id: local_role,
             principal: run.actors.executor.clone(),
             connector: run.actors.executor.clone(),
             window,

@@ -1415,3 +1415,731 @@ fn cutoff_keeps_a_pre_cutoff_one_off_receipt_and_its_holds() {
         Err(Error::PhysicalTargetBusy)
     ));
 }
+
+#[test]
+fn legacy_executor_settles_before_and_after_unrelated_team_activation() {
+    for upgrade in [false, true] {
+        for expected in [
+            TargetSettlement::Cancelled,
+            TargetSettlement::Confirmed,
+            TargetSettlement::Absent,
+            TargetSettlement::Held(EffectUncertainty::Mismatch),
+        ] {
+            let h = Harness::new(2);
+            let mut ledger = h.ledger();
+            role_fixture(&mut ledger, "worker", 90);
+            let req = h.request_with_appointment("worker", "one", 1, Some("appointment"));
+            prepare(&mut ledger, &req).unwrap();
+            if expected != TargetSettlement::Cancelled {
+                start(&mut ledger, &req, BEFORE, 13).unwrap();
+            }
+            drop(ledger);
+            // v10 allowed arbitrary role ids, including all four names reserved by v11.
+            let db = rusqlite::Connection::open(&h.path).unwrap();
+            db.execute_batch(
+                "BEGIN; PRAGMA defer_foreign_keys=ON;
+                UPDATE roles SET id='executor' WHERE id='editor';
+                UPDATE appointments SET role_id='executor' WHERE id='appointment'; COMMIT;",
+            )
+            .unwrap();
+            let owner = caller("owner");
+            if upgrade {
+                let mut ledger = h.ledger();
+                ledger
+                    .create_role(
+                        &owner,
+                        &RoleSpec {
+                            id: "reviewer".into(),
+                            purpose: "other".into(),
+                            target_id: "two".into(),
+                            device: "mac".into(),
+                            physical_id: "two".into(),
+                            budget_id: "period".into(),
+                        },
+                    )
+                    .unwrap();
+                ledger
+                    .appoint_team(
+                        &owner,
+                        &AppointmentSpec {
+                            id: "review".into(),
+                            role_id: "reviewer".into(),
+                            principal: "peer".into(),
+                            connector: "link".into(),
+                            window: WINDOW,
+                        },
+                        &VerifiedConnection::from_trusted_adapter(
+                            caller("peer"),
+                            caller("link"),
+                            "mac",
+                            100,
+                            &["read", "propose"],
+                        ),
+                        0,
+                        14,
+                    )
+                    .unwrap();
+            }
+            let mut ledger = Ledger::open_existing(h.path.canonicalize().unwrap()).unwrap();
+            if expected == TargetSettlement::Cancelled {
+                assert!(matches!(
+                    start(&mut ledger, &req, BEFORE, 15),
+                    Err(Error::AppointmentScopeMismatch)
+                ));
+                ledger
+                    .cancel_prepared_execution(&owner, &req.id, 15)
+                    .unwrap();
+                assert_eq!(execution_status(&h.ledger(), &req).target, expected);
+                continue;
+            }
+            assert!(matches!(
+                observe(&mut ledger, &req, AFTER, "worker"),
+                Err(Error::ObserverDenied)
+            ));
+            let mut wrong = effect_report(
+                &req,
+                "wrong",
+                EffectFinding::AuthoritativeAbsence("proof".into()),
+            );
+            wrong.physical_id = "two".into();
+            assert!(matches!(
+                ledger.record_execution_effect_report(&caller("observer"), &wrong, 15),
+                Err(Error::EffectMismatch)
+            ));
+            if expected == TargetSettlement::Confirmed {
+                observe(&mut ledger, &req, AFTER, "observer").unwrap();
+            } else {
+                let finding = if expected == TargetSettlement::Absent {
+                    EffectFinding::AuthoritativeAbsence("proof".into())
+                } else {
+                    EffectFinding::Mismatch(sha256(BEFORE))
+                };
+                ledger
+                    .record_execution_effect_report(
+                        &caller("observer"),
+                        &effect_report(&req, "result", finding),
+                        15,
+                    )
+                    .unwrap();
+            }
+            assert_eq!(execution_status(&h.ledger(), &req).target, expected);
+        }
+    }
+}
+
+fn replacement_grant(id: &str, operation: WikiOperation) -> WikiGrant {
+    WikiGrant {
+        id: id.into(),
+        principal: "owner".into(),
+        scope: WikiScope {
+            owner: "scheduler".into(),
+            document: "schedule-worker".into(),
+            case_id: "worker".into(),
+            purpose: "update-readme".into(),
+        },
+        operation,
+        window: WINDOW,
+    }
+}
+
+#[test]
+fn wiki_revocation_releases_only_unstarted_work_and_requires_new_review() {
+    let h = Harness::new(1);
+    let mut req = h.request("worker", "one", 1);
+    let scheduler = caller("scheduler");
+    let owner = caller("owner");
+    prepare(&mut h.ledger(), &req).unwrap();
+    h.ledger()
+        .revoke_wiki_access(&scheduler, "read-worker")
+        .unwrap();
+    let mut ledger = Ledger::open_existing(h.path.canonicalize().unwrap()).unwrap();
+    assert_eq!(
+        execution_status(&ledger, &req).target,
+        TargetSettlement::Cancelled
+    );
+    assert_eq!(
+        execution_status(&ledger, &req).cost,
+        CostSettlement::Released
+    );
+    ledger
+        .grant_wiki_access(&scheduler, &replacement_grant("new", WikiOperation::Read))
+        .unwrap();
+    assert!(
+        ledger
+            .pending_executions(&caller("worker"))
+            .unwrap()
+            .is_empty()
+    );
+    assert!(start(&mut ledger, &req, BEFORE, 14).is_err());
+    assert!(prepare_at(&mut ledger, &req, 14).is_err());
+    req.id = "fresh".into();
+    assert!(matches!(
+        prepare_at(&mut ledger, &req, 14),
+        Err(Error::WikiDenied)
+    ));
+    req.approval_id = "new-review".into();
+    ledger
+        .approve_execution(
+            &owner,
+            &CaseApproval {
+                id: req.approval_id.clone(),
+                case_id: req.case_id.clone(),
+                grant_id: "grant-worker".into(),
+                source: SourceVersion {
+                    revision: 1,
+                    digest: sha256(b"Tuesday"),
+                },
+                target: target(&req, BEFORE),
+            },
+            &ExecutionPlan {
+                native_target: req.native_target.clone(),
+                budget_id: "period".into(),
+                max_units: 1,
+                observer: "observer".into(),
+                effect_digest: sha256(AFTER),
+            },
+            15,
+        )
+        .unwrap();
+    let intent = prepare_at(&mut ledger, &req, 16).unwrap();
+    ledger
+        .revoke_wiki_access(&scheduler, "read-worker")
+        .unwrap();
+    assert_eq!(
+        ledger.pending_executions(&caller("worker")).unwrap(),
+        vec![intent]
+    );
+    assert!(matches!(
+        start(&mut ledger, &req, BEFORE, 17),
+        Ok(StartAttempt::Started(_))
+    ));
+}
+
+#[test]
+fn wiki_revocation_blocks_duplicate_intent_but_preserves_started_receipt_and_hold() {
+    for started in [false, true] {
+        let h = Harness::new(1);
+        let req = h.request("worker", "one", 1);
+        prepare(&mut h.ledger(), &req).unwrap();
+        let receipt = started.then(|| start(&mut h.ledger(), &req, BEFORE, 13).unwrap());
+        h.ledger()
+            .revoke_wiki_access(&caller("scheduler"), "read-worker")
+            .unwrap();
+        let mut ledger = h.ledger();
+        assert!(matches!(
+            prepare_at(&mut ledger, &req, 14),
+            Err(Error::WikiDenied)
+        ));
+        if let Some(attempt) = receipt {
+            let StartAttempt::Started(original) = attempt else {
+                panic!("first start cannot replay")
+            };
+            assert_eq!(
+                start(&mut ledger, &req, BEFORE, 15).unwrap(),
+                StartAttempt::Replay(original)
+            );
+            assert_eq!(
+                execution_status(&ledger, &req).target,
+                TargetSettlement::InFlight
+            );
+            assert_eq!(
+                execution_status(&ledger, &req).cost,
+                CostSettlement::Unreported
+            );
+            observe(&mut ledger, &req, AFTER, "observer").unwrap();
+        }
+    }
+}
+
+#[test]
+fn wiki_revocation_evicts_cached_snapshot_even_after_restart_and_regrant() {
+    for op in [WikiOperation::Read, WikiOperation::Cache] {
+        let h = Harness::new(1);
+        h.request("worker", "one", 1);
+        let mut ledger = h.ledger();
+        let scheduler = caller("scheduler");
+        let owner = caller("owner");
+        let cache = replacement_grant("cache", WikiOperation::Cache);
+        ledger.grant_wiki_access(&scheduler, &cache).unwrap();
+        ledger
+            .publish_wiki_page(&scheduler, &cache.scope.document, 1, 10, "snapshot")
+            .unwrap();
+        ledger.ingest_wiki(&owner, &cache.scope, 12).unwrap();
+        ledger
+            .revoke_wiki_access(
+                &scheduler,
+                if op == WikiOperation::Read {
+                    "read-worker"
+                } else {
+                    "cache"
+                },
+            )
+            .unwrap();
+        drop(ledger);
+        let mut ledger = h.ledger();
+        ledger
+            .grant_wiki_access(&scheduler, &replacement_grant("new", op))
+            .unwrap();
+        assert!(
+            ledger
+                .local_evidence(&owner, &cache.scope, 14)
+                .unwrap()
+                .is_empty()
+        );
+        ledger.ingest_wiki(&owner, &cache.scope, 15).unwrap();
+        assert_eq!(
+            ledger
+                .local_evidence(&owner, &cache.scope, 16)
+                .unwrap()
+                .len(),
+            1
+        );
+    }
+}
+
+#[test]
+fn wiki_revocation_is_scoped_and_rolls_back_on_release_failure() {
+    let h = Harness::new(1);
+    let req = h.request("worker", "one", 1);
+    let scheduler = caller("scheduler");
+    let mut ledger = h.ledger();
+    let original = prepare(&mut ledger, &req).unwrap();
+    let mut peer = replacement_grant("peer", WikiOperation::Read);
+    peer.principal = "peer".into();
+    ledger.grant_wiki_access(&scheduler, &peer).unwrap();
+    // A different principal keeps a separate receipt on the same v10 ledger.
+    ledger
+        .revoke_wiki_access_at(&scheduler, "peer", 13)
+        .unwrap();
+    assert_eq!(prepare_at(&mut ledger, &req, 13).unwrap(), original);
+    // A fault in the last write must leave the grant, approval and claim intact.
+    let db = rusqlite::Connection::open(&h.path).unwrap();
+    db.execute_batch(
+        "CREATE TRIGGER fail_close BEFORE UPDATE OF execution_closed ON claims
+                      BEGIN SELECT RAISE(ABORT,'synthetic failure'); END;",
+    )
+    .unwrap();
+    assert!(matches!(
+        ledger.revoke_wiki_access_at(&scheduler, "read-worker", 14),
+        Err(Error::Sqlite(_))
+    ));
+    assert_eq!(prepare_at(&mut h.ledger(), &req, 14).unwrap(), original);
+    assert_eq!(
+        execution_status(&ledger, &req).target,
+        TargetSettlement::Prepared
+    );
+    assert_eq!(
+        h.ledger()
+            .wiki_revocation_receipt(&scheduler, "read-worker")
+            .unwrap(),
+        None
+    );
+    assert_eq!(
+        h.ledger()
+            .wiki_cancellation_time(&caller("owner"), &req.id)
+            .unwrap(),
+        None
+    );
+    assert_eq!(
+        db.query_row(
+            "SELECT
+        (SELECT count(*) FROM wiki_revocations WHERE grant_id='read-worker'),
+        (SELECT count(*) FROM wiki_cancellations),
+        (SELECT count(*) FROM revoked_case_approvals),
+        (SELECT count(*) FROM claims WHERE execution_closed=0)",
+            [],
+            |r| Ok((
+                r.get::<_, i64>(0)?,
+                r.get::<_, i64>(1)?,
+                r.get::<_, i64>(2)?,
+                r.get::<_, i64>(3)?
+            ))
+        )
+        .unwrap(),
+        (0, 0, 0, 1)
+    );
+    db.execute_batch("DROP TRIGGER fail_close").unwrap();
+    assert_eq!(
+        ledger
+            .revoke_wiki_access_at(&scheduler, "read-worker", 16)
+            .unwrap()
+            .revoked_at,
+        Some(16)
+    );
+    assert_eq!(outbox_times(&h, &req), (12, None, Some(16)));
+    assert_eq!(
+        execution_status(&ledger, &req).target,
+        TargetSettlement::Cancelled
+    );
+}
+
+fn outbox_times(h: &Harness, req: &ExecutionRequest) -> (i64, Option<i64>, Option<i64>) {
+    rusqlite::Connection::open(&h.path)
+        .unwrap()
+        .query_row(
+            "SELECT prepared_at, started_at, cancelled_at FROM execution_outbox WHERE id=?1",
+            [&req.id],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+        )
+        .unwrap()
+}
+
+#[test]
+fn wiki_revocation_uses_trusted_time_and_preserves_the_first_receipt() {
+    let h = Harness::new(1);
+    let req = h.request("worker", "one", 1);
+    let scheduler = caller("scheduler");
+    prepare(&mut h.ledger(), &req).unwrap();
+    let revoked_at = 19;
+
+    let first = h
+        .ledger()
+        .revoke_wiki_access_at(&scheduler, "read-worker", revoked_at)
+        .unwrap();
+    assert_eq!(
+        first,
+        WikiRevocationReceipt {
+            grant_id: "read-worker".into(),
+            revoked_at: Some(19)
+        }
+    );
+    assert_eq!(outbox_times(&h, &req), (12, None, Some(19)));
+    let reopened = Ledger::open_existing(h.path.canonicalize().unwrap()).unwrap();
+    assert_eq!(
+        reopened
+            .wiki_revocation_receipt(&scheduler, "read-worker")
+            .unwrap(),
+        Some(first.clone())
+    );
+    assert_eq!(
+        reopened
+            .wiki_cancellation_time(&caller("owner"), &req.id)
+            .unwrap(),
+        Some(WikiCancellationTime::Recorded(19))
+    );
+    assert!(
+        reopened
+            .wiki_cancellation_time(&scheduler, &req.id)
+            .is_err()
+    );
+    assert!(matches!(
+        reopened.wiki_revocation_receipt(&caller("worker"), "read-worker"),
+        Err(Error::WikiDenied)
+    ));
+    reopened
+        .grant_wiki_access(&scheduler, &replacement_grant("new", WikiOperation::Read))
+        .unwrap();
+    for tick in [24, 8] {
+        assert_eq!(
+            reopened
+                .revoke_wiki_access_at(&scheduler, "read-worker", tick)
+                .unwrap(),
+            first
+        );
+    }
+    reopened
+        .revoke_wiki_access(&scheduler, "read-worker")
+        .unwrap();
+    assert_eq!(outbox_times(&h, &req), (12, None, Some(19)));
+    assert_eq!(
+        reopened.wiki_revocation_receipt(&scheduler, "new").unwrap(),
+        None
+    );
+    assert_eq!(
+        reopened
+            .wiki_revocation_receipt(&scheduler, "read-worker")
+            .unwrap(),
+        Some(first)
+    );
+}
+
+#[test]
+fn wiki_revocation_distinguishes_a_same_tick_from_an_unknown_time() {
+    for known in [true, false] {
+        let h = Harness::new(1);
+        let req = h.request("worker", "one", 1);
+        let scheduler = caller("scheduler");
+        prepare(&mut h.ledger(), &req).unwrap();
+        if known {
+            h.ledger()
+                .revoke_wiki_access_at(&scheduler, "read-worker", 12)
+                .unwrap();
+        } else {
+            h.ledger()
+                .revoke_wiki_access(&scheduler, "read-worker")
+                .unwrap();
+        }
+        assert_eq!(outbox_times(&h, &req), (12, None, Some(12)));
+        let reopened = h.ledger();
+        let first = reopened
+            .revoke_wiki_access_at(&scheduler, "read-worker", 30)
+            .unwrap();
+        assert_eq!(first.revoked_at, known.then_some(12));
+        let time = if known {
+            WikiCancellationTime::Recorded(12)
+        } else {
+            WikiCancellationTime::LowerBound(12)
+        };
+        assert_eq!(
+            reopened
+                .wiki_cancellation_time(&caller("owner"), &req.id)
+                .unwrap(),
+            Some(time)
+        );
+    }
+}
+
+#[test]
+fn wiki_revocation_rejects_backdating_and_preserves_a_committed_start() {
+    let h = Harness::new(1);
+    let req = h.request("worker", "one", 1);
+    let scheduler = caller("scheduler");
+    let mut ledger = h.ledger();
+    prepare(&mut ledger, &req).unwrap();
+    assert!(matches!(
+        ledger.revoke_wiki_access_at(&caller("owner"), "read-worker", 14),
+        Err(Error::WikiDenied)
+    ));
+    assert!(matches!(
+        ledger.revoke_wiki_access_at(&scheduler, "read-worker", 11),
+        Err(Error::InvalidTransition)
+    ));
+    assert_eq!(outbox_times(&h, &req), (12, None, None));
+    assert_eq!(
+        ledger
+            .wiki_revocation_receipt(&scheduler, "read-worker")
+            .unwrap(),
+        None
+    );
+    let StartAttempt::Started(original) = start(&mut ledger, &req, BEFORE, 15).unwrap() else {
+        panic!()
+    };
+    assert!(matches!(
+        ledger.revoke_wiki_access_at(&scheduler, "read-worker", 14),
+        Err(Error::InvalidTransition)
+    ));
+    assert_eq!(
+        ledger
+            .wiki_revocation_receipt(&scheduler, "read-worker")
+            .unwrap(),
+        None
+    );
+    let receipt = ledger
+        .revoke_wiki_access_at(&scheduler, "read-worker", 17)
+        .unwrap();
+    assert_eq!(receipt.revoked_at, Some(17));
+    assert_eq!(outbox_times(&h, &req), (12, Some(15), None));
+    assert_eq!(
+        ledger
+            .wiki_cancellation_time(&caller("owner"), &req.id)
+            .unwrap(),
+        None
+    );
+    assert_eq!(
+        start(&mut h.ledger(), &req, BEFORE, 20).unwrap(),
+        StartAttempt::Replay(original)
+    );
+    assert_eq!(
+        execution_status(&ledger, &req).target,
+        TargetSettlement::InFlight
+    );
+}
+
+#[test]
+fn wiki_revocation_does_not_upgrade_an_unrelated_v10_writer() {
+    let h = Harness::new(1);
+    let req = h.request("worker", "one", 1);
+    prepare(&mut h.ledger(), &req).unwrap();
+    let other = rusqlite::Connection::open(&h.path).unwrap();
+    h.ledger()
+        .revoke_wiki_access_at(&caller("scheduler"), "read-worker", 19)
+        .unwrap();
+    assert_eq!(
+        other
+            .pragma_query_value(None, "user_version", |r| r.get::<_, i64>(0))
+            .unwrap(),
+        10
+    );
+    other
+        .execute(
+            "INSERT INTO execution_budgets VALUES ('other','other','other',1)",
+            [],
+        )
+        .unwrap();
+    let reopened = rusqlite::Connection::open(&h.path).unwrap();
+    reopened
+        .execute(
+            "UPDATE execution_budgets SET unit_limit=2 WHERE id='other'",
+            [],
+        )
+        .unwrap();
+}
+
+#[test]
+fn wiki_revocation_of_redundant_grant_keeps_the_authorized_approval() {
+    for until in [10, 100] {
+        let h = Harness::new(1);
+        let mut ledger = h.ledger();
+        let scheduler = caller("scheduler");
+        let mut extra = replacement_grant("extra", WikiOperation::Read);
+        extra.window.until = until;
+        ledger.grant_wiki_access(&scheduler, &extra).unwrap();
+        let req = h.request("worker", "one", 1);
+        let intent = prepare(&mut ledger, &req).unwrap();
+        ledger
+            .revoke_wiki_access_at(&scheduler, "extra", 14)
+            .unwrap();
+        assert_eq!(prepare_at(&mut h.ledger(), &req, 15).unwrap(), intent);
+        assert_eq!(outbox_times(&h, &req), (12, None, None));
+        ledger
+            .revoke_wiki_access_at(&scheduler, "read-worker", 16)
+            .unwrap();
+        assert_eq!(outbox_times(&h, &req), (12, None, Some(16)));
+    }
+}
+
+#[test]
+fn wiki_revocation_keeps_old_versions_with_independent_read_and_cache_grants() {
+    for op in [WikiOperation::Read, WikiOperation::Cache] {
+        let h = Harness::new(1);
+        let mut ledger = h.ledger();
+        let scheduler = caller("scheduler");
+        let owner = caller("owner");
+        h.request("worker", "one", 1);
+        let cache = replacement_grant("cache", WikiOperation::Cache);
+        ledger.grant_wiki_access(&scheduler, &cache).unwrap();
+        ledger
+            .grant_wiki_access(&scheduler, &replacement_grant("extra", op))
+            .unwrap();
+        ledger
+            .publish_wiki_page(&scheduler, &cache.scope.document, 1, 10, "old")
+            .unwrap();
+        let old = ledger.ingest_wiki(&owner, &cache.scope, 12).unwrap();
+        ledger
+            .publish_wiki_page(&scheduler, &cache.scope.document, 2, 13, "new")
+            .unwrap();
+        ledger.revoke_wiki_access(&scheduler, "extra").unwrap();
+        assert_eq!(
+            h.ledger().local_evidence(&owner, &cache.scope, 14).unwrap(),
+            vec![old]
+        );
+        ledger
+            .revoke_wiki_access_at(
+                &scheduler,
+                if op == WikiOperation::Read {
+                    "read-worker"
+                } else {
+                    "cache"
+                },
+                15,
+            )
+            .unwrap();
+        ledger
+            .grant_wiki_access(&scheduler, &replacement_grant("fresh", op))
+            .unwrap();
+        assert!(
+            ledger
+                .local_evidence(&owner, &cache.scope, 16)
+                .unwrap()
+                .is_empty()
+        );
+    }
+}
+
+#[test]
+fn later_grants_cannot_reauthorize_an_old_approval_or_cached_version() {
+    let h = Harness::new(1);
+    let scheduler = caller("scheduler");
+    let owner = caller("owner");
+    let mut ledger = h.ledger();
+    let mut short = replacement_grant("short", WikiOperation::Read);
+    short.window.until = 13;
+    ledger.grant_wiki_access(&scheduler, &short).unwrap();
+    let req = h.request("worker", "one", 1);
+    let scope = &short.scope;
+    ledger
+        .grant_wiki_access(
+            &scheduler,
+            &replacement_grant("cache", WikiOperation::Cache),
+        )
+        .unwrap();
+    ledger
+        .publish_wiki_page(&scheduler, &scope.document, 1, 10, "first")
+        .unwrap();
+    ledger.ingest_wiki(&owner, scope, 12).unwrap();
+    prepare(&mut ledger, &req).unwrap();
+    ledger
+        .revoke_wiki_access(&scheduler, "read-worker")
+        .unwrap();
+    assert!(prepare_at(&mut ledger, &req, 12).is_ok());
+    ledger
+        .grant_wiki_access(&scheduler, &replacement_grant("later", WikiOperation::Read))
+        .unwrap();
+    assert!(matches!(
+        prepare_at(&mut ledger, &req, 14),
+        Err(Error::WikiDenied)
+    ));
+    assert!(ledger.local_evidence(&owner, scope, 14).unwrap().is_empty());
+    ledger
+        .revoke_wiki_access_at(&scheduler, "short", 15)
+        .unwrap();
+    assert_eq!(
+        execution_status(&ledger, &req).target,
+        TargetSettlement::Cancelled
+    );
+    ledger.ingest_wiki(&owner, scope, 16).unwrap();
+    assert_eq!(ledger.local_evidence(&owner, scope, 16).unwrap().len(), 1);
+}
+
+#[test]
+fn replay_of_a_one_off_intent_also_requires_the_original_start_grant() {
+    let h = Harness::new(1);
+    let req = h.request("worker", "one", 1);
+    let mut ledger = h.ledger();
+    let intent = prepare(&mut ledger, &req).unwrap();
+    assert_eq!(prepare_at(&mut ledger, &req, 13).unwrap(), intent);
+    ledger
+        .revoke_case_start(&caller("owner"), "grant-worker")
+        .unwrap();
+    assert!(matches!(
+        prepare_at(&mut h.ledger(), &req, 14),
+        Err(Error::CaseGrantDenied)
+    ));
+}
+
+#[test]
+fn unclocked_v10_writer_also_cancels_the_last_read_and_cannot_reuse_an_approval() {
+    let h = Harness::new(1);
+    let req = h.request("worker", "one", 1);
+    prepare(&mut h.ledger(), &req).unwrap();
+    let legacy = rusqlite::Connection::open(&h.path).unwrap();
+    legacy
+        .execute(
+            "UPDATE wiki_grants SET revoked = 1 WHERE id = 'read-worker' AND owner = 'scheduler'",
+            [],
+        )
+        .unwrap();
+    assert_eq!(outbox_times(&h, &req), (12, None, Some(12)));
+    let ledger = h.ledger();
+    assert_eq!(
+        ledger
+            .wiki_cancellation_time(&caller("owner"), &req.id)
+            .unwrap(),
+        Some(WikiCancellationTime::LowerBound(12))
+    );
+    ledger
+        .grant_wiki_access(
+            &caller("scheduler"),
+            &replacement_grant("new", WikiOperation::Read),
+        )
+        .unwrap();
+    // Old clients have no knowledge of the approval tombstone.
+    let err = legacy
+        .execute(
+            "INSERT INTO execution_outbox (id,approval_id,prepared_at)
+                            VALUES ('another', 'approve-worker', 14)",
+            [],
+        )
+        .unwrap_err();
+    assert!(err.to_string().contains("wiki approval revoked"));
+}

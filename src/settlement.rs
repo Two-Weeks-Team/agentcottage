@@ -165,6 +165,7 @@ pub(crate) fn record_effect_report_on(
 ) -> Result<EffectReportReceipt, Error> {
     let execution = execution::require_execution(tx, &report.execution_id)?;
     execution::require_observer(
+        tx,
         &execution,
         observer,
         &report.device,

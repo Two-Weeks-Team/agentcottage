@@ -85,7 +85,7 @@ impl Ledger {
         }
         let tx = self.write_transaction()?;
         decision::record_approval(&tx, owner, approval, now)?;
-        appointment::check_plan_scope(&tx, &approval.grant_id, plan)?;
+        appointment::bind_plan_scope(&tx, approval, plan, now)?;
         let executor: String = tx.query_row(
             "SELECT principal FROM case_start_grants WHERE id = ?1",
             [&approval.grant_id],
@@ -227,6 +227,7 @@ pub(crate) fn observe_effect_on(
     let target = &observation.target;
     let execution = require_execution(tx, id)?;
     require_observer(
+        tx,
         &execution,
         observer,
         &observation.device,
@@ -266,6 +267,36 @@ pub(crate) fn observe_effect_on(
     }))
 }
 
+// Returning a duplicate intent still discloses the reviewed target and effect.
+pub(crate) fn require_intent_access(
+    connection: &Connection,
+    execution: &StoredExecution,
+    now: i64,
+) -> Result<(), Error> {
+    let request = &execution.intent.request;
+    let grant: String = connection.query_row(
+        "SELECT grant_id FROM case_approvals WHERE id = ?1",
+        [&request.approval_id],
+        |r| r.get(0),
+    )?;
+    decision::require_start_grant(
+        connection,
+        &request.case_id,
+        &grant,
+        Some(&FixtureCaller(execution.executor.clone())),
+        now,
+    )?;
+    crate::wiki::require_unrevoked_approval(connection, &request.approval_id, now)?;
+    let case = decision::active_case(connection, &request.case_id, now)?;
+    crate::wiki::require_grant(
+        connection,
+        &case.owner,
+        &case.scope,
+        crate::WikiOperation::Read,
+        now,
+    )
+}
+
 pub(crate) fn prepare_execution_on(
     tx: &Transaction<'_>,
     executor: &FixtureCaller,
@@ -276,6 +307,7 @@ pub(crate) fn prepare_execution_on(
 ) -> Result<ExecutionIntent, Error> {
     if let Some(existing) = load_execution(tx, &request.id)? {
         require_execution_binding(&existing, executor, request)?;
+        require_intent_access(tx, &existing, now)?;
         return Ok(existing.intent);
     }
 
@@ -336,6 +368,7 @@ pub(crate) fn consume_execution_start_on(
             authority,
         }));
     }
+    crate::wiki::require_unrevoked_approval(tx, &request.approval_id, now)?;
     if execution.cancelled_at.is_some() || now < execution.prepared_at {
         if let Some(authority) = &authority {
             appointment::check_authority(tx, authority, now)?;
@@ -407,7 +440,7 @@ fn load_plan(connection: &Connection, id: &str) -> Result<ExecutionPlan, Error> 
 
 pub(crate) struct StoredExecution {
     pub(crate) intent: ExecutionIntent,
-    executor: String,
+    pub(crate) executor: String,
     pub(crate) owner: String,
     pub(crate) budget_id: String,
     pub(crate) observer: String,
@@ -520,6 +553,7 @@ pub(crate) fn effect_receipt(
 }
 
 pub(crate) fn require_observer(
+    connection: &Connection,
     execution: &StoredExecution,
     observer: &FixtureCaller,
     device: &str,
@@ -527,8 +561,18 @@ pub(crate) fn require_observer(
     target_id: &str,
     now: i64,
 ) -> Result<(), Error> {
-    if observer.0 != execution.observer || observer.0 == execution.executor {
+    if observer.0 == execution.executor {
         return Err(Error::ObserverDenied);
+    }
+    if observer.0 == execution.observer {
+        appointment::check_plan_observer(connection, &execution.intent.request.approval_id, now)?;
+    } else {
+        appointment::check_replacement_observer(
+            connection,
+            &execution.intent.request.id,
+            observer,
+            now,
+        )?;
     }
     if execution.started_at.is_none_or(|start| now < start) {
         return Err(Error::InvalidTransition);

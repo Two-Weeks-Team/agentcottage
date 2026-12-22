@@ -49,3 +49,23 @@ The [verify job](../.github/workflows/verify.yml) runs on pull requests and push
 ```
 
 All four commands should exit successfully. The last command enables the controls that exercise rejection cases. Check that the runner selected tests and reported zero failures. If a check fails, [report a synthetic reproduction](../CONTRIBUTING.md).
+
+## Upgrade a ledger and recover an interrupted execution
+
+Close every older client before upgrading. A ledger moves from version 10 to **version 11** on the first verified team appointment. Wiki revocation records use additional tables on either version. Revoking a document grant leaves a version 10 ledger at version 10, so unrelated writers can keep working. This upgrade is one-way. Keep the ledger and its receipts together. Older clients refuse to reopen version 11. Connections left open across the upgrade can still read data, even though their writes fail.
+
+The role IDs `researcher`, `reviewer`, `executor` and `observer` require verified appointments for new work. Review older appointments that used those names. Cancel unstarted legacy requests before replacing them. For work already started, the original independent observer can still reconcile the result. Signed M2 enrollment preserves the signed name and maps these four names to local roles such as `m2:executor` without granting team privileges.
+
+### Inspect the result without repeating work
+
+- If a repeated `prepare` fails after expiry or revocation, have the case owner call `Ledger::execution_status` with the original execution ID. Keep the original start receipt. A new ID risks repeating an effect.
+- When a team observer expires or loses authority, keep the target locked. The owner can offboard that appointment, verify a different observer for the same scope and call `Ledger::authorize_execution_readback` for that execution. The executor, the original observer and previous replacements for that execution are ineligible. A new appointment by itself grants no access to the old result.
+- A match or authoritative absence releases the target. Mismatch and unknown results keep it locked. Cost settlement remains separate. A disputed budget still blocks new work. For an unresolved team start, the owner can appoint an eligible replacement observer at zero cost and authorize readback. This leaves the dispute open. Signed M2 executions still require the signed settlement path.
+
+### Read wiki revocation times
+
+Approvals and cached versions retain the grants that authorized them. Revoking one grant preserves work covered by another eligible grant. A later grant requires fresh review or ingestion once access is lost. Use the current client for revocation and replay checks. Older clients cannot check the new access records when reading.
+
+Use `Ledger::revoke_wiki_access_at` with a time from the trusted adapter. A first cutoff earlier than an affected approval, preparation or start fails atomically. Check the clock before retrying. The grant issuer can retrieve the first receipt with `wiki_revocation_receipt`. A retry preserves that receipt even after a new grant.
+
+The case owner can call `wiki_cancellation_time` for a linked execution. For a preparation at tick 12 and a cutoff at tick 19, the result is `Recorded(19)`. A trusted same-tick cutoff returns `Recorded(12)`. The older `revoke_wiki_access` API has no clock and returns no receipt directly. Its stored revocation time is unknown and a linked cancellation returns `LowerBound(12)`. Both same-tick and unclocked cancellations store 12 in the outbox. Use the receipt to distinguish them. Historical rows without a recorded link have no verifiable wiki cancellation time.

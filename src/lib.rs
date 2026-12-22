@@ -7,6 +7,7 @@ mod decision;
 mod execution;
 mod m2_origin;
 mod settlement;
+mod team;
 mod wiki;
 
 pub use appointment::*;
@@ -18,6 +19,7 @@ pub use decision::*;
 pub use execution::*;
 pub use m2_origin::*;
 pub use settlement::*;
+pub use team::*;
 pub use wiki::*;
 
 use rusqlite::{Connection, OpenFlags, Transaction, TransactionBehavior};
@@ -32,7 +34,10 @@ const APPOINTMENT_SCHEMA_VERSION: i64 = 6;
 const M2_ORIGIN_SCHEMA_VERSION: i64 = 7;
 const M2_EVIDENCE_SCHEMA_VERSION: i64 = 8;
 const M2_HANDOFF_SCHEMA_VERSION: i64 = 9;
-const SCHEMA_VERSION: i64 = 10;
+const M2_ENROLLMENT_SCHEMA_VERSION: i64 = 10;
+// Opt in only on team admission. Older clients must
+// reject those ledgers instead of ignoring the additional authority checks.
+const TEAM_SCHEMA_VERSION: i64 = 11;
 
 #[derive(Debug, Clone)]
 pub struct FixtureCaller(String);
@@ -77,6 +82,15 @@ impl Ledger {
     fn from_connection(connection: Connection, initialize: bool) -> Result<Self, Error> {
         connection.busy_timeout(Duration::from_secs(5))?;
         connection.execute_batch("PRAGMA foreign_keys = ON; PRAGMA synchronous = FULL;")?;
+        // Capability marker for cooperating ledger versions. A v10 client
+        // already holding this file open cannot compile v11 write triggers.
+        use rusqlite::functions::FunctionFlags;
+        connection.create_scalar_function(
+            "agentcottage_v11",
+            0,
+            FunctionFlags::SQLITE_UTF8 | FunctionFlags::SQLITE_INNOCUOUS,
+            |_| Ok(1_i64),
+        )?;
         let mut ledger = Self { connection };
         let tx = ledger.write_transaction()?;
         let version: i64 = tx.pragma_query_value(None, "user_version", |row| row.get(0))?;
@@ -92,7 +106,7 @@ impl Ledger {
                 return Err(Error::UnsupportedSchema(version));
             }
             tx.execute_batch(include_str!("schema.sql"))?;
-        } else if !(BASELINE_SCHEMA_VERSION..=SCHEMA_VERSION).contains(&version) {
+        } else if !(BASELINE_SCHEMA_VERSION..=TEAM_SCHEMA_VERSION).contains(&version) {
             return Err(Error::UnsupportedSchema(version));
         }
         if version < DECISION_SCHEMA_VERSION {
@@ -116,9 +130,17 @@ impl Ledger {
         if version < M2_HANDOFF_SCHEMA_VERSION {
             tx.execute_batch(include_str!("m2_handoff.sql"))?;
         }
-        if version < SCHEMA_VERSION {
+        if version < M2_ENROLLMENT_SCHEMA_VERSION {
             tx.execute_batch(include_str!("m2_origin_enrollment.sql"))?;
-            tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
+            tx.pragma_update(None, "user_version", M2_ENROLLMENT_SCHEMA_VERSION)?;
+        }
+        if !tx.table_exists(None, "wiki_approval_reads")? {
+            tx.execute_batch(include_str!("wiki_access.sql"))?;
+        }
+        if version == TEAM_SCHEMA_VERSION {
+            tx.prepare("SELECT appointment_id, epoch, max_units FROM team_admissions LIMIT 0")?;
+            tx.prepare("SELECT approval_id, appointment_id FROM team_plan_observers LIMIT 0")?;
+            install_write_fence(&tx)?;
         }
         tx.commit()?;
         Ok(ledger)
@@ -276,4 +298,62 @@ pub enum Error {
     ArtifactAlreadyInstalled,
     #[error("artifact epoch cannot move backward")]
     EpochRegression,
+}
+
+fn team_schema(connection: &Connection) -> rusqlite::Result<bool> {
+    connection.pragma_query_value(None, "user_version", |r| {
+        Ok(r.get::<_, i64>(0)? == TEAM_SCHEMA_VERSION)
+    })
+}
+
+fn ensure_team_schema(tx: &Transaction<'_>) -> rusqlite::Result<()> {
+    if !team_schema(tx)? {
+        tx.execute_batch(
+            "CREATE TABLE team_admissions (
+            appointment_id TEXT PRIMARY KEY NOT NULL,
+            epoch INTEGER NOT NULL,
+            max_units INTEGER NOT NULL CHECK (max_units >= 0),
+            FOREIGN KEY (appointment_id, epoch) REFERENCES appointments (id, issued_epoch)
+        );
+        CREATE TABLE team_plan_observers (
+            approval_id TEXT PRIMARY KEY NOT NULL REFERENCES case_approvals (id),
+            appointment_id TEXT NOT NULL REFERENCES team_admissions (appointment_id)
+        );",
+        )?;
+        install_write_fence(tx)?;
+        tx.pragma_update(None, "user_version", TEAM_SCHEMA_VERSION)?;
+    }
+    Ok(())
+}
+
+// Install in the same immediate transaction as activation. SQLite invalidates
+// cached statements on schema changes. This fences old clients, not arbitrary
+// SQL issued by someone with write access to the file.
+fn install_write_fence(tx: &Transaction<'_>) -> rusqlite::Result<()> {
+    tx.execute_batch(
+        "CREATE TABLE IF NOT EXISTS team_readbacks (
+            execution_id TEXT NOT NULL REFERENCES execution_outbox(id),
+            appointment_id TEXT NOT NULL REFERENCES team_admissions(appointment_id),
+            authorized_at INTEGER NOT NULL,
+            PRIMARY KEY(execution_id, appointment_id)
+        );",
+    )?;
+    let mut statement = tx.prepare(
+        "WITH operations(op) AS (VALUES ('INSERT'), ('UPDATE'), ('DELETE'))
+         SELECT t.name, op FROM sqlite_schema t CROSS JOIN operations
+         WHERE t.type = 'table' AND t.name NOT GLOB 'sqlite_*'
+           AND NOT EXISTS (SELECT 1 FROM sqlite_schema g WHERE g.type = 'trigger'
+               AND g.name = 'v11_' || op || '_' || t.name)",
+    )?;
+    let missing = statement
+        .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    for (table, op) in missing {
+        let name = table.replace('"', "\"\"");
+        tx.execute_batch(&format!(
+            r#"CREATE TRIGGER "v11_{op}_{name}" BEFORE {op} ON "{name}"
+               WHEN agentcottage_v11() <> 1 BEGIN SELECT RAISE(ABORT,'obsolete ledger client'); END;"#
+        ))?;
+    }
+    Ok(())
 }

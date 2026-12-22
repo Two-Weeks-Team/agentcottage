@@ -127,7 +127,9 @@ impl Ledger {
             if execution.cancelled_at.is_some() {
                 return Err(Error::M2PreparationCancelled);
             }
-            require_lease(anchor, clock()?)?;
+            let now = clock()?;
+            require_lease(anchor, now)?;
+            execution::require_intent_access(&tx, &execution, now)?;
             return Ok(execution.intent);
         }
         let now = clock()?;
