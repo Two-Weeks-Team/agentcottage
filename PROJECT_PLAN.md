@@ -1,5 +1,7 @@
 # AgentCottage Project Plan
 
+> This document describes the original design and the M0–M5 milestones, including the [M2 pilot](docs/m2/2026-12-08-pilot-results.md). For current work with MacLounge, use the [AC01–AC09 roadmap](README.md#roadmap) or the [joint development plan in Korean](docs/ROADMAP.md).
+
 | | |
 |---|---|
 | Project | AgentCottage |
