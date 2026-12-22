@@ -9,6 +9,8 @@ mod m2_origin;
 mod project_memory;
 mod settlement;
 mod team;
+#[cfg(unix)]
+pub mod team_bridge;
 pub mod team_wire;
 mod wiki;
 

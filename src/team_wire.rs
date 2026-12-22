@@ -40,7 +40,7 @@ fn choice<'de, D: Deserializer<'de>>(d: D) -> Result<Option<Choice>, D::Error> {
     Choice::deserialize(d).map(Some)
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct TeamEnvelopeV1 {
     pub schema: String,
@@ -68,7 +68,7 @@ pub struct TeamEnvelopeV1 {
     pub decision: Option<Choice>,
 }
 
-fn identifier(id: &str) -> bool {
+pub(crate) fn identifier(id: &str) -> bool {
     (1..=128).contains(&id.len())
         && id.as_bytes()[0].is_ascii_alphanumeric()
         && id
@@ -83,7 +83,7 @@ fn digest(s: &str) -> bool {
 }
 
 // Exact UTC seconds give one representation and chronological byte order.
-fn utc(time: &str) -> bool {
+pub(crate) fn utc(time: &str) -> bool {
     let bytes = time.as_bytes();
     if bytes.len() != 20
         || !bytes
@@ -152,6 +152,10 @@ pub(crate) fn install(tx: &Transaction<'_>) -> rusqlite::Result<()> {
         evidence_id INTEGER NOT NULL REFERENCES project_evidence(id)
     );
     CREATE INDEX IF NOT EXISTS team_request_operation ON team_requests(operation_id);
+    CREATE TABLE IF NOT EXISTS bridge_operations (
+        operation_id TEXT PRIMARY KEY NOT NULL,
+        state TEXT NOT NULL
+    );
     CREATE TABLE IF NOT EXISTS team_operation_devices (
         operation_id TEXT PRIMARY KEY NOT NULL,
         origin_device TEXT NOT NULL,
@@ -283,124 +287,135 @@ impl Ledger {
         s: &Session<'_>,
         e: &TeamEnvelopeV1,
     ) -> Result<Admission, WireError> {
-        validate(e)?;
-        if e.actor_id != s.actor.0
-            || e.role_id != s.role
-            || e.device_id != s.device
-            || e.assignment_epoch != s.assignment_epoch
-            || !utc(s.utc)
-            || s.utc >= e.expires_at.as_str()
-        {
-            return Err(WireError::Denied);
-        }
         let tx = self.write_transaction()?;
         let case = decision::active_case(&tx, &e.case_id, s.now)?;
         decision::require_owner(&case, s.actor)?;
-        if case.target != e.target_id || !crate::attention::case_attention_ready(&tx, &case, s.now)?
-        {
-            return Err(WireError::Denied);
-        }
-        let evidence: i64 = tx
-            .query_row(
-                "SELECT e.id FROM project_current e JOIN project_cases c USING(case_id)
+        let result = admit_on(&tx, s, e)?;
+        tx.commit()?;
+        Ok(result)
+    }
+}
+
+// The caller validates the owner or the live read-only team assignment
+// in this same transaction, before looking up even a replay.
+pub(crate) fn admit_on(
+    tx: &Transaction<'_>,
+    s: &Session<'_>,
+    e: &TeamEnvelopeV1,
+) -> Result<Admission, WireError> {
+    validate(e)?;
+    if e.actor_id != s.actor.0
+        || e.role_id != s.role
+        || e.device_id != s.device
+        || e.assignment_epoch != s.assignment_epoch
+        || !utc(s.utc)
+        || s.utc >= e.expires_at.as_str()
+    {
+        return Err(WireError::Denied);
+    }
+    let case = decision::active_case(tx, &e.case_id, s.now)?;
+    if case.target != e.target_id || !crate::attention::case_attention_ready(tx, &case, s.now)? {
+        return Err(WireError::Denied);
+    }
+    let evidence: i64 = tx
+        .query_row(
+            "SELECT e.id FROM project_current e JOIN project_cases c USING(case_id)
              WHERE c.case_id=?1 AND c.project_id=?2 AND c.room_id=?3
                AND e.revision=?4 AND lower(hex(e.digest))=?5",
-                params![
-                    e.case_id,
-                    e.project_id,
-                    e.room_id,
-                    e.revision,
-                    e.source_digest
-                ],
-                |r| r.get(0),
-            )
-            .optional()?
-            .ok_or(WireError::Denied)?;
-        if !matches!(
-            decision::resolve_source(&tx, &case, s.now)?,
-            Decision::Ready(_)
-        ) {
-            return Err(WireError::Denied);
-        }
-        let body = fingerprint(e)?;
-        // Pre-split receipts included a device string in the immutable
-        // tuple. They cannot tell us who decided, so retain that restriction.
-        // New receipts use null in that slot and separate device bindings.
-        let legacy: bool = tx.query_row(
-            "SELECT EXISTS (SELECT 1 FROM team_requests WHERE operation_id=?1)
-                AND NOT EXISTS (SELECT 1 FROM team_operation_devices WHERE operation_id=?1)",
-            [&e.operation_id],
+            params![
+                e.case_id,
+                e.project_id,
+                e.room_id,
+                e.revision,
+                e.source_digest
+            ],
             |r| r.get(0),
-        )?;
-        let effect = fingerprint(&(
-            &e.project_id,
-            &e.room_id,
-            &e.case_id,
-            e.revision,
-            e.assignment_epoch,
-            &e.actor_id,
-            legacy.then_some(&e.device_id),
-            &e.role_id,
-            &e.target_id,
-            &e.source_digest,
-            &e.target_digest,
-            &e.draft_digest,
-        ))?;
-        let operation = tx
-            .query_row(
-                "SELECT MIN(evidence_id), MAX(prepared), MIN(effect_digest=?2)
+        )
+        .optional()?
+        .ok_or(WireError::Denied)?;
+    if !matches!(
+        decision::resolve_source(tx, &case, s.now)?,
+        Decision::Ready(_)
+    ) {
+        return Err(WireError::Denied);
+    }
+    let body = fingerprint(e)?;
+    // Pre-split receipts included a device string in the immutable
+    // tuple. They cannot tell us who decided, so retain that restriction.
+    // New receipts use null in that slot and separate device bindings.
+    let legacy: bool = tx.query_row(
+        "SELECT EXISTS (SELECT 1 FROM team_requests WHERE operation_id=?1)
+                AND NOT EXISTS (SELECT 1 FROM team_operation_devices WHERE operation_id=?1)",
+        [&e.operation_id],
+        |r| r.get(0),
+    )?;
+    let effect = fingerprint(&(
+        &e.project_id,
+        &e.room_id,
+        &e.case_id,
+        e.revision,
+        e.assignment_epoch,
+        &e.actor_id,
+        legacy.then_some(&e.device_id),
+        &e.role_id,
+        &e.target_id,
+        &e.source_digest,
+        &e.target_digest,
+        &e.draft_digest,
+    ))?;
+    let operation = tx
+        .query_row(
+            "SELECT MIN(evidence_id), MAX(prepared), MIN(effect_digest=?2)
              FROM team_requests WHERE operation_id=?1 GROUP BY operation_id",
-                params![e.operation_id, effect],
-                |r| {
-                    Ok((
-                        r.get::<_, i64>(0)?,
-                        r.get::<_, bool>(1)?,
-                        r.get::<_, bool>(2)?,
-                    ))
-                },
-            )
-            .optional()?;
-        let (anchor, prepared) = match operation {
-            Some((_, _, false)) => return Err(WireError::Conflict),
-            Some((first, prepared, true)) => {
-                require_continuity(&tx, first, evidence, s.now)?;
-                (first, prepared)
-            }
-            None => (evidence, false),
-        };
-        if let Some(prior) = tx
-            .query_row(
-                "SELECT body_digest FROM team_requests WHERE request_id=?1",
-                [&e.request_id],
-                |r| r.get::<_, [u8; 32]>(0),
-            )
-            .optional()?
-        {
-            if prior != body {
-                return Err(WireError::Conflict);
-            }
-            return Ok(Admission::Replay);
+            params![e.operation_id, effect],
+            |r| {
+                Ok((
+                    r.get::<_, i64>(0)?,
+                    r.get::<_, bool>(1)?,
+                    r.get::<_, bool>(2)?,
+                ))
+            },
+        )
+        .optional()?;
+    let (anchor, prepared) = match operation {
+        Some((_, _, false)) => return Err(WireError::Conflict),
+        Some((first, prepared, true)) => {
+            require_continuity(tx, first, evidence, s.now)?;
+            (first, prepared)
         }
-        if !prepared && !matches!(e.action, Action::Inspect | Action::Prepare) {
+        None => (evidence, false),
+    };
+    if let Some(prior) = tx
+        .query_row(
+            "SELECT body_digest FROM team_requests WHERE request_id=?1",
+            [&e.request_id],
+            |r| r.get::<_, [u8; 32]>(0),
+        )
+        .optional()?
+    {
+        if prior != body {
             return Err(WireError::Conflict);
         }
-        if !legacy {
-            bind_device(&tx, e, operation.is_some())?;
-        }
-        tx.execute(
-            "INSERT INTO team_requests
+        return Ok(Admission::Replay);
+    }
+    if !prepared && !matches!(e.action, Action::Inspect | Action::Prepare) {
+        return Err(WireError::Conflict);
+    }
+    if !legacy {
+        bind_device(tx, e, operation.is_some())?;
+    }
+    tx.execute(
+        "INSERT INTO team_requests
                 (request_id,operation_id,prepared,body_digest,effect_digest,evidence_id)
              VALUES (?1,?2,?3,?4,?5,?6)",
-            params![
-                e.request_id,
-                e.operation_id,
-                e.action == Action::Prepare,
-                body,
-                effect,
-                anchor
-            ],
-        )?;
-        tx.commit()?;
-        Ok(Admission::New)
-    }
+        params![
+            e.request_id,
+            e.operation_id,
+            e.action == Action::Prepare,
+            body,
+            effect,
+            anchor
+        ],
+    )?;
+    Ok(Admission::New)
 }
