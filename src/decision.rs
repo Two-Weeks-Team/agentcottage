@@ -206,6 +206,14 @@ pub(crate) fn record_approval(
     if inserted == 0 {
         return Err(Error::CaseApprovalExists);
     }
+    // A later grant for the same document is not authority for this share.
+    connection.execute(
+        "DELETE FROM wiki_approval_reads WHERE approval_id=?1
+        AND EXISTS(SELECT 1 FROM project_cases WHERE case_id=?2)
+        AND grant_id NOT IN (SELECT b.grant_id FROM project_reads b
+            JOIN project_current e ON e.id=b.evidence_id WHERE e.case_id=?2)",
+        params![request.id, request.case_id],
+    )?;
     Ok(())
 }
 
@@ -338,6 +346,9 @@ pub(crate) fn resolve_source(
         WikiOperation::Read,
         now,
     )?;
+    if let Some(decision) = crate::project_memory::resolve(connection, case, now)? {
+        return Ok(decision);
+    }
     let mut statement = connection.prepare(
         "WITH effective AS (
             SELECT revision, body, observed_at FROM source_observations
