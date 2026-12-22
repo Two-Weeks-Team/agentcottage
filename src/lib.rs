@@ -6,8 +6,10 @@ mod claim;
 mod decision;
 mod execution;
 mod m2_origin;
+mod project_memory;
 mod settlement;
 mod team;
+pub mod team_wire;
 mod wiki;
 
 pub use appointment::*;
@@ -18,6 +20,7 @@ pub use claim::*;
 pub use decision::*;
 pub use execution::*;
 pub use m2_origin::*;
+pub use project_memory::*;
 pub use settlement::*;
 pub use team::*;
 pub use wiki::*;
@@ -38,6 +41,7 @@ const M2_ENROLLMENT_SCHEMA_VERSION: i64 = 10;
 // Opt in only on team admission. Older clients must
 // reject those ledgers instead of ignoring the additional authority checks.
 const TEAM_SCHEMA_VERSION: i64 = 11;
+const PROJECT_SCHEMA_VERSION: i64 = 12;
 
 #[derive(Debug, Clone)]
 pub struct FixtureCaller(String);
@@ -92,6 +96,12 @@ impl Ledger {
             |_| Ok(1_i64),
         )?;
         let mut ledger = Self { connection };
+        ledger.connection.create_scalar_function(
+            "agentcottage_v12",
+            0,
+            FunctionFlags::SQLITE_UTF8 | FunctionFlags::SQLITE_INNOCUOUS,
+            |_| Ok(1_i64),
+        )?;
         let tx = ledger.write_transaction()?;
         let version: i64 = tx.pragma_query_value(None, "user_version", |row| row.get(0))?;
         if version == 0 {
@@ -106,7 +116,7 @@ impl Ledger {
                 return Err(Error::UnsupportedSchema(version));
             }
             tx.execute_batch(include_str!("schema.sql"))?;
-        } else if !(BASELINE_SCHEMA_VERSION..=TEAM_SCHEMA_VERSION).contains(&version) {
+        } else if !(BASELINE_SCHEMA_VERSION..=PROJECT_SCHEMA_VERSION).contains(&version) {
             return Err(Error::UnsupportedSchema(version));
         }
         if version < DECISION_SCHEMA_VERSION {
@@ -137,7 +147,9 @@ impl Ledger {
         if !tx.table_exists(None, "wiki_approval_reads")? {
             tx.execute_batch(include_str!("wiki_access.sql"))?;
         }
-        if version == TEAM_SCHEMA_VERSION {
+        project_memory::install(&tx)?;
+        team_wire::install(&tx)?;
+        if version >= TEAM_SCHEMA_VERSION {
             tx.prepare("SELECT appointment_id, epoch, max_units FROM team_admissions LIMIT 0")?;
             tx.prepare("SELECT approval_id, appointment_id FROM team_plan_observers LIMIT 0")?;
             install_write_fence(&tx)?;
@@ -302,7 +314,7 @@ pub enum Error {
 
 fn team_schema(connection: &Connection) -> rusqlite::Result<bool> {
     connection.pragma_query_value(None, "user_version", |r| {
-        Ok(r.get::<_, i64>(0)? == TEAM_SCHEMA_VERSION)
+        Ok(r.get::<_, i64>(0)? >= TEAM_SCHEMA_VERSION)
     })
 }
 
@@ -338,21 +350,29 @@ fn install_write_fence(tx: &Transaction<'_>) -> rusqlite::Result<()> {
             PRIMARY KEY(execution_id, appointment_id)
         );",
     )?;
+    let version: i64 = tx.pragma_query_value(None, "user_version", |r| r.get(0))?;
+    let marker = if version == PROJECT_SCHEMA_VERSION {
+        "v12"
+    } else {
+        "v11"
+    };
     let mut statement = tx.prepare(
         "WITH operations(op) AS (VALUES ('INSERT'), ('UPDATE'), ('DELETE'))
          SELECT t.name, op FROM sqlite_schema t CROSS JOIN operations
          WHERE t.type = 'table' AND t.name NOT GLOB 'sqlite_*'
            AND NOT EXISTS (SELECT 1 FROM sqlite_schema g WHERE g.type = 'trigger'
-               AND g.name = 'v11_' || op || '_' || t.name)",
+               AND g.name = ?1 || '_' || op || '_' || t.name)",
     )?;
     let missing = statement
-        .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?
+        .query_map([marker], |r| {
+            Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?))
+        })?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     for (table, op) in missing {
         let name = table.replace('"', "\"\"");
         tx.execute_batch(&format!(
-            r#"CREATE TRIGGER "v11_{op}_{name}" BEFORE {op} ON "{name}"
-               WHEN agentcottage_v11() <> 1 BEGIN SELECT RAISE(ABORT,'obsolete ledger client'); END;"#
+            r#"CREATE TRIGGER "{marker}_{op}_{name}" BEFORE {op} ON "{name}"
+               WHEN agentcottage_{marker}() <> 1 BEGIN SELECT RAISE(ABORT,'obsolete ledger client'); END;"#
         ))?;
     }
     Ok(())
