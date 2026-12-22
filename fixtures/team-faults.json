@@ -1,0 +1,14 @@
+[
+  {"case":"normal",         "status":"verified","effects":1},
+  {"case":"duplicate",      "status":"verified","effects":1},
+  {"case":"response_lost",  "status":"verified","effects":1},
+  {"case":"reject",         "status":"denied",  "effects":0},
+  {"case":"revoke",         "status":"cancelled","effects":0},
+  {"case":"old_revision",   "status":"denied",  "effects":0},
+  {"case":"expired",        "status":"denied",  "effects":0},
+  {"case":"changed_target", "status":"denied",  "effects":0},
+  {"case":"other_device",   "status":"denied",  "effects":0},
+  {"case":"revoked_grant",  "status":"denied",  "effects":0},
+  {"case":"source_conflict","status":"held",    "effects":0},
+  {"case":"no_observer",    "status":"unknown", "effects":1}
+]

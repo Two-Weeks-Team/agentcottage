@@ -197,6 +197,10 @@ pub(crate) fn record_effect_report_on(
             ("mismatch", None, Some(digest))
         }
         EffectFinding::AuthoritativeAbsence(proof) if !proof.trim().is_empty() => {
+            // A lost response or missing file cannot prove absence of a write.
+            if execution::document_start(tx, &report.execution_id)? {
+                return Err(Error::InvalidEffectReport);
+            }
             ("absent", Some(proof), None)
         }
         _ => return Err(Error::InvalidEffectReport),

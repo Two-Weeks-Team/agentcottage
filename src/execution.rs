@@ -77,53 +77,8 @@ impl Ledger {
         plan: &ExecutionPlan,
         now: i64,
     ) -> Result<(), Error> {
-        if plan.max_units < 0 {
-            return Err(Error::BudgetExceeded);
-        }
-        if plan.effect_digest == approval.target.digest {
-            return Err(Error::EffectMismatch);
-        }
         let tx = self.write_transaction()?;
-        decision::record_approval(&tx, owner, approval, now)?;
-        appointment::bind_plan_scope(&tx, approval, plan, now)?;
-        let executor: String = tx.query_row(
-            "SELECT principal FROM case_start_grants WHERE id = ?1",
-            [&approval.grant_id],
-            |row| row.get(0),
-        )?;
-        if plan.observer == executor {
-            return Err(Error::ObserverDenied);
-        }
-        let limit: i64 = tx
-            .query_row(
-                "SELECT unit_limit FROM execution_budgets WHERE id = ?1 AND owner = ?2",
-                params![plan.budget_id, owner.0],
-                |row| row.get(0),
-            )
-            .optional()?
-            .ok_or(Error::BudgetUnavailable)?;
-        if plan.max_units > limit {
-            return Err(Error::BudgetExceeded);
-        }
-
-        let target = &plan.native_target;
-        tx.execute(
-            "INSERT INTO execution_plans
-                (approval_id, device, provider, session, physical_id, budget_id,
-                 max_units, observer, effect_digest)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
-            params![
-                approval.id,
-                target.device,
-                target.provider,
-                target.session,
-                target.physical_id,
-                plan.budget_id,
-                plan.max_units,
-                plan.observer,
-                plan.effect_digest,
-            ],
-        )?;
+        approve_on(&tx, owner, approval, plan, now)?;
         tx.commit()?;
         Ok(())
     }
@@ -217,6 +172,16 @@ impl Ledger {
     }
 }
 
+// A missing write record must not turn a started bridge operation into a
+// generic fixture eligible for settlement on a caller-supplied digest.
+pub(crate) fn document_start(tx: &Transaction<'_>, id: &str) -> rusqlite::Result<bool> {
+    tx.query_row(
+        "SELECT EXISTS(SELECT 1 FROM team_writes WHERE execution_id=?1)
+         OR EXISTS(SELECT 1 FROM bridge_operations
+                   WHERE operation_id=substr(?1,6) AND json_extract(state,'$.start.execution_id')=?1)",
+        [id], |r| r.get(0))
+}
+
 pub(crate) fn observe_effect_on(
     tx: &Transaction<'_>,
     observer: &FixtureCaller,
@@ -240,6 +205,12 @@ pub(crate) fn observe_effect_on(
     }
     if let Some(receipt) = effect_receipt(tx, id)? {
         return Ok(EffectAttempt::Replay(receipt));
+    }
+    if document_start(tx, id)? {
+        #[cfg(unix)]
+        crate::team_document::verify(tx, &execution)?;
+        #[cfg(not(unix))]
+        return Err(Error::EffectMismatch);
     }
     if settlement::has_authoritative_absence(tx, id)? {
         return Err(Error::InvalidTransition);
@@ -584,5 +555,61 @@ pub(crate) fn require_observer(
     {
         return Err(Error::EffectMismatch);
     }
+    Ok(())
+}
+
+pub(crate) fn approve_on(
+    tx: &Transaction<'_>,
+    owner: &FixtureCaller,
+    approval: &CaseApproval,
+    plan: &ExecutionPlan,
+    now: i64,
+) -> Result<(), Error> {
+    if plan.max_units < 0 {
+        return Err(Error::BudgetExceeded);
+    }
+    if plan.effect_digest == approval.target.digest {
+        return Err(Error::EffectMismatch);
+    }
+    decision::record_approval(tx, owner, approval, now)?;
+    appointment::bind_plan_scope(tx, approval, plan, now)?;
+    let executor: String = tx.query_row(
+        "SELECT principal FROM case_start_grants WHERE id = ?1",
+        [&approval.grant_id],
+        |row| row.get(0),
+    )?;
+    if plan.observer == executor {
+        return Err(Error::ObserverDenied);
+    }
+    let limit: i64 = tx
+        .query_row(
+            "SELECT unit_limit FROM execution_budgets WHERE id = ?1 AND owner = ?2",
+            params![plan.budget_id, owner.0],
+            |row| row.get(0),
+        )
+        .optional()?
+        .ok_or(Error::BudgetUnavailable)?;
+    if plan.max_units > limit {
+        return Err(Error::BudgetExceeded);
+    }
+
+    let target = &plan.native_target;
+    tx.execute(
+        "INSERT INTO execution_plans
+                (approval_id, device, provider, session, physical_id, budget_id,
+                 max_units, observer, effect_digest)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+        params![
+            approval.id,
+            target.device,
+            target.provider,
+            target.session,
+            target.physical_id,
+            plan.budget_id,
+            plan.max_units,
+            plan.observer,
+            plan.effect_digest,
+        ],
+    )?;
     Ok(())
 }

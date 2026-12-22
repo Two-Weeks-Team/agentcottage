@@ -9,6 +9,10 @@ mod m2_origin;
 mod project_memory;
 mod settlement;
 mod team;
+#[cfg(unix)]
+pub mod team_bridge;
+#[cfg(unix)]
+mod team_document;
 pub mod team_wire;
 mod wiki;
 
@@ -42,6 +46,7 @@ const M2_ENROLLMENT_SCHEMA_VERSION: i64 = 10;
 // reject those ledgers instead of ignoring the additional authority checks.
 const TEAM_SCHEMA_VERSION: i64 = 11;
 const PROJECT_SCHEMA_VERSION: i64 = 12;
+const DOCUMENT_SCHEMA_VERSION: i64 = 13;
 
 #[derive(Debug, Clone)]
 pub struct FixtureCaller(String);
@@ -102,6 +107,12 @@ impl Ledger {
             FunctionFlags::SQLITE_UTF8 | FunctionFlags::SQLITE_INNOCUOUS,
             |_| Ok(1_i64),
         )?;
+        ledger.connection.create_scalar_function(
+            "agentcottage_v13",
+            0,
+            FunctionFlags::SQLITE_UTF8 | FunctionFlags::SQLITE_INNOCUOUS,
+            |_| Ok(1_i64),
+        )?;
         let tx = ledger.write_transaction()?;
         let version: i64 = tx.pragma_query_value(None, "user_version", |row| row.get(0))?;
         if version == 0 {
@@ -116,7 +127,7 @@ impl Ledger {
                 return Err(Error::UnsupportedSchema(version));
             }
             tx.execute_batch(include_str!("schema.sql"))?;
-        } else if !(BASELINE_SCHEMA_VERSION..=PROJECT_SCHEMA_VERSION).contains(&version) {
+        } else if !(BASELINE_SCHEMA_VERSION..=DOCUMENT_SCHEMA_VERSION).contains(&version) {
             return Err(Error::UnsupportedSchema(version));
         }
         if version < DECISION_SCHEMA_VERSION {
@@ -149,6 +160,15 @@ impl Ledger {
         }
         project_memory::install(&tx)?;
         team_wire::install(&tx)?;
+        tx.execute_batch(
+            "CREATE TABLE IF NOT EXISTS team_writes(
+              execution_id TEXT PRIMARY KEY NOT NULL REFERENCES execution_outbox(id),
+              operation_id TEXT NOT NULL UNIQUE REFERENCES bridge_operations(operation_id),
+              directory TEXT NOT NULL, original TEXT NOT NULL,
+              staged TEXT, attempts INTEGER NOT NULL DEFAULT 0 CHECK(attempts IN (0,1)),
+              CHECK((attempts=0)=(staged IS NULL))
+            );",
+        )?;
         if version >= TEAM_SCHEMA_VERSION {
             tx.prepare("SELECT appointment_id, epoch, max_units FROM team_admissions LIMIT 0")?;
             tx.prepare("SELECT approval_id, appointment_id FROM team_plan_observers LIMIT 0")?;
@@ -351,7 +371,9 @@ fn install_write_fence(tx: &Transaction<'_>) -> rusqlite::Result<()> {
         );",
     )?;
     let version: i64 = tx.pragma_query_value(None, "user_version", |r| r.get(0))?;
-    let marker = if version == PROJECT_SCHEMA_VERSION {
+    let marker = if version == DOCUMENT_SCHEMA_VERSION {
+        "v13"
+    } else if version == PROJECT_SCHEMA_VERSION {
         "v12"
     } else {
         "v11"

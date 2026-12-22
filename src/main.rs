@@ -8,6 +8,7 @@ Agent collaboration local fixture
 
 Usage: agent-collaboration-baseline demo --state <PATH>
        agent-collaboration-baseline m2 --help
+       agent-collaboration-baseline bridge --stdio  (paired parent only)
        agent-collaboration-baseline --help
 
 The demo creates a fresh SQLite file at PATH. Its parent directory must
@@ -17,6 +18,13 @@ exist. Use a different path for each run.
 fn main() -> ExitCode {
     let arguments = env::args_os().skip(1).collect::<Vec<_>>();
     match arguments.as_slice() {
+        #[cfg(unix)]
+        [name, flag] if name == "bridge" && flag == "--stdio" => {
+            if team_bridge::serve_stdio().is_err() {
+                eprintln!("Team bridge held: paired parent pipes required.");
+                return ExitCode::from(2);
+            }
+        }
         [] => print!("{HELP}"),
         [help] if help == "--help" || help == "-h" || help == "help" => print!("{HELP}"),
         [command, rest @ ..] if command == "m2" => return m2::main(rest),
