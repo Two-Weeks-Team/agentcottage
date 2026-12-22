@@ -255,18 +255,36 @@ fn authorize(
     p: &Parent,
     f: &Frame,
     case: &decision::ActiveCase,
+    started_status: Option<&str>,
 ) -> Result<(), WireError> {
     let e = &f.expected;
+    crate::handoff::require_accepted_case(tx, &p.appointment_id, &e.case_id)?;
     let owner = p.role_id == "owner";
     let role = if owner { "executor" } else { &p.role_id };
+    // Only status of an existing start can survive the executor cutoff.
+    // An attached observer must still pass its own session, appointment,
+    // case and execution checks in Observer::observe.
+    let handoff_status = owner
+        && started_status.is_some()
+        && f.confirmation.is_none()
+        && tx.table_exists(None, "team_offers")?
+        && tx.query_row(
+            "SELECT EXISTS(SELECT 1 FROM team_offers h JOIN execution_outbox x ON x.id=?3
+             WHERE h.predecessor=?1 AND h.case_id=?2 AND x.started_at<=h.offered_at
+               AND h.offered_at<=?4)",
+            params![p.appointment_id, e.case_id, started_status, f.now],
+            |row| row.get::<_, bool>(0),
+        )?;
     let live = tx
         .query_row(
             "SELECT a.issued_epoch, a.principal FROM appointments a
-         JOIN roles r ON r.id=a.role_id AND r.epoch=a.issued_epoch
+         JOIN roles r ON r.id=a.role_id
          JOIN team_admissions t ON t.appointment_id=a.id AND t.epoch=a.issued_epoch
          WHERE a.id=?1 AND a.role_id=?2 AND r.owner=?3 AND r.purpose=?4
            AND r.device=?5 AND r.physical_id=?6 AND r.target_id=?7
-           AND a.state='active' AND a.issued_at<=?8 AND a.valid_from<=?8 AND ?8<a.valid_until",
+           AND ((a.state='active' AND r.epoch=a.issued_epoch)
+                OR (?9 AND a.state IN ('suspended','offboarded')))
+           AND a.issued_at<=?8 AND a.valid_from<=?8 AND ?8<a.valid_until",
             params![
                 p.appointment_id,
                 role,
@@ -275,7 +293,8 @@ fn authorize(
                 p.machine,
                 p.physical_id,
                 e.target_id,
-                f.now
+                f.now,
+                handoff_status
             ],
             |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)),
         )
@@ -418,7 +437,6 @@ fn submit(db: &mut Ledger, p: &Parent, f: &Frame) -> Result<Reply, WireError> {
     };
     let tx = db.write_transaction()?;
     let case = decision::active_case(&tx, &e.case_id, f.now)?;
-    authorize(&tx, p, f, &case)?;
     let previous: Option<String> = tx
         .query_row(
             "SELECT state FROM bridge_operations WHERE operation_id=?1",
@@ -453,6 +471,7 @@ fn submit(db: &mut Ledger, p: &Parent, f: &Frame) -> Result<Reply, WireError> {
         }
     };
     let started_status = op.recovery_id(e.action);
+    authorize(&tx, p, f, &case, started_status)?;
     if started_status.is_none()
         && (!matches!(
             decision::resolve_source(&tx, &case, f.now)?,
@@ -552,4 +571,31 @@ fn submit(db: &mut Ledger, p: &Parent, f: &Frame) -> Result<Reply, WireError> {
         status: op.status,
         replay,
     })
+}
+
+/// Local adapter boundary. This does not extend the team.v1 parser or enable
+/// new stdin commands. Both peers must explicitly negotiate each capability.
+pub struct TeamExtensions {
+    handoff: bool,
+    skill: bool,
+}
+
+impl TeamExtensions {
+    pub fn from_trusted_adapter(local: &[&str], peer: &[&str]) -> Self {
+        let both = |name| local.contains(&name) && peer.contains(&name);
+        Self {
+            skill: both("import_skill"),
+            handoff: both("handoff_offer") && both("handoff_accept"),
+        }
+    }
+    pub(crate) fn require_skill(&self) -> Result<(), crate::Error> {
+        self.skill
+            .then_some(())
+            .ok_or(crate::Error::AppointmentScopeMismatch)
+    }
+    pub(crate) fn require_handoff(&self) -> Result<(), crate::Error> {
+        self.handoff
+            .then_some(())
+            .ok_or(crate::Error::AppointmentScopeMismatch)
+    }
 }

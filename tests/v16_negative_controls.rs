@@ -157,7 +157,12 @@ fn frozen_v16_cases_reject_all_seven_weakenings() {
     for control in CONTROLS {
         let copy = scratch.path().join(control.variant);
         fs::create_dir(&copy).unwrap();
-        for file in ["Cargo.toml", "Cargo.lock"] {
+        fs::create_dir(copy.join("fixtures")).unwrap();
+        for file in [
+            "Cargo.toml",
+            "Cargo.lock",
+            "fixtures/skill-checklist-v1.json",
+        ] {
             fs::copy(product.join(file), copy.join(file)).unwrap();
         }
         for directory in ["src", "tests"] {

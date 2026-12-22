@@ -1,0 +1,11 @@
+{
+  "id": "release-checklist",
+  "version": 1,
+  "role": "reviewer",
+  "permissions": [],
+  "items": [
+    "Compare the candidate revision with the reviewed revision.",
+    "Check the test results and list unverified cases.",
+    "Confirm that the release notes describe recovery limits."
+  ]
+}

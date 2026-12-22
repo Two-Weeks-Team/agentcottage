@@ -89,8 +89,9 @@ pub(crate) fn binding(
     }
     let directory = identity(&fs::metadata(".")?);
     let original = identity(&exact_file(BEFORE)?.metadata()?);
-    tx.query_row(
-        "SELECT g.id,a.principal,o.principal,o.id,z.id,r.budget_id,r.device,r.physical_id
+    let binding = tx
+        .query_row(
+            "SELECT g.id,a.principal,o.principal,o.id,z.id,r.budget_id,r.device,r.physical_id
         FROM appointments a JOIN roles r ON r.id=a.role_id
         JOIN appointment_grants b ON b.appointment_id=a.id AND b.epoch=r.epoch
         JOIN case_start_grants g ON g.id=b.grant_id AND g.principal=a.principal
@@ -105,28 +106,30 @@ pub(crate) fn binding(
           AND z.can_execute=1 AND z.valid_from<=?3 AND ?3<z.valid_until
           AND o.state='active' AND o.issued_at<=?3 AND o.valid_from<=?3 AND ?3<o.valid_until
         ORDER BY g.id,z.id LIMIT 1",
-        params![assignment, e.case_id, now],
-        |r| {
-            Ok(Binding {
-                directory,
-                original,
-                grant: r.get(0)?,
-                worker: r.get(1)?,
-                observer: r.get(2)?,
-                observer_assignment: r.get(3)?,
-                route: r.get(4)?,
-                budget: r.get(5)?,
-                native: NativeTarget {
-                    device: r.get(6)?,
-                    provider: "team.v1".into(),
-                    session: assignment.into(),
-                    physical_id: r.get(7)?,
-                },
-            })
-        },
-    )
-    .optional()?
-    .ok_or(Error::CaseGrantDenied)
+            params![assignment, e.case_id, now],
+            |r| {
+                Ok(Binding {
+                    directory,
+                    original,
+                    grant: r.get(0)?,
+                    worker: r.get(1)?,
+                    observer: r.get(2)?,
+                    observer_assignment: r.get(3)?,
+                    route: r.get(4)?,
+                    budget: r.get(5)?,
+                    native: NativeTarget {
+                        device: r.get(6)?,
+                        provider: "team.v1".into(),
+                        session: assignment.into(),
+                        physical_id: r.get(7)?,
+                    },
+                })
+            },
+        )
+        .optional()?
+        .ok_or(Error::CaseGrantDenied)?;
+    crate::handoff::require_accepted_case(tx, &binding.observer_assignment, &e.case_id)?;
+    Ok(binding)
 }
 fn hex(bytes: &[u8]) -> String {
     use std::fmt::Write;
@@ -201,8 +204,7 @@ pub(crate) fn start(
     )?;
     // A v12 client cannot distinguish a fixture observation from a
     // document that requires an independently inspected operation marker.
-    tx.pragma_update(None, "user_version", crate::DOCUMENT_SCHEMA_VERSION)?;
-    crate::install_write_fence(tx)?;
+    crate::require_schema_version(tx, crate::DOCUMENT_SCHEMA_VERSION)?;
     Ok(Start {
         execution_id: receipt.execution_id,
         started_at: receipt.started_at,
