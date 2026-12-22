@@ -577,14 +577,21 @@ fn submit(db: &mut Ledger, p: &Parent, f: &Frame) -> Result<Reply, WireError> {
 /// new stdin commands. Both peers must explicitly negotiate each capability.
 pub struct TeamExtensions {
     handoff: bool,
+    skill: bool,
 }
 
 impl TeamExtensions {
     pub fn from_trusted_adapter(local: &[&str], peer: &[&str]) -> Self {
         let both = |name| local.contains(&name) && peer.contains(&name);
         Self {
+            skill: both("import_skill"),
             handoff: both("handoff_offer") && both("handoff_accept"),
         }
+    }
+    pub(crate) fn require_skill(&self) -> Result<(), crate::Error> {
+        self.skill
+            .then_some(())
+            .ok_or(crate::Error::AppointmentScopeMismatch)
     }
     pub(crate) fn require_handoff(&self) -> Result<(), crate::Error> {
         self.handoff

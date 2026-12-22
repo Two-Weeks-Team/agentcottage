@@ -9,6 +9,8 @@ mod handoff;
 mod m2_origin;
 mod project_memory;
 mod settlement;
+#[cfg(unix)]
+mod skill_transfer;
 mod team;
 #[cfg(unix)]
 pub mod team_bridge;
@@ -28,6 +30,8 @@ pub use handoff::*;
 pub use m2_origin::*;
 pub use project_memory::*;
 pub use settlement::*;
+#[cfg(unix)]
+pub use skill_transfer::*;
 pub use team::*;
 pub use wiki::*;
 
