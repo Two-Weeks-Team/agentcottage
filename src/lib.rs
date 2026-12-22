@@ -6,6 +6,7 @@ mod claim;
 mod decision;
 mod execution;
 mod m2_origin;
+mod project_memory;
 mod settlement;
 mod team;
 mod wiki;
@@ -18,6 +19,7 @@ pub use claim::*;
 pub use decision::*;
 pub use execution::*;
 pub use m2_origin::*;
+pub use project_memory::*;
 pub use settlement::*;
 pub use team::*;
 pub use wiki::*;
@@ -137,6 +139,7 @@ impl Ledger {
         if !tx.table_exists(None, "wiki_approval_reads")? {
             tx.execute_batch(include_str!("wiki_access.sql"))?;
         }
+        project_memory::install(&tx)?;
         if version == TEAM_SCHEMA_VERSION {
             tx.prepare("SELECT appointment_id, epoch, max_units FROM team_admissions LIMIT 0")?;
             tx.prepare("SELECT approval_id, appointment_id FROM team_plan_observers LIMIT 0")?;
