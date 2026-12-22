@@ -32,3 +32,20 @@ cargo test --offline --locked --test deadline_fixture deadline_fixture -- --exac
 Expect `fixtures/deadline-v1.json: OK` and one passing test. The test also changes each input date in memory and verifies that each change breaks the checksum. If the check fails, compare the fixture and checksum against the same reviewed commit before trying again.
 
 In [due-01](../fixtures/deadline-v1.json), revision 1 gives December 22, 2026. Revision 2 moves the deadline to December 27, 2026. The proposed change awaits a decision (`awaiting_decision`), with **zero** document writes. These are expected values for a later integration. The demo only exercises the two local note effects above.
+
+## Run the pull request checks
+
+The [verify job](../.github/workflows/verify.yml) runs on pull requests and pushes to main with Rust 1.95.0 and read-only repository access. With that toolchain installed and the dependencies fetched, run the checks offline in a subshell.
+
+```sh
+(
+  set -e
+  export CARGO_NET_OFFLINE=true
+  cargo fmt --all -- --check
+  cargo clippy --locked --all-targets -- -D warnings
+  cargo test --locked
+  cargo test --locked --features v16-negative-controls --test v16_negative_controls
+)
+```
+
+All four commands should exit successfully. The last command enables the controls that exercise rejection cases. Check that the runner selected tests and reported zero failures. If a check fails, [report a synthetic reproduction](../CONTRIBUTING.md).
