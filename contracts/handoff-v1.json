@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HandoffV1",
+  "description": "Owner-reviewed snapshot. No authority is conferred. Times use the ledger clock. open_items and execution_id are an offer-time snapshot. Consult the ledger for current status.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_id", "epoch", "goal", "refs", "restrictions", "open_items", "execution_id"],
+  "properties": {
+    "case_id": { "type": "string", "minLength": 1 },
+    "epoch": { "type": "integer", "minimum": 1 },
+    "goal": { "const": "review_scoped_change" },
+    "refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "source_id", "revision", "digest", "expires_at"],
+        "properties": {
+          "case_id": { "type": "string", "minLength": 1 },
+          "source_id": { "type": "string", "minLength": 1 },
+          "revision": { "type": "integer", "minimum": 1 },
+          "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "expires_at": { "type": "integer" }
+        }
+      }
+    },
+    "restrictions": { "const": ["no_inherited_approval", "no_repeat_execution"] },
+    "open_items": { "type": "array", "description": "Readback and cost settlement are independent. Never infer either from the ID alone." },
+    "execution_id": { "type": ["string", "null"], "minLength": 1 }
+  },
+  "if": { "properties": { "execution_id": { "type": "null" } } },
+  "then": { "properties": { "open_items": { "const": ["review_required"] } } },
+  "else": {
+    "properties": {
+      "open_items": {
+        "enum": [
+          ["review_required", "await_independent_readback"],
+          ["review_required", "await_cost_settlement"],
+          ["review_required", "await_independent_readback", "await_cost_settlement"]
+        ]
+      }
+    }
+  }
+}
