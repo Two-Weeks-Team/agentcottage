@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 394" width="1040" height="394" role="img" aria-labelledby="title description">
+  <title id="title">One README change across two Macs</title>
+  <desc id="description">In one pilot, the MacBook Pro authorized a 77-byte append on the Mac mini. After withholding the reply, the receiver recovered it from its journal. An observer read the changed file and the successor accepted the handoff.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#102539"/>
+      <stop offset="1" stop-color="#0b1a2c"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".25" y2="1">
+      <stop stop-color="#e7f2f9"/>
+      <stop offset="1" stop-color="#8faabd"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.2" fill="#355168"/>
+    </pattern>
+    <path id="check" d="M-6 0l4 4 8-9" fill="none" stroke="#102539" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <rect width="1040" height="394" fill="url(#paper)" rx="20"/>
+  <rect width="1040" height="394" fill="url(#dots)" rx="20" opacity=".42"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#f3f8fc">
+    <g font-size="17" font-weight="bold" letter-spacing="2">
+      <path d="M34 40l13-11 13 11v13H34z" fill="#76e4ca"/>
+      <path d="M44 53v-9h6v9" fill="#143346"/>
+      <text x="75" y="48">AGENTCOTTAGE</text>
+      <text x="1006" y="48" text-anchor="end" fill="#adc4d6">TWO-MAC PILOT  /  ONE RUN</text>
+    </g>
+    <path d="M34 72H1006M34 310H1006" fill="none" stroke="#3a5266"/>
+    <!-- The coordinator and the receiver are distinct hosts. -->
+    <g transform="translate(138 159)">
+      <rect x="-68" y="-45" width="136" height="88" rx="8" fill="#081522" stroke="url(#metal)" stroke-width="4"/>
+      <rect x="-59" y="-36" width="118" height="70" rx="3" fill="#19364b"/>
+      <g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-43-19l9 8-9 8m18 0h25" stroke="#80e8d1"/>
+        <path d="M-43 12h51m10 0h22" stroke="#87a8bf"/>
+      </g>
+      <path d="M-84 43h168q-2 10-14 10H-70q-12 0-14-10" fill="url(#metal)"/>
+      <path d="M-16 44h32l-4 4h-24z" fill="#607c94"/>
+    </g>
+    <g transform="translate(902 165)">
+      <path d="M-68-4l16-28q4-7 14-7h76q10 0 14 7L68-4z" fill="url(#metal)"/>
+      <rect x="-68" y="-9" width="136" height="46" rx="12" fill="url(#metal)"/>
+      <rect x="-49" y="10" width="19" height="7" rx="3.5" fill="#1d3549"/>
+      <rect x="-23" y="10" width="19" height="7" rx="3.5" fill="#1d3549"/>
+      <circle cx="46" cy="14" r="4" fill="#fff"/>
+      <path d="M-48 37h96l-6 6h-84z" fill="#567188"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="25" font-weight="bold">
+        <text x="138" y="252">MacBook Pro</text>
+        <text x="902" y="252">Mac mini</text>
+      </g>
+      <g font-size="19" fill="#bdd1e1">
+        <text x="138" y="280">Owner · Successor</text>
+        <text x="902" y="280">Executor · Observer</text>
+      </g>
+      <g font-size="22" font-weight="bold">
+        <text x="520" y="110">Authorize one edit</text>
+        <text x="520" y="163" fill="#ffc589">Withhold the reply after writing</text>
+        <text x="520" y="216">Recover the original receipt</text>
+        <text x="520" y="269">Verify the file independently</text>
+      </g>
+    </g>
+    <g fill="none" stroke-width="3" stroke-linecap="round">
+      <path d="M265 124H775m-12-8 12 8-12 8" stroke="#85bfee"/>
+      <path d="M775 177H286" stroke="#ffc589" stroke-dasharray="7 8"/>
+      <path d="M259 170l14 14m0-14-14 14" stroke="#ffc589" stroke-width="4"/>
+      <path d="M775 230H265m12-8-12 8 12 8M775 283H265m12-8-12 8 12 8" stroke="#76e4ca"/>
+    </g>
+    <g transform="translate(35 344)">
+      <path d="M0-9h16l8 8v23H0zM16-9v9h8M6 8h12M6 14h8" fill="none" stroke="#bfd2df" stroke-width="2.2" stroke-linejoin="round"/>
+      <text x="39" y="15" font-size="23" font-family="Menlo, Consolas, monospace">README.md</text>
+      <g font-size="23">
+        <text x="210" y="15" fill="#c2d5e5">3,092 bytes</text>
+        <text x="362" y="15" fill="#76e4ca" font-weight="bold">+ 77</text>
+        <text x="449" y="15">= 3,169 bytes</text>
+        <circle cx="724" cy="7" r="13" fill="#76e4ca"/>
+        <use href="#check" x="724" y="7"/>
+        <text x="753" y="15" font-weight="bold" fill="#76e4ca">Handoff accepted</text>
+      </g>
+    </g>
+  </g>
+</svg>
