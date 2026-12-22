@@ -1,5 +1,6 @@
 use crate::{
-    CaseStartGrant, Error, ExecutionPlan, FixtureCaller, Ledger, Window, decision, execution,
+    AssignmentError, CaseStartGrant, Error, ExecutionPlan, FixtureCaller, Ledger, RolePolicy,
+    VerifiedConnection, Window, budget, decision, execution,
 };
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 use serde::{Deserialize, Serialize};
@@ -123,7 +124,60 @@ impl Ledger {
         spec: &AppointmentSpec,
         now: i64,
     ) -> Result<AppointmentAuthority, Error> {
+        // The four team roles require an authenticated capability snapshot.
+        if RolePolicy::actions(&spec.role_id).is_some() {
+            return Err(Error::AppointmentScopeMismatch);
+        }
         let tx = self.write_transaction()?;
+        let authority = Self::appoint_on(&tx, owner, spec, now)?;
+        tx.commit()?;
+        Ok(authority)
+    }
+
+    /// Check eligibility against the stored role and current budget in the same
+    /// write transaction as admission. Only execution reserves or spends units.
+    pub fn appoint_team(
+        &mut self,
+        owner: &FixtureCaller,
+        spec: &AppointmentSpec,
+        connection: &VerifiedConnection,
+        units: i64,
+        now: i64,
+    ) -> Result<AppointmentAuthority, AssignmentError> {
+        let tx = self.write_transaction().map_err(Error::from)?;
+        let role = tx
+            .query_row(
+                "SELECT purpose, target_id, device, physical_id, budget_id
+             FROM roles WHERE id = ?1 AND owner = ?2",
+                params![spec.role_id, owner.0],
+                |row| {
+                    Ok(RoleSpec {
+                        id: spec.role_id.clone(),
+                        purpose: row.get(0)?,
+                        target_id: row.get(1)?,
+                        device: row.get(2)?,
+                        physical_id: row.get(3)?,
+                        budget_id: row.get(4)?,
+                    })
+                },
+            )
+            .optional()
+            .map_err(Error::from)?
+            .ok_or(Error::AppointmentUnavailable)?;
+        let policy = RolePolicy::new(role).ok_or(Error::AppointmentScopeMismatch)?;
+        policy.eligible(spec, connection, units, now)?;
+        budget::check_budget_capacity(&tx, &policy.spec().budget_id, units)?;
+        let authority = Self::appoint_on(&tx, owner, spec, now)?;
+        tx.commit().map_err(Error::from)?;
+        Ok(authority)
+    }
+
+    fn appoint_on(
+        tx: &Transaction<'_>,
+        owner: &FixtureCaller,
+        spec: &AppointmentSpec,
+        now: i64,
+    ) -> Result<AppointmentAuthority, Error> {
         let epoch: i64 = tx
             .query_row(
                 "SELECT epoch FROM roles WHERE id = ?1 AND owner = ?2",
@@ -160,7 +214,6 @@ impl Ledger {
                 spec.window.from, spec.window.until,
             ],
         )?;
-        tx.commit()?;
         Ok(AppointmentAuthority {
             appointment_id: spec.id.clone(),
             epoch,
