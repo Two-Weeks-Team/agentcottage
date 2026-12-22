@@ -290,7 +290,7 @@ impl Ledger {
         let tx = self.write_transaction()?;
         let case = decision::active_case(&tx, &e.case_id, s.now)?;
         decision::require_owner(&case, s.actor)?;
-        let result = admit_on(&tx, s, e)?;
+        let result = admit_on(&tx, s, e, None)?;
         tx.commit()?;
         Ok(result)
     }
@@ -302,6 +302,7 @@ pub(crate) fn admit_on(
     tx: &Transaction<'_>,
     s: &Session<'_>,
     e: &TeamEnvelopeV1,
+    started_status: Option<&str>,
 ) -> Result<Admission, WireError> {
     validate(e)?;
     if e.actor_id != s.actor.0
@@ -314,31 +315,60 @@ pub(crate) fn admit_on(
         return Err(WireError::Denied);
     }
     let case = decision::active_case(tx, &e.case_id, s.now)?;
-    if case.target != e.target_id || !crate::attention::case_attention_ready(tx, &case, s.now)? {
+    if case.target != e.target_id {
         return Err(WireError::Denied);
     }
-    let evidence: i64 = tx
-        .query_row(
-            "SELECT e.id FROM project_current e JOIN project_cases c USING(case_id)
-             WHERE c.case_id=?1 AND c.project_id=?2 AND c.room_id=?3
-               AND e.revision=?4 AND lower(hex(e.digest))=?5",
-            params![
-                e.case_id,
-                e.project_id,
-                e.room_id,
-                e.revision,
-                e.source_digest
-            ],
-            |r| r.get(0),
+    let evidence = if let Some(id) = started_status {
+        // Status discloses receipts only. Use the original preparation and
+        // its live read grant, never a new reference or a reissued grant.
+        if e.action != Action::Status || e.role_id != "owner" {
+            return Err(WireError::Denied);
+        }
+        decision::require_owner(&case, s.actor)?;
+        tx.query_row(
+            "SELECT q.evidence_id FROM team_writes w
+             JOIN execution_outbox x ON x.id=w.execution_id
+             JOIN team_requests q ON q.operation_id=w.operation_id AND q.prepared=1
+             JOIN project_evidence ev ON ev.id=q.evidence_id
+             JOIN project_reads b ON b.evidence_id=ev.id
+             JOIN wiki_grants g ON g.id=b.grant_id
+             WHERE w.execution_id=?1 AND w.operation_id=?2 AND ev.case_id=?3
+               AND x.started_at<=?4 AND x.cancelled_at IS NULL
+               AND g.revoked=0 AND g.valid_from<=?4 AND ?4<g.valid_until
+               AND NOT EXISTS (SELECT 1 FROM project_removals WHERE case_id=?3)",
+            params![id, e.operation_id, e.case_id, s.now],
+            |r| r.get::<_, i64>(0),
         )
         .optional()?
-        .ok_or(WireError::Denied)?;
-    if !matches!(
-        decision::resolve_source(tx, &case, s.now)?,
-        Decision::Ready(_)
-    ) {
-        return Err(WireError::Denied);
-    }
+        .ok_or(WireError::Denied)?
+    } else {
+        if !crate::attention::case_attention_ready(tx, &case, s.now)? {
+            return Err(WireError::Denied);
+        }
+        let evidence: i64 = tx
+            .query_row(
+                "SELECT e.id FROM project_current e JOIN project_cases c USING(case_id)
+             WHERE c.case_id=?1 AND c.project_id=?2 AND c.room_id=?3
+               AND e.revision=?4 AND lower(hex(e.digest))=?5",
+                params![
+                    e.case_id,
+                    e.project_id,
+                    e.room_id,
+                    e.revision,
+                    e.source_digest
+                ],
+                |r| r.get(0),
+            )
+            .optional()?
+            .ok_or(WireError::Denied)?;
+        if !matches!(
+            decision::resolve_source(tx, &case, s.now)?,
+            Decision::Ready(_)
+        ) {
+            return Err(WireError::Denied);
+        }
+        evidence
+    };
     let body = fingerprint(e)?;
     // Pre-split receipts included a device string in the immutable
     // tuple. They cannot tell us who decided, so retain that restriction.
@@ -380,7 +410,13 @@ pub(crate) fn admit_on(
     let (anchor, prepared) = match operation {
         Some((_, _, false)) => return Err(WireError::Conflict),
         Some((first, prepared, true)) => {
-            require_continuity(tx, first, evidence, s.now)?;
+            if started_status.is_some() {
+                if !prepared || first != evidence || legacy {
+                    return Err(WireError::Denied);
+                }
+            } else {
+                require_continuity(tx, first, evidence, s.now)?;
+            }
             (first, prepared)
         }
         None => (evidence, false),

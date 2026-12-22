@@ -4,6 +4,20 @@
 //! FD 3 carries one authenticated session followed by one attestation per
 //! input line. It is private to the parent, which verifies pairing and owns
 //! the session clock. Running this fixture is not OS-level authentication.
+//!
+//! The adapter supplies three distinct pipes, UTF-8 JSON lines of at most
+//! 8192 bytes including LF. Send Parent (protocol team.parent.v1) once on
+//! FD 3. Pair each team.v1 stdin envelope with a Frame on FD 3 containing
+//! its exact expected contents, session ID, sequence starting at 1, trusted
+//! ledger seconds (now) and UTC seconds (utc). Header and frame ticks use
+//! the same persistent time base across child restarts. Missing, truncated
+//! or misordered input ends the channel. Never fall back to another writer.
+//!
+//! An approve only opens the undo window. After ten seconds, resend that
+//! exact request with confirmation on FD 3 from the same decision session
+//! within five seconds. A lost session requires new review. After a missing
+//! reply use status, optionally with an independent observer on FD 3.
+//! Preserve the start and target hold until a verified effect is returned.
 use crate::{
     Decision, FixtureCaller, Ledger,
     appointment::AppointmentAuthority,
@@ -41,6 +55,88 @@ struct Frame {
     utc: String,
     expected: TeamEnvelopeV1,
     confirmation: Option<Confirmation>,
+    observer: Option<Observer>,
+}
+
+// Only a parent-attested, separate readback session may request a new
+// observation. It cannot choose the document, operation, or expected hash.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Observer {
+    actor_id: String,
+    session_id: String,
+    appointment_id: String,
+    assignment_epoch: i64,
+    device_id: String,
+    physical_id: String,
+    valid_until: i64,
+}
+
+impl Observer {
+    fn observe(
+        &self,
+        tx: &Transaction<'_>,
+        op: &Operation,
+        p: &Parent,
+        now: i64,
+    ) -> Result<(), WireError> {
+        let start = op.start.as_ref().ok_or(WireError::Denied)?;
+        if now >= self.valid_until
+            || self.actor_id == p.actor_id
+            || !team_wire::identifier(&self.session_id)
+            || self.session_id == op.origin
+            || op.decision_session.as_ref() == Some(&self.session_id)
+            || self.device_id != p.machine
+            || self.physical_id != p.physical_id
+        {
+            return Err(WireError::Denied);
+        }
+        let epoch = tx
+            .query_row(
+                "SELECT a.issued_epoch FROM appointments a
+             JOIN roles r ON r.id=a.role_id AND r.epoch=a.issued_epoch
+             JOIN team_admissions t ON t.appointment_id=a.id AND t.epoch=r.epoch
+             WHERE a.id=?1 AND a.principal=?2 AND r.id='observer'
+               AND r.device=?3 AND r.physical_id=?4 AND a.state='active'
+               AND a.issued_at<=?5 AND a.valid_from<=?5 AND ?5<a.valid_until",
+                params![
+                    self.appointment_id,
+                    self.actor_id,
+                    self.device_id,
+                    self.physical_id,
+                    now
+                ],
+                |r| r.get(0),
+            )
+            .optional()?
+            .ok_or(WireError::Denied)?;
+        let authority = AppointmentAuthority {
+            appointment_id: self.appointment_id.clone(),
+            epoch,
+        };
+        if authority.assignment_epoch()? != self.assignment_epoch {
+            return Err(WireError::Denied);
+        }
+        let intent = crate::execution::require_execution(tx, &start.execution_id)?.intent;
+        let observation = crate::EffectObservation {
+            execution_id: start.execution_id.clone(),
+            device: self.device_id.clone(),
+            physical_id: self.physical_id.clone(),
+            target: crate::TargetSnapshot {
+                id: intent.target.id,
+                digest: intent.effect_digest,
+            },
+        };
+        match crate::execution::observe_effect_on(
+            tx,
+            &FixtureCaller(self.actor_id.clone()),
+            &observation,
+            now,
+        ) {
+            Ok(_) | Err(crate::Error::EffectMismatch | crate::Error::StateFile(_)) => Ok(()),
+            Err(err) => Err(err.into()),
+        }
+    }
 }
 
 // Only the parent can confirm the exact existing decision. This is an
@@ -138,6 +234,8 @@ struct Reply {
     replay: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     start: Option<team_document::Start>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    effect: Option<serde_json::Value>,
 }
 impl Reply {
     fn new(status: &str) -> Self {
@@ -145,6 +243,7 @@ impl Reply {
             status: status.to_owned(),
             replay: false,
             start: None,
+            effect: None,
         }
     }
 }
@@ -230,17 +329,25 @@ struct Operation {
 }
 
 impl Operation {
+    fn recovery_id(&self, action: Action) -> Option<&str> {
+        self.start
+            .as_ref()
+            .filter(|_| action == Action::Status)
+            .map(|start| start.execution_id.as_str())
+    }
+
     fn apply(&mut self, p: &Parent, f: &Frame, replay: bool) -> Result<(), WireError> {
         let e = &f.expected;
         if self.appointment != p.appointment_id
             || f.now < self.last_tick
             || f.utc < self.last_utc
-            || f.utc >= self.deadline
+            || (f.utc >= self.deadline && self.recovery_id(e.action).is_none())
         {
             return Err(WireError::Denied);
         }
         let origin = self.origin == p.session_id && p.device_id == p.machine;
-        let deciding = self.decision_session.as_ref() == Some(&p.session_id);
+        let deciding = self.decision_session.as_ref() == Some(&p.session_id)
+            && (origin || p.device_id != p.machine);
         let allowed = match e.action {
             Action::Prepare | Action::Inspect => origin,
             Action::Status | Action::Cancel => origin || deciding,
@@ -312,13 +419,6 @@ fn submit(db: &mut Ledger, p: &Parent, f: &Frame) -> Result<Reply, WireError> {
     let tx = db.write_transaction()?;
     let case = decision::active_case(&tx, &e.case_id, f.now)?;
     authorize(&tx, p, f, &case)?;
-    if !matches!(
-        decision::resolve_source(&tx, &case, f.now)?,
-        Decision::Ready(_)
-    ) || !crate::attention::case_attention_ready(&tx, &case, f.now)?
-    {
-        return Ok(Reply::new("held"));
-    }
     let previous: Option<String> = tx
         .query_row(
             "SELECT state FROM bridge_operations WHERE operation_id=?1",
@@ -352,8 +452,23 @@ fn submit(db: &mut Ledger, p: &Parent, f: &Frame) -> Result<Reply, WireError> {
             status: "inspected".into(),
         }
     };
-    let replay = team_wire::admit_on(&tx, &session, e)? == Admission::Replay;
+    let started_status = op.recovery_id(e.action);
+    if started_status.is_none()
+        && (!matches!(
+            decision::resolve_source(&tx, &case, f.now)?,
+            Decision::Ready(_)
+        ) || !crate::attention::case_attention_ready(&tx, &case, f.now)?)
+    {
+        return Ok(Reply::new("held"));
+    }
+    let replay = team_wire::admit_on(&tx, &session, e, started_status)? == Admission::Replay;
     op.apply(p, f, replay)?;
+    if let Some(observer) = &f.observer {
+        if e.action != Action::Status || f.confirmation.is_some() {
+            return Err(WireError::Denied);
+        }
+        observer.observe(&tx, &op, p, f.now)?;
+    }
     if !replay && e.action == Action::Prepare {
         // Inspection-only fixtures can still record a proposal, but gaining
         // an execution grant later requires a completely new preparation.
@@ -405,6 +520,16 @@ fn submit(db: &mut Ledger, p: &Parent, f: &Frame) -> Result<Reply, WireError> {
             }
         }
     }
+    let effect = if let Some(start) = &op.start {
+        crate::execution::effect_receipt(&tx,&start.execution_id)?.map(|receipt| {
+            serde_json::json!({"execution_id":start.execution_id,"observer":receipt.observer,"observed_at":receipt.observed_at})
+        })
+    } else {
+        None
+    };
+    if effect.is_some() {
+        op.status = "verified".into();
+    }
     tx.execute(
         "INSERT INTO bridge_operations(operation_id,state) VALUES(?1,?2)
        ON CONFLICT(operation_id) DO UPDATE SET state=excluded.state",
@@ -422,6 +547,7 @@ fn submit(db: &mut Ledger, p: &Parent, f: &Frame) -> Result<Reply, WireError> {
         op.status = "verifying".into();
     }
     Ok(Reply {
+        effect,
         start: op.start,
         status: op.status,
         replay,

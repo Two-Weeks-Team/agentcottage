@@ -12,6 +12,7 @@ use std::{
     fs::{self, File, Metadata},
     io::{Read, Write},
     os::unix::fs::MetadataExt,
+    path::Path,
 };
 
 const TARGET: &str = "schedule.md";
@@ -22,13 +23,20 @@ const MARKER: &str = "user.agentcottage.operation";
 fn identity(m: &Metadata) -> String {
     format!("{}-{}", m.dev(), m.ino())
 }
+fn version(m: &Metadata) -> String {
+    format!("{}-{}-{}", identity(m), m.mtime(), m.mtime_nsec())
+}
 fn exact_file(bytes: &[u8]) -> Result<File, Error> {
-    if !fs::read_dir(".")?.any(|entry| entry.is_ok_and(|e| e.file_name() == TARGET)) {
+    exact_file_in(Path::new("."), bytes)
+}
+
+fn exact_file_in(root: &Path, bytes: &[u8]) -> Result<File, Error> {
+    if !fs::read_dir(root)?.any(|entry| entry.is_ok_and(|e| e.file_name() == TARGET)) {
         return Err(Error::TargetChanged);
     }
     let file = File::from(
         open(
-            TARGET,
+            root.join(TARGET),
             OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::NONBLOCK | OFlags::CLOEXEC,
             Mode::empty(),
         )
@@ -42,7 +50,7 @@ fn exact_file(bytes: &[u8]) -> Result<File, Error> {
     (&file)
         .take(bytes.len() as u64 + 1)
         .read_to_end(&mut contents)?;
-    let current = fs::symlink_metadata(TARGET)?;
+    let current = fs::symlink_metadata(root.join(TARGET))?;
     if contents != bytes || current.nlink() != 1 || identity(&current) != identity(&stat) {
         return Err(Error::TargetChanged);
     }
@@ -130,7 +138,7 @@ fn hex(bytes: &[u8]) -> String {
 
 #[derive(Clone, Serialize, Deserialize)]
 pub(crate) struct Start {
-    execution_id: String,
+    pub(crate) execution_id: String,
     started_at: i64,
 }
 
@@ -227,12 +235,12 @@ impl Start {
         )
         .map_err(|_| Error::EffectMismatch)?;
         staged.as_file().sync_all()?;
-        let inode = identity(&staged.as_file().metadata()?);
+        let staged_version = version(&staged.as_file().metadata()?);
         let tx = db.write_transaction()?;
         if tx.execute(
             "UPDATE team_writes SET staged=?2,attempts=1
                 WHERE execution_id=?1 AND attempts=0 AND operation_id=?3",
-            params![self.execution_id, inode, operation],
+            params![self.execution_id, staged_version, operation],
         )? != 1
         {
             return Err(Error::RequestConflict);
@@ -240,11 +248,151 @@ impl Start {
         tx.commit()?;
         check()?;
         let meta = fs::symlink_metadata(staged.path())?;
-        if !meta.is_file() || meta.nlink() != 1 || identity(&meta) != inode {
+        if !meta.is_file() || meta.nlink() != 1 || version(&meta) != staged_version {
             return Err(Error::TargetChanged);
         }
         staged.persist(TARGET).map_err(|e| e.error)?;
         File::open(".")?.sync_all()?;
         Ok(())
+    }
+}
+
+// Read through a fresh read-only descriptor. Neither the writer's return
+// value nor an observer-supplied hash is evidence that *this* write landed.
+pub(crate) fn verify(
+    tx: &Transaction<'_>,
+    stored: &execution::StoredExecution,
+) -> Result<(), Error> {
+    let intent = &stored.intent;
+    let id = &intent.request.id;
+    let operation = id.strip_prefix("team:").ok_or(Error::EffectMismatch)?;
+    if intent.target.id != TARGET
+        || intent.target.digest != sha256(BEFORE)
+        || intent.effect_digest != sha256(AFTER)
+        || stored.cancelled_at.is_some()
+    {
+        return Err(Error::EffectMismatch);
+    }
+    // Unique execution_id and operation_id plus attempts=1 bind exactly
+    // one staged replacement to the still outstanding start.
+    let (directory, original, staged): (String, String, String) = tx
+        .query_row(
+            "SELECT w.directory,w.original,w.staged FROM team_writes w
+         JOIN claims c ON c.request_id=w.execution_id
+         JOIN bridge_operations b ON b.operation_id=w.operation_id
+         WHERE w.execution_id=?1 AND w.operation_id=?2 AND w.attempts=1
+           AND c.execution_closed=0 AND json_extract(b.state,'$.start.execution_id')=?1
+           AND json_extract(b.state,'$.start.started_at')=?3",
+            params![id, operation, stored.started_at],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+        )
+        .optional()?
+        .ok_or(Error::EffectMismatch)?;
+    Publication {
+        directory,
+        original,
+        staged,
+        operation,
+    }
+    .verify_in(Path::new("."), File::sync_all)
+}
+
+struct Publication<'a> {
+    directory: String,
+    original: String,
+    staged: String,
+    operation: &'a str,
+}
+
+impl Publication<'_> {
+    fn verify_in(
+        &self,
+        root: &Path,
+        sync: impl FnOnce(&File) -> std::io::Result<()>,
+    ) -> Result<(), Error> {
+        let dir = File::open(root)?;
+        if identity(&dir.metadata()?) != self.directory {
+            return Err(Error::EffectMismatch);
+        }
+        // A reader can see the rename before the publisher syncs it.
+        // Establish which replacement is visible before the barrier and
+        // pin that inode while opening the path again after the barrier.
+        let _pinned = self.inspect(root)?;
+        sync(&dir)?;
+        self.inspect(root)?;
+        Ok(())
+    }
+
+    fn inspect(&self, root: &Path) -> Result<File, Error> {
+        let file = exact_file_in(root, AFTER).map_err(|_| Error::EffectMismatch)?;
+        let mut marker = [0u8; 128];
+        let len = rustix::fs::fgetxattr(&file, MARKER, &mut marker[..])
+            .map_err(|_| Error::EffectMismatch)?;
+        let meta = file.metadata()?;
+        let path = fs::symlink_metadata(root.join(TARGET))?;
+        if marker.get(..len) != Some(self.operation.as_bytes())
+            || identity(&fs::metadata(root)?) != self.directory
+            || identity(&meta) == self.original
+            || version(&meta) != self.staged
+            || !path.is_file()
+            || path.nlink() != 1
+            || version(&path) != self.staged
+        {
+            return Err(Error::EffectMismatch);
+        }
+        Ok(file)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sync_only_the_registered_replacement_then_reopen_it() {
+        let root = tempfile::tempdir().unwrap();
+        let path = root.path().join(TARGET);
+        let old = File::create(&path).unwrap();
+        let mut staged = tempfile::NamedTempFile::new_in(root.path()).unwrap();
+        staged.write_all(AFTER).unwrap();
+        fsetxattr(staged.as_file(), MARKER, b"op", XattrFlags::CREATE).unwrap();
+        staged.as_file().sync_all().unwrap();
+        let publication = Publication {
+            directory: identity(&fs::metadata(root.path()).unwrap()),
+            original: identity(&old.metadata().unwrap()),
+            staged: version(&staged.as_file().metadata().unwrap()),
+            operation: "op",
+        };
+        let premature = |_: &File| panic!("must identify the published replacement before sync");
+        assert!(publication.verify_in(root.path(), premature).is_err());
+        let published = staged.persist(&path).unwrap();
+        assert!(matches!(
+            publication.verify_in(root.path(), |dir| {
+                assert_eq!(identity(&dir.metadata()?), publication.directory);
+                Err(std::io::Error::other("sync failed"))
+            }),
+            Err(Error::StateFile(_))
+        ));
+        publication
+            .verify_in(root.path(), |dir| dir.sync_all())
+            .unwrap();
+        assert!(matches!(
+            publication.verify_in(root.path(), |dir| {
+                fsetxattr(&published, MARKER, b"other", XattrFlags::REPLACE).unwrap();
+                dir.sync_all()
+            }),
+            Err(Error::EffectMismatch)
+        ));
+        fsetxattr(&published, MARKER, b"op", XattrFlags::REPLACE).unwrap();
+        assert!(matches!(
+            publication.verify_in(root.path(), |dir| {
+                let new = tempfile::NamedTempFile::new_in(root.path())?;
+                fs::copy(&path, new.path())?;
+                fsetxattr(new.as_file(), MARKER, b"op", XattrFlags::empty()).unwrap();
+                new.persist(&path).unwrap();
+                dir.sync_all()
+            }),
+            Err(Error::EffectMismatch)
+        ));
     }
 }

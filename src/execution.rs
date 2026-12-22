@@ -172,6 +172,16 @@ impl Ledger {
     }
 }
 
+// A missing write record must not turn a started bridge operation into a
+// generic fixture eligible for settlement on a caller-supplied digest.
+pub(crate) fn document_start(tx: &Transaction<'_>, id: &str) -> rusqlite::Result<bool> {
+    tx.query_row(
+        "SELECT EXISTS(SELECT 1 FROM team_writes WHERE execution_id=?1)
+         OR EXISTS(SELECT 1 FROM bridge_operations
+                   WHERE operation_id=substr(?1,6) AND json_extract(state,'$.start.execution_id')=?1)",
+        [id], |r| r.get(0))
+}
+
 pub(crate) fn observe_effect_on(
     tx: &Transaction<'_>,
     observer: &FixtureCaller,
@@ -195,6 +205,12 @@ pub(crate) fn observe_effect_on(
     }
     if let Some(receipt) = effect_receipt(tx, id)? {
         return Ok(EffectAttempt::Replay(receipt));
+    }
+    if document_start(tx, id)? {
+        #[cfg(unix)]
+        crate::team_document::verify(tx, &execution)?;
+        #[cfg(not(unix))]
+        return Err(Error::EffectMismatch);
     }
     if settlement::has_authoritative_absence(tx, id)? {
         return Err(Error::InvalidTransition);
