@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentCottage team.v1",
+  "description": "One UTF-8 JSON object per line. Reject duplicate keys. Use integer tokens for revision and assignment_epoch. Validate UTC calendar dates and the authenticated session before admission. A request does not grant consent or start an effect.",
+  "$comment": "Use a distinct request_id per action. A replay must match the full decoded body including device_id. Every request must match its authenticated session and live access. An operation_id binds the owner, role, assignment epoch, project, room, case, revision, source, target and draft. Inspect and prepare use the original device. The owner's first accepted decide may use another authenticated device and fixes the decision device for every subsequent decide, including revoke. Status and cancel accept either bound device. A different decision device requires a new review. The ten-second withdrawal window and same-session confirmation within five seconds are separate gates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "project_id",
+    "room_id",
+    "case_id",
+    "request_id",
+    "operation_id",
+    "revision",
+    "assignment_epoch",
+    "action",
+    "actor_id",
+    "device_id",
+    "role_id",
+    "target_id",
+    "source_digest",
+    "target_digest",
+    "draft_digest",
+    "expires_at"
+  ],
+  "properties": {
+    "schema": {
+      "const": "team.v1"
+    },
+    "project_id": {
+      "$ref": "#/$defs/id"
+    },
+    "room_id": {
+      "$ref": "#/$defs/id"
+    },
+    "case_id": {
+      "$ref": "#/$defs/id"
+    },
+    "request_id": {
+      "$ref": "#/$defs/id"
+    },
+    "operation_id": {
+      "$ref": "#/$defs/id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9223372036854775807
+    },
+    "assignment_epoch": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9223372036854775807
+    },
+    "action": {
+      "enum": [
+        "inspect",
+        "prepare",
+        "decide",
+        "status",
+        "cancel"
+      ]
+    },
+    "actor_id": {
+      "$ref": "#/$defs/id"
+    },
+    "device_id": {
+      "$ref": "#/$defs/id"
+    },
+    "role_id": {
+      "enum": [
+        "owner",
+        "researcher",
+        "reviewer",
+        "executor",
+        "observer"
+      ]
+    },
+    "target_id": {
+      "const": "schedule.md"
+    },
+    "source_digest": {
+      "$ref": "#/$defs/hash"
+    },
+    "target_digest": {
+      "$ref": "#/$defs/hash"
+    },
+    "draft_digest": {
+      "$ref": "#/$defs/hash"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-5][0-9]Z$",
+      "minLength": 20,
+      "maxLength": 20
+    },
+    "decision": {
+      "enum": [
+        "approve",
+        "reject",
+        "revoke"
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "action": {
+        "const": "decide"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "decision"
+    ],
+    "properties": {
+      "role_id": {
+        "const": "owner"
+      }
+    }
+  },
+  "else": {
+    "not": {
+      "required": [
+        "decision"
+      ]
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$",
+      "not": { "pattern": "[^A-Za-z0-9_-]" }
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "maxLength": 64
+    }
+  }
+}
