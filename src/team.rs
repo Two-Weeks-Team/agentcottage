@@ -1,4 +1,4 @@
-use crate::{AppointmentSpec, Error, FixtureCaller, RoleSpec};
+use crate::{AppointmentAuthority, AppointmentSpec, Error, FixtureCaller, RoleSpec};
 
 /// Fixed team responsibilities. A role describes work, never human consent.
 #[derive(Debug)]
@@ -121,5 +121,16 @@ impl RolePolicy {
             return Err(AssignmentError::InvalidCost);
         }
         Ok(())
+    }
+}
+
+impl AppointmentAuthority {
+    /// The team wire format starts at one. Keep existing zero-based ledger
+    /// epochs intact, including historical receipts.
+    pub fn assignment_epoch(&self) -> Result<i64, Error> {
+        self.epoch
+            .checked_add(1)
+            .filter(|epoch| *epoch > 0)
+            .ok_or(Error::AuthorityEpochExhausted)
     }
 }

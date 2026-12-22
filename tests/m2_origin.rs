@@ -3236,3 +3236,77 @@ fn enrollment_stages_a_fresh_zero_budget_ledger_without_early_or_unsigned_start(
         .unwrap();
     pilot.no_start();
 }
+
+#[test]
+fn revoked_source_blocks_signed_prepare_replay_without_losing_the_start() {
+    let pilot = Pilot::new();
+    let anchor = pilot.anchor();
+    let (prepared, baseline) = pilot.signed_preparation(&anchor, pilot.checkout());
+    pilot
+        .ledger()
+        .prepare_m2_origin(&anchor, &pilot.connection, &prepared, &baseline, || Ok(14))
+        .unwrap();
+    let signed = pilot.sign_request(&pilot.request(&anchor, &prepared));
+    let M2StartAttempt::Issued(bytes) = pilot
+        .ledger()
+        .issue_fixture_start(&pilot, &anchor, &signed, &pilot.keys[0], || Ok(16))
+        .unwrap()
+    else {
+        panic!("expected first start")
+    };
+    pilot
+        .ledger()
+        .revoke_wiki_access(&actor("fixture-source"), "fixture-source-read")
+        .unwrap();
+    let mut reopened = pilot.ledger();
+    assert!(matches!(
+        reopened.prepare_m2_origin(&anchor, &pilot.connection, &prepared, &baseline, || Ok(17)),
+        Err(Error::WikiDenied)
+    ));
+    assert_eq!(
+        reopened
+            .recover_m2_start(&anchor, &pilot.connection, &signed)
+            .unwrap(),
+        bytes
+    );
+}
+
+#[test]
+fn signed_enrollment_accepts_legacy_role_ids_without_team_privileges() {
+    for role in ["executor", "observer", "reviewer", "researcher"] {
+        let mut pilot = Pilot::new();
+        pilot.path = pilot.path.with_file_name("reserved-origin.sqlite3");
+        pilot.manifest.origin_journal = pilot.path.clone();
+        let anchor = pilot.anchor();
+        let spec = M2EnrollmentSpec {
+            role_id: role.into(),
+            grant_id: "legacy-grant".into(),
+            budget_id: "legacy-budget".into(),
+            purpose: "m2-readme".into(),
+            source_document: "approved-source".into(),
+            source_revision: 1,
+            source_observed_at: 4,
+            max_source_age: 50,
+            source_body: "approved governing value".into(),
+        };
+        let signed = sign_m2_enrollment(&anchor, spec, &pilot.keys[0]).unwrap();
+        let receipt = enroll_m2_origin(&anchor, &pilot.connection, &signed, &pilot.keys[0], || {
+            Ok(5)
+        })
+        .unwrap();
+        assert!(
+            pilot
+                .ledger()
+                .check_team_action(&actor("fixture-executor"), &receipt.authority, "save", 12)
+                .is_err()
+        );
+        let preparation = pilot.prepare(&anchor);
+        let request = pilot.sign_request(&pilot.request(&anchor, &preparation));
+        assert!(matches!(
+            pilot
+                .ledger()
+                .issue_fixture_start(&pilot, &anchor, &request, &pilot.keys[0], || Ok(16)),
+            Ok(M2StartAttempt::Issued(_))
+        ));
+    }
+}
