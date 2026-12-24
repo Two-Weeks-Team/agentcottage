@@ -5,7 +5,7 @@
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::{
-    collections::HashSet,
+    collections::{HashMap, HashSet},
     fs,
     path::{Path, PathBuf},
 };
@@ -65,9 +65,12 @@ pub struct ReadOnlySession {
     capabilities: CapabilitySet,
     adapter: Option<Adapter>,
     session_id: Option<String>,
+    reported_model: Option<String>,
+    mode: Option<String>,
     attach: bool,
     target: PathBuf,
-    // A direct Read was granted to this single-prompt session.
+    retired: bool,
+    // A direct Read was granted in the current prompt turn.
     granted: bool,
     requests: HashSet<Value>,
     calls: HashSet<String>,
@@ -139,6 +142,8 @@ impl ReadOnlySession {
         let target = root.join(file);
         let adapter = Adapter::pinned(provider, version);
         let mut attach = false;
+        let mut reported_model = None;
+        let mut reported_mode = None;
         let session_id = (|| {
             let adapter = adapter?;
             if Path::new(file).file_name()?.to_str()? != file || !regular_target(&target) {
@@ -169,13 +174,16 @@ impl ReadOnlySession {
             if !adapter.mode_allowed(mode) {
                 return None;
             }
-            if let Some(options) = opened.get("configOptions")
-                && reported_option(options, "mode")
+            if let Some(options) = opened.get("configOptions") {
+                if reported_option(options, "mode")
                     .ok()?
                     .is_some_and(|m| m != mode)
-            {
-                return None;
+                {
+                    return None;
+                }
+                reported_model = reported_option(options, "model").ok()?.map(str::to_owned);
             }
+            reported_mode = Some(mode.to_owned());
             let id = opened["sessionId"].as_str()?;
             (!id.trim().is_empty()).then(|| id.to_owned())
         })();
@@ -191,8 +199,11 @@ impl ReadOnlySession {
             },
             adapter,
             session_id,
+            reported_model,
+            mode: reported_mode,
             attach: open && attach,
             target,
+            retired: false,
             granted: false,
             requests: HashSet::new(),
             calls: HashSet::new(),
@@ -216,32 +227,94 @@ impl ReadOnlySession {
         }}))
     }
 
+    fn retire(&mut self) {
+        self.capabilities.read = false;
+        self.capabilities.tool_read = false;
+        self.capabilities.propose = false;
+        self.capabilities.cancel = false;
+        self.session_id = None;
+        self.retired = true;
+    }
+
     /// Return a response only for an identifiable permission request. Unknown
     /// or ambiguous choices can never yield a persistent or one-shot grant.
+    /// The unbound, single-prompt policy cannot establish a new turn after
+    /// cancellation. Use AcpTurns for multi-turn transport.
     pub fn permission(&mut self, request: &Value) -> Option<Value> {
+        if request["method"] == "session/cancel"
+            && request["jsonrpc"] == "2.0"
+            && request["params"]["sessionId"].as_str() == self.session_id.as_deref()
+        {
+            self.retire();
+            return None;
+        }
         let id = permission_id(request)?;
+        if self.retired {
+            return Some(cancelled(id));
+        }
         let fresh = self.requests.insert(id.clone());
         let params = &request["params"];
         let call_id = params["toolCall"]["toolCallId"]
             .as_str()
             .unwrap_or_default();
         let new_call = self.calls.insert(call_id.to_owned());
+        let reply = self.response(request, fresh && new_call && !call_id.trim().is_empty());
+        self.note_grant(&reply);
+        Some(reply)
+    }
+
+    // At most one direct Read is approved per prompt turn.
+    fn note_grant(&mut self, reply: &Value) {
+        if reply["result"]["outcome"]["optionId"] == "allow-once" {
+            self.granted = true;
+        }
+    }
+
+    fn response(&self, request: &Value, fresh: bool) -> Value {
+        let id = &request["id"];
+        let params = &request["params"];
         let allow = fresh
-            && new_call
-            && !call_id.trim().is_empty()
             && request.get("error").is_none()
             && request.get("result").is_none()
             && !self.granted
             && self.matches_read(params);
         let outcome = match choice(&params["options"], allow, self.adapter) {
-            Some(option) => {
-                // Only one direct Read of the document is ever approved.
-                self.granted |= allow && option == "allow-once";
-                json!({"outcome":"selected", "optionId":option})
-            }
+            Some(option) => json!({"outcome":"selected", "optionId":option}),
             None => json!({"outcome":"cancelled"}),
         };
-        Some(json!({"jsonrpc":"2.0", "id":id, "result":{"outcome":outcome}}))
+        json!({"jsonrpc":"2.0", "id":id, "result":{"outcome":outcome}})
+    }
+
+    // A prompt carries text and, when attachments are supported, only the
+    // bound document with its current text. Links and other resources fail.
+    fn prompt_allowed(&self, prompt: &Value) -> bool {
+        let Some(blocks) = prompt.as_array().filter(|b| !b.is_empty()) else {
+            return false;
+        };
+        blocks.iter().all(|block| {
+            let Some(fields) = block.as_object() else {
+                return false;
+            };
+            match block["type"].as_str() {
+                Some("text") => fields.len() == 2 && block["text"].is_string(),
+                Some("resource") => {
+                    fields.len() == 2
+                        && self.document().is_some_and(|document| {
+                            let resource = &block["resource"];
+                            resource["uri"] == document["resource"]["uri"]
+                                && resource["text"] == document["resource"]["text"]
+                                && resource.as_object().is_some_and(|r| {
+                                    r.keys().all(|key| match key.as_str() {
+                                        "uri" | "text" => true,
+                                        "mimeType" => r[key].is_string(),
+                                        _ => false,
+                                    })
+                                })
+                        })
+                }
+                _ => false,
+            }
+        })
     }
 
     // Only Claude's direct Read of the bound absolute path, asked in this
@@ -379,4 +452,313 @@ fn permission_id(request: &Value) -> Option<&Value> {
 
 fn rpc_id(id: &Value) -> bool {
     id.is_i64() || id.is_u64() || id.as_str().is_some_and(|s| !s.trim().is_empty())
+}
+
+fn cancelled(id: &Value) -> Value {
+    json!({"jsonrpc":"2.0","id":id,"result":{"outcome":{"outcome":"cancelled"}}})
+}
+
+// A JSON-RPC error response carries an object with an int32 code, a string
+// message and optional data, and no result. None marks a malformed or
+// contradictory frame, which ends nothing and leaves the prompt open.
+fn rpc_error(frame: &Value) -> Option<bool> {
+    let Some(error) = frame.get("error") else {
+        return Some(false);
+    };
+    let fields = error.as_object()?;
+    (frame.get("result").is_none()
+        && fields
+            .keys()
+            .all(|key| matches!(key.as_str(), "code" | "message" | "data"))
+        && fields
+            .get("code")
+            .and_then(Value::as_i64)
+            .is_some_and(|code| i32::try_from(code).is_ok())
+        && fields.get("message").is_some_and(Value::is_string))
+    .then_some(true)
+}
+
+/// Trusted adapter observations, independent of the agent's permission request.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ConnectionScope {
+    pub provider: String,
+    pub model: String,
+    pub path: PathBuf,
+}
+
+enum Turn {
+    Idle,
+    Running(Value),
+    Cancelling(Value),
+    Disconnected,
+}
+
+#[derive(Debug, PartialEq)]
+pub enum Queued {
+    Pending,
+    Reply(Value),
+    Invalid,
+}
+
+/// Stop reasons other than end_turn and cancelled defined by ACP v1.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum StopReason {
+    MaxTokens,
+    MaxTurnRequests,
+    Refusal,
+}
+
+impl StopReason {
+    fn parse(value: &str) -> Option<Self> {
+        match value {
+            "max_tokens" => Some(Self::MaxTokens),
+            "max_turn_requests" => Some(Self::MaxTurnRequests),
+            "refusal" => Some(Self::Refusal),
+            _ => None,
+        }
+    }
+}
+
+/// Owns the negotiated policy. Each instance belongs to one transport.
+/// The adapter must report binding changes and disconnects as they occur.
+pub struct AcpTurns {
+    scope: ConnectionScope,
+    policy: ReadOnlySession,
+    turn: Turn,
+    prompts: HashSet<Value>,
+    pending: HashMap<Value, Value>,
+}
+
+impl AcpTurns {
+    pub fn bind(policy: ReadOnlySession, scope: ConnectionScope) -> Option<Self> {
+        if !policy.capabilities.read
+            || !policy.requests.is_empty()
+            || policy.capabilities.provider != scope.provider
+            || policy
+                .reported_model
+                .as_ref()
+                .is_some_and(|m| m != &scope.model)
+            || scope.model.trim().is_empty()
+            || policy.target.parent()? != scope.path
+            || !regular_target(&policy.target)
+        {
+            return None;
+        }
+        Some(Self {
+            scope,
+            policy,
+            turn: Turn::Idle,
+            prompts: HashSet::new(),
+            pending: HashMap::new(),
+        })
+    }
+
+    pub fn capabilities(&self) -> &CapabilitySet {
+        self.policy.capabilities()
+    }
+
+    /// The bound document as a prompt block, for the adapters that accept it.
+    pub fn document(&self) -> Option<Value> {
+        if !self.capabilities().read {
+            return None;
+        }
+        self.policy.document()
+    }
+
+    pub fn disconnect(&mut self) {
+        self.pending.clear();
+        self.turn = Turn::Disconnected;
+        self.policy.retire();
+    }
+
+    pub fn check_scope(&mut self, current: &ConnectionScope) -> bool {
+        if current != &self.scope || !regular_target(&self.policy.target) {
+            self.disconnect();
+        }
+        !matches!(self.turn, Turn::Disconnected)
+    }
+
+    pub fn begin(&mut self, frame: &Value, current: &ConnectionScope) -> bool {
+        let id = &frame["id"];
+        if !self.check_scope(current)
+            || !matches!(self.turn, Turn::Idle)
+            || frame["jsonrpc"] != "2.0"
+            || frame["method"] != "session/prompt"
+            || frame.get("error").is_some()
+            || frame.get("result").is_some()
+            || frame["params"]["sessionId"].as_str() != self.policy.session_id.as_deref()
+            || !self.policy.prompt_allowed(&frame["params"]["prompt"])
+            || !rpc_id(id)
+            || !self.prompts.insert(id.clone())
+        {
+            return false;
+        }
+        self.policy.granted = false;
+        self.turn = Turn::Running(id.clone());
+        true
+    }
+
+    // A withdrawal addresses one inbound permission on this transport.
+    // Reply to the original request, never to the notification itself.
+    fn withdraw_permission(&mut self, frame: &Value) -> Queued {
+        let Some(params) = frame["params"].as_object() else {
+            return Queued::Invalid;
+        };
+        if frame["jsonrpc"] != "2.0"
+            || frame.as_object().is_none_or(|obj| obj.len() != 3)
+            || params
+                .keys()
+                .any(|key| !matches!(key.as_str(), "requestId" | "_meta"))
+            || params
+                .get("_meta")
+                .is_some_and(|v| !v.is_null() && !v.is_object())
+        {
+            return Queued::Invalid;
+        }
+        let Some(id) = params.get("requestId").filter(|id| rpc_id(id)) else {
+            return Queued::Invalid;
+        };
+        // Retain the seen IDs so retransmission cannot reopen the request.
+        match self.pending.remove(id) {
+            Some(_) => Queued::Reply(cancelled(id)),
+            None => Queued::Invalid,
+        }
+    }
+
+    /// Keep the original envelope, never a later frame supplied at decision time.
+    pub fn queue(&mut self, frame: &Value) -> Queued {
+        if frame["method"] == "session/update" {
+            let params = &frame["params"];
+            let update = &params["update"];
+            if frame["jsonrpc"] == "2.0"
+                && frame.get("id").is_none()
+                && frame.get("result").is_none()
+                && frame.get("error").is_none()
+                && params["sessionId"].as_str() == self.policy.session_id.as_deref()
+                && !self.settings_unchanged(update)
+            {
+                self.disconnect();
+            }
+            return Queued::Invalid;
+        }
+        if frame["method"] == "$/cancel_request" {
+            return self.withdraw_permission(frame);
+        }
+        let Some(id) = permission_id(frame) else {
+            return Queued::Invalid;
+        };
+        if frame["params"]["sessionId"].as_str() != self.policy.session_id.as_deref()
+            || !self.policy.requests.insert(id.clone())
+        {
+            return Queued::Invalid;
+        }
+        let call = frame["params"]["toolCall"]["toolCallId"]
+            .as_str()
+            .unwrap_or_default();
+        if call.trim().is_empty()
+            || !self.policy.calls.insert(call.to_owned())
+            || !matches!(self.turn, Turn::Running(_))
+        {
+            return Queued::Reply(cancelled(id));
+        }
+        self.pending.insert(id.clone(), frame.clone());
+        Queued::Pending
+    }
+
+    // A reported model or mode can only leave the binding unchanged. Any
+    // other value, or an unreadable report, revokes this transport.
+    fn settings_unchanged(&self, update: &Value) -> bool {
+        let same = |reported: Result<Option<&str>, ()>, bound: Option<&str>| match reported {
+            Ok(None) => true,
+            Ok(Some(value)) => Some(value) == bound,
+            Err(()) => false,
+        };
+        match update["sessionUpdate"].as_str() {
+            Some("config_option_update") => {
+                let options = &update["configOptions"];
+                same(
+                    reported_option(options, "model"),
+                    Some(self.scope.model.as_str()),
+                ) && same(
+                    reported_option(options, "mode"),
+                    self.policy.mode.as_deref(),
+                )
+            }
+            Some("current_mode_update") => {
+                same(
+                    Ok(update["currentModeId"].as_str()),
+                    self.policy.mode.as_deref(),
+                ) && update["currentModeId"].is_string()
+            }
+            _ => true,
+        }
+    }
+
+    pub fn decide(&mut self, id: &Value, current: &ConnectionScope) -> Option<Value> {
+        if !self.check_scope(current) || !matches!(self.turn, Turn::Running(_)) {
+            return None;
+        }
+        let request = self.pending.remove(id)?;
+        let reply = self.policy.response(&request, true);
+        self.policy.note_grant(&reply);
+        Some(reply)
+    }
+
+    /// Send the notification and reply to every pending permission. The
+    /// original prompt remains outstanding until its own terminal response.
+    pub fn cancel(&mut self) -> Option<(Value, Vec<Value>)> {
+        let Turn::Running(id) = &self.turn else {
+            return None;
+        };
+        self.turn = Turn::Cancelling(id.clone());
+        let notice = json!({"jsonrpc":"2.0","method":"session/cancel",
+            "params":{"sessionId":self.policy.session_id.as_deref()?}});
+        let replies = self.pending.drain().map(|(id, _)| cancelled(&id)).collect();
+        Some((notice, replies))
+    }
+
+    /// Only end_turn while running completes the prompt and only cancelled
+    /// after the notice proves cancellation. end_turn after the notice is
+    /// neither, and changes nothing. A stop reason such as max_tokens, or a
+    /// well-formed error, for the same ID ends the prompt without success:
+    /// this closes the transport with no capability, and check_scope then
+    /// returns false. A malformed error changes nothing.
+    pub fn finish(&mut self, frame: &Value, current: &ConnectionScope) -> bool {
+        if !self.check_scope(current) || frame["jsonrpc"] != "2.0" || frame.get("method").is_some()
+        {
+            return false;
+        }
+        let (Turn::Running(id) | Turn::Cancelling(id)) = &self.turn else {
+            return false;
+        };
+        if id != &frame["id"] {
+            return false;
+        }
+        let Some(error) = rpc_error(frame) else {
+            return false;
+        };
+        let stop = frame["result"]["stopReason"].as_str().filter(|_| !error);
+        match (&self.turn, stop) {
+            (Turn::Running(_), Some("end_turn")) | (Turn::Cancelling(_), Some("cancelled"))
+                if !self.pending.is_empty() =>
+            {
+                return false;
+            }
+            (Turn::Running(_), Some("end_turn")) => (),
+            (Turn::Cancelling(_), Some("cancelled")) => {
+                self.policy.capabilities.cancel = true;
+            }
+            (_, Some(reason)) if StopReason::parse(reason).is_some() => {
+                self.disconnect();
+                return false;
+            }
+            _ if error => {
+                self.disconnect();
+                return false;
+            }
+            _ => return false,
+        }
+        self.turn = Turn::Idle;
+        true
+    }
 }
