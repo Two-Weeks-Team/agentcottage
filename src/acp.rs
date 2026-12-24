@@ -490,6 +490,8 @@ enum Turn {
     Idle,
     Running(Value),
     Cancelling(Value),
+    // Only the original terminal can be reconciled. No prompt is dispatched.
+    Restoring { id: Value, limits: CapabilitySet },
     Disconnected,
 }
 
@@ -517,6 +519,23 @@ impl StopReason {
             _ => None,
         }
     }
+
+    fn wire(self) -> &'static str {
+        match self {
+            Self::MaxTokens => "max_tokens",
+            Self::MaxTurnRequests => "max_turn_requests",
+            Self::Refusal => "refusal",
+        }
+    }
+}
+
+// Once used for ledger work, a transport never falls back to standalone
+// reads. Each following prompt needs its own successful registration.
+#[derive(Clone, Copy)]
+enum ReadMode {
+    Standalone,
+    NeedsRegistration,
+    Registered([u8; 32]),
 }
 
 /// Owns the negotiated policy. Each instance belongs to one transport.
@@ -525,11 +544,16 @@ pub struct AcpTurns {
     scope: ConnectionScope,
     policy: ReadOnlySession,
     turn: Turn,
+    reads: ReadMode,
     prompts: HashSet<Value>,
     pending: HashMap<Value, Value>,
+    // Digest of the attachment checked when the prompt began, if any.
+    attached: Option<[u8; 32]>,
 }
 
 impl AcpTurns {
+    /// New work only. When reopening a ledger, pass the live registered turn
+    /// directly to Ledger::restore_acp_review before accepting any frames.
     pub fn bind(policy: ReadOnlySession, scope: ConnectionScope) -> Option<Self> {
         if !policy.capabilities.read
             || !policy.requests.is_empty()
@@ -548,13 +572,18 @@ impl AcpTurns {
             scope,
             policy,
             turn: Turn::Idle,
+            reads: ReadMode::Standalone,
             prompts: HashSet::new(),
             pending: HashMap::new(),
+            attached: None,
         })
     }
 
     pub fn capabilities(&self) -> &CapabilitySet {
-        self.policy.capabilities()
+        match &self.turn {
+            Turn::Restoring { limits, .. } => limits,
+            _ => self.policy.capabilities(),
+        }
     }
 
     /// The bound document as a prompt block, for the adapters that accept it.
@@ -594,6 +623,12 @@ impl AcpTurns {
             return false;
         }
         self.policy.granted = false;
+        self.attached = frame["params"]["prompt"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .find_map(|block| block["resource"]["text"].as_str())
+            .map(|text| sha256(text.as_bytes()));
         self.turn = Turn::Running(id.clone());
         true
     }
@@ -699,6 +734,9 @@ impl AcpTurns {
             return None;
         }
         let request = self.pending.remove(id)?;
+        if !matches!(self.reads, ReadMode::Standalone) {
+            return Some(cancelled(id));
+        }
         let reply = self.policy.response(&request, true);
         self.policy.note_grant(&reply);
         Some(reply)
@@ -707,6 +745,13 @@ impl AcpTurns {
     /// Send the notification and reply to every pending permission. The
     /// original prompt remains outstanding until its own terminal response.
     pub fn cancel(&mut self) -> Option<(Value, Vec<Value>)> {
+        if !matches!(self.reads, ReadMode::Standalone) {
+            return None;
+        }
+        self.cancel_messages()
+    }
+
+    fn cancel_messages(&mut self) -> Option<(Value, Vec<Value>)> {
         let Turn::Running(id) = &self.turn else {
             return None;
         };
@@ -724,7 +769,10 @@ impl AcpTurns {
     /// this closes the transport with no capability, and check_scope then
     /// returns false. A malformed error changes nothing.
     pub fn finish(&mut self, frame: &Value, current: &ConnectionScope) -> bool {
-        if !self.check_scope(current) || frame["jsonrpc"] != "2.0" || frame.get("method").is_some()
+        if !self.check_scope(current)
+            || !matches!(self.reads, ReadMode::Standalone)
+            || frame["jsonrpc"] != "2.0"
+            || frame.get("method").is_some()
         {
             return false;
         }
@@ -760,5 +808,674 @@ impl AcpTurns {
         }
         self.turn = Turn::Idle;
         true
+    }
+}
+
+use crate::{Decision, Error, FixtureCaller, Ledger, decision, handoff, sha256};
+use rusqlite::{OptionalExtension, Transaction, params};
+
+/// Local metadata supplied by the authenticated adapter, never decoded from
+/// the agent's output. Generation identifies one transport lifetime.
+#[derive(Clone, Copy)]
+pub struct ReviewScope<'a> {
+    pub work_id: &'a str,
+    pub case_id: &'a str,
+    pub viewer: &'a FixtureCaller,
+    pub appointment: &'a str,
+    pub assignment_epoch: i64,
+    pub machine: &'a str,
+    pub physical_id: &'a str,
+    pub grant_id: &'a str,
+    pub generation: &'a str,
+    pub valid_until: i64,
+}
+
+/// The adapter associates collected proposal text with its original stream.
+#[derive(Clone, Copy)]
+pub struct ReviewEvent<'a> {
+    pub generation: &'a str,
+    pub session: &'a str,
+    pub sequence: i64,
+    pub terminal: &'a Value,
+    pub proposal: &'a str,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum ReviewOutcome {
+    Recorded,
+    Cancelled,
+    /// The original turn completed after the cancel intent. Neither a
+    /// proposal nor a cancellation. Its text is discarded.
+    EndedAfterCancel,
+    /// A non-success stop reason. Nothing is adopted and nothing retries.
+    Stopped(StopReason),
+    /// A JSON-RPC error response. Recorded the same way as a stop reason.
+    Failed,
+    Replay,
+}
+
+/// How the first recorded terminal ended the work item.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ReviewTerminal {
+    Proposal,
+    /// The only terminal that proves cancellation.
+    Cancelled,
+    EndedAfterCancel,
+    Stopped(StopReason),
+    Failed,
+}
+
+/// One started execution of the case that still has an open obligation.
+#[derive(Debug, PartialEq, Eq)]
+pub struct OpenExecution {
+    pub execution_id: String,
+    pub open_items: Vec<&'static str>,
+}
+
+/// Owner-only local inspection. No bearer data, provider text or new start.
+#[derive(Debug, PartialEq, Eq)]
+pub struct ReviewStatus {
+    /// Intent is durable before the notice leaves. Only first_event proves
+    /// that the provider's terminal response has been recorded.
+    pub cancel_requested_at: Option<i64>,
+    pub first_event: Option<i64>,
+    pub recorded_at: Option<i64>,
+    pub proposal_digest: Option<[u8; 32]>,
+    pub terminal: Option<ReviewTerminal>,
+    /// Set only when exactly one execution is open. With several, none is
+    /// chosen. Each one is listed in executions with its own obligations.
+    pub execution_id: Option<String>,
+    pub open_items: Vec<&'static str>,
+    pub executions: Vec<OpenExecution>,
+}
+
+impl ReviewStatus {
+    pub fn cancellation_pending(&self) -> bool {
+        self.cancel_requested_at.is_some() && self.first_event.is_none()
+    }
+}
+
+// A terminal other than a proposal or a cancellation. Created on first use.
+fn end_reason(tx: &Transaction<'_>, work_id: &str) -> Result<Option<String>, Error> {
+    if !tx.table_exists(None, "acp_review_ends")? {
+        return Ok(None);
+    }
+    Ok(tx
+        .query_row(
+            "SELECT stop_reason FROM acp_review_ends WHERE work_id=?1",
+            [work_id],
+            |r| r.get(0),
+        )
+        .optional()?)
+}
+
+// Older fixture ledgers have no cancellation table until the first intent.
+fn cancel_time(tx: &Transaction<'_>, work_id: &str) -> Result<Option<i64>, Error> {
+    if !tx.table_exists(None, "acp_review_cancellations")? {
+        return Ok(None);
+    }
+    Ok(tx
+        .query_row(
+            "SELECT requested_at FROM acp_review_cancellations WHERE work_id=?1",
+            [work_id],
+            |r| r.get(0),
+        )
+        .optional()?)
+}
+
+struct Binding {
+    prompt: [u8; 32],
+    scope: [u8; 32],
+    deadline: Option<String>,
+}
+
+impl AcpTurns {
+    fn review_binding(
+        &self,
+        tx: &Transaction<'_>,
+        s: &ReviewScope<'_>,
+        now: i64,
+    ) -> Result<Binding, Error> {
+        let (Turn::Running(id) | Turn::Cancelling(id) | Turn::Restoring { id, .. }) = &self.turn
+        else {
+            return Err(Error::InvalidTransition);
+        };
+        if !crate::team_wire::identifier(s.work_id)
+            || !crate::team_wire::identifier(s.generation)
+            || now >= s.valid_until
+            || !crate::team_schema(tx)?
+            || !self.policy.capabilities.propose
+        {
+            return Err(Error::CaseDenied);
+        }
+        let case = decision::active_case(tx, s.case_id, now)?;
+        decision::require_owner(&case, s.viewer)?;
+        handoff::require_accepted_case(tx, s.appointment, s.case_id)?;
+        if self.policy.target != self.scope.path.join(&case.target)
+            || !crate::attention::case_attention_ready(tx, &case, now)?
+        {
+            return Err(Error::CaseDenied);
+        }
+        let epoch = tx.query_row(
+            "SELECT a.issued_epoch FROM appointments a JOIN roles r ON r.id=a.role_id
+             JOIN team_admissions t ON t.appointment_id=a.id AND t.epoch=r.epoch
+             WHERE a.id=?1 AND a.principal=?2 AND a.role_id IN ('researcher','reviewer')
+               AND r.owner=?2 AND r.purpose=?3 AND r.target_id=?4 AND r.device=?5 AND r.physical_id=?6
+               AND a.state='active' AND a.issued_epoch=r.epoch
+               AND a.issued_at<=?7 AND a.valid_from<=?7 AND ?7<a.valid_until",
+            params![s.appointment,s.viewer.0,case.scope.purpose,case.target,s.machine,s.physical_id,now],
+            |r| r.get(0)).optional()?.ok_or(Error::AppointmentInactive)?;
+        let authority = crate::AppointmentAuthority {
+            appointment_id: s.appointment.into(),
+            epoch,
+        };
+        if authority.assignment_epoch()? != s.assignment_epoch {
+            return Err(Error::AppointmentInactive);
+        }
+        let Decision::Ready(src) = decision::resolve_source(tx, &case, now)? else {
+            return Err(Error::SourceChanged);
+        };
+        // Pin the actual grant and publication. A later grant for the same
+        // subject, or a different live grant, cannot extend an old stream.
+        let publication: i64 = tx
+            .query_row(
+                "SELECT e.id FROM project_current e JOIN project_reads b ON b.evidence_id=e.id
+             JOIN wiki_grants g ON g.id=b.grant_id WHERE e.case_id=?1 AND g.id=?2 AND g.principal=?3
+             AND g.revoked=0 AND g.valid_from<=?4 AND ?4<g.valid_until AND ?4<e.expires_at",
+                params![s.case_id, s.grant_id, s.viewer.0, now],
+                |r| r.get(0),
+            )
+            .optional()?
+            .ok_or(Error::WikiDenied)?;
+        let prompt = sha256(
+            json!([s.generation, self.policy.session_id, id])
+                .to_string()
+                .as_bytes(),
+        );
+        let scope = sha256(
+            json!([
+                prompt,
+                s.work_id,
+                s.case_id,
+                s.viewer.0,
+                s.appointment,
+                s.assignment_epoch,
+                s.machine,
+                s.physical_id,
+                s.grant_id,
+                s.valid_until,
+                publication,
+                src.version.revision,
+                src.version.digest,
+                self.scope.provider,
+                self.policy.capabilities.version,
+                self.scope.model,
+                self.policy.target.to_str().ok_or(Error::CaseDenied)?
+            ])
+            .to_string()
+            .as_bytes(),
+        );
+        let deadline = crate::project_memory::calendar_date(&src.body).then_some(src.body);
+        Ok(Binding {
+            prompt,
+            scope,
+            deadline,
+        })
+    }
+
+    /// Pin a newly authorized prompt before dispatch. Only a date can leave
+    /// this boundary. Reopening an existing work item is inspection-only.
+    /// Read the trusted clock after acquiring the writer lock. An attached
+    /// document is compared with the file again under the lock. The adapter
+    /// still sends it after this returns, so this is not atomic with the send.
+    pub fn register_review(
+        &mut self,
+        ledger: &mut Ledger,
+        s: &ReviewScope<'_>,
+        current: &ConnectionScope,
+        clock: impl FnOnce() -> i64,
+    ) -> Result<Option<String>, Error> {
+        if matches!(self.turn, Turn::Restoring { .. }) {
+            return Err(Error::InvalidTransition);
+        }
+        if matches!(self.reads, ReadMode::Registered(_)) {
+            self.disconnect();
+            return Err(Error::RequestConflict);
+        }
+        self.reads = ReadMode::NeedsRegistration;
+        if !self.check_scope(current) || !matches!(self.turn, Turn::Running(_)) {
+            return Err(Error::InvalidTransition);
+        }
+        let tx = ledger.write_transaction()?;
+        let now = clock();
+        // The document checked at begin must still be the bound file after
+        // the lock is held. A change or a read failure stops the dispatch.
+        if let Some(sent) = self.attached
+            && self.document().is_none_or(|document| {
+                document["resource"]["text"]
+                    .as_str()
+                    .map(|text| sha256(text.as_bytes()))
+                    != Some(sent)
+            })
+        {
+            self.disconnect();
+            return Err(Error::SourceChanged);
+        }
+        let b = self
+            .review_binding(&tx, s, now)
+            .inspect_err(|_| self.disconnect())?;
+        tx.execute_batch("CREATE TABLE IF NOT EXISTS acp_reviews (
+            work_id TEXT PRIMARY KEY NOT NULL, case_id TEXT NOT NULL REFERENCES decision_cases(id),
+            prompt BLOB UNIQUE NOT NULL, binding BLOB NOT NULL, created_at INTEGER NOT NULL,
+            first_event INTEGER CHECK(first_event>0), recorded_at INTEGER CHECK(recorded_at>=created_at),
+            digest BLOB CHECK(length(digest)=32),
+            CHECK((first_event IS NULL)=(recorded_at IS NULL)),
+            CHECK(first_event IS NOT NULL OR digest IS NULL))")?;
+        if tx.execute(
+            "INSERT INTO acp_reviews(work_id,case_id,prompt,binding,created_at)
+            VALUES(?1,?2,?3,?4,?5) ON CONFLICT DO NOTHING",
+            params![s.work_id, s.case_id, b.prompt, b.scope, now],
+        )? != 1
+        {
+            return Err(Error::RequestConflict);
+        }
+        tx.commit()?;
+        self.reads = ReadMode::Registered(b.scope);
+        Ok(b.deadline)
+    }
+
+    /// Persist the intent before returning a notification or releasing
+    /// queued permission replies. A failed write retires this connection.
+    pub fn cancel_review(
+        &mut self,
+        ledger: &mut Ledger,
+        s: &ReviewScope<'_>,
+        current: &ConnectionScope,
+        clock: impl FnOnce() -> i64,
+    ) -> Result<(Value, Vec<Value>), Error> {
+        if !self.check_scope(current) || !matches!(self.turn, Turn::Running(_)) {
+            return Err(Error::InvalidTransition);
+        }
+        let persist = || -> Result<(), Error> {
+            let ReadMode::Registered(original) = self.reads else {
+                return Err(Error::CaseDenied);
+            };
+            let tx = ledger.write_transaction()?;
+            let now = clock();
+            let binding = self.review_binding(&tx, s, now)?;
+            if binding.scope != original {
+                return Err(Error::RequestConflict);
+            }
+            tx.execute_batch(
+                "CREATE TABLE IF NOT EXISTS acp_review_cancellations (
+                work_id TEXT PRIMARY KEY NOT NULL REFERENCES acp_reviews(work_id),
+                requested_at INTEGER NOT NULL)",
+            )?;
+            if tx.execute(
+                "INSERT INTO acp_review_cancellations(work_id,requested_at)
+                 SELECT work_id,?5 FROM acp_reviews
+                 WHERE work_id=?1 AND case_id=?2 AND prompt=?3 AND binding=?4
+                   AND created_at<=?5 AND first_event IS NULL AND recorded_at IS NULL
+                 ON CONFLICT DO NOTHING",
+                params![s.work_id, s.case_id, binding.prompt, original, now],
+            )? != 1
+            {
+                return Err(Error::RequestConflict);
+            }
+            tx.commit()?;
+            Ok(())
+        };
+        persist().inspect_err(|_| self.disconnect())?;
+        self.cancel_messages().ok_or(Error::InvalidTransition)
+    }
+
+    /// The trusted adapter supplies the clock. Sample it after acquiring the
+    /// ledger lock so waiting for another writer cannot extend the window.
+    pub fn decide_review(
+        &mut self,
+        ledger: &mut Ledger,
+        s: &ReviewScope<'_>,
+        current: &ConnectionScope,
+        id: &Value,
+        clock: impl FnOnce() -> i64,
+    ) -> Option<Value> {
+        if !self.check_scope(current) || !matches!(self.turn, Turn::Running(_)) {
+            return None;
+        }
+        let request = self.pending.remove(id)?;
+        let decide = || -> Result<Value, Error> {
+            let ReadMode::Registered(original) = self.reads else {
+                return Err(Error::CaseDenied);
+            };
+            let tx = ledger.write_transaction()?;
+            let now = clock();
+            let binding = self.review_binding(&tx, s, now)?;
+            if binding.scope != original
+                || cancel_time(&tx, s.work_id)?.is_some()
+                || !tx.query_row(
+                    "SELECT EXISTS(SELECT 1 FROM acp_reviews
+                 WHERE work_id=?1 AND case_id=?2 AND prompt=?3 AND binding=?4
+                   AND created_at<=?5 AND first_event IS NULL AND recorded_at IS NULL)",
+                    params![s.work_id, s.case_id, binding.prompt, original, now],
+                    |row| row.get::<_, bool>(0),
+                )?
+            {
+                return Err(Error::CaseDenied);
+            }
+            let response = self.policy.response(&request, true);
+            tx.commit()?;
+            Ok(response)
+        };
+        let reply = decide().unwrap_or_else(|_| {
+            self.disconnect();
+            cancelled(id)
+        });
+        self.policy.note_grant(&reply);
+        Some(reply)
+    }
+
+    /// Validate before consuming the first result slot. Never turn a review
+    /// receipt into an execution receipt. NULL digest with a terminal event
+    /// means cancellation unless an end reason is stored with it. A stop
+    /// reason such as max_tokens, or an error response, is recorded as a
+    /// fact, adopts no text and closes the transport. Only cancelled proves the cancellation, and
+    /// end_turn after the cancel intent is refused here. Use the same
+    /// post-lock timestamp for authorization and the receipt.
+    pub fn record_review(
+        &mut self,
+        ledger: &mut Ledger,
+        s: &ReviewScope<'_>,
+        current: &ConnectionScope,
+        event: ReviewEvent<'_>,
+        clock: impl FnOnce() -> i64,
+    ) -> Result<ReviewOutcome, Error> {
+        self.terminal(ledger, s, current, event, clock, false)
+    }
+
+    /// The owner confirms that the original prompt answered end_turn after
+    /// the cancel intent, a terminal record_review refuses. It is recorded as
+    /// that fact, not as a proposal or a cancellation: no digest, no text, no
+    /// capability, and the transport closes. The same checks apply to the
+    /// prompt ID, generation, session, time and first result slot.
+    pub fn confirm_end_after_cancel(
+        &mut self,
+        ledger: &mut Ledger,
+        s: &ReviewScope<'_>,
+        current: &ConnectionScope,
+        event: ReviewEvent<'_>,
+        clock: impl FnOnce() -> i64,
+    ) -> Result<ReviewOutcome, Error> {
+        self.terminal(ledger, s, current, event, clock, true)
+    }
+
+    fn terminal(
+        &mut self,
+        ledger: &mut Ledger,
+        s: &ReviewScope<'_>,
+        current: &ConnectionScope,
+        event: ReviewEvent<'_>,
+        clock: impl FnOnce() -> i64,
+        late: bool,
+    ) -> Result<ReviewOutcome, Error> {
+        // A restored terminal is never a new permission-bearing prompt.
+        if matches!(self.reads, ReadMode::Standalone) {
+            self.reads = ReadMode::NeedsRegistration;
+        }
+        let tx = ledger.write_transaction()?;
+        let now = clock();
+        if now >= s.valid_until {
+            self.disconnect();
+            return Err(Error::CaseDenied);
+        }
+        let frame = event.terminal;
+        if !self.check_scope(current)
+            || event.generation != s.generation
+            || Some(event.session) != self.policy.session_id.as_deref()
+            || event.sequence <= 0
+            || frame["jsonrpc"] != "2.0"
+            || frame.get("method").is_some()
+        {
+            return Err(Error::InvalidTransition);
+        }
+        let (Turn::Running(id) | Turn::Cancelling(id) | Turn::Restoring { id, .. }) = &self.turn
+        else {
+            return Err(Error::InvalidTransition);
+        };
+        if id != &frame["id"] {
+            return Err(Error::InvalidTransition);
+        }
+        let cancelling = matches!(self.turn, Turn::Cancelling(_));
+        // A well-formed error response ends the prompt and is recorded like a
+        // stop reason. A malformed one cannot take the first result.
+        let Some(failed) = rpc_error(frame) else {
+            return Err(Error::InvalidTransition);
+        };
+        let stop = frame["result"]["stopReason"].as_str().filter(|_| !failed);
+        let stopped = stop.and_then(StopReason::parse);
+        // Permission replies precede a completion or a cancellation. A stop
+        // reason may arrive with requests still open and still ends the turn.
+        if stopped.is_none() && !failed && !self.pending.is_empty() {
+            return Err(Error::InvalidTransition);
+        }
+        match stop {
+            _ if failed && !late => {}
+            Some("end_turn") if late => {}
+            Some("end_turn") if !cancelling && !event.proposal.trim().is_empty() => {}
+            Some("cancelled") if !late && event.proposal.is_empty() => {}
+            _ if !late && stopped.is_some() => {}
+            _ => return Err(Error::InvalidTransition),
+        }
+        let b = self
+            .review_binding(&tx, s, now)
+            .inspect_err(|_| self.disconnect())?;
+        if matches!(self.reads, ReadMode::Registered(original) if b.scope != original) {
+            self.disconnect();
+            return Err(Error::RequestConflict);
+        }
+        // Reconstruct the terminal expected by the original work, even
+        // when the in-memory Cancelling state was lost on restart.
+        let requested = cancel_time(&tx, s.work_id)?;
+        if requested.is_some_and(|at| at > now) {
+            return Err(Error::RequestConflict);
+        }
+        let (digest, end) = match (stop, requested, stopped) {
+            _ if failed => (None, Some("error")),
+            (Some("end_turn"), Some(_), None) if late => (None, Some("end_turn")),
+            (_, _, Some(reason)) => (None, Some(reason.wire())),
+            (Some("cancelled"), Some(_), None) => (None, None),
+            (Some("end_turn"), None, None) if !late => {
+                (Some(sha256(event.proposal.as_bytes())), None)
+            }
+            _ => return Err(Error::RequestConflict),
+        };
+        // A fresh handle may compare a receipt but cannot claim the first
+        // result, even if a provider returns the same session identifier.
+        let recorded = matches!(self.reads, ReadMode::Registered(_))
+            && tx.execute(
+                "UPDATE acp_reviews SET first_event=?1,recorded_at=?2,digest=?3
+                 WHERE work_id=?4 AND binding=?5 AND created_at<=?2 AND first_event IS NULL",
+                params![event.sequence, now, digest, s.work_id, b.scope],
+            )? == 1;
+        if recorded && let Some(reason) = end {
+            tx.execute_batch(
+                "CREATE TABLE IF NOT EXISTS acp_review_ends (
+                work_id TEXT PRIMARY KEY NOT NULL REFERENCES acp_reviews(work_id),
+                stop_reason TEXT NOT NULL CHECK(stop_reason IN
+                    ('end_turn','max_tokens','max_turn_requests','refusal','error')))",
+            )?;
+            tx.execute(
+                "INSERT INTO acp_review_ends(work_id,stop_reason) VALUES(?1,?2)",
+                params![s.work_id, reason],
+            )?;
+        }
+        let outcome = if recorded {
+            match (digest, end, stopped) {
+                (Some(_), _, _) => ReviewOutcome::Recorded,
+                (None, None, _) => ReviewOutcome::Cancelled,
+                (None, Some(_), Some(reason)) => ReviewOutcome::Stopped(reason),
+                (None, Some(_), None) if failed => ReviewOutcome::Failed,
+                (None, Some(_), None) => ReviewOutcome::EndedAfterCancel,
+            }
+        } else if tx.query_row(
+            "SELECT EXISTS(SELECT 1 FROM acp_reviews WHERE work_id=?1 AND binding=?2
+            AND recorded_at<=?3 AND first_event<=?4 AND digest IS ?5)",
+            params![s.work_id, b.scope, now, event.sequence, digest],
+            |r| r.get::<_, bool>(0),
+        )? && end_reason(&tx, s.work_id)?.as_deref() == end
+        {
+            ReviewOutcome::Replay
+        } else {
+            return Err(Error::RequestConflict);
+        };
+        tx.commit()?;
+        // Receipt inspection cannot confer capabilities on another connection.
+        // A turn that ended without a proposal or a confirmed cancellation
+        // leaves no follow-up turn on this transport.
+        if matches!(self.turn, Turn::Restoring { .. })
+            || !matches!(self.reads, ReadMode::Registered(_))
+            || end.is_some()
+        {
+            self.disconnect();
+            return Ok(outcome);
+        }
+        if digest.is_none() {
+            self.policy.capabilities.cancel = true;
+        }
+        self.reads = ReadMode::NeedsRegistration;
+        self.turn = Turn::Idle;
+        Ok(outcome)
+    }
+}
+
+impl Ledger {
+    /// Consume the original live turn after reopening only the ledger.
+    /// If the transport was lost or validation fails, inspect via resume_acp.
+    /// Never renegotiate a session or send another prompt to recover work.
+    /// Permission requests still open on the live turn are refused: send each
+    /// returned reply once to its original ID so the prompt can still end.
+    pub fn restore_acp_review(
+        &self,
+        mut turns: AcpTurns,
+        current: &ConnectionScope,
+        s: &ReviewScope<'_>,
+        prompt_id: &Value,
+        now: i64,
+    ) -> Result<(AcpTurns, Vec<Value>), Error> {
+        let ReadMode::Registered(original) = turns.reads else {
+            return Err(Error::InvalidTransition);
+        };
+        if !turns.check_scope(current) {
+            return Err(Error::InvalidTransition);
+        }
+        let cancelling = match &turns.turn {
+            Turn::Running(id) if id == prompt_id => false,
+            Turn::Cancelling(id) if id == prompt_id => true,
+            _ => return Err(Error::InvalidTransition),
+        };
+        let tx = self.connection.unchecked_transaction()?;
+        let b = turns.review_binding(&tx, s, now)?;
+        let requested = cancel_time(&tx, s.work_id)?;
+        if b.scope != original
+            || cancelling != requested.is_some()
+            || requested.is_some_and(|at| at > now)
+            || !tx.query_row(
+                "SELECT EXISTS(SELECT 1 FROM acp_reviews
+                 WHERE work_id=?1 AND case_id=?2 AND prompt=?3 AND binding=?4
+                   AND created_at<=?5 AND first_event IS NULL AND recorded_at IS NULL)",
+                params![s.work_id, s.case_id, b.prompt, original, now],
+                |r| r.get::<_, bool>(0),
+            )?
+        {
+            return Err(Error::RequestConflict);
+        }
+        let mut open: Vec<Value> = turns.pending.drain().map(|(id, _)| id).collect();
+        open.sort_by_key(Value::to_string);
+        let replies = open.iter().map(cancelled).collect();
+        let caps = turns.policy.capabilities();
+        turns.turn = Turn::Restoring {
+            id: prompt_id.clone(),
+            limits: CapabilitySet {
+                provider: caps.provider.clone(),
+                version: caps.version.clone(),
+                read: false,
+                tool_read: false,
+                propose: false,
+                cancel: false,
+            },
+        };
+        Ok((turns, replies))
+    }
+
+    /// Read the local cursor and live obligations together. A missing response
+    /// never authorizes retry. Inspect execution_status for the original ID.
+    /// The case must still be active. An expired read grant ends new reads
+    /// and decisions but not this owner inspection. After the case expires,
+    /// only execution_status remains, for the stored owner.
+    pub fn resume_acp(
+        &self,
+        owner: &FixtureCaller,
+        case_id: &str,
+        work_id: &str,
+        now: i64,
+    ) -> Result<ReviewStatus, Error> {
+        let tx = self.connection.unchecked_transaction()?;
+        decision::require_owner(&decision::active_case(&tx, case_id, now)?, owner)?;
+        if !tx.table_exists(None, "acp_reviews")? {
+            return Err(Error::CaseDenied);
+        }
+        let (first_event, recorded_at, proposal_digest) = tx
+            .query_row(
+                "SELECT first_event,recorded_at,digest FROM acp_reviews
+             WHERE work_id=?1 AND case_id=?2 AND COALESCE(recorded_at,created_at)<=?3",
+                params![work_id, case_id, now],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            )
+            .optional()?
+            .ok_or(Error::CaseDenied)?;
+        let cancel_requested_at = cancel_time(&tx, work_id)?;
+        if cancel_requested_at.is_some_and(|at| at > now) {
+            return Err(Error::CaseDenied);
+        }
+        let terminal = match (first_event, proposal_digest, end_reason(&tx, work_id)?) {
+            (None, _, _) => None,
+            (Some(_), Some(_), _) => Some(ReviewTerminal::Proposal),
+            (Some(_), None, None) => Some(ReviewTerminal::Cancelled),
+            (Some(_), None, Some(reason)) if reason == "end_turn" => {
+                Some(ReviewTerminal::EndedAfterCancel)
+            }
+            (Some(_), None, Some(reason)) if reason == "error" => Some(ReviewTerminal::Failed),
+            (Some(_), None, Some(reason)) => Some(ReviewTerminal::Stopped(
+                StopReason::parse(&reason).ok_or(Error::CaseDenied)?,
+            )),
+        };
+        // Owner inspection lists every open execution and never picks one.
+        // A handoff packet still accepts only one, see handoff::outstanding.
+        let executions: Vec<OpenExecution> = handoff::open_executions(&tx, case_id)?
+            .into_iter()
+            .map(|(execution_id, open_items)| OpenExecution {
+                execution_id,
+                open_items,
+            })
+            .collect();
+        let mut open_items = vec!["review_required"];
+        for item in ["await_independent_readback", "await_cost_settlement"] {
+            if executions.iter().any(|e| e.open_items.contains(&item)) {
+                open_items.push(item);
+            }
+        }
+        let execution_id = match executions.as_slice() {
+            [only] => Some(only.execution_id.clone()),
+            _ => None,
+        };
+        Ok(ReviewStatus {
+            cancel_requested_at,
+            first_event,
+            recorded_at,
+            proposal_digest,
+            terminal,
+            execution_id,
+            open_items,
+            executions,
+        })
     }
 }

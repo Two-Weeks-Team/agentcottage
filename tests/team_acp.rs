@@ -628,6 +628,78 @@ fn cancel_permission_request() {
     let mut terminal = trace["cancelled"].clone();
     terminal["id"] = json!(22);
     assert!(b.finish(&terminal, &binding));
+
+    // A permission withdrawal on a registered turn does not cancel the review.
+    use agent_collaboration_baseline::acp::{ReviewEvent, ReviewOutcome, ReviewScope};
+    let mut c = team_client::Client::new();
+    let root = c.dir.path().canonicalize().unwrap();
+    let binding = ConnectionScope {
+        path: root.clone(),
+        ..binding
+    };
+    let frames = session_frames(&root);
+    let request = &frames["read"];
+    let mut live = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+    let owner = team_client::caller("viewer");
+    let scope = ReviewScope {
+        work_id: "withdrawal",
+        case_id: "due-01",
+        viewer: &owner,
+        appointment: "assign-researcher",
+        assignment_epoch: 1,
+        machine: "mac-a",
+        physical_id: "workspace",
+        grant_id: "g",
+        generation: "g1",
+        valid_until: 50,
+    };
+    assert!(live.begin(&trace["next"], &binding));
+    live.register_review(&mut c.db, &scope, &binding, || 11)
+        .unwrap();
+    let before =
+        c.db.resume_acp(&owner, scope.case_id, scope.work_id, 11)
+            .unwrap();
+    assert_eq!(live.queue(request), Queued::Pending);
+    assert_eq!(
+        live.queue(&read_request(request, 8, "remaining")),
+        Queued::Pending
+    );
+    let mut annotated = notice;
+    annotated["params"]["_meta"] = json!({"opaque":true});
+    assert_eq!(live.queue(&annotated), Queued::Reply(cancelled(json!(7))));
+    assert_eq!(
+        live.decide_review(&mut c.db, &scope, &binding, &json!(7), || 12),
+        None
+    );
+    assert_eq!(
+        live.decide_review(&mut c.db, &scope, &binding, &json!(8), || 12),
+        Some(selected(json!(8), "allow-once"))
+    );
+    assert_eq!(
+        c.db.resume_acp(&owner, scope.case_id, scope.work_id, 12)
+            .unwrap(),
+        before
+    );
+    let event = ReviewEvent {
+        generation: scope.generation,
+        session: "isolated",
+        sequence: 42,
+        terminal: &trace["completed"],
+        proposal: "review",
+    };
+    assert_eq!(
+        live.record_review(&mut c.db, &scope, &binding, event, || 13)
+            .unwrap(),
+        ReviewOutcome::Recorded
+    );
+    let done =
+        c.db.resume_acp(&owner, scope.case_id, scope.work_id, 13)
+            .unwrap();
+    assert_eq!(
+        (done.cancel_requested_at, done.first_event),
+        (None, Some(42))
+    );
+    assert_eq!(c.count("execution_outbox"), 0);
 }
 
 #[test]
@@ -982,4 +1054,3093 @@ fn nonsuccess_stop() {
     assert!(turns.finish(&stop(json!(21), "end_turn"), &binding));
     assert!(turns.begin(&trace["next"], &binding));
     assert_eq!(fs::read_to_string(target).unwrap(), "synthetic");
+}
+
+#[cfg(unix)]
+#[allow(dead_code)]
+#[path = "support/team_client.rs"]
+mod team_client;
+
+#[cfg(unix)]
+#[test]
+fn resume_without_grant() {
+    use agent_collaboration_baseline::{
+        acp::{ReviewEvent, ReviewOutcome, ReviewScope},
+        *,
+    };
+    use team_client::caller;
+    let mut c = team_client::Client::new();
+    let root = c.dir.path().canonicalize().unwrap();
+    let frames = session_frames(&root);
+    let trace: Value = serde_json::from_str(include_str!("../fixtures/acp-cancel.json")).unwrap();
+    let binding = ConnectionScope {
+        provider: "claude".into(),
+        model: "synthetic-a".into(),
+        path: root.clone(),
+    };
+    let owner = caller("viewer");
+    let review = ReviewScope {
+        work_id: "review-01",
+        case_id: "due-01",
+        viewer: &owner,
+        appointment: "assign-researcher",
+        assignment_epoch: 1,
+        machine: "mac-a",
+        physical_id: "workspace",
+        grant_id: "g",
+        generation: "g1",
+        valid_until: 50,
+    };
+    let event = ReviewEvent {
+        generation: "g1",
+        session: "isolated",
+        sequence: 42,
+        terminal: &trace["completed"],
+        proposal: "A",
+    };
+    let replay_turn = || {
+        let mut turns = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+        assert!(turns.begin(&trace["next"], &binding));
+        turns
+    };
+    let reopen = || Ledger::open_existing(root.join("team.sqlite3")).unwrap();
+    let mut first_count = 0;
+    for attempt in 0..2 {
+        let mut turns = replay_turn();
+        if attempt == 0 {
+            assert_eq!(
+                turns
+                    .register_review(&mut c.db, &review, &binding, || 11)
+                    .unwrap()
+                    .as_deref(),
+                Some("2026-12-27")
+            );
+            let mut wrong_id = trace["completed"].clone();
+            wrong_id["id"] = json!("22");
+            for invalid in [
+                ReviewEvent {
+                    generation: "g0",
+                    ..event
+                },
+                ReviewEvent {
+                    session: "prior",
+                    ..event
+                },
+                ReviewEvent {
+                    terminal: &wrong_id,
+                    ..event
+                },
+                ReviewEvent {
+                    proposal: "",
+                    ..event
+                },
+            ] {
+                assert!(matches!(
+                    turns.record_review(
+                        &mut c.db,
+                        &review,
+                        &binding,
+                        ReviewEvent {
+                            sequence: 41,
+                            ..invalid
+                        },
+                        || 12
+                    ),
+                    Err(Error::InvalidTransition)
+                ));
+            }
+            assert_eq!(
+                c.db.resume_acp(&owner, "due-01", "review-01", 12)
+                    .unwrap()
+                    .first_event,
+                None
+            );
+        } else {
+            assert!(matches!(
+                turns.register_review(&mut c.db, &review, &binding, || 14),
+                Err(Error::RequestConflict)
+            ));
+            assert!(matches!(
+                turns.record_review(
+                    &mut c.db,
+                    &review,
+                    &binding,
+                    ReviewEvent {
+                        proposal: "B",
+                        ..event
+                    },
+                    || 14
+                ),
+                Err(Error::RequestConflict)
+            ));
+        }
+        match turns
+            .record_review(&mut c.db, &review, &binding, event, || 13 + attempt)
+            .unwrap()
+        {
+            ReviewOutcome::Recorded => first_count += 1,
+            ReviewOutcome::Replay => assert_eq!(attempt, 1),
+            other => panic!("unexpected {other:?}"),
+        }
+        c.db = reopen();
+    }
+    assert_eq!(
+        first_count, 1,
+        "prompt completion alone cannot deduplicate a result across restart"
+    );
+    assert_eq!(
+        replay_turn()
+            .record_review(
+                &mut c.db,
+                &review,
+                &binding,
+                ReviewEvent {
+                    sequence: 43,
+                    ..event
+                },
+                || 15
+            )
+            .unwrap(),
+        ReviewOutcome::Replay
+    );
+    let status = c.db.resume_acp(&owner, "due-01", "review-01", 15).unwrap();
+    assert_eq!(
+        (
+            status.first_event,
+            status.recorded_at,
+            status.proposal_digest
+        ),
+        (Some(42), Some(13), Some(sha256(b"A")))
+    );
+    assert_eq!(c.count("acp_reviews"), 1);
+    assert!(matches!(
+        replay_turn().record_review(
+            &mut c.db,
+            &ReviewScope {
+                assignment_epoch: 2,
+                ..review
+            },
+            &binding,
+            event,
+            || 16
+        ),
+        Err(Error::AppointmentInactive)
+    ));
+    assert!(matches!(
+        replay_turn().record_review(
+            &mut c.db,
+            &ReviewScope {
+                appointment: "assign-executor",
+                ..review
+            },
+            &binding,
+            event,
+            || 16
+        ),
+        Err(Error::AppointmentInactive)
+    ));
+
+    let cancelled = ReviewScope {
+        work_id: "review-02",
+        ..review
+    };
+    let mut turns = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+    assert!(turns.begin(&trace["prompt"], &binding));
+    turns
+        .register_review(&mut c.db, &cancelled, &binding, || 17)
+        .unwrap();
+    turns
+        .cancel_review(&mut c.db, &cancelled, &binding, || 17)
+        .unwrap();
+    let stop = ReviewEvent {
+        terminal: &trace["cancelled"],
+        proposal: "",
+        sequence: 44,
+        ..event
+    };
+    assert_eq!(
+        turns
+            .record_review(&mut c.db, &cancelled, &binding, stop, || 18)
+            .unwrap(),
+        ReviewOutcome::Cancelled
+    );
+    c.db = reopen();
+    let receipt = c.db.resume_acp(&owner, "due-01", "review-02", 19).unwrap();
+    assert_eq!(
+        (receipt.first_event, receipt.proposal_digest),
+        (Some(44), None)
+    );
+    let mut late = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+    assert!(late.begin(&trace["prompt"], &binding));
+    let mut completion = trace["completed"].clone();
+    completion["id"] = json!(21);
+    assert!(matches!(
+        late.record_review(
+            &mut c.db,
+            &cancelled,
+            &binding,
+            ReviewEvent {
+                terminal: &completion,
+                sequence: 45,
+                ..event
+            },
+            || 19
+        ),
+        Err(Error::RequestConflict)
+    ));
+
+    // Existing simulated work lost its reply. Only the original start may be
+    // inspected. The fixture never invokes a route or changes a document.
+    let worker = caller("worker");
+    let window = Window {
+        from: 10,
+        until: 300,
+    };
+    let target = TargetSnapshot {
+        id: "schedule.md".into(),
+        digest: sha256(b"Deadline 2026-12-22"),
+    };
+    let req = ExecutionRequest {
+        id: "once".into(),
+        case_id: "due-01".into(),
+        approval_id: "approved".into(),
+        native_target: NativeTarget {
+            device: "mac-a".into(),
+            provider: "test".into(),
+            session: "run".into(),
+            physical_id: "workspace".into(),
+        },
+    };
+    c.db.grant_appointment_start(
+        &owner,
+        "assign-executor",
+        &CaseStartGrant {
+            id: "grant".into(),
+            principal: "worker".into(),
+            case_id: req.case_id.clone(),
+            window,
+        },
+        20,
+    )
+    .unwrap();
+    let Decision::Ready(src) = c.db.resolve_case(&owner, "due-01", 20).unwrap() else {
+        panic!("expected ready source")
+    };
+    c.db.approve_execution(
+        &owner,
+        &CaseApproval {
+            id: req.approval_id.clone(),
+            case_id: req.case_id.clone(),
+            grant_id: "grant".into(),
+            source: src.version,
+            target: target.clone(),
+        },
+        &ExecutionPlan {
+            native_target: req.native_target.clone(),
+            budget_id: "period".into(),
+            max_units: 0, // The fixture appointment is explicitly cost-free.
+            observer: "audit".into(),
+            effect_digest: sha256(b"27"),
+        },
+        20,
+    )
+    .unwrap();
+    c.db.register_route(
+        &worker,
+        &FixtureRoute {
+            id: "fixture".into(),
+            profile: "worker".into(),
+            target: req.native_target.clone(),
+            access: RouteAccess::Execute,
+            window,
+        },
+    )
+    .unwrap();
+    c.db.prepare_execution(&worker, &req, &target, &["fixture"], 21)
+        .unwrap();
+    c.db.consume_execution_start(&worker, &req, &target, 22)
+        .unwrap();
+    let original = c.db.execution_status(&owner, "once").unwrap();
+    assert_eq!(original.target, TargetSettlement::InFlight);
+    assert_eq!(original.cost, CostSettlement::Unreported);
+    assert_eq!(original.start.as_ref().unwrap().started_at, 22);
+    let pending = ReviewScope {
+        work_id: "review-03",
+        generation: "g2",
+        ..review
+    };
+    replay_turn()
+        .register_review(&mut c.db, &pending, &binding, || 23)
+        .unwrap();
+    c.db = reopen();
+    let mut expired = replay_turn();
+    assert!(matches!(
+        expired.record_review(
+            &mut c.db,
+            &pending,
+            &binding,
+            ReviewEvent {
+                generation: "g2",
+                ..event
+            },
+            || 50
+        ),
+        Err(Error::CaseDenied)
+    ));
+    assert!(!expired.capabilities().read && !expired.capabilities().propose);
+    assert_eq!(
+        c.db.resume_acp(&owner, "due-01", "review-03", 50)
+            .unwrap()
+            .first_event,
+        None
+    );
+    let mut restarted = replay_turn();
+    assert!(matches!(
+        restarted.register_review(&mut c.db, &review, &binding, || 50),
+        Err(Error::CaseDenied)
+    ));
+    assert!(!restarted.capabilities().read && !restarted.capabilities().propose);
+    c.db.revoke_wiki_access_at(&caller("source"), "g", 51)
+        .unwrap();
+    assert!(matches!(
+        replay_turn().register_review(
+            &mut c.db,
+            &ReviewScope {
+                work_id: "review-04",
+                generation: "g3",
+                valid_until: 100,
+                ..review
+            },
+            &binding,
+            || 52
+        ),
+        Err(Error::WikiDenied)
+    ));
+    let view = c.db.resume_acp(&owner, "due-01", "review-01", 52).unwrap();
+    assert_eq!(view.execution_id.as_deref(), Some("once"));
+    assert_eq!(
+        view.open_items,
+        ["review_required", "await_independent_readback"]
+    );
+    assert_eq!(
+        c.db.execution_status(&owner, view.execution_id.as_deref().unwrap())
+            .unwrap(),
+        original
+    );
+    assert_eq!(
+        (
+            c.count("execution_outbox"),
+            c.count("claims"),
+            c.count("effect_receipts"),
+            c.count("cost_receipts")
+        ),
+        (1, 1, 0, 0)
+    );
+    assert_eq!(
+        fs::read(root.join("schedule.md")).unwrap(),
+        b"Deadline 2026-12-22"
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn codex_resume_without_grant() {
+    use agent_collaboration_baseline::{
+        Error, Ledger,
+        acp::{ReviewEvent, ReviewOutcome, ReviewScope},
+    };
+    let mut c = team_client::Client::new();
+    let root = c.dir.path().canonicalize().unwrap();
+    let frames = session_frames(&root);
+    let codex = &frames["codex"];
+    let trace: Value = serde_json::from_str(include_str!("../fixtures/acp-cancel.json")).unwrap();
+    let binding = ConnectionScope {
+        provider: "codex".into(),
+        model: "synthetic-a".into(),
+        path: root.clone(),
+    };
+    let owner = team_client::caller("viewer");
+    let review = ReviewScope {
+        work_id: "codex-review",
+        case_id: "due-01",
+        viewer: &owner,
+        appointment: "assign-researcher",
+        assignment_epoch: 1,
+        machine: "mac-a",
+        physical_id: "workspace",
+        grant_id: "g",
+        generation: "c1",
+        valid_until: 50,
+    };
+    let transport = |session: &str| {
+        let mut side = codex.clone();
+        side["new"]["result"]["sessionId"] = json!(session);
+        let mut turns =
+            AcpTurns::bind(open(&root, &side, "codex", "1.10.0"), binding.clone()).unwrap();
+        let prompt = json!({"jsonrpc":"2.0","id":22,"method":"session/prompt","params":{
+            "sessionId":session,
+            "prompt":[{"type":"text","text":"Review the attached schedule."}, turns.document().unwrap()]
+        }});
+        assert!(turns.begin(&prompt, &binding));
+        turns
+    };
+    let on = |session: &str, id: u64, call: &str| {
+        let mut frame = codex["read"].clone();
+        frame["id"] = json!(id);
+        frame["params"]["sessionId"] = json!(session);
+        frame["params"]["toolCall"]["toolCallId"] = json!(call);
+        frame
+    };
+    let reopen = || Ledger::open_existing(root.join("team.sqlite3")).unwrap();
+    let inspect =
+        |db: &Ledger, work: &str, now| db.resume_acp(&owner, "due-01", work, now).unwrap();
+
+    // The registered turn still declines every command, including reads.
+    let mut lost = transport("codex-a");
+    assert_eq!(
+        lost.register_review(&mut c.db, &review, &binding, || 11)
+            .unwrap()
+            .as_deref(),
+        Some("2026-12-27")
+    );
+    assert_eq!(lost.queue(&on("codex-a", 7, "call-1")), Queued::Pending);
+    assert_eq!(
+        lost.decide_review(&mut c.db, &review, &binding, &json!(7), || 12),
+        Some(selected(json!(7), "decline"))
+    );
+    // The transport drops while a request waits and before any result.
+    assert_eq!(lost.queue(&on("codex-a", 8, "call-2")), Queued::Pending);
+    lost.disconnect();
+    assert_eq!(
+        lost.decide_review(&mut c.db, &review, &binding, &json!(8), || 13),
+        None
+    );
+    assert!(lost.document().is_none() && !lost.capabilities().read);
+    c.db = reopen();
+    let before = inspect(&c.db, "codex-review", 14);
+    assert_eq!(
+        (before.first_event, before.cancel_requested_at),
+        (None, None)
+    );
+
+    // A new session cannot answer the old request, re-register the work or
+    // claim its result. The lost work is only inspected.
+    let mut fresh = transport("codex-b");
+    assert_eq!(fresh.queue(&on("codex-a", 8, "call-2")), Queued::Invalid);
+    assert!(matches!(
+        fresh.register_review(&mut c.db, &review, &binding, || 14),
+        Err(Error::RequestConflict)
+    ));
+    let mut fresh = transport("codex-b");
+    let event = ReviewEvent {
+        generation: "c1",
+        session: "codex-b",
+        sequence: 42,
+        terminal: &trace["completed"],
+        proposal: "A",
+    };
+    assert!(matches!(
+        fresh.record_review(&mut c.db, &review, &binding, event, || 15),
+        Err(Error::RequestConflict)
+    ));
+    assert_eq!(inspect(&c.db, "codex-review", 15), before);
+
+    // First valid result only. A reconnect may compare, never re-record.
+    let second = ReviewScope {
+        work_id: "codex-review-2",
+        generation: "c2",
+        ..review
+    };
+    let mut live = transport("codex-c");
+    live.register_review(&mut c.db, &second, &binding, || 16)
+        .unwrap();
+    let done = ReviewEvent {
+        generation: "c2",
+        session: "codex-c",
+        sequence: 50,
+        terminal: &trace["completed"],
+        proposal: "A",
+    };
+    assert_eq!(
+        live.record_review(&mut c.db, &second, &binding, done, || 17)
+            .unwrap(),
+        ReviewOutcome::Recorded
+    );
+    c.db = reopen();
+    let mut replay = transport("codex-c");
+    assert!(matches!(
+        replay.record_review(
+            &mut c.db,
+            &second,
+            &binding,
+            ReviewEvent {
+                proposal: "B",
+                ..done
+            },
+            || 18
+        ),
+        Err(Error::RequestConflict)
+    ));
+    let mut replay = transport("codex-c");
+    assert_eq!(
+        replay
+            .record_review(
+                &mut c.db,
+                &second,
+                &binding,
+                ReviewEvent {
+                    sequence: 51,
+                    ..done
+                },
+                || 18
+            )
+            .unwrap(),
+        ReviewOutcome::Replay
+    );
+    assert!(!replay.capabilities().read, "inspection confers nothing");
+    let status = inspect(&c.db, "codex-review-2", 18);
+    assert_eq!(
+        (status.first_event, status.recorded_at),
+        (Some(50), Some(17))
+    );
+
+    // Authority that expired before the reconnect is reused zero times.
+    let mut expired = transport("codex-c");
+    assert!(matches!(
+        expired.record_review(&mut c.db, &second, &binding, done, || 50),
+        Err(Error::CaseDenied)
+    ));
+    assert!(!expired.capabilities().read && expired.document().is_none());
+    let mut late = transport("codex-d");
+    assert!(matches!(
+        late.register_review(
+            &mut c.db,
+            &ReviewScope {
+                work_id: "codex-review-3",
+                generation: "c3",
+                ..review
+            },
+            &binding,
+            || 50
+        ),
+        Err(Error::CaseDenied)
+    ));
+    assert_eq!(c.count("acp_reviews"), 2);
+    assert_eq!(c.count("execution_outbox"), 0);
+    assert_eq!(
+        fs::read(root.join("schedule.md")).unwrap(),
+        b"Deadline 2026-12-22"
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn pending_review_read() {
+    use agent_collaboration_baseline::acp::ReviewScope;
+    let mut c = team_client::Client::new();
+    let root = c.dir.path().canonicalize().unwrap();
+    let frames = session_frames(&root);
+    let trace: Value = serde_json::from_str(include_str!("../fixtures/acp-cancel.json")).unwrap();
+    let binding = ConnectionScope {
+        provider: "claude".into(),
+        model: "synthetic-a".into(),
+        path: root.clone(),
+    };
+    let owner = team_client::caller("viewer");
+    let review = ReviewScope {
+        work_id: "pending-read",
+        case_id: "due-01",
+        viewer: &owner,
+        appointment: "assign-researcher",
+        assignment_epoch: 1,
+        machine: "mac-a",
+        physical_id: "workspace",
+        grant_id: "g",
+        generation: "g1",
+        valid_until: 50,
+    };
+    let mut turns = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+    assert!(turns.begin(&trace["next"], &binding));
+    turns
+        .register_review(&mut c.db, &review, &binding, || 11)
+        .unwrap();
+    let read = &frames["read"];
+    for id in [7, 8, 9] {
+        assert_eq!(
+            turns.queue(&read_request(read, id, &format!("read-{id}"))),
+            Queued::Pending
+        );
+    }
+    assert_eq!(
+        turns.queue(&read_request(read, 10, "standalone")),
+        Queued::Pending
+    );
+    assert_eq!(
+        turns.decide(&json!(10), &binding),
+        Some(json!({"jsonrpc":"2.0","id":10,"result":{"outcome":{"outcome":"cancelled"}}}))
+    );
+    let mut decide =
+        |id: i64, now: i64| turns.decide_review(&mut c.db, &review, &binding, &json!(id), || now);
+    assert_eq!(decide(7, 49), Some(selected(json!(7), "allow-once")));
+    assert_eq!(decide(7, 49), None);
+    assert_eq!(
+        decide(8, 50),
+        Some(json!({"jsonrpc":"2.0","id":8,"result":{"outcome":{"outcome":"cancelled"}}})),
+        "a pending read must close at the registered expiry"
+    );
+    assert_eq!(decide(9, 51), None);
+    assert_eq!(decide(8, 51), None);
+    assert!(!turns.capabilities().read && !turns.capabilities().propose);
+    assert_eq!(turns.decide(&json!(9), &binding), None);
+    assert!(!turns.check_scope(&binding));
+    assert_eq!(
+        c.db.resume_acp(&owner, review.case_id, review.work_id, 51)
+            .unwrap()
+            .first_event,
+        None
+    );
+    assert_eq!(
+        fs::read(root.join("schedule.md")).unwrap(),
+        b"Deadline 2026-12-22"
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn pending_cancel_after_reopen() {
+    use agent_collaboration_baseline::{
+        Ledger,
+        acp::{ReviewEvent, ReviewOutcome, ReviewScope},
+    };
+    let mut c = team_client::Client::new();
+    let root = c.dir.path().canonicalize().unwrap();
+    let frames = session_frames(&root);
+    let trace: Value = serde_json::from_str(include_str!("../fixtures/acp-cancel.json")).unwrap();
+    let binding = ConnectionScope {
+        provider: "claude".into(),
+        model: "synthetic-a".into(),
+        path: root.clone(),
+    };
+    let owner = team_client::caller("viewer");
+    let review = ReviewScope {
+        work_id: "pending-cancel",
+        case_id: "due-01",
+        viewer: &owner,
+        appointment: "assign-researcher",
+        assignment_epoch: 1,
+        machine: "mac-a",
+        physical_id: "workspace",
+        grant_id: "g",
+        generation: "g1",
+        valid_until: 50,
+    };
+    let replay = || {
+        let mut t = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+        assert!(t.begin(&trace["prompt"], &binding));
+        t
+    };
+    let mut turns = replay();
+    turns
+        .register_review(&mut c.db, &review, &binding, || 11)
+        .unwrap();
+    assert_eq!(turns.queue(&frames["read"]), Queued::Pending);
+    assert!(turns.cancel().is_none());
+    let (notice, replies) = turns
+        .cancel_review(&mut c.db, &review, &binding, || 12)
+        .unwrap();
+    assert_eq!(notice, trace["cancel"]);
+    assert_eq!(
+        replies,
+        vec![json!({"jsonrpc":"2.0","id":7,"result":{"outcome":{"outcome":"cancelled"}}})]
+    );
+    c.db = Ledger::open_existing(root.join("team.sqlite3")).unwrap();
+    let mut completed = trace["completed"].clone();
+    completed["id"] = json!(21);
+    let late = ReviewEvent {
+        generation: "g1",
+        session: "isolated",
+        sequence: 41,
+        terminal: &completed,
+        proposal: "late",
+    };
+    let mut recovered =
+        c.db.restore_acp_review(turns, &binding, &review, &trace["prompt"]["id"], 13)
+            .unwrap()
+            .0;
+    let result = recovered.record_review(&mut c.db, &review, &binding, late, || 13);
+    assert!(
+        result.is_err(),
+        "late proposal after cancel intent must not win: {result:?}"
+    );
+    assert_eq!(
+        c.db.resume_acp(&owner, review.case_id, review.work_id, 13)
+            .unwrap()
+            .first_event,
+        None
+    );
+
+    let pending =
+        c.db.resume_acp(&owner, review.case_id, review.work_id, 13)
+            .unwrap();
+    assert!(pending.cancellation_pending());
+    assert_eq!(
+        (
+            pending.cancel_requested_at,
+            pending.recorded_at,
+            pending.proposal_digest
+        ),
+        (Some(12), None, None)
+    );
+    assert!(
+        recovered
+            .register_review(&mut c.db, &review, &binding, || 13)
+            .is_err()
+    );
+    assert!(recovered.cancel().is_none());
+    assert!(!recovered.finish(&completed, &binding));
+    assert!(!recovered.begin(&trace["next"], &binding));
+    // The live connection already answered 7 when the turn was cancelled.
+    assert_eq!(recovered.queue(&frames["read"]), Queued::Invalid);
+    assert_eq!(recovered.decide(&json!(7), &binding), None);
+    let fresh = read_request(&frames["read"], 8, "read-after-reopen");
+    assert_eq!(
+        recovered.queue(&fresh),
+        Queued::Reply(json!({"jsonrpc":"2.0","id":8,"result":{"outcome":{"outcome":"cancelled"}}}))
+    );
+    assert_eq!(recovered.queue(&fresh), Queued::Invalid);
+    assert_eq!(recovered.decide(&json!(8), &binding), None);
+    let terminal = ReviewEvent {
+        sequence: 42,
+        terminal: &trace["cancelled"],
+        proposal: "",
+        ..late
+    };
+    let mut wrong = trace["cancelled"].clone();
+    wrong["id"] = json!("21");
+    for invalid in [
+        ReviewEvent {
+            generation: "g2",
+            ..terminal
+        },
+        ReviewEvent {
+            session: "other",
+            ..terminal
+        },
+        ReviewEvent {
+            terminal: &wrong,
+            ..terminal
+        },
+    ] {
+        assert!(
+            recovered
+                .record_review(&mut c.db, &review, &binding, invalid, || 13)
+                .is_err()
+        );
+    }
+    assert!(
+        recovered
+            .record_review(&mut c.db, &review, &binding, terminal, || 11)
+            .is_err()
+    );
+    assert_eq!(
+        c.db.resume_acp(&owner, review.case_id, review.work_id, 13)
+            .unwrap(),
+        pending
+    );
+    assert_eq!(
+        recovered
+            .record_review(&mut c.db, &review, &binding, terminal, || 14)
+            .unwrap(),
+        ReviewOutcome::Cancelled
+    );
+    c.db = Ledger::open_existing(root.join("team.sqlite3")).unwrap();
+    assert_eq!(
+        replay()
+            .record_review(&mut c.db, &review, &binding, terminal, || 15)
+            .unwrap(),
+        ReviewOutcome::Replay
+    );
+    let final_state =
+        c.db.resume_acp(&owner, review.case_id, review.work_id, 15)
+            .unwrap();
+    assert!(!final_state.cancellation_pending());
+    assert_eq!(
+        (
+            final_state.cancel_requested_at,
+            final_state.first_event,
+            final_state.recorded_at,
+            final_state.proposal_digest
+        ),
+        (Some(12), Some(42), Some(14), None)
+    );
+    assert_eq!(c.count("acp_review_cancellations"), 1);
+    assert_eq!(c.count("acp_reviews"), 1);
+
+    // No eligible row at the supplied time. A failed request must not
+    // produce a notice, a durable intent, or a usable queued selection.
+    let other = ReviewScope {
+        work_id: "other",
+        generation: "g2",
+        ..review
+    };
+    let mut failed = replay();
+    failed
+        .register_review(&mut c.db, &other, &binding, || 17)
+        .unwrap();
+    assert_eq!(failed.queue(&frames["read"]), Queued::Pending);
+    assert!(
+        failed
+            .cancel_review(&mut c.db, &other, &binding, || 16)
+            .is_err()
+    );
+    assert_eq!(
+        failed.decide_review(&mut c.db, &other, &binding, &json!(7), || 18),
+        None
+    );
+    assert!(!failed.capabilities().read);
+    assert_eq!(
+        c.db.resume_acp(&owner, other.case_id, other.work_id, 18)
+            .unwrap()
+            .cancel_requested_at,
+        None
+    );
+    assert_eq!(c.count("execution_outbox"), 0);
+    assert_eq!(c.count("claims"), 0);
+}
+
+#[cfg(unix)]
+#[test]
+fn first_read_on_resume() {
+    // Each restore consumes its handle, including failed attempts.
+    check_first_read("g1", json!("21"));
+    check_first_read("g2", json!(21));
+    check_first_read("g1", json!(21));
+}
+
+#[cfg(unix)]
+fn check_first_read(generation: &str, prompt: Value) {
+    use agent_collaboration_baseline::{
+        Ledger,
+        acp::{ReviewEvent, ReviewOutcome, ReviewScope},
+    };
+    let mut c = team_client::Client::new();
+    let root = c.dir.path().canonicalize().unwrap();
+    let frames = session_frames(&root);
+    let trace: Value = serde_json::from_str(include_str!("../fixtures/acp-cancel.json")).unwrap();
+    let binding = ConnectionScope {
+        provider: "claude".into(),
+        model: "synthetic-a".into(),
+        path: root.clone(),
+    };
+    let owner = team_client::caller("viewer");
+    let scope = ReviewScope {
+        work_id: "review-restore",
+        case_id: "due-01",
+        viewer: &owner,
+        appointment: "assign-researcher",
+        assignment_epoch: 1,
+        machine: "mac-a",
+        physical_id: "workspace",
+        grant_id: "g",
+        generation: "g1",
+        valid_until: 50,
+    };
+    let mut original = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+    assert!(original.begin(&trace["prompt"], &binding));
+    original
+        .register_review(&mut c.db, &scope, &binding, || 11)
+        .unwrap();
+    original
+        .cancel_review(&mut c.db, &scope, &binding, || 12)
+        .unwrap();
+    c.db = Ledger::open_existing(root.join("team.sqlite3")).unwrap();
+    let pending =
+        c.db.resume_acp(&owner, scope.case_id, scope.work_id, 13)
+            .unwrap();
+    assert!(pending.cancellation_pending());
+    let restore = c.db.restore_acp_review(
+        original,
+        &binding,
+        &ReviewScope {
+            generation,
+            ..scope
+        },
+        &prompt,
+        13,
+    );
+    if generation != scope.generation || prompt != trace["prompt"]["id"] {
+        assert!(restore.is_err());
+        assert_eq!(
+            c.db.resume_acp(&owner, scope.case_id, scope.work_id, 13)
+                .unwrap(),
+            pending
+        );
+        return;
+    }
+    let mut recovered = restore.unwrap().0;
+    let reply = match recovered.queue(&frames["read"]) {
+        Queued::Reply(reply) => reply,
+        Queued::Pending => recovered.decide(&json!(7), &binding).unwrap(),
+        Queued::Invalid => panic!("expected a reply for the original session"),
+    };
+    assert_eq!(
+        reply,
+        json!({"jsonrpc":"2.0","id":7,"result":{"outcome":{"outcome":"cancelled"}}}),
+        "the first restored frame cannot authorize reading"
+    );
+    assert!(!recovered.capabilities().read && !recovered.capabilities().propose);
+    assert_eq!(
+        recovered.decide_review(&mut c.db, &scope, &binding, &json!(7), || 13),
+        None
+    );
+    assert!(!recovered.begin(&trace["next"], &binding));
+    assert!(recovered.cancel().is_none());
+    assert!(
+        recovered
+            .register_review(&mut c.db, &scope, &binding, || 13)
+            .is_err()
+    );
+    assert!(!recovered.finish(&trace["cancelled"], &binding));
+    let mut other = trace["completed"].clone();
+    other["id"] = json!(21);
+    let terminal = ReviewEvent {
+        generation: "g1",
+        session: "isolated",
+        sequence: 43,
+        terminal: &trace["cancelled"],
+        proposal: "",
+    };
+    for unexpected in [
+        ReviewEvent {
+            terminal: &other,
+            proposal: "late",
+            ..terminal
+        },
+        ReviewEvent {
+            session: "other",
+            ..terminal
+        },
+        ReviewEvent {
+            generation: "g2",
+            ..terminal
+        },
+        ReviewEvent {
+            terminal: &trace["completed"],
+            ..terminal
+        },
+    ] {
+        assert!(
+            recovered
+                .record_review(&mut c.db, &scope, &binding, unexpected, || 14)
+                .is_err()
+        );
+    }
+    assert_eq!(
+        c.db.resume_acp(&owner, scope.case_id, scope.work_id, 14)
+            .unwrap(),
+        pending
+    );
+    assert_eq!(
+        recovered
+            .record_review(&mut c.db, &scope, &binding, terminal, || 15)
+            .unwrap(),
+        ReviewOutcome::Cancelled
+    );
+    assert!(!recovered.begin(&trace["next"], &binding));
+    assert!(
+        recovered
+            .record_review(&mut c.db, &scope, &binding, terminal, || 16)
+            .is_err()
+    );
+    let done =
+        c.db.resume_acp(&owner, scope.case_id, scope.work_id, 16)
+            .unwrap();
+    assert_eq!(
+        (
+            done.cancel_requested_at,
+            done.first_event,
+            done.recorded_at,
+            done.proposal_digest
+        ),
+        (Some(12), Some(43), Some(15), None)
+    );
+    assert!(!done.cancellation_pending());
+    assert!(
+        c.db.restore_acp_review(recovered, &binding, &scope, &json!(21), 16)
+            .is_err()
+    );
+    assert_eq!(
+        (
+            c.count("acp_reviews"),
+            c.count("acp_review_cancellations"),
+            c.count("execution_outbox"),
+            c.count("claims")
+        ),
+        (1, 1, 0, 0)
+    );
+    assert_eq!(
+        fs::read(root.join("schedule.md")).unwrap(),
+        b"Deadline 2026-12-22"
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn live_turn_on_reopen() {
+    use agent_collaboration_baseline::{
+        Ledger,
+        acp::{ReviewEvent, ReviewOutcome, ReviewScope},
+    };
+    let mut c = team_client::Client::new();
+    let root = c.dir.path().canonicalize().unwrap();
+    let frames = session_frames(&root);
+    let mut trace: Value =
+        serde_json::from_str(include_str!("../fixtures/acp-cancel.json")).unwrap();
+    let binding = ConnectionScope {
+        provider: "claude".into(),
+        model: "synthetic-a".into(),
+        path: root.clone(),
+    };
+    let owner = team_client::caller("viewer");
+    let scope = ReviewScope {
+        work_id: "live-turn",
+        case_id: "due-01",
+        viewer: &owner,
+        appointment: "assign-researcher",
+        assignment_epoch: 1,
+        machine: "mac-a",
+        physical_id: "workspace",
+        grant_id: "g",
+        generation: "live-generation",
+        valid_until: 50,
+    };
+    let mut sent = Vec::new();
+    let policy = ReadOnlySession::negotiate(&root, "schedule.md", "claude", "0.74.0", |req| {
+        let method = req["method"].as_str().unwrap();
+        sent.push(method.to_owned());
+        match method {
+            "initialize" => Some(frames["initialize"].clone()),
+            "session/new" if sent.len() == 2 => Some(json!({
+                "jsonrpc":"2.0","id":2,"result":{"sessionId":"live-only",
+                    "modes":{"currentModeId":"default","availableModes":[]}}
+            })),
+            _ => panic!("unexpected negotiation"),
+        }
+    });
+    for name in ["prompt", "next", "cancel"] {
+        trace[name]["params"]["sessionId"] = json!("live-only");
+    }
+    let mut live = AcpTurns::bind(policy, binding.clone()).unwrap();
+    assert!(live.begin(&trace["prompt"], &binding));
+    live.register_review(&mut c.db, &scope, &binding, || 11)
+        .unwrap();
+    sent.push(trace["prompt"]["method"].as_str().unwrap().into());
+    let (notice, replies) = live
+        .cancel_review(&mut c.db, &scope, &binding, || 12)
+        .unwrap();
+    assert_eq!(notice, trace["cancel"]);
+    assert!(replies.is_empty());
+    sent.push(notice["method"].as_str().unwrap().into());
+
+    c.db = Ledger::open_existing(root.join("team.sqlite3")).unwrap();
+    let inspect = |db: &Ledger, now| {
+        db.resume_acp(&owner, scope.case_id, scope.work_id, now)
+            .unwrap()
+    };
+    let pending = inspect(&c.db, 13);
+    assert!(pending.cancellation_pending());
+    let mut restored =
+        c.db.restore_acp_review(live, &binding, &scope, &trace["prompt"]["id"], 13)
+            .unwrap()
+            .0;
+    let limits = restored.capabilities();
+    let enabled = (limits.read, limits.propose, limits.cancel);
+    let mut read = frames["read"].clone();
+    read["params"]["sessionId"] = json!("live-only");
+    assert_eq!(
+        restored.queue(&read),
+        Queued::Reply(json!({"jsonrpc":"2.0","id":7,"result":{"outcome":{"outcome":"cancelled"}}}))
+    );
+    assert!(
+        restored
+            .decide_review(&mut c.db, &scope, &binding, &json!(7), || 13)
+            .is_none()
+    );
+    let stop = ReviewEvent {
+        generation: scope.generation,
+        session: "live-only",
+        sequence: 45,
+        terminal: &trace["cancelled"],
+        proposal: "",
+    };
+    let mut late = trace["completed"].clone();
+    late["id"] = json!(21);
+    assert!(
+        restored
+            .record_review(
+                &mut c.db,
+                &scope,
+                &binding,
+                ReviewEvent {
+                    terminal: &late,
+                    proposal: "late",
+                    ..stop
+                },
+                || 14
+            )
+            .is_err()
+    );
+    assert_eq!(inspect(&c.db, 14), pending);
+    assert_eq!(
+        restored
+            .record_review(&mut c.db, &scope, &binding, stop, || 15)
+            .unwrap(),
+        ReviewOutcome::Cancelled
+    );
+    assert!(
+        restored
+            .record_review(&mut c.db, &scope, &binding, stop, || 16)
+            .is_err()
+    );
+    let done = inspect(&c.db, 16);
+    assert_eq!(
+        (
+            done.cancel_requested_at,
+            done.first_event,
+            done.recorded_at,
+            done.proposal_digest
+        ),
+        (Some(12), Some(45), Some(15), None)
+    );
+    assert_eq!(
+        (
+            c.count("acp_reviews"),
+            c.count("acp_review_cancellations"),
+            c.count("execution_outbox")
+        ),
+        (1, 1, 0)
+    );
+    if restored.begin(&trace["next"], &binding) {
+        sent.push(trace["next"]["method"].as_str().unwrap().into());
+    }
+    assert_eq!(
+        sent,
+        [
+            "initialize",
+            "session/new",
+            "session/prompt",
+            "session/cancel"
+        ]
+    );
+    assert_eq!(enabled, (false, false, false));
+}
+
+#[cfg(unix)]
+#[test]
+fn two_provider_turns() {
+    use agent_collaboration_baseline::{
+        Ledger,
+        acp::{ReviewEvent, ReviewOutcome, ReviewScope},
+    };
+    let mut c = team_client::Client::new();
+    let root = c.dir.path().canonicalize().unwrap();
+    let target = root.join("schedule.md");
+    let frames = session_frames(&root);
+    let scope_of = |provider: &str| ConnectionScope {
+        provider: provider.into(),
+        model: "synthetic-a".into(),
+        path: root.clone(),
+    };
+    let (claude, codex) = (scope_of("claude"), scope_of("codex"));
+    let prompt = |session: &str, id: u64| {
+        json!({
+            "jsonrpc":"2.0", "id":id, "method":"session/prompt",
+            "params":{"sessionId":session,"prompt":[{"type":"text","text":"Review"}]}
+        })
+    };
+    let open = |provider: &str, session: &str| {
+        let (side, version) = match provider {
+            "claude" => (frames.clone(), "0.74.0"),
+            _ => (frames["codex"].clone(), "1.10.0"),
+        };
+        let mut side = side;
+        side["new"]["result"]["sessionId"] = json!(session);
+        let binding = scope_of(provider);
+        let mut turns =
+            AcpTurns::bind(open(&root, &side, provider, version), binding.clone()).unwrap();
+        assert!(turns.begin(&prompt(session, 21), &binding));
+        turns
+    };
+    // Claude asks for a direct Read. Codex asks to run a read command.
+    let ask = |session: &str, id: Value, call: &str, path: &Path| {
+        let mut frame = frames["read"].clone();
+        frame["id"] = id;
+        frame["params"]["sessionId"] = json!(session);
+        frame["params"]["toolCall"]["toolCallId"] = json!(call);
+        frame["params"]["toolCall"]["rawInput"]["file_path"] = json!(path);
+        frame["params"]["toolCall"]["locations"][0]["path"] = json!(path);
+        frame
+    };
+    let command = |session: &str, id: Value, call: &str, path: &Path| {
+        let mut frame = frames["codex"]["read"].clone();
+        frame["id"] = id;
+        frame["params"]["sessionId"] = json!(session);
+        frame["params"]["toolCall"]["toolCallId"] = json!(call);
+        frame["params"]["toolCall"]["locations"][0]["path"] = json!(path);
+        frame
+    };
+    let stop = |id: u64| json!({"jsonrpc":"2.0","id":id,"result":{"stopReason":"cancelled"}});
+    let other = root.join("other.md");
+    // Cross-transport attribution. Both transports may use the same local ID.
+    let (mut left, mut right) = (open("claude", "left"), open("codex", "right"));
+    assert_eq!(
+        left.queue(&ask("left", json!(7), "same", &target)),
+        Queued::Pending
+    );
+    assert_eq!(
+        right.queue(&command("right", json!(7), "same", &target)),
+        Queued::Pending
+    );
+    // A Claude-shaped read on the Codex transport is still declined.
+    assert_eq!(
+        right.queue(&ask("right", json!(8), "claude-shape", &target)),
+        Queued::Pending
+    );
+    assert_eq!(
+        right.decide(&json!(7), &codex),
+        Some(selected(json!(7), "decline"))
+    );
+    assert_eq!(right.decide(&json!(7), &codex), None);
+    // Its option IDs are unknown to Codex, so no option is selected.
+    assert_eq!(right.decide(&json!(8), &codex), Some(cancelled(json!(8))));
+    assert_eq!(
+        left.decide(&json!(7), &claude),
+        Some(selected(json!(7), "allow-once"))
+    );
+    assert_eq!(left.decide(&json!(7), &codex), None, "foreign binding");
+    let mut left = open("claude", "left");
+    assert_eq!(
+        left.queue(&ask("left", json!(7), "same", &target)),
+        Queued::Pending
+    );
+    assert_eq!(
+        left.decide(&json!(7), &claude),
+        Some(selected(json!(7), "allow-once"))
+    );
+    for (session, turns, binding) in [("left", &mut left, &claude), ("right", &mut right, &codex)] {
+        let (notice, replies) = turns.cancel().unwrap();
+        assert_eq!(notice["params"]["sessionId"], session);
+        assert!(replies.is_empty());
+        assert!(!turns.begin(&prompt(session, 22), binding));
+        assert!(turns.finish(&stop(21), binding));
+        assert!(turns.begin(&prompt(session, 22), binding));
+    }
+    assert!(right.finish(
+        &json!({"jsonrpc":"2.0","id":22,"result":{"stopReason":"end_turn"}}),
+        &codex
+    ));
+
+    // Same transport. Only decide once both permission requests have arrived.
+    let owner = team_client::caller("viewer");
+    let scope = ReviewScope {
+        work_id: "claude-turn",
+        case_id: "due-01",
+        viewer: &owner,
+        appointment: "assign-researcher",
+        assignment_epoch: 1,
+        machine: "mac-a",
+        physical_id: "workspace",
+        grant_id: "g",
+        generation: "left-generation",
+        valid_until: 50,
+    };
+    left.register_review(&mut c.db, &scope, &claude, || 11)
+        .unwrap();
+    assert_eq!(
+        left.queue(&ask("left", json!(8), "A", &target)),
+        Queued::Pending
+    );
+    assert_eq!(
+        left.queue(&ask("left", json!("8"), "B", &other)),
+        Queued::Pending
+    );
+    assert_eq!(
+        left.decide_review(&mut c.db, &scope, &claude, &json!("8"), || 12),
+        Some(selected(json!("8"), "reject"))
+    );
+    assert_eq!(
+        left.decide_review(&mut c.db, &scope, &claude, &json!(8), || 13),
+        Some(selected(json!(8), "allow-once"))
+    );
+
+    // Only one frame reached the client by the synthetic observation deadline.
+    assert_eq!(
+        left.queue(&ask("left", json!(9), "waiting", &target)),
+        Queued::Pending
+    );
+    let deadline = 15;
+    let (notice, replies) = left
+        .cancel_review(&mut c.db, &scope, &claude, || deadline)
+        .unwrap();
+    assert_eq!(notice["params"]["sessionId"], "left");
+    assert_eq!(replies, [cancelled(json!(9))]);
+    assert_eq!(
+        left.decide_review(&mut c.db, &scope, &claude, &json!(9), || deadline),
+        None
+    );
+    c.db = Ledger::open_existing(root.join("team.sqlite3")).unwrap();
+    let mut restored =
+        c.db.restore_acp_review(left, &claude, &scope, &json!(22), 16)
+            .unwrap()
+            .0;
+    assert!(!restored.capabilities().read && !restored.capabilities().tool_read);
+    assert!(
+        restored.document().is_none(),
+        "no attachment while restoring"
+    );
+    let wrong = stop(21);
+    let event = ReviewEvent {
+        session: "left",
+        generation: scope.generation,
+        sequence: 44,
+        terminal: &wrong,
+        proposal: "",
+    };
+    assert!(
+        restored
+            .record_review(&mut c.db, &scope, &claude, event, || 17)
+            .is_err()
+    );
+    assert!(
+        c.db.resume_acp(&owner, scope.case_id, scope.work_id, 17)
+            .unwrap()
+            .cancellation_pending()
+    );
+    let original = stop(22);
+    let terminal = ReviewEvent {
+        terminal: &original,
+        ..event
+    };
+    assert_eq!(
+        restored
+            .record_review(&mut c.db, &scope, &claude, terminal, || 18)
+            .unwrap(),
+        ReviewOutcome::Cancelled
+    );
+    assert!(
+        restored
+            .record_review(&mut c.db, &scope, &claude, terminal, || 19)
+            .is_err()
+    );
+    let status =
+        c.db.resume_acp(&owner, scope.case_id, scope.work_id, 19)
+            .unwrap();
+    assert_eq!(
+        (
+            status.cancel_requested_at,
+            status.first_event,
+            status.recorded_at,
+            status.proposal_digest
+        ),
+        (Some(deadline), Some(44), Some(18), None)
+    );
+    assert_eq!(c.count("execution_outbox"), 0);
+    assert_eq!(fs::read(target).unwrap(), b"Deadline 2026-12-22");
+}
+
+#[cfg(unix)]
+#[test]
+fn review_clock_after_lock() {
+    use agent_collaboration_baseline::{
+        Error,
+        acp::{ReviewEvent, ReviewScope},
+    };
+    use rusqlite::{Connection, ErrorCode, Transaction, TransactionBehavior};
+    use std::{cell::RefCell, time::Duration};
+
+    let mut c = team_client::Client::new();
+    let root = c.dir.path().canonicalize().unwrap();
+    let frames = session_frames(&root);
+    let trace: Value = serde_json::from_str(include_str!("../fixtures/acp-cancel.json")).unwrap();
+    let binding = ConnectionScope {
+        provider: "claude".into(),
+        model: "synthetic-a".into(),
+        path: root.clone(),
+    };
+    let owner = team_client::caller("viewer");
+    let review = ReviewScope {
+        work_id: "pending-result",
+        case_id: "due-01",
+        viewer: &owner,
+        appointment: "assign-researcher",
+        assignment_epoch: 1,
+        machine: "mac-a",
+        physical_id: "workspace",
+        grant_id: "g",
+        generation: "g1",
+        valid_until: 50,
+    };
+    let new_turn = || {
+        let mut turns = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+        assert!(turns.begin(&trace["next"], &binding));
+        turns
+    };
+    let mut running = new_turn();
+    assert_eq!(
+        running
+            .register_review(&mut c.db, &review, &binding, || 49)
+            .unwrap()
+            .as_deref(),
+        Some("2026-12-27")
+    );
+    let prior =
+        c.db.resume_acp(&owner, review.case_id, review.work_id, 49)
+            .unwrap();
+
+    // Observe the writer lock without sleeps. Only SQLITE_BUSY represents
+    // the other connection holding the writer slot in this private ledger.
+    let probe = Connection::open(root.join("team.sqlite3")).unwrap();
+    probe.busy_timeout(Duration::ZERO).unwrap();
+    let samples = RefCell::new(Vec::new());
+    let clock = || {
+        let now = match Transaction::new_unchecked(&probe, TransactionBehavior::Immediate) {
+            Ok(tx) => {
+                tx.rollback().unwrap();
+                49
+            }
+            Err(e) if e.sqlite_error_code() == Some(ErrorCode::DatabaseBusy) => 50,
+            Err(e) => panic!("unexpected clock probe error: {e}"),
+        };
+        samples.borrow_mut().push(now);
+        now
+    };
+    assert_eq!(clock(), 49);
+    let mut fresh = new_turn();
+    let late = ReviewScope {
+        work_id: "late-registration",
+        generation: "g2",
+        ..review
+    };
+    let registration = fresh.register_review(&mut c.db, &late, &binding, clock);
+    let event = ReviewEvent {
+        generation: "g1",
+        session: "isolated",
+        sequence: 42,
+        terminal: &trace["completed"],
+        proposal: "A",
+    };
+    let outcome = running.record_review(&mut c.db, &review, &binding, event, clock);
+    let after =
+        c.db.resume_acp(&owner, review.case_id, review.work_id, 50)
+            .unwrap();
+    let rows = c.count("acp_reviews");
+    assert_eq!(
+        samples.into_inner(),
+        [49, 50, 50],
+        "registration={registration:?}, outcome={outcome:?}, rows={rows}, first_event={:?}",
+        after.first_event
+    );
+    assert!(matches!(registration, Err(Error::CaseDenied)));
+    assert!(matches!(outcome, Err(Error::CaseDenied)));
+    assert_eq!(rows, 1);
+    assert_eq!(after, prior);
+    for turn in [&fresh, &running] {
+        assert!(!turn.capabilities().read && !turn.capabilities().propose);
+    }
+    c.no_effect();
+}
+
+#[cfg(unix)]
+#[test]
+fn model_change_during_review() {
+    use agent_collaboration_baseline::{
+        Error, Ledger,
+        acp::{ReviewEvent, ReviewScope},
+    };
+    let trace: Value = serde_json::from_str(include_str!("../fixtures/acp-cancel.json")).unwrap();
+    let models = |value: &str| {
+        json!([{
+            "id":"model","category":"model","type":"select","name":"Model","currentValue":value,
+            "options":[{"value":"local/alpha","name":"Alpha"},{"value":"other/alpha","name":"Alpha"}]
+        }])
+    };
+    let changed = json!({"jsonrpc":"2.0","method":"session/update","params":{
+        "sessionId":"isolated","update":{"sessionUpdate":"config_option_update",
+            "configOptions":models("other/alpha")}
+    }});
+    for restoring in [false, true] {
+        let mut c = team_client::Client::new();
+        let root = c.dir.path().canonicalize().unwrap();
+        let binding = ConnectionScope {
+            provider: "claude".into(),
+            model: "local/alpha".into(),
+            path: root.clone(),
+        };
+        let owner = team_client::caller("viewer");
+        let review = ReviewScope {
+            work_id: "model-change",
+            case_id: "due-01",
+            viewer: &owner,
+            appointment: "assign-researcher",
+            assignment_epoch: 1,
+            machine: "mac-a",
+            physical_id: "workspace",
+            grant_id: "g",
+            generation: "g1",
+            valid_until: 50,
+        };
+        let mut side = session_frames(&root);
+        side["new"]["result"]["configOptions"] = models(&binding.model);
+        let policy = open(&root, &side, "claude", "0.74.0");
+        let mut turns = AcpTurns::bind(policy, binding.clone()).unwrap();
+        let prompt = if restoring {
+            &trace["prompt"]
+        } else {
+            &trace["next"]
+        };
+        assert!(turns.begin(prompt, &binding));
+        turns
+            .register_review(&mut c.db, &review, &binding, || 11)
+            .unwrap();
+        let reopen = || Ledger::open_existing(root.join("team.sqlite3")).unwrap();
+        if restoring {
+            let (notice, replies) = turns
+                .cancel_review(&mut c.db, &review, &binding, || 12)
+                .unwrap();
+            assert_eq!(notice, trace["cancel"]);
+            assert!(replies.is_empty());
+            c.db = reopen();
+            turns =
+                c.db.restore_acp_review(turns, &binding, &review, &prompt["id"], 13)
+                    .unwrap()
+                    .0;
+        } else {
+            assert_eq!(turns.queue(&side["read"]), Queued::Pending);
+        }
+        assert!(turns.check_scope(&binding));
+        let before =
+            c.db.resume_acp(&owner, review.case_id, review.work_id, 13)
+                .unwrap();
+        assert_eq!(before.cancel_requested_at, restoring.then_some(12));
+        assert_eq!(before.cancellation_pending(), restoring);
+        assert_eq!(before.first_event, None);
+        assert_eq!(turns.queue(&changed), Queued::Invalid);
+        if !restoring {
+            assert_eq!(
+                turns.decide_review(&mut c.db, &review, &binding, &json!(7), || 14),
+                None
+            );
+        }
+        assert!(!turns.check_scope(&binding));
+        let late = ReviewEvent {
+            generation: review.generation,
+            session: "isolated",
+            sequence: 42,
+            terminal: if restoring {
+                &trace["cancelled"]
+            } else {
+                &trace["completed"]
+            },
+            proposal: if restoring { "" } else { "late" },
+        };
+        assert_eq!(late.terminal["id"], prompt["id"]);
+        assert!(matches!(
+            turns.record_review(&mut c.db, &review, &binding, late, || 15),
+            Err(Error::InvalidTransition)
+        ));
+        c.db = reopen();
+        let after =
+            c.db.resume_acp(&owner, review.case_id, review.work_id, 16)
+                .unwrap();
+        assert_eq!(after, before);
+        assert_eq!((after.recorded_at, after.proposal_digest), (None, None));
+        assert_eq!(c.count("acp_reviews"), 1);
+        if restoring {
+            assert_eq!(c.count("acp_review_cancellations"), 1);
+        }
+        c.no_effect();
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn resume_acp_obligations() {
+    use agent_collaboration_baseline::{
+        acp::{OpenExecution, ReviewEvent, ReviewOutcome, ReviewScope, ReviewTerminal},
+        *,
+    };
+    use team_client::caller;
+
+    // One ordinary fixture execution. No document bridge or external action.
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().canonicalize().unwrap().join("ledger");
+    let workspace = tempfile::tempdir().unwrap();
+    let root = workspace.path().canonicalize().unwrap();
+    let file = root.join("schedule.md");
+    fs::File::create_new(&file).unwrap();
+    let mut db = Ledger::open(&path).unwrap();
+    let owner = caller("viewer");
+    let worker = caller("worker");
+    setup_paid_case(&mut db, 1);
+    let frames = session_frames(&root);
+    let trace: Value = serde_json::from_str(include_str!("../fixtures/acp-cancel.json")).unwrap();
+    let binding = ConnectionScope {
+        provider: "claude".into(),
+        model: "synthetic-a".into(),
+        path: root.clone(),
+    };
+    let review = ReviewScope {
+        work_id: "review-01",
+        case_id: "due-01",
+        viewer: &owner,
+        appointment: "assign-researcher",
+        assignment_epoch: 1,
+        machine: "mac-a",
+        physical_id: "workspace",
+        grant_id: "g",
+        generation: "g1",
+        valid_until: 50,
+    };
+    let event = ReviewEvent {
+        generation: "g1",
+        session: "isolated",
+        sequence: 42,
+        terminal: &trace["completed"],
+        proposal: "A",
+    };
+
+    let mut turns = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+    assert!(turns.begin(&trace["next"], &binding));
+    turns
+        .register_review(&mut db, &review, &binding, || 11)
+        .unwrap();
+    assert_eq!(
+        turns
+            .record_review(&mut db, &review, &binding, event, || 13)
+            .unwrap(),
+        ReviewOutcome::Recorded
+    );
+    let (req, target) = prepare_paid_job(&mut db);
+    let StartAttempt::Started(start) = db
+        .consume_execution_start(&worker, &req, &target, 22)
+        .unwrap()
+    else {
+        panic!("expected the initial start")
+    };
+    assert_eq!(start.started_at, 22);
+    let report = CostReport {
+        id: "charge".into(),
+        execution_id: req.id.clone(),
+        units: 1,
+    };
+    let receipt = CostReceipt {
+        report: report.clone(),
+        recorded_at: 26,
+    };
+    let accountant = caller("accounts");
+    let pending = "await_cost_settlement";
+    let readback = "await_independent_readback";
+    let required = "review_required";
+    let settled = CostSettlement::Settled(receipt.clone());
+    let disputed = CostSettlement::Disputed {
+        accepted: Some(receipt.clone()),
+    };
+
+    for (phase, now, items, cost) in [
+        (
+            "M1",
+            23,
+            vec![required, readback, pending],
+            CostSettlement::Unreported,
+        ),
+        (
+            "M2",
+            25,
+            vec![required, pending],
+            CostSettlement::Unreported,
+        ),
+        ("M3", 27, vec![required], settled.clone()),
+        ("M3 replay", 29, vec![required], settled),
+        ("M4", 31, vec![required, pending], disputed),
+    ] {
+        drop(db);
+        db = Ledger::open_existing(&path).unwrap();
+        let status = db
+            .resume_acp(&owner, review.case_id, review.work_id, now)
+            .unwrap();
+        assert_eq!(status.open_items, items);
+        assert_eq!(
+            status.execution_id.as_ref(),
+            (items.len() > 1).then_some(&req.id)
+        );
+        assert_eq!(
+            (
+                status.first_event,
+                status.recorded_at,
+                status.proposal_digest,
+                status.cancel_requested_at
+            ),
+            (Some(42), Some(13), Some(sha256(b"A")), None)
+        );
+        // Even after the open ID disappears, look up the original start.
+        let original = db.execution_status(&owner, &req.id).unwrap();
+        assert_eq!(original.execution_id, req.id);
+        assert_eq!(original.start.as_ref(), Some(&start));
+        assert_eq!(
+            original.target,
+            if now < 24 {
+                TargetSettlement::InFlight
+            } else {
+                TargetSettlement::Confirmed
+            }
+        );
+        assert_eq!(original.cost, cost);
+        assert!(db.pending_executions(&worker).unwrap().is_empty());
+        let check = rusqlite::Connection::open_with_flags(
+            &path,
+            rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY,
+        )
+        .unwrap();
+        let count = |table: &str| {
+            check
+                .query_row(&format!("SELECT COUNT(*) FROM {table}"), [], |row| {
+                    row.get::<_, i64>(0)
+                })
+                .unwrap()
+        };
+        assert_eq!(count("acp_reviews"), 1);
+        assert_eq!(count("execution_outbox"), 1);
+        assert_eq!(count("effect_receipts"), i64::from(now >= 24));
+        assert_eq!(count("cost_receipts"), i64::from(now >= 26));
+        assert_eq!(count("cost_disputes"), i64::from(now >= 30));
+        if now >= 24 {
+            let preserved: bool = check
+                .query_row(
+                    "SELECT EXISTS(SELECT 1 FROM effect_receipts
+              WHERE execution_id=?1 AND observer='audit' AND observed_at=24 AND device='mac-a'
+              AND physical_id='workspace' AND target_id='schedule.md' AND digest=?2)",
+                    rusqlite::params![req.id, sha256(b"27")],
+                    |r| r.get(0),
+                )
+                .unwrap();
+            assert!(preserved);
+        }
+        assert!(fs::read(&file).unwrap().is_empty());
+        eprintln!(
+            "{phase} open={:?} items={:?} target={:?} cost={:?} start={} event=42 effects={} charges={} disputes={}",
+            status.execution_id,
+            status.open_items,
+            original.target,
+            original.cost,
+            start.started_at,
+            count("effect_receipts"),
+            count("cost_receipts"),
+            count("cost_disputes")
+        );
+        drop(check);
+        match phase {
+            "M1" => {
+                let effect = EffectObservation {
+                    execution_id: req.id.clone(),
+                    device: "mac-a".into(),
+                    physical_id: "workspace".into(),
+                    target: TargetSnapshot {
+                        id: target.id.clone(),
+                        digest: sha256(b"27"),
+                    },
+                };
+                assert!(matches!(
+                    db.observe_execution_effect(&caller("audit"), &effect, 24)
+                        .unwrap(),
+                    EffectAttempt::Confirmed(_)
+                ));
+            }
+            "M2" => assert_eq!(
+                db.settle_execution_cost(&accountant, &report, 26).unwrap(),
+                CostAttempt::Settled(receipt.clone())
+            ),
+            "M3" => assert_eq!(
+                db.settle_execution_cost(&accountant, &report, 28).unwrap(),
+                CostAttempt::Replay(receipt.clone())
+            ),
+            "M3 replay" => assert_eq!(
+                db.settle_execution_cost(
+                    &accountant,
+                    &CostReport {
+                        id: "conflict".into(),
+                        ..report.clone()
+                    },
+                    30
+                )
+                .unwrap(),
+                CostAttempt::Disputed
+            ),
+            "M4" => (),
+            _ => unreachable!(),
+        }
+    }
+
+    // Two paid executions are open at once. The owner sees the cursor, the
+    // cancellation and each obligation. None is chosen and none restarts.
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().canonicalize().unwrap().join("ledger");
+    let mut db = Ledger::open(&path).unwrap();
+    setup_paid_case(&mut db, 2);
+    let mut turns = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+    assert!(turns.begin(&trace["prompt"], &binding));
+    turns
+        .register_review(&mut db, &review, &binding, || 11)
+        .unwrap();
+    turns
+        .cancel_review(&mut db, &review, &binding, || 12)
+        .unwrap();
+    let stop = ReviewEvent {
+        terminal: &trace["cancelled"],
+        proposal: "",
+        sequence: 43,
+        ..event
+    };
+    assert_eq!(
+        turns
+            .record_review(&mut db, &review, &binding, stop, || 13)
+            .unwrap(),
+        ReviewOutcome::Cancelled
+    );
+    let (req, target) = prepare_paid_job(&mut db);
+    let second = ExecutionRequest {
+        id: "twice".into(),
+        approval_id: "second".into(),
+        ..req.clone()
+    };
+    let observe = |db: &mut Ledger, job: &ExecutionRequest, now| {
+        let effect = EffectObservation {
+            execution_id: job.id.clone(),
+            device: "mac-a".into(),
+            physical_id: "workspace".into(),
+            target: TargetSnapshot {
+                id: target.id.clone(),
+                digest: sha256(b"27"),
+            },
+        };
+        assert!(matches!(
+            db.observe_execution_effect(&caller("audit"), &effect, now)
+                .unwrap(),
+            EffectAttempt::Confirmed(_)
+        ));
+    };
+    let mut starts = Vec::new();
+    let mut begin = |db: &mut Ledger, job: &ExecutionRequest, now| {
+        let StartAttempt::Started(start) = db
+            .consume_execution_start(&worker, job, &target, now)
+            .unwrap()
+        else {
+            panic!("expected the initial start")
+        };
+        starts.push(start);
+    };
+    begin(&mut db, &req, 22);
+    // The first effect is confirmed. Its cost is still open.
+    observe(&mut db, &req, 23);
+    let Decision::Ready(src) = db.resolve_case(&owner, "due-01", 23).unwrap() else {
+        panic!("expected ready source")
+    };
+    db.approve_execution(
+        &owner,
+        &CaseApproval {
+            id: second.approval_id.clone(),
+            case_id: second.case_id.clone(),
+            grant_id: "grant".into(),
+            source: src.version,
+            target: target.clone(),
+        },
+        &ExecutionPlan {
+            native_target: second.native_target.clone(),
+            budget_id: "period".into(),
+            max_units: 1,
+            observer: "audit".into(),
+            effect_digest: sha256(b"27"),
+        },
+        23,
+    )
+    .unwrap();
+    db.prepare_execution(&worker, &second, &target, &["fixture"], 23)
+        .unwrap();
+    begin(&mut db, &second, 24);
+    let open = |rows: &[(&str, &[&'static str])]| {
+        rows.iter()
+            .map(|(id, items)| OpenExecution {
+                execution_id: (*id).into(),
+                open_items: items.to_vec(),
+            })
+            .collect::<Vec<_>>()
+    };
+    let both = db.resume_acp(&owner, "due-01", "review-01", 25).unwrap();
+    assert_eq!(
+        (
+            both.cancel_requested_at,
+            both.first_event,
+            both.recorded_at,
+            both.proposal_digest,
+            both.terminal
+        ),
+        (
+            Some(12),
+            Some(43),
+            Some(13),
+            None,
+            Some(ReviewTerminal::Cancelled)
+        )
+    );
+    assert!(!both.cancellation_pending());
+    assert_eq!(both.execution_id, None, "never choose one of several");
+    assert_eq!(both.open_items, vec![required, readback, pending]);
+    assert_eq!(
+        both.executions,
+        open(&[("once", &[pending]), ("twice", &[readback, pending])])
+    );
+    assert!(db.resume_acp(&worker, "due-01", "review-01", 25).is_err());
+    observe(&mut db, &second, 25);
+    let charge = |id: &str, job: &ExecutionRequest| CostReport {
+        id: id.into(),
+        execution_id: job.id.clone(),
+        units: 1,
+    };
+    assert!(matches!(
+        db.settle_execution_cost(&accountant, &charge("charge-1", &req), 26)
+            .unwrap(),
+        CostAttempt::Settled(_)
+    ));
+    drop(db);
+    let mut db = Ledger::open_existing(&path).unwrap();
+    let one = db.resume_acp(&owner, "due-01", "review-01", 27).unwrap();
+    assert_eq!(one.execution_id.as_deref(), Some("twice"));
+    assert_eq!(one.open_items, vec![required, pending]);
+    assert_eq!(one.executions, open(&[("twice", &[pending])]));
+    assert_eq!(one.terminal, Some(ReviewTerminal::Cancelled));
+    assert!(matches!(
+        db.settle_execution_cost(&accountant, &charge("charge-2", &second), 28)
+            .unwrap(),
+        CostAttempt::Settled(_)
+    ));
+    let none = db.resume_acp(&owner, "due-01", "review-01", 29).unwrap();
+    assert_eq!(
+        (none.execution_id, none.open_items, none.executions),
+        (None, vec![required], vec![])
+    );
+    for (job, start) in [&req, &second].into_iter().zip(&starts) {
+        assert_eq!(
+            db.consume_execution_start(&worker, job, &target, 30)
+                .unwrap(),
+            StartAttempt::Replay(start.clone())
+        );
+        assert_eq!(
+            db.execution_status(&owner, &job.id).unwrap().start.as_ref(),
+            Some(start)
+        );
+    }
+    assert!(db.pending_executions(&worker).unwrap().is_empty());
+    // The case window ends at 500. ACP inspection ends with it, while the
+    // stored owner can still look up each original start.
+    assert!(db.resume_acp(&owner, "due-01", "review-01", 500).is_err());
+    assert_eq!(
+        db.execution_status(&owner, "twice").unwrap().start.as_ref(),
+        Some(&starts[1])
+    );
+    assert!(db.execution_status(&worker, "twice").is_err());
+    let check =
+        rusqlite::Connection::open_with_flags(&path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)
+            .unwrap();
+    let count = |table: &str| {
+        check
+            .query_row(&format!("SELECT COUNT(*) FROM {table}"), [], |row| {
+                row.get::<_, i64>(0)
+            })
+            .unwrap()
+    };
+    assert_eq!(count("execution_outbox"), 2);
+    assert_eq!(count("cost_receipts"), 2);
+    assert!(fs::read(&file).unwrap().is_empty());
+
+    // Match the standard client roles, with synthetic executor units
+    // instead of changing the shared zero-cost document fixture.
+    fn setup_paid_case(db: &mut Ledger, limit: i64) {
+        let owner = caller("viewer");
+        let src = caller("source");
+        let window = Window {
+            from: 1,
+            until: 500,
+        };
+        let scope = ProjectScope {
+            project_id: "team".into(),
+            room_id: "design".into(),
+            wiki: WikiScope {
+                owner: "source".into(),
+                document: "deadline".into(),
+                case_id: "due-01".into(),
+                purpose: "plan".into(),
+            },
+        };
+        db.create_case(
+            &owner,
+            &CaseSpec {
+                scope: scope.wiki.clone(),
+                window,
+                target: "schedule.md".into(),
+                max_source_age: 200,
+            },
+        )
+        .unwrap();
+        db.grant_wiki_access(
+            &src,
+            &WikiGrant {
+                id: "g".into(),
+                principal: "viewer".into(),
+                scope: scope.wiki.clone(),
+                operation: WikiOperation::Read,
+                window,
+            },
+        )
+        .unwrap();
+        db.bind_project_case(&owner, &scope, 6).unwrap();
+        let event = SourceObservation {
+            document: "deadline".into(),
+            revision: 2,
+            observed_at: 7,
+            effective: window,
+            body: "2026-12-27".into(),
+        };
+        db.record_source(&src, &event).unwrap();
+        db.share_project_source(&src, &scope, MemoryKind::Shared, &event, 8)
+            .unwrap();
+        db.create_execution_budget(
+            &owner,
+            &ExecutionBudget {
+                id: "period".into(),
+                accountant: "accounts".into(),
+                limit,
+            },
+        )
+        .unwrap();
+        for (role, principal, caps) in [
+            ("executor", "worker", &["save"][..]),
+            ("researcher", "viewer", &["read", "propose"][..]),
+            ("observer", "audit", &["readback"][..]),
+        ] {
+            db.create_role(
+                &owner,
+                &RoleSpec {
+                    id: role.into(),
+                    purpose: "plan".into(),
+                    target_id: "schedule.md".into(),
+                    device: "mac-a".into(),
+                    physical_id: "workspace".into(),
+                    budget_id: "period".into(),
+                },
+            )
+            .unwrap();
+            let connection = VerifiedConnection::from_trusted_adapter(
+                caller(principal),
+                caller("link"),
+                "mac-a",
+                500,
+                caps,
+            );
+            db.appoint_team(
+                &owner,
+                &AppointmentSpec {
+                    id: format!("assign-{role}"),
+                    role_id: role.into(),
+                    principal: principal.into(),
+                    connector: "link".into(),
+                    window: Window {
+                        from: 10,
+                        until: 300,
+                    },
+                },
+                &connection,
+                i64::from(role == "executor"),
+                10,
+            )
+            .unwrap();
+        }
+    }
+    fn prepare_paid_job(db: &mut Ledger) -> (ExecutionRequest, TargetSnapshot) {
+        let owner = caller("viewer");
+        let worker = caller("worker");
+        let window = Window {
+            from: 10,
+            until: 300,
+        };
+        let target = TargetSnapshot {
+            id: "schedule.md".into(),
+            digest: sha256(b""),
+        };
+        let req = ExecutionRequest {
+            id: "once".into(),
+            case_id: "due-01".into(),
+            approval_id: "approved".into(),
+            native_target: NativeTarget {
+                device: "mac-a".into(),
+                provider: "test".into(),
+                session: "run".into(),
+                physical_id: "workspace".into(),
+            },
+        };
+        db.grant_appointment_start(
+            &owner,
+            "assign-executor",
+            &CaseStartGrant {
+                id: "grant".into(),
+                principal: "worker".into(),
+                case_id: req.case_id.clone(),
+                window,
+            },
+            20,
+        )
+        .unwrap();
+        let Decision::Ready(src) = db.resolve_case(&owner, "due-01", 20).unwrap() else {
+            panic!("expected ready source")
+        };
+        db.approve_execution(
+            &owner,
+            &CaseApproval {
+                id: req.approval_id.clone(),
+                case_id: req.case_id.clone(),
+                grant_id: "grant".into(),
+                source: src.version,
+                target: target.clone(),
+            },
+            &ExecutionPlan {
+                native_target: req.native_target.clone(),
+                budget_id: "period".into(),
+                max_units: 1,
+                observer: "audit".into(),
+                effect_digest: sha256(b"27"),
+            },
+            20,
+        )
+        .unwrap();
+        db.register_route(
+            &worker,
+            &FixtureRoute {
+                id: "fixture".into(),
+                profile: "worker".into(),
+                target: req.native_target.clone(),
+                access: RouteAccess::Execute,
+                window,
+            },
+        )
+        .unwrap();
+        db.prepare_execution(&worker, &req, &target, &["fixture"], 21)
+            .unwrap();
+
+        (req, target)
+    }
+}
+
+// A stop reason other than end_turn or cancelled is the first result, as a
+// fact. It adopts no text, proves no cancellation and allows no retry.
+#[cfg(unix)]
+#[test]
+fn stopped_review() {
+    use agent_collaboration_baseline::{
+        Ledger,
+        acp::{ReviewEvent, ReviewOutcome, ReviewScope, ReviewTerminal, StopReason},
+    };
+    let mut c = team_client::Client::new();
+    let root = c.dir.path().canonicalize().unwrap();
+    let frames = session_frames(&root);
+    let trace: Value = serde_json::from_str(include_str!("../fixtures/acp-cancel.json")).unwrap();
+    let binding = ConnectionScope {
+        provider: "claude".into(),
+        model: "synthetic-a".into(),
+        path: root.clone(),
+    };
+    let owner = team_client::caller("viewer");
+    let fresh = || {
+        let mut t = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+        assert!(t.begin(&trace["prompt"], &binding));
+        t
+    };
+    let stop =
+        |id: Value, reason: &str| json!({"jsonrpc":"2.0","id":id,"result":{"stopReason":reason}});
+    let cases = [
+        (
+            "stop-tokens",
+            "g1",
+            "max_tokens",
+            StopReason::MaxTokens,
+            false,
+        ),
+        (
+            "stop-turns",
+            "g2",
+            "max_turn_requests",
+            StopReason::MaxTurnRequests,
+            false,
+        ),
+        ("stop-refusal", "g3", "refusal", StopReason::Refusal, false),
+        (
+            "stop-after-cancel",
+            "g4",
+            "max_tokens",
+            StopReason::MaxTokens,
+            true,
+        ),
+    ];
+    for (work, generation, wire, reason, cancel) in cases {
+        let review = ReviewScope {
+            work_id: work,
+            case_id: "due-01",
+            viewer: &owner,
+            appointment: "assign-researcher",
+            assignment_epoch: 1,
+            machine: "mac-a",
+            physical_id: "workspace",
+            grant_id: "g",
+            generation,
+            valid_until: 50,
+        };
+        let terminal = stop(json!(21), wire);
+        let event = ReviewEvent {
+            generation,
+            session: "isolated",
+            sequence: 41,
+            terminal: &terminal,
+            proposal: "partial text",
+        };
+        let mut turns = fresh();
+        turns
+            .register_review(&mut c.db, &review, &binding, || 11)
+            .unwrap();
+        assert_eq!(turns.queue(&frames["read"]), Queued::Pending);
+        if cancel {
+            turns
+                .cancel_review(&mut c.db, &review, &binding, || 12)
+                .unwrap();
+        }
+        let wrong = stop(json!(22), wire);
+        for invalid in [
+            ReviewEvent {
+                terminal: &wrong,
+                ..event
+            },
+            ReviewEvent {
+                generation: "other",
+                ..event
+            },
+            ReviewEvent {
+                session: "other",
+                ..event
+            },
+        ] {
+            assert!(
+                turns
+                    .record_review(&mut c.db, &review, &binding, invalid, || 13)
+                    .is_err()
+            );
+        }
+        assert!(turns.check_scope(&binding), "a mismatch changes nothing");
+        let before = c.db.resume_acp(&owner, "due-01", work, 13).unwrap();
+        assert_eq!((before.first_event, before.terminal), (None, None));
+        assert_eq!(
+            turns
+                .record_review(&mut c.db, &review, &binding, event, || 13)
+                .unwrap(),
+            ReviewOutcome::Stopped(reason)
+        );
+        assert!(!turns.check_scope(&binding));
+        assert!(!turns.capabilities().cancel && !turns.capabilities().read);
+        assert!(!turns.begin(&trace["next"], &binding));
+        let status = c.db.resume_acp(&owner, "due-01", work, 14).unwrap();
+        assert_eq!(
+            (
+                status.first_event,
+                status.recorded_at,
+                status.proposal_digest,
+                status.terminal,
+                status.cancel_requested_at
+            ),
+            (
+                Some(41),
+                Some(13),
+                None,
+                Some(ReviewTerminal::Stopped(reason)),
+                cancel.then_some(12)
+            )
+        );
+        assert!(!status.cancellation_pending());
+        c.db = Ledger::open_existing(root.join("team.sqlite3")).unwrap();
+        // A fresh handle compares the receipt and claims nothing.
+        assert_eq!(
+            fresh()
+                .record_review(&mut c.db, &review, &binding, event, || 15)
+                .unwrap(),
+            ReviewOutcome::Replay
+        );
+        let other_reason = stop(json!(21), "refusal");
+        let cancelled = ReviewEvent {
+            terminal: &trace["cancelled"],
+            proposal: "",
+            sequence: 42,
+            ..event
+        };
+        for conflict in [
+            ReviewEvent {
+                terminal: &other_reason,
+                ..event
+            },
+            cancelled,
+        ] {
+            if conflict.terminal == &terminal {
+                continue;
+            }
+            assert!(
+                fresh()
+                    .record_review(&mut c.db, &review, &binding, conflict, || 15)
+                    .is_err()
+            );
+        }
+        assert_eq!(c.db.resume_acp(&owner, "due-01", work, 15).unwrap(), status);
+    }
+
+    // A JSON-RPC error response also ends the prompt. It is recorded, so
+    // the owner can tell it from a turn that is still running.
+    let review = ReviewScope {
+        work_id: "stop-error",
+        case_id: "due-01",
+        viewer: &owner,
+        appointment: "assign-researcher",
+        assignment_epoch: 1,
+        machine: "mac-a",
+        physical_id: "workspace",
+        grant_id: "g",
+        generation: "g5",
+        valid_until: 50,
+    };
+    let error = json!({"jsonrpc":"2.0","id":21,"error":{"code":-32603,"message":"synthetic"}});
+    let failed = ReviewEvent {
+        generation: "g5",
+        session: "isolated",
+        sequence: 41,
+        terminal: &error,
+        proposal: "partial text",
+    };
+    let mut turns = fresh();
+    turns
+        .register_review(&mut c.db, &review, &binding, || 11)
+        .unwrap();
+    assert_eq!(turns.queue(&frames["read"]), Queued::Pending);
+    let running = c.db.resume_acp(&owner, "due-01", "stop-error", 12).unwrap();
+    assert_eq!((running.first_event, running.terminal), (None, None));
+    let mut other = error.clone();
+    other["id"] = json!(22);
+    assert!(
+        turns
+            .record_review(
+                &mut c.db,
+                &review,
+                &binding,
+                ReviewEvent {
+                    terminal: &other,
+                    ..failed
+                },
+                || 13
+            )
+            .is_err()
+    );
+    assert!(turns.check_scope(&binding));
+    assert!(
+        turns
+            .confirm_end_after_cancel(&mut c.db, &review, &binding, failed, || 13)
+            .is_err()
+    );
+    assert_eq!(
+        turns
+            .record_review(&mut c.db, &review, &binding, failed, || 13)
+            .unwrap(),
+        ReviewOutcome::Failed
+    );
+    assert!(!turns.check_scope(&binding));
+    let status = c.db.resume_acp(&owner, "due-01", "stop-error", 14).unwrap();
+    assert_eq!(
+        (
+            status.first_event,
+            status.proposal_digest,
+            status.terminal,
+            status.cancellation_pending()
+        ),
+        (Some(41), None, Some(ReviewTerminal::Failed), false)
+    );
+    c.db = Ledger::open_existing(root.join("team.sqlite3")).unwrap();
+    assert_eq!(
+        fresh()
+            .record_review(&mut c.db, &review, &binding, failed, || 15)
+            .unwrap(),
+        ReviewOutcome::Replay
+    );
+    let tokens = stop(json!(21), "max_tokens");
+    assert!(
+        fresh()
+            .record_review(
+                &mut c.db,
+                &review,
+                &binding,
+                ReviewEvent {
+                    terminal: &tokens,
+                    ..failed
+                },
+                || 15
+            )
+            .is_err()
+    );
+    assert_eq!(c.count("acp_reviews"), 5);
+    assert_eq!(c.count("acp_review_ends"), 5);
+    assert_eq!(c.count("acp_review_cancellations"), 1);
+    assert_eq!(c.count("execution_outbox"), 0);
+    assert_eq!(c.count("claims"), 0);
+}
+
+// The original prompt can answer end_turn after the cancel intent. That is
+// neither a proposal nor a cancellation, and it is not a missing response.
+// record_review keeps refusing it. Only the owner's confirmation records it.
+#[cfg(unix)]
+#[test]
+fn end_after_cancel() {
+    use agent_collaboration_baseline::{
+        Ledger,
+        acp::{ReviewEvent, ReviewOutcome, ReviewScope, ReviewTerminal},
+    };
+    let mut c = team_client::Client::new();
+    let root = c.dir.path().canonicalize().unwrap();
+    let frames = session_frames(&root);
+    let trace: Value = serde_json::from_str(include_str!("../fixtures/acp-cancel.json")).unwrap();
+    let binding = ConnectionScope {
+        provider: "claude".into(),
+        model: "synthetic-a".into(),
+        path: root.clone(),
+    };
+    let owner = team_client::caller("viewer");
+    let scope = |work_id, generation| ReviewScope {
+        work_id,
+        case_id: "due-01",
+        viewer: &owner,
+        appointment: "assign-researcher",
+        assignment_epoch: 1,
+        machine: "mac-a",
+        physical_id: "workspace",
+        grant_id: "g",
+        generation,
+        valid_until: 50,
+    };
+    let fresh = || {
+        let mut t = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+        assert!(t.begin(&trace["prompt"], &binding));
+        t
+    };
+    let mut late = trace["completed"].clone();
+    late["id"] = json!(21);
+    let review = scope("late-end", "g1");
+    let event = ReviewEvent {
+        generation: "g1",
+        session: "isolated",
+        sequence: 44,
+        terminal: &late,
+        proposal: "late text",
+    };
+    let mut turns = fresh();
+    turns
+        .register_review(&mut c.db, &review, &binding, || 11)
+        .unwrap();
+    assert_eq!(turns.queue(&frames["read"]), Queued::Pending);
+    let (notice, replies) = turns
+        .cancel_review(&mut c.db, &review, &binding, || 12)
+        .unwrap();
+    assert_eq!(notice, trace["cancel"]);
+    assert_eq!(replies.len(), 1);
+    // The end_turn arrives instead of cancelled. It is not adopted.
+    assert!(
+        turns
+            .record_review(&mut c.db, &review, &binding, event, || 13)
+            .is_err()
+    );
+    let pending = c.db.resume_acp(&owner, "due-01", "late-end", 13).unwrap();
+    assert!(pending.cancellation_pending());
+    assert_eq!((pending.first_event, pending.terminal), (None, None));
+    let mut other_id = late.clone();
+    other_id["id"] = json!(22);
+    for invalid in [
+        ReviewEvent {
+            terminal: &other_id,
+            ..event
+        },
+        ReviewEvent {
+            generation: "g2",
+            ..event
+        },
+        ReviewEvent {
+            session: "other",
+            ..event
+        },
+        ReviewEvent {
+            terminal: &trace["cancelled"],
+            proposal: "",
+            ..event
+        },
+    ] {
+        assert!(
+            turns
+                .confirm_end_after_cancel(&mut c.db, &review, &binding, invalid, || 13)
+                .is_err()
+        );
+    }
+    // Before the recorded intent, the confirmation has nothing to confirm.
+    assert!(
+        turns
+            .confirm_end_after_cancel(&mut c.db, &review, &binding, event, || 11)
+            .is_err()
+    );
+    assert_eq!(
+        c.db.resume_acp(&owner, "due-01", "late-end", 13).unwrap(),
+        pending
+    );
+    assert_eq!(
+        turns
+            .confirm_end_after_cancel(&mut c.db, &review, &binding, event, || 14)
+            .unwrap(),
+        ReviewOutcome::EndedAfterCancel
+    );
+    assert!(!turns.check_scope(&binding));
+    assert!(!turns.capabilities().cancel && !turns.capabilities().propose);
+    assert!(!turns.begin(&trace["next"], &binding));
+    let ended = c.db.resume_acp(&owner, "due-01", "late-end", 14).unwrap();
+    assert!(!ended.cancellation_pending());
+    assert_eq!(
+        (
+            ended.cancel_requested_at,
+            ended.first_event,
+            ended.recorded_at,
+            ended.proposal_digest,
+            ended.terminal
+        ),
+        (
+            Some(12),
+            Some(44),
+            Some(14),
+            None,
+            Some(ReviewTerminal::EndedAfterCancel)
+        )
+    );
+    c.db = Ledger::open_existing(root.join("team.sqlite3")).unwrap();
+    assert_eq!(
+        fresh()
+            .confirm_end_after_cancel(&mut c.db, &review, &binding, event, || 15)
+            .unwrap(),
+        ReviewOutcome::Replay
+    );
+    let cancelled = ReviewEvent {
+        terminal: &trace["cancelled"],
+        proposal: "",
+        sequence: 45,
+        ..event
+    };
+    assert!(
+        fresh()
+            .record_review(&mut c.db, &review, &binding, cancelled, || 15)
+            .is_err(),
+        "a later cancelled cannot replace the recorded end"
+    );
+    assert_eq!(
+        c.db.resume_acp(&owner, "due-01", "late-end", 15).unwrap(),
+        ended
+    );
+
+    // After reopening the ledger with the live turn still cancelling.
+    let restored_scope = scope("late-restored", "g3");
+    let mut live = fresh();
+    live.register_review(&mut c.db, &restored_scope, &binding, || 16)
+        .unwrap();
+    live.cancel_review(&mut c.db, &restored_scope, &binding, || 17)
+        .unwrap();
+    c.db = Ledger::open_existing(root.join("team.sqlite3")).unwrap();
+    let mut restored =
+        c.db.restore_acp_review(live, &binding, &restored_scope, &trace["prompt"]["id"], 18)
+            .unwrap()
+            .0;
+    let restored_event = ReviewEvent {
+        generation: "g3",
+        sequence: 46,
+        ..event
+    };
+    assert!(
+        restored
+            .record_review(&mut c.db, &restored_scope, &binding, restored_event, || 18)
+            .is_err()
+    );
+    assert_eq!(
+        restored
+            .confirm_end_after_cancel(&mut c.db, &restored_scope, &binding, restored_event, || 18)
+            .unwrap(),
+        ReviewOutcome::EndedAfterCancel
+    );
+    assert!(!restored.check_scope(&binding));
+    assert_eq!(
+        c.db.resume_acp(&owner, "due-01", "late-restored", 18)
+            .unwrap()
+            .terminal,
+        Some(ReviewTerminal::EndedAfterCancel)
+    );
+
+    // Without a cancel intent there is nothing to confirm. The proposal
+    // path is unchanged.
+    let plain = scope("no-intent", "g2");
+    let mut turns = fresh();
+    turns
+        .register_review(&mut c.db, &plain, &binding, || 19)
+        .unwrap();
+    let plain_event = ReviewEvent {
+        generation: "g2",
+        proposal: "A",
+        ..event
+    };
+    assert!(
+        turns
+            .confirm_end_after_cancel(&mut c.db, &plain, &binding, plain_event, || 20)
+            .is_err()
+    );
+    assert!(turns.check_scope(&binding));
+    assert_eq!(
+        turns
+            .record_review(&mut c.db, &plain, &binding, plain_event, || 20)
+            .unwrap(),
+        ReviewOutcome::Recorded
+    );
+    let recorded = c.db.resume_acp(&owner, "due-01", "no-intent", 20).unwrap();
+    assert_eq!(recorded.terminal, Some(ReviewTerminal::Proposal));
+    assert_eq!(c.count("acp_review_ends"), 2);
+    assert_eq!(c.count("acp_review_cancellations"), 2);
+    assert_eq!(c.count("execution_outbox"), 0);
+}
+
+#[cfg(unix)]
+#[test]
+fn attachment_at_registration() {
+    use agent_collaboration_baseline::{Error, acp::ReviewScope};
+    let mut c = team_client::Client::new();
+    let root = c.dir.path().canonicalize().unwrap();
+    let frames = session_frames(&root);
+    let codex = &frames["codex"];
+    let binding = ConnectionScope {
+        provider: "codex".into(),
+        model: "synthetic-a".into(),
+        path: root.clone(),
+    };
+    let owner = team_client::caller("viewer");
+    let scope = |work_id| ReviewScope {
+        work_id,
+        case_id: "due-01",
+        viewer: &owner,
+        appointment: "assign-researcher",
+        assignment_epoch: 1,
+        machine: "mac-a",
+        physical_id: "workspace",
+        grant_id: "g",
+        generation: "a1",
+        valid_until: 50,
+    };
+    let target = root.join("schedule.md");
+    let original = fs::read(&target).unwrap();
+    let transport = |session: &str, attach: bool| {
+        let mut side = codex.clone();
+        side["new"]["result"]["sessionId"] = json!(session);
+        let mut turns =
+            AcpTurns::bind(open(&root, &side, "codex", "1.10.0"), binding.clone()).unwrap();
+        let mut prompt = vec![json!({"type":"text","text":"Review the schedule."})];
+        if attach {
+            prompt.push(turns.document().unwrap());
+        }
+        let frame = json!({"jsonrpc":"2.0","id":22,"method":"session/prompt",
+            "params":{"sessionId":session,"prompt":prompt}});
+        assert!(turns.begin(&frame, &binding));
+        turns
+    };
+
+    // An unchanged attachment and a text-only prompt register as before.
+    let mut same = transport("same", true);
+    assert!(
+        same.register_review(&mut c.db, &scope("attach-same"), &binding, || 11)
+            .is_ok()
+    );
+    assert!(same.check_scope(&binding));
+    let mut text = transport("text", false);
+    assert!(
+        text.register_review(&mut c.db, &scope("attach-text"), &binding, || 11)
+            .is_ok()
+    );
+
+    // The file changes after begin, or while registration waits for the
+    // lock, or cannot be read under the lock. Nothing is registered and the
+    // transport keeps no capability.
+    type Change<'a> = Box<dyn Fn() + 'a>;
+    let changes: [(&str, Change, Change); 3] = [
+        (
+            "attach-before",
+            Box::new(|| fs::write(&target, b"Deadline 2026-12-29").unwrap()),
+            Box::new(|| ()),
+        ),
+        (
+            "attach-waiting",
+            Box::new(|| ()),
+            Box::new(|| fs::write(&target, b"Deadline 2026-12-30").unwrap()),
+        ),
+        (
+            "attach-unreadable",
+            Box::new(|| ()),
+            Box::new(|| {
+                fs::set_permissions(&target, std::os::unix::fs::PermissionsExt::from_mode(0o000))
+                    .unwrap()
+            }),
+        ),
+    ];
+    for (work, before, under_lock) in changes {
+        let mut turns = transport(work, true);
+        before();
+        let result = turns.register_review(&mut c.db, &scope(work), &binding, || {
+            under_lock();
+            12
+        });
+        assert!(
+            matches!(result, Err(Error::SourceChanged)),
+            "{work}: {result:?}"
+        );
+        fs::set_permissions(&target, std::os::unix::fs::PermissionsExt::from_mode(0o644)).unwrap();
+        fs::write(&target, &original).unwrap();
+        assert!(!turns.check_scope(&binding), "{work}");
+        assert!(turns.document().is_none() && !turns.capabilities().read);
+        assert!(
+            turns
+                .register_review(&mut c.db, &scope(work), &binding, || 13)
+                .is_err()
+        );
+        assert!(
+            c.db.resume_acp(&owner, "due-01", work, 13).is_err(),
+            "{work}"
+        );
+    }
+    assert_eq!(c.count("acp_reviews"), 2);
+    assert_eq!(fs::read(&target).unwrap(), original);
+}
+
+#[cfg(unix)]
+#[test]
+fn restore_with_open_requests() {
+    use agent_collaboration_baseline::{
+        Ledger,
+        acp::{ReviewEvent, ReviewOutcome, ReviewScope},
+    };
+    let mut c = team_client::Client::new();
+    let root = c.dir.path().canonicalize().unwrap();
+    let frames = session_frames(&root);
+    let trace: Value = serde_json::from_str(include_str!("../fixtures/acp-cancel.json")).unwrap();
+    let binding = ConnectionScope {
+        provider: "claude".into(),
+        model: "synthetic-a".into(),
+        path: root.clone(),
+    };
+    let owner = team_client::caller("viewer");
+    let scope = |work_id, generation, valid_until| ReviewScope {
+        work_id,
+        case_id: "due-01",
+        viewer: &owner,
+        appointment: "assign-researcher",
+        assignment_epoch: 1,
+        machine: "mac-a",
+        physical_id: "workspace",
+        grant_id: "g",
+        generation,
+        valid_until,
+    };
+    let read = &frames["read"];
+    let edit = &frames["edit"];
+    // A live registered turn with two permission requests still open.
+    let live = |db: &mut Ledger, review: &ReviewScope<'_>| {
+        let mut turns = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+        assert!(turns.begin(&trace["prompt"], &binding));
+        turns.register_review(db, review, &binding, || 11).unwrap();
+        assert_eq!(turns.queue(read), Queued::Pending);
+        assert_eq!(turns.queue(edit), Queued::Pending);
+        turns
+    };
+    let reopen = || Ledger::open_existing(root.join("team.sqlite3")).unwrap();
+
+    // A mismatched generation, prompt ID or expired window restores nothing.
+    for (work, registered, generation, prompt, until) in [
+        (
+            "open-generation",
+            "o1",
+            "o9",
+            trace["prompt"]["id"].clone(),
+            50,
+        ),
+        ("open-prompt", "o2", "o2", json!(99), 50),
+        (
+            "open-expired",
+            "o3",
+            "o3",
+            trace["prompt"]["id"].clone(),
+            13,
+        ),
+    ] {
+        let registered = scope(work, registered, 50);
+        let turns = live(&mut c.db, &registered);
+        c.db = reopen();
+        assert!(
+            c.db.restore_acp_review(
+                turns,
+                &binding,
+                &scope(work, generation, until),
+                &prompt,
+                13
+            )
+            .is_err(),
+            "{work}"
+        );
+        let view = c.db.resume_acp(&owner, "due-01", work, 13).unwrap();
+        assert_eq!((view.first_event, view.terminal), (None, None), "{work}");
+    }
+
+    // The valid live turn refuses each open request once, by its own ID.
+    let review = scope("open-restore", "o4", 50);
+    let turns = live(&mut c.db, &review);
+    c.db = reopen();
+    let (mut restored, replies) =
+        c.db.restore_acp_review(turns, &binding, &review, &trace["prompt"]["id"], 13)
+            .unwrap();
+    let mut ids = [read["id"].clone(), edit["id"].clone()];
+    ids.sort_by_key(Value::to_string);
+    assert_eq!(replies, ids.map(cancelled));
+    let limits = restored.capabilities();
+    assert!(!limits.read && !limits.tool_read && !limits.propose && !limits.cancel);
+    assert!(restored.document().is_none());
+    // A retransmission or withdrawal gets no second reply. A new request is
+    // refused at once. Nothing can be approved.
+    assert_eq!(restored.queue(read), Queued::Invalid);
+    assert_eq!(restored.queue(edit), Queued::Invalid);
+    let withdraw = json!({"jsonrpc":"2.0","method":"$/cancel_request",
+        "params":{"requestId":read["id"]}});
+    assert_eq!(restored.queue(&withdraw), Queued::Invalid);
+    let mut again = read.clone();
+    again["id"] = json!(31);
+    again["params"]["toolCall"]["toolCallId"] = json!("call-31");
+    assert_eq!(restored.queue(&again), Queued::Reply(cancelled(json!(31))));
+    assert_eq!(restored.decide(&json!(31), &binding), None);
+    assert_eq!(
+        restored.decide_review(&mut c.db, &review, &binding, &read["id"], || 14),
+        None
+    );
+    assert!(!restored.begin(&trace["next"], &binding));
+    assert!(
+        c.db.resume_acp(&owner, "due-01", "open-restore", 14)
+            .unwrap()
+            .first_event
+            .is_none()
+    );
+
+    // The original turn still ends on this handle and keeps the first result.
+    let mut completed = trace["completed"].clone();
+    completed["id"] = trace["prompt"]["id"].clone();
+    let event = ReviewEvent {
+        generation: "o4",
+        session: "isolated",
+        sequence: 41,
+        terminal: &completed,
+        proposal: "Deadline 2026-12-27",
+    };
+    assert_eq!(
+        restored
+            .record_review(&mut c.db, &review, &binding, event, || 15)
+            .unwrap(),
+        ReviewOutcome::Recorded
+    );
+    assert!(!restored.check_scope(&binding));
+    let done =
+        c.db.resume_acp(&owner, "due-01", "open-restore", 16)
+            .unwrap();
+    assert_eq!(
+        (
+            done.first_event,
+            done.recorded_at,
+            done.proposal_digest.is_some()
+        ),
+        (Some(41), Some(15), true)
+    );
+    c.db = reopen();
+    let receipt = |db: &mut Ledger, event| {
+        let mut other = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+        assert!(other.begin(&trace["prompt"], &binding));
+        other.record_review(db, &review, &binding, event, || 17)
+    };
+    assert_eq!(receipt(&mut c.db, event).unwrap(), ReviewOutcome::Replay);
+    let error = json!({"jsonrpc":"2.0","id":trace["prompt"]["id"],
+        "error":{"code":-32603,"message":"synthetic"}});
+    assert!(
+        receipt(
+            &mut c.db,
+            ReviewEvent {
+                terminal: &error,
+                ..event
+            }
+        )
+        .is_err()
+    );
+    assert_eq!(
+        c.db.resume_acp(&owner, "due-01", "open-restore", 18)
+            .unwrap(),
+        done
+    );
+    assert_eq!(
+        (c.count("acp_reviews"), c.count("execution_outbox")),
+        (4, 0)
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn malformed_error_review() {
+    use agent_collaboration_baseline::{
+        Error, Ledger,
+        acp::{ReviewEvent, ReviewOutcome, ReviewScope, ReviewTerminal},
+    };
+    let mut c = team_client::Client::new();
+    let root = c.dir.path().canonicalize().unwrap();
+    let frames = session_frames(&root);
+    let trace: Value = serde_json::from_str(include_str!("../fixtures/acp-cancel.json")).unwrap();
+    let binding = ConnectionScope {
+        provider: "claude".into(),
+        model: "synthetic-a".into(),
+        path: root.clone(),
+    };
+    let owner = team_client::caller("viewer");
+    let scope = |work_id, generation| ReviewScope {
+        work_id,
+        case_id: "due-01",
+        viewer: &owner,
+        appointment: "assign-researcher",
+        assignment_epoch: 1,
+        machine: "mac-a",
+        physical_id: "workspace",
+        grant_id: "g",
+        generation,
+        valid_until: 50,
+    };
+    let id = trace["prompt"]["id"].clone();
+    let malformed = [
+        json!({"jsonrpc":"2.0","id":id,"error":null}),
+        json!({"jsonrpc":"2.0","id":id,"error":{}}),
+        json!({"jsonrpc":"2.0","id":id,"error":{"code":"-32603","message":"m"}}),
+        json!({"jsonrpc":"2.0","id":id,"error":{"code":1.5,"message":"m"}}),
+        json!({"jsonrpc":"2.0","id":id,"error":{"code":-2147483649_i64,"message":"m"}}),
+        json!({"jsonrpc":"2.0","id":id,"error":{"message":"m"}}),
+        json!({"jsonrpc":"2.0","id":id,"error":{"code":-32603,"message":null}}),
+        json!({"jsonrpc":"2.0","id":id,"error":{"code":-32603,"message":"m","detail":1}}),
+        json!({"jsonrpc":"2.0","id":id,"error":{"code":-32603,"message":"m"},
+            "result":{"stopReason":"end_turn"}}),
+    ];
+    let event = |generation, terminal| ReviewEvent {
+        generation,
+        session: "isolated",
+        sequence: 41,
+        terminal,
+        proposal: "",
+    };
+    let mut completed = trace["completed"].clone();
+    completed["id"] = id.clone();
+    let well_formed = json!({"jsonrpc":"2.0","id":id,
+        "error":{"code":-32603,"message":"synthetic","data":{"retry":false}}});
+    let mut cancelled_end = trace["cancelled"].clone();
+    cancelled_end["id"] = id.clone();
+    // Each work answers malformed errors first, then its real terminal.
+    let cases: [(&str, &str, bool, &Value, &str, ReviewOutcome); 3] = [
+        (
+            "bad-then-error",
+            "m1",
+            false,
+            &well_formed,
+            "",
+            ReviewOutcome::Failed,
+        ),
+        (
+            "bad-then-end",
+            "m2",
+            false,
+            &completed,
+            "Deadline 2026-12-27",
+            ReviewOutcome::Recorded,
+        ),
+        (
+            "bad-then-cancel",
+            "m3",
+            true,
+            &cancelled_end,
+            "",
+            ReviewOutcome::Cancelled,
+        ),
+    ];
+    for (work, generation, cancel, terminal, proposal, outcome) in cases {
+        let review = scope(work, generation);
+        let mut turns = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+        assert!(turns.begin(&trace["prompt"], &binding));
+        turns
+            .register_review(&mut c.db, &review, &binding, || 11)
+            .unwrap();
+        if cancel {
+            turns
+                .cancel_review(&mut c.db, &review, &binding, || 12)
+                .unwrap();
+        }
+        for bad in &malformed {
+            let result =
+                turns.record_review(&mut c.db, &review, &binding, event(generation, bad), || 13);
+            assert!(
+                matches!(result, Err(Error::InvalidTransition)),
+                "{work} {bad}: {result:?}"
+            );
+            assert!(turns.check_scope(&binding), "{work} {bad}");
+            if cancel {
+                assert!(
+                    turns
+                        .confirm_end_after_cancel(
+                            &mut c.db,
+                            &review,
+                            &binding,
+                            event(generation, bad),
+                            || 13
+                        )
+                        .is_err()
+                );
+            }
+        }
+        let view = c.db.resume_acp(&owner, "due-01", work, 13).unwrap();
+        assert_eq!((view.first_event, view.terminal), (None, None), "{work}");
+        let real = ReviewEvent {
+            proposal,
+            ..event(generation, terminal)
+        };
+        assert_eq!(
+            turns
+                .record_review(&mut c.db, &review, &binding, real, || 14)
+                .unwrap(),
+            outcome,
+            "{work}"
+        );
+        let done = c.db.resume_acp(&owner, "due-01", work, 15).unwrap();
+        assert_eq!(done.first_event, Some(41), "{work}");
+        if outcome == ReviewOutcome::Failed {
+            assert_eq!(done.terminal, Some(ReviewTerminal::Failed));
+        }
+        c.db = Ledger::open_existing(root.join("team.sqlite3")).unwrap();
+    }
+    assert_eq!(c.count("acp_reviews"), 3);
+    assert_eq!(c.count("acp_review_ends"), 1);
+    assert_eq!(c.count("acp_review_cancellations"), 1);
 }
