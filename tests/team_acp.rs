@@ -27,7 +27,7 @@ fn open(root: &Path, frames: &Value, provider: &str, version: &str) -> ReadOnlyS
 }
 
 fn connect(root: &Path, frames: &Value) -> ReadOnlySession {
-    open(root, frames, "claude", "0.74.0")
+    open(root, frames, "claude", "0.119.2")
 }
 
 fn connect_codex(root: &Path, frames: &Value) -> ReadOnlySession {
@@ -55,7 +55,7 @@ fn acp_readonly() {
         caps.read && caps.tool_read && caps.propose,
         "expected scoped read and proposal"
     );
-    assert_eq!((&*caps.provider, &*caps.version), ("claude", "0.74.0"));
+    assert_eq!((&*caps.provider, &*caps.version), ("claude", "0.119.2"));
     assert!(!caps.cancel, "cancellation has not been observed");
     assert_eq!(
         session.permission(&frames["read"]),
@@ -173,9 +173,12 @@ fn claude_read() {
         .reverse();
     assert_eq!(client().permission(&reordered), once);
     // A plain request without the optional update choice is also one-shot.
+    // 0.119.2 sends no request _meta to a client without the AIR extension.
+    // A presentation-only _meta is still not authority.
     let mut plain = read.clone();
     plain["params"]["options"].as_array_mut().unwrap().remove(1);
-    plain["params"].as_object_mut().unwrap().remove("_meta");
+    assert_eq!(client().permission(&plain), once);
+    plain["params"]["_meta"] = json!({"permission":{"version":1,"title":"Read schedule.md"}});
     assert_eq!(client().permission(&plain), once);
 
     // The display title is never the authority. The path and shape are.
@@ -237,9 +240,9 @@ fn claude_read() {
         assert_eq!(client().permission(&bad), cancel, "no reject remains");
     }
     for mut unsupported in [
-        open(&root, &frames, "Claude", "0.74.0"),
-        open(&root, &frames, "claude", "0.74.1"),
-        open(&root, &frames, "codex", "0.74.0"),
+        open(&root, &frames, "Claude", "0.119.2"),
+        open(&root, &frames, "claude", "0.119.1"),
+        open(&root, &frames, "codex", "0.119.2"),
         open(&root, &frames, "opencode", "2.3.2"),
     ] {
         let caps = unsupported.capabilities();
@@ -956,7 +959,7 @@ fn codex_cancel() {
     assert_eq!(fs::read_to_string(target).unwrap(), "changed meanwhile");
 }
 
-// Claude 0.74.0 can end a turn with max_tokens or max_turn_requests. Any
+// Claude 0.119.2 can end a turn with max_tokens, max_turn_requests or refusal. Any
 // stop reason other than end_turn or cancelled, or an error, for the open
 // prompt closes the transport without success, cancellation or retry.
 #[test]
@@ -2115,7 +2118,7 @@ fn live_turn_on_reopen() {
         valid_until: 50,
     };
     let mut sent = Vec::new();
-    let policy = ReadOnlySession::negotiate(&root, "schedule.md", "claude", "0.74.0", |req| {
+    let policy = ReadOnlySession::negotiate(&root, "schedule.md", "claude", "0.119.2", |req| {
         let method = req["method"].as_str().unwrap();
         sent.push(method.to_owned());
         match method {
@@ -2260,7 +2263,7 @@ fn two_provider_turns() {
     };
     let open = |provider: &str, session: &str| {
         let (side, version) = match provider {
-            "claude" => (frames.clone(), "0.74.0"),
+            "claude" => (frames.clone(), "0.119.2"),
             _ => (frames["codex"].clone(), "1.10.0"),
         };
         let mut side = side;
@@ -2591,7 +2594,7 @@ fn model_change_during_review() {
         };
         let mut side = session_frames(&root);
         side["new"]["result"]["configOptions"] = models(&binding.model);
-        let policy = open(&root, &side, "claude", "0.74.0");
+        let policy = open(&root, &side, "claude", "0.119.2");
         let mut turns = AcpTurns::bind(policy, binding.clone()).unwrap();
         let prompt = if restoring {
             &trace["prompt"]
@@ -4143,4 +4146,148 @@ fn malformed_error_review() {
     assert_eq!(c.count("acp_reviews"), 3);
     assert_eq!(c.count("acp_review_ends"), 1);
     assert_eq!(c.count("acp_review_cancellations"), 1);
+}
+
+// claude-agent-acp 0.119.2 replaced 0.74.0. Only the exact pinned version is
+// accepted, on the launcher key and on the wire. Neither a neighbour, a
+// preview build nor the earlier pin is inferred.
+#[test]
+fn claude_pin_0_119_2() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path().canonicalize().unwrap();
+    fs::write(root.join("schedule.md"), b"synthetic").unwrap();
+    let frames = session_frames(&root);
+    let pinned = open(&root, &frames, "claude", "0.119.2");
+    let caps = pinned.capabilities();
+    assert!(caps.read && caps.tool_read && caps.propose && !caps.cancel);
+    assert_eq!((&*caps.provider, &*caps.version), ("claude", "0.119.2"));
+    for version in [
+        "0.74.0",
+        "0.119.1",
+        "0.119.3",
+        "0.119.3-preview.15",
+        "0.119",
+        "v0.119.2",
+    ] {
+        let mut other = frames.clone();
+        other["initialize"]["result"]["agentInfo"]["version"] = json!(version);
+        let session = open(&root, &other, "claude", version);
+        let caps = session.capabilities();
+        assert!(!caps.read && !caps.tool_read && !caps.propose, "{version}");
+    }
+    // The wire must report the pin too.
+    let mut wire = frames.clone();
+    wire["initialize"]["result"]["agentInfo"]["version"] = json!("0.74.0");
+    assert!(!open(&root, &wire, "claude", "0.119.2").capabilities().read);
+}
+
+// The session/new options of 0.119.2 come in its order: model, effort, fast
+// mode, ultracode, then mode. A boolean toggle is reported for a client that
+// opted in. Only the mode and model selections are read. A gateway that
+// lists no models sends no model option, which binds no model.
+#[test]
+fn claude_0_119_2_session_options() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path().canonicalize().unwrap();
+    fs::write(root.join("schedule.md"), b"synthetic").unwrap();
+    let frames = session_frames(&root);
+    let scope = |model: &str| ConnectionScope {
+        provider: "claude".into(),
+        model: model.into(),
+        path: root.clone(),
+    };
+    let select = |id: &str, category: &str, value: &str| {
+        json!({"id":id,"name":id,"category":category,"type":"select","currentValue":value,
+            "options":[{"value":value,"name":value}]})
+    };
+    let mode = frames["new"]["result"]["configOptions"][0].clone();
+    let mut full = frames.clone();
+    full["new"]["result"]["configOptions"] = json!([
+        select("model", "model", "synthetic-a"),
+        select("effort", "thought_level", "default"),
+        {"id":"fast","name":"Fast mode","category":"speed","type":"boolean","currentValue":false},
+        select("ultracode", "model_config", "off"),
+        mode
+    ]);
+    let session = open(&root, &full, "claude", "0.119.2");
+    assert!(session.capabilities().tool_read);
+    assert!(
+        AcpTurns::bind(
+            open(&root, &full, "claude", "0.119.2"),
+            scope("synthetic-b")
+        )
+        .is_none()
+    );
+    assert!(AcpTurns::bind(session, scope("synthetic-a")).is_some());
+
+    // No model option: the launcher's model is the only binding.
+    let mut none = frames.clone();
+    none["new"]["result"]["configOptions"] = json!([mode]);
+    assert!(
+        AcpTurns::bind(
+            open(&root, &none, "claude", "0.119.2"),
+            scope("synthetic-b")
+        )
+        .is_some()
+    );
+
+    // A mode reported in another category or type is still refused.
+    for bad in [
+        json!([select("model", "model", "synthetic-a"), {"id":"mode","category":"mode","type":"boolean","currentValue":true}]),
+        json!([select("mode", "mode", "acceptEdits")]),
+        json!([
+            select("model", "model", "synthetic-a"),
+            select("model", "model", "synthetic-b"),
+            mode
+        ]),
+    ] {
+        let mut frames = frames.clone();
+        frames["new"]["result"]["configOptions"] = bad;
+        assert!(
+            !open(&root, &frames, "claude", "0.119.2")
+                .capabilities()
+                .read
+        );
+    }
+}
+
+// 0.119.2 pushes the account and quota state as notifications of their own
+// (_auth/status_update, auth/status_update, quota/status_update) and adds the
+// rate limit to usage_update. None is a permission, a decision or a setting:
+// the turn, its pending request and its single grant stay as they were.
+#[test]
+fn claude_0_119_2_status_pushes() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path().canonicalize().unwrap();
+    fs::write(root.join("schedule.md"), b"test").unwrap();
+    let frames = session_frames(&root);
+    let trace: Value = serde_json::from_str(include_str!("../fixtures/acp-cancel.json")).unwrap();
+    let binding = ConnectionScope {
+        provider: "claude".into(),
+        model: "synthetic-a".into(),
+        path: root.clone(),
+    };
+    let mut t = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+    assert!(t.begin(&trace["prompt"], &binding));
+    assert_eq!(t.queue(&frames["read"]), Queued::Pending);
+    for push in [
+        json!({"jsonrpc":"2.0","method":"_auth/status_update",
+            "params":{"authStatus":{"state":"signed_out"}}}),
+        json!({"jsonrpc":"2.0","method":"auth/status_update",
+            "params":{"state":"unauthenticated"}}),
+        json!({"jsonrpc":"2.0","method":"quota/status_update",
+            "params":{"pools":[{"poolId":"extra_usage","label":"Extra usage","state":"available","meters":[]}]}}),
+        json!({"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"isolated",
+            "update":{"sessionUpdate":"usage_update","used":10,"size":200000,
+                "_meta":{"_claude/rateLimit":{"status":"allowed","rateLimitType":"five_hour"}}}}}),
+    ] {
+        assert_eq!(t.queue(&push), Queued::Invalid, "{push}");
+        assert!(t.check_scope(&binding), "{push}");
+    }
+    assert_eq!(
+        t.decide(&json!(7), &binding),
+        Some(selected(json!(7), "allow-once"))
+    );
+    let done = json!({"jsonrpc":"2.0","id":21,"result":{"stopReason":"end_turn"}});
+    assert!(t.finish(&done, &binding));
 }

@@ -37,7 +37,7 @@ impl Adapter {
     // The launcher's local key and pinned version, never the wire response.
     fn pinned(provider: &str, version: &str) -> Option<Self> {
         match (provider, version) {
-            ("claude", "0.74.0") => Some(Self::Claude),
+            ("claude", "0.119.2") => Some(Self::Claude),
             ("codex", "1.10.0") => Some(Self::Codex),
             _ => None,
         }

@@ -1,5 +1,5 @@
 {
-  "note": "Synthetic frames in the shapes found in the installed claude-agent-acp 0.74.0 and codex-acp 1.10.0 sources. Session, request and tool call IDs, titles, model values and /SYNTHETIC/case-root are synthetic. No frame was captured from a live connection.",
+  "note": "Synthetic frames in the shapes found in the installed claude-agent-acp 0.119.2 and codex-acp 1.10.0 sources. Session, request and tool call IDs, titles, model values and /SYNTHETIC/case-root are synthetic. No frame was captured from a live connection.",
   "initialize": {
     "jsonrpc": "2.0",
     "id": 1,
@@ -8,7 +8,7 @@
       "agentInfo": {
         "name": "@agentclientprotocol/claude-agent-acp",
         "title": "Claude Agent",
-        "version": "0.74.0"
+        "version": "0.119.2"
       },
       "agentCapabilities": {
         "loadSession": true,
@@ -18,8 +18,15 @@
         },
         "mcpCapabilities": {
           "http": true,
-          "sse": true
-        }
+          "sse": true,
+          "acp": true
+        },
+        "auth": {
+          "logout": {},
+          "status": {}
+        },
+        "quota": {},
+        "providers": {}
       }
     }
   },
@@ -101,13 +108,7 @@
           "name": "No",
           "kind": "reject_once"
         }
-      ],
-      "_meta": {
-        "permission": {
-          "version": 1,
-          "title": "Read schedule.md"
-        }
-      }
+      ]
     }
   },
   "edit": {
