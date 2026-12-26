@@ -38,7 +38,7 @@ impl Adapter {
     fn pinned(provider: &str, version: &str) -> Option<Self> {
         match (provider, version) {
             ("claude", "0.119.2") => Some(Self::Claude),
-            ("codex", "1.10.0") => Some(Self::Codex),
+            ("codex", "2.18.0") => Some(Self::Codex),
             _ => None,
         }
     }
@@ -51,8 +51,10 @@ impl Adapter {
         }
     }
 
-    // A mode in which tool requests are still asked of this client. Neither
-    // mode is a sandbox. Codex agent mode delegates approvals to a reviewer.
+    // A mode in which tool requests are still asked of this client. Claude's
+    // default mode is not a sandbox. Codex 2.18.0 read-only runs commands in
+    // its own read-only sandbox and asks on request; its default mode, agent,
+    // delegates approvals to a reviewer, so the launcher must start read-only.
     fn mode_allowed(self, mode: &str) -> bool {
         match self {
             Self::Claude => mode == "default",

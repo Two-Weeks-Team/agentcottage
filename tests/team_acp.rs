@@ -31,7 +31,7 @@ fn connect(root: &Path, frames: &Value) -> ReadOnlySession {
 }
 
 fn connect_codex(root: &Path, frames: &Value) -> ReadOnlySession {
-    open(root, &frames["codex"], "codex", "1.10.0")
+    open(root, &frames["codex"], "codex", "2.18.0")
 }
 
 fn selected(id: Value, option: &str) -> Value {
@@ -97,7 +97,7 @@ fn acp_readonly() {
     let mut codex = connect_codex(&root, &frames);
     let caps = codex.capabilities();
     assert!(caps.read && caps.propose && !caps.tool_read && !caps.cancel);
-    assert_eq!((&*caps.provider, &*caps.version), ("codex", "1.10.0"));
+    assert_eq!((&*caps.provider, &*caps.version), ("codex", "2.18.0"));
     assert_eq!(
         codex.document(),
         Some(json!({"type":"resource","resource":{
@@ -337,7 +337,7 @@ fn codex_readonly() {
     ] {
         let mut unsupported = codex.clone();
         *unsupported.pointer_mut(ptr).unwrap() = value;
-        let observer = open(&root, &unsupported, "codex", "1.10.0");
+        let observer = open(&root, &unsupported, "codex", "2.18.0");
         let caps = observer.capabilities();
         assert!(!caps.read && !caps.propose && !caps.tool_read, "{ptr}");
         assert!(observer.document().is_none(), "{ptr}");
@@ -352,7 +352,7 @@ fn codex_readonly() {
 
     // Names outside the plain path alphabet are percent-encoded.
     fs::write(root.join("a b%.md"), b"x").unwrap();
-    let spaced = ReadOnlySession::negotiate(&root, "a b%.md", "codex", "1.10.0", |request| {
+    let spaced = ReadOnlySession::negotiate(&root, "a b%.md", "codex", "2.18.0", |request| {
         match request["method"].as_str()? {
             "initialize" => Some(codex["initialize"].clone()),
             _ => Some(codex["new"].clone()),
@@ -1479,7 +1479,7 @@ fn codex_resume_without_grant() {
         let mut side = codex.clone();
         side["new"]["result"]["sessionId"] = json!(session);
         let mut turns =
-            AcpTurns::bind(open(&root, &side, "codex", "1.10.0"), binding.clone()).unwrap();
+            AcpTurns::bind(open(&root, &side, "codex", "2.18.0"), binding.clone()).unwrap();
         let prompt = json!({"jsonrpc":"2.0","id":22,"method":"session/prompt","params":{
             "sessionId":session,
             "prompt":[{"type":"text","text":"Review the attached schedule."}, turns.document().unwrap()]
@@ -2264,7 +2264,7 @@ fn two_provider_turns() {
     let open = |provider: &str, session: &str| {
         let (side, version) = match provider {
             "claude" => (frames.clone(), "0.119.2"),
-            _ => (frames["codex"].clone(), "1.10.0"),
+            _ => (frames["codex"].clone(), "2.18.0"),
         };
         let mut side = side;
         side["new"]["result"]["sessionId"] = json!(session);
@@ -3757,7 +3757,7 @@ fn attachment_at_registration() {
         let mut side = codex.clone();
         side["new"]["result"]["sessionId"] = json!(session);
         let mut turns =
-            AcpTurns::bind(open(&root, &side, "codex", "1.10.0"), binding.clone()).unwrap();
+            AcpTurns::bind(open(&root, &side, "codex", "2.18.0"), binding.clone()).unwrap();
         let mut prompt = vec![json!({"type":"text","text":"Review the schedule."})];
         if attach {
             prompt.push(turns.document().unwrap());
@@ -4290,4 +4290,121 @@ fn claude_0_119_2_status_pushes() {
     );
     let done = json!({"jsonrpc":"2.0","id":21,"result":{"stopReason":"end_turn"}});
     assert!(t.finish(&done, &binding));
+}
+
+// codex-acp 2.18.0 replaced 1.10.0. Only the exact pinned version, protocol 1
+// and a read-only start are accepted. 2.18.0 starts in agent mode unless the
+// launcher selects read-only, and it can answer protocol 2; neither opens.
+#[test]
+fn codex_pin_2_18_0() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path().canonicalize().unwrap();
+    fs::write(root.join("schedule.md"), b"synthetic").unwrap();
+    let frames = session_frames(&root);
+    let codex = &frames["codex"];
+    let pinned = open(&root, codex, "codex", "2.18.0");
+    let caps = pinned.capabilities();
+    assert!(caps.read && caps.propose && !caps.tool_read && !caps.cancel);
+    assert_eq!((&*caps.provider, &*caps.version), ("codex", "2.18.0"));
+    for version in [
+        "1.10.0",
+        "2.17.1",
+        "2.18.1",
+        "2.19.0",
+        "2.18.1-preview.1",
+        "2.18",
+        "v2.18.0",
+    ] {
+        let mut other = codex.clone();
+        other["initialize"]["result"]["agentInfo"]["version"] = json!(version);
+        let session = open(&root, &other, "codex", version);
+        let caps = session.capabilities();
+        assert!(!caps.read && !caps.propose, "{version}");
+    }
+    // The wire must report the pin too.
+    let mut wire = codex.clone();
+    wire["initialize"]["result"]["agentInfo"]["version"] = json!("1.10.0");
+    assert!(!open(&root, &wire, "codex", "2.18.0").capabilities().read);
+    // A protocol 2 answer to a protocol 1 request is refused.
+    let mut v2 = codex.clone();
+    v2["initialize"]["result"]["protocolVersion"] = json!(2);
+    assert!(!open(&root, &v2, "codex", "2.18.0").capabilities().read);
+    // The default agent mode and the other write modes are refused, also
+    // when only the mode option reports them.
+    for mode in [
+        "agent",
+        "workspace-write",
+        "agent-full-access",
+        "external-sandbox",
+    ] {
+        let mut started = codex.clone();
+        started["new"]["result"]["modes"]["currentModeId"] = json!(mode);
+        started["new"]["result"]["configOptions"][0]["currentValue"] = json!(mode);
+        assert!(
+            !open(&root, &started, "codex", "2.18.0").capabilities().read,
+            "{mode}"
+        );
+        let mut option = codex.clone();
+        option["new"]["result"]["configOptions"][0]["currentValue"] = json!(mode);
+        assert!(
+            !open(&root, &option, "codex", "2.18.0").capabilities().read,
+            "{mode}"
+        );
+    }
+}
+
+// codex-acp 2.18.0 pushes the account (_auth/status_update, auth/status_update)
+// and the plan and credit pools (quota/status_update), reports usage in
+// usage_update and has more stop reasons. None is a permission, a decision or
+// a setting: the turn, its pending command and its decline stay as they were.
+// An unknown stop reason leaves the turn open until its real end. A later
+// switch to agent mode closes the connection.
+#[test]
+fn codex_2_18_0_status_pushes() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path().canonicalize().unwrap();
+    fs::write(root.join("schedule.md"), b"test").unwrap();
+    let frames = session_frames(&root);
+    let codex = &frames["codex"];
+    let binding = ConnectionScope {
+        provider: "codex".into(),
+        model: "synthetic-a".into(),
+        path: root.clone(),
+    };
+    let mut t = AcpTurns::bind(connect_codex(&root, &frames), binding.clone()).unwrap();
+    let prompt = json!({"jsonrpc":"2.0","id":21,"method":"session/prompt","params":{
+        "sessionId":"isolated-codex",
+        "prompt":[{"type":"text","text":"Review the attached schedule."}, t.document().unwrap()]
+    }});
+    assert!(t.begin(&prompt, &binding));
+    assert_eq!(t.queue(&codex["read"]), Queued::Pending);
+    for push in [
+        json!({"jsonrpc":"2.0","method":"_auth/status_update","params":{"authStatus":{
+            "kind":"account","label":"ChatGPT Plus","account":{"email":"synthetic@example.invalid","plan":"plus"}}}}),
+        json!({"jsonrpc":"2.0","method":"_auth/status_update","params":{"authStatus":{"kind":"api_key"}}}),
+        json!({"jsonrpc":"2.0","method":"auth/status_update","params":{"state":"authenticated"}}),
+        json!({"jsonrpc":"2.0","method":"quota/status_update","params":{"pools":[
+            {"poolId":"plan:codex","label":"Codex","state":"exhausted","meters":[]},
+            {"poolId":"credits","label":"Credits","state":"available","meters":[{"unit":"credits","remaining":5}]}]}}),
+        json!({"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"isolated-codex",
+            "update":{"sessionUpdate":"usage_update","used":10,"size":200000}}}),
+    ] {
+        assert_eq!(t.queue(&push), Queued::Invalid, "{push}");
+        assert!(t.check_scope(&binding), "{push}");
+    }
+    assert_eq!(
+        t.decide(&json!(7), &binding),
+        Some(selected(json!(7), "decline"))
+    );
+    let unknown = json!({"jsonrpc":"2.0","id":21,"result":{"stopReason":"compacted"}});
+    assert!(!t.finish(&unknown, &binding));
+    assert!(t.check_scope(&binding));
+    let done = json!({"jsonrpc":"2.0","id":21,"result":{"stopReason":"end_turn"}});
+    assert!(t.finish(&done, &binding));
+
+    let mut t = AcpTurns::bind(connect_codex(&root, &frames), binding.clone()).unwrap();
+    let switch = json!({"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"isolated-codex",
+        "update":{"sessionUpdate":"current_mode_update","currentModeId":"agent"}}});
+    assert_eq!(t.queue(&switch), Queued::Invalid);
+    assert!(!t.check_scope(&binding));
 }
