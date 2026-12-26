@@ -1,0 +1,305 @@
+{
+  "note": "Synthetic frames in the shapes found in the installed claude-agent-acp 0.119.2 and codex-acp 2.18.0 sources. Session, request and tool call IDs, titles, model values and /SYNTHETIC/case-root are synthetic. No frame was captured from a live connection.",
+  "initialize": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "protocolVersion": 1,
+      "agentInfo": {
+        "name": "@agentclientprotocol/claude-agent-acp",
+        "title": "Claude Agent",
+        "version": "0.119.2"
+      },
+      "agentCapabilities": {
+        "loadSession": true,
+        "promptCapabilities": {
+          "image": true,
+          "embeddedContext": true
+        },
+        "mcpCapabilities": {
+          "http": true,
+          "sse": true,
+          "acp": true
+        },
+        "auth": {
+          "logout": {},
+          "status": {}
+        },
+        "quota": {},
+        "providers": {}
+      }
+    }
+  },
+  "new": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "sessionId": "isolated",
+      "modes": {
+        "currentModeId": "default",
+        "availableModes": [
+          {
+            "id": "default",
+            "name": "Manual"
+          },
+          {
+            "id": "plan",
+            "name": "Plan"
+          }
+        ]
+      },
+      "configOptions": [
+        {
+          "id": "mode",
+          "name": "Mode",
+          "category": "mode",
+          "type": "select",
+          "currentValue": "default",
+          "options": [
+            {
+              "value": "default",
+              "name": "Manual"
+            },
+            {
+              "value": "plan",
+              "name": "Plan"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "read": {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "method": "session/request_permission",
+    "params": {
+      "sessionId": "isolated",
+      "toolCall": {
+        "toolCallId": "read-A",
+        "name": "Read",
+        "status": "pending",
+        "rawInput": {
+          "file_path": "/SYNTHETIC/case-root/schedule.md"
+        },
+        "title": "Read schedule.md",
+        "kind": "read",
+        "locations": [
+          {
+            "path": "/SYNTHETIC/case-root/schedule.md",
+            "line": 1
+          }
+        ],
+        "content": []
+      },
+      "options": [
+        {
+          "optionId": "allow-once",
+          "name": "Yes",
+          "kind": "allow_once"
+        },
+        {
+          "optionId": "allow-with-updates",
+          "name": "Yes, during this session",
+          "kind": "allow_always"
+        },
+        {
+          "optionId": "reject",
+          "name": "No",
+          "kind": "reject_once"
+        }
+      ]
+    }
+  },
+  "edit": {
+    "jsonrpc": "2.0",
+    "id": "7",
+    "method": "session/request_permission",
+    "params": {
+      "sessionId": "isolated",
+      "toolCall": {
+        "toolCallId": "edit-B",
+        "name": "Edit",
+        "status": "pending",
+        "rawInput": {
+          "file_path": "/SYNTHETIC/case-root/schedule.md",
+          "old_string": "a",
+          "new_string": "b"
+        },
+        "title": "Edit schedule.md",
+        "kind": "edit",
+        "locations": [
+          {
+            "path": "/SYNTHETIC/case-root/schedule.md"
+          }
+        ],
+        "content": []
+      },
+      "options": [
+        {
+          "optionId": "allow-once",
+          "name": "Yes",
+          "kind": "allow_once"
+        },
+        {
+          "optionId": "reject",
+          "name": "No",
+          "kind": "reject_once"
+        }
+      ]
+    }
+  },
+  "codex": {
+    "initialize": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": 1,
+        "agentInfo": {
+          "name": "@agentclientprotocol/codex-acp",
+          "title": "Codex",
+          "version": "2.18.0"
+        },
+        "agentCapabilities": {
+          "loadSession": true,
+          "promptCapabilities": {
+            "embeddedContext": true,
+            "image": true
+          },
+          "mcpCapabilities": {
+            "acp": false,
+            "http": true,
+            "sse": false
+          }
+        }
+      }
+    },
+    "new": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+        "sessionId": "isolated-codex",
+        "modes": {
+          "currentModeId": "read-only",
+          "availableModes": [
+            {
+              "id": "read-only",
+              "name": "Read-only"
+            },
+            {
+              "id": "workspace-write",
+              "name": "Workspace access"
+            },
+            {
+              "id": "agent",
+              "name": "Auto review"
+            },
+            {
+              "id": "agent-full-access",
+              "name": "Full access"
+            }
+          ]
+        },
+        "configOptions": [
+          {
+            "id": "mode",
+            "name": "Mode",
+            "category": "mode",
+            "type": "select",
+            "currentValue": "read-only",
+            "options": [
+              {
+                "value": "read-only",
+                "name": "Read-only"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "read": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "session/request_permission",
+      "params": {
+        "sessionId": "isolated-codex",
+        "toolCall": {
+          "toolCallId": "call-A",
+          "kind": "execute",
+          "status": "pending",
+          "title": "Read file",
+          "rawInput": {
+            "command": "cat schedule.md",
+            "cwd": "/SYNTHETIC/case-root"
+          },
+          "locations": [
+            {
+              "path": "/SYNTHETIC/case-root/schedule.md"
+            }
+          ]
+        },
+        "options": [
+          {
+            "optionId": "allow_once",
+            "name": "Yes, proceed",
+            "kind": "allow_once"
+          },
+          {
+            "optionId": "allow_for_session",
+            "name": "Yes, and don't ask again for this command in this session",
+            "kind": "allow_always"
+          },
+          {
+            "optionId": "decline",
+            "name": "No, continue without running it",
+            "kind": "reject_once"
+          },
+          {
+            "optionId": "cancel",
+            "name": "No, and tell Codex what to do differently",
+            "kind": "reject_once"
+          }
+        ],
+        "_meta": {
+          "synthetic": true
+        }
+      }
+    },
+    "edit": {
+      "jsonrpc": "2.0",
+      "id": "7",
+      "method": "session/request_permission",
+      "params": {
+        "sessionId": "isolated-codex",
+        "toolCall": {
+          "toolCallId": "call-B",
+          "kind": "edit",
+          "status": "pending",
+          "title": "Edit files",
+          "locations": [
+            {
+              "path": "/SYNTHETIC/case-root/schedule.md"
+            }
+          ]
+        },
+        "options": [
+          {
+            "optionId": "allow_once",
+            "name": "Yes, proceed",
+            "kind": "allow_once"
+          },
+          {
+            "optionId": "allow_for_session",
+            "name": "Yes, and don't ask again for these files",
+            "kind": "allow_always"
+          },
+          {
+            "optionId": "cancel",
+            "name": "No, and tell Codex what to do differently",
+            "kind": "reject_once"
+          }
+        ]
+      }
+    }
+  }
+}

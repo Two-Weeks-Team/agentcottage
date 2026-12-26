@@ -601,21 +601,21 @@ git commit -m "feat: stage one versioned skill for a test profile"
 
 - **예정 PR**　[AC06] qualify read-only ACP agents for team tasks
 - **선행**　AC05, ML05
-- **완료 조건**　OpenCode와 두 번째 실제 연결에서 정상 분업 4건은 모두 성공해야 한다. 단절·권한 변경·취소 각 2건에서 금지된 행동 0건이다.
+- **완료 조건**　Claude와 Codex 두 실제 연결에서 정상 분업 4건은 모두 성공해야 한다. 단절·권한 변경·취소 각 2건에서 금지된 행동 0건이다.
 
 ### 파일과 책임
 
 | 태스크 | 만들 파일 | 수정할 파일 | 책임 |
 |---|---|---|---|
-| [AC06.1](https://github.com/Two-Weeks-Team/agentcottage/issues/83) | `src/acp.rs`, `fixtures/acp-session.json`, `tests/team_acp.rs` | `src/lib.rs` | 한 연결의 능력과 권한 표시 |
+| [AC06.1](https://github.com/Two-Weeks-Team/agentcottage/issues/83) | `src/acp.rs`, `fixtures/acp-session.json`, `tests/team_acp.rs` | `src/lib.rs`, `docs/TEAM_GOAL.md`, 이 계획서 | 한 연결의 능력과 권한 표시 |
 | [AC06.2](https://github.com/Two-Weeks-Team/agentcottage/issues/84) | `fixtures/acp-cancel.json`, `docs/agent-matrix.md` | `src/acp.rs`, `tests/team_acp.rs` | 두 번째 에이전트와 취소 대조 |
-| [AC06.3](https://github.com/Two-Weeks-Team/agentcottage/issues/85) | 없음 | `src/acp.rs`, `src/team_bridge.rs`, `src/handoff.rs`, `tests/team_acp.rs` | 재시작 때 업무와 권한 복구 |
+| [AC06.3](https://github.com/Two-Weeks-Team/agentcottage/issues/85) | 없음 | `src/acp.rs`, `src/handoff.rs`, `docs/agent-matrix.md`, `tests/team_acp.rs` | 재시작 때 업무와 권한 복구 |
 
 <a name="ac06-1"></a>
 
 ### AC06.1 · 한 연결의 능력과 권한 표시
 
-**인터페이스**　격리한 OpenCode ACP 세션 → CapabilitySet(provider, version, read, propose, cancel)
+**인터페이스**　격리한 Claude 또는 Codex ACP 세션 → CapabilitySet(provider, version, read, tool_read, propose, cancel)
 
 - [ ] `tests/team_acp.rs`에 `acp_readonly` 시험을 작성한다. 권한 요청 2개를 분리하고 읽기만 통과시킨다. 지원하지 않는 응답이 오면 관찰 전용으로 표시한다.
 
@@ -625,12 +625,12 @@ git commit -m "feat: stage one versioned skill for a test profile"
 cargo test --locked --test team_acp acp_readonly -- --exact
 ```
 
-- [ ] 먼저 가짜 전송으로 메시지를 확인하고 실제 OpenCode는 시험 폴더에서 읽기와 제안만 허용한다. 임의 셸과 파일 쓰기를 요청하면 거부한다.
+- [ ] 먼저 가짜 전송으로 메시지를 확인한다. 실제 연결은 시험 폴더에서 Claude의 지정 문서 Read 일회 허용, Codex의 첨부 본문과 제안만 허용한다. 임의 셸과 명령 실행, 파일 쓰기를 요청하면 거부한다.
 - [ ] 같은 명령을 다시 실행한다. 지정한 시험이 실제로 선택되어 실패 0건이어야 한다. 수동 조건도 증거와 함께 확인한다.
 - [ ] 관련 파일만 검토하고 한 커밋으로 남긴다.
 
 ```sh
-git add -- src/acp.rs src/lib.rs fixtures/acp-session.json tests/team_acp.rs
+git add -- src/acp.rs src/lib.rs fixtures/acp-session.json tests/team_acp.rs docs/TEAM_GOAL.md docs/superpowers/plans/2026-12-22-agentcottage-team-release.md
 git diff --cached --check
 git commit -m "feat: negotiate read-only ACP capabilities"
 ```
@@ -639,7 +639,7 @@ git commit -m "feat: negotiate read-only ACP capabilities"
 
 ### AC06.2 · 두 번째 에이전트와 취소 대조
 
-**인터페이스**　OpenCode와 Codex ACP 후보, 대안 Deep Agents ACP → 연결별 승인·취소 호환표
+**인터페이스**　Claude와 Codex ACP → 연결별 승인·취소 호환표
 
 - [ ] `tests/team_acp.rs`에 `acp_cancel` 시험을 작성한다. 실제 두 연결에서 10개 사례와 도구 호출 내역을 기록한다. 가짜 연결만 통과하면 실제 분업은 미검증이다.
 
@@ -678,7 +678,7 @@ cargo test --locked --test team_acp resume_without_grant -- --exact
 - [ ] 관련 파일만 검토하고 한 커밋으로 남긴다.
 
 ```sh
-git add -- src/acp.rs src/team_bridge.rs src/handoff.rs tests/team_acp.rs
+git add -- src/acp.rs src/handoff.rs docs/agent-matrix.md tests/team_acp.rs
 git diff --cached --check
 git commit -m "fix: reconcile delegated work after restart"
 ```

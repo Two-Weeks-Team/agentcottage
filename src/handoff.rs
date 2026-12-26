@@ -105,14 +105,7 @@ fn require_answers(
     Ok(())
 }
 
-// The packet has room for one execution. Never silently choose one of
-// several outstanding obligations or confuse a closed claim with payment.
-fn outstanding(
-    tx: &Transaction<'_>,
-    case_id: &str,
-) -> Result<(Option<String>, Vec<&'static str>), Error> {
-    let mut query = tx.prepare(
-        "WITH work AS (
+const OPEN_WORK: &str = "WITH work AS (
             SELECT e.id, c.execution_closed=0 AS readback,
                    (p.max_units>0 AND r.execution_id IS NULL) OR
                    EXISTS(SELECT 1 FROM cost_disputes d WHERE d.execution_id=e.id) AS settlement
@@ -121,20 +114,46 @@ fn outstanding(
             LEFT JOIN cost_receipts r ON r.execution_id=e.id
             WHERE c.case_id=?1 AND e.started_at IS NOT NULL
          )
-         SELECT id,readback,settlement FROM work WHERE readback OR settlement LIMIT 2",
-    )?;
+         SELECT id,readback,settlement FROM work WHERE readback OR settlement";
+
+fn open_items(readback: bool, settlement: bool) -> Vec<&'static str> {
+    let mut items = Vec::new();
+    if readback {
+        items.push("await_independent_readback");
+    }
+    if settlement {
+        items.push("await_cost_settlement");
+    }
+    items
+}
+
+// Owner inspection. Every started execution with an open obligation, in ID
+// order, so that none is hidden when several are outstanding.
+pub(crate) fn open_executions(
+    tx: &Transaction<'_>,
+    case_id: &str,
+) -> Result<Vec<(String, Vec<&'static str>)>, Error> {
+    let mut query = tx.prepare(&format!("{OPEN_WORK} ORDER BY id"))?;
+    let rows = query.query_map([case_id], |r| {
+        Ok((r.get(0)?, open_items(r.get(1)?, r.get(2)?)))
+    })?;
+    Ok(rows.collect::<Result<_, _>>()?)
+}
+
+// The packet has room for one execution. Never silently choose one of
+// several outstanding obligations or confuse a closed claim with payment.
+pub(crate) fn outstanding(
+    tx: &Transaction<'_>,
+    case_id: &str,
+) -> Result<(Option<String>, Vec<&'static str>), Error> {
+    let mut query = tx.prepare(&format!("{OPEN_WORK} LIMIT 2"))?;
     let mut rows = query.query([case_id])?;
     let mut items = vec!["review_required"];
     let Some(row) = rows.next()? else {
         return Ok((None, items));
     };
     let id = row.get(0)?;
-    if row.get::<_, bool>(1)? {
-        items.push("await_independent_readback");
-    }
-    if row.get::<_, bool>(2)? {
-        items.push("await_cost_settlement");
-    }
+    items.extend(open_items(row.get(1)?, row.get(2)?));
     if rows.next()?.is_some() {
         return Err(Error::CaseBusy);
     }
