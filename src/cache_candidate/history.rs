@@ -96,6 +96,7 @@ pub struct CacheCandidateCitation {
 }
 
 pub(super) fn install(tx: &Transaction<'_>) -> rusqlite::Result<()> {
+    super::consultation::install(tx)?;
     tx.execute_batch(
         "CREATE TABLE IF NOT EXISTS cache_candidate_close_seals (
              event TEXT PRIMARY KEY NOT NULL,

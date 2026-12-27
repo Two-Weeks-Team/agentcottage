@@ -36,6 +36,7 @@ enum Protocol {
 enum Action {
     Read,
     Opinion,
+    Consult,
     PrepareClose,
     ConfirmClose,
     Citations,
@@ -173,6 +174,10 @@ enum Call {
         read_id: i64,
         value: CacheCandidateOpinion,
     },
+    Consult {
+        target: Target,
+        input: consult::Input,
+    },
     PrepareClose {
         target: Target,
         binding: CacheCandidateCloseBinding,
@@ -195,6 +200,7 @@ impl Call {
         match self {
             Self::Read { .. } => (Action::Read, Phase::Planning, false),
             Self::Opinion { .. } => (Action::Opinion, Phase::Planning, false),
+            Self::Consult { .. } => (Action::Consult, Phase::Planning, false),
             Self::PrepareClose { .. } => (Action::PrepareClose, Phase::Closing, true),
             Self::ConfirmClose { .. } => (Action::ConfirmClose, Phase::Closed, true),
             Self::Citations { .. } => (Action::Citations, Phase::Closed, true),
@@ -305,9 +311,11 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
     let call = frame.call.as_ref()?;
     let (action, phase, owner_call) = call.requirements();
     let now = frame.now;
+    let phase_matches = c.phase == phase
+        || (action == Action::Consult && matches!(c.phase, Phase::Closing | Phase::Closed));
     if !c.live(parent, now)
         || action != frame.expected.action
-        || c.phase != phase
+        || !phase_matches
         || if owner_call {
             parent.role_id != "owner" || parent.actor_id != c.registration.owner
         } else {
@@ -323,6 +331,9 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
     let db = ledger.as_mut()?;
 
     match call {
+        Call::Consult { target, input } => {
+            consult::dispatch(db, parent, c, &owner, target, input, now)
+        }
         Call::Read { target, writer } | Call::Opinion { target, writer, .. } => {
             if !writer.matches(parent) {
                 return None;
@@ -415,3 +426,5 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
         }
     }
 }
+
+mod consult;

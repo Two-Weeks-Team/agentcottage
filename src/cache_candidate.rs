@@ -289,3 +289,5 @@ pub(crate) fn current_project_reference(
     ).optional()?.ok_or(Error::SourceChanged)?;
     Ok((evidence, source))
 }
+
+pub(crate) mod consultation;
