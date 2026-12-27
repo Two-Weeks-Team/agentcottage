@@ -74,6 +74,12 @@ Keep the original publication ID alongside the version and the exact close in th
 
 If a legacy parent kept only the version, leave an uncertain close on hold. A later publication can contain the same bytes. Preserve the original request and receipts, and seek the original ID from the saved planning record. If that evidence or current authority is unavailable, retain the hold.
 
+### Decide whether a previous close can be cited
+
+Rust callers making a planning decision use [`Ledger::cache_candidate_citation_set`](../src/cache_candidate/history.rs). `Ok(None)` leaves the decision on hold when the close, next plan, scope, or original publication cannot be confirmed. `Ok(Some(vec![]))` confirms the close and plan with no currently citable contributors. A confirmed non-empty result contains references whose separate outcomes and observations still need to be checked before using them for assignment.
+
+Through the paired bridge, `citations` replies `{"status":"unavailable"}` for an unconfirmed request and `{"status":"ok","citations":[]}` for a confirmed empty set. A republished source can keep the same bytes while its publication ID changes, so keep the original close and publication together. The compatibility method `Ledger::cache_candidate_citations` intentionally flattens both empty results into the same list for display.
+
 ### Inspect the result without repeating work
 
 - If a repeated `prepare` fails after expiry or revocation, have the case owner call `Ledger::execution_status` with the original execution ID. Keep the original start receipt. A new ID risks repeating an effect.

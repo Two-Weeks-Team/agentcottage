@@ -542,9 +542,9 @@ impl Ledger {
         Ok(changed == 1)
     }
 
-    /// Resolve only canonical, still-authorized contribution references. The
-    /// planning host must also verify its separate result and observation
-    /// before using an opinion in an experience-based assignment.
+    /// A compatibility list for display. Both an unconfirmed request and a
+    /// confirmed request with no citable contributors produce an empty list.
+    /// Use [Self::cache_candidate_citation_set] for planning decisions.
     pub fn cache_candidate_citations(
         &self,
         current: Option<&CacheCandidateHistoryContext<'_>>,
@@ -555,10 +555,15 @@ impl Ledger {
             .unwrap_or_default())
     }
 
-    /// The same references, but a resolved request in which no author is
-    /// currently permitted returns `Some(vec![])`. `None` means the close,
-    /// the next plan or the current scope could not be confirmed. Only the
-    /// former may be recorded as "no evidence" for the next assignment.
+    /// Resolve canonical, currently authorized references for the next plan.
+    ///
+    /// `Ok(None)` means the close, next plan, scope, or current source could
+    /// not be confirmed. Keep the decision on hold, including when a different
+    /// publication contains identical bytes. `Ok(Some(vec![]))` is a confirmed
+    /// result with no currently citable contributors.
+    ///
+    /// Before using a reference in an experience-based assignment, the
+    /// planning host also verifies the separate result and observation.
     pub fn cache_candidate_citation_set(
         &self,
         current: Option<&CacheCandidateHistoryContext<'_>>,

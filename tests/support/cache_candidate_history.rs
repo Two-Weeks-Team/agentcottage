@@ -171,9 +171,9 @@ fn only_the_prepared_committed_contributions_are_citable_under_current_scope() {
     assert!(
         client
             .db
-            .cache_candidate_citations(Some(&next_scope), Some(&close_stub))
+            .cache_candidate_citation_set(Some(&next_scope), Some(&close_stub))
             .unwrap()
-            .is_empty()
+            .is_none()
     );
     assert!(
         !client
@@ -271,16 +271,16 @@ fn only_the_prepared_committed_contributions_are_citable_under_current_scope() {
     assert!(
         client
             .db
-            .cache_candidate_citations(Some(&next_scope), None)
+            .cache_candidate_citation_set(Some(&next_scope), None)
             .unwrap()
-            .is_empty()
+            .is_none()
     );
     assert!(
         client
             .db
-            .cache_candidate_citations(Some(&next_scope), Some(&close_stub))
+            .cache_candidate_citation_set(Some(&next_scope), Some(&close_stub))
             .unwrap()
-            .is_empty()
+            .is_none()
     );
     assert!(
         client
@@ -336,9 +336,9 @@ fn only_the_prepared_committed_contributions_are_citable_under_current_scope() {
     assert!(
         client
             .db
-            .cache_candidate_citations(Some(&next_scope), Some(&edited))
+            .cache_candidate_citation_set(Some(&next_scope), Some(&edited))
             .unwrap()
-            .is_empty()
+            .is_none()
     );
 
     let super::Client { dir, db, session } = client;
@@ -351,8 +351,9 @@ fn only_the_prepared_committed_contributions_are_citable_under_current_scope() {
     let bytes = fs::read(&path).unwrap();
     let links = client
         .db
-        .cache_candidate_citations(Some(&next_scope), Some(&close))
-        .unwrap();
+        .cache_candidate_citation_set(Some(&next_scope), Some(&close))
+        .unwrap()
+        .expect("the original publication and close still match");
     assert_eq!(links.len(), 2);
     assert!(
         links
@@ -373,9 +374,10 @@ fn only_the_prepared_committed_contributions_are_citable_under_current_scope() {
     assert_eq!(
         client
             .db
-            .cache_candidate_citations(Some(&switched), Some(&close))
-            .unwrap(),
-        links
+            .cache_candidate_citation_set(Some(&switched), Some(&close))
+            .unwrap()
+            .as_deref(),
+        Some(links.as_slice())
     );
     assert_eq!(fs::read(&path).unwrap(), bytes);
     let ml_next = ml("next", json!({"close":close, "citations":links}));
@@ -390,32 +392,56 @@ fn only_the_prepared_committed_contributions_are_citable_under_current_scope() {
         mac: "elsewhere".into(),
         ..next.clone()
     };
-    for wrong in [
-        CacheCandidateHistoryContext {
-            next_plan: &replacement,
-            ..next_scope
-        },
-        CacheCandidateHistoryContext {
-            next_plan: &cross_device,
-            ..next_scope
-        },
-        CacheCandidateHistoryContext {
-            physical_id: "replacement-machine",
-            ..next_scope
-        },
-        CacheCandidateHistoryContext {
-            reusable_authors: &[],
-            ..next_scope
-        },
+    for (scope, expected) in [
+        (
+            CacheCandidateHistoryContext {
+                next_plan: &replacement,
+                ..next_scope
+            },
+            None,
+        ),
+        (
+            CacheCandidateHistoryContext {
+                next_plan: &cross_device,
+                ..next_scope
+            },
+            None,
+        ),
+        (
+            CacheCandidateHistoryContext {
+                physical_id: "replacement-machine",
+                ..next_scope
+            },
+            Some(vec![]),
+        ),
+        (
+            CacheCandidateHistoryContext {
+                reusable_authors: &[],
+                ..next_scope
+            },
+            Some(vec![]),
+        ),
     ] {
-        assert!(
+        assert_eq!(
             client
                 .db
-                .cache_candidate_citations(Some(&wrong), Some(&close))
-                .unwrap()
-                .is_empty()
+                .cache_candidate_citation_set(Some(&scope), Some(&close))
+                .unwrap(),
+            expected
         );
     }
+    // The compatibility list keeps its original contract for both states.
+    let no_authors = CacheCandidateHistoryContext {
+        reusable_authors: &[],
+        ..next_scope
+    };
+    assert!(
+        client
+            .db
+            .cache_candidate_citations(Some(&no_authors), Some(&close))
+            .unwrap()
+            .is_empty()
+    );
     assert!(
         client
             .db
@@ -423,6 +449,14 @@ fn only_the_prepared_committed_contributions_are_citable_under_current_scope() {
             .unwrap()
             .is_empty()
     );
+    assert!(
+        client
+            .db
+            .cache_candidate_citation_set(None, Some(&close))
+            .unwrap()
+            .is_none()
+    );
+    assert_eq!(fs::read(&path).unwrap(), bytes);
     client
         .db
         .revoke_wiki_access_at(&caller("candidate-source"), "candidate-reviewer", 31)
@@ -433,8 +467,9 @@ fn only_the_prepared_committed_contributions_are_citable_under_current_scope() {
     };
     let after = client
         .db
-        .cache_candidate_citations(Some(&current), Some(&close))
-        .unwrap();
+        .cache_candidate_citation_set(Some(&current), Some(&close))
+        .unwrap()
+        .expect("one revoked contributor does not invalidate the matched close");
     assert_eq!(after.len(), 1);
     assert_eq!(after[0].author, "viewer");
     let issuer = caller("candidate-source");
@@ -458,11 +493,13 @@ fn only_the_prepared_committed_contributions_are_citable_under_current_scope() {
         now: 34,
         ..next_scope
     };
+    let after_correction = fs::read(&path).unwrap();
     assert!(
-        db.cache_candidate_citations(Some(&corrected_scope), Some(&close))
+        db.cache_candidate_citation_set(Some(&corrected_scope), Some(&close))
             .unwrap()
-            .is_empty()
+            .is_none()
     );
+    assert_eq!(fs::read(&path).unwrap(), after_correction);
     assert_eq!(client.count("cache_candidate_opinions"), 2);
     assert_eq!(client.count("cache_candidate_close_seals"), 1);
     client.no_effect();

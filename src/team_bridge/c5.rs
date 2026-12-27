@@ -648,10 +648,9 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
             };
             // An empty set is an explicit answer: the close and next plan are
             // confirmed and no contributor is currently citable.
-            let references =
-                crate::cache_candidate::history::citation_set_on(&tx, &history, close.as_ref())
-                    .ok()??;
-            Some(json!({"status":"ok", "citations":references}))
+            crate::cache_candidate::history::citation_set_on(&tx, &history, close.as_ref())
+                .ok()?
+                .map(|references| json!({"status":"ok", "citations":references}))
         }
     }
 }
