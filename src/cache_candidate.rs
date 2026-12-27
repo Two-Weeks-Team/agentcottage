@@ -6,12 +6,14 @@ use crate::{
     SourceVersion, Window, appointment, decision, project_memory, sha256, wiki,
 };
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
+mod history;
 mod opinion;
+pub use history::*;
 pub use opinion::*;
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CacheCandidatePlan {
     pub registration: String,
     pub mac: String,
@@ -83,7 +85,8 @@ pub(crate) fn install(tx: &Transaction<'_>) -> rusqlite::Result<()> {
              UNIQUE(evidence_id,plan,appointment_id,epoch,session_digest,session_from,grant_id)
          );",
     )?;
-    opinion::install(tx)
+    opinion::install(tx)?;
+    history::install(tx)
 }
 
 struct Binding {
@@ -187,29 +190,40 @@ fn current_binding(
     db: &Connection,
     c: &CacheCandidateReadContext<'_>,
 ) -> Result<Option<Binding>, Error> {
-    match resolve_binding(db, c) {
-        Ok(binding) => Ok(Some(binding)),
-        Err(
-            Error::CaseDenied
+    if history::is_sealed(db, c.plan)? {
+        return Ok(None);
+    }
+    authorized_binding(db, c)
+}
+
+fn unavailable(error: &Error) -> bool {
+    matches!(
+        error,
+        Error::CaseDenied
             | Error::WikiDenied
             | Error::AppointmentUnavailable
             | Error::AppointmentInactive
             | Error::AppointmentScopeMismatch
-            | Error::SourceChanged,
-        ) => Ok(None),
+            | Error::SourceChanged
+    )
+}
+
+// The seal operation can verify an exact retry without reopening the writer.
+fn authorized_binding(
+    db: &Connection,
+    c: &CacheCandidateReadContext<'_>,
+) -> Result<Option<Binding>, Error> {
+    match resolve_binding(db, c) {
+        Ok(binding) => Ok(Some(binding)),
+        Err(error) if unavailable(&error) => Ok(None),
         Err(error) => Err(error),
     }
 }
 
-fn resolve_binding(db: &Connection, c: &CacheCandidateReadContext<'_>) -> Result<Binding, Error> {
-    let plan = c.plan;
-    if c.device != plan.mac
-        || c.session_window.from < 0
-        || c.now < c.session_window.from
-        || c.now >= c.session_window.until
-        || plan.revision <= 0
-        || plan.seq > i64::MAX as u64
-        || [
+fn valid_plan(plan: &CacheCandidatePlan) -> bool {
+    plan.revision > 0
+        && plan.seq <= i64::MAX as u64
+        && [
             &plan.registration,
             &plan.mac,
             &plan.volume,
@@ -220,7 +234,16 @@ fn resolve_binding(db: &Connection, c: &CacheCandidateReadContext<'_>) -> Result
             &plan.basis,
         ]
         .iter()
-        .any(|part| part.trim().is_empty())
+        .all(|part| !part.trim().is_empty())
+}
+
+fn resolve_binding(db: &Connection, c: &CacheCandidateReadContext<'_>) -> Result<Binding, Error> {
+    let plan = c.plan;
+    if c.device != plan.mac
+        || c.session_window.from < 0
+        || c.now < c.session_window.from
+        || c.now >= c.session_window.until
+        || !valid_plan(plan)
         || !crate::team_wire::identifier(c.session)
     {
         return Err(Error::CaseDenied);
@@ -238,17 +261,10 @@ fn resolve_binding(db: &Connection, c: &CacheCandidateReadContext<'_>) -> Result
         c.now,
     )?;
     wiki::require_named_read(db, c.actor, &case.scope, c.grant_id, c.now)?;
-    let Decision::Ready(source) = decision::resolve_source(db, &case, c.now)? else {
-        return Err(Error::SourceChanged);
-    };
+    let (evidence, source) = current_project_reference(db, &case, c.now)?;
     if source.version != c.source {
         return Err(Error::SourceChanged);
     }
-    let evidence = db.query_row(
-        "SELECT id FROM project_current WHERE case_id=?1 AND revision=?2 AND digest=?3 AND NOT conflict",
-        params![case.scope.case_id, source.version.revision, source.version.digest],
-        |row| row.get(0),
-    ).optional()?.ok_or(Error::SourceChanged)?;
     Ok(Binding {
         evidence,
         plan: serde_json::to_string(plan).map_err(|_| Error::InvalidTransition)?,
@@ -256,4 +272,20 @@ fn resolve_binding(db: &Connection, c: &CacheCandidateReadContext<'_>) -> Result
         session_digest: sha256(c.session.as_bytes()),
         source,
     })
+}
+
+fn current_project_reference(
+    db: &Connection,
+    case: &decision::ActiveCase,
+    now: i64,
+) -> Result<(i64, ResolvedSource), Error> {
+    let Decision::Ready(source) = decision::resolve_source(db, case, now)? else {
+        return Err(Error::SourceChanged);
+    };
+    let evidence = db.query_row(
+        "SELECT id FROM project_current WHERE case_id=?1 AND revision=?2 AND digest=?3 AND NOT conflict",
+        params![case.scope.case_id, source.version.revision, source.version.digest],
+        |row| row.get(0),
+    ).optional()?.ok_or(Error::SourceChanged)?;
+    Ok((evidence, source))
 }

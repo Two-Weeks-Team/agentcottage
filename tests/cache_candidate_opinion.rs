@@ -531,3 +531,6 @@ fn researcher_cannot_review_their_own_candidate_through_another_appointment() {
     assert_eq!(client.count("cache_candidate_opinions"), 1);
     client.no_effect();
 }
+
+#[path = "support/cache_candidate_history.rs"]
+mod history;

@@ -156,27 +156,35 @@ impl Ledger {
         let Some(read) = receipt(&tx, c, &binding, Some(read_id))? else {
             return Ok(None);
         };
-        let row = tx
-            .query_row(
-                "SELECT submitted_at,value FROM cache_candidate_opinions
-             WHERE read_id=?1 AND submitted_at BETWEEN ?2 AND ?3",
-                params![read.id, read.read_at, c.now],
-                |row| Ok((row.get::<_, i64>(0)?, row.get::<_, String>(1)?)),
-            )
-            .optional()?;
-        let Some((submitted_at, value)) = row else {
-            return Ok(None);
-        };
-        let value: CacheCandidateOpinion =
-            serde_json::from_str(&value).map_err(|_| Error::InvalidTransition)?;
-        Ok(value
-            .valid_for(&read.role)
-            .then_some(CacheCandidateOpinionReceipt {
-                read,
-                submitted_at,
-                value,
-            }))
+        load_for_read(&tx, read, c.now)
     }
+}
+
+pub(super) fn load_for_read(
+    db: &Connection,
+    read: CacheCandidateReadReceipt,
+    now: i64,
+) -> Result<Option<CacheCandidateOpinionReceipt>, Error> {
+    let row = db
+        .query_row(
+            "SELECT submitted_at,value FROM cache_candidate_opinions
+         WHERE read_id=?1 AND submitted_at BETWEEN ?2 AND ?3",
+            params![read.id, read.read_at, now],
+            |row| Ok((row.get::<_, i64>(0)?, row.get::<_, String>(1)?)),
+        )
+        .optional()?;
+    let Some((submitted_at, value)) = row else {
+        return Ok(None);
+    };
+    let value: CacheCandidateOpinion =
+        serde_json::from_str(&value).map_err(|_| Error::InvalidTransition)?;
+    Ok(value
+        .valid_for(&read.role)
+        .then_some(CacheCandidateOpinionReceipt {
+            read,
+            submitted_at,
+            value,
+        }))
 }
 
 struct PriorOpinion {
