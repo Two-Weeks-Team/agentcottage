@@ -8,6 +8,9 @@ use crate::{
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 use serde::Serialize;
 
+mod opinion;
+pub use opinion::*;
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct CacheCandidatePlan {
     pub registration: String,
@@ -79,7 +82,8 @@ pub(crate) fn install(tx: &Transaction<'_>) -> rusqlite::Result<()> {
              read_at INTEGER NOT NULL,
              UNIQUE(evidence_id,plan,appointment_id,epoch,session_digest,session_from,grant_id)
          );",
-    )
+    )?;
+    opinion::install(tx)
 }
 
 struct Binding {
