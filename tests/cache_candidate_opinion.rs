@@ -409,7 +409,12 @@ fn records_only_actual_current_opinions_and_reopens_without_duplicates() {
             .is_none()
     );
 
-    let db_path = client.dir.path().join("team.sqlite3");
+    let db_path = client
+        .dir
+        .path()
+        .canonicalize()
+        .unwrap()
+        .join("team.sqlite3");
     let Client { dir, db, session } = client;
     drop(db);
     let mut client = Client {

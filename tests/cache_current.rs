@@ -278,7 +278,7 @@ fn current_projection_drives_existing_research_and_review_calls() {
     let old=f.call(&f.research,"read",12,context(),json!({
         "target":f.target(json!({"revision":proof.version.revision,"digest":proof.version.digest})),"writer":f.research,
     }));
-    assert_eq!(old, [a.clone()]);
+    assert_eq!(old, std::slice::from_ref(&a));
     let mut mislabelled = f.review.clone();
     mislabelled["role"] = json!("researcher");
     f.deny_read(&mislabelled, 12, proof.evidence_id);

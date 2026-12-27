@@ -19,7 +19,7 @@ fn version(revision: i64, body: &str) -> SourceVersion {
 #[test]
 fn cache_candidate_reads_bind_distinct_authors_to_the_live_plan() {
     let dir = tempfile::tempdir().unwrap();
-    let path = dir.path().join("team.sqlite3");
+    let path = dir.path().canonicalize().unwrap().join("team.sqlite3");
     let mut db = Ledger::open(&path).unwrap();
     let owner = caller("owner");
     let source = caller("source");

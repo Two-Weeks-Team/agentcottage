@@ -251,7 +251,12 @@ fn only_the_prepared_committed_contributions_are_citable_under_current_scope() {
     );
     assert!(client.db.read_cache_candidate(Some(&ra)).unwrap().is_none());
 
-    let path = client.dir.path().join("team.sqlite3");
+    let path = client
+        .dir
+        .path()
+        .canonicalize()
+        .unwrap()
+        .join("team.sqlite3");
     let super::Client { dir, db, session } = client;
     drop(db);
     let mut client = super::Client {

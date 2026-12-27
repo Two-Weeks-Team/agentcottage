@@ -53,7 +53,8 @@ fn appoint(
 #[test]
 fn every_consultation_stage_checks_the_pin_inside_its_write_transaction() {
     let dir = tempfile::tempdir().unwrap();
-    let path = dir.path().join("team.sqlite3");
+    // open_existing refuses symlinks; macOS temp dirs sit under /var -> /private/var.
+    let path = dir.path().canonicalize().unwrap().join("team.sqlite3");
     let mut db = Ledger::open(&path).unwrap();
     let owner = FixtureCaller::from_trusted_adapter("research");
     let reviewer = FixtureCaller::from_trusted_adapter("advisor");

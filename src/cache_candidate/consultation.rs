@@ -45,7 +45,7 @@ pub(crate) enum Step {
 }
 
 impl Step {
-    pub(crate) fn from_researcher(&self) -> bool {
+    pub(crate) fn is_researcher_step(&self) -> bool {
         matches!(self, Self::Request)
     }
 }
@@ -123,7 +123,7 @@ impl Ledger {
     ) -> Result<Option<Response>, Error> {
         let a = &exchange.research;
         let b = &exchange.review;
-        let expected = if step.from_researcher() {
+        let expected = if step.is_researcher_step() {
             a.actor
         } else {
             b.actor

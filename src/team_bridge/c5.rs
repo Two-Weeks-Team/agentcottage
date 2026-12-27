@@ -222,12 +222,12 @@ enum Call {
     },
     ConfirmClose {
         target: Target,
-        close: CacheCandidateCommittedClose,
+        close: Box<CacheCandidateCommittedClose>,
     },
     Citations {
         origin: Target,
         next: Target,
-        close: CacheCandidateCommittedClose,
+        close: Box<CacheCandidateCommittedClose>,
         reusable_authors: Vec<String>,
     },
 }
@@ -537,7 +537,7 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
                     now,
                 }
             });
-            db.confirm_cache_candidate_close_for_publication(Some(close), publication)
+            db.confirm_cache_candidate_close_for_publication(Some(close.as_ref()), publication)
                 .ok()?
                 .then(|| json!({"status":"ok"}))
         }
@@ -565,7 +565,7 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
             // An empty set is an explicit answer: the close and next plan are
             // confirmed and no contributor is currently citable.
             let references = db
-                .cache_candidate_citation_set(Some(&history), Some(close))
+                .cache_candidate_citation_set(Some(&history), Some(close.as_ref()))
                 .ok()??;
             Some(json!({"status":"ok", "citations":references}))
         }

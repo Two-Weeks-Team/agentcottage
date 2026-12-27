@@ -24,7 +24,7 @@ pub(super) fn dispatch(
     input: &Input,
     now: i64,
 ) -> Option<Value> {
-    let writing = if input.step.from_researcher() {
+    let writing = if input.step.is_researcher_step() {
         &input.researcher
     } else {
         &input.reviewer
