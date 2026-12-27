@@ -87,6 +87,8 @@ impl Ledger {
     }
 
     /// Opens an enrolled ledger without creating a new file.
+    /// A partial C5 schema is rejected before any optional tables or migrations
+    /// can mask missing history.
     pub fn open_existing(path: impl AsRef<Path>) -> Result<Self, Error> {
         Self::from_connection(Self::connect_existing(path)?, false)
     }
@@ -165,6 +167,8 @@ impl Ledger {
         } else if !(BASELINE_SCHEMA_VERSION..=ACCEPTED_HANDOFF_SCHEMA_VERSION).contains(&version) {
             return Err(Error::UnsupportedSchema(version));
         }
+        // Check C5 history before installing optional tables or migrating.
+        cache_candidate::c5_schema_installed(&tx)?;
         if version < DECISION_SCHEMA_VERSION {
             tx.execute_batch(include_str!("decisions.sql"))?;
         }

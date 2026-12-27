@@ -69,6 +69,35 @@ pub struct CacheCandidateRead {
     pub receipt: CacheCandidateReadReceipt,
 }
 
+const C5_TABLES: [&str; 5] = [
+    "cache_candidate_reads",
+    "cache_candidate_opinions",
+    "cache_candidate_consultations",
+    "cache_candidate_close_seals",
+    "cache_candidate_close_links",
+];
+
+/// A pre-C5 ledger has none of the core tables and no first preparation.
+/// Once any C5 table is present, installing missing tables could hide lost
+/// history. A complete core may legitimately predate first preparations.
+pub(crate) fn c5_schema_installed(db: &Connection) -> Result<bool, Error> {
+    // Query the stored schema rather than connection-cached table metadata.
+    let (installed, prepared): (i64, bool) = db.query_row(
+        "SELECT count(*) FILTER (WHERE name <> ?6), count(*) FILTER (WHERE name = ?6) <> 0
+           FROM main.sqlite_schema
+          WHERE type = 'table' AND name IN (?1, ?2, ?3, ?4, ?5, ?6)",
+        rusqlite::params_from_iter(C5_TABLES.into_iter().chain(["cache_candidate_setups"])),
+        |row| Ok((row.get(0)?, row.get(1)?)),
+    )?;
+    if installed == C5_TABLES.len() as i64 {
+        return Ok(true);
+    }
+    if installed == 0 && !prepared {
+        return Ok(false);
+    }
+    Err(Error::CaseDenied)
+}
+
 pub(crate) fn install(tx: &Transaction<'_>) -> rusqlite::Result<()> {
     tx.execute_batch(
         "CREATE TABLE IF NOT EXISTS cache_candidate_reads (

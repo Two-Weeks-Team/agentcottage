@@ -62,6 +62,7 @@ impl Ledger {
         setup.verify_input(owner, publisher, now)?;
         let tx = self.connection.unchecked_transaction()?;
         require_readback_schema(&tx)?;
+        super::c5_schema_installed(&tx)?;
         let case_exists: bool = tx.query_row(
             "SELECT EXISTS(SELECT 1 FROM decision_cases WHERE id=?1)",
             [&setup.case.scope.case_id],
@@ -92,6 +93,9 @@ impl Ledger {
         setup.verify_input(owner, publisher, now)?;
         let tx = self.connection.unchecked_transaction()?;
         require_readback_schema(&tx)?;
+        if !super::c5_schema_installed(&tx)? {
+            return Err(Error::CaseDenied);
+        }
         let binding = setup.binding(owner, publisher);
         let evidence_id = existing_publication(&tx, &setup.project.wiki.case_id, &binding)?
             .ok_or(Error::CaseDenied)?;
@@ -122,6 +126,7 @@ impl Ledger {
         let tx = self.write_transaction()?;
         let now = clock();
         setup.verify_input(owner, publisher, now)?;
+        let c5_installed = super::c5_schema_installed(&tx)?;
         let case_id = &setup.project.wiki.case_id;
         let binding = setup.binding(owner, publisher);
         let existing = existing_publication(&tx, case_id, &binding)?;
@@ -131,7 +136,9 @@ impl Ledger {
         }
         let case = project_memory::project_case(&tx, setup.project, now)?;
         setup.require_named_inputs(&tx, owner, &case, now)?;
-        ensure_c5_schema(&tx)?;
+        if !c5_installed {
+            install_c5_schema(&tx)?;
+        }
         if history::is_sealed(&tx, setup.plan)? {
             return Err(Error::CaseDenied);
         }
@@ -211,29 +218,9 @@ fn current_publication_version(
     Ok(source.version)
 }
 
-const C5_TABLES: [&str; 5] = [
-    "cache_candidate_reads",
-    "cache_candidate_opinions",
-    "cache_candidate_consultations",
-    "cache_candidate_close_seals",
-    "cache_candidate_close_links",
-];
-
-fn ensure_c5_schema(tx: &Transaction<'_>) -> Result<(), Error> {
-    let mut installed = 0;
-    for table in C5_TABLES {
-        installed += usize::from(tx.table_exists(None, table)?);
-    }
-    if installed == C5_TABLES.len() {
-        return Ok(());
-    }
-    // An enrolled ledger that predates C5 has none of these tables. A
-    // partial C5 schema may have lost history, including an earlier seal.
-    if installed != 0 || tx.table_exists(None, "cache_candidate_setups")? {
-        return Err(Error::CaseDenied);
-    }
+fn install_c5_schema(tx: &Transaction<'_>) -> Result<(), Error> {
     super::install(tx)?;
-    for table in C5_TABLES {
+    for table in super::C5_TABLES {
         crate::install_table_write_fences(tx, Some(table))?;
     }
     Ok(())

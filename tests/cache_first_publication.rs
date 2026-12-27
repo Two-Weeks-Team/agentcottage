@@ -711,3 +711,127 @@ fn prepare_receipt_does_not_adopt_the_current_republication_or_correction() {
         );
     }
 }
+
+fn registered_fixture_with_no_c5(path: &std::path::Path) -> rusqlite::Connection {
+    let db = rusqlite::Connection::open(path).unwrap();
+    for schema in [
+        include_str!("../src/schema.sql"),
+        include_str!("../src/decisions.sql"),
+        include_str!("../src/execution.sql"),
+        include_str!("../src/attention.sql"),
+        include_str!("../src/appointments.sql"),
+        include_str!("../src/m2_origin.sql"),
+        include_str!("../src/m2_origin_evidence.sql"),
+        include_str!("../src/m2_handoff.sql"),
+        include_str!("../src/m2_origin_enrollment.sql"),
+        include_str!("../src/wiki_access.sql"),
+    ] {
+        db.execute_batch(schema).unwrap();
+    }
+    db.execute_batch(
+        "PRAGMA user_version = 11;
+         CREATE TABLE team_admissions(
+             appointment_id TEXT PRIMARY KEY NOT NULL, epoch INTEGER NOT NULL,
+             max_units INTEGER NOT NULL CHECK (max_units >= 0),
+             FOREIGN KEY (appointment_id, epoch) REFERENCES appointments (id, issued_epoch)
+         );
+         CREATE TABLE team_plan_observers(
+             approval_id TEXT PRIMARY KEY NOT NULL REFERENCES case_approvals (id),
+             appointment_id TEXT NOT NULL REFERENCES team_admissions (appointment_id)
+         );
+         INSERT INTO wiki_pages VALUES ('legacy-fixture', 'original', 1, 2, 'retained body');",
+    )
+    .unwrap();
+    db
+}
+
+#[test]
+fn opening_a_legacy_registration_installs_c5_without_losing_history() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("team.sqlite3");
+    drop(registered_fixture_with_no_c5(&path));
+
+    drop(Ledger::open_existing(&path).unwrap());
+    let opened = fs::read(&path).unwrap();
+    drop(Ledger::open_existing(&path).unwrap());
+    assert_eq!(fs::read(&path).unwrap(), opened);
+    let db = rusqlite::Connection::open(&path).unwrap();
+    let version: i64 = db
+        .pragma_query_value(None, "user_version", |row| row.get(0))
+        .unwrap();
+    let tables: i64 = db
+        .query_row(
+            "SELECT count(*) FROM sqlite_schema WHERE type='table' AND name GLOB 'cache_candidate_*'",
+            [],
+            |row| row.get(0),
+        )
+        .unwrap();
+    let body: String = db
+        .query_row(
+            "SELECT body FROM wiki_pages WHERE owner='legacy-fixture'",
+            [],
+            |row| row.get(0),
+        )
+        .unwrap();
+    assert_eq!((version, tables, body.as_str()), (11, 5, "retained body"));
+}
+
+#[test]
+fn partial_registered_schema_is_held_in_both_open_orders() {
+    let proof = Fixture::new();
+    let parent = Fixture::parent("partial-fixture-owner");
+    let context = Fixture::context();
+    let denied = [json!({"status":"unavailable"})];
+
+    for (prepare_first, partial_table, key) in [
+        (false, "cache_candidate_close_seals", "event"),
+        (true, "cache_candidate_close_seals", "event"),
+        (false, "cache_candidate_setups", "case_id"),
+        (true, "cache_candidate_setups", "case_id"),
+    ] {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("team.sqlite3");
+        // Define a fresh synthetic partial schema before its first product open.
+        let db = registered_fixture_with_no_c5(&path);
+        db.execute_batch(&format!(
+            "CREATE TABLE {partial_table}({key} TEXT PRIMARY KEY);
+             INSERT INTO {partial_table} VALUES ('retained-fixture-history');"
+        ))
+        .unwrap();
+        drop(db);
+        let f = Fixture {
+            dir,
+            preparation: proof.preparation.clone(),
+            target: proof.target.clone(),
+        };
+        let before = f.bytes();
+        let open = || {
+            let error = Ledger::open_existing(&path).err();
+            assert!(
+                matches!(error, Some(agent_collaboration_baseline::Error::CaseDenied)),
+                "ordinary open returned {error:?}, ledger unchanged: {}",
+                f.bytes() == before,
+            );
+            assert_eq!(f.bytes(), before);
+        };
+        let prepare = || {
+            assert_eq!(
+                f.prepare(&parent, &context, 12, f.preparation.clone()),
+                denied
+            );
+            assert_eq!(f.bytes(), before);
+        };
+        if prepare_first {
+            prepare();
+            open();
+        } else {
+            open();
+            prepare();
+        }
+        assert_eq!(
+            check_inputs(&f, &parent, &context, 11, &f.target["plan"], &f.preparation),
+            denied
+        );
+        assert_eq!(f.bytes(), before);
+    }
+}
