@@ -60,9 +60,11 @@ The role IDs `researcher`, `reviewer`, `executor` and `observer` require verifie
 
 The paired planning owner uses the local bridge's `prepare_source` action for the first publication of one case. It supports enrolled ledgers on schema versions 11 through 14. The trusted parent supplies the current registration, case-specific consent, original appointments and read grants, and the separately authenticated publisher and source.
 
+Before the first publication, the paired parent can send `check_inputs` with the same `context`, `plan`, and `preparation` on the private control pipe. An `ok` reply checks the named inputs in a read-only snapshot. It creates no case or publication, and `prepare_source` checks those authorities again in its write transaction. An existing case returns `unavailable` to this first-publication check.
+
 The first successful preparation installs the C5 tables and write fences on a pre-C5 ledger in the same transaction as the case and its publication. Version 11 advances to version 12 when the first project case is bound. Versions 12 through 14 keep their version. A denied request or failed publication leaves the original ledger intact. A partial C5 schema or a conflicting case holds preparation. Keep that file and its receipts together for inspection.
 
-If the first reply is lost, retry the same preparation through a newly verified session with the original case and source and current authority. Use the returned publication ID and version for that plan. `source` is a read-only lookup and can return `unavailable` before preparation or once the plan is sealed.
+If the first reply is lost, retry `prepare_source` through a newly verified session with the same original preparation and current authority. Use the returned publication ID and version for that plan. This retry does not depend on `check_inputs`. The read-only `source` action looks up the current publication and can return `unavailable` before preparation or once the plan is sealed.
 
 ### Recover a C5 close with its original publication
 

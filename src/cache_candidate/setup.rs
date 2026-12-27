@@ -49,6 +49,40 @@ pub struct CacheCandidateSetupReceipt {
 }
 
 impl Ledger {
+    /// Check the named inputs for a new case on the caller's read-only ledger.
+    /// Preparation still checks the same authorities in its write transaction.
+    #[cfg(unix)]
+    pub(crate) fn check_cache_candidate_inputs(
+        &self,
+        owner: &FixtureCaller,
+        publisher: &FixtureCaller,
+        setup: &CacheCandidateSetup<'_>,
+        now: i64,
+    ) -> Result<(), Error> {
+        setup.verify_input(owner, publisher, now)?;
+        let tx = self.connection.unchecked_transaction()?;
+        let version: i64 = tx.pragma_query_value(None, "user_version", |row| row.get(0))?;
+        if !(crate::TEAM_SCHEMA_VERSION..=crate::ACCEPTED_HANDOFF_SCHEMA_VERSION).contains(&version)
+        {
+            return Err(Error::UnsupportedSchema(version));
+        }
+        let case_exists: bool = tx.query_row(
+            "SELECT EXISTS(SELECT 1 FROM decision_cases WHERE id=?1)",
+            [&setup.case.scope.case_id],
+            |row| row.get(0),
+        )?;
+        if case_exists {
+            return Err(Error::CaseExists);
+        }
+        let prospective = decision::ActiveCase {
+            owner: owner.clone(),
+            scope: setup.case.scope.clone(),
+            target: setup.case.target.clone(),
+            max_source_age: setup.case.max_source_age,
+        };
+        setup.require_named_inputs(&tx, owner, &prospective, now)
+    }
+
     /// Register and publish one investigation atomically on the local owner
     /// boundary. This uses existing grants and appointments. An identical
     /// retry must still pass the current gates and resolve the original id.
@@ -85,25 +119,7 @@ impl Ledger {
             Self::bind_case_on(&tx, owner, setup.project, now)?;
         }
         let case = project_memory::project_case(&tx, setup.project, now)?;
-        decision::require_owner(&case, owner)?;
-        wiki::require_named_read(&tx, owner, &case.scope, setup.owner_read_grant, now)?;
-        for (role, reader) in [
-            ("researcher", &setup.researcher),
-            ("reviewer", &setup.reviewer),
-        ] {
-            let actual = appointment::require_read_propose_role(
-                &tx,
-                reader.appointment,
-                reader.actor,
-                &case,
-                (setup.enrollment.device, setup.enrollment.physical_id),
-                now,
-            )?;
-            if actual != role {
-                return Err(Error::AppointmentScopeMismatch);
-            }
-            wiki::require_named_read(&tx, reader.actor, &case.scope, reader.read_grant, now)?;
-        }
+        setup.require_named_inputs(&tx, owner, &case, now)?;
         ensure_c5_schema(&tx)?;
         if history::is_sealed(&tx, setup.plan)? {
             return Err(Error::CaseDenied);
@@ -172,6 +188,35 @@ fn ensure_c5_schema(tx: &Transaction<'_>) -> Result<(), Error> {
 }
 
 impl CacheCandidateSetup<'_> {
+    fn require_named_inputs(
+        &self,
+        db: &rusqlite::Connection,
+        owner: &FixtureCaller,
+        case: &decision::ActiveCase,
+        now: i64,
+    ) -> Result<(), Error> {
+        decision::require_owner(case, owner)?;
+        wiki::require_named_read(db, owner, &case.scope, self.owner_read_grant, now)?;
+        for (role, reader) in [
+            ("researcher", &self.researcher),
+            ("reviewer", &self.reviewer),
+        ] {
+            let actual = appointment::require_read_propose_role(
+                db,
+                reader.appointment,
+                reader.actor,
+                case,
+                (self.enrollment.device, self.enrollment.physical_id),
+                now,
+            )?;
+            if actual != role {
+                return Err(Error::AppointmentScopeMismatch);
+            }
+            wiki::require_named_read(db, reader.actor, &case.scope, reader.read_grant, now)?;
+        }
+        Ok(())
+    }
+
     fn verify_input(
         &self,
         owner: &FixtureCaller,

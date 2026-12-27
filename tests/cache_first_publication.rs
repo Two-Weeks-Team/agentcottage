@@ -290,3 +290,162 @@ fn source_does_not_install_missing_schema() {
     assert_eq!(f.bytes(), before);
     assert_eq!(f.counts(&["team_writes"]), [0]);
 }
+
+fn check_inputs(
+    fixture: &Fixture,
+    parent: &Value,
+    context: &Value,
+    offset: i64,
+    plan: &Value,
+    preparation: &Value,
+) -> Vec<Value> {
+    fixture.call(
+        parent,
+        context,
+        offset,
+        "check_inputs",
+        json!({"action":"check_inputs","plan":plan,"preparation":preparation}),
+    )
+}
+
+#[test]
+fn first_publication_input_check_is_read_only_and_requires_current_named_grants() {
+    let f = Fixture::new();
+    let parent = Fixture::parent("check-owner");
+    let context = Fixture::context();
+    let plan = &f.target["plan"];
+    let before = f.bytes();
+    let authorities = f.counts(AUTHORITIES);
+    let denied = [json!({"status":"unavailable"})];
+    assert_eq!(
+        check_inputs(&f, &parent, &context, 11, plan, &f.preparation),
+        [json!({"status":"ok"})]
+    );
+    assert_eq!(f.bytes(), before);
+    assert_eq!(f.counts(MUTABLE), [0; 8]);
+
+    // The parent cannot supply the original issuance, so it sends no call.
+    assert_eq!(
+        f.call(&parent, &context, 11, "check_inputs", Value::Null),
+        denied
+    );
+    let mut changed = f.preparation.clone();
+    changed["reviewer"]["read_grant"] = json!(RESEARCH_GRANT);
+    assert_eq!(
+        check_inputs(&f, &parent, &context, 11, plan, &changed),
+        denied
+    );
+
+    let mut different_plan = plan.clone();
+    different_plan["target"] = json!("different.md");
+    changed = f.preparation.clone();
+    changed["consent"]["target"] = different_plan["target"].clone();
+    assert_eq!(
+        check_inputs(&f, &parent, &context, 11, &different_plan, &changed),
+        denied
+    );
+    assert_eq!(f.bytes(), before);
+
+    let ledger = Ledger::open_existing(f.dir.path().join("team.sqlite3")).unwrap();
+    ledger
+        .revoke_wiki_access_at(&caller(PUBLISHER), REVIEW_GRANT, UNIX + 12)
+        .unwrap();
+    drop(ledger);
+    let revoked = f.bytes();
+    assert_eq!(
+        check_inputs(&f, &parent, &context, 13, plan, &f.preparation),
+        denied
+    );
+    assert_eq!(f.bytes(), revoked);
+    assert_eq!(f.counts(AUTHORITIES), authorities);
+    assert_eq!(f.counts(MUTABLE), [0; 8]);
+}
+
+fn prepare_without_reading_reply(fixture: &Fixture, parent: &Value, context: &Value) {
+    use std::{
+        io::Write,
+        process::{Command, Stdio},
+    };
+
+    let request = json!({"protocol":"cottage.cache-candidate.v1","action":"prepare_source"});
+    let frame = json!({"sequence":1,"session_id":parent["session_id"],"now":UNIX+12,
+        "expected":request,"context":context,
+        "call":{"action":"prepare_source","plan":fixture.target["plan"],
+                "preparation":fixture.preparation}});
+    let mut child = Command::new("/bin/sh")
+        .current_dir(fixture.dir.path())
+        .args([
+            "-c",
+            r#"exec 3<&0; printf '%s\n' "$2" | "$1" bridge --stdio"#,
+            "test",
+            env!("CARGO_BIN_EXE_agent-collaboration-baseline"),
+            &request.to_string(),
+        ])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    writeln!(child.stdin.take().unwrap(), "{parent}\n{frame}").unwrap();
+    // Keep the output pipe open so the child can send its reply, then drop it
+    // unread. Recovery must learn the result from a fresh paired connection.
+    assert!(child.wait().unwrap().success());
+    drop(child.stdout.take());
+}
+
+#[test]
+fn first_publication_check_and_unread_reply_recovery_are_distinct() {
+    let f = Fixture::new();
+    let first = Fixture::parent("lost-reply-owner");
+    let next = Fixture::parent("recover-owner");
+    let context = Fixture::context();
+    let plan = &f.target["plan"];
+    let denied = [json!({"status":"unavailable"})];
+    let before = f.bytes();
+    assert_eq!(
+        check_inputs(&f, &first, &context, 11, plan, &f.preparation),
+        [json!({"status":"ok"})]
+    );
+    assert_eq!(f.bytes(), before);
+
+    prepare_without_reading_reply(&f, &first, &context);
+    assert_eq!(f.counts(MUTABLE), [1, 1, 1, 1, 1, 0, 0, 0]);
+    let published = f.bytes();
+    let mut reauthenticated = f.preparation.clone();
+    reauthenticated["source"]["session_id"] = json!("source-after-reconnect");
+    assert_eq!(
+        check_inputs(&f, &next, &context, 13, plan, &reauthenticated),
+        denied
+    );
+    let exact = [json!({"status":"ok","publication":{"evidence_id":1,
+        "version":{"revision":1,"digest":f.preparation["source"]["digest"]}}})];
+    assert_eq!(f.source(&next, 13), exact);
+    assert_eq!(
+        f.prepare(&next, &context, 13, reauthenticated.clone()),
+        exact
+    );
+    assert_eq!(f.bytes(), published);
+
+    let mut different = reauthenticated.clone();
+    let changed_body = "source changed after first preparation";
+    different["source"]["body"] = json!(changed_body);
+    different["source"]["digest"] = json!(Sha256::digest(changed_body.as_bytes()).as_slice());
+    assert_eq!(f.prepare(&next, &context, 14, different), denied);
+    let mut changed_term = context.clone();
+    changed_term["consent"]["generation"] = json!(2);
+    let mut changed_plan = plan.clone();
+    let new_registration = format!("setup-reg.1.2.{}", UNIX + 5);
+    changed_plan["registration"] = json!(new_registration);
+    reauthenticated["consent"]["registration"] = changed_plan["registration"].clone();
+    assert_eq!(
+        f.call(
+            &next,
+            &changed_term,
+            14,
+            "prepare_source",
+            json!({"action":"prepare_source","plan":changed_plan,"preparation":reauthenticated}),
+        ),
+        denied
+    );
+    assert_eq!(f.bytes(), published);
+    assert_eq!(f.counts(MUTABLE), [1, 1, 1, 1, 1, 0, 0, 0]);
+}

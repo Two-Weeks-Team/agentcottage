@@ -1,6 +1,8 @@
-//! Intentional first publication on the paired owner's private control pipe.
+//! First-publication input checks and preparation on the paired owner's private pipe.
 
-use super::{CacheCandidateParentSource, Context, Parent, identifier};
+use super::{
+    Action, CacheCandidateParentSource, Context, Parent, Value, identifier, json, publication,
+};
 use crate::{
     AppointmentAuthority, CacheCandidatePlan, CacheCandidateSetup, CacheSetupEnrollment,
     CacheSetupReader, CaseSpec, FixtureCaller, Ledger, ProjectScope, SourceObservation, Window,
@@ -66,14 +68,15 @@ impl Member {
     }
 }
 
-pub(super) fn prepare(
+pub(super) fn respond(
     parent: &Parent,
     context: &Context,
     owner: &FixtureCaller,
     plan: &CacheCandidatePlan,
     input: &Preparation,
     now: i64,
-) -> Option<CacheCandidateParentSource> {
+    action: Action,
+) -> Option<Value> {
     let registration = &context.registration;
     let consent = &context.consent;
     let authorized = &input.consent;
@@ -130,14 +133,26 @@ pub(super) fn prepare(
         researcher: input.researcher.bind(&researcher),
         reviewer: input.reviewer.bind(&reviewer),
     };
-    // Do not initialize or migrate the enrolled ledger before the atomic
-    // preparation validates the existing case scope and authorities.
-    let mut ledger = Ledger::open_enrolled_for_write(Path::new("team.sqlite3")).ok()?;
-    let result = ledger
-        .setup_cache_candidate(owner, &publisher, &request, || now)
-        .ok()?;
-    Some(CacheCandidateParentSource {
-        evidence_id: result.evidence_id,
-        version: result.version,
-    })
+    match action {
+        Action::CheckInputs => {
+            let ledger = super::super::open_readback_ledger().ok()?;
+            ledger
+                .check_cache_candidate_inputs(owner, &publisher, &request, now)
+                .ok()?;
+            Some(json!({"status":"ok"}))
+        }
+        Action::PrepareSource => {
+            // Do not initialize or migrate before the atomic preparation.
+            let mut ledger = Ledger::open_enrolled_for_write(Path::new("team.sqlite3")).ok()?;
+            let result = ledger
+                .setup_cache_candidate(owner, &publisher, &request, || now)
+                .ok()?;
+            let source = CacheCandidateParentSource {
+                evidence_id: result.evidence_id,
+                version: result.version,
+            };
+            Some(json!({"status":"ok", "publication":publication(source)}))
+        }
+        _ => None,
+    }
 }

@@ -43,6 +43,7 @@ enum Protocol {
 #[serde(rename_all = "snake_case")]
 enum Action {
     Source,
+    CheckInputs,
     PrepareSource,
     Read,
     Opinion,
@@ -209,6 +210,10 @@ enum Call {
     Source {
         target: Lookup,
     },
+    CheckInputs {
+        plan: CacheCandidatePlan,
+        preparation: Box<setup::Preparation>,
+    },
     PrepareSource {
         plan: CacheCandidatePlan,
         preparation: Box<setup::Preparation>,
@@ -252,6 +257,7 @@ impl Call {
     fn requirements(&self) -> (Action, Phase, bool) {
         match self {
             Self::Source { .. } => (Action::Source, Phase::Planning, true),
+            Self::CheckInputs { .. } => (Action::CheckInputs, Phase::Planning, true),
             Self::PrepareSource { .. } => (Action::PrepareSource, Phase::Planning, true),
             Self::Read { .. } => (Action::Read, Phase::Planning, false),
             Self::Opinion { .. } => (Action::Opinion, Phase::Planning, false),
@@ -498,9 +504,10 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
     if let Call::CloseReceipt { target, close } = call {
         return close_receipt(c, &owner, target, close, now);
     }
-    if let Call::PrepareSource { plan, preparation } = call {
-        let source = setup::prepare(parent, c, &owner, plan, preparation, now)?;
-        return Some(json!({"status":"ok", "publication":publication(source)}));
+    if let Call::CheckInputs { plan, preparation } | Call::PrepareSource { plan, preparation } =
+        call
+    {
+        return setup::respond(parent, c, &owner, plan, preparation, now, action);
     }
     if let Call::Source { target } = call {
         // Read-only planning pin. Never offered for a sealed plan, so a
@@ -523,7 +530,7 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
     let db = ledger.as_mut()?;
 
     match call {
-        Call::Source { .. } | Call::PrepareSource { .. } => None,
+        Call::Source { .. } | Call::CheckInputs { .. } | Call::PrepareSource { .. } => None,
         Call::Consult { target, input } => {
             consult::dispatch(db, parent, c, &owner, target, input, now)
         }
