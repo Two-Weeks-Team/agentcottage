@@ -736,22 +736,54 @@ pub(crate) fn require_read_propose_role(
     device: (&str, &str),
     now: i64,
 ) -> Result<String, Error> {
-    let a = load_appointment(db, &authority.appointment_id)?;
-    require_current(&a, authority.epoch, now)?;
-    admission_limit(db, authority)?;
-    crate::handoff::require_accepted_case(db, &authority.appointment_id, &case.scope.case_id)?;
-    if a.principal != actor.0
-        || a.owner != case.owner.0
-        || a.purpose != case.scope.purpose
-        || a.target_id != case.target
-        || (a.device.as_str(), a.physical_id.as_str()) != device
-        || !a
-            .team_policy()
-            .is_some_and(|policy| policy.permits("read") && policy.permits("propose"))
+    let a = current_team_case_member(db, authority, &actor.0, case, device, now)?;
+    if !a
+        .team_policy()
+        .is_some_and(|p| p.permits("read") && p.permits("propose"))
     {
         return Err(Error::AppointmentScopeMismatch);
     }
     Ok(a.role_id)
+}
+
+/// A document result can appear in the current roster only while its
+/// original writer appointment is still the admitted writer for this scope.
+pub(crate) fn require_current_document_writer(
+    db: &Connection,
+    authority: &AppointmentAuthority,
+    principal: &str,
+    case: &decision::ActiveCase,
+    device: (&str, &str),
+    now: i64,
+) -> Result<(), Error> {
+    let a = current_team_case_member(db, authority, principal, case, device, now)?;
+    if a.role_id != "executor" {
+        return Err(Error::AppointmentScopeMismatch);
+    }
+    Ok(())
+}
+
+fn current_team_case_member(
+    db: &Connection,
+    authority: &AppointmentAuthority,
+    principal: &str,
+    case: &decision::ActiveCase,
+    device: (&str, &str),
+    now: i64,
+) -> Result<StoredAppointment, Error> {
+    let a = load_appointment(db, &authority.appointment_id)?;
+    require_current(&a, authority.epoch, now)?;
+    admission_limit(db, authority)?;
+    crate::handoff::require_accepted_case(db, &authority.appointment_id, &case.scope.case_id)?;
+    if a.principal != principal
+        || a.owner != case.owner.0
+        || a.purpose != case.scope.purpose
+        || a.target_id != case.target
+        || (a.device.as_str(), a.physical_id.as_str()) != device
+    {
+        return Err(Error::AppointmentScopeMismatch);
+    }
+    Ok(a)
 }
 
 fn grant_authority(
@@ -873,17 +905,17 @@ pub(crate) fn check_plan_observer(
     connection: &Connection,
     approval: &str,
     now: i64,
-) -> Result<(), Error> {
+) -> Result<Option<AppointmentAuthority>, Error> {
     let Some(authority) = approval_authority(connection, approval)? else {
-        return Ok(());
+        return Ok(None);
     };
     // v10 allowed names such as "executor". Only a verified admission
     // binds a plan to a team observer. Starts still require_save_if_team.
     if admitted_units(connection, &authority)?.is_none() {
-        return Ok(());
+        return Ok(None);
     }
-    let (observer, case_id): (String, String) = connection.query_row(
-        "SELECT a.id, c.case_id FROM team_plan_observers o JOIN appointments a ON o.appointment_id = a.id
+    let (observer, epoch, case_id): (String, i64, String) = connection.query_row(
+        "SELECT a.id, a.issued_epoch, c.case_id FROM team_plan_observers o JOIN appointments a ON o.appointment_id = a.id
             JOIN case_approvals c ON c.id = o.approval_id
             JOIN team_admissions t ON t.appointment_id = a.id AND t.epoch = a.issued_epoch
             JOIN roles r ON r.id = a.role_id JOIN execution_plans p ON p.approval_id = o.approval_id
@@ -891,9 +923,13 @@ pub(crate) fn check_plan_observer(
               AND a.issued_epoch = r.epoch AND a.principal = p.observer
               AND a.issued_at <= ?2 AND a.valid_from <= ?2 AND ?2 < a.valid_until",
         params![approval, now],
-        |row| Ok((row.get(0)?, row.get(1)?)),
+        |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
     ).optional()?.ok_or(Error::ObserverDenied)?;
-    crate::handoff::require_accepted_case(connection, &observer, &case_id)
+    crate::handoff::require_accepted_case(connection, &observer, &case_id)?;
+    Ok(Some(AppointmentAuthority {
+        appointment_id: observer,
+        epoch,
+    }))
 }
 
 impl Ledger {
@@ -968,12 +1004,12 @@ pub(crate) fn check_replacement_observer(
     id: &str,
     observer: &FixtureCaller,
     now: i64,
-) -> Result<(), Error> {
+) -> Result<AppointmentAuthority, Error> {
     if !crate::team_schema(connection)? {
         return Err(Error::ObserverDenied);
     }
-    let (assignment, case_id): (String, String) = connection.query_row(
-            "SELECT a.id, c.case_id FROM team_readbacks b JOIN appointments a ON b.appointment_id=a.id
+    let (assignment, epoch, case_id): (String, i64, String) = connection.query_row(
+            "SELECT a.id, a.issued_epoch, c.case_id FROM team_readbacks b JOIN appointments a ON b.appointment_id=a.id
             JOIN claims c ON c.request_id=b.execution_id
             JOIN team_admissions t ON t.appointment_id=a.id AND t.epoch=a.issued_epoch
             JOIN roles r ON r.id=a.role_id AND r.epoch=a.issued_epoch
@@ -981,9 +1017,13 @@ pub(crate) fn check_replacement_observer(
               AND a.state='active' AND r.id='observer'
               AND a.issued_at<=?3 AND a.valid_from<=?3 AND ?3<a.valid_until",
             params![id, observer.0, now],
-            |row| Ok((row.get(0)?, row.get(1)?)),
+            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
         ).optional()?.ok_or(Error::ObserverDenied)?;
-    crate::handoff::require_accepted_case(connection, &assignment, &case_id)
+    crate::handoff::require_accepted_case(connection, &assignment, &case_id)?;
+    Ok(AppointmentAuthority {
+        appointment_id: assignment,
+        epoch,
+    })
 }
 
 fn load_cutoff(

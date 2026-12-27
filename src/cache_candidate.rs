@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 
 pub(crate) mod history;
 mod opinion;
+pub(crate) mod readback;
 mod setup;
 pub use history::*;
 pub use opinion::*;
@@ -99,6 +100,11 @@ pub(crate) fn c5_schema_installed(db: &Connection) -> Result<bool, Error> {
 }
 
 pub(crate) fn install(tx: &Transaction<'_>) -> rusqlite::Result<()> {
+    install_c5(tx)?;
+    readback::install(tx)
+}
+
+fn install_c5(tx: &Transaction<'_>) -> rusqlite::Result<()> {
     tx.execute_batch(
         "CREATE TABLE IF NOT EXISTS cache_candidate_reads (
              id INTEGER PRIMARY KEY,
@@ -151,6 +157,15 @@ impl Ledger {
         context: Option<&CacheCandidateReadContext<'_>>,
         publication: Option<i64>,
     ) -> Result<Option<CacheCandidateRead>, Error> {
+        self.read_cache_candidate_with_sample(context, publication, None)
+    }
+
+    pub(crate) fn read_cache_candidate_with_sample(
+        &mut self,
+        context: Option<&CacheCandidateReadContext<'_>>,
+        publication: Option<i64>,
+        sample: Option<&readback::Sample>,
+    ) -> Result<Option<CacheCandidateRead>, Error> {
         let Some(c) = context else { return Ok(None) };
         let tx = self.write_transaction()?;
         let Some(binding) =
@@ -158,7 +173,7 @@ impl Ledger {
         else {
             return Ok(None);
         };
-        tx.execute(
+        let inserted = tx.execute(
             "INSERT INTO cache_candidate_reads
                  (evidence_id,plan,appointment_id,epoch,author,role,physical_id,session_digest,session_from,grant_id,read_at)
              VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)
@@ -169,6 +184,9 @@ impl Ledger {
             ],
         )?;
         let receipt = receipt(&tx, c, &binding, None)?;
+        if let (1, Some(receipt), Some(sample)) = (inserted, &receipt, sample) {
+            readback::record_on(&tx, c, receipt.id, readback::Kind::Read, sample)?;
+        }
         tx.commit()?;
         Ok(receipt.map(|receipt| CacheCandidateRead {
             body: binding.source.body,

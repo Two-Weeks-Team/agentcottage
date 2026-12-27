@@ -1402,3 +1402,63 @@ fn a_sealed_plan_is_never_pinned_again() {
     assert_eq!(f.c.count("cache_candidate_close_seals"), 1);
     f.c.no_effect();
 }
+
+#[test]
+fn pinned_publications_do_not_leave_stale_c9_samples() {
+    let mut f = Fixture::new();
+    let old = f.publication(11);
+    let measured = |fixture: &Fixture, id: i64, now: i64, at: &str| {
+        let parent = fixture.parent(&fixture.research);
+        let marker = json!({"protocol":"cottage.cache-candidate.v1","action":"read"});
+        let frame = json!({"sequence":1,"session_id":parent["session_id"],"now":now,
+            "expected":marker,"context":context(),
+            "call":{"action":"read","target":fixture.target(json!({"evidence_id":id})),"writer":fixture.research},
+            "measurement":{"device_id":"mac-a","measured_at":at,"retain_until":100}});
+        run_at(fixture.c.dir.path(), &parent, &[frame], &[marker]).remove(0)
+    };
+    assert_eq!(
+        measured(&f, old.evidence_id, 11, "2030-01-01T00:00:11Z")["status"],
+        "ok"
+    );
+    let page = |fixture: &Fixture, now: i64| {
+        let mut parent = fixture.c.session.clone();
+        parent["device_id"] = json!("phone");
+        parent["session_id"] = json!("c9-pinned-reader");
+        let marker = json!({"protocol":"cottage.cache-readback.v1"});
+        let roster = json!({"actors":[["viewer",11]],"cases":[["due-01",21]]});
+        let frame = json!({"sequence":1,"session_id":parent["session_id"],"now":now,"expected":marker,
+            "context":{"registration":{"id":"cafe-pinned","owner":"viewer","reader_device":"phone","source_device":"mac-a",
+                       "physical_id":"workspace","window":{"from":8,"until":175},"generation":1,"roster":roster},
+                       "current":roster,"consent":{"registration_id":"cafe-pinned","window":{"from":9,"until":175}},
+                       "cache_scope":{"id":"current-fixture","generation":1,"registration_window":{"from":8,"until":190},
+                                      "consent_generation":1,"window":{"from":9,"until":175}}}});
+        let bytes = fixture.snapshot();
+        let reply = run_at(fixture.c.dir.path(), &parent, &[frame], &[marker]).remove(0);
+        assert_eq!(fixture.snapshot(), bytes);
+        reply
+    };
+    assert_eq!(page(&f, 11)["events"][0]["seq"], 1);
+    f.identical_republish(12);
+    let current = f.publication(12);
+    assert_eq!(current.version, old.version);
+    assert_eq!(
+        measured(&f, old.evidence_id, 12, "2030-01-01T00:00:12Z"),
+        json!({"status":"unavailable"})
+    );
+    assert_eq!(f.c.count("cache_work_events"), 1);
+    assert_eq!(page(&f, 12), json!({"status":"unavailable"}));
+    let read = measured(&f, current.evidence_id, 12, "2030-01-01T00:00:12Z");
+    assert_eq!(read["status"], "ok");
+    assert_eq!(
+        measured(&f, current.evidence_id, 13, "2030-01-01T00:00:13Z"),
+        read
+    );
+    let full = page(&f, 13);
+    assert_eq!(full["redacted"], json!([1]));
+    assert_eq!(full["events"][0]["seq"], 2);
+    assert_eq!(full["events"][0]["measured_at"], "2030-01-01T00:00:12Z");
+    assert_eq!(f.c.count("cache_work_events"), 2);
+    assert_eq!(f.c.count("document_readback_events"), 0);
+    f.c.no_effect();
+    println!("pinned C9 projection {}", full);
+}

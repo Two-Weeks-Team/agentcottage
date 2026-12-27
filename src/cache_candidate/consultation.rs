@@ -3,7 +3,9 @@
 //! in an explicit reply. Independent opinions never occupy a consultation slot.
 use super::{
     CacheCandidateOpinion, CacheCandidateOpinionReceipt, CacheCandidateReadContext,
-    authorized_binding, history, opinion, receipt,
+    authorized_binding, history, opinion,
+    readback::{Sample, consultation as journal},
+    receipt,
 };
 use crate::{Error, FixtureCaller, Ledger, Window};
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
@@ -41,6 +43,7 @@ pub(crate) enum Step {
         consultation_id: i64,
         citation: [u8; 16],
         value: CacheCandidateOpinion,
+        independent_review_id: Option<i64>,
     },
 }
 
@@ -120,6 +123,7 @@ impl Ledger {
         actor: &FixtureCaller,
         exchange: &Exchange<'_>,
         step: &Step,
+        sample: Option<&Sample>,
     ) -> Result<Option<Response>, Error> {
         let a = &exchange.research;
         let b = &exchange.review;
@@ -167,8 +171,10 @@ impl Ledger {
                             params![exchange.research_read_id, exchange.review_read_id,
                                     exchange.permission.generation, exchange.permission.window.from, now],
                         )?;
+                        let id = tx.last_insert_rowid();
+                        journal::stamp(&tx, a, id, journal::Kind::Request, sample)?;
                         Receipt {
-                            id: tx.last_insert_rowid(),
+                            id,
                             research_read_id: exchange.research_read_id,
                             review_read_id: exchange.review_read_id,
                             requested_at: now,
@@ -192,6 +198,7 @@ impl Ledger {
                             "UPDATE cache_candidate_consultations SET seen_at=?2,citation=?3 WHERE id=?1",
                             params![consultation_id, now, citation.as_slice()],
                         )?;
+                        journal::stamp(&tx, b, *consultation_id, journal::Kind::Read, sample)?;
                         (now, citation)
                     }
                     _ => return Ok(None),
@@ -207,6 +214,7 @@ impl Ledger {
                 consultation_id,
                 citation,
                 value,
+                independent_review_id,
             } => {
                 let Some(entry) = previous.filter(|r| {
                     r.request.id == *consultation_id && r.citation.as_ref() == Some(citation)
@@ -221,12 +229,31 @@ impl Ledger {
                 }
                 let payload = serde_json::to_string(value).map_err(|_| Error::InvalidTransition)?;
                 let at = match (entry.replied_at, entry.reply.as_deref()) {
-                    (Some(at), Some(old)) if old == payload && at <= now => at,
+                    (Some(at), Some(old)) if old == payload && at <= now => {
+                        if journal::linked_review(&tx, *consultation_id)? != *independent_review_id
+                        {
+                            return Ok(None);
+                        }
+                        at
+                    }
                     (None, None) if open => {
+                        if let Some(review_id) = independent_review_id
+                            && (*review_id != exchange.review_read_id
+                                || !journal::link_review(
+                                    &tx,
+                                    *consultation_id,
+                                    *review_id,
+                                    &payload,
+                                    now,
+                                )?)
+                        {
+                            return Ok(None);
+                        }
                         tx.execute(
                             "UPDATE cache_candidate_consultations SET replied_at=?2,reply=?3 WHERE id=?1",
                             params![consultation_id, now, payload],
                         )?;
+                        journal::stamp(&tx, b, *consultation_id, journal::Kind::Reply, sample)?;
                         now
                     }
                     _ => return Ok(None),

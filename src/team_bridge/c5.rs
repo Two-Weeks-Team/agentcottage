@@ -11,6 +11,7 @@ use crate::{
     cache_candidate::{
         current_project_reference,
         history::{self, CloseScope, CloseSource},
+        readback::Sample,
     },
     decision, project_memory,
     team_wire::identifier,
@@ -74,6 +75,7 @@ struct Frame {
     expected: Request,
     context: Option<Context>,
     call: Option<Call>,
+    measurement: Option<Sample>,
 }
 
 #[derive(Deserialize)]
@@ -580,7 +582,7 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
     match call {
         Call::Source { .. } | Call::CheckInputs { .. } | Call::PrepareSource { .. } => None,
         Call::Consult { target, input } => {
-            consult::dispatch(db, parent, c, &owner, target, input, now)
+            consult::dispatch(db, parent, c, &owner, target, input, frame)
         }
         Call::Read { target, writer } | Call::Opinion { target, writer, .. } => {
             if !writer.matches(parent) {
@@ -590,19 +592,21 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
             let context = writer_context(db, c, &owner, target, writer, &actor, now)?;
             if let Call::Opinion { read_id, value, .. } = call {
                 let result = db
-                    .record_cache_candidate_opinion_for_publication(
+                    .record_cache_candidate_opinion_with_sample(
                         Some(&context),
                         *read_id,
                         *value,
                         target.source.publication_id(),
+                        frame.measurement.as_ref(),
                     )
                     .ok()??;
                 Some(json!({"status":"ok", "opinion":result}))
             } else {
                 let result = db
-                    .read_cache_candidate_for_publication(
+                    .read_cache_candidate_with_sample(
                         Some(&context),
                         target.source.publication_id(),
+                        frame.measurement.as_ref(),
                     )
                     .ok()??;
                 Some(json!({"status":"ok", "receipt":result.receipt, "body":result.body}))

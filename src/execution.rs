@@ -188,6 +188,16 @@ pub(crate) fn observe_effect_on(
     observation: &EffectObservation,
     now: i64,
 ) -> Result<EffectAttempt, Error> {
+    observe_effect_with_document_on(tx, observer, observation, now, || {})
+}
+
+pub(crate) fn observe_effect_with_document_on(
+    tx: &Transaction<'_>,
+    observer: &FixtureCaller,
+    observation: &EffectObservation,
+    now: i64,
+    document_verified: impl FnOnce(),
+) -> Result<EffectAttempt, Error> {
     let id = &observation.execution_id;
     let target = &observation.target;
     let execution = require_execution(tx, id)?;
@@ -208,9 +218,15 @@ pub(crate) fn observe_effect_on(
     }
     if document_start(tx, id)? {
         #[cfg(unix)]
-        crate::team_document::verify(tx, &execution)?;
+        {
+            crate::team_document::verify(tx, &execution)?;
+            document_verified();
+        }
         #[cfg(not(unix))]
-        return Err(Error::EffectMismatch);
+        {
+            let _ = document_verified;
+            return Err(Error::EffectMismatch);
+        }
     }
     if settlement::has_authoritative_absence(tx, id)? {
         return Err(Error::InvalidTransition);
@@ -531,20 +547,20 @@ pub(crate) fn require_observer(
     physical_id: &str,
     target_id: &str,
     now: i64,
-) -> Result<(), Error> {
+) -> Result<Option<crate::AppointmentAuthority>, Error> {
     if observer.0 == execution.executor {
         return Err(Error::ObserverDenied);
     }
-    if observer.0 == execution.observer {
-        appointment::check_plan_observer(connection, &execution.intent.request.approval_id, now)?;
+    let authority = if observer.0 == execution.observer {
+        appointment::check_plan_observer(connection, &execution.intent.request.approval_id, now)?
     } else {
-        appointment::check_replacement_observer(
+        Some(appointment::check_replacement_observer(
             connection,
             &execution.intent.request.id,
             observer,
             now,
-        )?;
-    }
+        )?)
+    };
     if execution.started_at.is_none_or(|start| now < start) {
         return Err(Error::InvalidTransition);
     }
@@ -555,7 +571,7 @@ pub(crate) fn require_observer(
     {
         return Err(Error::EffectMismatch);
     }
-    Ok(())
+    Ok(authority)
 }
 
 pub(crate) fn approve_on(

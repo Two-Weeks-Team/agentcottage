@@ -219,7 +219,7 @@ fn current_publication_version(
 }
 
 fn install_c5_schema(tx: &Transaction<'_>) -> Result<(), Error> {
-    super::install(tx)?;
+    super::install_c5(tx)?;
     for table in super::C5_TABLES {
         crate::install_table_write_fences(tx, Some(table))?;
     }

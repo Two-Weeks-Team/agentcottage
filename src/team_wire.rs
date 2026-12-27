@@ -279,6 +279,32 @@ fn require_continuity(
     Ok(())
 }
 
+// The original preparation must still have a live read grant. A later
+// publication or newly issued grant cannot substitute for that preparation.
+pub(crate) fn started_receipt_evidence(
+    tx: &Transaction<'_>,
+    execution_id: &str,
+    operation_id: &str,
+    case_id: &str,
+    now: i64,
+) -> rusqlite::Result<Option<i64>> {
+    tx.query_row(
+        "SELECT q.evidence_id FROM team_writes w
+         JOIN execution_outbox x ON x.id=w.execution_id
+         JOIN team_requests q ON q.operation_id=w.operation_id AND q.prepared=1
+         JOIN project_evidence ev ON ev.id=q.evidence_id
+         JOIN project_reads b ON b.evidence_id=ev.id
+         JOIN wiki_grants g ON g.id=b.grant_id
+         WHERE w.execution_id=?1 AND w.operation_id=?2 AND ev.case_id=?3
+           AND x.started_at<=?4 AND x.cancelled_at IS NULL
+           AND g.revoked=0 AND g.valid_from<=?4 AND ?4<g.valid_until
+           AND NOT EXISTS (SELECT 1 FROM project_removals WHERE case_id=?3)",
+        params![execution_id, operation_id, case_id, now],
+        |row| row.get(0),
+    )
+    .optional()
+}
+
 impl Ledger {
     /// Records identity only. Even a replay must still resolve the same
     /// authorized reference. Do not return the prior request or any content.
@@ -325,22 +351,8 @@ pub(crate) fn admit_on(
             return Err(WireError::Denied);
         }
         decision::require_owner(&case, s.actor)?;
-        tx.query_row(
-            "SELECT q.evidence_id FROM team_writes w
-             JOIN execution_outbox x ON x.id=w.execution_id
-             JOIN team_requests q ON q.operation_id=w.operation_id AND q.prepared=1
-             JOIN project_evidence ev ON ev.id=q.evidence_id
-             JOIN project_reads b ON b.evidence_id=ev.id
-             JOIN wiki_grants g ON g.id=b.grant_id
-             WHERE w.execution_id=?1 AND w.operation_id=?2 AND ev.case_id=?3
-               AND x.started_at<=?4 AND x.cancelled_at IS NULL
-               AND g.revoked=0 AND g.valid_from<=?4 AND ?4<g.valid_until
-               AND NOT EXISTS (SELECT 1 FROM project_removals WHERE case_id=?3)",
-            params![id, e.operation_id, e.case_id, s.now],
-            |r| r.get::<_, i64>(0),
-        )
-        .optional()?
-        .ok_or(WireError::Denied)?
+        started_receipt_evidence(tx, id, &e.operation_id, &e.case_id, s.now)?
+            .ok_or(WireError::Denied)?
     } else {
         if !crate::attention::case_attention_ready(tx, &case, s.now)? {
             return Err(WireError::Denied);
