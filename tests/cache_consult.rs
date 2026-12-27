@@ -283,7 +283,7 @@ impl Fixture {
                "citation":delivery["consultation"]["citation"],"value":review()})
     }
 
-    fn close(&self, a: &Value, tick: i64) {
+    fn close(&self, a: &Value, tick: i64) -> Value {
         let binding = json!({
             "execution":"synthetic-planned-execution","executor":"fixture-app","session_digest":vec![7;32],
             "phone_row":{"offer":"fixture-offer","index":1,"selection":"8".repeat(64)}
@@ -317,6 +317,7 @@ impl Fixture {
             json!({"status":"ok"})
         );
         assert_eq!(self.c.count("cache_candidate_close_seals"), 1);
+        close
     }
 
     fn counts(&self) -> (i64, i64, i64) {
@@ -794,4 +795,134 @@ fn a_replacement_appointment_or_republished_source_cannot_use_old_receipts() {
         assert_eq!(f.counts(), (1, 1, 0));
         f.c.no_effect();
     }
+}
+
+fn snapshot(f: &Fixture) -> Vec<u8> {
+    std::fs::read(f.c.dir.path().join("team.sqlite3")).unwrap()
+}
+
+fn cite(f: &Fixture, now: i64, next: &Value, close: &Value, authors: &Value) -> Value {
+    let before = snapshot(f);
+    let reply = f.send(
+        &f.curator,
+        now,
+        current("closed"),
+        json!({"origin":f.target,"next":next,"close":close,"reusable_authors":authors}),
+        "citations",
+    );
+    assert_eq!(snapshot(f), before, "citations wrote the ledger");
+    reply
+}
+
+#[test]
+fn citations_answer_an_explicit_empty_set_only_for_a_confirmed_close() {
+    let mut f = Fixture::new();
+    let (a, _) = f.initial_reads();
+    f.opinion(&f.researcher, &a, json!({"forecastBytes":FORECAST}));
+    let close = f.close(&a, 20);
+
+    let owner = caller("viewer");
+    let next_scope = WikiScope {
+        owner: "cache-source".into(),
+        document: "synthetic-next-candidate".into(),
+        case_id: "cache-consult-next".into(),
+        purpose: "plan".into(),
+    };
+    let next_project = ProjectScope {
+        project_id: "team".into(),
+        room_id: "design".into(),
+        wiki: next_scope.clone(),
+    };
+    f.c.db
+        .create_case(
+            &owner,
+            &CaseSpec {
+                scope: next_scope.clone(),
+                target: "schedule.md".into(),
+                window: window(1, 100),
+                max_source_age: 100,
+            },
+        )
+        .unwrap();
+    f.c.db.bind_project_case(&owner, &next_project, 21).unwrap();
+    f.c.db
+        .grant_wiki_access(
+            &caller("cache-source"),
+            &WikiGrant {
+                id: "next-viewer".into(),
+                principal: "viewer".into(),
+                scope: next_scope.clone(),
+                operation: WikiOperation::Read,
+                window: window(1, 100),
+            },
+        )
+        .unwrap();
+    let next_source = SourceObservation {
+        document: next_scope.document.clone(),
+        revision: 1,
+        observed_at: 21,
+        effective: window(1, 100),
+        body: r#"{"candidate":"synthetic-next-only"}"#.into(),
+    };
+    f.c.db
+        .record_source(&caller("cache-source"), &next_source)
+        .unwrap();
+    f.c.db
+        .share_project_source(
+            &caller("cache-source"),
+            &next_project,
+            MemoryKind::Shared,
+            &next_source,
+            22,
+        )
+        .unwrap();
+    let mut next = f.target.clone();
+    next["plan"]["event"] = json!("fixture-next-event");
+    next["plan"]["task"] = json!("fixture-next-task");
+    next["project"]["wiki"]["document"] = json!(next_scope.document);
+    next["project"]["wiki"]["case_id"] = json!(next_scope.case_id);
+    next["source"] = json!({"revision":1,
+        "digest":<&[u8; 32]>::from(&Sha256::digest(next_source.body.as_bytes()))});
+
+    let both = json!(["viewer", "advisor"]);
+    let found = cite(&f, 23, &next, &close, &both);
+    assert_eq!(found["status"], "ok");
+    let refs = found["citations"].as_array().unwrap();
+    assert_eq!(refs.len(), 1);
+    assert_eq!(refs[0]["author"], "viewer");
+    assert_eq!(refs[0]["role"], "researcher");
+    assert_eq!(refs[0]["ml_evidence_id"], "fixture-ml-opinion");
+    assert_eq!(cite(&f, 24, &next, &close, &both), found);
+
+    // The parent's current reuse list names nobody: confirmed, and empty.
+    let none = json!({"status":"ok","citations":[]});
+    assert_eq!(cite(&f, 25, &next, &close, &json!(["advisor"])), none);
+
+    // Unconfirmed input is never reported as "no evidence".
+    let mut edited = close.clone();
+    edited["id"] = json!("another-ml-close");
+    assert_eq!(cite(&f, 26, &next, &edited, &both), unavailable());
+    let mut early = close.clone();
+    early["closed_at_ms"] = json!(99);
+    assert_eq!(cite(&f, 26, &next, &early, &both), unavailable());
+    let mut same_task = next.clone();
+    same_task["plan"]["task"] = f.target["plan"]["task"].clone();
+    assert_eq!(cite(&f, 26, &same_task, &close, &both), unavailable());
+    let mut same_case = next.clone();
+    same_case["project"] = f.target["project"].clone();
+    same_case["source"] = f.target["source"].clone();
+    assert_eq!(cite(&f, 26, &same_case, &close, &both), unavailable());
+
+    // The contributor's appointment is suspended: still confirmed, now empty.
+    f.c.db
+        .fence_appointment(&owner, "assign-researcher", AppointmentFence::Suspend, 27)
+        .unwrap();
+    assert_eq!(cite(&f, 28, &next, &close, &both), none);
+
+    // The owner can no longer read the next case: not an answer.
+    f.c.db
+        .revoke_wiki_access_at(&caller("cache-source"), "next-viewer", 29)
+        .unwrap();
+    assert_eq!(cite(&f, 30, &next, &close, &both), unavailable());
+    f.c.no_effect();
 }

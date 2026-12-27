@@ -445,12 +445,26 @@ impl Ledger {
         current: Option<&CacheCandidateHistoryContext<'_>>,
         close: Option<&CacheCandidateCommittedClose>,
     ) -> Result<Vec<CacheCandidateCitation>, Error> {
+        Ok(self
+            .cache_candidate_citation_set(current, close)?
+            .unwrap_or_default())
+    }
+
+    /// The same references, but a resolved request in which no author is
+    /// currently permitted returns `Some(vec![])`. `None` means the close,
+    /// the next plan or the current scope could not be confirmed. Only the
+    /// former may be recorded as "no evidence" for the next assignment.
+    pub fn cache_candidate_citation_set(
+        &self,
+        current: Option<&CacheCandidateHistoryContext<'_>>,
+        close: Option<&CacheCandidateCommittedClose>,
+    ) -> Result<Option<Vec<CacheCandidateCitation>>, Error> {
         let (Some(current), Some(close)) = (current, close) else {
-            return Ok(Vec::new());
+            return Ok(None);
         };
         let tx = self.connection.unchecked_transaction()?;
         match citations(&tx, current, close) {
-            Err(error) if unavailable(&error) => Ok(Vec::new()),
+            Err(error) if unavailable(&error) => Ok(None),
             result => result,
         }
     }
@@ -460,7 +474,7 @@ fn citations(
     db: &Connection,
     current: &CacheCandidateHistoryContext<'_>,
     close: &CacheCandidateCommittedClose,
-) -> Result<Vec<CacheCandidateCitation>, Error> {
+) -> Result<Option<Vec<CacheCandidateCitation>>, Error> {
     let prior = &close.plan;
     let next = current.next_plan;
     let now = current.now;
@@ -474,16 +488,16 @@ fn citations(
         || current.origin_project.wiki.purpose != current.next_project.wiki.purpose
         || is_sealed(db, next)?
     {
-        return Ok(Vec::new());
+        return Ok(None);
     }
     let Some(seal) = exact_close(db, close)? else {
-        return Ok(Vec::new());
+        return Ok(None);
     };
     if seal.close_id.as_deref() != Some(close.id.as_str())
         || seal.closed_at_ms != Some(close.closed_at_ms)
         || now < seal.prepared_at
     {
-        return Ok(Vec::new());
+        return Ok(None);
     }
     let origin = project_memory::project_case(db, current.origin_project, now)?;
     let following = project_memory::project_case(db, current.next_project, now)?;
@@ -491,7 +505,7 @@ fn citations(
         || origin.target != prior.target
         || following.target != next.target
     {
-        return Ok(Vec::new());
+        return Ok(None);
     }
     decision::require_owner(&origin, current.owner)?;
     decision::require_owner(&following, current.owner)?;
@@ -554,5 +568,5 @@ fn citations(
             Err(error) => return Err(error),
         }
     }
-    Ok(result)
+    Ok(Some(result))
 }

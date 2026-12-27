@@ -528,10 +528,12 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
                 reusable_authors: &authors,
                 now,
             };
+            // An empty set is an explicit answer: the close and next plan are
+            // confirmed and no contributor is currently citable.
             let references = db
-                .cache_candidate_citations(Some(&history), Some(close))
-                .ok()?;
-            (!references.is_empty()).then(|| json!({"status":"ok", "citations":references}))
+                .cache_candidate_citation_set(Some(&history), Some(close))
+                .ok()??;
+            Some(json!({"status":"ok", "citations":references}))
         }
     }
 }
