@@ -267,6 +267,10 @@ impl Row {
             return Ok(None);
         }
 
+        let assignment = q.roster.assignment_alias(&self.author, &self.authority);
+        if !q.roster.allows_assignment(assignment) {
+            return Ok(None);
+        }
         let (kind, review) = if self.kind == "read" {
             ("cache_read", None)
         } else {
@@ -290,7 +294,7 @@ impl Row {
             seq: self.seq,
             measured_at: self.measured_at.clone(),
             agent_id,
-            assignment: q.roster.assignment_alias(&self.author, &self.authority),
+            assignment,
             role,
             case_id,
             source_revision: self.revision,

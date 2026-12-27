@@ -21,6 +21,7 @@ pub struct DocumentReadbackHostRosterBinding {
     generation: NonZeroU64,
     ids: [u8; 32],
     assignments: Option<[u8; 32]>,
+    ledger_roster: bool,
 }
 
 impl DocumentReadbackHostRosterBinding {
@@ -37,6 +38,7 @@ impl DocumentReadbackHostRosterBinding {
             generation,
             ids: roster_digest(owner, scope, &actors, &cases)?,
             assignments: None,
+            ledger_roster: false,
         })
     }
 }
@@ -117,7 +119,7 @@ impl<'a> DocumentReadbackHostRoster<'a> {
     /// An opted-in view joins two trusted alias maps to exact ledger
     /// appointments. The private mapping also scopes the resume cursor.
     pub(crate) fn bind_assignments(
-        mut self,
+        self,
         registered: Option<&'a [AssignmentAlias]>,
         current: Option<&'a [AssignmentAlias]>,
     ) -> Option<Self> {
@@ -129,13 +131,30 @@ impl<'a> DocumentReadbackHostRoster<'a> {
                 if expected != actual {
                     return None;
                 }
-                let ordered: Vec<_> = actual.iter().collect();
-                self.binding.assignments = Some(sha256(&serde_json::to_vec(&ordered).ok()?));
-                self.assignments = Some(actual);
-                Some(self)
+                self.with_assignment_aliases(actual)
             }
             _ => None,
         }
+    }
+
+    /// The registration supplies aliases. Only the ledger's live event
+    /// parties may resolve them when the adapter omits its current map.
+    #[cfg(unix)]
+    pub(crate) fn bind_ledger_roster(mut self, registered: &'a [AssignmentAlias]) -> Option<Self> {
+        let assignments = assignment_ids(registered, &self.actors)?;
+        self.binding.ledger_roster = true;
+        self.with_assignment_aliases(assignments)
+    }
+
+    fn with_assignment_aliases(mut self, assignments: AssignmentMap<'a>) -> Option<Self> {
+        let ordered: Vec<_> = assignments.iter().collect();
+        self.binding.assignments = Some(sha256(&serde_json::to_vec(&ordered).ok()?));
+        self.assignments = Some(assignments);
+        Some(self)
+    }
+
+    pub(crate) fn allows_assignment(&self, alias: Option<NonZeroU64>) -> bool {
+        !self.binding.ledger_roster || alias.is_some()
     }
 
     pub(crate) fn binding(&self) -> DocumentReadbackHostRosterBinding {

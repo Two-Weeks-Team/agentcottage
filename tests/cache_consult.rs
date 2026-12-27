@@ -2295,3 +2295,104 @@ fn agent_evidence_tracks_retention_delta_and_current_consent() {
     println!("agent cache-retained-delta {delta}");
     println!("agent cache-expired {empty}");
 }
+
+#[test]
+fn ledger_roster_cache_pages_use_registered_aliases_and_live_appointments() {
+    let mut f = Fixture::new();
+    let owner_scope = current("planning");
+    let owner_call = json!({"project":f.target["project"],"target_id":"schedule.md"});
+    let roster = f.send(
+        &f.curator,
+        10,
+        owner_scope.clone(),
+        owner_call.clone(),
+        "roster",
+    );
+    assert_eq!(roster["status"], "ok");
+    assert_eq!(roster["case_id"], "cache-consult");
+
+    let mut registered = cafe_context(None);
+    registered.as_object_mut().unwrap().remove("current");
+    let members = roster["members"].as_array().unwrap();
+    let assignments = [(&f.researcher, 51), (&f.reviewer, 52)].map(|(writer, alias)| {
+        let member = members
+            .iter()
+            .find(|member| member["role"] == writer["role"])
+            .unwrap();
+        assert_eq!(member["appointment"], writer["appointment"]);
+        json!({"actor":member["actor"], "appointment":member["appointment"], "alias":alias})
+    });
+    registered["registration"]["roster"]["assignments"] = json!(assignments);
+    f.target["source"] = json!({"evidence_id":roster["publication"]["evidence_id"]});
+    let _ = measured_setup(&f);
+    let mut active = LiveCafe::open(&f, "cache-ledger-roster");
+    let first = active.page(13, None, registered.clone());
+    assert_eq!(first["status"], "full");
+    assert_eq!(first["events"].as_array().unwrap().len(), 4);
+    assert_eq!(first["agents"].as_array().unwrap().len(), 2);
+    assert_eq!(first["seq"], 4);
+    let delta = active.page(13, Some(1), registered.clone());
+    assert_eq!(delta["status"], "delta");
+    assert_eq!(delta["events"], json!([]));
+    assert_eq!(delta["agents"], first["agents"]);
+    let ledger_head = first["seq"].as_u64().unwrap();
+    let foreign_ack = cafe_reads(
+        &f,
+        &[(13, Some(ledger_head), registered.clone())],
+        CACHE_PROTOCOL,
+    );
+    assert_eq!(foreign_ack, [unavailable()]);
+    let mut renewed = registered.clone();
+    renewed["registration"]["generation"] = json!(2);
+    renewed["cache_scope"]["consent_generation"] = json!(2);
+    let fresh = cafe_reads(&f, &[(13, None, renewed)], CACHE_PROTOCOL);
+    assert_eq!(
+        fresh,
+        [json!({"status":"unavailable","missing":"cache_work_source"})]
+    );
+
+    let cut =
+        f.c.db
+            .fence_appointment(
+                &caller("viewer"),
+                "assign-reviewer",
+                AppointmentFence::Offboard,
+                14,
+            )
+            .unwrap();
+    f.c.db
+        .acknowledge_appointment_connector(&caller("link"), &cut, 14)
+        .unwrap();
+    let replacement = appoint_reviewer(&mut f.c, "ledger-replacement", 15);
+    let mut writer = f.reviewer.clone();
+    writer["appointment"] = json!(replacement);
+    writer["session_id"] = json!("ledger-replacement-session");
+    assert_eq!(
+        measured(&f, &writer, 15, 60, "read", json!({"writer":writer}))["status"],
+        "ok"
+    );
+
+    let live = f.send(&f.curator, 15, owner_scope, owner_call, "roster");
+    let replacement_entry = live["members"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|member| member["role"] == "reviewer")
+        .unwrap();
+    assert_eq!(replacement_entry["appointment"], writer["appointment"]);
+    assert_ne!(
+        replacement_entry["appointment"],
+        assignments[1]["appointment"]
+    );
+    assert_eq!(active.page(15, Some(2), registered.clone()), unavailable());
+    let old_binding = active.page(15, None, registered);
+    assert_eq!(old_binding["redacted"], json!([2, 4, 5]));
+    assert_eq!(old_binding["agents"].as_array().unwrap().len(), 1);
+    assert_eq!(old_binding["agents"][0]["assignment_id"], "assignment-51");
+
+    active.close();
+    f.c.no_effect();
+    println!("ledger roster cache first {first}");
+    println!("ledger roster cache delta {delta}");
+    println!("ledger roster cache after-reappointment {old_binding}");
+}

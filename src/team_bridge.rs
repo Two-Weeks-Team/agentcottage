@@ -25,7 +25,9 @@
 
 //! For read-only document history, stdin carries only
 //! {"protocol":"cottage.document-readback.v1"}. Its FD 3 frame attests the
-//! same request and supplies the current registration, roster and consent.
+//! same request and supplies the current registration, saved aliases and
+//! consent. Without an adapter current map the ledger checks each event
+//! against the registered appointment aliases at a later tick than issuance.
 //! When these cannot be resolved, the parent omits the context. Only the
 //! parent tracks which reply was accepted by the consumer on this pipe;
 //! public watermarks are never used as cursors. A new pipe starts with full.

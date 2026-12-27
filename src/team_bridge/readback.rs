@@ -40,7 +40,7 @@ pub(super) struct Frame {
 #[serde(deny_unknown_fields)]
 struct Context {
     registration: Registration,
-    current: Roster,
+    current: Option<Roster>,
     consent: Consent,
     cache_scope: Option<cache::Scope>,
 }
@@ -133,11 +133,17 @@ impl State {
             reader_device: &registration.reader_device,
             source_device: &registration.source_device,
         };
-        let consent = DocumentReadbackConsent::from_trusted_adapter(&owner, scope, consent.window);
+        let mut consent_window = consent.window;
+        if current.is_none() {
+            // An event at the issuance tick may predate this registration.
+            // Wait for a later ledger tick to prove it belongs to this term.
+            consent_window.from = consent_window.from.checked_add(1)?;
+        }
+        let consent = DocumentReadbackConsent::from_trusted_adapter(&owner, scope, consent_window);
         let consent_from = consent.authorized_since(&owner, scope, now)?;
 
-        // Keep both alias maps independent of the ledger's current document
-        // participants, which are verified in the same snapshot as the page.
+        // Persisted aliases scope the projection. The event parties are
+        // checked against the actual ledger in the page's read transaction.
         let binding = DocumentReadbackHostRosterBinding::from_trusted_registration(
             &owner,
             scope,
@@ -145,18 +151,20 @@ impl State {
             &ids(&registration.roster.actors),
             &ids(&registration.roster.cases),
         )?;
+        let aliases = current.as_ref().unwrap_or(&registration.roster);
         let roster = DocumentReadbackHostRoster::from_trusted_adapter(
             &owner,
             scope,
             binding,
-            &ids(&current.actors),
-            &ids(&current.cases),
+            &ids(&aliases.actors),
+            &ids(&aliases.cases),
         )?
-        .bind_source_machine(&parent.physical_id)
-        .bind_assignments(
-            registration.roster.assignments.as_deref(),
-            current.assignments.as_deref(),
-        )?;
+        .bind_source_machine(&parent.physical_id);
+        let registered = registration.roster.assignments.as_deref();
+        let roster = match current {
+            Some(current) => roster.bind_assignments(registered, current.assignments.as_deref())?,
+            None => roster.bind_ledger_roster(registered?)?,
+        };
         let binding = roster.binding();
 
         if let Some(reply) = frame.accepted_reply {

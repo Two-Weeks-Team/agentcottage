@@ -468,3 +468,84 @@ fn document_agent_evidence_uses_the_receipts_exact_current_parties() {
     println!("agent document {}", outputs[0]);
     println!("agent document-retired {}", expired[0]);
 }
+
+#[test]
+fn ledger_roster_document_projects_only_current_registered_receipt_parties() {
+    let mut c = recorded_document();
+    let phone = phone(&c);
+    let owner = caller("viewer");
+    let writer =
+        c.db.appointment_status(&owner, "assign-executor")
+            .unwrap()
+            .authority;
+    let observer =
+        c.db.appointment_status(&owner, "assign-observer")
+            .unwrap()
+            .authority;
+    let mut registered = with_assignments(
+        source_context(),
+        json!([
+            {"actor":"worker","appointment":writer,"alias":71},
+            {"actor":"audit","appointment":observer,"alias":72},
+        ]),
+    );
+    registered.as_object_mut().unwrap().remove("current");
+    registered["consent"]["window"]["from"] = json!(23);
+    let path = c.dir.path().join("team.sqlite3");
+    let original = fs::read(&path).unwrap();
+
+    let replies = query(
+        c.dir.path(),
+        &phone,
+        &[(25, &registered, None), (25, &registered, Some(1))],
+    );
+    assert_eq!(
+        replies.len(),
+        2,
+        "document roster request returned {replies:?}"
+    );
+    let full = &replies[0];
+    assert_eq!(full["status"], "full");
+    assert_eq!(full["agents"].as_array().unwrap().len(), 2);
+    assert_eq!(full["events"][0]["measured_at"], "2030-01-01T00:00:01Z");
+    assert_eq!(replies[1]["status"], "delta");
+    assert_eq!(replies[1]["agents"], full["agents"]);
+    assert_eq!(replies[1]["events"], json!([]));
+
+    let mut renewed = registered.clone();
+    renewed["registration"]["generation"] = json!(2);
+    renewed["registration"]["window"]["from"] = json!(24);
+    renewed["consent"]["window"]["from"] = json!(24);
+    let unavailable = json!({"status":"unavailable"});
+    assert_eq!(
+        query(
+            c.dir.path(),
+            &phone,
+            &[
+                (25, &registered, None),
+                (25, &renewed, Some(1)),
+                (25, &renewed, None)
+            ]
+        ),
+        [full.clone(), unavailable.clone(), unavailable.clone()]
+    );
+    let mut unknown = registered.clone();
+    unknown["registration"]["roster"]["assignments"][1]["appointment"]["epoch"] =
+        json!(observer.epoch + 1);
+    assert_eq!(
+        query(c.dir.path(), &phone, &[(25, &unknown, None)]),
+        std::slice::from_ref(&unavailable)
+    );
+    assert_eq!(fs::read(&path).unwrap(), original);
+
+    c.db.fence_appointment(&owner, "assign-observer", AppointmentFence::Offboard, 26)
+        .unwrap();
+    let retired = fs::read(&path).unwrap();
+    let after = query(c.dir.path(), &phone, &[(26, &registered, None)]);
+    assert_eq!(after, [unavailable]);
+    assert_eq!(fs::read(&path).unwrap(), retired);
+    assert_eq!(c.count("effect_receipts"), 1);
+    println!("ledger roster document full {full}");
+    println!("ledger roster document delta {}", replies[1]);
+    println!("ledger roster document revoked {}", after[0]);
+}

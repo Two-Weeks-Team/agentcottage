@@ -295,15 +295,17 @@ impl Ledger {
             if !roster.covers(readback) {
                 return Ok(false);
             }
+            let writer = roster.assignment_alias(&readback.executor, &parties.writer);
+            let observer = parties.observer.as_ref().and_then(|authority| {
+                roster.assignment_alias(&readback.receipt.observer, authority)
+            });
+            if !roster.allows_assignment(writer) || !roster.allows_assignment(observer) {
+                return Ok(false);
+            }
             if let Some(aliases) = aliases.as_deref_mut() {
                 aliases.insert(
                     readback.receipt.observation.execution_id.clone(),
-                    [
-                        roster.assignment_alias(&readback.executor, &parties.writer),
-                        parties.observer.as_ref().and_then(|authority| {
-                            roster.assignment_alias(&readback.receipt.observer, authority)
-                        }),
-                    ],
+                    [writer, observer],
                 );
             }
             Ok(true)
