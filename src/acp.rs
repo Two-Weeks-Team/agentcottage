@@ -1086,6 +1086,17 @@ impl AcpTurns {
         current: &ConnectionScope,
         clock: impl FnOnce() -> i64,
     ) -> Result<Option<String>, Error> {
+        self.register_review_with_document(ledger, s, current, clock, Self::document)
+    }
+
+    fn register_review_with_document(
+        &mut self,
+        ledger: &mut Ledger,
+        s: &ReviewScope<'_>,
+        current: &ConnectionScope,
+        clock: impl FnOnce() -> i64,
+        document: impl FnOnce(&Self) -> Option<Value>,
+    ) -> Result<Option<String>, Error> {
         if matches!(self.turn, Turn::Restoring { .. }) {
             return Err(Error::InvalidTransition);
         }
@@ -1102,7 +1113,7 @@ impl AcpTurns {
         // The document checked at begin must still be the bound file after
         // the lock is held. A change or a read failure stops the dispatch.
         if let Some(sent) = self.attached
-            && self.document().is_none_or(|document| {
+            && document(self).is_none_or(|document| {
                 document["resource"]["text"]
                     .as_str()
                     .map(|text| sha256(text.as_bytes()))
@@ -1527,3 +1538,7 @@ impl Ledger {
         })
     }
 }
+
+#[cfg(test)]
+#[path = "acp_attachment_recheck_test.rs"]
+mod attachment_recheck_test;

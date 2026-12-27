@@ -3782,7 +3782,7 @@ fn attachment_at_registration() {
     );
 
     // The file changes after begin, or while registration waits for the
-    // lock, or cannot be read under the lock. Nothing is registered and the
+    // lock, or disappears under the lock. Nothing is registered and the
     // transport keeps no capability.
     type Change<'a> = Box<dyn Fn() + 'a>;
     let changes: [(&str, Change, Change); 3] = [
@@ -3797,12 +3797,9 @@ fn attachment_at_registration() {
             Box::new(|| fs::write(&target, b"Deadline 2026-12-30").unwrap()),
         ),
         (
-            "attach-unreadable",
+            "attach-removed",
             Box::new(|| ()),
-            Box::new(|| {
-                fs::set_permissions(&target, std::os::unix::fs::PermissionsExt::from_mode(0o000))
-                    .unwrap()
-            }),
+            Box::new(|| fs::remove_file(&target).unwrap()),
         ),
     ];
     for (work, before, under_lock) in changes {
@@ -3816,7 +3813,6 @@ fn attachment_at_registration() {
             matches!(result, Err(Error::SourceChanged)),
             "{work}: {result:?}"
         );
-        fs::set_permissions(&target, std::os::unix::fs::PermissionsExt::from_mode(0o644)).unwrap();
         fs::write(&target, &original).unwrap();
         assert!(!turns.check_scope(&binding), "{work}");
         assert!(turns.document().is_none() && !turns.capabilities().read);
