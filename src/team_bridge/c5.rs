@@ -43,6 +43,7 @@ enum Protocol {
 #[serde(rename_all = "snake_case")]
 enum Action {
     Source,
+    PrepareSource,
     Read,
     Opinion,
     Consult,
@@ -208,6 +209,10 @@ enum Call {
     Source {
         target: Lookup,
     },
+    PrepareSource {
+        plan: CacheCandidatePlan,
+        preparation: Box<setup::Preparation>,
+    },
     Read {
         target: Target,
         writer: Writer,
@@ -247,6 +252,7 @@ impl Call {
     fn requirements(&self) -> (Action, Phase, bool) {
         match self {
             Self::Source { .. } => (Action::Source, Phase::Planning, true),
+            Self::PrepareSource { .. } => (Action::PrepareSource, Phase::Planning, true),
             Self::Read { .. } => (Action::Read, Phase::Planning, false),
             Self::Opinion { .. } => (Action::Opinion, Phase::Planning, false),
             Self::Consult { .. } => (Action::Consult, Phase::Planning, false),
@@ -336,6 +342,13 @@ fn parent_source_on(
             version: source.version,
         },
     ))
+}
+
+fn publication(source: CacheCandidateParentSource) -> Value {
+    json!({
+        "evidence_id":source.evidence_id,
+        "version":{"revision":source.version.revision,"digest":source.version.digest},
+    })
 }
 
 fn current_target_on(
@@ -485,30 +498,32 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
     if let Call::CloseReceipt { target, close } = call {
         return close_receipt(c, &owner, target, close, now);
     }
+    if let Call::PrepareSource { plan, preparation } = call {
+        let source = setup::prepare(parent, c, &owner, plan, preparation, now)?;
+        return Some(json!({"status":"ok", "publication":publication(source)}));
+    }
+    if let Call::Source { target } = call {
+        // Read-only planning pin. Never offered for a sealed plan, so a
+        // later identical republication cannot replace a closed plan's
+        // source. The parent keeps this pin; it is not re-derived later.
+        if target.plan.registration != c.scope() || target.plan.mac != c.registration.device {
+            return None;
+        }
+        let db = super::open_readback_ledger().ok()?;
+        let tx = db.connection.unchecked_transaction().ok()?;
+        if !crate::cache_candidate::plan_open(&tx, &target.plan).ok()? {
+            return None;
+        }
+        let (_, source) = parent_source_on(&tx, &owner, &target.project, &target.plan, now).ok()?;
+        return Some(json!({"status":"ok", "publication":publication(source)}));
+    }
     if ledger.is_none() {
         *ledger = Some(Ledger::open_existing(Path::new("team.sqlite3")).ok()?);
     }
     let db = ledger.as_mut()?;
 
     match call {
-        Call::Source { target } => {
-            // Read-only planning pin. Never offered for a sealed plan, so a
-            // later identical republication cannot replace a closed plan's
-            // source. The parent keeps this pin; it is not re-derived later.
-            if target.plan.registration != c.scope() || target.plan.mac != c.registration.device {
-                return None;
-            }
-            let tx = db.connection.unchecked_transaction().ok()?;
-            if !crate::cache_candidate::plan_open(&tx, &target.plan).ok()? {
-                return None;
-            }
-            let (_, source) =
-                parent_source_on(&tx, &owner, &target.project, &target.plan, now).ok()?;
-            Some(json!({"status":"ok", "publication":{
-                "evidence_id":source.evidence_id,
-                "version":{"revision":source.version.revision, "digest":source.version.digest},
-            }}))
-        }
+        Call::Source { .. } | Call::PrepareSource { .. } => None,
         Call::Consult { target, input } => {
             consult::dispatch(db, parent, c, &owner, target, input, now)
         }
@@ -628,3 +643,4 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
 }
 
 mod consult;
+mod setup;

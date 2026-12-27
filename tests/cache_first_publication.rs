@@ -1,0 +1,292 @@
+#![cfg(unix)]
+
+#[allow(dead_code)]
+#[path = "support/cache_setup_inputs.rs"]
+mod inputs;
+#[allow(dead_code)]
+#[path = "support/team_client.rs"]
+mod team_client;
+
+use agent_collaboration_baseline::{Ledger, MemoryKind};
+use inputs::*;
+use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
+use std::fs;
+use tempfile::TempDir;
+
+struct Fixture {
+    dir: TempDir,
+    preparation: Value,
+    target: Value,
+}
+
+impl Fixture {
+    fn new() -> Self {
+        let dir = tempfile::tempdir().unwrap();
+        let mut ledger = Ledger::open(dir.path().join("team.sqlite3")).unwrap();
+        let [researcher, reviewer] = enroll(&mut ledger, true);
+        let project = project();
+        let source = observation();
+        let registration = plan().registration;
+        let target = json!({"plan":plan(),"project":{
+             "project_id":project.project_id,"room_id":project.room_id,"wiki":{
+                "owner":project.wiki.owner,"document":project.wiki.document,
+                "case_id":project.wiki.case_id,"purpose":project.wiki.purpose
+            }
+        }});
+        let preparation = json!({
+            "consent":{"registration":registration,"project":target["project"],
+                       "target":"schedule.md","window":window(5,600),"max_source_age":550},
+            "source":{"publisher":PUBLISHER,"session_id":"source-session","window":window(5,600),
+                      "document":source.document,"revision":source.revision,
+                      "observed_at":source.observed_at,"effective":source.effective,
+                      "digest":Sha256::digest(source.body.as_bytes()).as_slice(),"body":source.body},
+            "owner_read_grant":OWNER_GRANT,
+            "researcher":{"actor":RESEARCHER,"appointment":researcher,"read_grant":RESEARCH_GRANT},
+            "reviewer":{"actor":REVIEWER,"appointment":reviewer,"read_grant":REVIEW_GRANT}
+        });
+        Self {
+            dir,
+            preparation,
+            target,
+        }
+    }
+
+    fn bytes(&self) -> Vec<u8> {
+        fs::read(self.dir.path().join("team.sqlite3")).unwrap()
+    }
+
+    fn counts(&self, tables: &[&str]) -> Vec<i64> {
+        let db = rusqlite::Connection::open_with_flags(
+            self.dir.path().join("team.sqlite3"),
+            rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY,
+        )
+        .unwrap();
+        tables
+            .iter()
+            .copied()
+            .map(|table| {
+                if db.table_exists(None, table).unwrap() {
+                    db.query_row(&format!("SELECT count(*) FROM {table}"), [], |row| {
+                        row.get(0)
+                    })
+                    .unwrap()
+                } else {
+                    0
+                }
+            })
+            .collect()
+    }
+
+    fn parent(session: &str) -> Value {
+        json!({"protocol":"team.parent.c5.v1","session_id":session,
+               "actor_id":OWNER,"device_id":DEVICE,"role_id":"owner","appointment_id":"setup-owner-binding",
+               "machine":DEVICE,"physical_id":PHYSICAL,"paired":true,"valid_until":UNIX+600})
+    }
+
+    fn context() -> Value {
+        json!({"phase":"planning",
+            "registration":{"id":"setup-reg","owner":OWNER,"device":DEVICE,"physical_id":PHYSICAL,
+                            "generation":1,"window":window(0,600)},
+            "consent":{"registration_id":"setup-reg","registration_generation":1,"generation":1,
+                       "window":window(5,600)}
+        })
+    }
+
+    fn call(
+        &self,
+        parent: &Value,
+        context: &Value,
+        offset: i64,
+        verb: &str,
+        call: Value,
+    ) -> Vec<Value> {
+        let request = json!({"protocol":"cottage.cache-candidate.v1","action":verb});
+        let frame = json!({"sequence":1,"session_id":parent["session_id"],"now":UNIX+offset,
+                           "expected":request,"context":context,"call":call});
+        team_client::run_at(self.dir.path(), parent, &[frame], &[request])
+    }
+
+    fn prepare(&self, parent: &Value, context: &Value, offset: i64, input: Value) -> Vec<Value> {
+        self.call(
+            parent,
+            context,
+            offset,
+            "prepare_source",
+            json!({"action":"prepare_source","plan":self.target["plan"],"preparation":input}),
+        )
+    }
+
+    fn source(&self, parent: &Value, offset: i64) -> Vec<Value> {
+        self.call(
+            parent,
+            &Self::context(),
+            offset,
+            "source",
+            json!({"action":"source","target":self.target}),
+        )
+    }
+}
+
+const MUTABLE: &[&str] = &[
+    "decision_cases",
+    "project_cases",
+    "source_observations",
+    "project_evidence",
+    "cache_candidate_setups",
+    "case_approvals",
+    "execution_outbox",
+    "effect_receipts",
+];
+const AUTHORITIES: &[&str] = &["roles", "appointments", "wiki_grants"];
+
+#[test]
+fn paired_owner_prepares_once_and_connection_loss_resumes_the_same_publication() {
+    let f = Fixture::new();
+    let first = Fixture::parent("first-owner");
+    let context = Fixture::context();
+    let unavailable = [json!({"status":"unavailable"})];
+    let before = f.bytes();
+    let authorities = f.counts(AUTHORITIES);
+    assert_eq!(f.source(&first, 11), unavailable);
+    assert_eq!(f.bytes(), before);
+    assert_eq!(f.counts(MUTABLE), [0; 8]);
+
+    let publication = json!({"evidence_id":1,"version":{"revision":1,"digest":f.preparation["source"]["digest"]}});
+    let expected = [json!({"status":"ok","publication":publication})];
+    // The transport captures the child's response for the assertion. A fresh
+    // child below has no knowledge of the response when it repeats the intent.
+    assert_eq!(
+        f.prepare(&first, &context, 12, f.preparation.clone()),
+        expected
+    );
+    assert_eq!(f.counts(MUTABLE), [1, 1, 1, 1, 1, 0, 0, 0]);
+    let after = f.bytes();
+    let next = Fixture::parent("next-owner");
+    let mut input = f.preparation.clone();
+    input["source"]["session_id"] = json!("reauthenticated-source");
+    assert_eq!(f.prepare(&next, &context, 13, input), expected);
+    assert_eq!(f.source(&next, 13), expected);
+    assert_eq!(f.counts(AUTHORITIES), authorities);
+    assert_eq!(f.bytes(), after);
+}
+
+#[test]
+fn scope_publisher_and_private_frame_are_required_before_any_write() {
+    let f = Fixture::new();
+    let parent = Fixture::parent("only-trusted-parent");
+    let context = Fixture::context();
+    let denied = [json!({"status":"unavailable"})];
+    let before = f.bytes();
+    for (section, key, value) in [
+        ("consent", "registration", json!("setup-reg.2.2.1899993605")),
+        ("consent", "target", json!("different.md")),
+        ("consent", "window", json!(window(5, 12))),
+        ("consent", "window", json!(window(5, 601))),
+        ("source", "publisher", json!("another-publisher")),
+        ("source", "session_id", json!("only-trusted-parent")),
+        ("source", "window", json!(window(5, 12))),
+        ("source", "body", json!("changed-after-attestation")),
+        ("source", "observed_at", json!(UNIX + 13)),
+        ("researcher", "read_grant", json!(REVIEW_GRANT)),
+    ] {
+        let mut input = f.preparation.clone();
+        input[section][key] = value;
+        assert_eq!(
+            f.prepare(&parent, &context, 12, input),
+            denied,
+            "{section}.{key}"
+        );
+        assert_eq!(f.bytes(), before);
+    }
+    let mut wrong_purpose = f.preparation.clone();
+    wrong_purpose["consent"]["project"]["wiki"]["purpose"] = json!("other-purpose");
+    assert_eq!(f.prepare(&parent, &context, 12, wrong_purpose), denied);
+    let mut reader = parent.clone();
+    reader["role_id"] = json!("researcher");
+    reader["actor_id"] = json!(RESEARCHER);
+    assert_eq!(
+        f.prepare(&reader, &context, 12, f.preparation.clone()),
+        denied
+    );
+    let mut wrong_context = context.clone();
+    wrong_context["phase"] = json!("closing");
+    assert_eq!(
+        f.prepare(&parent, &wrong_context, 12, f.preparation.clone()),
+        denied
+    );
+    let mut without_purpose = f.preparation.clone();
+    without_purpose.as_object_mut().unwrap().remove("consent");
+    assert!(f.prepare(&parent, &context, 12, without_purpose).is_empty());
+
+    let request = json!({"protocol":"cottage.cache-candidate.v1","action":"prepare_source"});
+    let frame = json!({"sequence":1,"session_id":parent["session_id"],"now":UNIX+12,
+                       "expected":request,"context":context,
+                       "call":{"action":"prepare_source","plan":f.target["plan"],"preparation":f.preparation}});
+    let mut injected = request.clone();
+    injected["preparation"] = f.preparation.clone();
+    assert_eq!(
+        team_client::run_at(f.dir.path(), &parent, &[frame], &[injected]),
+        denied
+    );
+    assert_eq!(f.bytes(), before);
+    assert_eq!(f.counts(MUTABLE), [0; 8]);
+}
+
+#[test]
+fn revoked_right_and_replaced_publication_do_not_reopen_preparation() {
+    for revoke in [true, false] {
+        let f = Fixture::new();
+        let parent = Fixture::parent("prior-owner");
+        let original = f.prepare(&parent, &Fixture::context(), 12, f.preparation.clone());
+        assert_eq!(original[0]["status"], "ok");
+        let mut ledger = Ledger::open_existing(f.dir.path().join("team.sqlite3")).unwrap();
+        if revoke {
+            ledger
+                .revoke_wiki_access_at(&caller(PUBLISHER), REVIEW_GRANT, UNIX + 13)
+                .unwrap();
+        } else {
+            ledger
+                .share_project_source(
+                    &caller(PUBLISHER),
+                    &project(),
+                    MemoryKind::Shared,
+                    &observation(),
+                    UNIX + 13,
+                )
+                .unwrap();
+        }
+        drop(ledger);
+        let before = f.bytes();
+        assert_eq!(
+            f.prepare(
+                &Fixture::parent("later-owner"),
+                &Fixture::context(),
+                14,
+                f.preparation.clone()
+            ),
+            [json!({"status":"unavailable"})]
+        );
+        assert_eq!(f.bytes(), before);
+        assert_eq!(
+            f.counts(MUTABLE),
+            [1, 1, 1, if revoke { 1 } else { 2 }, 1, 0, 0, 0]
+        );
+    }
+}
+
+#[test]
+fn source_does_not_install_missing_schema() {
+    let f = Fixture::new();
+    // Leave out an unrelated table that writable Ledger::open_existing
+    // would create. The source query does not need the table.
+    let db = rusqlite::Connection::open(f.dir.path().join("team.sqlite3")).unwrap();
+    db.execute_batch("DROP TABLE team_writes").unwrap();
+    drop(db);
+    let before = f.bytes();
+    let owner = Fixture::parent("read-only-owner");
+    let unavailable = [json!({"status":"unavailable"})];
+    assert_eq!(f.source(&owner, 11), unavailable);
+    assert_eq!(f.bytes(), before);
+    assert_eq!(f.counts(&["team_writes"]), [0]);
+}
