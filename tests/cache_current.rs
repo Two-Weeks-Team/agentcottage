@@ -684,6 +684,388 @@ fn opinion_and_prepare_compare_the_requested_publication_even_with_a_current_rec
     f.c.no_effect();
 }
 
+fn prepared_close_fixture() -> (
+    Fixture,
+    team_bridge::CacheCandidateParentSource,
+    CacheCandidateCommittedClose,
+) {
+    let mut f = Fixture::new();
+    let publication = f.publication(11);
+    let actor = caller("viewer");
+    let authority =
+        f.c.db
+            .appointment_status(&actor, "assign-researcher")
+            .unwrap()
+            .authority;
+    let plan = f.plan.clone();
+    let project = f.project.clone();
+    let ctx = write_context(&plan, &project, publication.version, &actor, &authority, 12);
+    let read =
+        f.c.db
+            .read_cache_candidate_for_publication(Some(&ctx), Some(publication.evidence_id))
+            .unwrap()
+            .unwrap()
+            .receipt;
+    let (binding, ml) = prepare_payload(&plan, &read);
+    f.c.db
+        .record_cache_candidate_opinion_for_publication(
+            Some(&ctx),
+            read.id,
+            ml.value,
+            Some(publication.evidence_id),
+        )
+        .unwrap()
+        .unwrap();
+    let picks = [CacheCandidateCloseSelection {
+        context: &ctx,
+        read_id: read.id,
+        ml: &ml,
+    }];
+    assert!(
+        f.c.db
+            .prepare_cache_candidate_close_for_publication(
+                Some(&CacheCandidateClosePreparation {
+                    plan: &plan,
+                    binding: &binding,
+                    selections: &picks,
+                    now: 12
+                }),
+                Some(publication.evidence_id)
+            )
+            .unwrap()
+    );
+    let close = CacheCandidateCommittedClose {
+        id: "fixture-ac-close".into(),
+        plan,
+        binding,
+        evidence_ids: vec![ml.evidence_id],
+        closed_at_ms: 110,
+    };
+    (f, publication, close)
+}
+
+fn close_bridge(
+    f: &Fixture,
+    parent: &Value,
+    action: &str,
+    now: i64,
+    mut current: Value,
+    target: Value,
+    close: &CacheCandidateCommittedClose,
+) -> Vec<Value> {
+    let marker = json!({"protocol":"cottage.cache-candidate.v1","action":action});
+    current["phase"] = json!("closed");
+    let control = json!({
+        "sequence":1,"session_id":parent["session_id"],"now":now,"expected":marker,
+        "context":current,"call":{"action":action,"target":target,"close":close}
+    });
+    run_at(f.c.dir.path(), parent, &[control], &[marker])
+}
+
+#[test]
+fn both_close_claim_forms_bind_to_the_current_sealed_publication() {
+    let (mut pending, first, close) = prepared_close_fixture();
+    let version = json!({"revision":first.version.revision,"digest":first.version.digest});
+    let pinned = json!({"evidence_id":first.evidence_id});
+    let unavailable = [json!({"status":"unavailable"})];
+    pending.identical_republish(14);
+    let replacement = pending.publication(15);
+    assert_eq!(first.version, replacement.version);
+    assert_ne!(first.evidence_id, replacement.evidence_id);
+    let before = pending.snapshot();
+    for claim in [
+        version.clone(),
+        pinned.clone(),
+        json!({"evidence_id":replacement.evidence_id}),
+    ] {
+        assert_eq!(
+            close_bridge(
+                &pending,
+                &pending.owner(),
+                "confirm_close",
+                15,
+                context(),
+                pending.target(claim),
+                &close
+            ),
+            unavailable
+        );
+    }
+    assert!(
+        !pending
+            .c
+            .db
+            .confirm_cache_candidate_close(Some(&close))
+            .unwrap()
+    );
+    assert_eq!(before, pending.snapshot());
+    pending.c.no_effect();
+
+    for claim in [version, pinned] {
+        let (f, _, close) = prepared_close_fixture();
+        let parent = f.owner();
+        let target = f.target(claim);
+        let call = |owner, current| {
+            close_bridge(
+                &f,
+                owner,
+                "confirm_close",
+                13,
+                current,
+                target.clone(),
+                &close,
+            )
+        };
+        let before = f.snapshot();
+        let mut wrong_physical = context();
+        wrong_physical["registration"]["physical_id"] = json!("other-physical");
+        let mut other_parent = parent.clone();
+        other_parent["physical_id"] = json!("other-physical");
+        assert_eq!(call(&other_parent, wrong_physical), unavailable);
+        assert_eq!(before, f.snapshot());
+        let ok = [json!({"status":"ok"})];
+        assert_eq!(call(&parent, context()), ok);
+        let confirmed = f.snapshot();
+        assert_eq!(call(&parent, context()), ok);
+        assert_eq!(confirmed, f.snapshot());
+        f.c.no_effect();
+    }
+}
+
+#[test]
+fn close_receipt_reports_only_an_exact_stored_close_after_reconnect() {
+    for committed in [false, true] {
+        let (mut f, publication, close) = prepared_close_fixture();
+        let original = json!({"evidence_id":publication.evidence_id});
+        let target = f.target(original.clone());
+        if committed {
+            // A complete write, then the parent loses its response. The
+            // next call below opens a new child on the same enrolled file.
+            assert_eq!(
+                close_bridge(
+                    &f,
+                    &f.owner(),
+                    "confirm_close",
+                    13,
+                    context(),
+                    target.clone(),
+                    &close
+                ),
+                [json!({"status":"ok"})]
+            );
+        }
+        f.identical_republish(14);
+        let replacement = f.publication(15);
+        let mut reconnected = f.owner();
+        reconnected["session_id"] = json!("reconnected-owner");
+        let before = f.snapshot();
+        let unavailable = [json!({"status":"unavailable"})];
+        assert_eq!(
+            close_bridge(
+                &f,
+                &reconnected,
+                "confirm_close",
+                15,
+                context(),
+                target.clone(),
+                &close
+            ),
+            unavailable
+        );
+        let stored = if committed { "recorded" } else { "unavailable" };
+        for tick in [15, 16] {
+            assert_eq!(
+                close_bridge(
+                    &f,
+                    &reconnected,
+                    "close_receipt",
+                    tick,
+                    context(),
+                    target.clone(),
+                    &close
+                ),
+                [json!({"status":stored})]
+            );
+        }
+        for wrong_source in [
+            json!({"evidence_id":replacement.evidence_id}),
+            json!({"revision":publication.version.revision,"digest":publication.version.digest}),
+            json!({"evidence_id":-1}),
+        ] {
+            assert_eq!(
+                close_bridge(
+                    &f,
+                    &reconnected,
+                    "close_receipt",
+                    16,
+                    context(),
+                    f.target(wrong_source),
+                    &close
+                ),
+                unavailable
+            );
+        }
+        let mut wrong_target = target.clone();
+        wrong_target["project"]["room_id"] = json!("other-room");
+        assert_eq!(
+            close_bridge(
+                &f,
+                &reconnected,
+                "close_receipt",
+                16,
+                context(),
+                wrong_target,
+                &close
+            ),
+            unavailable
+        );
+        let mut wrong_close = close.clone();
+        wrong_close.closed_at_ms += 1;
+        for bad in [
+            &wrong_close,
+            &CacheCandidateCommittedClose {
+                id: "other-close".into(),
+                ..close.clone()
+            },
+        ] {
+            assert_eq!(
+                close_bridge(
+                    &f,
+                    &reconnected,
+                    "close_receipt",
+                    16,
+                    context(),
+                    target.clone(),
+                    bad
+                ),
+                unavailable
+            );
+        }
+        let mut renewed = context();
+        renewed["registration"]["generation"] = json!(2);
+        renewed["consent"]["registration_generation"] = json!(2);
+        let mut consent = context();
+        consent["consent"]["generation"] = json!(2);
+        let mut expired = context();
+        expired["consent"]["window"]["until"] = json!(16);
+        let mut physical = context();
+        physical["registration"]["physical_id"] = json!("other-physical");
+        let mut owner_elsewhere = reconnected.clone();
+        owner_elsewhere["physical_id"] = json!("other-physical");
+        let mut outsider = reconnected.clone();
+        outsider["actor_id"] = json!("someone-else");
+        for (parent, current) in [
+            (&reconnected, renewed),
+            (&reconnected, consent),
+            (&reconnected, expired),
+            (&owner_elsewhere, physical),
+            (&outsider, context()),
+        ] {
+            assert_eq!(
+                close_bridge(
+                    &f,
+                    parent,
+                    "close_receipt",
+                    16,
+                    current,
+                    target.clone(),
+                    &close
+                ),
+                unavailable
+            );
+        }
+        assert_eq!(before, f.snapshot());
+        f.c.no_effect();
+
+        if committed {
+            f.c.db
+                .revoke_wiki_access_at(&caller("source"), "g", 17)
+                .unwrap();
+            f.c.db
+                .grant_wiki_access(
+                    &caller("source"),
+                    &WikiGrant {
+                        id: "replacement-owner-read".into(),
+                        principal: "viewer".into(),
+                        scope: f.project.wiki.clone(),
+                        operation: WikiOperation::Read,
+                        window: window(17, 150),
+                    },
+                )
+                .unwrap();
+            let revoked = f.snapshot();
+            assert_eq!(
+                close_bridge(
+                    &f,
+                    &reconnected,
+                    "close_receipt",
+                    18,
+                    context(),
+                    target,
+                    &close
+                ),
+                unavailable
+            );
+            assert_eq!(revoked, f.snapshot());
+            f.c.no_effect();
+        }
+    }
+}
+
+#[test]
+fn close_receipt_is_held_after_the_original_publication_is_fenced() {
+    let (mut f, first, close) = prepared_close_fixture();
+    let parent = f.owner();
+    let target = f.target(json!({"evidence_id":first.evidence_id}));
+    assert_eq!(
+        close_bridge(
+            &f,
+            &parent,
+            "confirm_close",
+            13,
+            context(),
+            target.clone(),
+            &close
+        ),
+        [json!({"status":"ok"})]
+    );
+    assert_eq!(
+        close_bridge(
+            &f,
+            &parent,
+            "close_receipt",
+            13,
+            context(),
+            target.clone(),
+            &close
+        ),
+        [json!({"status":"recorded"})]
+    );
+    let source = SourceObservation {
+        document: "deadline".into(),
+        revision: first.version.revision + 1,
+        observed_at: 14,
+        effective: window(14, 150),
+        body: "2026-12-28".into(),
+    };
+    f.c.db.record_source(&caller("source"), &source).unwrap();
+    f.c.db
+        .correct_project_source(
+            &caller("source"),
+            &f.project,
+            first.version.revision,
+            &source,
+            14,
+        )
+        .unwrap();
+    let cutoff = f.snapshot();
+    assert_eq!(
+        close_bridge(&f, &parent, "close_receipt", 15, context(), target, &close),
+        [json!({"status":"unavailable"})]
+    );
+    assert_eq!(cutoff, f.snapshot());
+}
+
 #[test]
 fn confirm_rejects_a_replaced_publication_and_a_seal_from_another_publication() {
     for renew_before_confirm in [false, true] {

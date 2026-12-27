@@ -4,6 +4,8 @@ use super::{
     CacheCandidateOpinion, CacheCandidatePlan, CacheCandidateReadContext, authorized_binding,
     current_project_reference, opinion, receipt, unavailable, valid_plan,
 };
+#[cfg(unix)]
+use crate::SourceVersion;
 use crate::{
     AppointmentAuthority, Error, FixtureCaller, Ledger, ProjectScope, appointment, decision,
     project_memory, team_wire::identifier, wiki,
@@ -77,6 +79,46 @@ pub struct CacheCandidateClosePublication<'a> {
     pub project: &'a ProjectScope,
     pub evidence_id: i64,
     pub now: i64,
+}
+
+#[cfg(unix)]
+pub(crate) enum CloseSource {
+    Version(SourceVersion),
+    Publication(i64),
+}
+
+/// An exact target and live enrollment asserted over the trusted parent pipe.
+#[cfg(unix)]
+pub(crate) struct CloseScope<'a> {
+    pub(crate) owner: &'a FixtureCaller,
+    pub(crate) project: &'a ProjectScope,
+    pub(crate) registration: &'a str,
+    pub(crate) device: &'a str,
+    pub(crate) physical_id: &'a str,
+    pub(crate) now: i64,
+}
+
+#[cfg(unix)]
+impl CloseScope<'_> {
+    fn case(
+        &self,
+        db: &Connection,
+        close: &CacheCandidateCommittedClose,
+        seal: &Seal,
+    ) -> Result<decision::ActiveCase, Error> {
+        if self.registration != close.plan.registration
+            || self.device != close.plan.mac
+            || self.now < seal.prepared_at
+        {
+            return Err(Error::CaseDenied);
+        }
+        let case = project_memory::project_case(db, self.project, self.now)?;
+        decision::require_owner(&case, self.owner)?;
+        if case.target != close.plan.target {
+            return Err(Error::CaseDenied);
+        }
+        Ok(case)
+    }
 }
 
 /// Current host authorization for reusing specific authors in the next
@@ -293,27 +335,47 @@ fn exact_close(
     .then_some(seal))
 }
 
-fn close_publication_matches(
+// Every selected read in the seal must name one publication, and the
+// private parent must be on the same physical device as those reads.
+fn sealed_publication(
     db: &Connection,
     close: &CacheCandidateCommittedClose,
-    publication: CacheCandidateClosePublication<'_>,
+    physical_id: Option<&str>,
+) -> rusqlite::Result<Option<i64>> {
+    db.query_row(
+        "SELECT MIN(r.evidence_id)
+           FROM cache_candidate_close_links l
+           LEFT JOIN cache_candidate_reads r ON r.id=l.read_id
+          WHERE l.event=?1
+         HAVING count(*)>0 AND count(*)=count(r.id)
+            AND MIN(r.evidence_id)=MAX(r.evidence_id)
+            AND (?2 IS NULL OR (MIN(r.physical_id)=?2 AND MAX(r.physical_id)=?2))",
+        params![close.plan.event, physical_id],
+        |row| row.get(0),
+    )
+    .optional()
+}
+
+/// A historical acknowledgment carries no current close, contribution or
+/// execution authority. The caller holds a read-only snapshot.
+#[cfg(unix)]
+pub(crate) fn close_receipt_on(
+    db: &Connection,
+    close: &CacheCandidateCommittedClose,
+    scope: &CloseScope<'_>,
+    original_publication: i64,
 ) -> Result<bool, Error> {
-    let case = project_memory::project_case(db, publication.project, publication.now)?;
-    decision::require_owner(&case, publication.owner)?;
-    let (current, _) = current_project_reference(db, &case, publication.now)?;
-    if current != publication.evidence_id || case.target != close.plan.target {
+    let Some(seal) = exact_close(db, close)? else {
+        return Ok(false);
+    };
+    let case = scope.case(db, close, &seal)?;
+    if seal.close_id.as_deref() != Some(close.id.as_str())
+        || seal.closed_at_ms != Some(close.closed_at_ms)
+        || sealed_publication(db, close, Some(scope.physical_id))? != Some(original_publication)
+    {
         return Ok(false);
     }
-    // An exact ML close must also preserve the source of every frozen read.
-    Ok(db.query_row(
-        "SELECT NOT EXISTS (
-           SELECT 1 FROM cache_candidate_close_links l
-           JOIN cache_candidate_reads r ON r.id=l.read_id
-           WHERE l.event=?1 AND r.evidence_id<>?2
-         )",
-        params![close.plan.event, current],
-        |row| row.get(0),
-    )?)
+    project_memory::historical_publication_available(db, &case, original_publication, scope.now)
 }
 
 impl Ledger {
@@ -412,18 +474,61 @@ impl Ledger {
         close: Option<&CacheCandidateCommittedClose>,
         publication: Option<CacheCandidateClosePublication<'_>>,
     ) -> Result<bool, Error> {
+        self.confirm_close_on(close, |db, close, _| {
+            let Some(sealed) = sealed_publication(db, close, None)? else {
+                return Ok(false);
+            };
+            let Some(publication) = publication else {
+                // The legacy trusted Rust call has no current clock or
+                // enrollment. It still cannot confirm a replaced publication.
+                return Ok(db.query_row(
+                    "SELECT EXISTS(SELECT 1 FROM project_current WHERE id=?1 AND NOT conflict)",
+                    [sealed],
+                    |row| row.get(0),
+                )?);
+            };
+            let case = project_memory::project_case(db, publication.project, publication.now)?;
+            decision::require_owner(&case, publication.owner)?;
+            let (current, _) = current_project_reference(db, &case, publication.now)?;
+            Ok(current == sealed
+                && current == publication.evidence_id
+                && case.target == close.plan.target)
+        })
+    }
+
+    #[cfg(unix)]
+    pub(crate) fn confirm_close_in_scope(
+        &mut self,
+        close: &CacheCandidateCommittedClose,
+        scope: &CloseScope<'_>,
+        claim: CloseSource,
+    ) -> Result<bool, Error> {
+        self.confirm_close_on(Some(close), |db, close, seal| {
+            let case = scope.case(db, close, seal)?;
+            let (current, source) = current_project_reference(db, &case, scope.now)?;
+            let matches = match claim {
+                CloseSource::Version(version) => version == source.version,
+                CloseSource::Publication(id) => id == current,
+            };
+            Ok(matches && sealed_publication(db, close, Some(scope.physical_id))? == Some(current))
+        })
+    }
+
+    fn confirm_close_on(
+        &mut self,
+        close: Option<&CacheCandidateCommittedClose>,
+        verify: impl FnOnce(&Connection, &CacheCandidateCommittedClose, &Seal) -> Result<bool, Error>,
+    ) -> Result<bool, Error> {
         let Some(close) = close else { return Ok(false) };
         let tx = self.write_transaction()?;
         let Some(seal) = exact_close(&tx, close)? else {
             return Ok(false);
         };
-        if let Some(publication) = publication {
-            match close_publication_matches(&tx, close, publication) {
-                Ok(true) => {}
-                Ok(false) => return Ok(false),
-                Err(error) if unavailable(&error) => return Ok(false),
-                Err(error) => return Err(error),
-            }
+        match verify(&tx, close, &seal) {
+            Ok(true) => {}
+            Ok(false) => return Ok(false),
+            Err(error) if unavailable(&error) => return Ok(false),
+            Err(error) => return Err(error),
         }
         if let Some(id) = seal.close_id {
             return Ok(id == close.id && seal.closed_at_ms == Some(close.closed_at_ms));

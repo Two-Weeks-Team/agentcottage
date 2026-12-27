@@ -484,6 +484,57 @@ pub(crate) fn resolve(
     Ok(Some(Decision::Ready(ResolvedSource { version, body })))
 }
 
+/// Validate the old publication for a close receipt only. Corrections and
+/// removal fence older publications, and later grants cannot revive one.
+#[cfg(unix)]
+pub(crate) fn historical_publication_available(
+    db: &Connection,
+    case: &decision::ActiveCase,
+    evidence_id: i64,
+    now: i64,
+) -> Result<bool, Error> {
+    let original = db
+        .query_row(
+            "SELECT e.revision,e.digest,e.observed_at,e.shared_at,e.expires_at
+             FROM project_evidence e
+             WHERE e.id=?1 AND e.case_id=?2 AND e.shared_at<=?3 AND ?3<e.expires_at
+               AND NOT EXISTS (SELECT 1 FROM project_cutoffs c
+                   WHERE c.case_id=e.case_id AND e.id<=c.through_id)
+               AND NOT EXISTS (SELECT 1 FROM project_removals r WHERE r.case_id=e.case_id)
+               AND EXISTS (
+                   SELECT 1 FROM project_reads b JOIN wiki_grants g ON g.id=b.grant_id
+                   WHERE b.evidence_id=e.id AND g.principal=?4 AND g.operation='read'
+                     AND (g.owner,g.document,g.case_id,g.purpose)=(?5,?6,e.case_id,?7)
+                     AND g.revoked=0 AND g.valid_from<=?3 AND ?3<g.valid_until
+               )",
+            params![
+                evidence_id,
+                case.scope.case_id,
+                now,
+                case.owner.0,
+                case.scope.owner,
+                case.scope.document,
+                case.scope.purpose,
+            ],
+            |r| {
+                Ok((
+                    SourceVersion {
+                        revision: r.get(0)?,
+                        digest: r.get(1)?,
+                    },
+                    r.get::<_, i64>(2)?,
+                    r.get::<_, i64>(3)?,
+                    r.get::<_, i64>(4)?,
+                ))
+            },
+        )
+        .optional()?;
+    let Some((version, at, from, until)) = original else {
+        return Ok(false);
+    };
+    Ok(source_body(db, &case.scope, version, at, from, until)?.is_some())
+}
+
 // The source must cover the lifetime asserted by this publication.
 // Disjoint observations of identical bytes cannot fill an earlier gap.
 fn source_body(

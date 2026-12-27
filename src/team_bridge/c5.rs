@@ -8,8 +8,14 @@ use crate::{
     CacheCandidateCloseSelection, CacheCandidateCommittedClose, CacheCandidateHistoryContext,
     CacheCandidateMlContribution, CacheCandidateOpinion, CacheCandidatePlan,
     CacheCandidateReadContext, FixtureCaller, Ledger, ProjectScope, SourceVersion, Window,
-    cache_candidate::current_project_reference, decision, project_memory, team_wire::identifier,
+    cache_candidate::{
+        current_project_reference,
+        history::{self, CloseScope, CloseSource},
+    },
+    decision, project_memory,
+    team_wire::identifier,
 };
+use rusqlite::{Connection, OpenFlags};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::{
@@ -42,6 +48,7 @@ enum Action {
     Consult,
     PrepareClose,
     ConfirmClose,
+    CloseReceipt,
     Citations,
 }
 
@@ -224,6 +231,10 @@ enum Call {
         target: Target,
         close: Box<CacheCandidateCommittedClose>,
     },
+    CloseReceipt {
+        target: Target,
+        close: Box<CacheCandidateCommittedClose>,
+    },
     Citations {
         origin: Target,
         next: Target,
@@ -241,6 +252,7 @@ impl Call {
             Self::Consult { .. } => (Action::Consult, Phase::Planning, false),
             Self::PrepareClose { .. } => (Action::PrepareClose, Phase::Closing, true),
             Self::ConfirmClose { .. } => (Action::ConfirmClose, Phase::Closed, true),
+            Self::CloseReceipt { .. } => (Action::CloseReceipt, Phase::Closed, true),
             Self::Citations { .. } => (Action::Citations, Phase::Closed, true),
         }
     }
@@ -344,17 +356,6 @@ fn current_target_on(
     matches.then_some((case, source.version))
 }
 
-fn live_target(
-    db: &Ledger,
-    c: &Context,
-    owner: &FixtureCaller,
-    target: &Target,
-    now: i64,
-) -> Option<()> {
-    let tx = db.connection.unchecked_transaction().ok()?;
-    current_target_on(&tx, c, owner, target, now).map(|_| ())
-}
-
 fn writer_context<'a>(
     db: &Ledger,
     c: &Context,
@@ -412,6 +413,56 @@ fn writer_context<'a>(
     })
 }
 
+fn close_scope<'a>(
+    context: &'a Context,
+    owner: &'a FixtureCaller,
+    target: &'a Target,
+    registration: &'a str,
+    now: i64,
+) -> CloseScope<'a> {
+    CloseScope {
+        owner,
+        project: &target.project,
+        registration,
+        device: &context.registration.device,
+        physical_id: &context.registration.physical_id,
+        now,
+    }
+}
+
+fn close_receipt(
+    context: &Context,
+    owner: &FixtureCaller,
+    target: &Target,
+    close: &CacheCandidateCommittedClose,
+    now: i64,
+) -> Option<Value> {
+    let original = target.source.publication_id()?;
+    if close.plan != target.plan {
+        return None;
+    }
+    // Even opening an older ledger through Ledger::open_existing can
+    // install schema. A receipt must use a physically read-only connection.
+    let db = Connection::open_with_flags(
+        Path::new("team.sqlite3"),
+        OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW,
+    )
+    .ok()?;
+    let tx = db.unchecked_transaction().ok()?;
+    let version: i64 = tx
+        .pragma_query_value(None, "user_version", |row| row.get(0))
+        .ok()?;
+    if !(crate::PROJECT_SCHEMA_VERSION..=crate::ACCEPTED_HANDOFF_SCHEMA_VERSION).contains(&version)
+    {
+        return None;
+    }
+    let registration = context.scope();
+    let scope = close_scope(context, owner, target, &registration, now);
+    history::close_receipt_on(&tx, close, &scope, original)
+        .ok()?
+        .then(|| json!({"status":"recorded"}))
+}
+
 fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Option<Value> {
     let c = frame.context.as_ref()?;
     let call = frame.call.as_ref()?;
@@ -431,6 +482,9 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
         return None;
     }
     let owner = FixtureCaller::from_trusted_adapter(&c.registration.owner);
+    if let Call::CloseReceipt { target, close } = call {
+        return close_receipt(c, &owner, target, close, now);
+    }
     if ledger.is_none() {
         *ledger = Some(Ledger::open_existing(Path::new("team.sqlite3")).ok()?);
     }
@@ -525,22 +579,20 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
             .then(|| json!({"status":"ok"}))
         }
         Call::ConfirmClose { target, close } => {
-            live_target(db, c, &owner, target, now)?;
             if close.plan != target.plan {
                 return None;
             }
-            let publication = target.source.publication_id().map(|evidence_id| {
-                crate::CacheCandidateClosePublication {
-                    owner: &owner,
-                    project: &target.project,
-                    evidence_id,
-                    now,
-                }
-            });
-            db.confirm_cache_candidate_close_for_publication(Some(close.as_ref()), publication)
+            let registration = c.scope();
+            let scope = close_scope(c, &owner, target, &registration, now);
+            let source = match &target.source {
+                SourceClaim::Version(version) => CloseSource::Version(*version),
+                SourceClaim::Publication(claim) => CloseSource::Publication(claim.evidence_id),
+            };
+            db.confirm_close_in_scope(close, &scope, source)
                 .ok()?
                 .then(|| json!({"status":"ok"}))
         }
+        Call::CloseReceipt { .. } => None,
         Call::Citations {
             origin,
             next,
