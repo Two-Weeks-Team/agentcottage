@@ -727,6 +727,33 @@ fn require_current(appointment: &StoredAppointment, epoch: i64, now: i64) -> Res
     Ok(())
 }
 
+/// The existing team admission, epoch and case binding gate planning reads.
+pub(crate) fn require_read_propose_role(
+    db: &Connection,
+    authority: &AppointmentAuthority,
+    actor: &FixtureCaller,
+    case: &decision::ActiveCase,
+    device: (&str, &str),
+    now: i64,
+) -> Result<String, Error> {
+    let a = load_appointment(db, &authority.appointment_id)?;
+    require_current(&a, authority.epoch, now)?;
+    admission_limit(db, authority)?;
+    crate::handoff::require_accepted_case(db, &authority.appointment_id, &case.scope.case_id)?;
+    if a.principal != actor.0
+        || a.owner != case.owner.0
+        || a.purpose != case.scope.purpose
+        || a.target_id != case.target
+        || (a.device.as_str(), a.physical_id.as_str()) != device
+        || !a
+            .team_policy()
+            .is_some_and(|policy| policy.permits("read") && policy.permits("propose"))
+    {
+        return Err(Error::AppointmentScopeMismatch);
+    }
+    Ok(a.role_id)
+}
+
 fn grant_authority(
     connection: &Connection,
     grant: &str,

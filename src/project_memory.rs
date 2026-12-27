@@ -277,7 +277,7 @@ impl Ledger {
     }
 }
 
-fn project_case(
+pub(crate) fn project_case(
     db: &Connection,
     scope: &ProjectScope,
     now: i64,

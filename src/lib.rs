@@ -2,6 +2,7 @@ mod appointment;
 mod artifact;
 mod attention;
 mod budget;
+mod cache_candidate;
 mod claim;
 mod decision;
 mod execution;
@@ -23,6 +24,7 @@ pub use appointment::*;
 pub use artifact::*;
 pub use attention::*;
 pub use budget::*;
+pub use cache_candidate::*;
 pub use claim::*;
 pub use decision::*;
 pub use execution::*;
@@ -172,6 +174,7 @@ impl Ledger {
             tx.execute_batch(include_str!("wiki_access.sql"))?;
         }
         project_memory::install(&tx)?;
+        cache_candidate::install(&tx)?;
         team_wire::install(&tx)?;
         tx.execute_batch(
             "CREATE TABLE IF NOT EXISTS team_writes(
