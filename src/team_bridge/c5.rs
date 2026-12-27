@@ -144,6 +144,15 @@ struct PublicationClaim {
     evidence_id: i64,
 }
 
+impl SourceClaim {
+    fn publication_id(&self) -> Option<i64> {
+        match self {
+            Self::Version(_) => None,
+            Self::Publication(claim) => Some(claim.evidence_id),
+        }
+    }
+}
+
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Writer {
@@ -423,11 +432,21 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
             let context = writer_context(db, c, &owner, target, writer, &actor, now)?;
             if let Call::Opinion { read_id, value, .. } = call {
                 let result = db
-                    .record_cache_candidate_opinion(Some(&context), *read_id, *value)
+                    .record_cache_candidate_opinion_for_publication(
+                        Some(&context),
+                        *read_id,
+                        *value,
+                        target.source.publication_id(),
+                    )
                     .ok()??;
                 Some(json!({"status":"ok", "opinion":result}))
             } else {
-                let result = db.read_cache_candidate(Some(&context)).ok()??;
+                let result = db
+                    .read_cache_candidate_for_publication(
+                        Some(&context),
+                        target.source.publication_id(),
+                    )
+                    .ok()??;
                 Some(json!({"status":"ok", "receipt":result.receipt, "body":result.body}))
             }
         }
@@ -459,12 +478,15 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
                     ml: &pick.ml,
                 })
                 .collect();
-            db.prepare_cache_candidate_close(Some(&CacheCandidateClosePreparation {
-                plan: &target.plan,
-                binding,
-                selections: &selections,
-                now,
-            }))
+            db.prepare_cache_candidate_close_for_publication(
+                Some(&CacheCandidateClosePreparation {
+                    plan: &target.plan,
+                    binding,
+                    selections: &selections,
+                    now,
+                }),
+                target.source.publication_id(),
+            )
             .ok()?
             .then(|| json!({"status":"ok"}))
         }
@@ -473,7 +495,15 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
             if close.plan != target.plan {
                 return None;
             }
-            db.confirm_cache_candidate_close(Some(close))
+            let publication = target.source.publication_id().map(|evidence_id| {
+                crate::CacheCandidateClosePublication {
+                    owner: &owner,
+                    project: &target.project,
+                    evidence_id,
+                    now,
+                }
+            });
+            db.confirm_cache_candidate_close_for_publication(Some(close), publication)
                 .ok()?
                 .then(|| json!({"status":"ok"}))
         }

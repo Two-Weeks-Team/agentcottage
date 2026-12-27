@@ -97,6 +97,12 @@ struct Binding {
     source: ResolvedSource,
 }
 
+impl Binding {
+    fn matches_publication(&self, publication: Option<i64>) -> bool {
+        publication.is_none_or(|id| self.evidence == id)
+    }
+}
+
 impl Ledger {
     /// Delivers only the current source of the authenticated candidate plan.
     /// A repeat under the same binding preserves the first delivery time.
@@ -104,9 +110,21 @@ impl Ledger {
         &mut self,
         context: Option<&CacheCandidateReadContext<'_>>,
     ) -> Result<Option<CacheCandidateRead>, Error> {
+        self.read_cache_candidate_for_publication(context, None)
+    }
+
+    /// The parent's exact source identity is checked in the read receipt's
+    /// write transaction. An earlier lookup is not sufficient to pin it.
+    pub fn read_cache_candidate_for_publication(
+        &mut self,
+        context: Option<&CacheCandidateReadContext<'_>>,
+        publication: Option<i64>,
+    ) -> Result<Option<CacheCandidateRead>, Error> {
         let Some(c) = context else { return Ok(None) };
         let tx = self.write_transaction()?;
-        let Some(binding) = current_binding(&tx, c)? else {
+        let Some(binding) =
+            current_binding(&tx, c)?.filter(|binding| binding.matches_publication(publication))
+        else {
             return Ok(None);
         };
         tx.execute(

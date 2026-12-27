@@ -70,6 +70,15 @@ pub struct CacheCandidateCommittedClose {
     pub closed_at_ms: i64,
 }
 
+/// The trusted parent's exact shared source for a close confirmation.
+#[derive(Clone, Copy)]
+pub struct CacheCandidateClosePublication<'a> {
+    pub owner: &'a FixtureCaller,
+    pub project: &'a ProjectScope,
+    pub evidence_id: i64,
+    pub now: i64,
+}
+
 /// Current host authorization for reusing specific authors in the next
 /// active task. A past author session is neither needed nor renewed here.
 #[derive(Clone, Copy)]
@@ -195,6 +204,7 @@ fn encode<T: Serialize>(value: &T) -> Result<String, Error> {
 fn prepared_links(
     db: &Connection,
     input: &CacheCandidateClosePreparation<'_>,
+    publication: Option<i64>,
 ) -> Result<Option<Vec<Link>>, Error> {
     let mut links = Vec::new();
     let mut prior = Vec::new();
@@ -203,7 +213,9 @@ fn prepared_links(
         if c.plan != input.plan || c.now != input.now || pick.ml.plan != *input.plan {
             return Ok(None);
         }
-        let Some(binding) = authorized_binding(db, c)? else {
+        let Some(binding) =
+            authorized_binding(db, c)?.filter(|binding| binding.matches_publication(publication))
+        else {
             return Ok(None);
         };
         let Some(read) = receipt(db, c, &binding, Some(pick.read_id))? else {
@@ -281,6 +293,29 @@ fn exact_close(
     .then_some(seal))
 }
 
+fn close_publication_matches(
+    db: &Connection,
+    close: &CacheCandidateCommittedClose,
+    publication: CacheCandidateClosePublication<'_>,
+) -> Result<bool, Error> {
+    let case = project_memory::project_case(db, publication.project, publication.now)?;
+    decision::require_owner(&case, publication.owner)?;
+    let (current, _) = current_project_reference(db, &case, publication.now)?;
+    if current != publication.evidence_id || case.target != close.plan.target {
+        return Ok(false);
+    }
+    // An exact ML close must also preserve the source of every frozen read.
+    Ok(db.query_row(
+        "SELECT NOT EXISTS (
+           SELECT 1 FROM cache_candidate_close_links l
+           JOIN cache_candidate_reads r ON r.id=l.read_id
+           WHERE l.event=?1 AND r.evidence_id<>?2
+         )",
+        params![close.plan.event, current],
+        |row| row.get(0),
+    )?)
+}
+
 impl Ledger {
     /// Freeze exactly the selected, already recorded opinions before the ML
     /// transaction. This fence never opens a sealed plan again, including
@@ -288,6 +323,14 @@ impl Ledger {
     pub fn prepare_cache_candidate_close(
         &mut self,
         input: Option<&CacheCandidateClosePreparation<'_>>,
+    ) -> Result<bool, Error> {
+        self.prepare_cache_candidate_close_for_publication(input, None)
+    }
+
+    pub fn prepare_cache_candidate_close_for_publication(
+        &mut self,
+        input: Option<&CacheCandidateClosePreparation<'_>>,
+        publication: Option<i64>,
     ) -> Result<bool, Error> {
         let Some(input) = input else { return Ok(false) };
         let p = input.plan;
@@ -309,7 +352,7 @@ impl Ledger {
             return Ok(false);
         }
         let tx = self.write_transaction()?;
-        let Some(links) = prepared_links(&tx, input)? else {
+        let Some(links) = prepared_links(&tx, input, publication)? else {
             return Ok(false);
         };
         let plan = encode(p)?;
@@ -361,11 +404,27 @@ impl Ledger {
         &mut self,
         close: Option<&CacheCandidateCommittedClose>,
     ) -> Result<bool, Error> {
+        self.confirm_cache_candidate_close_for_publication(close, None)
+    }
+
+    pub fn confirm_cache_candidate_close_for_publication(
+        &mut self,
+        close: Option<&CacheCandidateCommittedClose>,
+        publication: Option<CacheCandidateClosePublication<'_>>,
+    ) -> Result<bool, Error> {
         let Some(close) = close else { return Ok(false) };
         let tx = self.write_transaction()?;
         let Some(seal) = exact_close(&tx, close)? else {
             return Ok(false);
         };
+        if let Some(publication) = publication {
+            match close_publication_matches(&tx, close, publication) {
+                Ok(true) => {}
+                Ok(false) => return Ok(false),
+                Err(error) if unavailable(&error) => return Ok(false),
+                Err(error) => return Err(error),
+            }
+        }
         if let Some(id) = seal.close_id {
             return Ok(id == close.id && seal.closed_at_ms == Some(close.closed_at_ms));
         }

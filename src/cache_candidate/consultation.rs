@@ -71,6 +71,7 @@ pub(crate) struct Exchange<'a> {
     pub(crate) review: CacheCandidateReadContext<'a>,
     pub(crate) research_read_id: i64,
     pub(crate) review_read_id: i64,
+    pub(crate) publication: Option<i64>,
     // The paired parent attests the current permission to share this opinion
     // with this recipient in addition to the ordinary C5 source permission.
     pub(crate) permission: &'a Permission,
@@ -255,6 +256,7 @@ fn participants(
     };
     if a.role != "researcher"
         || b.role != "reviewer"
+        || !a.matches_publication(x.publication)
         || a.evidence != b.evidence
         || x.research_read_id == x.review_read_id
     {
@@ -299,3 +301,6 @@ fn load(db: &Connection, exchange: &Exchange<'_>) -> rusqlite::Result<Option<Rec
     )
     .optional()
 }
+
+#[cfg(test)]
+mod same_source_tests;

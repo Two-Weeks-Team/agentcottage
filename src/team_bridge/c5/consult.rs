@@ -47,6 +47,7 @@ pub(super) fn dispatch(
         review,
         research_read_id: input.research_read_id,
         review_read_id: input.review_read_id,
+        publication: target.source.publication_id(),
         permission,
         planning: c.phase == Phase::Planning,
     };

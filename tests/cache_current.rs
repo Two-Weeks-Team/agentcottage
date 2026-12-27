@@ -453,3 +453,385 @@ fn resume_does_not_accept_identical_publication_or_same_actor_replacement() {
                          "current_read":accepted["receipt"]["id"]})
     );
 }
+
+// Split the existing parent's read-only preflight from the product write so
+// the legitimate publisher can commit in between. No timing or daemon hook.
+#[test]
+fn product_write_must_not_read_a_republication_seen_after_preflight() {
+    let mut f = Fixture::new();
+    let before = f.publication(11);
+    let actor = caller("viewer");
+    let writer =
+        f.c.db
+            .appointment_status(&actor, "assign-researcher")
+            .unwrap()
+            .authority;
+    let plan = f.plan.clone();
+    let project = f.project.clone();
+    let context = CacheCandidateReadContext {
+        plan: &plan,
+        project: &project,
+        source: before.version,
+        actor: &actor,
+        appointment: &writer,
+        grant_id: "g",
+        device: "mac-a",
+        physical_id: "workspace",
+        session: "research-current",
+        session_window: window(10, 160),
+        now: 12,
+    };
+    f.identical_republish(12);
+    let after = f.publication(12);
+    assert_eq!(before.version, after.version);
+    assert_ne!(before.evidence_id, after.evidence_id);
+    let result =
+        f.c.db
+            .read_cache_candidate_for_publication(Some(&context), Some(before.evidence_id))
+            .unwrap();
+    println!(
+        "republication before={} after={} read={:?}",
+        before.evidence_id,
+        after.evidence_id,
+        result.as_ref().map(|r| r.receipt.evidence_id)
+    );
+    assert!(
+        result.is_none(),
+        "old pinned request wrote the new publication"
+    );
+    assert_eq!(f.c.count("cache_candidate_reads"), 0);
+}
+
+fn write_context<'a>(
+    plan: &'a CacheCandidatePlan,
+    project: &'a ProjectScope,
+    source: SourceVersion,
+    owner: &'a FixtureCaller,
+    writer: &'a AppointmentAuthority,
+    now: i64,
+) -> CacheCandidateReadContext<'a> {
+    CacheCandidateReadContext {
+        plan,
+        project,
+        source,
+        actor: owner,
+        appointment: writer,
+        grant_id: "g",
+        device: "mac-a",
+        physical_id: "workspace",
+        session: "research-current",
+        session_window: window(10, 160),
+        now,
+    }
+}
+
+fn prepare_payload(
+    plan: &CacheCandidatePlan,
+    read: &CacheCandidateReadReceipt,
+) -> (CacheCandidateCloseBinding, CacheCandidateMlContribution) {
+    (
+        CacheCandidateCloseBinding {
+            execution: "same-source-execution".into(),
+            executor: "fixture-executor".into(),
+            session_digest: [3; 32],
+            phone_row: CacheCandidatePhoneRow {
+                offer: "fixture-offer".into(),
+                index: 0,
+                selection: "a".repeat(64),
+            },
+        },
+        CacheCandidateMlContribution {
+            evidence_id: "synthetic-ml-forecast".into(),
+            plan: plan.clone(),
+            seen_basis: plan.basis.clone(),
+            author: read.author.clone(),
+            role: "owner".into(),
+            session_digest: read.session_digest,
+            value: CacheCandidateOpinion::Forecast {
+                forecast_bytes: 4096,
+            },
+            at_ms: 100,
+        },
+    )
+}
+
+#[test]
+fn opinion_and_prepare_compare_the_requested_publication_even_with_a_current_receipt() {
+    let mut f = Fixture::new();
+    let old = f.publication(11);
+    let actor = caller("viewer");
+    let authority =
+        f.c.db
+            .appointment_status(&actor, "assign-researcher")
+            .unwrap()
+            .authority;
+    let plan = f.plan.clone();
+    let project = f.project.clone();
+    let ctx = write_context(&plan, &project, old.version, &actor, &authority, 12);
+    f.identical_republish(12);
+    let current = f.publication(12);
+    assert_eq!(old.version, current.version);
+    let receipt =
+        f.c.db
+            .read_cache_candidate_for_publication(Some(&ctx), Some(current.evidence_id))
+            .unwrap()
+            .unwrap()
+            .receipt;
+    let value = CacheCandidateOpinion::Forecast {
+        forecast_bytes: 4096,
+    };
+    assert!(
+        f.c.db
+            .record_cache_candidate_opinion_for_publication(
+                Some(&ctx),
+                receipt.id,
+                value,
+                Some(old.evidence_id)
+            )
+            .unwrap()
+            .is_none()
+    );
+    assert_eq!(f.c.count("cache_candidate_opinions"), 0);
+    let opinion =
+        f.c.db
+            .record_cache_candidate_opinion_for_publication(
+                Some(&ctx),
+                receipt.id,
+                value,
+                Some(current.evidence_id),
+            )
+            .unwrap();
+    assert!(opinion.is_some());
+    assert_eq!(
+        f.c.db
+            .record_cache_candidate_opinion_for_publication(
+                Some(&ctx),
+                receipt.id,
+                value,
+                Some(current.evidence_id)
+            )
+            .unwrap(),
+        opinion
+    );
+    assert_eq!(f.c.count("cache_candidate_opinions"), 1);
+
+    let (binding, ml) = prepare_payload(&plan, &receipt);
+    let picks = [CacheCandidateCloseSelection {
+        context: &ctx,
+        read_id: receipt.id,
+        ml: &ml,
+    }];
+    let prepare = CacheCandidateClosePreparation {
+        plan: &plan,
+        binding: &binding,
+        selections: &picks,
+        now: 12,
+    };
+    assert!(
+        !f.c.db
+            .prepare_cache_candidate_close_for_publication(Some(&prepare), Some(old.evidence_id))
+            .unwrap()
+    );
+    assert_eq!(f.c.count("cache_candidate_close_seals"), 0);
+    assert!(
+        f.c.db
+            .prepare_cache_candidate_close_for_publication(
+                Some(&prepare),
+                Some(current.evidence_id)
+            )
+            .unwrap()
+    );
+    assert!(
+        f.c.db
+            .prepare_cache_candidate_close_for_publication(
+                Some(&prepare),
+                Some(current.evidence_id)
+            )
+            .unwrap()
+    );
+    assert_eq!(f.c.count("cache_candidate_close_seals"), 1);
+    assert_eq!(f.c.count("cache_candidate_close_links"), 1);
+    f.c.no_effect();
+}
+
+#[test]
+fn confirm_rejects_a_replaced_publication_and_a_seal_from_another_publication() {
+    for renew_before_confirm in [false, true] {
+        let mut f = Fixture::new();
+        let original = f.publication(11);
+        let actor = caller("viewer");
+        let authority =
+            f.c.db
+                .appointment_status(&actor, "assign-researcher")
+                .unwrap()
+                .authority;
+        let plan = f.plan.clone();
+        let project = f.project.clone();
+        let ctx = write_context(&plan, &project, original.version, &actor, &authority, 12);
+        let read =
+            f.c.db
+                .read_cache_candidate_for_publication(Some(&ctx), Some(original.evidence_id))
+                .unwrap()
+                .unwrap()
+                .receipt;
+        let (binding, ml) = prepare_payload(&plan, &read);
+        f.c.db
+            .record_cache_candidate_opinion_for_publication(
+                Some(&ctx),
+                read.id,
+                ml.value,
+                Some(original.evidence_id),
+            )
+            .unwrap()
+            .unwrap();
+        let picks = [CacheCandidateCloseSelection {
+            context: &ctx,
+            read_id: read.id,
+            ml: &ml,
+        }];
+        assert!(
+            f.c.db
+                .prepare_cache_candidate_close_for_publication(
+                    Some(&CacheCandidateClosePreparation {
+                        plan: &plan,
+                        binding: &binding,
+                        selections: &picks,
+                        now: 12,
+                    }),
+                    Some(original.evidence_id)
+                )
+                .unwrap()
+        );
+        let close = CacheCandidateCommittedClose {
+            id: "synthetic-commit".into(),
+            plan,
+            binding,
+            evidence_ids: vec![ml.evidence_id],
+            closed_at_ms: 110,
+        };
+        let scope = |id| {
+            Some(CacheCandidateClosePublication {
+                owner: &actor,
+                project: &project,
+                evidence_id: id,
+                now: 14,
+            })
+        };
+        if renew_before_confirm {
+            f.identical_republish(13);
+            let next = f.publication(14);
+            assert_eq!(original.version, next.version);
+            assert!(
+                !f.c.db
+                    .confirm_cache_candidate_close_for_publication(
+                        Some(&close),
+                        scope(original.evidence_id)
+                    )
+                    .unwrap()
+            );
+            assert!(
+                !f.c.db
+                    .confirm_cache_candidate_close_for_publication(
+                        Some(&close),
+                        scope(next.evidence_id)
+                    )
+                    .unwrap()
+            );
+        } else {
+            assert!(
+                f.c.db
+                    .confirm_cache_candidate_close_for_publication(
+                        Some(&close),
+                        scope(original.evidence_id)
+                    )
+                    .unwrap()
+            );
+            assert!(
+                f.c.db
+                    .confirm_cache_candidate_close_for_publication(
+                        Some(&close),
+                        scope(original.evidence_id)
+                    )
+                    .unwrap()
+            );
+        }
+        let db = rusqlite::Connection::open_with_flags(
+            f.c.dir.path().join("team.sqlite3"),
+            rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY,
+        )
+        .unwrap();
+        let stored: Option<String> = db
+            .query_row(
+                "SELECT close_id FROM cache_candidate_close_seals",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(
+            stored.as_deref(),
+            (!renew_before_confirm).then_some("synthetic-commit")
+        );
+        f.c.no_effect();
+    }
+}
+
+#[test]
+fn shared_source_withdrawal_and_registration_reissue_preserve_parent_boundaries() {
+    let mut f = Fixture::new();
+    let source = f.publication(11);
+    let first = f.read(&f.research, 11, source.evidence_id);
+    assert_eq!(first["status"], "ok");
+    assert_eq!(f.read(&f.research, 12, source.evidence_id), first);
+
+    let mut reregistered = context();
+    reregistered["registration"]["generation"] = json!(2);
+    reregistered["consent"]["registration_generation"] = json!(2);
+    let old = f.target(json!({"evidence_id":source.evidence_id}));
+    let bytes = f.snapshot();
+    assert_eq!(
+        f.call(
+            &f.research,
+            "read",
+            13,
+            reregistered.clone(),
+            json!({"target":old,"writer":f.research})
+        ),
+        [json!({"status":"unavailable"})]
+    );
+    assert_eq!(f.snapshot(), bytes);
+
+    let mut next = old;
+    next["plan"]["registration"] = json!("current-fixture.2.1.9");
+    next["plan"]["event"] = json!("fixture-new-registration");
+    let mut writer = f.research.clone();
+    writer["session_id"] = json!("research-reregistered");
+    let accepted = f.call(
+        &writer,
+        "read",
+        14,
+        reregistered.clone(),
+        json!({"target":next,"writer":writer}),
+    );
+    assert_eq!(accepted[0]["status"], "ok");
+    assert_ne!(accepted[0]["receipt"]["id"], first["receipt"]["id"]);
+    assert_eq!(accepted[0]["receipt"]["evidence_id"], source.evidence_id);
+
+    f.c.db
+        .forget_project_memory(&caller("source"), &f.project, 15)
+        .unwrap();
+    let bytes = f.snapshot();
+    assert_eq!(
+        f.call(
+            &writer,
+            "read",
+            16,
+            reregistered,
+            json!({"target":next,"writer":writer})
+        ),
+        [json!({"status":"unavailable"})]
+    );
+    f.deny_read(&f.research, 16, source.evidence_id);
+    assert_eq!(f.snapshot(), bytes);
+    assert_eq!(f.c.count("cache_candidate_reads"), 2);
+    f.c.no_effect();
+}

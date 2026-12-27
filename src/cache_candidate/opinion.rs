@@ -91,9 +91,21 @@ impl Ledger {
         read_id: i64,
         value: CacheCandidateOpinion,
     ) -> Result<Option<CacheCandidateOpinionReceipt>, Error> {
+        self.record_cache_candidate_opinion_for_publication(context, read_id, value, None)
+    }
+
+    pub fn record_cache_candidate_opinion_for_publication(
+        &mut self,
+        context: Option<&CacheCandidateReadContext<'_>>,
+        read_id: i64,
+        value: CacheCandidateOpinion,
+        publication: Option<i64>,
+    ) -> Result<Option<CacheCandidateOpinionReceipt>, Error> {
         let Some(c) = context else { return Ok(None) };
         let tx = self.write_transaction()?;
-        let Some(binding) = current_binding(&tx, c)? else {
+        let Some(binding) =
+            current_binding(&tx, c)?.filter(|binding| binding.matches_publication(publication))
+        else {
             return Ok(None);
         };
         let Some(read) = receipt(&tx, c, &binding, Some(read_id))? else {
