@@ -1,0 +1,9 @@
+{
+  "binding": {"provider":"claude", "model":"synthetic-a", "path":"root-a"},
+  "changes": {"provider":"codex", "model":"synthetic-b", "path":"root-b"},
+  "prompt": {"jsonrpc":"2.0","id":21,"method":"session/prompt","params":{"sessionId":"isolated","prompt":[{"type":"text","text":"Review schedule.md"}]}},
+  "cancel": {"jsonrpc":"2.0","method":"session/cancel","params":{"sessionId":"isolated"}},
+  "cancelled": {"jsonrpc":"2.0","id":21,"result":{"stopReason":"cancelled"}},
+  "next": {"jsonrpc":"2.0","id":22,"method":"session/prompt","params":{"sessionId":"isolated","prompt":[{"type":"text","text":"Review the schedule again"}]}},
+  "completed": {"jsonrpc":"2.0","id":22,"result":{"stopReason":"end_turn"}}
+}
