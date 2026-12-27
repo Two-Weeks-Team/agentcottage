@@ -44,6 +44,7 @@ enum Protocol {
 enum Action {
     Source,
     CheckInputs,
+    PrepareReceipt,
     PrepareSource,
     Read,
     Opinion,
@@ -214,6 +215,10 @@ enum Call {
         plan: CacheCandidatePlan,
         preparation: Box<setup::Preparation>,
     },
+    PrepareReceipt {
+        plan: CacheCandidatePlan,
+        preparation: Box<setup::Preparation>,
+    },
     PrepareSource {
         plan: CacheCandidatePlan,
         preparation: Box<setup::Preparation>,
@@ -258,6 +263,7 @@ impl Call {
         match self {
             Self::Source { .. } => (Action::Source, Phase::Planning, true),
             Self::CheckInputs { .. } => (Action::CheckInputs, Phase::Planning, true),
+            Self::PrepareReceipt { .. } => (Action::PrepareReceipt, Phase::Planning, true),
             Self::PrepareSource { .. } => (Action::PrepareSource, Phase::Planning, true),
             Self::Read { .. } => (Action::Read, Phase::Planning, false),
             Self::Opinion { .. } => (Action::Opinion, Phase::Planning, false),
@@ -504,8 +510,9 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
     if let Call::CloseReceipt { target, close } = call {
         return close_receipt(c, &owner, target, close, now);
     }
-    if let Call::CheckInputs { plan, preparation } | Call::PrepareSource { plan, preparation } =
-        call
+    if let Call::CheckInputs { plan, preparation }
+    | Call::PrepareSource { plan, preparation }
+    | Call::PrepareReceipt { plan, preparation } = call
     {
         return setup::respond(parent, c, &owner, plan, preparation, now, action);
     }
@@ -614,7 +621,7 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
                 .ok()?
                 .then(|| json!({"status":"ok"}))
         }
-        Call::CloseReceipt { .. } => None,
+        Call::CloseReceipt { .. } | Call::PrepareReceipt { .. } => None,
         Call::Citations {
             origin,
             next,

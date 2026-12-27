@@ -64,6 +64,8 @@ Before the first publication, the paired parent can send `check_inputs` with the
 
 The first successful preparation installs the C5 tables and write fences on a pre-C5 ledger in the same transaction as the case and its publication. Version 11 advances to version 12 when the first project case is bound. Versions 12 through 14 keep their version. A denied request or failed publication leaves the original ledger intact. A partial C5 schema or a conflicting case holds preparation. Keep that file and its receipts together for inspection.
 
+If the parent only retained the original reservation and cannot tell whether the first preparation ran, use `prepare_receipt` with the original plan and preparation on the private control pipe. A `recorded` reply returns the original publication ID and version while that exact publication and the original authorities are still current. An `unavailable` reply leaves the reservation on hold. This action never prepares a publication or writes to the ledger.
+
 If the first reply is lost, retry `prepare_source` through a newly verified session with the same original preparation and current authority. Use the returned publication ID and version for that plan. This retry does not depend on `check_inputs`. The read-only `source` action looks up the current publication and can return `unavailable` before preparation or once the plan is sealed.
 
 ### Recover a C5 close with its original publication

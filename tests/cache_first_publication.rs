@@ -449,3 +449,265 @@ fn first_publication_check_and_unread_reply_recovery_are_distinct() {
     assert_eq!(f.bytes(), published);
     assert_eq!(f.counts(MUTABLE), [1, 1, 1, 1, 1, 0, 0, 0]);
 }
+
+fn prepare_receipt(
+    f: &Fixture,
+    parent: &Value,
+    context: &Value,
+    plan: &Value,
+    preparation: &Value,
+) -> Vec<Value> {
+    f.call(
+        parent,
+        context,
+        15,
+        "prepare_receipt",
+        json!({"action":"prepare_receipt","plan":plan,"preparation":preparation}),
+    )
+}
+
+#[test]
+fn prepare_receipt_recovers_a_reserved_request_only_after_recording() {
+    let f = Fixture::new();
+    let first = Fixture::parent("first-owner");
+    let reopened = Fixture::parent("receipt-owner");
+    let context = Fixture::context();
+    let plan = &f.target["plan"];
+    let unavailable = [json!({"status":"unavailable"})];
+    let before = f.bytes();
+    let authorities = f.counts(AUTHORITIES);
+
+    // The parent has a reservation and has not sent the first request yet.
+    assert_eq!(
+        check_inputs(&f, &reopened, &context, 11, plan, &f.preparation),
+        [json!({"status":"ok"})]
+    );
+    assert_eq!(
+        prepare_receipt(&f, &reopened, &context, plan, &f.preparation),
+        unavailable
+    );
+    assert_eq!(f.counts(MUTABLE), [0; 8]);
+    assert_eq!(f.bytes(), before);
+
+    // Let the fixture deliver a normal preparation but leave the simulated
+    // parent's durable state at reserved. The new child has only its intent.
+    let first_reply = f.prepare(&first, &context, 12, f.preparation.clone());
+    assert_eq!(first_reply[0]["status"], "ok");
+    let mut current_proof = f.preparation.clone();
+    current_proof["source"]["session_id"] = json!("receipt-publisher");
+    let recorded = [json!({"status":"recorded","publication":first_reply[0]["publication"]})];
+    let published = f.bytes();
+
+    // An idle writer can hold SQLite's write reservation while the receipt
+    // reads the committed state. Re-running a write transaction cannot do this.
+    let writer = rusqlite::Connection::open(f.dir.path().join("team.sqlite3")).unwrap();
+    writer.execute_batch("BEGIN IMMEDIATE").unwrap();
+    assert_eq!(
+        prepare_receipt(&f, &reopened, &context, plan, &current_proof),
+        recorded
+    );
+    writer.execute_batch("ROLLBACK").unwrap();
+
+    assert_eq!(f.bytes(), published);
+    assert_eq!(f.counts(MUTABLE), [1, 1, 1, 1, 1, 0, 0, 0]);
+    assert_eq!(f.counts(AUTHORITIES), authorities);
+}
+
+#[test]
+fn prepare_receipt_holds_changed_intent_and_current_scope() {
+    let f = Fixture::new();
+    let owner = Fixture::parent("receipt-owner");
+    let context = Fixture::context();
+    let plan = &f.target["plan"];
+    let denied = [json!({"status":"unavailable"})];
+    assert_eq!(
+        f.prepare(&owner, &context, 12, f.preparation.clone())[0]["status"],
+        "ok"
+    );
+    let before = f.bytes();
+
+    for altered in [
+        ("max_source_age", json!(549)),
+        ("target", json!("other.md")),
+    ] {
+        let mut scope = f.preparation.clone();
+        scope["consent"][altered.0] = altered.1;
+        assert_eq!(prepare_receipt(&f, &owner, &context, plan, &scope), denied);
+    }
+
+    let mut altered = f.preparation.clone();
+    altered["source"]["publisher"] = json!("different-source");
+    assert_eq!(
+        prepare_receipt(&f, &owner, &context, plan, &altered),
+        denied
+    );
+    let body = "different approved observation";
+    altered = f.preparation.clone();
+    altered["source"]["body"] = json!(body);
+    altered["source"]["digest"] = json!(Sha256::digest(body.as_bytes()).as_slice());
+    assert_eq!(
+        prepare_receipt(&f, &owner, &context, plan, &altered),
+        denied
+    );
+
+    let mut re_registered = context.clone();
+    re_registered["registration"]["generation"] = json!(2);
+    re_registered["consent"]["registration_generation"] = json!(2);
+    let mut new_plan = plan.clone();
+    new_plan["registration"] = json!(format!("setup-reg.2.1.{}", UNIX + 5));
+    altered = f.preparation.clone();
+    altered["consent"]["registration"] = new_plan["registration"].clone();
+    assert_eq!(
+        prepare_receipt(&f, &owner, &re_registered, &new_plan, &altered),
+        denied
+    );
+
+    let mut expired = context.clone();
+    expired["consent"]["window"]["until"] = json!(UNIX + 15);
+    assert_eq!(
+        prepare_receipt(&f, &owner, &expired, plan, &f.preparation),
+        denied
+    );
+    let mut wrong_device = owner.clone();
+    wrong_device["physical_id"] = json!("other-workspace");
+    assert_eq!(
+        prepare_receipt(&f, &wrong_device, &context, plan, &f.preparation),
+        denied
+    );
+    let mut wrong_owner = owner.clone();
+    wrong_owner["actor_id"] = json!("another-owner");
+    assert_eq!(
+        prepare_receipt(&f, &wrong_owner, &context, plan, &f.preparation),
+        denied
+    );
+    assert_eq!(f.bytes(), before);
+    assert_eq!(f.counts(MUTABLE), [1, 1, 1, 1, 1, 0, 0, 0]);
+}
+
+#[test]
+fn prepare_receipt_requires_the_original_live_grant_and_appointment() {
+    use agent_collaboration_baseline::{AppointmentFence, AppointmentSpec, VerifiedConnection};
+
+    let f = Fixture::new();
+    let first = Fixture::parent("first-owner");
+    let next = Fixture::parent("receipt-owner");
+    let context = Fixture::context();
+    let plan = &f.target["plan"];
+    let denied = [json!({"status":"unavailable"})];
+    let original = f.prepare(&first, &context, 12, f.preparation.clone());
+    let mut ledger = Ledger::open_existing(f.dir.path().join("team.sqlite3")).unwrap();
+    ledger
+        .revoke_wiki_access_at(&caller(PUBLISHER), REVIEW_GRANT, UNIX + 13)
+        .unwrap();
+    let after_revocation = f.bytes();
+    // Current-source lookup still resolves the original ID with the owner's
+    // read grant, even though the originally named reviewer grant is revoked.
+    assert_eq!(f.source(&next, 14), original);
+    assert_eq!(
+        prepare_receipt(&f, &next, &context, plan, &f.preparation),
+        denied
+    );
+    assert_eq!(f.bytes(), after_revocation);
+
+    let g = Fixture::new();
+    assert_eq!(
+        g.prepare(&first, &context, 12, g.preparation.clone())[0]["status"],
+        "ok"
+    );
+    ledger = Ledger::open_existing(g.dir.path().join("team.sqlite3")).unwrap();
+    let owner = caller(OWNER);
+    let reviewer = g.preparation["reviewer"]["appointment"]["appointment_id"]
+        .as_str()
+        .unwrap();
+    let cutoff = ledger
+        .fence_appointment(&owner, reviewer, AppointmentFence::Offboard, UNIX + 13)
+        .unwrap();
+    ledger
+        .acknowledge_appointment_connector(&caller("setup-test-link"), &cutoff, UNIX + 13)
+        .unwrap();
+    let successor = ledger
+        .appoint_team(
+            &owner,
+            &AppointmentSpec {
+                id: "replacement-reviewer".into(),
+                role_id: "reviewer".into(),
+                principal: REVIEWER.into(),
+                connector: "setup-test-link".into(),
+                window: window(14, 600),
+            },
+            &VerifiedConnection::from_trusted_adapter(
+                caller(REVIEWER),
+                caller("setup-test-link"),
+                DEVICE,
+                UNIX + 600,
+                &["read", "propose"],
+            ),
+            0,
+            UNIX + 14,
+        )
+        .unwrap();
+    drop(ledger);
+    let after_replacement = g.bytes();
+    let mut amended = g.preparation.clone();
+    amended["reviewer"]["appointment"] = json!(successor);
+    for input in [&g.preparation, &amended] {
+        assert_eq!(prepare_receipt(&g, &next, &context, plan, input), denied);
+    }
+    assert_eq!(g.bytes(), after_replacement);
+    assert_eq!(g.counts(MUTABLE), [1, 1, 1, 1, 1, 0, 0, 0]);
+}
+
+#[test]
+fn prepare_receipt_does_not_adopt_the_current_republication_or_correction() {
+    for corrected in [false, true] {
+        let f = Fixture::new();
+        let parent = Fixture::parent("first-owner");
+        let next = Fixture::parent("receipt-owner");
+        let context = Fixture::context();
+        let plan = &f.target["plan"];
+        let original = f.prepare(&parent, &context, 12, f.preparation.clone());
+        assert_eq!(original[0]["publication"]["evidence_id"], 1);
+        let mut ledger = Ledger::open_existing(f.dir.path().join("team.sqlite3")).unwrap();
+        let publisher = caller(PUBLISHER);
+        let mut current = observation();
+        if corrected {
+            current.revision = 2;
+            current.observed_at = UNIX + 13;
+            current.effective = window(13, 600);
+            current.body = "corrected synthetic observation".into();
+            ledger.record_source(&publisher, &current).unwrap();
+            ledger
+                .correct_project_source(&publisher, &project(), 1, &current, UNIX + 13)
+                .unwrap();
+        } else {
+            ledger
+                .share_project_source(
+                    &publisher,
+                    &project(),
+                    MemoryKind::Shared,
+                    &current,
+                    UNIX + 13,
+                )
+                .unwrap();
+        }
+        drop(ledger);
+        let before = f.bytes();
+        let current = f.source(&next, 14);
+        assert_eq!(current[0]["publication"]["evidence_id"], 2);
+        if !corrected {
+            assert_eq!(
+                current[0]["publication"]["version"],
+                original[0]["publication"]["version"]
+            );
+        }
+        assert_eq!(
+            prepare_receipt(&f, &next, &context, plan, &f.preparation),
+            [json!({"status":"unavailable"})]
+        );
+        assert_eq!(f.bytes(), before);
+        assert_eq!(
+            f.counts(MUTABLE),
+            [1, 1, 1 + i64::from(corrected), 2, 1, 0, 0, 0]
+        );
+    }
+}

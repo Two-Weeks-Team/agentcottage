@@ -1,4 +1,4 @@
-//! First-publication input checks and preparation on the paired owner's private pipe.
+//! First-publication checks, preparation, and receipts on the paired owner's private pipe.
 
 use super::{
     Action, CacheCandidateParentSource, Context, Parent, Value, identifier, json, publication,
@@ -133,13 +133,13 @@ pub(super) fn respond(
         researcher: input.researcher.bind(&researcher),
         reviewer: input.reviewer.bind(&reviewer),
     };
-    match action {
+    let (status, result) = match action {
         Action::CheckInputs => {
             let ledger = super::super::open_readback_ledger().ok()?;
             ledger
                 .check_cache_candidate_inputs(owner, &publisher, &request, now)
                 .ok()?;
-            Some(json!({"status":"ok"}))
+            return Some(json!({"status":"ok"}));
         }
         Action::PrepareSource => {
             // Do not initialize or migrate before the atomic preparation.
@@ -147,12 +147,20 @@ pub(super) fn respond(
             let result = ledger
                 .setup_cache_candidate(owner, &publisher, &request, || now)
                 .ok()?;
-            let source = CacheCandidateParentSource {
-                evidence_id: result.evidence_id,
-                version: result.version,
-            };
-            Some(json!({"status":"ok", "publication":publication(source)}))
+            ("ok", result)
         }
-        _ => None,
-    }
+        Action::PrepareReceipt => {
+            let ledger = super::super::open_readback_ledger().ok()?;
+            let result = ledger
+                .cache_candidate_prepare_receipt(owner, &publisher, &request, now)
+                .ok()?;
+            ("recorded", result)
+        }
+        _ => return None,
+    };
+    let source = CacheCandidateParentSource {
+        evidence_id: result.evidence_id,
+        version: result.version,
+    };
+    Some(json!({"status":status, "publication":publication(source)}))
 }

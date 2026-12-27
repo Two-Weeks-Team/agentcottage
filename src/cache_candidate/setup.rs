@@ -3,7 +3,7 @@ use crate::{
     AppointmentAuthority, CaseSpec, Error, FixtureCaller, Ledger, ProjectScope, SourceObservation,
     SourceVersion, Window, appointment, decision, project_memory, sha256, team_wire, wiki,
 };
-use rusqlite::{OptionalExtension, Transaction, params};
+use rusqlite::{Connection, OptionalExtension, Transaction, params};
 use serde::Serialize;
 use serde_json::json;
 use std::num::NonZeroU64;
@@ -61,11 +61,7 @@ impl Ledger {
     ) -> Result<(), Error> {
         setup.verify_input(owner, publisher, now)?;
         let tx = self.connection.unchecked_transaction()?;
-        let version: i64 = tx.pragma_query_value(None, "user_version", |row| row.get(0))?;
-        if !(crate::TEAM_SCHEMA_VERSION..=crate::ACCEPTED_HANDOFF_SCHEMA_VERSION).contains(&version)
-        {
-            return Err(Error::UnsupportedSchema(version));
-        }
+        require_readback_schema(&tx)?;
         let case_exists: bool = tx.query_row(
             "SELECT EXISTS(SELECT 1 FROM decision_cases WHERE id=?1)",
             [&setup.case.scope.case_id],
@@ -81,6 +77,35 @@ impl Ledger {
             max_source_age: setup.case.max_source_age,
         };
         setup.require_named_inputs(&tx, owner, &prospective, now)
+    }
+
+    /// Read the receipt for an already recorded preparation in one snapshot.
+    /// The parent supplies current authority and the original preparation.
+    #[cfg(unix)]
+    pub(crate) fn cache_candidate_prepare_receipt(
+        &self,
+        owner: &FixtureCaller,
+        publisher: &FixtureCaller,
+        setup: &CacheCandidateSetup<'_>,
+        now: i64,
+    ) -> Result<CacheCandidateSetupReceipt, Error> {
+        setup.verify_input(owner, publisher, now)?;
+        let tx = self.connection.unchecked_transaction()?;
+        require_readback_schema(&tx)?;
+        let binding = setup.binding(owner, publisher);
+        let evidence_id = existing_publication(&tx, &setup.project.wiki.case_id, &binding)?
+            .ok_or(Error::CaseDenied)?;
+        let case = project_memory::project_case(&tx, setup.project, now)?;
+        setup.require_named_inputs(&tx, owner, &case, now)?;
+        if history::is_sealed(&tx, setup.plan)? {
+            return Err(Error::CaseDenied);
+        }
+        let version = current_publication_version(&tx, &case, evidence_id, now)?;
+        Ok(CacheCandidateSetupReceipt {
+            evidence_id,
+            version,
+            created: false,
+        })
     }
 
     /// Register and publish one investigation atomically on the local owner
@@ -99,22 +124,8 @@ impl Ledger {
         setup.verify_input(owner, publisher, now)?;
         let case_id = &setup.project.wiki.case_id;
         let binding = setup.binding(owner, publisher);
-        let existing: Option<([u8; 32], i64)> =
-            if tx.table_exists(None, "cache_candidate_setups")? {
-                tx.query_row(
-                    "SELECT binding,evidence_id FROM cache_candidate_setups WHERE case_id=?1",
-                    [case_id],
-                    |r| Ok((r.get(0)?, r.get(1)?)),
-                )
-                .optional()?
-            } else {
-                None
-            };
-        if let Some((saved, _)) = existing {
-            if saved != binding {
-                return Err(Error::RequestConflict);
-            }
-        } else {
+        let existing = existing_publication(&tx, case_id, &binding)?;
+        if existing.is_none() {
             Self::create_case_on(&tx, owner, setup.case)?;
             Self::bind_case_on(&tx, owner, setup.project, now)?;
         }
@@ -125,16 +136,13 @@ impl Ledger {
             return Err(Error::CaseDenied);
         }
 
-        let publication = if let Some((_, evidence_id)) = existing {
+        let publication = if let Some(evidence_id) = existing {
             evidence_id
         } else {
             decision::record_source_in(&tx, publisher, setup.observation)?;
             Self::publish_reference_on(&tx, publisher, setup.project, setup.observation, None, now)?
         };
-        let (current, source) = current_project_reference(&tx, &case, now)?;
-        if publication != current {
-            return Err(Error::SourceChanged);
-        }
+        let version = current_publication_version(&tx, &case, publication, now)?;
         let created = existing.is_none();
         if created {
             tx.execute_batch(
@@ -153,10 +161,54 @@ impl Ledger {
         tx.commit()?;
         Ok(CacheCandidateSetupReceipt {
             evidence_id: publication,
-            version: source.version,
+            version,
             created,
         })
     }
+}
+
+#[cfg(unix)]
+fn require_readback_schema(db: &Connection) -> Result<(), Error> {
+    let version: i64 = db.pragma_query_value(None, "user_version", |row| row.get(0))?;
+    if !(crate::TEAM_SCHEMA_VERSION..=crate::ACCEPTED_HANDOFF_SCHEMA_VERSION).contains(&version) {
+        return Err(Error::UnsupportedSchema(version));
+    }
+    Ok(())
+}
+
+fn existing_publication(
+    db: &Connection,
+    case_id: &str,
+    binding: &[u8; 32],
+) -> Result<Option<i64>, Error> {
+    if !db.table_exists(None, "cache_candidate_setups")? {
+        return Ok(None);
+    }
+    let saved: Option<([u8; 32], i64)> = db
+        .query_row(
+            "SELECT binding,evidence_id FROM cache_candidate_setups WHERE case_id=?1",
+            [case_id],
+            |row| Ok((row.get(0)?, row.get(1)?)),
+        )
+        .optional()?;
+    match saved {
+        Some((original, evidence_id)) if &original == binding => Ok(Some(evidence_id)),
+        Some(_) => Err(Error::RequestConflict),
+        None => Ok(None),
+    }
+}
+
+fn current_publication_version(
+    db: &Connection,
+    case: &decision::ActiveCase,
+    evidence_id: i64,
+    now: i64,
+) -> Result<SourceVersion, Error> {
+    let (current, source) = current_project_reference(db, case, now)?;
+    if current != evidence_id {
+        return Err(Error::SourceChanged);
+    }
+    Ok(source.version)
 }
 
 const C5_TABLES: [&str; 5] = [
@@ -190,7 +242,7 @@ fn ensure_c5_schema(tx: &Transaction<'_>) -> Result<(), Error> {
 impl CacheCandidateSetup<'_> {
     fn require_named_inputs(
         &self,
-        db: &rusqlite::Connection,
+        db: &Connection,
         owner: &FixtureCaller,
         case: &decision::ActiveCase,
         now: i64,
