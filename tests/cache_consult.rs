@@ -814,13 +814,9 @@ fn cite(f: &Fixture, now: i64, next: &Value, close: &Value, authors: &Value) -> 
     reply
 }
 
-#[test]
-fn citations_answer_an_explicit_empty_set_only_for_a_confirmed_close() {
-    let mut f = Fixture::new();
-    let (a, _) = f.initial_reads();
-    f.opinion(&f.researcher, &a, json!({"forecastBytes":FORECAST}));
-    let close = f.close(&a, 20);
-
+/// A second case and plan under the same project and room, readable by the
+/// owner, for citing the first plan's contributions.
+fn next_target(f: &mut Fixture) -> Value {
     let owner = caller("viewer");
     let next_scope = WikiScope {
         owner: "cache-source".into(),
@@ -884,6 +880,19 @@ fn citations_answer_an_explicit_empty_set_only_for_a_confirmed_close() {
     next["source"] = json!({"revision":1,
         "digest":<&[u8; 32]>::from(&Sha256::digest(next_source.body.as_bytes()))});
 
+    next
+}
+
+#[test]
+fn citations_answer_an_explicit_empty_set_only_for_a_confirmed_close() {
+    let mut f = Fixture::new();
+    let (a, _) = f.initial_reads();
+    f.opinion(&f.researcher, &a, json!({"forecastBytes":FORECAST}));
+    let close = f.close(&a, 20);
+
+    let owner = caller("viewer");
+    let next = next_target(&mut f);
+
     let both = json!(["viewer", "advisor"]);
     let found = cite(&f, 23, &next, &close, &both);
     assert_eq!(found["status"], "ok");
@@ -924,5 +933,41 @@ fn citations_answer_an_explicit_empty_set_only_for_a_confirmed_close() {
         .revoke_wiki_access_at(&caller("cache-source"), "next-viewer", 29)
         .unwrap();
     assert_eq!(cite(&f, 30, &next, &close, &both), unavailable());
+    f.c.no_effect();
+}
+
+#[test]
+fn citations_hold_when_the_sealed_source_is_no_longer_current() {
+    let mut f = Fixture::new();
+    let (a, _) = f.initial_reads();
+    f.opinion(&f.researcher, &a, json!({"forecastBytes":FORECAST}));
+    let close = f.close(&a, 20);
+    let next = next_target(&mut f);
+    let both = json!(["viewer", "advisor"]);
+    assert_eq!(
+        cite(&f, 23, &next, &close, &both)["citations"]
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+
+    // Same bytes and revision, new evidence ID. A version-only origin claim
+    // still matches, but the sealed reads belong to the old publication: the
+    // answer is a hold, never a confirmed empty set.
+    f.c.db
+        .share_project_source(
+            &caller("cache-source"),
+            &f.project,
+            MemoryKind::Shared,
+            &f.source,
+            24,
+        )
+        .unwrap();
+    assert_eq!(cite(&f, 25, &next, &close, &both), unavailable());
+    assert_eq!(
+        cite(&f, 25, &next, &close, &json!(["advisor"])),
+        unavailable()
+    );
     f.c.no_effect();
 }

@@ -547,11 +547,14 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
             close,
             reusable_authors,
         } => {
-            live_target(db, c, &owner, origin, now)?;
-            live_target(db, c, &owner, next, now)?;
             if close.plan != origin.plan {
                 return None;
             }
+            // One snapshot for both source checks and the lookup: a
+            // republication between them must not turn into an empty answer.
+            let tx = db.connection.unchecked_transaction().ok()?;
+            current_target_on(&tx, c, &owner, origin, now)?;
+            current_target_on(&tx, c, &owner, next, now)?;
             let authors: Vec<_> = reusable_authors.iter().map(String::as_str).collect();
             let history = CacheCandidateHistoryContext {
                 owner: &owner,
@@ -564,9 +567,9 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
             };
             // An empty set is an explicit answer: the close and next plan are
             // confirmed and no contributor is currently citable.
-            let references = db
-                .cache_candidate_citation_set(Some(&history), Some(close.as_ref()))
-                .ok()??;
+            let references =
+                crate::cache_candidate::history::citation_set_on(&tx, &history, close.as_ref())
+                    .ok()??;
             Some(json!({"status":"ok", "citations":references}))
         }
     }

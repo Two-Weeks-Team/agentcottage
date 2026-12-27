@@ -8,7 +8,7 @@ use crate::{
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 use serde::{Deserialize, Serialize};
 
-mod history;
+pub(crate) mod history;
 mod opinion;
 pub use history::*;
 pub use opinion::*;

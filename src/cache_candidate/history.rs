@@ -463,10 +463,20 @@ impl Ledger {
             return Ok(None);
         };
         let tx = self.connection.unchecked_transaction()?;
-        match citations(&tx, current, close) {
-            Err(error) if unavailable(&error) => Ok(None),
-            result => result,
-        }
+        citation_set_on(&tx, current, close)
+    }
+}
+
+/// The same answer on a caller's snapshot, so a parent check of the
+/// requested sources and the lookup see one ledger state.
+pub(crate) fn citation_set_on(
+    db: &Connection,
+    current: &CacheCandidateHistoryContext<'_>,
+    close: &CacheCandidateCommittedClose,
+) -> Result<Option<Vec<CacheCandidateCitation>>, Error> {
+    match citations(db, current, close) {
+        Err(error) if unavailable(&error) => Ok(None),
+        result => result,
     }
 }
 
@@ -517,6 +527,21 @@ fn citations(
         now,
     )?;
     let (evidence, _) = current_project_reference(db, &origin, now)?;
+    // Every sealed read must belong to the current publication. Otherwise
+    // the source was replaced after the close (even with identical bytes)
+    // and the sealed contributions cannot be confirmed, let alone counted
+    // as "none".
+    let (sealed, current_reads): (i64, i64) = db.query_row(
+        "SELECT count(*), coalesce(sum(r.evidence_id=?2),0)
+         FROM cache_candidate_close_links l
+         JOIN cache_candidate_reads r ON r.id=l.read_id
+         WHERE l.event=?1",
+        params![prior.event, evidence],
+        |row| Ok((row.get(0)?, row.get(1)?)),
+    )?;
+    if sealed != current_reads {
+        return Ok(None);
+    }
 
     let mut query = db.prepare(
         "SELECT r.id,r.author,r.role,r.physical_id,r.appointment_id,r.epoch,r.grant_id,l.ml_evidence_id
