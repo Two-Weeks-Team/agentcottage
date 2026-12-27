@@ -10,8 +10,10 @@ use serde::{Deserialize, Serialize};
 
 pub(crate) mod history;
 mod opinion;
+mod setup;
 pub use history::*;
 pub use opinion::*;
+pub use setup::*;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CacheCandidatePlan {

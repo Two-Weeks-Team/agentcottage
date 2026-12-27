@@ -85,7 +85,18 @@ impl Ledger {
         now: i64,
     ) -> Result<(), Error> {
         let tx = self.write_transaction()?;
-        let case = decision::active_case(&tx, &scope.wiki.case_id, now)?;
+        Self::bind_case_on(&tx, owner, scope, now)?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub(crate) fn bind_case_on(
+        tx: &Transaction<'_>,
+        owner: &FixtureCaller,
+        scope: &ProjectScope,
+        now: i64,
+    ) -> Result<(), Error> {
+        let case = decision::active_case(tx, &scope.wiki.case_id, now)?;
         decision::require_owner(&case, owner)?;
         if case.scope != scope.wiki
             || tx.execute(
@@ -101,11 +112,10 @@ impl Ledger {
         // explicit correction. Fence them only upon opt-in to project cases.
         let version: i64 = tx.pragma_query_value(None, "user_version", |r| r.get(0))?;
         if version < crate::PROJECT_SCHEMA_VERSION {
-            crate::ensure_team_schema(&tx)?;
+            crate::ensure_team_schema(tx)?;
             tx.pragma_update(None, "user_version", crate::PROJECT_SCHEMA_VERSION)?;
-            crate::install_write_fence(&tx)?;
+            crate::install_write_fence(tx)?;
         }
-        tx.commit()?;
         Ok(())
     }
 
@@ -150,7 +160,23 @@ impl Ledger {
             return Err(Error::WikiDenied);
         }
         let tx = self.write_transaction()?;
-        let case = project_case(&tx, scope, now)?;
+        Self::publish_reference_on(&tx, source, scope, observation, previous, now)?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub(crate) fn publish_reference_on(
+        tx: &Transaction<'_>,
+        source: &FixtureCaller,
+        scope: &ProjectScope,
+        observation: &SourceObservation,
+        previous: Option<i64>,
+        now: i64,
+    ) -> Result<i64, Error> {
+        if source.0 != scope.wiki.owner || observation.document != scope.wiki.document {
+            return Err(Error::WikiDenied);
+        }
+        let case = project_case(tx, scope, now)?;
         let expires = observation.effective.until.min(
             observation
                 .observed_at
@@ -160,7 +186,7 @@ impl Ledger {
         if observation.observed_at > now || now < observation.effective.from || now >= expires {
             return Err(Error::WikiDenied);
         }
-        wiki::require_grant(&tx, &case.owner, &case.scope, WikiOperation::Read, now)?;
+        wiki::require_grant(tx, &case.owner, &case.scope, WikiOperation::Read, now)?;
         let case_id = &case.scope.case_id;
         let digest = sha256(observation.body.as_bytes());
         if tx.query_row(
@@ -191,9 +217,9 @@ impl Ledger {
                 // A reference may exist without its source. Even if that
                 // observation is backfilled later, the old review has ended.
                 if old != digest
-                    || !matches!(resolve(&tx, &case, now)?, Some(Decision::Ready(_)))
+                    || !matches!(resolve(tx, &case, now)?, Some(Decision::Ready(_)))
                     || source_body(
-                        &tx,
+                        tx,
                         &case.scope,
                         SourceVersion {
                             revision: rev,
@@ -205,13 +231,13 @@ impl Ledger {
                     )?
                     .is_none()
                 {
-                    invalidate(&tx, case_id, now)?;
+                    invalidate(tx, case_id, now)?;
                 }
             }
             (Some((rev, _, at)), Some(expected))
                 if rev == expected && observation.revision > rev && now >= at =>
             {
-                invalidate(&tx, case_id, now)?;
+                invalidate(tx, case_id, now)?;
             }
             _ => return Err(Error::SourceChanged),
         }
@@ -238,8 +264,7 @@ impl Ledger {
               AND g.operation='read' AND g.revoked=0 AND g.valid_from<=?3 AND ?3<g.valid_until",
             params![id, case.scope.case_id, now],
         )?;
-        tx.commit()?;
-        Ok(())
+        Ok(id)
     }
 
     pub fn project_memory(
