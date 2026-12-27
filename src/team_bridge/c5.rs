@@ -1,5 +1,7 @@
 //! C5 calls on the existing paired parent pipes. Stdin can name an action;
 //! only the private FD 3 frame supplies the current scope or durable ML proof.
+//! The registration owner pins a plan's shared source once, while planning,
+//! with `source`. Later calls name that pin and are checked against it.
 use super::{Parent, line, read, stopped};
 use crate::{
     AppointmentAuthority, CacheCandidateCloseBinding, CacheCandidateClosePreparation,
@@ -34,6 +36,7 @@ enum Protocol {
 #[derive(Deserialize, Clone, Copy, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 enum Action {
+    Source,
     Read,
     Opinion,
     Consult,
@@ -131,6 +134,15 @@ struct Target {
     source: SourceClaim,
 }
 
+/// The exact plan and project a planning parent asks to pin. It names no
+/// source: the child reports the current shared publication.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Lookup {
+    plan: CacheCandidatePlan,
+    project: ProjectScope,
+}
+
 #[derive(Deserialize)]
 #[serde(untagged)]
 enum SourceClaim {
@@ -186,6 +198,9 @@ struct Pick {
 #[derive(Deserialize)]
 #[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
 enum Call {
+    Source {
+        target: Lookup,
+    },
     Read {
         target: Target,
         writer: Writer,
@@ -220,6 +235,7 @@ enum Call {
 impl Call {
     fn requirements(&self) -> (Action, Phase, bool) {
         match self {
+            Self::Source { .. } => (Action::Source, Phase::Planning, true),
             Self::Read { .. } => (Action::Read, Phase::Planning, false),
             Self::Opinion { .. } => (Action::Opinion, Phase::Planning, false),
             Self::Consult { .. } => (Action::Consult, Phase::Planning, false),
@@ -421,6 +437,24 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
     let db = ledger.as_mut()?;
 
     match call {
+        Call::Source { target } => {
+            // Read-only planning pin. Never offered for a sealed plan, so a
+            // later identical republication cannot replace a closed plan's
+            // source. The parent keeps this pin; it is not re-derived later.
+            if target.plan.registration != c.scope() || target.plan.mac != c.registration.device {
+                return None;
+            }
+            let tx = db.connection.unchecked_transaction().ok()?;
+            if !crate::cache_candidate::plan_open(&tx, &target.plan).ok()? {
+                return None;
+            }
+            let (_, source) =
+                parent_source_on(&tx, &owner, &target.project, &target.plan, now).ok()?;
+            Some(json!({"status":"ok", "publication":{
+                "evidence_id":source.evidence_id,
+                "version":{"revision":source.version.revision, "digest":source.version.digest},
+            }}))
+        }
         Call::Consult { target, input } => {
             consult::dispatch(db, parent, c, &owner, target, input, now)
         }

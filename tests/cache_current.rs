@@ -177,6 +177,36 @@ impl Fixture {
         run_at(self.c.dir.path(), &parent, &[controls], &[marker])
     }
 
+    fn owner(&self) -> Value {
+        let mut p = self.c.session.clone();
+        p["protocol"] = json!("team.parent.c5.v1");
+        p["valid_until"] = json!(160);
+        p
+    }
+
+    fn lookup(&self) -> Value {
+        let mut target = self.target(Value::Null);
+        target.as_object_mut().unwrap().remove("source");
+        target
+    }
+
+    /// The planning parent's own source request. An empty result means the
+    /// child ended the channel without answering.
+    fn pin_as(&self, parent: &Value, now: i64, context: Value, target: Value) -> Vec<Value> {
+        let marker = json!({"protocol":"cottage.cache-candidate.v1","action":"source"});
+        let controls = json!({"sequence":1,"session_id":parent["session_id"],"now":now,"expected":marker,
+                              "context":context,"call":{"action":"source","target":target}});
+        let bytes = self.snapshot();
+        let reply = run_at(self.c.dir.path(), parent, &[controls], &[marker]);
+        assert_eq!(self.snapshot(), bytes, "a source request wrote the ledger");
+        reply
+    }
+
+    fn pin(&self, now: i64) -> Value {
+        self.pin_as(&self.owner(), now, context(), self.lookup())
+            .remove(0)
+    }
+
     fn read(&self, writer: &Value, now: i64, publication: i64) -> Value {
         self.call(
             writer,
@@ -833,5 +863,160 @@ fn shared_source_withdrawal_and_registration_reissue_preserve_parent_boundaries(
     f.deny_read(&f.research, 16, source.evidence_id);
     assert_eq!(f.snapshot(), bytes);
     assert_eq!(f.c.count("cache_candidate_reads"), 2);
+    f.c.no_effect();
+}
+
+#[test]
+fn planning_parent_pins_the_current_publication_through_the_bridge() {
+    let mut f = Fixture::new();
+    let pin = f.pin(11);
+    let direct = f.publication(11);
+    assert_eq!(
+        pin,
+        json!({"status":"ok","publication":{"evidence_id":direct.evidence_id,
+               "version":{"revision":direct.version.revision,"digest":direct.version.digest}}})
+    );
+    assert_eq!(f.pin(12), pin, "a repeated request must give the same pin");
+    let id = pin["publication"]["evidence_id"].as_i64().unwrap();
+    let read = f.read(&f.research, 12, id);
+    assert_eq!(read["status"], "ok");
+    assert_eq!(read["receipt"]["evidence_id"], id);
+    assert_eq!(
+        read["receipt"]["source_digest"],
+        pin["publication"]["version"]["digest"]
+    );
+
+    let unavailable = [json!({"status":"unavailable"})];
+    let owner = f.owner();
+    let researcher = f.parent(&f.research);
+    let reviewer = f.parent(&f.review);
+    assert_eq!(
+        f.pin_as(&researcher, 13, context(), f.lookup()),
+        unavailable
+    );
+    assert_eq!(f.pin_as(&reviewer, 13, context(), f.lookup()), unavailable);
+    let mut not_owner = owner.clone();
+    not_owner["actor_id"] = json!("advisor");
+    assert_eq!(f.pin_as(&not_owner, 13, context(), f.lookup()), unavailable);
+    for phase in ["closing", "closed", "held", "cancelled"] {
+        let mut later = context();
+        later["phase"] = json!(phase);
+        assert_eq!(
+            f.pin_as(&owner, 13, later, f.lookup()),
+            unavailable,
+            "{phase}"
+        );
+    }
+    assert_eq!(f.pin_as(&owner, 13, Value::Null, f.lookup()), unavailable);
+    let mut device = context();
+    device["registration"]["physical_id"] = json!("another-workspace");
+    assert_eq!(f.pin_as(&owner, 13, device, f.lookup()), unavailable);
+    let mut reissued = context();
+    reissued["registration"]["generation"] = json!(2);
+    reissued["consent"]["registration_generation"] = json!(2);
+    assert_eq!(f.pin_as(&owner, 13, reissued, f.lookup()), unavailable);
+    let mut other_plan = f.lookup();
+    other_plan["plan"]["registration"] = json!("current-fixture.1.2.9");
+    assert_eq!(f.pin_as(&owner, 13, context(), other_plan), unavailable);
+    let mut other_mac = f.lookup();
+    other_mac["plan"]["mac"] = json!("mac-b");
+    assert_eq!(f.pin_as(&owner, 13, context(), other_mac), unavailable);
+    let mut other_case = f.lookup();
+    other_case["project"]["room_id"] = json!("another-room-with-the-same-document");
+    assert_eq!(f.pin_as(&owner, 13, context(), other_case), unavailable);
+    let mut other_target = f.lookup();
+    other_target["plan"]["target"] = json!("another.md");
+    assert_eq!(f.pin_as(&owner, 13, context(), other_target), unavailable);
+    let mut blank = f.lookup();
+    blank["plan"]["basis"] = json!(" ");
+    assert_eq!(f.pin_as(&owner, 13, context(), blank), unavailable);
+    // The request cannot propose its own source; such a frame ends the channel.
+    let mut claimed = f.lookup();
+    claimed["source"] = json!({"evidence_id":id});
+    assert!(f.pin_as(&owner, 13, context(), claimed).is_empty());
+
+    // An identical republication gets a new ID. The old pin now holds.
+    f.identical_republish(14);
+    let renewed = f.pin(15);
+    let renewed_id = renewed["publication"]["evidence_id"].as_i64().unwrap();
+    assert_ne!(renewed_id, id);
+    assert_eq!(
+        renewed["publication"]["version"],
+        pin["publication"]["version"]
+    );
+    f.deny_read(&f.research, 15, id);
+    f.deny_read(&f.review, 15, id);
+    assert_eq!(f.read(&f.review, 16, renewed_id)["status"], "ok");
+
+    // A withdrawn source gives no pin at all.
+    f.c.db
+        .forget_project_memory(&caller("source"), &f.project, 17)
+        .unwrap();
+    assert_eq!(f.pin_as(&owner, 18, context(), f.lookup()), unavailable);
+    assert_eq!(f.c.count("cache_candidate_reads"), 2);
+    f.c.no_effect();
+}
+
+#[test]
+fn a_sealed_plan_is_never_pinned_again() {
+    let mut f = Fixture::new();
+    let pin = f.pin(11);
+    let id = pin["publication"]["evidence_id"].as_i64().unwrap();
+    let source = f.publication(11);
+    let actor = caller("viewer");
+    let authority =
+        f.c.db
+            .appointment_status(&actor, "assign-researcher")
+            .unwrap()
+            .authority;
+    let plan = f.plan.clone();
+    let project = f.project.clone();
+    let ctx = write_context(&plan, &project, source.version, &actor, &authority, 12);
+    let read =
+        f.c.db
+            .read_cache_candidate_for_publication(Some(&ctx), Some(id))
+            .unwrap()
+            .unwrap()
+            .receipt;
+    let (binding, ml) = prepare_payload(&plan, &read);
+    f.c.db
+        .record_cache_candidate_opinion_for_publication(Some(&ctx), read.id, ml.value, Some(id))
+        .unwrap()
+        .unwrap();
+    let picks = [CacheCandidateCloseSelection {
+        context: &ctx,
+        read_id: read.id,
+        ml: &ml,
+    }];
+    assert!(
+        f.c.db
+            .prepare_cache_candidate_close_for_publication(
+                Some(&CacheCandidateClosePreparation {
+                    plan: &plan,
+                    binding: &binding,
+                    selections: &picks,
+                    now: 12,
+                }),
+                Some(id)
+            )
+            .unwrap()
+    );
+    let unavailable = [json!({"status":"unavailable"})];
+    assert_eq!(f.pin_as(&f.owner(), 13, context(), f.lookup()), unavailable);
+    // Not even after an identical republication, with a new task revision
+    // under the same event, or for the same task under a new event.
+    f.identical_republish(14);
+    assert_eq!(f.pin_as(&f.owner(), 15, context(), f.lookup()), unavailable);
+    let mut same_event = f.lookup();
+    same_event["plan"]["revision"] = json!(6);
+    assert_eq!(f.pin_as(&f.owner(), 15, context(), same_event), unavailable);
+    let mut same_task = f.lookup();
+    same_task["plan"]["event"] = json!("fixture-use-current-again");
+    assert_eq!(f.pin_as(&f.owner(), 15, context(), same_task), unavailable);
+    let mut next = f.lookup();
+    next["plan"]["event"] = json!("fixture-next-plan");
+    next["plan"]["task"] = json!("fixture-next-task");
+    assert_eq!(f.pin_as(&f.owner(), 15, context(), next)[0]["status"], "ok");
+    assert_eq!(f.c.count("cache_candidate_close_seals"), 1);
     f.c.no_effect();
 }

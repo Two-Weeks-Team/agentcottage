@@ -255,6 +255,12 @@ fn valid_plan(plan: &CacheCandidatePlan) -> bool {
         .all(|part| !part.trim().is_empty())
 }
 
+/// A parent may pin a shared source only for a well-formed plan that is not
+/// sealed yet. A sealed plan keeps the source it was closed with.
+pub(crate) fn plan_open(db: &Connection, plan: &CacheCandidatePlan) -> rusqlite::Result<bool> {
+    Ok(valid_plan(plan) && !history::is_sealed(db, plan)?)
+}
+
 fn resolve_binding(db: &Connection, c: &CacheCandidateReadContext<'_>) -> Result<Binding, Error> {
     let plan = c.plan;
     if c.device != plan.mac
