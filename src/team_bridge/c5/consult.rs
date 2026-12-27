@@ -1,6 +1,5 @@
 use super::{
-    Context, FixtureCaller, Ledger, Parent, Phase, Target, Value, Writer, json, live_target,
-    writer_context,
+    Context, FixtureCaller, Ledger, Parent, Phase, Target, Value, Writer, json, writer_context,
 };
 use crate::cache_candidate::consultation::{Exchange, Permission, Step};
 use serde::Deserialize;
@@ -38,7 +37,6 @@ pub(super) fn dispatch(
     {
         return None;
     }
-    live_target(db, c, owner, target, now)?;
     let actor = FixtureCaller::from_trusted_adapter(&parent.actor_id);
     let researcher = FixtureCaller::from_trusted_adapter(&input.researcher.actor_id);
     let reviewer = FixtureCaller::from_trusted_adapter(&input.reviewer.actor_id);

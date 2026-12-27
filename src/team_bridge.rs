@@ -151,6 +151,7 @@ struct Confirmation {
 }
 
 mod c5;
+pub use c5::CacheCandidateParentSource;
 
 fn stopped() -> io::Error {
     io::Error::other("unavailable team channel")

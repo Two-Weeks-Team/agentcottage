@@ -128,7 +128,20 @@ impl Context {
 struct Target {
     plan: CacheCandidatePlan,
     project: ProjectScope,
-    source: SourceVersion,
+    source: SourceClaim,
+}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum SourceClaim {
+    Version(SourceVersion),
+    Publication(PublicationClaim),
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PublicationClaim {
+    evidence_id: i64,
 }
 
 #[derive(Deserialize)]
@@ -243,6 +256,69 @@ pub(super) fn serve(
     Ok(())
 }
 
+/// Current shared evidence for an exact, owner-scoped C5 project case.
+/// This is in-process parent material, not a response or a consent proof.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CacheCandidateParentSource {
+    pub evidence_id: i64,
+    pub version: SourceVersion,
+}
+
+impl Ledger {
+    /// Read the exact shared publication once the local parent has confirmed
+    /// the registration, consent and plan mapping. No source body is returned.
+    pub fn cache_candidate_parent_source(
+        &self,
+        owner: &FixtureCaller,
+        project: &ProjectScope,
+        plan: &CacheCandidatePlan,
+        now: i64,
+    ) -> Result<CacheCandidateParentSource, crate::Error> {
+        let tx = self.connection.unchecked_transaction()?;
+        parent_source_on(&tx, owner, project, plan, now).map(|(_, source)| source)
+    }
+}
+
+fn parent_source_on(
+    db: &rusqlite::Connection,
+    owner: &FixtureCaller,
+    project: &ProjectScope,
+    plan: &CacheCandidatePlan,
+    now: i64,
+) -> Result<(decision::ActiveCase, CacheCandidateParentSource), crate::Error> {
+    let case = project_memory::project_case(db, project, now)?;
+    decision::require_owner(&case, owner)?;
+    if case.target != plan.target {
+        return Err(crate::Error::CaseDenied);
+    }
+    let (evidence_id, source) = current_project_reference(db, &case, now)?;
+    Ok((
+        case,
+        CacheCandidateParentSource {
+            evidence_id,
+            version: source.version,
+        },
+    ))
+}
+
+fn current_target_on(
+    db: &rusqlite::Connection,
+    c: &Context,
+    owner: &FixtureCaller,
+    target: &Target,
+    now: i64,
+) -> Option<(decision::ActiveCase, SourceVersion)> {
+    if target.plan.registration != c.scope() || target.plan.mac != c.registration.device {
+        return None;
+    }
+    let (case, source) = parent_source_on(db, owner, &target.project, &target.plan, now).ok()?;
+    let matches = match &target.source {
+        SourceClaim::Version(expected) => *expected == source.version,
+        SourceClaim::Publication(expected) => expected.evidence_id == source.evidence_id,
+    };
+    matches.then_some((case, source.version))
+}
+
 fn live_target(
     db: &Ledger,
     c: &Context,
@@ -250,14 +326,8 @@ fn live_target(
     target: &Target,
     now: i64,
 ) -> Option<()> {
-    if target.plan.registration != c.scope() || target.plan.mac != c.registration.device {
-        return None;
-    }
     let tx = db.connection.unchecked_transaction().ok()?;
-    let case = project_memory::project_case(&tx, &target.project, now).ok()?;
-    decision::require_owner(&case, owner).ok()?;
-    let (_, current) = current_project_reference(&tx, &case, now).ok()?;
-    (case.target == target.plan.target && current.version == target.source).then_some(())
+    current_target_on(&tx, c, owner, target, now).map(|_| ())
 }
 
 fn writer_context<'a>(
@@ -278,16 +348,27 @@ fn writer_context<'a>(
     {
         return None;
     }
-    let appointment = db
-        .appointment_status(owner, &writer.appointment.appointment_id)
-        .ok()?;
-    if appointment.authority != writer.appointment || appointment.role_id != writer.role {
+    // Prepare one exact writer against the same snapshot as the publication.
+    // The actual read/contribution still applies its transactional gates.
+    let tx = db.connection.unchecked_transaction().ok()?;
+    let (case, source) = current_target_on(&tx, c, owner, target, now)?;
+    let role = crate::appointment::require_read_propose_role(
+        &tx,
+        &writer.appointment,
+        actor,
+        &case,
+        (&writer.device, &writer.physical_id),
+        now,
+    )
+    .ok()?;
+    if role != writer.role {
         return None;
     }
+    crate::wiki::require_named_read(&tx, actor, &case.scope, &writer.grant_id, now).ok()?;
     Some(CacheCandidateReadContext {
         plan: &target.plan,
         project: &target.project,
-        source: target.source,
+        source,
         actor,
         appointment: &writer.appointment,
         grant_id: &writer.grant_id,
@@ -338,7 +419,6 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
             if !writer.matches(parent) {
                 return None;
             }
-            live_target(db, c, &owner, target, now)?;
             let actor = FixtureCaller::from_trusted_adapter(&parent.actor_id);
             let context = writer_context(db, c, &owner, target, writer, &actor, now)?;
             if let Call::Opinion { read_id, value, .. } = call {
@@ -356,7 +436,6 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
             binding,
             picks,
         } => {
-            live_target(db, c, &owner, target, now)?;
             if !(1..=2).contains(&picks.len()) {
                 return None;
             }
