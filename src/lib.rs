@@ -198,6 +198,7 @@ impl Ledger {
             {
                 tx.pragma_update(None, "user_version", ACCEPTED_HANDOFF_SCHEMA_VERSION)?;
             }
+            acp::migrate_review_ends(&tx)?;
             install_write_fence(&tx)?;
         }
         tx.commit()?;

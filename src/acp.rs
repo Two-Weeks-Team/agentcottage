@@ -897,6 +897,55 @@ impl ReviewStatus {
     }
 }
 
+const REVIEW_ENDS_COLUMNS: &str = "(
+    work_id TEXT PRIMARY KEY NOT NULL REFERENCES acp_reviews(work_id),
+    stop_reason TEXT NOT NULL CHECK(stop_reason IN
+        ('end_turn','max_tokens','max_turn_requests','refusal','error')))";
+
+// SQLite stores the old CREATE statement without IF NOT EXISTS. Match the
+// historical shape so current and absent tables keep their existing behavior.
+pub(crate) fn migrate_review_ends(tx: &Transaction<'_>) -> rusqlite::Result<()> {
+    const LEGACY_SCHEMA: &str = "CREATE TABLE acp_review_ends (
+        work_id TEXT PRIMARY KEY NOT NULL REFERENCES acp_reviews(work_id),
+        stop_reason TEXT NOT NULL CHECK(stop_reason IN
+            ('end_turn','max_tokens','max_turn_requests','refusal')))";
+
+    let schema = tx
+        .query_row(
+            "SELECT sql FROM sqlite_schema WHERE type='table' AND name='acp_review_ends'",
+            [],
+            |row| row.get::<_, String>(0),
+        )
+        .optional()?;
+    if !schema.is_some_and(|sql| {
+        sql.split_ascii_whitespace()
+            .eq(LEGACY_SCHEMA.split_ascii_whitespace())
+    }) {
+        return Ok(());
+    }
+
+    // Replacing the table drops its indexes and write fences. Keep their
+    // definitions and restore them in the same open transaction.
+    let related_schema = tx
+        .prepare(
+            "SELECT sql FROM sqlite_schema WHERE tbl_name='acp_review_ends'
+             AND type IN ('index','trigger') AND sql IS NOT NULL ORDER BY type,name",
+        )?
+        .query_map([], |row| row.get::<_, String>(0))?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    tx.execute_batch(&format!(
+        "CREATE TABLE acp_review_ends_migrating {REVIEW_ENDS_COLUMNS};
+         INSERT INTO acp_review_ends_migrating(work_id,stop_reason)
+             SELECT work_id,stop_reason FROM acp_review_ends;
+         DROP TABLE acp_review_ends;
+         ALTER TABLE acp_review_ends_migrating RENAME TO acp_review_ends;"
+    ))?;
+    for sql in related_schema {
+        tx.execute(&sql, [])?;
+    }
+    Ok(())
+}
+
 // A terminal other than a proposal or a cancellation. Created on first use.
 fn end_reason(tx: &Transaction<'_>, work_id: &str) -> Result<Option<String>, Error> {
     if !tx.table_exists(None, "acp_review_ends")? {
@@ -1299,12 +1348,9 @@ impl AcpTurns {
                 params![event.sequence, now, digest, s.work_id, b.scope],
             )? == 1;
         if recorded && let Some(reason) = end {
-            tx.execute_batch(
-                "CREATE TABLE IF NOT EXISTS acp_review_ends (
-                work_id TEXT PRIMARY KEY NOT NULL REFERENCES acp_reviews(work_id),
-                stop_reason TEXT NOT NULL CHECK(stop_reason IN
-                    ('end_turn','max_tokens','max_turn_requests','refusal','error')))",
-            )?;
+            tx.execute_batch(&format!(
+                "CREATE TABLE IF NOT EXISTS acp_review_ends {REVIEW_ENDS_COLUMNS}"
+            ))?;
             tx.execute(
                 "INSERT INTO acp_review_ends(work_id,stop_reason) VALUES(?1,?2)",
                 params![s.work_id, reason],

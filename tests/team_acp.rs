@@ -4408,3 +4408,308 @@ fn codex_2_18_0_status_pushes() {
     assert_eq!(t.queue(&switch), Queued::Invalid);
     assert!(!t.check_scope(&binding));
 }
+
+#[cfg(unix)]
+#[test]
+fn legacy_review_ends_accepts_error_after_reopen() {
+    use agent_collaboration_baseline::{
+        Error, Ledger,
+        acp::{ReviewEvent, ReviewOutcome, ReviewScope, ReviewTerminal, StopReason},
+    };
+    use rusqlite::{Connection, OpenFlags};
+
+    for legacy in [false, true] {
+        let label = if legacy { "legacy" } else { "current" };
+        let team_client::Client { dir, mut db, .. } = team_client::Client::new();
+        let root = dir.path().canonicalize().unwrap();
+        let path = root.join("team.sqlite3");
+        let read_fixture =
+            || Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_ONLY).unwrap();
+        let write_fixture =
+            || Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_WRITE).unwrap();
+        let schema = || {
+            read_fixture()
+                .prepare(
+                    "SELECT name,sql FROM sqlite_schema
+                     WHERE tbl_name IN ('acp_review_ends', 'acp_review_ends_migrating')
+                     ORDER BY name",
+                )
+                .unwrap()
+                .query_map([], |row| {
+                    Ok((row.get::<_, String>(0)?, row.get::<_, Option<String>>(1)?))
+                })
+                .unwrap()
+                .collect::<rusqlite::Result<Vec<_>>>()
+                .unwrap()
+        };
+        assert!(schema().is_empty());
+        drop(db);
+        db = Ledger::open_existing(&path).expect("reopen a ledger before its first ACP terminal");
+        assert!(
+            schema().is_empty(),
+            "opening must retain lazy table creation"
+        );
+        let frames = session_frames(&root);
+        let trace: Value =
+            serde_json::from_str(include_str!("../fixtures/acp-cancel.json")).unwrap();
+        let binding = ConnectionScope {
+            provider: "claude".into(),
+            model: "synthetic-a".into(),
+            path: root.clone(),
+        };
+        let owner = team_client::caller("viewer");
+        let fresh = || {
+            let mut turns = AcpTurns::bind(connect(&root, &frames), binding.clone()).unwrap();
+            assert!(turns.begin(&trace["prompt"], &binding));
+            turns
+        };
+        let scope = |work_id, generation| ReviewScope {
+            work_id,
+            case_id: "due-01",
+            viewer: &owner,
+            appointment: "assign-researcher",
+            assignment_epoch: 1,
+            machine: "mac-a",
+            physical_id: "workspace",
+            grant_id: "g",
+            generation,
+            valid_until: 50,
+        };
+        let event = |generation, terminal, sequence| ReviewEvent {
+            generation,
+            session: "isolated",
+            sequence,
+            terminal,
+            proposal: "",
+        };
+        let stored = |work_id: &str| -> (Vec<u8>, Vec<u8>, Option<String>) {
+            read_fixture()
+                .query_row(
+                    "SELECT r.prompt,r.binding,e.stop_reason FROM acp_reviews r
+                     LEFT JOIN acp_review_ends e ON e.work_id=r.work_id WHERE r.work_id=?1",
+                    [work_id],
+                    |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+                )
+                .unwrap()
+        };
+
+        let prior = scope("prior-refusal", "compat-a");
+        let refusal = json!({"jsonrpc":"2.0","id":trace["prompt"]["id"],
+            "result":{"stopReason":"refusal"}});
+        let mut turns = fresh();
+        turns
+            .register_review(&mut db, &prior, &binding, || 11)
+            .unwrap();
+        if legacy {
+            // Historical definition from ec529dc81f988354a8670ba8cf25580b9e4a3543.
+            write_fixture()
+                .execute_batch(
+                    "CREATE TABLE IF NOT EXISTS acp_review_ends (
+                     work_id TEXT PRIMARY KEY NOT NULL REFERENCES acp_reviews(work_id),
+                     stop_reason TEXT NOT NULL CHECK(stop_reason IN
+                         ('end_turn','max_tokens','max_turn_requests','refusal')))",
+                )
+                .unwrap();
+        }
+        assert_eq!(
+            turns
+                .record_review(
+                    &mut db,
+                    &prior,
+                    &binding,
+                    event(prior.generation, &refusal, 41),
+                    || 12
+                )
+                .unwrap(),
+            ReviewOutcome::Stopped(StopReason::Refusal)
+        );
+        let prior_status = db
+            .resume_acp(&owner, prior.case_id, prior.work_id, 12)
+            .unwrap();
+        let prior_receipt = stored(prior.work_id);
+        assert_eq!(prior_receipt.2.as_deref(), Some("refusal"));
+        assert_eq!(
+            (
+                prior_status.first_event,
+                prior_status.recorded_at,
+                prior_status.terminal
+            ),
+            (
+                Some(41),
+                Some(12),
+                Some(ReviewTerminal::Stopped(StopReason::Refusal))
+            )
+        );
+
+        drop(db);
+        let previous_fence = if legacy {
+            // Seed an existing write fence and make a view hold a reference to
+            // the old table. SQLite refuses the final rename with that view
+            // temporarily invalid after DROP TABLE.
+            write_fixture()
+                .execute_batch(
+                    "CREATE TRIGGER v11_INSERT_acp_review_ends BEFORE INSERT ON acp_review_ends
+                     WHEN agentcottage_v11() <> 1 BEGIN SELECT RAISE(ABORT,'obsolete ledger client'); END;
+                     CREATE VIEW fixture_review_ends_view AS SELECT * FROM acp_review_ends;",
+                )
+                .unwrap();
+            let old_schema = schema();
+            match Ledger::open_existing(&path) {
+                Err(Error::Sqlite(rusqlite::Error::SqliteFailure(_, Some(message))))
+                    if message.contains("error in view fixture_review_ends_view")
+                        && message.contains("no such table") => {}
+                Err(other) => panic!("unexpected migration failure: {other:?}"),
+                Ok(_) => panic!("the view should block the migration's final rename"),
+            }
+            assert_eq!(schema(), old_schema);
+            assert_eq!(stored(prior.work_id), prior_receipt);
+            assert_eq!(
+                read_fixture()
+                    .query_row(
+                        "SELECT stop_reason FROM fixture_review_ends_view WHERE work_id=?1",
+                        [prior.work_id],
+                        |row| row.get::<_, String>(0),
+                    )
+                    .unwrap(),
+                "refusal"
+            );
+            write_fixture()
+                .execute_batch("DROP VIEW fixture_review_ends_view;")
+                .unwrap();
+            eprintln!("legacy: failed rename rolled back the table, rows, and original fence");
+            Some(
+                old_schema
+                    .into_iter()
+                    .find(|(name, _)| name == "v11_INSERT_acp_review_ends")
+                    .unwrap(),
+            )
+        } else {
+            None
+        };
+        let pre_open_ddl: String = read_fixture()
+            .query_row(
+                "SELECT sql FROM sqlite_schema WHERE name='acp_review_ends'",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+        let mut db = Ledger::open_existing(&path).expect("reopen before new work");
+        assert_eq!(
+            db.resume_acp(&owner, prior.case_id, prior.work_id, 13)
+                .unwrap(),
+            prior_status
+        );
+        assert_eq!(stored(prior.work_id), prior_receipt);
+
+        let schema_after_open = schema();
+        let (_, ends_ddl) = schema_after_open
+            .iter()
+            .find(|(name, _)| name == "acp_review_ends")
+            .unwrap();
+        let ends_ddl = ends_ddl.as_deref().unwrap();
+        if let Some(previous_fence) = previous_fence {
+            assert!(schema_after_open.contains(&previous_fence));
+        } else {
+            assert_eq!(ends_ddl, pre_open_ddl, "current table must stay in place");
+        }
+        assert!(
+            !schema_after_open
+                .iter()
+                .any(|(name, _)| name == "acp_review_ends_migrating")
+        );
+        assert!(ends_ddl.split_whitespace().collect::<Vec<_>>().join(" ").contains(
+            "stop_reason TEXT NOT NULL CHECK(stop_reason IN ('end_turn','max_tokens','max_turn_requests','refusal','error'))"
+        ));
+        let inspect = read_fixture();
+        assert_eq!(
+            inspect.query_row(
+                "SELECT pk, [notnull] FROM pragma_table_info('acp_review_ends') WHERE name='work_id'",
+                [],
+                |row| Ok((row.get::<_, i64>(0)?, row.get::<_, i64>(1)?)),
+            ).unwrap(),
+            (1, 1)
+        );
+        assert_eq!(
+            inspect
+                .query_row(
+                    "SELECT [table], [from], [to] FROM pragma_foreign_key_list('acp_review_ends')",
+                    [],
+                    |row| Ok((
+                        row.get::<_, String>(0)?,
+                        row.get::<_, String>(1)?,
+                        row.get::<_, String>(2)?
+                    )),
+                )
+                .unwrap(),
+            ("acp_reviews".into(), "work_id".into(), "work_id".into())
+        );
+        let version: i64 = inspect
+            .pragma_query_value(None, "user_version", |row| row.get(0))
+            .unwrap();
+        for op in ["INSERT", "UPDATE", "DELETE"] {
+            let name = format!("v{version}_{op}_acp_review_ends");
+            assert!(
+                schema_after_open.iter().any(|(entry, _)| entry == &name),
+                "{name}"
+            );
+        }
+        drop(inspect);
+
+        let next = scope("next-error", "compat-b");
+        let error = json!({"jsonrpc":"2.0","id":trace["prompt"]["id"],
+            "error":{"code":-32603,"message":"synthetic","data":{"retry":false}}});
+        let failed = event(next.generation, &error, 42);
+        let mut turns = fresh();
+        turns
+            .register_review(&mut db, &next, &binding, || 13)
+            .unwrap();
+        assert_eq!(
+            turns
+                .record_review(&mut db, &next, &binding, failed, || 14)
+                .unwrap(),
+            ReviewOutcome::Failed,
+            "{label}: a valid error must record Failed after open_existing"
+        );
+        let after = db
+            .resume_acp(&owner, next.case_id, next.work_id, 15)
+            .unwrap();
+
+        drop(db);
+        let mut db = Ledger::open_existing(&path).expect("reopen after recording attempt");
+        assert_eq!(
+            schema(),
+            schema_after_open,
+            "{label}: reopening must be idempotent"
+        );
+        assert_eq!(
+            db.resume_acp(&owner, prior.case_id, prior.work_id, 15)
+                .unwrap(),
+            prior_status
+        );
+        assert_eq!(stored(prior.work_id), prior_receipt);
+        assert_eq!(
+            db.resume_acp(&owner, next.case_id, next.work_id, 15)
+                .unwrap(),
+            after
+        );
+
+        assert_eq!(
+            (
+                after.first_event,
+                after.recorded_at,
+                after.proposal_digest,
+                after.terminal,
+                after.cancel_requested_at
+            ),
+            (Some(42), Some(14), None, Some(ReviewTerminal::Failed), None),
+        );
+        assert_eq!(stored(next.work_id).2.as_deref(), Some("error"));
+        assert_eq!(
+            fresh()
+                .record_review(&mut db, &next, &binding, failed, || 16)
+                .unwrap(),
+            ReviewOutcome::Replay
+        );
+        eprintln!("{label}: prior refusal preserved; next Failed after reopen, Replay");
+    }
+}
