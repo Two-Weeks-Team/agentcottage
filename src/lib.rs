@@ -88,16 +88,31 @@ impl Ledger {
 
     /// Opens an enrolled ledger without creating a new file.
     pub fn open_existing(path: impl AsRef<Path>) -> Result<Self, Error> {
-        Self::from_connection(
-            Connection::open_with_flags(
-                std::path::absolute(path)?,
-                OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_NOFOLLOW,
-            )?,
-            false,
-        )
+        Self::from_connection(Self::connect_existing(path)?, false)
     }
 
-    fn from_connection(connection: Connection, initialize: bool) -> Result<Self, Error> {
+    fn connect_existing(path: impl AsRef<Path>) -> Result<Connection, Error> {
+        Ok(Connection::open_with_flags(
+            std::path::absolute(path)?,
+            OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_NOFOLLOW,
+        )?)
+    }
+
+    /// Open the already enrolled schema with its normal write-fence markers.
+    /// A rejected local operation must not run or commit schema installation.
+    #[cfg(unix)]
+    fn open_enrolled_for_write(path: impl AsRef<Path>) -> Result<Self, Error> {
+        let ledger = Self::configure_connection(Self::connect_existing(path)?)?;
+        let version: i64 = ledger
+            .connection
+            .pragma_query_value(None, "user_version", |r| r.get(0))?;
+        if !(TEAM_SCHEMA_VERSION..=ACCEPTED_HANDOFF_SCHEMA_VERSION).contains(&version) {
+            return Err(Error::UnsupportedSchema(version));
+        }
+        Ok(ledger)
+    }
+
+    fn configure_connection(connection: Connection) -> Result<Self, Error> {
         connection.busy_timeout(Duration::from_secs(5))?;
         connection.execute_batch("PRAGMA foreign_keys = ON; PRAGMA synchronous = FULL;")?;
         // Capability marker for cooperating ledger versions. A v10 client
@@ -109,7 +124,7 @@ impl Ledger {
             FunctionFlags::SQLITE_UTF8 | FunctionFlags::SQLITE_INNOCUOUS,
             |_| Ok(1_i64),
         )?;
-        let mut ledger = Self { connection };
+        let ledger = Self { connection };
         ledger.connection.create_scalar_function(
             "agentcottage_v12",
             0,
@@ -128,6 +143,11 @@ impl Ledger {
             FunctionFlags::SQLITE_UTF8 | FunctionFlags::SQLITE_INNOCUOUS,
             |_| Ok(1_i64),
         )?;
+        Ok(ledger)
+    }
+
+    fn from_connection(connection: Connection, initialize: bool) -> Result<Self, Error> {
+        let mut ledger = Self::configure_connection(connection)?;
         let tx = ledger.write_transaction()?;
         let version: i64 = tx.pragma_query_value(None, "user_version", |row| row.get(0))?;
         if version == 0 {

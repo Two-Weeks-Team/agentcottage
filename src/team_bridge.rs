@@ -24,13 +24,25 @@ use crate::{
     decision, team_document,
     team_wire::{self, Action, Admission, Choice, Session, TeamEnvelopeV1, WireError},
 };
-use rusqlite::{OptionalExtension, Transaction, params};
+use rusqlite::{Connection, OpenFlags, OptionalExtension, Transaction, params};
 use serde::{Deserialize, Serialize};
 use std::{
     fs::File,
     io::{self, BufRead, BufReader, Read, Write},
     path::Path,
+    time::Duration,
 };
+
+fn open_readback_ledger() -> rusqlite::Result<Ledger> {
+    // The trusted parent chooses the enrolled work directory. Readback
+    // never opens a writable connection, initializes, or runs migrations.
+    let connection = Connection::open_with_flags(
+        "team.sqlite3",
+        OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW,
+    )?;
+    connection.busy_timeout(Duration::from_secs(5))?;
+    Ok(Ledger { connection })
+}
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
