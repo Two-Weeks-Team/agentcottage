@@ -786,6 +786,85 @@ fn current_team_case_member(
     Ok(a)
 }
 
+/// Minimal admission metadata for a trusted local owner. It carries no
+/// connector session, grant token or evidence of activity.
+#[cfg(unix)]
+#[derive(Serialize)]
+pub(crate) struct CurrentTeamAppointment {
+    actor: String,
+    appointment: AppointmentAuthority,
+    role: String,
+    window: Window,
+}
+
+#[cfg(unix)]
+pub(crate) fn current_team_case_roster(
+    db: &Connection,
+    case: &decision::ActiveCase,
+    device: (&str, &str),
+    now: i64,
+) -> Result<Vec<CurrentTeamAppointment>, Error> {
+    let mut candidates = db.prepare(
+        "SELECT a.id,a.issued_epoch,a.principal FROM appointments a
+         JOIN roles r ON r.id=a.role_id
+         WHERE r.owner=?1 AND r.purpose=?2 AND r.target_id=?3
+           AND r.device=?4 AND r.physical_id=?5
+           AND a.state='active' AND r.epoch=a.issued_epoch
+         ORDER BY r.id",
+    )?;
+    let candidates = candidates.query_map(
+        params![
+            case.owner.0,
+            case.scope.purpose,
+            case.target,
+            device.0,
+            device.1
+        ],
+        |row| Ok((authority_from_row(row)?, row.get::<_, String>(2)?)),
+    )?;
+    let mut members = Vec::new();
+    for candidate in candidates {
+        let (authority, actor) = candidate?;
+        let appointment = match current_team_case_member(db, &authority, &actor, case, device, now)
+        {
+            Ok(appointment) => appointment,
+            Err(
+                Error::AppointmentInactive | Error::AppointmentScopeMismatch | Error::CaseDenied,
+            ) => continue,
+            Err(error) => return Err(error),
+        };
+        if RolePolicy::actions(&appointment.role_id).is_none()
+            || !crate::team_wire::identifier(&actor)
+            || !crate::team_wire::identifier(&authority.appointment_id)
+        {
+            continue;
+        }
+        if matches!(appointment.role_id.as_str(), "researcher" | "reviewer") {
+            match crate::wiki::require_grant(
+                db,
+                &FixtureCaller::from_trusted_adapter(&actor),
+                &case.scope,
+                crate::WikiOperation::Read,
+                now,
+            ) {
+                Ok(()) => {}
+                Err(Error::WikiDenied) => continue,
+                Err(error) => return Err(error),
+            }
+        }
+        members.push(CurrentTeamAppointment {
+            actor,
+            appointment: authority,
+            role: appointment.role_id,
+            window: Window {
+                from: appointment.window.from.max(appointment.issued_at),
+                until: appointment.window.until,
+            },
+        });
+    }
+    Ok(members)
+}
+
 fn grant_authority(
     connection: &Connection,
     grant: &str,
