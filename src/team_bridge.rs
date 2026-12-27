@@ -150,6 +150,8 @@ struct Confirmation {
     valid: bool,
 }
 
+mod c5;
+
 fn stopped() -> io::Error {
     io::Error::other("unavailable team channel")
 }
@@ -182,7 +184,8 @@ pub fn serve_stdio() -> io::Result<()> {
     }
     let mut control = BufReader::new(fd);
     let parent: Parent = read(&mut control)?;
-    if parent.protocol != "team.parent.v1"
+    let candidate_pipe = parent.protocol == c5::PARENT_PROTOCOL;
+    if (!candidate_pipe && parent.protocol != "team.parent.v1")
         || !parent.paired
         || ![
             &parent.session_id,
@@ -197,6 +200,9 @@ pub fn serve_stdio() -> io::Result<()> {
         .all(|id| team_wire::identifier(id))
     {
         return Err(stopped());
+    }
+    if candidate_pipe {
+        return c5::serve(parent, control, input.lock(), output.lock());
     }
     let mut input = input.lock();
     let mut output = output.lock();

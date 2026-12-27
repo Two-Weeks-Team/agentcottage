@@ -274,7 +274,7 @@ fn resolve_binding(db: &Connection, c: &CacheCandidateReadContext<'_>) -> Result
     })
 }
 
-fn current_project_reference(
+pub(crate) fn current_project_reference(
     db: &Connection,
     case: &decision::ActiveCase,
     now: i64,

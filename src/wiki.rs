@@ -1,7 +1,8 @@
 use crate::{Error, FixtureCaller, Ledger, Window};
 use rusqlite::{Connection, OptionalExtension, Transaction, TransactionBehavior, params};
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct WikiScope {
     pub owner: String,
     pub document: String,

@@ -7,7 +7,8 @@ use crate::{
 };
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ProjectScope {
     pub project_id: String,
     pub room_id: String,

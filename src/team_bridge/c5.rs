@@ -1,0 +1,417 @@
+//! C5 calls on the existing paired parent pipes. Stdin can name an action;
+//! only the private FD 3 frame supplies the current scope or durable ML proof.
+use super::{Parent, line, read, stopped};
+use crate::{
+    AppointmentAuthority, CacheCandidateCloseBinding, CacheCandidateClosePreparation,
+    CacheCandidateCloseSelection, CacheCandidateCommittedClose, CacheCandidateHistoryContext,
+    CacheCandidateMlContribution, CacheCandidateOpinion, CacheCandidatePlan,
+    CacheCandidateReadContext, FixtureCaller, Ledger, ProjectScope, SourceVersion, Window,
+    cache_candidate::current_project_reference, decision, project_memory, team_wire::identifier,
+};
+use serde::Deserialize;
+use serde_json::{Value, json};
+use std::{
+    io::{self, BufRead, Write},
+    num::NonZeroU64,
+    path::Path,
+};
+
+pub(super) const PARENT_PROTOCOL: &str = "team.parent.c5.v1";
+
+#[derive(Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+struct Request {
+    protocol: Protocol,
+    action: Action,
+}
+
+#[derive(Deserialize, PartialEq, Eq)]
+enum Protocol {
+    #[serde(rename = "cottage.cache-candidate.v1")]
+    CacheCandidate,
+}
+
+#[derive(Deserialize, Clone, Copy, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+enum Action {
+    Read,
+    Opinion,
+    PrepareClose,
+    ConfirmClose,
+    Citations,
+}
+
+#[derive(Deserialize, Clone, Copy, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+enum Phase {
+    Planning,
+    Closing,
+    Closed,
+    Held,
+    Cancelled,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Frame {
+    sequence: u64,
+    session_id: String,
+    now: i64,
+    expected: Request,
+    context: Option<Context>,
+    call: Option<Call>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Context {
+    registration: Registration,
+    consent: Consent,
+    phase: Phase,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Registration {
+    id: String,
+    owner: String,
+    device: String,
+    physical_id: String,
+    generation: NonZeroU64,
+    window: Window,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Consent {
+    registration_id: String,
+    registration_generation: NonZeroU64,
+    generation: NonZeroU64,
+    window: Window,
+}
+
+impl Context {
+    fn live(&self, parent: &Parent, now: i64) -> bool {
+        let r = &self.registration;
+        let c = &self.consent;
+        parent.device_id == parent.machine
+            && r.device == parent.machine
+            && r.physical_id == parent.physical_id
+            && identifier(&r.id)
+            && identifier(&r.owner)
+            && r.id == c.registration_id
+            && r.generation == c.registration_generation
+            && 0 <= r.window.from
+            && r.window.from <= c.window.from
+            && c.window.from <= now
+            && now < c.window.until
+            && now < r.window.until
+            && now < parent.valid_until
+    }
+
+    fn scope(&self) -> String {
+        // The parent's enrollment and consent epochs supply this namespace.
+        // An old plan can never be read under the next issuance.
+        format!(
+            "{}.{}.{}.{}",
+            self.registration.id,
+            self.registration.generation,
+            self.consent.generation,
+            self.consent.window.from
+        )
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Target {
+    plan: CacheCandidatePlan,
+    project: ProjectScope,
+    source: SourceVersion,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Writer {
+    actor_id: String,
+    role: String,
+    appointment: AppointmentAuthority,
+    device: String,
+    physical_id: String,
+    session_id: String,
+    window: Window,
+    grant_id: String,
+}
+
+impl Writer {
+    fn matches(&self, parent: &Parent) -> bool {
+        self.actor_id == parent.actor_id
+            && self.role == parent.role_id
+            && self.appointment.appointment_id == parent.appointment_id
+            && self.session_id == parent.session_id
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Pick {
+    writer: Writer,
+    read_id: i64,
+    ml: CacheCandidateMlContribution,
+}
+
+#[derive(Deserialize)]
+#[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
+enum Call {
+    Read {
+        target: Target,
+        writer: Writer,
+    },
+    Opinion {
+        target: Target,
+        writer: Writer,
+        read_id: i64,
+        value: CacheCandidateOpinion,
+    },
+    PrepareClose {
+        target: Target,
+        binding: CacheCandidateCloseBinding,
+        picks: Vec<Pick>,
+    },
+    ConfirmClose {
+        target: Target,
+        close: CacheCandidateCommittedClose,
+    },
+    Citations {
+        origin: Target,
+        next: Target,
+        close: CacheCandidateCommittedClose,
+        reusable_authors: Vec<String>,
+    },
+}
+
+impl Call {
+    fn requirements(&self) -> (Action, Phase, bool) {
+        match self {
+            Self::Read { .. } => (Action::Read, Phase::Planning, false),
+            Self::Opinion { .. } => (Action::Opinion, Phase::Planning, false),
+            Self::PrepareClose { .. } => (Action::PrepareClose, Phase::Closing, true),
+            Self::ConfirmClose { .. } => (Action::ConfirmClose, Phase::Closed, true),
+            Self::Citations { .. } => (Action::Citations, Phase::Closed, true),
+        }
+    }
+}
+
+fn unavailable() -> Value {
+    json!({"status":"unavailable"})
+}
+
+pub(super) fn serve(
+    parent: Parent,
+    mut control: impl BufRead,
+    mut input: impl BufRead,
+    mut output: impl Write,
+) -> io::Result<()> {
+    let mut previous = 0;
+    let mut ledger = None;
+    for sequence in 1.. {
+        let Some(raw) = line(&mut input)? else { break };
+        let frame: Frame = read(&mut control)?;
+        if frame.sequence != sequence
+            || frame.session_id != parent.session_id
+            || serde_json::from_slice::<Request>(&raw).ok().as_ref() != Some(&frame.expected)
+        {
+            writeln!(output, "{}", unavailable())?;
+            output.flush()?;
+            return Err(stopped());
+        }
+        let reply = if frame.now < previous {
+            None
+        } else {
+            previous = frame.now;
+            dispatch(&mut ledger, &parent, &frame)
+        };
+        writeln!(output, "{}", reply.unwrap_or_else(unavailable))?;
+        output.flush()?;
+    }
+    Ok(())
+}
+
+fn live_target(
+    db: &Ledger,
+    c: &Context,
+    owner: &FixtureCaller,
+    target: &Target,
+    now: i64,
+) -> Option<()> {
+    if target.plan.registration != c.scope() || target.plan.mac != c.registration.device {
+        return None;
+    }
+    let tx = db.connection.unchecked_transaction().ok()?;
+    let case = project_memory::project_case(&tx, &target.project, now).ok()?;
+    decision::require_owner(&case, owner).ok()?;
+    let (_, current) = current_project_reference(&tx, &case, now).ok()?;
+    (case.target == target.plan.target && current.version == target.source).then_some(())
+}
+
+fn writer_context<'a>(
+    db: &Ledger,
+    c: &Context,
+    owner: &FixtureCaller,
+    target: &'a Target,
+    writer: &'a Writer,
+    actor: &'a FixtureCaller,
+    now: i64,
+) -> Option<CacheCandidateReadContext<'a>> {
+    if writer.device != c.registration.device
+        || writer.physical_id != c.registration.physical_id
+        || !matches!(writer.role.as_str(), "researcher" | "reviewer")
+        || !identifier(&writer.actor_id)
+        || !identifier(&writer.session_id)
+        || writer.window.from < 0
+    {
+        return None;
+    }
+    let appointment = db
+        .appointment_status(owner, &writer.appointment.appointment_id)
+        .ok()?;
+    if appointment.authority != writer.appointment || appointment.role_id != writer.role {
+        return None;
+    }
+    Some(CacheCandidateReadContext {
+        plan: &target.plan,
+        project: &target.project,
+        source: target.source,
+        actor,
+        appointment: &writer.appointment,
+        grant_id: &writer.grant_id,
+        device: &writer.device,
+        physical_id: &writer.physical_id,
+        session: &writer.session_id,
+        session_window: Window {
+            from: writer.window.from.max(c.consent.window.from),
+            until: writer
+                .window
+                .until
+                .min(c.consent.window.until)
+                .min(c.registration.window.until),
+        },
+        now,
+    })
+}
+
+fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Option<Value> {
+    let c = frame.context.as_ref()?;
+    let call = frame.call.as_ref()?;
+    let (action, phase, owner_call) = call.requirements();
+    let now = frame.now;
+    if !c.live(parent, now)
+        || action != frame.expected.action
+        || c.phase != phase
+        || if owner_call {
+            parent.role_id != "owner" || parent.actor_id != c.registration.owner
+        } else {
+            !matches!(parent.role_id.as_str(), "researcher" | "reviewer")
+        }
+    {
+        return None;
+    }
+    let owner = FixtureCaller::from_trusted_adapter(&c.registration.owner);
+    if ledger.is_none() {
+        *ledger = Some(Ledger::open_existing(Path::new("team.sqlite3")).ok()?);
+    }
+    let db = ledger.as_mut()?;
+
+    match call {
+        Call::Read { target, writer } | Call::Opinion { target, writer, .. } => {
+            if !writer.matches(parent) {
+                return None;
+            }
+            live_target(db, c, &owner, target, now)?;
+            let actor = FixtureCaller::from_trusted_adapter(&parent.actor_id);
+            let context = writer_context(db, c, &owner, target, writer, &actor, now)?;
+            if let Call::Opinion { read_id, value, .. } = call {
+                let result = db
+                    .record_cache_candidate_opinion(Some(&context), *read_id, *value)
+                    .ok()??;
+                Some(json!({"status":"ok", "opinion":result}))
+            } else {
+                let result = db.read_cache_candidate(Some(&context)).ok()??;
+                Some(json!({"status":"ok", "receipt":result.receipt, "body":result.body}))
+            }
+        }
+        Call::PrepareClose {
+            target,
+            binding,
+            picks,
+        } => {
+            live_target(db, c, &owner, target, now)?;
+            if !(1..=2).contains(&picks.len()) {
+                return None;
+            }
+            let actors: Vec<_> = picks
+                .iter()
+                .map(|pick| FixtureCaller::from_trusted_adapter(&pick.writer.actor_id))
+                .collect();
+            let writers = picks
+                .iter()
+                .zip(&actors)
+                .map(|(pick, actor)| {
+                    writer_context(db, c, &owner, target, &pick.writer, actor, now)
+                })
+                .collect::<Option<Vec<_>>>()?;
+            let selections: Vec<_> = picks
+                .iter()
+                .zip(&writers)
+                .map(|(pick, context)| CacheCandidateCloseSelection {
+                    context,
+                    read_id: pick.read_id,
+                    ml: &pick.ml,
+                })
+                .collect();
+            db.prepare_cache_candidate_close(Some(&CacheCandidateClosePreparation {
+                plan: &target.plan,
+                binding,
+                selections: &selections,
+                now,
+            }))
+            .ok()?
+            .then(|| json!({"status":"ok"}))
+        }
+        Call::ConfirmClose { target, close } => {
+            live_target(db, c, &owner, target, now)?;
+            if close.plan != target.plan {
+                return None;
+            }
+            db.confirm_cache_candidate_close(Some(close))
+                .ok()?
+                .then(|| json!({"status":"ok"}))
+        }
+        Call::Citations {
+            origin,
+            next,
+            close,
+            reusable_authors,
+        } => {
+            live_target(db, c, &owner, origin, now)?;
+            live_target(db, c, &owner, next, now)?;
+            if close.plan != origin.plan {
+                return None;
+            }
+            let authors: Vec<_> = reusable_authors.iter().map(String::as_str).collect();
+            let history = CacheCandidateHistoryContext {
+                owner: &owner,
+                origin_project: &origin.project,
+                next_plan: &next.plan,
+                next_project: &next.project,
+                physical_id: &c.registration.physical_id,
+                reusable_authors: &authors,
+                now,
+            };
+            let references = db
+                .cache_candidate_citations(Some(&history), Some(close))
+                .ok()?;
+            (!references.is_empty()).then(|| json!({"status":"ok", "citations":references}))
+        }
+    }
+}

@@ -23,7 +23,8 @@ pub struct SourceObservation {
     pub body: String,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct SourceVersion {
     pub revision: i64,
     pub digest: [u8; 32],
