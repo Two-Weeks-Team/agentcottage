@@ -1,9 +1,9 @@
-use super::{CacheCandidatePlan, current_project_reference, plan_open};
+use super::{CacheCandidatePlan, current_project_reference, history, valid_plan};
 use crate::{
     AppointmentAuthority, CaseSpec, Error, FixtureCaller, Ledger, ProjectScope, SourceObservation,
     SourceVersion, Window, appointment, decision, project_memory, sha256, team_wire, wiki,
 };
-use rusqlite::{OptionalExtension, params};
+use rusqlite::{OptionalExtension, Transaction, params};
 use serde::Serialize;
 use serde_json::json;
 use std::num::NonZeroU64;
@@ -104,7 +104,8 @@ impl Ledger {
             }
             wiki::require_named_read(&tx, reader.actor, &case.scope, reader.read_grant, now)?;
         }
-        if !plan_open(&tx, setup.plan)? {
+        ensure_c5_schema(&tx)?;
+        if history::is_sealed(&tx, setup.plan)? {
             return Err(Error::CaseDenied);
         }
 
@@ -142,6 +143,34 @@ impl Ledger {
     }
 }
 
+const C5_TABLES: [&str; 5] = [
+    "cache_candidate_reads",
+    "cache_candidate_opinions",
+    "cache_candidate_consultations",
+    "cache_candidate_close_seals",
+    "cache_candidate_close_links",
+];
+
+fn ensure_c5_schema(tx: &Transaction<'_>) -> Result<(), Error> {
+    let mut installed = 0;
+    for table in C5_TABLES {
+        installed += usize::from(tx.table_exists(None, table)?);
+    }
+    if installed == C5_TABLES.len() {
+        return Ok(());
+    }
+    // An enrolled ledger that predates C5 has none of these tables. A
+    // partial C5 schema may have lost history, including an earlier seal.
+    if installed != 0 || tx.table_exists(None, "cache_candidate_setups")? {
+        return Err(Error::CaseDenied);
+    }
+    super::install(tx)?;
+    for table in C5_TABLES {
+        crate::install_table_write_fences(tx, Some(table))?;
+    }
+    Ok(())
+}
+
 impl CacheCandidateSetup<'_> {
     fn verify_input(
         &self,
@@ -170,6 +199,7 @@ impl CacheCandidateSetup<'_> {
                     .min(enrollment.consent_window.until)
             || self.case.scope != self.project.wiki
             || self.case.target != self.plan.target
+            || !valid_plan(self.plan)
             || self.researcher.actor.0 == self.reviewer.actor.0
             || ![
                 enrollment.id,

@@ -99,7 +99,7 @@ impl Ledger {
     }
 
     /// Open the already enrolled schema with its normal write-fence markers.
-    /// A rejected local operation must not run or commit schema installation.
+    /// The caller can install needed tables within its own write transaction.
     #[cfg(unix)]
     fn open_enrolled_for_write(path: impl AsRef<Path>) -> Result<Self, Error> {
         let ledger = Self::configure_connection(Self::connect_existing(path)?)?;

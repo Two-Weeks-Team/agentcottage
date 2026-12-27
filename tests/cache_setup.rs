@@ -178,3 +178,89 @@ fn changed_enrollment_source_and_current_read_right_never_resume_the_pin() {
     ));
     assert_eq!(before, fs::read(&path).unwrap());
 }
+
+const C5_TABLES: &[&str] = &[
+    "cache_candidate_close_links",
+    "cache_candidate_close_seals",
+    "cache_candidate_consultations",
+    "cache_candidate_opinions",
+    "cache_candidate_reads",
+];
+
+fn remove_c5_tables(path: &Path, tables: &[&str]) {
+    // Model pre-C5 registration without going through the opening path that
+    // installs optional tables. The product probe also uses unmodified main.
+    let db = rusqlite::Connection::open(path).unwrap();
+    for table in tables {
+        db.execute_batch(&format!("DROP TABLE {table}")).unwrap();
+    }
+}
+
+#[test]
+fn first_setup_installs_c5_on_an_enrolled_ledger_and_fences_the_new_tables() {
+    let tmp = tempfile::tempdir().unwrap();
+    let path = tmp.path().join("team.sqlite3");
+    let mut ledger = Ledger::open(&path).unwrap();
+    let request = RequestFixture::from_enrollment(enroll(&mut ledger, true));
+    remove_c5_tables(&path, C5_TABLES);
+
+    let receipt = request.run(&mut ledger, 12).unwrap();
+    assert!(receipt.created);
+    assert_eq!(counts(&path), [1; 5]);
+    let before_retry = fs::read(&path).unwrap();
+    let retry = request.run(&mut ledger, 13).unwrap();
+    assert_eq!(receipt.evidence_id, retry.evidence_id);
+    assert_eq!(receipt.version, retry.version);
+    assert!(!retry.created);
+    assert_eq!(fs::read(&path).unwrap(), before_retry);
+
+    let db = rusqlite::Connection::open(&path).unwrap();
+    for table in C5_TABLES.iter().copied().chain(["cache_candidate_setups"]) {
+        for operation in ["INSERT", "UPDATE", "DELETE"] {
+            let trigger = format!("v12_{operation}_{table}");
+            let sql: String = db
+                .query_row(
+                    "SELECT sql FROM sqlite_schema WHERE type='trigger' AND tbl_name=?1 AND name=?2",
+                    rusqlite::params![table, trigger],
+                    |row| row.get(0),
+                )
+                .unwrap();
+            assert!(sql.contains("agentcottage_v12()"));
+        }
+    }
+}
+
+#[test]
+fn legacy_setup_rejection_and_publication_failure_restore_the_original_schema() {
+    let tmp = tempfile::tempdir().unwrap();
+    for (name, issue_owner_grant) in [("grant", false), ("publish", true)] {
+        let path = tmp.path().join(format!("{name}.sqlite3"));
+        let mut ledger = Ledger::open(&path).unwrap();
+        let mut request = RequestFixture::from_enrollment(enroll(&mut ledger, issue_owner_grant));
+        request.observation.observed_at = UNIX + 13;
+        remove_c5_tables(&path, C5_TABLES);
+        let original = fs::read(&path).unwrap();
+        assert!(matches!(
+            request.run(&mut ledger, 12),
+            Err(Error::WikiDenied)
+        ));
+        assert_eq!(counts(&path), [0; 5]);
+        assert_eq!(fs::read(&path).unwrap(), original, "{name}");
+    }
+}
+
+#[test]
+fn incomplete_c5_schema_is_not_treated_as_an_uninitialized_ledger() {
+    let tmp = tempfile::tempdir().unwrap();
+    let path = tmp.path().join("team.sqlite3");
+    let mut ledger = Ledger::open(&path).unwrap();
+    let request = RequestFixture::from_enrollment(enroll(&mut ledger, true));
+    remove_c5_tables(&path, &["cache_candidate_close_links"]);
+    let original = fs::read(&path).unwrap();
+    assert!(matches!(
+        request.run(&mut ledger, 12),
+        Err(Error::CaseDenied)
+    ));
+    assert_eq!(counts(&path), [0; 5]);
+    assert_eq!(fs::read(&path).unwrap(), original);
+}
