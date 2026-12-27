@@ -56,6 +56,20 @@ Close every older client before upgrading. A ledger moves from version 10 to **v
 
 The role IDs `researcher`, `reviewer`, `executor` and `observer` require verified appointments for new work. Review older appointments that used those names. Cancel unstarted legacy requests before replacing them. For work already started, the original independent observer can still reconcile the result. Signed M2 enrollment preserves the signed name and maps these four names to local roles such as `m2:executor` without granting team privileges.
 
+### Prepare the first C5 publication on an existing enrollment
+
+The paired planning owner uses the local bridge's `prepare_source` action for the first publication of one case. It supports enrolled ledgers on schema versions 11 through 14. The trusted parent supplies the current registration, case-specific consent, original appointments and read grants, and the separately authenticated publisher and source.
+
+The first successful preparation installs the C5 tables and write fences on a pre-C5 ledger in the same transaction as the case and its publication. Version 11 advances to version 12 when the first project case is bound. Versions 12 through 14 keep their version. A denied request or failed publication leaves the original ledger intact. A partial C5 schema or a conflicting case holds preparation. Keep that file and its receipts together for inspection.
+
+If the first reply is lost, retry the same preparation through a newly verified session with the original case and source and current authority. Use the returned publication ID and version for that plan. `source` is a read-only lookup and can return `unavailable` before preparation or once the plan is sealed.
+
+### Recover a C5 close with its original publication
+
+Keep the original publication ID alongside the version and the exact close in the parent. `confirm_close` confirms a close against the current publication. It accepts the older version-only input while the original publication is still current. After a lost reply, `close_receipt` takes the original publication ID and exact close with current authority. A `recorded` reply reports an existing close without confirming it again.
+
+If a legacy parent kept only the version, leave an uncertain close on hold. A later publication can contain the same bytes. Preserve the original request and receipts, and seek the original ID from the saved planning record. If that evidence or current authority is unavailable, retain the hold.
+
 ### Inspect the result without repeating work
 
 - If a repeated `prepare` fails after expiry or revocation, have the case owner call `Ledger::execution_status` with the original execution ID. Keep the original start receipt. A new ID risks repeating an effect.
