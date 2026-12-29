@@ -783,55 +783,96 @@ fn partial_registered_schema_is_held_in_both_open_orders() {
     let context = Fixture::context();
     let denied = [json!({"status":"unavailable"})];
 
-    for (prepare_first, partial_table, key) in [
-        (false, "cache_candidate_close_seals", "event"),
-        (true, "cache_candidate_close_seals", "event"),
-        (false, "cache_candidate_setups", "case_id"),
-        (true, "cache_candidate_setups", "case_id"),
+    let complete = proof.bytes();
+    assert_eq!(
+        check_inputs(
+            &proof,
+            &parent,
+            &context,
+            11,
+            &proof.target["plan"],
+            &proof.preparation
+        ),
+        [json!({"status":"ok"})]
+    );
+    assert!(
+        proof.bytes() == complete,
+        "input check wrote to the complete ledger"
+    );
+    let prepared = proof.prepare(&parent, &context, 12, proof.preparation.clone());
+    assert_eq!(
+        prepared,
+        [
+            json!({"status":"ok","publication":{"evidence_id":1,"version":{
+                "revision":1,"digest":proof.preparation["source"]["digest"]
+            }}})
+        ]
+    );
+    assert_eq!(proof.counts(MUTABLE), [1, 1, 1, 1, 1, 0, 0, 0]);
+
+    // Both invalid ledgers retain the exact project schema, enrollment and
+    // grants that allowed the same request to prepare on the complete copy.
+    for (shape, change) in [
+        (
+            "missing core table",
+            "DROP TABLE cache_candidate_consultations;",
+        ),
+        (
+            "setup table alone",
+            "DROP TABLE cache_candidate_close_links;
+             DROP TABLE cache_candidate_close_seals;
+             DROP TABLE cache_candidate_consultations;
+             DROP TABLE cache_candidate_opinions;
+             DROP TABLE cache_candidate_reads;
+             CREATE TABLE cache_candidate_setups (
+                 case_id TEXT PRIMARY KEY NOT NULL REFERENCES project_cases(case_id),
+                 binding BLOB NOT NULL CHECK(length(binding)=32),
+                 evidence_id INTEGER NOT NULL REFERENCES project_evidence(id)
+             );",
+        ),
     ] {
-        let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("team.sqlite3");
-        // Define a fresh synthetic partial schema before its first product open.
-        let db = registered_fixture_with_no_c5(&path);
-        db.execute_batch(&format!(
-            "CREATE TABLE {partial_table}({key} TEXT PRIMARY KEY);
-             INSERT INTO {partial_table} VALUES ('retained-fixture-history');"
-        ))
-        .unwrap();
-        drop(db);
-        let f = Fixture {
-            dir,
-            preparation: proof.preparation.clone(),
-            target: proof.target.clone(),
-        };
-        let before = f.bytes();
-        let open = || {
-            let error = Ledger::open_existing(&path).err();
-            assert!(
-                matches!(error, Some(agent_collaboration_baseline::Error::CaseDenied)),
-                "ordinary open returned {error:?}, ledger unchanged: {}",
-                f.bytes() == before,
-            );
-            assert_eq!(f.bytes(), before);
-        };
-        let prepare = || {
+        for prepare_first in [false, true] {
+            let dir = tempfile::tempdir().unwrap();
+            let path = dir.path().join("team.sqlite3");
+            fs::write(&path, &complete).unwrap();
+            let db = rusqlite::Connection::open(&path).unwrap();
+            db.execute_batch(change).unwrap();
+            drop(db);
+            let f = Fixture {
+                dir,
+                preparation: proof.preparation.clone(),
+                target: proof.target.clone(),
+            };
+            let before = f.bytes();
+            let open = || {
+                let error = Ledger::open_existing(&path).err();
+                assert!(
+                    matches!(error, Some(agent_collaboration_baseline::Error::CaseDenied)),
+                    "{shape}: ordinary open returned {error:?}",
+                );
+                assert!(f.bytes() == before, "{shape}: ordinary open wrote");
+            };
+            let prepare = || {
+                assert_eq!(
+                    f.prepare(&parent, &context, 12, f.preparation.clone()),
+                    denied,
+                    "{shape}: first preparation must be denied"
+                );
+                assert!(f.bytes() == before, "{shape}: first preparation wrote");
+            };
+            if prepare_first {
+                prepare();
+                open();
+            } else {
+                open();
+                prepare();
+            }
             assert_eq!(
-                f.prepare(&parent, &context, 12, f.preparation.clone()),
-                denied
+                check_inputs(&f, &parent, &context, 11, &f.target["plan"], &f.preparation),
+                denied,
+                "{shape}: input check must be denied"
             );
-            assert_eq!(f.bytes(), before);
-        };
-        if prepare_first {
-            prepare();
-            open();
-        } else {
-            open();
-            prepare();
+            assert!(f.bytes() == before, "{shape}: input check wrote");
         }
-        assert_eq!(
-            check_inputs(&f, &parent, &context, 11, &f.target["plan"], &f.preparation),
-            denied
-        );
-        assert_eq!(f.bytes(), before);
     }
 }
