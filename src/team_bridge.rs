@@ -48,6 +48,7 @@ use std::{
 
 mod read_gap;
 mod readback;
+mod rule_trial;
 
 fn open_readback_ledger() -> rusqlite::Result<Ledger> {
     // The trusted parent chooses the enrolled work directory. Readback
@@ -66,6 +67,7 @@ enum ControlFrame {
     Team(Box<Frame>),
     Readback(Box<readback::Frame>),
     ReadGap(Box<read_gap::Frame>),
+    RuleTrial(Box<rule_trial::Frame>),
 }
 
 #[derive(Deserialize)]
@@ -271,6 +273,7 @@ pub fn serve_stdio() -> io::Result<()> {
     let mut ledger = None;
     let mut readback = readback::State::default();
     let mut read_gap = read_gap::State::default();
+    let mut rule_trial = rule_trial::State::default();
     for index in 1.. {
         let Some(raw) = line(&mut input)? else { break };
         match read::<ControlFrame>(&mut control)? {
@@ -309,6 +312,19 @@ pub fn serve_stdio() -> io::Result<()> {
                     return Err(stopped());
                 }
                 writeln!(output, "{}", read_gap.respond(&parent, &frame))?;
+            }
+            ControlFrame::RuleTrial(frame) => {
+                if frame.sequence != index
+                    || frame.session_id != parent.session_id
+                    || serde_json::from_slice::<rule_trial::Request>(&raw)
+                        .ok()
+                        .as_ref()
+                        != Some(&frame.expected)
+                {
+                    writeln!(output, "{}", serde_json::json!({"status":"unavailable"}))?;
+                    return Err(stopped());
+                }
+                writeln!(output, "{}", rule_trial.respond(&parent, &frame))?;
             }
             ControlFrame::Readback(frame) => {
                 if frame.sequence != index
