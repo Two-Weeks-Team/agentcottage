@@ -1018,6 +1018,168 @@ fn citation_set_requires_a_current_next_publication() {
     f.c.no_effect();
 }
 
+fn sealed_history_fixture() -> (Fixture, Value, Value) {
+    let mut f = Fixture::new();
+    let (read, _) = f.initial_reads();
+    f.opinion(&f.researcher, &read, json!({"forecastBytes":FORECAST}));
+    let close = f.close(&read, 20);
+    let next = next_target(&mut f);
+    (f, next, close)
+}
+
+fn bridge_citation_pair(
+    directory: &std::path::Path,
+    f: &Fixture,
+    next: &Value,
+    close: &Value,
+    now: i64,
+    first_action: Option<(&str, Value, &str)>,
+) -> Vec<Value> {
+    let citation = json!({
+        "origin":f.target, "next":next, "close":close, "reusable_authors":["viewer","advisor"]
+    });
+    let (frames, selectors): (Vec<_>, Vec<_>) = first_action
+        .into_iter()
+        .chain([("citations", citation, "closed")])
+        .enumerate()
+        .map(|(index, (action, mut call, phase))| {
+            let selector = json!({"protocol":"cottage.cache-candidate.v1","action":action});
+            call["action"] = json!(action);
+            let frame = json!({"sequence":index+1,"session_id":f.curator["session_id"],
+                "now":now,"expected":selector,"context":current(phase),"call":call});
+            (frame, selector)
+        })
+        .unzip();
+    run_at(directory, &f.curator, &frames, &selectors)
+}
+
+#[test]
+fn citation_reads_use_the_committed_snapshot_under_a_write_reservation() {
+    let (f, next, close) = sealed_history_fixture();
+    let directory = f.c.dir.path();
+    let expected = cite(&f, 23, &next, &close, &json!(["viewer", "advisor"]));
+    assert_eq!(expected["status"], "ok");
+    assert_eq!(expected["citations"].as_array().unwrap().len(), 1);
+
+    // Opening and closing the file directly in the SQLite process can
+    // release its advisory lock. Compare bytes outside the reservation.
+    let before = snapshot(&f);
+    let mut writer = rusqlite::Connection::open(directory.join("team.sqlite3")).unwrap();
+    let reserved = writer
+        .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)
+        .unwrap();
+    let first = bridge_citation_pair(directory, &f, &next, &close, 24, None);
+    assert_eq!(
+        first.as_slice(),
+        std::slice::from_ref(&expected),
+        "a reserved writer must not hide committed history"
+    );
+    let after_source = bridge_citation_pair(
+        directory,
+        &f,
+        &next,
+        &close,
+        24,
+        Some((
+            "source",
+            json!({"target":{"plan":next["plan"],"project":next["project"]}}),
+            "planning",
+        )),
+    );
+    assert_eq!(after_source[0]["status"], "ok");
+    assert_eq!(after_source[1], expected);
+    reserved.rollback().unwrap();
+    assert!(
+        snapshot(&f) == before,
+        "citations wrote during the reservation"
+    );
+
+    // The first frame takes the regular ledger path, so the citation must
+    // also work after the bridge has cached a writable Ledger.
+    let after_confirm = bridge_citation_pair(
+        directory,
+        &f,
+        &next,
+        &close,
+        25,
+        Some((
+            "confirm_close",
+            json!({"target":f.target,"close":close}),
+            "closed",
+        )),
+    );
+    assert_eq!(after_confirm, [json!({"status":"ok"}), expected]);
+    assert!(
+        snapshot(&f) == before,
+        "idempotent confirmation and citations wrote"
+    );
+    f.c.no_effect();
+}
+
+#[test]
+fn citation_reads_preserve_schema_and_hold_on_invalid_or_revoked_inputs() {
+    let (f, next, close) = sealed_history_fixture();
+    let directory = f.c.dir.path().to_path_buf();
+    let db = rusqlite::Connection::open(directory.join("team.sqlite3")).unwrap();
+    // A normal writable open would install this unrelated optional table.
+    db.execute_batch("DROP TABLE team_writes").unwrap();
+    drop(db);
+    let before = snapshot(&f);
+    let valid = bridge_citation_pair(&directory, &f, &next, &close, 23, None);
+    assert_eq!(valid[0]["status"], "ok");
+    assert_eq!(valid[0]["citations"].as_array().unwrap().len(), 1);
+    let db = rusqlite::Connection::open(directory.join("team.sqlite3")).unwrap();
+    assert!(
+        !db.table_exists(None, "team_writes").unwrap(),
+        "citations installed an optional table"
+    );
+    assert!(snapshot(&f) == before, "citations changed ledger bytes");
+
+    for version in [1, 15] {
+        db.pragma_update(None, "user_version", version).unwrap();
+        let bytes = snapshot(&f);
+        assert_eq!(
+            bridge_citation_pair(&directory, &f, &next, &close, 23, None),
+            [unavailable()]
+        );
+        assert!(
+            snapshot(&f) == bytes,
+            "citations wrote on schema version {version}"
+        );
+    }
+    db.pragma_update(None, "user_version", 12).unwrap();
+
+    // Removing this unused C5 table leaves the actual close and its links
+    // intact. The explicit schema guard must still hold the request.
+    let partial = tempfile::tempdir().unwrap();
+    let file = partial.path().join("team.sqlite3");
+    std::fs::write(&file, snapshot(&f)).unwrap();
+    let partial_db = rusqlite::Connection::open(&file).unwrap();
+    partial_db
+        .execute_batch("DROP TABLE cache_candidate_consultations")
+        .unwrap();
+    let before_partial = std::fs::read(&file).unwrap();
+    assert_eq!(
+        bridge_citation_pair(partial.path(), &f, &next, &close, 24, None),
+        [unavailable()]
+    );
+    assert!(
+        std::fs::read(&file).unwrap() == before_partial,
+        "citations wrote on an incomplete schema"
+    );
+
+    f.c.db
+        .revoke_wiki_access_at(&caller("cache-source"), "next-viewer", 25)
+        .unwrap();
+    let revoked = snapshot(&f);
+    assert_eq!(
+        bridge_citation_pair(&directory, &f, &next, &close, 26, None),
+        [unavailable()]
+    );
+    assert!(snapshot(&f) == revoked, "citations wrote after revocation");
+    f.c.no_effect();
+}
+
 #[test]
 fn next_plan_cites_only_the_surviving_original_appointment() {
     let mut f = Fixture::new();

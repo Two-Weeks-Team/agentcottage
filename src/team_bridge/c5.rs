@@ -516,6 +516,47 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
     {
         return setup::respond(parent, c, &owner, plan, preparation, now, action);
     }
+    if let Call::Citations {
+        origin,
+        next,
+        close,
+        reusable_authors,
+    } = call
+    {
+        if close.plan != origin.plan {
+            return None;
+        }
+        // One snapshot for both source checks and the lookup: a
+        // republication between them must not turn into an empty answer.
+        let db = super::open_readback_ledger().ok()?;
+        let tx = db.connection.unchecked_transaction().ok()?;
+        let version: i64 = tx
+            .pragma_query_value(None, "user_version", |row| row.get(0))
+            .ok()?;
+        if !(crate::BASELINE_SCHEMA_VERSION..=crate::ACCEPTED_HANDOFF_SCHEMA_VERSION)
+            .contains(&version)
+            || !crate::cache_candidate::c5_schema_installed(&tx).ok()?
+        {
+            return None;
+        }
+        current_target_on(&tx, c, &owner, origin, now)?;
+        current_target_on(&tx, c, &owner, next, now)?;
+        let authors: Vec<_> = reusable_authors.iter().map(String::as_str).collect();
+        let history = CacheCandidateHistoryContext {
+            owner: &owner,
+            origin_project: &origin.project,
+            next_plan: &next.plan,
+            next_project: &next.project,
+            physical_id: &c.registration.physical_id,
+            reusable_authors: &authors,
+            now,
+        };
+        // An empty set is an explicit answer: the close and next plan are
+        // confirmed and no contributor is currently citable.
+        return history::citation_set_on(&tx, &history, close.as_ref())
+            .ok()?
+            .map(|references| json!({"status":"ok", "citations":references}));
+    }
     if let Call::Source { target } = call {
         // Read-only planning pin. Never offered for a sealed plan, so a
         // later identical republication cannot replace a closed plan's
@@ -621,37 +662,7 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
                 .ok()?
                 .then(|| json!({"status":"ok"}))
         }
-        Call::CloseReceipt { .. } | Call::PrepareReceipt { .. } => None,
-        Call::Citations {
-            origin,
-            next,
-            close,
-            reusable_authors,
-        } => {
-            if close.plan != origin.plan {
-                return None;
-            }
-            // One snapshot for both source checks and the lookup: a
-            // republication between them must not turn into an empty answer.
-            let tx = db.connection.unchecked_transaction().ok()?;
-            current_target_on(&tx, c, &owner, origin, now)?;
-            current_target_on(&tx, c, &owner, next, now)?;
-            let authors: Vec<_> = reusable_authors.iter().map(String::as_str).collect();
-            let history = CacheCandidateHistoryContext {
-                owner: &owner,
-                origin_project: &origin.project,
-                next_plan: &next.plan,
-                next_project: &next.project,
-                physical_id: &c.registration.physical_id,
-                reusable_authors: &authors,
-                now,
-            };
-            // An empty set is an explicit answer: the close and next plan are
-            // confirmed and no contributor is currently citable.
-            crate::cache_candidate::history::citation_set_on(&tx, &history, close.as_ref())
-                .ok()?
-                .map(|references| json!({"status":"ok", "citations":references}))
-        }
+        Call::CloseReceipt { .. } | Call::PrepareReceipt { .. } | Call::Citations { .. } => None,
     }
 }
 
