@@ -865,6 +865,33 @@ pub(crate) fn current_team_case_roster(
     Ok(members)
 }
 
+/// Resolve an existing team appointment for an explicit device-wide C6b
+/// assignment. A case-scoped successor has no device-wide admission.
+pub(crate) fn read_gap_team_member(
+    db: &Connection,
+    owner: &FixtureCaller,
+    authority: &AppointmentAuthority,
+    device: (&str, &str),
+    now: i64,
+) -> Result<(String, Window), Error> {
+    let a = owned_appointment(db, owner, &authority.appointment_id)?;
+    require_current(&a, authority.epoch, now)?;
+    admission_limit(db, authority)?;
+    if (a.device.as_str(), a.physical_id.as_str()) != device
+        || !crate::team_wire::identifier(&a.principal)
+        || !crate::team_wire::identifier(&authority.appointment_id)
+        || !a
+            .team_policy()
+            .is_some_and(|policy| policy.permits("read") && policy.permits("propose"))
+    {
+        return Err(Error::AppointmentScopeMismatch);
+    }
+    // An empty case ID cannot match an accepted handoff's real case.
+    crate::handoff::require_accepted_case(db, &authority.appointment_id, "")?;
+    crate::m2_origin::handoff::require_successor_case(db, &authority.appointment_id, "")?;
+    Ok((a.principal, a.window))
+}
+
 fn grant_authority(
     connection: &Connection,
     grant: &str,

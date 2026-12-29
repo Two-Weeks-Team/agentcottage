@@ -46,6 +46,7 @@ use std::{
     time::Duration,
 };
 
+mod read_gap;
 mod readback;
 
 fn open_readback_ledger() -> rusqlite::Result<Ledger> {
@@ -64,6 +65,7 @@ fn open_readback_ledger() -> rusqlite::Result<Ledger> {
 enum ControlFrame {
     Team(Box<Frame>),
     Readback(Box<readback::Frame>),
+    ReadGap(Box<read_gap::Frame>),
 }
 
 #[derive(Deserialize)]
@@ -268,6 +270,7 @@ pub fn serve_stdio() -> io::Result<()> {
     let mut output = output.lock();
     let mut ledger = None;
     let mut readback = readback::State::default();
+    let mut read_gap = read_gap::State::default();
     for index in 1.. {
         let Some(raw) = line(&mut input)? else { break };
         match read::<ControlFrame>(&mut control)? {
@@ -293,6 +296,19 @@ pub fn serve_stdio() -> io::Result<()> {
                     Err(_) => Reply::new("denied"),
                 };
                 writeln!(output, "{}", serde_json::to_string(&reply)?)?;
+            }
+            ControlFrame::ReadGap(frame) => {
+                if frame.sequence != index
+                    || frame.session_id != parent.session_id
+                    || serde_json::from_slice::<read_gap::Request>(&raw)
+                        .ok()
+                        .as_ref()
+                        != Some(&frame.expected)
+                {
+                    writeln!(output, "{}", serde_json::json!({"status":"unavailable"}))?;
+                    return Err(stopped());
+                }
+                writeln!(output, "{}", read_gap.respond(&parent, &frame))?;
             }
             ControlFrame::Readback(frame) => {
                 if frame.sequence != index
