@@ -2,6 +2,7 @@ mod appointment;
 mod artifact;
 mod attention;
 mod budget;
+mod cache_candidate;
 mod claim;
 mod decision;
 mod execution;
@@ -23,6 +24,7 @@ pub use appointment::*;
 pub use artifact::*;
 pub use attention::*;
 pub use budget::*;
+pub use cache_candidate::*;
 pub use claim::*;
 pub use decision::*;
 pub use execution::*;
@@ -85,17 +87,34 @@ impl Ledger {
     }
 
     /// Opens an enrolled ledger without creating a new file.
+    /// A partial C5 schema is rejected before any optional tables or migrations
+    /// can mask missing history.
     pub fn open_existing(path: impl AsRef<Path>) -> Result<Self, Error> {
-        Self::from_connection(
-            Connection::open_with_flags(
-                std::path::absolute(path)?,
-                OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_NOFOLLOW,
-            )?,
-            false,
-        )
+        Self::from_connection(Self::connect_existing(path)?, false)
     }
 
-    fn from_connection(connection: Connection, initialize: bool) -> Result<Self, Error> {
+    fn connect_existing(path: impl AsRef<Path>) -> Result<Connection, Error> {
+        Ok(Connection::open_with_flags(
+            std::path::absolute(path)?,
+            OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_NOFOLLOW,
+        )?)
+    }
+
+    /// Open the already enrolled schema with its normal write-fence markers.
+    /// The caller can install needed tables within its own write transaction.
+    #[cfg(unix)]
+    fn open_enrolled_for_write(path: impl AsRef<Path>) -> Result<Self, Error> {
+        let ledger = Self::configure_connection(Self::connect_existing(path)?)?;
+        let version: i64 = ledger
+            .connection
+            .pragma_query_value(None, "user_version", |r| r.get(0))?;
+        if !(TEAM_SCHEMA_VERSION..=ACCEPTED_HANDOFF_SCHEMA_VERSION).contains(&version) {
+            return Err(Error::UnsupportedSchema(version));
+        }
+        Ok(ledger)
+    }
+
+    fn configure_connection(connection: Connection) -> Result<Self, Error> {
         connection.busy_timeout(Duration::from_secs(5))?;
         connection.execute_batch("PRAGMA foreign_keys = ON; PRAGMA synchronous = FULL;")?;
         // Capability marker for cooperating ledger versions. A v10 client
@@ -107,7 +126,7 @@ impl Ledger {
             FunctionFlags::SQLITE_UTF8 | FunctionFlags::SQLITE_INNOCUOUS,
             |_| Ok(1_i64),
         )?;
-        let mut ledger = Self { connection };
+        let ledger = Self { connection };
         ledger.connection.create_scalar_function(
             "agentcottage_v12",
             0,
@@ -126,6 +145,11 @@ impl Ledger {
             FunctionFlags::SQLITE_UTF8 | FunctionFlags::SQLITE_INNOCUOUS,
             |_| Ok(1_i64),
         )?;
+        Ok(ledger)
+    }
+
+    fn from_connection(connection: Connection, initialize: bool) -> Result<Self, Error> {
+        let mut ledger = Self::configure_connection(connection)?;
         let tx = ledger.write_transaction()?;
         let version: i64 = tx.pragma_query_value(None, "user_version", |row| row.get(0))?;
         if version == 0 {
@@ -143,6 +167,8 @@ impl Ledger {
         } else if !(BASELINE_SCHEMA_VERSION..=ACCEPTED_HANDOFF_SCHEMA_VERSION).contains(&version) {
             return Err(Error::UnsupportedSchema(version));
         }
+        // Check C5 history before installing optional tables or migrating.
+        cache_candidate::c5_schema_installed(&tx)?;
         if version < DECISION_SCHEMA_VERSION {
             tx.execute_batch(include_str!("decisions.sql"))?;
         }
@@ -172,6 +198,7 @@ impl Ledger {
             tx.execute_batch(include_str!("wiki_access.sql"))?;
         }
         project_memory::install(&tx)?;
+        cache_candidate::install(&tx)?;
         team_wire::install(&tx)?;
         tx.execute_batch(
             "CREATE TABLE IF NOT EXISTS team_writes(
@@ -405,6 +432,10 @@ fn install_write_fence(tx: &Transaction<'_>) -> rusqlite::Result<()> {
             PRIMARY KEY(execution_id, appointment_id)
         );",
     )?;
+    install_table_write_fences(tx, None)
+}
+
+fn install_table_write_fences(tx: &Transaction<'_>, only: Option<&str>) -> rusqlite::Result<()> {
     let version: i64 = tx.pragma_query_value(None, "user_version", |r| r.get(0))?;
     let marker = if version == ACCEPTED_HANDOFF_SCHEMA_VERSION {
         "v14"
@@ -419,11 +450,12 @@ fn install_write_fence(tx: &Transaction<'_>) -> rusqlite::Result<()> {
         "WITH operations(op) AS (VALUES ('INSERT'), ('UPDATE'), ('DELETE'))
          SELECT t.name, op FROM sqlite_schema t CROSS JOIN operations
          WHERE t.type = 'table' AND t.name NOT GLOB 'sqlite_*'
+           AND (?2 IS NULL OR t.name=?2)
            AND NOT EXISTS (SELECT 1 FROM sqlite_schema g WHERE g.type = 'trigger'
                AND g.name = ?1 || '_' || op || '_' || t.name)",
     )?;
     let missing = statement
-        .query_map([marker], |r| {
+        .query_map(rusqlite::params![marker, only], |r| {
             Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?))
         })?
         .collect::<rusqlite::Result<Vec<_>>>()?;

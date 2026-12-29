@@ -23,7 +23,8 @@ pub struct SourceObservation {
     pub body: String,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct SourceVersion {
     pub revision: i64,
     pub digest: [u8; 32],
@@ -79,7 +80,15 @@ pub struct CaseApproval {
 impl Ledger {
     /// Creates a case owned by the principal asserted by the trusted adapter.
     pub fn create_case(&self, owner: &FixtureCaller, case: &CaseSpec) -> Result<(), Error> {
-        let inserted = self.connection.execute(
+        Self::create_case_on(&self.connection, owner, case)
+    }
+
+    pub(crate) fn create_case_on(
+        db: &Connection,
+        owner: &FixtureCaller,
+        case: &CaseSpec,
+    ) -> Result<(), Error> {
+        let inserted = db.execute(
             "INSERT INTO decision_cases
                 (id, owner, source_owner, source_document, purpose, target, valid_from,
                  valid_until, max_source_age)

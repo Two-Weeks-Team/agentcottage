@@ -24,13 +24,25 @@ use crate::{
     decision, team_document,
     team_wire::{self, Action, Admission, Choice, Session, TeamEnvelopeV1, WireError},
 };
-use rusqlite::{OptionalExtension, Transaction, params};
+use rusqlite::{Connection, OpenFlags, OptionalExtension, Transaction, params};
 use serde::{Deserialize, Serialize};
 use std::{
     fs::File,
     io::{self, BufRead, BufReader, Read, Write},
     path::Path,
+    time::Duration,
 };
+
+fn open_readback_ledger() -> rusqlite::Result<Ledger> {
+    // The trusted parent chooses the enrolled work directory. Readback
+    // never opens a writable connection, initializes, or runs migrations.
+    let connection = Connection::open_with_flags(
+        "team.sqlite3",
+        OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NOFOLLOW,
+    )?;
+    connection.busy_timeout(Duration::from_secs(5))?;
+    Ok(Ledger { connection })
+}
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -150,6 +162,9 @@ struct Confirmation {
     valid: bool,
 }
 
+mod c5;
+pub use c5::CacheCandidateParentSource;
+
 fn stopped() -> io::Error {
     io::Error::other("unavailable team channel")
 }
@@ -182,7 +197,8 @@ pub fn serve_stdio() -> io::Result<()> {
     }
     let mut control = BufReader::new(fd);
     let parent: Parent = read(&mut control)?;
-    if parent.protocol != "team.parent.v1"
+    let candidate_pipe = parent.protocol == c5::PARENT_PROTOCOL;
+    if (!candidate_pipe && parent.protocol != "team.parent.v1")
         || !parent.paired
         || ![
             &parent.session_id,
@@ -197,6 +213,9 @@ pub fn serve_stdio() -> io::Result<()> {
         .all(|id| team_wire::identifier(id))
     {
         return Err(stopped());
+    }
+    if candidate_pipe {
+        return c5::serve(parent, control, input.lock(), output.lock());
     }
     let mut input = input.lock();
     let mut output = output.lock();

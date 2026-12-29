@@ -1,7 +1,8 @@
 use crate::{Error, FixtureCaller, Ledger, Window};
 use rusqlite::{Connection, OptionalExtension, Transaction, TransactionBehavior, params};
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct WikiScope {
     pub owner: String,
     pub document: String,
@@ -361,12 +362,41 @@ pub(crate) fn require_grant(
     operation: WikiOperation,
     now: i64,
 ) -> Result<(), Error> {
+    require_grant_matching(connection, caller, scope, operation, now, None)
+}
+
+pub(crate) fn require_named_read(
+    connection: &Connection,
+    caller: &FixtureCaller,
+    scope: &WikiScope,
+    grant_id: &str,
+    now: i64,
+) -> Result<(), Error> {
+    require_grant_matching(
+        connection,
+        caller,
+        scope,
+        WikiOperation::Read,
+        now,
+        Some(grant_id),
+    )
+}
+
+fn require_grant_matching(
+    connection: &Connection,
+    caller: &FixtureCaller,
+    scope: &WikiScope,
+    operation: WikiOperation,
+    now: i64,
+    id: Option<&str>,
+) -> Result<(), Error> {
     let allowed: bool = connection.query_row(
         "SELECT EXISTS (
             SELECT 1 FROM wiki_grants
             WHERE principal = ?1 AND owner = ?2 AND document = ?3 AND case_id = ?4
               AND purpose = ?5 AND operation = ?6
               AND valid_from <= ?7 AND ?7 < valid_until AND revoked = 0
+              AND (?8 IS NULL OR id = ?8)
          )",
         params![
             caller.0,
@@ -376,6 +406,7 @@ pub(crate) fn require_grant(
             scope.purpose,
             operation.as_str(),
             now,
+            id,
         ],
         |row| row.get(0),
     )?;

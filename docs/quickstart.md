@@ -56,6 +56,30 @@ Close every older client before upgrading. A ledger moves from version 10 to **v
 
 The role IDs `researcher`, `reviewer`, `executor` and `observer` require verified appointments for new work. Review older appointments that used those names. Cancel unstarted legacy requests before replacing them. For work already started, the original independent observer can still reconcile the result. Signed M2 enrollment preserves the signed name and maps these four names to local roles such as `m2:executor` without granting team privileges.
 
+### Prepare the first C5 publication on an existing enrollment
+
+The paired planning owner uses the local bridge's `prepare_source` action for the first publication of one case. It supports enrolled ledgers on schema versions 11 through 14. The trusted parent supplies the current registration, case-specific consent, original appointments and read grants, and the separately authenticated publisher and source.
+
+Before the first publication, the paired parent can send `check_inputs` with the same `context`, `plan`, and `preparation` on the private control pipe. An `ok` reply checks the named inputs in a read-only snapshot. It creates no case or publication, and `prepare_source` checks those authorities again in its write transaction. An existing case returns `unavailable` to this first-publication check.
+
+The first successful preparation installs the C5 tables and write fences on a pre-C5 ledger in the same transaction as the case and its publication. Version 11 advances to version 12 when the first project case is bound. Versions 12 through 14 keep their version. A denied request or failed publication leaves the original ledger intact. A partial C5 schema holds both ordinary ledger opening and preparation before either path can install missing tables. An earlier ledger with no C5 state can still install the complete schema. A conflicting case holds preparation. Keep a held file and its receipts together for inspection.
+
+If the parent only retained the original reservation and cannot tell whether the first preparation ran, use `prepare_receipt` with the original plan and preparation on the private control pipe. A `recorded` reply returns the original publication ID and version while that exact publication and the original authorities are still current. An `unavailable` reply leaves the reservation on hold. This action never prepares a publication or writes to the ledger.
+
+If the first reply is lost, retry `prepare_source` through a newly verified session with the same original preparation and current authority. Use the returned publication ID and version for that plan. This retry does not depend on `check_inputs`. The read-only `source` action looks up the current publication and can return `unavailable` before preparation or once the plan is sealed.
+
+### Recover a C5 close with its original publication
+
+Keep the original publication ID alongside the version and the exact close in the parent. `confirm_close` confirms a close against the current publication. It accepts the older version-only input while the original publication is still current. After a lost reply, `close_receipt` takes the original publication ID and exact close with current authority. A `recorded` reply reports an existing close without confirming it again.
+
+If a legacy parent kept only the version, leave an uncertain close on hold. A later publication can contain the same bytes. Preserve the original request and receipts, and seek the original ID from the saved planning record. If that evidence or current authority is unavailable, retain the hold.
+
+### Decide whether a previous close can be cited
+
+Rust callers making a planning decision use [`Ledger::cache_candidate_citation_set`](../src/cache_candidate/history.rs). `Ok(None)` leaves the decision on hold when the close, next plan, scope, or original publication cannot be confirmed. `Ok(Some(vec![]))` confirms the close and plan with no currently citable contributors. A confirmed non-empty result contains references whose separate outcomes and observations still need to be checked before using them for assignment.
+
+Through the paired bridge, `citations` replies `{"status":"unavailable"}` for an unconfirmed request and `{"status":"ok","citations":[]}` for a confirmed empty set. A republished source can keep the same bytes while its publication ID changes, so keep the original close and publication together. The compatibility method `Ledger::cache_candidate_citations` intentionally flattens both empty results into the same list for display.
+
 ### Inspect the result without repeating work
 
 - If a repeated `prepare` fails after expiry or revocation, have the case owner call `Ledger::execution_status` with the original execution ID. Keep the original start receipt. A new ID risks repeating an effect.
