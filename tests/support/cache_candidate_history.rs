@@ -43,6 +43,7 @@ fn only_the_prepared_committed_contributions_are_citable_under_current_scope() {
     };
     let mut next_project = candidate.project.clone();
     next_project.wiki.case_id = "cache-K2".into();
+    next_project.wiki.document = "fixture-next-observation".into();
     let window = Window {
         from: 1,
         until: 100,
@@ -343,11 +344,30 @@ fn only_the_prepared_committed_contributions_are_citable_under_current_scope() {
 
     let super::Client { dir, db, session } = client;
     drop(db);
-    let client = super::Client {
+    let mut client = super::Client {
         dir,
         db: Ledger::open_existing(&path).unwrap(),
         session,
     };
+    let next_source = SourceObservation {
+        document: next_project.wiki.document.clone(),
+        revision: 1,
+        observed_at: 21,
+        effective: window,
+        body: r#"{"candidate":"fixture-next"}"#.into(),
+    };
+    let publisher = caller("candidate-source");
+    client.db.record_source(&publisher, &next_source).unwrap();
+    client
+        .db
+        .share_project_source(
+            &publisher,
+            &next_project,
+            MemoryKind::Shared,
+            &next_source,
+            22,
+        )
+        .unwrap();
     let bytes = fs::read(&path).unwrap();
     let links = client
         .db

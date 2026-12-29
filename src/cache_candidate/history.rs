@@ -558,9 +558,14 @@ impl Ledger {
     /// Resolve canonical, currently authorized references for the next plan.
     ///
     /// `Ok(None)` means the close, next plan, scope, or current source could
-    /// not be confirmed. Keep the decision on hold, including when a different
-    /// publication contains identical bytes. `Ok(Some(vec![]))` is a confirmed
+    /// not be confirmed. A replacement of the sealed origin publication
+    /// holds even if the bytes match. `Ok(Some(vec![]))` is a confirmed
     /// result with no currently citable contributors.
+    ///
+    /// The context provides no earlier publication ID for the next plan.
+    /// This lookup verifies the next case's current publication at `now`.
+    /// The parent bridge also compares both publications to the source claims
+    /// supplied with its request, using the same read snapshot.
     ///
     /// Before using a reference in an experience-based assignment, the
     /// planning host also verifies the separate result and observation.
@@ -629,13 +634,7 @@ fn citations(
     }
     decision::require_owner(&origin, current.owner)?;
     decision::require_owner(&following, current.owner)?;
-    wiki::require_grant(
-        db,
-        current.owner,
-        &following.scope,
-        crate::WikiOperation::Read,
-        now,
-    )?;
+    current_project_reference(db, &following, now)?;
     let (evidence, _) = current_project_reference(db, &origin, now)?;
     // Every sealed read must belong to the current publication. Otherwise
     // the source was replaced after the close (even with identical bytes)

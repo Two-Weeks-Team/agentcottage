@@ -825,7 +825,7 @@ fn cite(f: &Fixture, now: i64, next: &Value, close: &Value, authors: &Value) -> 
 
 /// A second case and plan under the same project and room, readable by the
 /// owner, for citing the first plan's contributions.
-fn next_target(f: &mut Fixture) -> Value {
+fn next_case(f: &mut Fixture) -> (Value, ProjectScope, SourceObservation) {
     let owner = caller("viewer");
     let next_scope = WikiScope {
         owner: "cache-source".into(),
@@ -869,18 +869,6 @@ fn next_target(f: &mut Fixture) -> Value {
         effective: window(1, 100),
         body: r#"{"candidate":"synthetic-next-only"}"#.into(),
     };
-    f.c.db
-        .record_source(&caller("cache-source"), &next_source)
-        .unwrap();
-    f.c.db
-        .share_project_source(
-            &caller("cache-source"),
-            &next_project,
-            MemoryKind::Shared,
-            &next_source,
-            22,
-        )
-        .unwrap();
     let mut next = f.target.clone();
     next["plan"]["event"] = json!("fixture-next-event");
     next["plan"]["task"] = json!("fixture-next-task");
@@ -889,7 +877,145 @@ fn next_target(f: &mut Fixture) -> Value {
     next["source"] = json!({"revision":1,
         "digest":<&[u8; 32]>::from(&Sha256::digest(next_source.body.as_bytes()))});
 
-    next
+    (next, next_project, next_source)
+}
+
+fn next_target(f: &mut Fixture) -> Value {
+    let (target, project, source) = next_case(f);
+    let issuer = caller("cache-source");
+    f.c.db.record_source(&issuer, &source).unwrap();
+    f.c.db
+        .share_project_source(&issuer, &project, MemoryKind::Shared, &source, 22)
+        .unwrap();
+    target
+}
+
+#[test]
+fn citation_set_requires_a_current_next_publication() {
+    let mut f = Fixture::new();
+    let (read, _) = f.initial_reads();
+    f.opinion(&f.researcher, &read, json!({"forecastBytes":FORECAST}));
+    let close: CacheCandidateCommittedClose = serde_json::from_value(f.close(&read, 20)).unwrap();
+    let (mut target, project, source) = next_case(&mut f);
+    let plan = serde_json::from_value(target["plan"].clone()).unwrap();
+    let owner = caller("viewer");
+    let issuer = caller("cache-source");
+    let context = |now, authors| CacheCandidateHistoryContext {
+        owner: &owner,
+        origin_project: &f.project,
+        next_plan: &plan,
+        next_project: &project,
+        physical_id: "workspace",
+        reusable_authors: authors,
+        now,
+    };
+    let both = ["viewer", "advisor"];
+    let before = snapshot(&f);
+    for authors in [both.as_slice(), &[]] {
+        let scope = context(23, authors);
+        assert_eq!(
+            f.c.db
+                .cache_candidate_citation_set(Some(&scope), Some(&close))
+                .unwrap(),
+            None,
+            "an unpublished B cannot authorize assignment, even with no reusable authors"
+        );
+        assert!(
+            f.c.db
+                .cache_candidate_citations(Some(&scope), Some(&close))
+                .unwrap()
+                .is_empty()
+        );
+    }
+    assert_eq!(snapshot(&f), before);
+
+    f.c.db.record_source(&issuer, &source).unwrap();
+    f.c.db
+        .share_project_source(&issuer, &project, MemoryKind::Shared, &source, 24)
+        .unwrap();
+    let pin = |db: &Ledger, now| {
+        db.cache_candidate_parent_source(&owner, &project, &plan, now)
+            .unwrap()
+    };
+    let first = pin(&f.c.db, 25);
+    target["source"] = json!({"evidence_id": first.evidence_id});
+    let live =
+        f.c.db
+            .cache_candidate_citation_set(Some(&context(25, &both)), Some(&close))
+            .unwrap()
+            .unwrap();
+    assert_eq!(live.len(), 1);
+    assert_eq!(live[0].read_id, read["id"].as_i64().unwrap());
+    assert_eq!(
+        f.c.db
+            .cache_candidate_citation_set(Some(&context(25, &[])), Some(&close))
+            .unwrap(),
+        Some(vec![]),
+    );
+    let close_wire = json!(close);
+    let authors_wire = json!(both);
+    let answer = json!({"status":"ok", "citations":live});
+    assert_eq!(cite(&f, 25, &target, &close_wire, &authors_wire), answer);
+
+    f.c.db
+        .share_project_source(&issuer, &project, MemoryKind::Shared, &source, 26)
+        .unwrap();
+    let identical = pin(&f.c.db, 26);
+    assert_eq!(first.version, identical.version);
+    assert_ne!(first.evidence_id, identical.evidence_id);
+    assert_eq!(
+        f.c.db
+            .cache_candidate_citation_set(Some(&context(26, &both)), Some(&close))
+            .unwrap(),
+        Some(live.clone())
+    );
+    assert_eq!(
+        cite(&f, 26, &target, &close_wire, &authors_wire),
+        unavailable()
+    );
+    target["source"] = json!({"evidence_id": identical.evidence_id});
+    assert_eq!(cite(&f, 26, &target, &close_wire, &authors_wire), answer);
+
+    let corrected = SourceObservation {
+        revision: 2,
+        observed_at: 27,
+        effective: window(27, 31),
+        body: r#"{"candidate":"corrected-next"}"#.into(),
+        ..source
+    };
+    f.c.db.record_source(&issuer, &corrected).unwrap();
+    f.c.db
+        .correct_project_source(&issuer, &project, 1, &corrected, 27)
+        .unwrap();
+    assert_eq!(
+        f.c.db
+            .cache_candidate_citation_set(Some(&context(28, &both)), Some(&close))
+            .unwrap(),
+        Some(live)
+    );
+    assert_eq!(
+        cite(&f, 28, &target, &close_wire, &authors_wire),
+        unavailable()
+    );
+    target["source"] = json!({"evidence_id": pin(&f.c.db, 28).evidence_id});
+    assert_eq!(cite(&f, 28, &target, &close_wire, &authors_wire), answer);
+    assert_eq!(
+        f.c.db
+            .cache_candidate_citation_set(Some(&context(31, &both)), Some(&close))
+            .unwrap(),
+        None
+    );
+    assert_eq!(
+        f.c.db
+            .cache_candidate_citation_set(Some(&context(31, &[])), Some(&close))
+            .unwrap(),
+        None
+    );
+    assert_eq!(
+        cite(&f, 31, &target, &close_wire, &authors_wire),
+        unavailable()
+    );
+    f.c.no_effect();
 }
 
 #[test]
