@@ -284,28 +284,37 @@ impl Fixture {
     }
 
     fn close(&self, a: &Value, tick: i64) -> Value {
-        let binding = json!({
-            "execution":"synthetic-planned-execution","executor":"fixture-app","session_digest":vec![7;32],
-            "phone_row":{"offer":"fixture-offer","index":1,"selection":"8".repeat(64)}
-        });
         let pick = json!({
             "writer":self.researcher,"read_id":a["id"],
             "ml":{"evidence_id":"fixture-ml-opinion","plan":self.target["plan"],"seen_basis":"fixture-basis",
                   "author":"viewer","role":"owner","session_digest":a["session_digest"],
                   "value":{"forecastBytes":FORECAST},"at_ms":100},
         });
+        self.close_with(&[pick], tick)
+    }
+
+    fn close_with(&self, picks: &[Value], tick: i64) -> Value {
+        let binding = json!({
+            "execution":"synthetic-planned-execution","executor":"fixture-app","session_digest":vec![7;32],
+            "phone_row":{"offer":"fixture-offer","index":1,"selection":"8".repeat(64)}
+        });
+        let mut evidence_ids: Vec<_> = picks
+            .iter()
+            .map(|pick| pick["ml"]["evidence_id"].as_str().unwrap())
+            .collect();
+        evidence_ids.sort_unstable();
         assert_eq!(
             self.send(
                 &self.curator,
                 tick,
                 current("closing"),
-                json!({"target":self.target,"binding":binding,"picks":[pick]}),
+                json!({"target":self.target,"binding":binding,"picks":picks}),
                 "prepare_close"
             ),
             json!({"status":"ok"})
         );
         let close = json!({"id":"fixture-ml-close","plan":self.target["plan"],"binding":binding,
-                           "evidence_ids":["fixture-ml-opinion"],"closed_at_ms":101});
+                           "evidence_ids":evidence_ids,"closed_at_ms":101});
         assert_eq!(
             self.send(
                 &self.curator,
@@ -881,6 +890,158 @@ fn next_target(f: &mut Fixture) -> Value {
         "digest":<&[u8; 32]>::from(&Sha256::digest(next_source.body.as_bytes()))});
 
     next
+}
+
+#[test]
+fn next_plan_cites_only_the_surviving_original_appointment() {
+    let mut f = Fixture::new();
+    let pin = |db: &Ledger, target: &Value, now| {
+        let project = serde_json::from_value(target["project"].clone()).unwrap();
+        let plan = serde_json::from_value(target["plan"].clone()).unwrap();
+        let source = db
+            .cache_candidate_parent_source(&caller("viewer"), &project, &plan, now)
+            .unwrap();
+        json!({"evidence_id":source.evidence_id})
+    };
+    // A is published at 8 and both appointments are active at 10.
+    f.target["source"] = pin(&f.c.db, &f.target, 10);
+    let (research, review_read) = f.initial_reads();
+    let forecast = json!({"forecastBytes":FORECAST});
+    let review_value = review();
+    f.opinion(&f.researcher, &research, forecast.clone());
+    f.opinion(&f.reviewer, &review_read, review_value.clone());
+    let pick = |writer: &Value, read: &Value, id: &str, role: &str, value: Value| {
+        json!({
+            "writer":writer,"read_id":read["id"],
+            "ml":{"evidence_id":id,"plan":f.target["plan"],"seen_basis":f.target["plan"]["basis"],
+                  "author":read["author"],"role":role,"session_digest":read["session_digest"],
+                  "value":value,"at_ms":100},
+        })
+    };
+    let close = f.close_with(
+        &[
+            pick(
+                &f.researcher,
+                &research,
+                "fixture-ml-research",
+                "owner",
+                forecast,
+            ),
+            pick(
+                &f.reviewer,
+                &review_read,
+                "fixture-ml-review",
+                "advisor",
+                review_value,
+            ),
+        ],
+        20,
+    );
+    let mut next = next_target(&mut f);
+    // B is published at 22, after A's close is confirmed at 21.
+    next["source"] = pin(&f.c.db, &next, 23);
+    assert_ne!(next["source"], f.target["source"]);
+    let authors = json!(["viewer", "advisor"]);
+    let original = cite(&f, 23, &next, &close, &authors);
+    let refs = original["citations"].as_array().unwrap();
+    assert_eq!(original["status"], "ok");
+    assert_eq!(refs.len(), 2);
+    let reference_for = |role| {
+        refs.iter()
+            .find(|reference| reference["role"] == role)
+            .unwrap()
+    };
+    let research_reference = reference_for("researcher");
+    let review_reference = reference_for("reviewer");
+    for (reference, read, evidence) in [
+        (research_reference, &research, "fixture-ml-research"),
+        (review_reference, &review_read, "fixture-ml-review"),
+    ] {
+        assert_eq!(reference["close_id"], close["id"]);
+        assert_eq!(reference["author"], read["author"]);
+        assert_eq!(reference["role"], read["role"]);
+        assert_eq!(reference["read_id"], read["id"]);
+        assert_eq!(reference["ml_evidence_id"], evidence);
+    }
+
+    // Fork the same sealed A and B source. The parent's reuse list remains
+    // unchanged, so only the ledger's appointment can exclude a contributor.
+    for (ended, dropped, survivor) in [
+        (&f.researcher, research_reference, review_reference),
+        (&f.reviewer, review_reference, research_reference),
+    ] {
+        let copy = tempfile::tempdir().unwrap();
+        let path = copy.path().join("team.sqlite3");
+        std::fs::write(&path, snapshot(&f)).unwrap();
+        std::fs::copy(
+            f.c.dir.path().join("schedule.md"),
+            copy.path().join("schedule.md"),
+        )
+        .unwrap();
+        let mut fork = Fixture {
+            c: Client {
+                dir: copy,
+                db: Ledger::open_existing(&path).unwrap(),
+                session: f.c.session.clone(),
+            },
+            scope: f.scope.clone(),
+            curator: f.curator.clone(),
+            researcher: f.researcher.clone(),
+            reviewer: f.reviewer.clone(),
+            target: f.target.clone(),
+            source: f.source.clone(),
+            project: f.project.clone(),
+        };
+        let owner = caller("viewer");
+        let old = ended["appointment"]["appointment_id"].as_str().unwrap();
+        let role = dropped["role"].as_str().unwrap();
+        let principal = dropped["author"].as_str().unwrap();
+        let cutoff = fork
+            .c
+            .db
+            .fence_appointment(&owner, old, AppointmentFence::Offboard, 24)
+            .unwrap();
+        assert_eq!(cutoff.epoch, 1);
+        let expected = json!({"status":"ok","citations":[survivor]});
+        assert_eq!(cite(&fork, 25, &next, &close, &authors), expected);
+        let replacement = fork
+            .c
+            .db
+            .appoint_team(
+                &owner,
+                &AppointmentSpec {
+                    id: format!("replacement-{role}"),
+                    role_id: role.into(),
+                    principal: principal.into(),
+                    connector: "link".into(),
+                    window: window(26, 95),
+                },
+                &VerifiedConnection::from_trusted_adapter(
+                    caller(principal),
+                    caller("link"),
+                    "mac-a",
+                    100,
+                    &["read", "propose"],
+                ),
+                0,
+                26,
+            )
+            .unwrap();
+        assert_eq!(replacement.epoch, cutoff.epoch);
+        assert!(
+            fork.c
+                .db
+                .check_team_action(&caller(principal), &replacement, "read", 27)
+                .is_ok()
+        );
+        fork.curator["session_id"] = json!("reconnected-citation-owner");
+        fork.c.db = Ledger::open_existing(&path).unwrap();
+        assert_eq!(cite(&fork, 27, &next, &close, &authors), expected);
+        assert_eq!(fork.c.count("cache_candidate_reads"), 2);
+        assert_eq!(fork.c.count("cache_candidate_opinions"), 2);
+        assert_eq!(fork.c.count("cache_candidate_close_links"), 2);
+        fork.c.no_effect();
+    }
 }
 
 #[test]
