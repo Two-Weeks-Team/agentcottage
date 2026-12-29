@@ -163,6 +163,20 @@ fn every_consultation_stage_checks_the_pin_inside_its_write_transaction() {
         session: "reviewer-session",
         ..a
     };
+    let sample = serde_json::from_value(serde_json::json!({
+        "device_id":"mac-fixture","measured_at":"2030-01-01T00:00:13Z","retain_until":90
+    }))
+    .unwrap();
+    assert!(
+        db.read_cache_candidate_with_sample(Some(&a), Some(old.evidence_id), Some(&sample))
+            .unwrap()
+            .is_none()
+    );
+    let samples: i64 = db
+        .connection
+        .query_row("SELECT count(*) FROM cache_work_events", [], |r| r.get(0))
+        .unwrap();
+    assert_eq!(samples, 0);
     let ra = db
         .read_cache_candidate_for_publication(Some(&a), Some(current.evidence_id))
         .unwrap()
@@ -198,7 +212,7 @@ fn every_consultation_stage_checks_the_pin_inside_its_write_transaction() {
     };
     let unchanged = std::fs::read(&path).unwrap();
     assert!(
-        db.cache_candidate_consult(&owner, &exchange, &Step::Request)
+        db.cache_candidate_consult(&owner, &exchange, &Step::Request, None)
             .unwrap()
             .is_none()
     );
@@ -206,7 +220,7 @@ fn every_consultation_stage_checks_the_pin_inside_its_write_transaction() {
 
     exchange.publication = Some(current.evidence_id);
     let Response::Requested { receipt } = db
-        .cache_candidate_consult(&owner, &exchange, &Step::Request)
+        .cache_candidate_consult(&owner, &exchange, &Step::Request, None)
         .unwrap()
         .unwrap()
     else {
@@ -218,14 +232,14 @@ fn every_consultation_stage_checks_the_pin_inside_its_write_transaction() {
     exchange.publication = Some(old.evidence_id);
     let unchanged = std::fs::read(&path).unwrap();
     assert!(
-        db.cache_candidate_consult(&reviewer, &exchange, &step)
+        db.cache_candidate_consult(&reviewer, &exchange, &step, None)
             .unwrap()
             .is_none()
     );
     assert_eq!(unchanged, std::fs::read(&path).unwrap());
     exchange.publication = Some(current.evidence_id);
     let Response::Read { citation, .. } = db
-        .cache_candidate_consult(&reviewer, &exchange, &step)
+        .cache_candidate_consult(&reviewer, &exchange, &step, None)
         .unwrap()
         .unwrap()
     else {
@@ -234,6 +248,7 @@ fn every_consultation_stage_checks_the_pin_inside_its_write_transaction() {
     let reply = Step::Reply {
         consultation_id: receipt.id,
         citation,
+        independent_review_id: None,
         value: CacheCandidateOpinion::Review {
             vote: CacheReviewVote::Agree,
             reason: CacheReviewReason::ReproducibleOutput,
@@ -243,14 +258,14 @@ fn every_consultation_stage_checks_the_pin_inside_its_write_transaction() {
     exchange.publication = Some(old.evidence_id);
     let unchanged = std::fs::read(&path).unwrap();
     assert!(
-        db.cache_candidate_consult(&reviewer, &exchange, &reply)
+        db.cache_candidate_consult(&reviewer, &exchange, &reply, None)
             .unwrap()
             .is_none()
     );
     assert_eq!(unchanged, std::fs::read(&path).unwrap());
     exchange.publication = Some(current.evidence_id);
     assert!(matches!(
-        db.cache_candidate_consult(&reviewer, &exchange, &reply)
+        db.cache_candidate_consult(&reviewer, &exchange, &reply, None)
             .unwrap(),
         Some(Response::Replied { .. })
     ));

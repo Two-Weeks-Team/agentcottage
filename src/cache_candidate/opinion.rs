@@ -1,6 +1,8 @@
 //! The device records a contribution only upon a separate authenticated
 //! submission. The candidate body, user memory and chat are never copied here.
-use super::{CacheCandidateReadContext, CacheCandidateReadReceipt, current_binding, receipt};
+use super::{
+    CacheCandidateReadContext, CacheCandidateReadReceipt, current_binding, readback, receipt,
+};
 use crate::{Error, Ledger};
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 use serde::{Deserialize, Serialize};
@@ -21,7 +23,7 @@ pub enum CacheCandidateOpinion {
 }
 
 impl CacheCandidateOpinion {
-    fn valid_for(self, role: &str) -> bool {
+    pub(super) fn valid_for(self, role: &str) -> bool {
         match self {
             Self::Forecast { forecast_bytes } => role == "researcher" && forecast_bytes >= 0,
             Self::Review { .. } => role == "reviewer",
@@ -101,6 +103,17 @@ impl Ledger {
         value: CacheCandidateOpinion,
         publication: Option<i64>,
     ) -> Result<Option<CacheCandidateOpinionReceipt>, Error> {
+        self.record_cache_candidate_opinion_with_sample(context, read_id, value, publication, None)
+    }
+
+    pub(crate) fn record_cache_candidate_opinion_with_sample(
+        &mut self,
+        context: Option<&CacheCandidateReadContext<'_>>,
+        read_id: i64,
+        value: CacheCandidateOpinion,
+        publication: Option<i64>,
+        sample: Option<&readback::Sample>,
+    ) -> Result<Option<CacheCandidateOpinionReceipt>, Error> {
         let Some(c) = context else { return Ok(None) };
         let tx = self.write_transaction()?;
         let Some(binding) =
@@ -145,6 +158,9 @@ impl Ledger {
             "INSERT INTO cache_candidate_opinions(read_id,submitted_at,value) VALUES(?1,?2,?3)",
             params![read.id, c.now, payload],
         )?;
+        if let Some(sample) = sample {
+            readback::record_on(&tx, c, read_id, readback::Kind::Opinion, sample)?;
+        }
         tx.commit()?;
         Ok(Some(CacheCandidateOpinionReceipt {
             read,

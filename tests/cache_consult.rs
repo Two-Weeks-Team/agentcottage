@@ -65,7 +65,11 @@ struct Fixture {
 
 impl Fixture {
     fn new() -> Self {
-        let mut c = Client::new();
+        Self::on_device("mac-a", "workspace")
+    }
+
+    fn on_device(device: &str, physical: &str) -> Self {
+        let mut c = Client::on_device(device, physical);
         let owner = caller("viewer");
         let scope = WikiScope {
             owner: "cache-source".into(),
@@ -125,8 +129,8 @@ impl Fixture {
                 id: "reviewer".into(),
                 purpose: "plan".into(),
                 target_id: "schedule.md".into(),
-                device: "mac-a".into(),
-                physical_id: "workspace".into(),
+                device: device.into(),
+                physical_id: physical.into(),
                 budget_id: "period".into(),
             },
         )
@@ -143,13 +147,13 @@ impl Fixture {
                       authority: &AppointmentAuthority| {
             json!({
                 "actor_id":actor, "role":role, "session_id":session, "grant_id":grant, "appointment":authority,
-                "device":"mac-a", "physical_id":"workspace", "window":{"from":10,"until":90}
+                "device":device, "physical_id":physical, "window":{"from":10,"until":90}
             })
         };
         let mut curator = c.session.clone();
         curator["protocol"] = json!("team.parent.c5.v1");
         let target = json!({
-            "plan":{"registration":"consult-reg.1.1.9","mac":"mac-a","volume":"fixture-volume",
+            "plan":{"registration":"consult-reg.1.1.9","mac":device,"volume":"fixture-volume",
                     "task":"fixture-cache-task","target":"schedule.md","fingerprint":"candidate-fingerprint",
                     "event":"fixture-cache-event","revision":1,"basis":"fixture-basis","seq":7},
             "project":{"project_id":"team","room_id":"design","wiki":{
@@ -345,6 +349,7 @@ impl Fixture {
 }
 
 fn appoint_reviewer(c: &mut Client, id: &str, start: i64) -> AppointmentAuthority {
+    let device = c.session["machine"].as_str().unwrap();
     c.db.appoint_team(
         &caller("viewer"),
         &AppointmentSpec {
@@ -357,7 +362,7 @@ fn appoint_reviewer(c: &mut Client, id: &str, start: i64) -> AppointmentAuthorit
         &VerifiedConnection::from_trusted_adapter(
             caller("advisor"),
             caller("link"),
-            "mac-a",
+            device,
             100,
             &["read", "propose"],
         ),
@@ -1419,4 +1424,975 @@ fn citations_hold_when_the_sealed_source_is_no_longer_current() {
         unavailable()
     );
     f.c.no_effect();
+}
+
+fn cafe_context(allow: Option<i64>) -> Value {
+    let roster = json!({"actors":[["viewer",11],["advisor",12]],"cases":[["cache-consult",21]]});
+    let mut scope = json!({
+        "id":"consult-reg","generation":1,"registration_window":{"from":8,"until":100},
+        "consent_generation":1,"window":{"from":9,"until":90}
+    });
+    if let Some(id) = allow {
+        scope["consultations"] = json!([{"id":id,"generation":1,"window":{"from":10,"until":80}}]);
+    }
+    json!({
+        "registration":{"id":"cafe-consult","generation":1,"owner":"viewer","reader_device":"phone",
+                        "source_device":"mac-a","physical_id":"workspace","roster":roster,"window":{"from":8,"until":100}},
+        "current":roster, "consent":{"registration_id":"cafe-consult","window":{"from":9,"until":90}},
+        "cache_scope":scope
+    })
+}
+
+fn cafe_reads(f: &Fixture, frames: &[(i64, Option<u64>, Value)], protocol: &str) -> Vec<Value> {
+    let mut parent = f.c.session.clone();
+    parent["device_id"] = json!("phone");
+    parent["session_id"] = json!("cafe-consult-reader");
+    let marker = json!({"protocol":protocol});
+    let requests = vec![marker.clone(); frames.len()];
+    let controls: Vec<_> = frames
+        .iter()
+        .enumerate()
+        .map(|(index, (now, accepted, context))| {
+            json!({
+                "sequence":index+1,"session_id":parent["session_id"],"now":now,
+                "expected":marker,"accepted_reply":accepted,"context":context
+            })
+        })
+        .collect();
+    let db = f.c.dir.path().join("team.sqlite3");
+    let previous = std::fs::read(&db).unwrap();
+    let replies = run_at(f.c.dir.path(), &parent, &controls, &requests);
+    assert_eq!(
+        std::fs::read(db).unwrap(),
+        previous,
+        "C9 read changed the database"
+    );
+    replies
+}
+
+fn stamp(now: i64, retain_until: i64) -> Value {
+    json!({"device_id":"mac-a","measured_at":format!("2030-01-01T00:00:{now:02}Z"),
+           "retain_until":retain_until})
+}
+
+fn measured(
+    f: &Fixture,
+    writer: &Value,
+    now: i64,
+    until: i64,
+    action: &str,
+    mut fields: Value,
+) -> Value {
+    let parent = f.session(writer);
+    let marker = json!({"protocol":"cottage.cache-candidate.v1","action":action});
+    fields["target"] = f.target.clone();
+    fields["action"] = json!(action);
+    let mut context = current("planning");
+    context["registration"]["device"] = parent["machine"].clone();
+    context["registration"]["physical_id"] = parent["physical_id"].clone();
+    let mut sample = stamp(now, until);
+    sample["device_id"] = parent["machine"].clone();
+    let frame = json!({"sequence":1,"session_id":parent["session_id"],"now":now,
+                       "expected":marker,"context":context,"call":fields,"measurement":sample});
+    let replies = run_at(f.c.dir.path(), &parent, &[frame], &[marker]);
+    assert_eq!(replies.len(), 1, "{action} {now}");
+    replies.into_iter().next().unwrap()
+}
+
+fn measured_setup(f: &Fixture) -> (Value, Value, Value) {
+    let a = measured(
+        f,
+        &f.researcher,
+        11,
+        30,
+        "read",
+        json!({"writer":f.researcher}),
+    );
+    let b = measured(f, &f.reviewer, 11, 30, "read", json!({"writer":f.reviewer}));
+    let a = a["receipt"].clone();
+    let b = b["receipt"].clone();
+    let forecast = measured(
+        f,
+        &f.researcher,
+        12,
+        60,
+        "opinion",
+        json!({"writer":f.researcher,"read_id":a["id"],"value":{"forecastBytes":FORECAST}}),
+    );
+    let review = measured(
+        f,
+        &f.reviewer,
+        12,
+        60,
+        "opinion",
+        json!({"writer":f.reviewer,"read_id":b["id"],"value":review()}),
+    );
+    assert_eq!(forecast["status"], "ok");
+    assert_eq!(review["status"], "ok");
+    let input = f.input(&a, &b);
+    (a, b, input)
+}
+
+fn measured_step(
+    f: &Fixture,
+    writer: &Value,
+    now: i64,
+    until: i64,
+    input: &Value,
+    step: Value,
+) -> Value {
+    let mut input = input.clone();
+    input["step"] = step;
+    measured(f, writer, now, until, "consult", json!({"input":input}))
+}
+
+#[test]
+fn cafe_projects_only_the_completed_cited_exchange() {
+    let f = Fixture::new();
+    let (_a, _b, input) = measured_setup(&f);
+    let protocol = "cottage.cache-readback.v1";
+    let before = cafe_reads(&f, &[(13, None, cafe_context(None))], protocol);
+    assert_eq!(before[0]["seq"], 4);
+    assert_eq!(before[0]["events"].as_array().unwrap().len(), 4);
+    let request = measured_step(&f, &f.researcher, 13, 60, &input, json!({"kind":"request"}));
+    let id = request["consultation"]["receipt"]["id"].as_i64().unwrap();
+    let pending = cafe_reads(&f, &[(13, None, cafe_context(Some(id)))], protocol);
+    assert_eq!(pending[0]["redacted"], json!([5]));
+    assert_eq!(pending[0]["events"].as_array().unwrap().len(), 4);
+    let disclosure = measured_step(
+        &f,
+        &f.reviewer,
+        14,
+        60,
+        &input,
+        json!({"kind":"read","consultation_id":id}),
+    );
+    let mut distinct_reply = Fixture::reply_command(&disclosure);
+    distinct_reply["value"]["reason"] = json!("Candidate evidence is incomplete");
+    let replied = measured_step(&f, &f.reviewer, 15, 60, &input, distinct_reply);
+    assert_eq!(replied["consultation"]["stage"], "replied");
+    let after = cafe_reads(&f, &[(16, None, cafe_context(Some(id)))], protocol);
+    assert_eq!(
+        after.len(),
+        1,
+        "the completed exchange should have a public page"
+    );
+    assert_eq!(after[0]["seq"], 7);
+    assert_eq!(after[0]["events"][6]["kind"], "cache_review_replied");
+    let events = after[0]["events"].as_array().unwrap();
+    for (i, at, actor, peer) in [
+        (4, 13, "actor-11", "actor-12"),
+        (5, 14, "actor-12", "actor-11"),
+        (6, 15, "actor-12", "actor-11"),
+    ] {
+        assert_eq!(events[i]["measured_at"], stamp(at, 60)["measured_at"]);
+        assert_eq!(events[i]["agent_id"], actor);
+        assert_eq!(events[i]["peer_id"], peer);
+        assert_eq!(events[i]["ref"]["seq"], json!(i + 1));
+        for private in [
+            "review",
+            "opinion",
+            "value",
+            "citation",
+            "consultation_id",
+            "evidence_id",
+            "path",
+        ] {
+            assert!(events[i].get(private).is_none(), "{private}");
+        }
+    }
+    assert_eq!(events[5]["previous"], events[4]["ref"]);
+    assert_eq!(events[6]["previous"], events[5]["ref"]);
+    let withheld = cafe_reads(&f, &[(16, None, cafe_context(None))], protocol);
+    assert_eq!(withheld[0]["redacted"], json!([5, 6, 7]));
+    assert_eq!(withheld[0]["events"].as_array().unwrap().len(), 4);
+    assert_eq!(f.c.count("document_readback_events"), 0);
+    let mut doc_context = cafe_context(None);
+    doc_context.as_object_mut().unwrap().remove("cache_scope");
+    assert_eq!(
+        cafe_reads(
+            &f,
+            &[(16, None, doc_context)],
+            "cottage.document-readback.v1"
+        ),
+        [unavailable()]
+    );
+    f.c.no_effect();
+    println!("cafe before {}", before[0]);
+    println!("cafe completed {}", after[0]);
+    println!("cafe withheld {}", withheld[0]);
+}
+
+const CACHE_PROTOCOL: &str = "cottage.cache-readback.v1";
+
+fn start_exchange(f: &Fixture, input: &Value) -> (i64, Value) {
+    let request = measured_step(f, &f.researcher, 13, 60, input, json!({"kind":"request"}));
+    let id = request["consultation"]["receipt"]["id"].as_i64().unwrap();
+    let disclose = measured_step(
+        f,
+        &f.reviewer,
+        14,
+        70,
+        input,
+        json!({"kind":"read","consultation_id":id}),
+    );
+    (id, Fixture::reply_command(&disclose))
+}
+
+fn public_page(f: &Fixture, now: i64, allow: Option<i64>) -> Value {
+    cafe_reads(f, &[(now, None, cafe_context(allow))], CACHE_PROTOCOL).remove(0)
+}
+
+#[test]
+fn cafe_counts_an_explicitly_linked_independent_review_once() {
+    let f = Fixture::new();
+    let (a, b, input) = measured_setup(&f);
+    let (id, mut reply) = start_exchange(&f, &input);
+    reply["independent_review_id"] = a["id"].clone();
+    assert_eq!(
+        measured_step(&f, &f.reviewer, 15, 70, &input, reply.clone()),
+        unavailable()
+    );
+    reply["independent_review_id"] = b["id"].clone();
+    let mut altered = reply.clone();
+    altered["value"]["vote"] = json!("agree");
+    assert_eq!(
+        measured_step(&f, &f.reviewer, 15, 70, &input, altered),
+        unavailable()
+    );
+    let accepted = measured_step(&f, &f.reviewer, 15, 70, &input, reply.clone());
+    assert_eq!(accepted["consultation"]["stage"], "replied");
+    assert_eq!(
+        measured_step(&f, &f.reviewer, 16, 75, &input, reply.clone()),
+        accepted
+    );
+    reply
+        .as_object_mut()
+        .unwrap()
+        .remove("independent_review_id");
+    assert_eq!(
+        measured_step(&f, &f.reviewer, 16, 75, &input, reply),
+        unavailable()
+    );
+
+    let page = public_page(&f, 17, Some(id));
+    assert_eq!(page["seq"], 7);
+    assert_eq!(page["redacted"], json!([4]));
+    assert_eq!(page["events"].as_array().unwrap().len(), 6);
+    assert!(
+        !page["events"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|e| e["kind"] == "cache_review")
+    );
+    assert_eq!(f.c.count("cache_candidate_opinions"), 2);
+    assert_eq!(f.c.count("cache_consultation_review_links"), 1);
+    assert_eq!(f.c.count("cache_consultation_events"), 3);
+    let without_sharing = public_page(&f, 17, None);
+    assert_eq!(without_sharing["events"][3]["kind"], "cache_review");
+    assert_eq!(without_sharing["redacted"], json!([5, 6, 7]));
+    f.c.no_effect();
+    println!("cafe deduplicated {page}");
+}
+
+#[test]
+fn cafe_requires_current_permission_roster_role_and_exact_source_for_both_people() {
+    for change in ["grant", "appointment", "source"] {
+        let mut f = Fixture::new();
+        let (_, _, input) = measured_setup(&f);
+        let (id, reply) = start_exchange(&f, &input);
+        assert_eq!(
+            measured_step(&f, &f.reviewer, 15, 70, &input, reply)["status"],
+            "ok"
+        );
+        assert_eq!(
+            public_page(&f, 16, Some(id))["events"][6]["peer_id"],
+            "actor-11"
+        );
+
+        let mut wrong_permission = cafe_context(Some(id));
+        wrong_permission["cache_scope"]["consultations"][0]["generation"] = json!(2);
+        let mut restricted = cafe_context(Some(id));
+        restricted["registration"]["roster"]["actors"] = json!([["viewer", 11]]);
+        restricted["current"] = restricted["registration"]["roster"].clone();
+        let mut reissued = cafe_context(Some(id));
+        reissued["cache_scope"]["generation"] = json!(2);
+        let mut no_consent = cafe_context(Some(id));
+        no_consent["consent"]["window"]["until"] = json!(16);
+        let got = cafe_reads(
+            &f,
+            &[
+                (16, None, wrong_permission),
+                (16, None, restricted),
+                (16, None, reissued),
+                (16, None, no_consent),
+            ],
+            CACHE_PROTOCOL,
+        );
+        assert_eq!(got[0]["redacted"], json!([5, 6, 7]));
+        assert_eq!(got[1]["redacted"], json!([2, 4, 5, 6, 7]));
+        assert_eq!(
+            got[2],
+            json!({"status":"unavailable","missing":"cache_work_source"})
+        );
+        assert_eq!(got[3], unavailable());
+        match change {
+            "grant" => {
+                f.c.db
+                    .revoke_wiki_access_at(&caller("cache-source"), "consult-advisor", 17)
+                    .unwrap();
+                f.c.db
+                    .grant_wiki_access(
+                        &caller("cache-source"),
+                        &WikiGrant {
+                            id: "renewed-review-read".into(),
+                            principal: "advisor".into(),
+                            scope: f.scope.clone(),
+                            operation: WikiOperation::Read,
+                            window: window(17, 90),
+                        },
+                    )
+                    .unwrap();
+            }
+            "appointment" => {
+                let cut =
+                    f.c.db
+                        .fence_appointment(
+                            &caller("viewer"),
+                            "assign-reviewer",
+                            AppointmentFence::Offboard,
+                            17,
+                        )
+                        .unwrap();
+                f.c.db
+                    .acknowledge_appointment_connector(&caller("link"), &cut, 17)
+                    .unwrap();
+                appoint_reviewer(&mut f.c, "replacement-cafe-reviewer", 17);
+            }
+            _ => {
+                f.c.db
+                    .share_project_source(
+                        &caller("cache-source"),
+                        &f.project,
+                        MemoryKind::Shared,
+                        &f.source,
+                        17,
+                    )
+                    .unwrap();
+            }
+        }
+        let page = public_page(&f, 18, Some(id));
+        if change == "source" {
+            assert_eq!(page, unavailable());
+        } else {
+            assert_eq!(page["redacted"], json!([2, 4, 5, 6, 7]));
+            assert_eq!(page["events"].as_array().unwrap().len(), 2);
+            assert!(
+                page["events"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .all(|e| e.get("peer_id").is_none())
+            );
+            println!("cafe hidden-{change} {page}");
+        }
+        f.c.no_effect();
+    }
+}
+
+#[test]
+fn cafe_never_backfills_a_missing_measurement_even_after_retry() {
+    let f = Fixture::new();
+    let (_, _, input) = measured_setup(&f);
+    let ask = measured_step(&f, &f.researcher, 13, 60, &input, json!({"kind":"request"}));
+    let id = ask["consultation"]["receipt"]["id"].as_i64().unwrap();
+    let read_step = json!({"kind":"read","consultation_id":id});
+    let actual = f.step(
+        &f.reviewer,
+        14,
+        "planning",
+        input.clone(),
+        read_step.clone(),
+    );
+    assert_eq!(actual["consultation"]["stage"], "read");
+    assert_eq!(
+        measured_step(&f, &f.reviewer, 15, 70, &input, read_step),
+        actual
+    );
+    assert_eq!(
+        measured_step(
+            &f,
+            &f.reviewer,
+            16,
+            70,
+            &input,
+            Fixture::reply_command(&actual)
+        )["status"],
+        "ok"
+    );
+    let page = public_page(&f, 17, Some(id));
+    assert_eq!(page["seq"], 6);
+    assert_eq!(page["redacted"], json!([5, 6]));
+    assert_eq!(page["events"].as_array().unwrap().len(), 4);
+    assert_eq!(f.c.count("cache_consultation_events"), 2);
+    f.c.no_effect();
+    println!("cafe missing-measurement {page}");
+}
+
+struct LiveCafe {
+    child: std::process::Child,
+    control: std::process::ChildStdin,
+    requests: std::io::PipeWriter,
+    replies: std::io::BufReader<std::process::ChildStdout>,
+    dir: std::path::PathBuf,
+    id: String,
+    seq: u64,
+}
+
+impl LiveCafe {
+    fn open(f: &Fixture, id: &str) -> Self {
+        use std::io::Write;
+        use std::process::{Command, Stdio};
+        let (requests_in, requests) = std::io::pipe().unwrap();
+        let mut child = Command::new("/bin/sh")
+            .args([
+                "-c",
+                r#"exec 3<&0 0<&2 2>/dev/null; exec "$1" bridge --stdio"#,
+                "cafe-test",
+                env!("CARGO_BIN_EXE_agent-collaboration-baseline"),
+            ])
+            .current_dir(f.c.dir.path())
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::from(requests_in))
+            .spawn()
+            .unwrap();
+        let mut control = child.stdin.take().unwrap();
+        let replies = std::io::BufReader::new(child.stdout.take().unwrap());
+        let mut parent = f.c.session.clone();
+        parent["device_id"] = json!("phone");
+        parent["session_id"] = json!(id);
+        writeln!(control, "{parent}").unwrap();
+        Self {
+            child,
+            control,
+            requests,
+            replies,
+            dir: f.c.dir.path().into(),
+            id: id.into(),
+            seq: 0,
+        }
+    }
+
+    fn page(&mut self, now: i64, accepted: Option<u64>, context: Value) -> Value {
+        use std::io::{BufRead, Write};
+        self.seq += 1;
+        let marker = json!({"protocol":CACHE_PROTOCOL});
+        let frame = json!({"sequence":self.seq,"session_id":self.id,"now":now,"expected":marker,
+                           "accepted_reply":accepted,"context":context});
+        let db = self.dir.join("team.sqlite3");
+        let stored = std::fs::read(&db).unwrap();
+        writeln!(self.control, "{frame}").unwrap();
+        writeln!(self.requests, "{marker}").unwrap();
+        let mut output = String::new();
+        self.replies.read_line(&mut output).unwrap();
+        assert_eq!(stored, std::fs::read(db).unwrap());
+        serde_json::from_str(&output).unwrap()
+    }
+
+    fn close(self) {
+        let Self {
+            mut child,
+            control,
+            requests,
+            replies,
+            ..
+        } = self;
+        drop(control);
+        drop(requests);
+        drop(replies);
+        assert!(child.wait().unwrap().success());
+    }
+}
+
+#[test]
+fn cafe_cursor_replays_deltas_and_requires_full_after_a_gap_or_visibility_change() {
+    let f = Fixture::new();
+    let mut quick = LiveCafe::open(&f, "cafe-accepted");
+    let mut delayed = LiveCafe::open(&f, "cafe-delayed");
+
+    let a = measured(
+        &f,
+        &f.researcher,
+        11,
+        30,
+        "read",
+        json!({"writer":f.researcher}),
+    )["receipt"]
+        .clone();
+    let first = quick.page(11, None, cafe_context(None));
+    assert_eq!(first["seq"], 1);
+    assert_eq!(delayed.page(11, None, cafe_context(None)), first);
+    let b = measured(
+        &f,
+        &f.reviewer,
+        11,
+        30,
+        "read",
+        json!({"writer":f.reviewer}),
+    )["receipt"]
+        .clone();
+    for (author, receipt, value) in [
+        (&f.researcher, &a, json!({"forecastBytes":FORECAST})),
+        (&f.reviewer, &b, review()),
+    ] {
+        assert_eq!(
+            measured(
+                &f,
+                author,
+                12,
+                60,
+                "opinion",
+                json!({"writer":author,"read_id":receipt["id"],"value":value})
+            )["status"],
+            "ok"
+        );
+    }
+    let input = f.input(&a, &b);
+    let request = measured_step(&f, &f.researcher, 13, 60, &input, json!({"kind":"request"}));
+    let id = request["consultation"]["receipt"]["id"].as_i64().unwrap();
+    let mut pending = LiveCafe::open(&f, "cafe-before-reply");
+    assert_eq!(
+        pending.page(13, None, cafe_context(Some(id)))["redacted"],
+        json!([5])
+    );
+    let read = measured_step(
+        &f,
+        &f.reviewer,
+        14,
+        70,
+        &input,
+        json!({"kind":"read","consultation_id":id}),
+    );
+    let mut reply = Fixture::reply_command(&read);
+    reply["independent_review_id"] = b["id"].clone();
+    assert_eq!(
+        measured_step(&f, &f.reviewer, 15, 70, &input, reply)["status"],
+        "ok"
+    );
+    assert_eq!(
+        pending.page(16, Some(1), cafe_context(Some(id))),
+        unavailable()
+    );
+    assert_eq!(
+        pending.page(16, None, cafe_context(Some(id)))["events"]
+            .as_array()
+            .unwrap()
+            .len(),
+        6
+    );
+    pending.close();
+    let delta = quick.page(16, Some(1), cafe_context(Some(id)));
+    assert_eq!(delta["status"], "delta");
+    assert_eq!(
+        delta["events"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|e| e["seq"].as_u64().unwrap())
+            .collect::<Vec<_>>(),
+        [2, 3, 5, 6, 7]
+    );
+    assert_eq!(quick.page(16, Some(1), cafe_context(Some(id))), delta);
+    let unchanged = quick.page(16, Some(3), cafe_context(Some(id)));
+    assert_eq!(unchanged["seq"], 7);
+    assert_eq!(unchanged["events"], json!([]));
+    let gone = delayed.page(35, Some(1), cafe_context(Some(id)));
+    assert_eq!(gone, json!({"status":"gone"}));
+    delayed.close();
+
+    let mut reopened = LiveCafe::open(&f, "cafe-reopened");
+    assert_eq!(
+        reopened.page(35, Some(1), cafe_context(Some(id))),
+        unavailable()
+    );
+    let full = reopened.page(35, None, cafe_context(Some(id)));
+    assert_eq!(full["status"], "full");
+    assert_eq!(full["retained_after"], 2);
+    assert_eq!(full["events"].as_array().unwrap().len(), 4);
+    let mut second_session = f.researcher.clone();
+    second_session["session_id"] = json!("cafe-synthetic-second-read");
+    assert_eq!(
+        measured(
+            &f,
+            &second_session,
+            36,
+            80,
+            "read",
+            json!({"writer":second_session})
+        )["status"],
+        "ok"
+    );
+    assert_eq!(
+        reopened.page(60, Some(2), cafe_context(Some(id))),
+        unavailable()
+    );
+    let after = reopened.page(60, None, cafe_context(Some(id)));
+    assert_eq!(after["retained_after"], 5);
+    assert_eq!(after["redacted"], json!([6, 7]));
+    assert_eq!(after["events"].as_array().unwrap().len(), 1);
+    assert_eq!(after["events"][0]["seq"], 8);
+    let mut reregistered = cafe_context(Some(id));
+    reregistered["registration"]["generation"] = json!(2);
+    reregistered["consent"]["window"]["from"] = json!(35);
+    assert_eq!(
+        reopened.page(60, Some(4), reregistered.clone()),
+        unavailable()
+    );
+    assert_eq!(reopened.page(60, None, reregistered), after);
+    quick.close();
+    reopened.close();
+    f.c.no_effect();
+    println!("cafe delta {delta}");
+    println!("cafe gone {gone}");
+    println!("cafe recovery-full {full}");
+    println!("cafe expired {after}");
+}
+
+#[test]
+fn agent_evidence_comes_from_the_registered_appointment_and_public_events() {
+    let f = Fixture::new();
+    let (_, _, input) = measured_setup(&f);
+    let before = cafe_reads(&f, &[(13, None, cafe_context(None))], CACHE_PROTOCOL);
+    assert_eq!(before[0]["events"].as_array().unwrap().len(), 4);
+    let mut ctx = cafe_context(None);
+    let grants = json!([
+        {"actor":"viewer","appointment":f.researcher["appointment"],"alias":51},
+        {"actor":"advisor","appointment":f.reviewer["appointment"],"alias":52}
+    ]);
+    ctx["registration"]["roster"]["assignments"] = grants.clone();
+    ctx["current"]["assignments"] = grants;
+    let after = cafe_reads(&f, &[(13, None, ctx)], CACHE_PROTOCOL);
+    assert_eq!(
+        after.len(),
+        1,
+        "registered assignment evidence should be returned with the existing page"
+    );
+    assert_eq!(after[0]["events"], before[0]["events"]);
+    assert_eq!(
+        after[0]["agents"],
+        json!([
+            {"agent_id":"actor-11","assignment_id":"assignment-51","roles":["researcher"],"evidence":[
+                {"stream":"cache","device_id":"mac-a","seq":1},{"stream":"cache","device_id":"mac-a","seq":3}]},
+            {"agent_id":"actor-12","assignment_id":"assignment-52","roles":["reviewer"],"evidence":[
+                {"stream":"cache","device_id":"mac-a","seq":2},{"stream":"cache","device_id":"mac-a","seq":4}]},
+        ])
+    );
+    assert!(before[0].get("agents").is_none());
+    println!("agent legacy {}", before[0]);
+    println!("agent cache-a {}", after[0]);
+
+    let (id, reply) = start_exchange(&f, &input);
+    let mut consultation = agent_view(&f, 51, 52);
+    consultation["cache_scope"] = cafe_context(Some(id))["cache_scope"].clone();
+    let pending = cafe_reads(&f, &[(14, None, consultation.clone())], CACHE_PROTOCOL).remove(0);
+    assert_eq!(pending["agents"], after[0]["agents"]);
+    assert_eq!(pending["redacted"], json!([5, 6]));
+    assert_eq!(
+        measured_step(&f, &f.reviewer, 15, 70, &input, reply)["status"],
+        "ok"
+    );
+    let completed = cafe_reads(&f, &[(15, None, consultation)], CACHE_PROTOCOL).remove(0);
+    let seqs = |actor: usize| {
+        completed["agents"][actor]["evidence"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|reference| reference["seq"].as_u64().unwrap())
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(seqs(0), [1, 3, 5]);
+    assert_eq!(seqs(1), [2, 4, 6, 7]);
+    println!("agent cache-consultation {completed}");
+    f.c.no_effect();
+}
+
+fn agent_view(f: &Fixture, research_alias: u64, review_alias: u64) -> Value {
+    let mut ctx = cafe_context(None);
+    ctx["registration"]["source_device"] = f.curator["machine"].clone();
+    ctx["registration"]["physical_id"] = f.curator["physical_id"].clone();
+    let map = json!([
+        {"actor":"viewer","appointment":f.researcher["appointment"],"alias":research_alias},
+        {"actor":"advisor","appointment":f.reviewer["appointment"],"alias":review_alias}
+    ]);
+    ctx["registration"]["roster"]["assignments"] = map.clone();
+    ctx["current"]["assignments"] = map;
+    ctx
+}
+
+#[test]
+fn assignments_stay_scoped_to_the_original_device_and_authenticated_writer() {
+    let a = Fixture::new();
+    let b = Fixture::on_device("mac-b", "different-workspace");
+    let _ = measured_setup(&a);
+    let _ = measured_setup(&b);
+    let scope_a = agent_view(&a, 51, 52);
+    let scope_b = agent_view(&b, 51, 52);
+    let before = cafe_reads(&a, &[(12, None, scope_a.clone())], CACHE_PROTOCOL).remove(0);
+    let other = cafe_reads(&b, &[(12, None, scope_b.clone())], CACHE_PROTOCOL).remove(0);
+    assert_eq!(
+        before["agents"][0]["agent_id"],
+        other["agents"][0]["agent_id"]
+    );
+    assert_eq!(
+        before["agents"][0]["assignment_id"],
+        other["agents"][0]["assignment_id"]
+    );
+    assert_eq!(before["device_id"], "mac-a");
+    assert_eq!(other["device_id"], "mac-b");
+    assert!(
+        other["agents"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .flat_map(|row| row["evidence"].as_array().unwrap())
+            .all(|e| e["device_id"] == "mac-b")
+    );
+    assert_eq!(
+        cafe_reads(&a, &[(12, None, scope_b)], CACHE_PROTOCOL),
+        [unavailable()]
+    );
+
+    // A locally simulated model selection is metadata only. This is a fresh
+    // authenticated session for the same ledger actor and appointment.
+    let mut writer = a.researcher.clone();
+    writer["session_id"] = json!("research-after-synthetic-model-change");
+    let response = measured(&a, &writer, 13, 60, "read", json!({"writer":writer}));
+    assert_eq!(response["status"], "ok");
+    let after = cafe_reads(&a, &[(13, None, scope_a)], CACHE_PROTOCOL).remove(0);
+    assert_eq!(
+        before["agents"][0]["agent_id"],
+        after["agents"][0]["agent_id"]
+    );
+    assert_eq!(
+        before["agents"][0]["assignment_id"],
+        after["agents"][0]["assignment_id"]
+    );
+    assert_eq!(after["agents"][0]["evidence"].as_array().unwrap().len(), 3);
+    assert!(!after.to_string().contains("synthetic-model"));
+    assert_eq!(a.c.count("document_readback_events"), 0);
+    assert_eq!(b.c.count("document_readback_events"), 0);
+    a.c.no_effect();
+    b.c.no_effect();
+    println!("agent cache-b {other}");
+    println!("agent cache-resumed {after}");
+}
+
+#[test]
+fn a_reappointment_cannot_reuse_the_old_appointment_evidence() {
+    let mut f = Fixture::new();
+    let _ = measured_setup(&f);
+    let original = agent_view(&f, 51, 52);
+    let mut active = LiveCafe::open(&f, "cafe-replacement-agents");
+    let first = active.page(13, None, original.clone());
+    assert_eq!(first["agents"][1]["assignment_id"], "assignment-52");
+
+    let cut =
+        f.c.db
+            .fence_appointment(
+                &caller("viewer"),
+                "assign-reviewer",
+                AppointmentFence::Offboard,
+                14,
+            )
+            .unwrap();
+    f.c.db
+        .acknowledge_appointment_connector(&caller("link"), &cut, 14)
+        .unwrap();
+    let replacement = appoint_reviewer(&mut f.c, "new-reviewer-appointment", 15);
+    let mut writer = f.reviewer.clone();
+    writer["appointment"] = json!(replacement);
+    writer["session_id"] = json!("replacement-agent-session");
+    assert_eq!(
+        measured(&f, &writer, 15, 60, "read", json!({"writer":writer}))["status"],
+        "ok"
+    );
+
+    // The original registered alias authorizes no role evidence for the new
+    // appointment. The formerly public old positions force a full reload.
+    assert_eq!(active.page(15, Some(1), original.clone()), unavailable());
+    let old_map = active.page(15, None, original);
+    assert_eq!(old_map["redacted"], json!([2, 4]));
+    assert_eq!(old_map["agents"].as_array().unwrap().len(), 1);
+    f.reviewer = writer;
+    let mut fresh = agent_view(&f, 51, 53);
+    fresh["registration"]["generation"] = json!(2);
+    let recovered = active.page(15, None, fresh.clone());
+    assert_eq!(
+        recovered["agents"][1]["agent_id"],
+        first["agents"][1]["agent_id"]
+    );
+    assert_eq!(recovered["agents"][1]["assignment_id"], "assignment-53");
+    assert_eq!(
+        recovered["agents"][1]["evidence"],
+        json!([{"stream":"cache","device_id":"mac-a","seq":5}])
+    );
+    assert!(!recovered.to_string().contains("new-reviewer-appointment"));
+    f.c.db
+        .revoke_wiki_access_at(&caller("cache-source"), "consult-advisor", 16)
+        .unwrap();
+    assert_eq!(active.page(16, Some(4), fresh.clone()), unavailable());
+    let revoked = active.page(16, None, fresh);
+    assert_eq!(revoked["agents"].as_array().unwrap().len(), 1);
+    assert_eq!(revoked["agents"][0]["agent_id"], "actor-11");
+    assert_eq!(revoked["redacted"], json!([2, 4, 5]));
+    println!("agent cache-revoked {revoked}");
+    active.close();
+    f.c.no_effect();
+    println!("agent cache-replaced {recovered}");
+}
+
+#[test]
+fn agent_evidence_tracks_retention_delta_and_current_consent() {
+    let f = Fixture::new();
+    let _ = measured_setup(&f);
+    let ctx = agent_view(&f, 51, 52);
+    let mut pipe = LiveCafe::open(&f, "cafe-agent-retention");
+    let full = pipe.page(12, None, ctx.clone());
+    let delta = pipe.page(31, Some(1), ctx.clone());
+    assert_eq!(delta["status"], "delta");
+    assert_eq!(delta["events"], json!([]));
+    assert_eq!(delta["retained_after"], 2);
+    assert_eq!(
+        delta["agents"][0]["evidence"],
+        json!([{"stream":"cache","device_id":"mac-a","seq":3}])
+    );
+    assert_eq!(
+        delta["agents"][1]["evidence"],
+        json!([{"stream":"cache","device_id":"mac-a","seq":4}])
+    );
+    assert_eq!(pipe.page(31, Some(1), ctx.clone()), delta);
+
+    let mut substitution = ctx.clone();
+    substitution["current"]["assignments"][1]["alias"] = json!(97);
+    assert_eq!(pipe.page(31, Some(3), substitution), unavailable());
+    let mut duplicate = ctx.clone();
+    duplicate["registration"]["roster"]["assignments"][1]["alias"] = json!(51);
+    duplicate["current"]["assignments"][1]["alias"] = json!(51);
+    assert_eq!(pipe.page(31, None, duplicate), unavailable());
+    let mut expired = ctx.clone();
+    expired["consent"]["window"]["until"] = json!(32);
+    assert_eq!(pipe.page(32, None, expired), unavailable());
+
+    let empty = pipe.page(60, None, ctx);
+    assert_eq!(empty["retained_after"], 4);
+    assert_eq!(empty["events"], json!([]));
+    assert_eq!(empty["agents"], json!([]));
+    assert_eq!(full["seq"], empty["seq"]);
+    pipe.close();
+    f.c.no_effect();
+    println!("agent cache-retained-delta {delta}");
+    println!("agent cache-expired {empty}");
+}
+
+#[test]
+fn ledger_roster_cache_pages_use_registered_aliases_and_live_appointments() {
+    let mut f = Fixture::new();
+    let owner_scope = current("planning");
+    let owner_call = json!({"project":f.target["project"],"target_id":"schedule.md"});
+    let roster = f.send(
+        &f.curator,
+        10,
+        owner_scope.clone(),
+        owner_call.clone(),
+        "roster",
+    );
+    assert_eq!(roster["status"], "ok");
+    assert_eq!(roster["case_id"], "cache-consult");
+
+    let mut registered = cafe_context(None);
+    registered.as_object_mut().unwrap().remove("current");
+    let members = roster["members"].as_array().unwrap();
+    let assignments = [(&f.researcher, 51), (&f.reviewer, 52)].map(|(writer, alias)| {
+        let member = members
+            .iter()
+            .find(|member| member["role"] == writer["role"])
+            .unwrap();
+        assert_eq!(member["appointment"], writer["appointment"]);
+        json!({"actor":member["actor"], "appointment":member["appointment"], "alias":alias})
+    });
+    registered["registration"]["roster"]["assignments"] = json!(assignments);
+    f.target["source"] = json!({"evidence_id":roster["publication"]["evidence_id"]});
+    let _ = measured_setup(&f);
+    let mut active = LiveCafe::open(&f, "cache-ledger-roster");
+    let first = active.page(13, None, registered.clone());
+    assert_eq!(first["status"], "full");
+    assert_eq!(first["events"].as_array().unwrap().len(), 4);
+    assert_eq!(first["agents"].as_array().unwrap().len(), 2);
+    assert_eq!(first["seq"], 4);
+    let delta = active.page(13, Some(1), registered.clone());
+    assert_eq!(delta["status"], "delta");
+    assert_eq!(delta["events"], json!([]));
+    assert_eq!(delta["agents"], first["agents"]);
+    let ledger_head = first["seq"].as_u64().unwrap();
+    let foreign_ack = cafe_reads(
+        &f,
+        &[(13, Some(ledger_head), registered.clone())],
+        CACHE_PROTOCOL,
+    );
+    assert_eq!(foreign_ack, [unavailable()]);
+    let mut renewed = registered.clone();
+    renewed["registration"]["generation"] = json!(2);
+    renewed["cache_scope"]["consent_generation"] = json!(2);
+    let fresh = cafe_reads(&f, &[(13, None, renewed)], CACHE_PROTOCOL);
+    assert_eq!(
+        fresh,
+        [json!({"status":"unavailable","missing":"cache_work_source"})]
+    );
+
+    let cut =
+        f.c.db
+            .fence_appointment(
+                &caller("viewer"),
+                "assign-reviewer",
+                AppointmentFence::Offboard,
+                14,
+            )
+            .unwrap();
+    f.c.db
+        .acknowledge_appointment_connector(&caller("link"), &cut, 14)
+        .unwrap();
+    let replacement = appoint_reviewer(&mut f.c, "ledger-replacement", 15);
+    let mut writer = f.reviewer.clone();
+    writer["appointment"] = json!(replacement);
+    writer["session_id"] = json!("ledger-replacement-session");
+    assert_eq!(
+        measured(&f, &writer, 15, 60, "read", json!({"writer":writer}))["status"],
+        "ok"
+    );
+
+    let live = f.send(&f.curator, 15, owner_scope, owner_call, "roster");
+    let replacement_entry = live["members"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|member| member["role"] == "reviewer")
+        .unwrap();
+    assert_eq!(replacement_entry["appointment"], writer["appointment"]);
+    assert_ne!(
+        replacement_entry["appointment"],
+        assignments[1]["appointment"]
+    );
+    assert_eq!(active.page(15, Some(2), registered.clone()), unavailable());
+    let old_binding = active.page(15, None, registered);
+    assert_eq!(old_binding["redacted"], json!([2, 4, 5]));
+    assert_eq!(old_binding["agents"].as_array().unwrap().len(), 1);
+    assert_eq!(old_binding["agents"][0]["assignment_id"], "assignment-51");
+
+    active.close();
+    f.c.no_effect();
+    println!("ledger roster cache first {first}");
+    println!("ledger roster cache delta {delta}");
+    println!("ledger roster cache after-reappointment {old_binding}");
 }

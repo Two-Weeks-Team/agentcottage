@@ -11,6 +11,7 @@ use crate::{
     cache_candidate::{
         current_project_reference,
         history::{self, CloseScope, CloseSource},
+        readback::Sample,
     },
     decision, project_memory,
     team_wire::identifier,
@@ -46,6 +47,7 @@ enum Action {
     CheckInputs,
     PrepareReceipt,
     PrepareSource,
+    Roster,
     Read,
     Opinion,
     Consult,
@@ -74,6 +76,7 @@ struct Frame {
     expected: Request,
     context: Option<Context>,
     call: Option<Call>,
+    measurement: Option<Sample>,
 }
 
 #[derive(Deserialize)]
@@ -223,6 +226,10 @@ enum Call {
         plan: CacheCandidatePlan,
         preparation: Box<setup::Preparation>,
     },
+    Roster {
+        project: ProjectScope,
+        target_id: String,
+    },
     Read {
         target: Target,
         writer: Writer,
@@ -265,6 +272,7 @@ impl Call {
             Self::CheckInputs { .. } => (Action::CheckInputs, Phase::Planning, true),
             Self::PrepareReceipt { .. } => (Action::PrepareReceipt, Phase::Planning, true),
             Self::PrepareSource { .. } => (Action::PrepareSource, Phase::Planning, true),
+            Self::Roster { .. } => (Action::Roster, Phase::Planning, true),
             Self::Read { .. } => (Action::Read, Phase::Planning, false),
             Self::Opinion { .. } => (Action::Opinion, Phase::Planning, false),
             Self::Consult { .. } => (Action::Consult, Phase::Planning, false),
@@ -330,7 +338,7 @@ impl Ledger {
         now: i64,
     ) -> Result<CacheCandidateParentSource, crate::Error> {
         let tx = self.connection.unchecked_transaction()?;
-        parent_source_on(&tx, owner, project, plan, now).map(|(_, source)| source)
+        parent_source_on(&tx, owner, project, &plan.target, now).map(|(_, source)| source)
     }
 }
 
@@ -338,12 +346,12 @@ fn parent_source_on(
     db: &rusqlite::Connection,
     owner: &FixtureCaller,
     project: &ProjectScope,
-    plan: &CacheCandidatePlan,
+    target_id: &str,
     now: i64,
 ) -> Result<(decision::ActiveCase, CacheCandidateParentSource), crate::Error> {
     let case = project_memory::project_case(db, project, now)?;
     decision::require_owner(&case, owner)?;
-    if case.target != plan.target {
+    if case.target != target_id {
         return Err(crate::Error::CaseDenied);
     }
     let (evidence_id, source) = current_project_reference(db, &case, now)?;
@@ -373,7 +381,8 @@ fn current_target_on(
     if target.plan.registration != c.scope() || target.plan.mac != c.registration.device {
         return None;
     }
-    let (case, source) = parent_source_on(db, owner, &target.project, &target.plan, now).ok()?;
+    let (case, source) =
+        parent_source_on(db, owner, &target.project, &target.plan.target, now).ok()?;
     let matches = match &target.source {
         SourceClaim::Version(expected) => *expected == source.version,
         SourceClaim::Publication(expected) => expected.evidence_id == source.evidence_id,
@@ -493,7 +502,8 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
     let call = frame.call.as_ref()?;
     let (action, phase, owner_call) = call.requirements();
     let now = frame.now;
-    let phase_matches = c.phase == phase
+    let phase_matches = action == Action::Roster
+        || c.phase == phase
         || (action == Action::Consult && matches!(c.phase, Phase::Closing | Phase::Closed));
     if !c.live(parent, now)
         || action != frame.expected.action
@@ -558,9 +568,7 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
             .map(|references| json!({"status":"ok", "citations":references}));
     }
     if let Call::Source { target } = call {
-        // Read-only planning pin. Never offered for a sealed plan, so a
-        // later identical republication cannot replace a closed plan's
-        // source. The parent keeps this pin; it is not re-derived later.
+        // Read-only planning pin. A sealed plan keeps its original pin.
         if target.plan.registration != c.scope() || target.plan.mac != c.registration.device {
             return None;
         }
@@ -569,8 +577,31 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
         if !crate::cache_candidate::plan_open(&tx, &target.plan).ok()? {
             return None;
         }
-        let (_, source) = parent_source_on(&tx, &owner, &target.project, &target.plan, now).ok()?;
+        let (_, source) =
+            parent_source_on(&tx, &owner, &target.project, &target.plan.target, now).ok()?;
         return Some(json!({"status":"ok", "publication":publication(source)}));
+    }
+    if let Call::Roster { project, target_id } = call {
+        let db = super::open_readback_ledger().ok()?;
+        let tx = db.connection.unchecked_transaction().ok()?;
+        let (case, source) = parent_source_on(&tx, &owner, project, target_id, now).ok()?;
+        let members = crate::appointment::current_team_case_roster(
+            &tx,
+            &case,
+            (&c.registration.device, &c.registration.physical_id),
+            now,
+        )
+        .ok()?;
+        if members.is_empty() {
+            return None;
+        }
+        return Some(json!({
+            "status":"ok",
+            "device_id":c.registration.device,
+            "case_id":case.scope.case_id,
+            "publication":publication(source),
+            "members":members,
+        }));
     }
     if ledger.is_none() {
         *ledger = Some(Ledger::open_existing(Path::new("team.sqlite3")).ok()?);
@@ -578,9 +609,12 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
     let db = ledger.as_mut()?;
 
     match call {
-        Call::Source { .. } | Call::CheckInputs { .. } | Call::PrepareSource { .. } => None,
+        Call::Source { .. }
+        | Call::CheckInputs { .. }
+        | Call::PrepareSource { .. }
+        | Call::Roster { .. } => None,
         Call::Consult { target, input } => {
-            consult::dispatch(db, parent, c, &owner, target, input, now)
+            consult::dispatch(db, parent, c, &owner, target, input, frame)
         }
         Call::Read { target, writer } | Call::Opinion { target, writer, .. } => {
             if !writer.matches(parent) {
@@ -590,19 +624,21 @@ fn dispatch(ledger: &mut Option<Ledger>, parent: &Parent, frame: &Frame) -> Opti
             let context = writer_context(db, c, &owner, target, writer, &actor, now)?;
             if let Call::Opinion { read_id, value, .. } = call {
                 let result = db
-                    .record_cache_candidate_opinion_for_publication(
+                    .record_cache_candidate_opinion_with_sample(
                         Some(&context),
                         *read_id,
                         *value,
                         target.source.publication_id(),
+                        frame.measurement.as_ref(),
                     )
                     .ok()??;
                 Some(json!({"status":"ok", "opinion":result}))
             } else {
                 let result = db
-                    .read_cache_candidate_for_publication(
+                    .read_cache_candidate_with_sample(
                         Some(&context),
                         target.source.publication_id(),
+                        frame.measurement.as_ref(),
                     )
                     .ok()??;
                 Some(json!({"status":"ok", "receipt":result.receipt, "body":result.body}))

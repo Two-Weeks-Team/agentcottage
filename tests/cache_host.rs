@@ -22,6 +22,33 @@ fn paired_c5_protocol_holds_without_current_context() {
     c.no_effect();
 }
 
+#[test]
+fn cache_readback_reports_missing_source_without_using_document_history() {
+    let c = Client::new();
+    let mut session = c.session.clone();
+    session["device_id"] = json!("phone");
+    let marker = json!({"protocol":"cottage.cache-readback.v1"});
+    let roster = json!({"actors":[["viewer",11]],"cases":[["cache-K",21]]});
+    let context = json!({
+        "registration":{"id":"cafe-registration","owner":"viewer","reader_device":"phone",
+                        "source_device":"mac-a","physical_id":"workspace",
+                        "window":{"from":8,"until":100},"generation":1,"roster":roster},
+        "current":roster,
+        "consent":{"registration_id":"cafe-registration","window":{"from":9,"until":100}},
+        "cache_scope":{"id":"fixture-reg","generation":1,"consent_generation":1,
+                       "registration_window":{"from":8,"until":100},"window":{"from":9,"until":100}},
+    });
+    let control = json!({
+        "sequence":1,"session_id":session["session_id"],"now":12,"expected":marker,
+        "context":context,
+    });
+    assert_eq!(
+        run_at(c.dir.path(), &session, &[control], &[marker]),
+        [json!({"status":"unavailable","missing":"cache_work_source"})],
+    );
+    c.no_effect();
+}
+
 mod joined {
     use super::*;
     use agent_collaboration_baseline::*;
@@ -180,6 +207,87 @@ mod joined {
         assert_eq!(c.count("cache_candidate_reads"), 2);
         assert_eq!(c.count("cache_candidate_opinions"), 2);
         assert_eq!(c.count("cache_candidate_close_seals"), 1);
+        assert_eq!(c.count("cache_candidate_close_links"), 2);
+        assert_eq!(c.count("cache_work_events"), 4);
+        assert_eq!(c.count("document_readback_events"), 0);
+
+        // Fork only this synthetic ledger so appointment and grant changes
+        // can be tested against the same unchanged baseline independently.
+        let previous = c.dir.path().join("team.sqlite3");
+        let replaced = tempfile::tempdir().unwrap();
+        let replacement_db = replaced.path().join("team.sqlite3");
+        fs::copy(&previous, &replacement_db).unwrap();
+        let mut other = Ledger::open_existing(&replacement_db).unwrap();
+        let cutoff = other
+            .fence_appointment(
+                &owner,
+                &review.appointment_id,
+                AppointmentFence::Offboard,
+                33,
+            )
+            .unwrap();
+        other
+            .acknowledge_appointment_connector(&caller("link"), &cutoff, 33)
+            .unwrap();
+        let replacement = other
+            .appoint_team(
+                &owner,
+                &AppointmentSpec {
+                    id: "review-advisor-successor".into(),
+                    role_id: "reviewer".into(),
+                    principal: "advisor".into(),
+                    connector: "link".into(),
+                    window: Window {
+                        from: 34,
+                        until: 100,
+                    },
+                },
+                &VerifiedConnection::from_trusted_adapter(
+                    caller("advisor"),
+                    caller("link"),
+                    "mac-a",
+                    100,
+                    &["read", "propose"],
+                ),
+                0,
+                34,
+            )
+            .unwrap();
+        assert_ne!(replacement, review);
+        drop(other);
+        ml("replace", replaced.path(), &fixture);
+
+        let unstamped = tempfile::tempdir().unwrap();
+        fs::copy(&previous, unstamped.path().join("team.sqlite3")).unwrap();
+        ml("unstamped", unstamped.path(), &fixture);
+
+        let republished = tempfile::tempdir().unwrap();
+        let republished_db = republished.path().join("team.sqlite3");
+        fs::copy(&previous, &republished_db).unwrap();
+        let mut other = Ledger::open_existing(&republished_db).unwrap();
+        // The revision, bytes and digest remain identical. Only the
+        // current project evidence ID changes.
+        let identical = SourceObservation {
+            document: old.wiki.document.clone(),
+            revision: 2,
+            observed_at: 7,
+            effective: Window {
+                from: 1,
+                until: 100,
+            },
+            body: r#"{"kind":"cache-candidate","alias":"cache-K"}"#.into(),
+        };
+        other
+            .share_project_source(
+                &caller("cache-source"),
+                &old,
+                MemoryKind::Shared,
+                &identical,
+                34,
+            )
+            .unwrap();
+        drop(other);
+        ml("republish", republished.path(), &fixture);
 
         c.db.revoke_wiki_access_at(&caller("cache-source"), "read-advisor", 33)
             .unwrap();
@@ -203,6 +311,8 @@ mod joined {
         assert_eq!(c.count("cache_candidate_reads"), 2);
         assert_eq!(c.count("cache_candidate_opinions"), 2);
         assert_eq!(c.count("cache_candidate_close_seals"), 1);
+        assert_eq!(c.count("cache_work_events"), 4);
+        assert_eq!(c.count("document_readback_events"), 0);
         c.no_effect();
     }
 }

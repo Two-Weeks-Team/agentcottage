@@ -22,8 +22,9 @@ pub(super) fn dispatch(
     owner: &FixtureCaller,
     target: &Target,
     input: &Input,
-    now: i64,
+    frame: &super::Frame,
 ) -> Option<Value> {
+    let now = frame.now;
     let writing = if input.step.is_researcher_step() {
         &input.researcher
     } else {
@@ -52,7 +53,7 @@ pub(super) fn dispatch(
         planning: c.phase == Phase::Planning,
     };
     let response = db
-        .cache_candidate_consult(&actor, &exchange, &input.step)
+        .cache_candidate_consult(&actor, &exchange, &input.step, frame.measurement.as_ref())
         .ok()??;
     Some(json!({"status":"ok", "consultation":response}))
 }

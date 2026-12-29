@@ -18,10 +18,23 @@
 //! within five seconds. A lost session requires new review. After a missing
 //! reply use status, optionally with an independent observer on FD 3.
 //! Preserve the start and target hold until a verified effect is returned.
+//! To sample UTC on the verifying machine, the parent can give the observer
+//! a local_measurement request with device_id and an explicit retain_until
+//! ledger tick. This request carries no timestamp and is separate from the
+//! adapter's optional attested measurement.
+
+//! For read-only document history, stdin carries only
+//! {"protocol":"cottage.document-readback.v1"}. Its FD 3 frame attests the
+//! same request and supplies the current registration, saved aliases and
+//! consent. Without an adapter current map the ledger checks each event
+//! against the registered appointment aliases at a later tick than issuance.
+//! When these cannot be resolved, the parent omits the context. Only the
+//! parent tracks which reply was accepted by the consumer on this pipe;
+//! public watermarks are never used as cursors. A new pipe starts with full.
 use crate::{
     Decision, FixtureCaller, Ledger,
     appointment::AppointmentAuthority,
-    decision, team_document,
+    decision, readback_source, team_document,
     team_wire::{self, Action, Admission, Choice, Session, TeamEnvelopeV1, WireError},
 };
 use rusqlite::{Connection, OpenFlags, OptionalExtension, Transaction, params};
@@ -33,6 +46,8 @@ use std::{
     time::Duration,
 };
 
+mod readback;
+
 fn open_readback_ledger() -> rusqlite::Result<Ledger> {
     // The trusted parent chooses the enrolled work directory. Readback
     // never opens a writable connection, initializes, or runs migrations.
@@ -42,6 +57,13 @@ fn open_readback_ledger() -> rusqlite::Result<Ledger> {
     )?;
     connection.busy_timeout(Duration::from_secs(5))?;
     Ok(Ledger { connection })
+}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum ControlFrame {
+    Team(Box<Frame>),
+    Readback(Box<readback::Frame>),
 }
 
 #[derive(Deserialize)]
@@ -82,6 +104,10 @@ struct Observer {
     device_id: String,
     physical_id: String,
     valid_until: i64,
+    // The authenticated parent supplies an independent device measurement.
+    // Frame.utc is a request clock and cannot fill this field.
+    measurement: Option<readback_source::DeviceReadbackMeasurement>,
+    local_measurement: Option<readback_source::LocalReadbackRequest>,
 }
 
 impl Observer {
@@ -129,6 +155,12 @@ impl Observer {
         if authority.assignment_epoch()? != self.assignment_epoch {
             return Err(WireError::Denied);
         }
+        if let Some(request) = &self.local_measurement {
+            if self.measurement.is_some() {
+                return Err(WireError::Denied);
+            }
+            request.require_device(&self.device_id, now)?;
+        }
         let intent = crate::execution::require_execution(tx, &start.execution_id)?.intent;
         let observation = crate::EffectObservation {
             execution_id: start.execution_id.clone(),
@@ -139,15 +171,30 @@ impl Observer {
                 digest: intent.effect_digest,
             },
         };
-        match crate::execution::observe_effect_on(
+        let mut local_seconds = None;
+        let attempt = match crate::execution::observe_effect_with_document_on(
             tx,
             &FixtureCaller(self.actor_id.clone()),
             &observation,
             now,
+            || {
+                if self.local_measurement.is_some() {
+                    local_seconds = readback_source::local_utc_seconds();
+                }
+            },
         ) {
-            Ok(_) | Err(crate::Error::EffectMismatch | crate::Error::StateFile(_)) => Ok(()),
-            Err(err) => Err(err.into()),
+            Ok(attempt) => attempt,
+            Err(crate::Error::EffectMismatch | crate::Error::StateFile(_)) => return Ok(()),
+            Err(err) => return Err(err.into()),
+        };
+        if let Some(request) = &self.local_measurement {
+            request.record_observation(tx, &attempt, local_seconds)?;
+        } else if let (crate::EffectAttempt::Confirmed(receipt), Some(measurement)) =
+            (&attempt, &self.measurement)
+        {
+            readback_source::record_on(tx, receipt, measurement)?;
         }
+        Ok(())
     }
 }
 
@@ -220,28 +267,48 @@ pub fn serve_stdio() -> io::Result<()> {
     let mut input = input.lock();
     let mut output = output.lock();
     let mut ledger = None;
+    let mut readback = readback::State::default();
     for index in 1.. {
         let Some(raw) = line(&mut input)? else { break };
-        let frame: Frame = read(&mut control)?;
-        if frame.sequence != index
-            || frame.session_id != parent.session_id
-            || team_wire::decode(&raw).ok().as_ref() != Some(&frame.expected)
-        {
-            writeln!(output, "{}", serde_json::json!({"status":"denied"}))?;
-            return Err(stopped());
-        }
-        if ledger.is_none() {
-            ledger = Some(Ledger::open_existing(Path::new("team.sqlite3")).map_err(|_| stopped())?);
-        }
-        let result = submit(ledger.as_mut().ok_or_else(stopped)?, &parent, &frame);
-        let reply = match result {
-            Ok(reply) => reply,
-            Err(WireError::Database(_) | WireError::Ledger(crate::Error::Sqlite(_))) => {
-                Reply::new("held")
+        match read::<ControlFrame>(&mut control)? {
+            ControlFrame::Team(frame) => {
+                if frame.sequence != index
+                    || frame.session_id != parent.session_id
+                    || team_wire::decode(&raw).ok().as_ref() != Some(&frame.expected)
+                {
+                    writeln!(output, "{}", serde_json::json!({"status":"denied"}))?;
+                    return Err(stopped());
+                }
+                if ledger.is_none() {
+                    ledger = Some(
+                        Ledger::open_existing(Path::new("team.sqlite3")).map_err(|_| stopped())?,
+                    );
+                }
+                let result = submit(ledger.as_mut().ok_or_else(stopped)?, &parent, &frame);
+                let reply = match result {
+                    Ok(reply) => reply,
+                    Err(WireError::Database(_) | WireError::Ledger(crate::Error::Sqlite(_))) => {
+                        Reply::new("held")
+                    }
+                    Err(_) => Reply::new("denied"),
+                };
+                writeln!(output, "{}", serde_json::to_string(&reply)?)?;
             }
-            Err(_) => Reply::new("denied"),
-        };
-        writeln!(output, "{}", serde_json::to_string(&reply)?)?;
+            ControlFrame::Readback(frame) => {
+                if frame.sequence != index
+                    || frame.session_id != parent.session_id
+                    || serde_json::from_slice::<readback::Request>(&raw)
+                        .ok()
+                        .as_ref()
+                        != Some(&frame.expected)
+                {
+                    writeln!(output, "{}", serde_json::json!({"status":"unavailable"}))?;
+                    return Err(stopped());
+                }
+                let reply = readback.respond(&parent, &frame);
+                writeln!(output, "{}", serde_json::to_string(&reply)?)?;
+            }
+        }
         output.flush()?;
     }
     Ok(())

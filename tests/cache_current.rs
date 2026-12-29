@@ -1402,3 +1402,183 @@ fn a_sealed_plan_is_never_pinned_again() {
     assert_eq!(f.c.count("cache_candidate_close_seals"), 1);
     f.c.no_effect();
 }
+
+#[test]
+fn pinned_publications_do_not_leave_stale_c9_samples() {
+    let mut f = Fixture::new();
+    let old = f.publication(11);
+    let measured = |fixture: &Fixture, id: i64, now: i64, at: &str| {
+        let parent = fixture.parent(&fixture.research);
+        let marker = json!({"protocol":"cottage.cache-candidate.v1","action":"read"});
+        let frame = json!({"sequence":1,"session_id":parent["session_id"],"now":now,
+            "expected":marker,"context":context(),
+            "call":{"action":"read","target":fixture.target(json!({"evidence_id":id})),"writer":fixture.research},
+            "measurement":{"device_id":"mac-a","measured_at":at,"retain_until":100}});
+        run_at(fixture.c.dir.path(), &parent, &[frame], &[marker]).remove(0)
+    };
+    assert_eq!(
+        measured(&f, old.evidence_id, 11, "2030-01-01T00:00:11Z")["status"],
+        "ok"
+    );
+    let page = |fixture: &Fixture, now: i64| {
+        let mut parent = fixture.c.session.clone();
+        parent["device_id"] = json!("phone");
+        parent["session_id"] = json!("c9-pinned-reader");
+        let marker = json!({"protocol":"cottage.cache-readback.v1"});
+        let roster = json!({"actors":[["viewer",11]],"cases":[["due-01",21]]});
+        let frame = json!({"sequence":1,"session_id":parent["session_id"],"now":now,"expected":marker,
+            "context":{"registration":{"id":"cafe-pinned","owner":"viewer","reader_device":"phone","source_device":"mac-a",
+                       "physical_id":"workspace","window":{"from":8,"until":175},"generation":1,"roster":roster},
+                       "current":roster,"consent":{"registration_id":"cafe-pinned","window":{"from":9,"until":175}},
+                       "cache_scope":{"id":"current-fixture","generation":1,"registration_window":{"from":8,"until":190},
+                                      "consent_generation":1,"window":{"from":9,"until":175}}}});
+        let bytes = fixture.snapshot();
+        let reply = run_at(fixture.c.dir.path(), &parent, &[frame], &[marker]).remove(0);
+        assert_eq!(fixture.snapshot(), bytes);
+        reply
+    };
+    assert_eq!(page(&f, 11)["events"][0]["seq"], 1);
+    f.identical_republish(12);
+    let current = f.publication(12);
+    assert_eq!(current.version, old.version);
+    assert_eq!(
+        measured(&f, old.evidence_id, 12, "2030-01-01T00:00:12Z"),
+        json!({"status":"unavailable"})
+    );
+    assert_eq!(f.c.count("cache_work_events"), 1);
+    assert_eq!(page(&f, 12), json!({"status":"unavailable"}));
+    let read = measured(&f, current.evidence_id, 12, "2030-01-01T00:00:12Z");
+    assert_eq!(read["status"], "ok");
+    assert_eq!(
+        measured(&f, current.evidence_id, 13, "2030-01-01T00:00:13Z"),
+        read
+    );
+    let full = page(&f, 13);
+    assert_eq!(full["redacted"], json!([1]));
+    assert_eq!(full["events"][0]["seq"], 2);
+    assert_eq!(full["events"][0]["measured_at"], "2030-01-01T00:00:12Z");
+    assert_eq!(f.c.count("cache_work_events"), 2);
+    assert_eq!(f.c.count("document_readback_events"), 0);
+    f.c.no_effect();
+    println!("pinned C9 projection {}", full);
+}
+
+#[test]
+fn ledger_roster_resolves_current_scoped_members_and_publication_for_the_local_owner() {
+    let mut f = Fixture::new();
+    let owner = f.owner();
+    let scoped = f.lookup()["project"].clone();
+    let read_roster = |fixture: &Fixture, parent: &Value, now, context, project, target_id| {
+        let request = json!({"protocol":"cottage.cache-candidate.v1","action":"roster"});
+        let frame = json!({
+            "sequence":1, "session_id":parent["session_id"], "now":now, "expected":request,
+            "context":context, "call":{"action":"roster", "project":project, "target_id":target_id},
+        });
+        let before = fixture.snapshot();
+        let replies = run_at(fixture.c.dir.path(), parent, &[frame], &[request]);
+        assert_eq!(fixture.snapshot(), before);
+        replies
+    };
+    let now = 11;
+    let baseline = f.publication(now);
+    let first = read_roster(&f, &owner, now, context(), scoped.clone(), "schedule.md");
+    assert_eq!(first.len(), 1, "owner roster request returned {first:?}");
+    assert_eq!(first[0]["status"], "ok");
+    assert_eq!(first[0]["device_id"], "mac-a");
+    assert_eq!(first[0]["case_id"], "due-01");
+    assert_eq!(first[0]["publication"]["evidence_id"], baseline.evidence_id);
+    assert_eq!(
+        first[0]["publication"]["version"]["revision"],
+        baseline.version.revision
+    );
+    let reviewer = |reply: &Value| {
+        reply["members"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|member| member["role"] == "reviewer")
+            .cloned()
+    };
+    assert_eq!(
+        reviewer(&first[0]).unwrap(),
+        json!({"actor":"advisor","role":"reviewer","appointment":f.review["appointment"],
+               "window":{"from":10,"until":170}})
+    );
+    assert!(!first[0].to_string().contains("fixture-fingerprint"));
+    assert!(first[0]["publication"].get("body").is_none());
+
+    let mut wrong_room = scoped.clone();
+    wrong_room["room_id"] = json!("unbound-room");
+    let mut wrong_device = owner.clone();
+    wrong_device["device_id"] = json!("fixture-phone");
+    let mut wrong_machine = owner.clone();
+    wrong_machine["machine"] = json!("mac-b");
+    let mut other_scope = context();
+    other_scope["registration"]["device"] = json!("mac-b");
+    let mut wrong_owner = owner.clone();
+    wrong_owner["actor_id"] = json!("other-owner");
+    let mut wrong_generation = context();
+    wrong_generation["consent"]["registration_generation"] = json!(2);
+    let mut wrong_physical = owner.clone();
+    wrong_physical["physical_id"] = json!("different-workspace");
+    let mut other_physical = context();
+    other_physical["registration"]["physical_id"] = json!("different-workspace");
+    for (parent, context, project, target) in [
+        (&wrong_device, context(), scoped.clone(), "schedule.md"),
+        (&wrong_machine, other_scope, scoped.clone(), "schedule.md"),
+        (
+            &wrong_physical,
+            other_physical,
+            scoped.clone(),
+            "schedule.md",
+        ),
+        (&wrong_owner, context(), scoped.clone(), "schedule.md"),
+        (&owner, wrong_generation, scoped.clone(), "schedule.md"),
+        (&owner, context(), wrong_room, "schedule.md"),
+        (&owner, context(), scoped.clone(), "different-target"),
+        (&owner, Value::Null, scoped.clone(), "schedule.md"),
+    ] {
+        assert_eq!(
+            read_roster(&f, parent, now, context, project, target),
+            [json!({"status":"unavailable"})]
+        );
+    }
+
+    let cutoff =
+        f.c.db
+            .fence_appointment(
+                &caller("viewer"),
+                "current-reviewer",
+                AppointmentFence::Offboard,
+                12,
+            )
+            .unwrap();
+    let hidden = read_roster(&f, &owner, 12, context(), scoped.clone(), "schedule.md");
+    assert!(reviewer(&hidden[0]).is_none());
+    f.c.db
+        .acknowledge_appointment_connector(&caller("link"), &cutoff, 12)
+        .unwrap();
+    let replacement = appoint_reviewer(&mut f.c, "replacement-reviewer", 13);
+    let second = read_roster(&f, &owner, 13, context(), scoped.clone(), "schedule.md");
+    assert_eq!(
+        reviewer(&second[0]).unwrap()["appointment"],
+        json!(replacement)
+    );
+    assert_ne!(reviewer(&first[0]), reviewer(&second[0]));
+    assert_eq!(first[0]["publication"], second[0]["publication"]);
+    f.c.db
+        .revoke_wiki_access_at(&caller("source"), "review-source", 14)
+        .unwrap();
+    let revoked = read_roster(&f, &owner, 14, context(), scoped.clone(), "schedule.md");
+    assert!(reviewer(&revoked[0]).is_none());
+    let mut expired = context();
+    expired["consent"]["window"]["until"] = json!(14);
+    assert_eq!(
+        read_roster(&f, &owner, 14, expired, scoped, "schedule.md"),
+        [json!({"status":"unavailable"})]
+    );
+    println!("ledger roster enrolled {}", first[0]);
+    println!("ledger roster replacement {}", second[0]);
+    println!("ledger roster revoked {}", revoked[0]);
+    f.c.no_effect();
+}

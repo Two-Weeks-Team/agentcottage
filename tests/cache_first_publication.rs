@@ -126,6 +126,16 @@ impl Fixture {
             json!({"action":"source","target":self.target}),
         )
     }
+
+    fn roster(&self, parent: &Value, offset: i64) -> Vec<Value> {
+        self.call(
+            parent,
+            &Self::context(),
+            offset,
+            "roster",
+            json!({"action":"roster","project":self.target["project"],"target_id":"schedule.md"}),
+        )
+    }
 }
 
 const MUTABLE: &[&str] = &[
@@ -149,6 +159,7 @@ fn paired_owner_prepares_once_and_connection_loss_resumes_the_same_publication()
     let before = f.bytes();
     let authorities = f.counts(AUTHORITIES);
     assert_eq!(f.source(&first, 11), unavailable);
+    assert_eq!(f.roster(&first, 11), unavailable);
     assert_eq!(f.bytes(), before);
     assert_eq!(f.counts(MUTABLE), [0; 8]);
 
@@ -167,6 +178,9 @@ fn paired_owner_prepares_once_and_connection_loss_resumes_the_same_publication()
     input["source"]["session_id"] = json!("reauthenticated-source");
     assert_eq!(f.prepare(&next, &context, 13, input), expected);
     assert_eq!(f.source(&next, 13), expected);
+    let roster = f.roster(&next, 13);
+    assert_eq!(roster[0]["publication"], publication);
+    assert_eq!(roster[0]["members"].as_array().unwrap().len(), 2);
     assert_eq!(f.counts(AUTHORITIES), authorities);
     assert_eq!(f.bytes(), after);
 }
@@ -276,10 +290,10 @@ fn revoked_right_and_replaced_publication_do_not_reopen_preparation() {
 }
 
 #[test]
-fn source_does_not_install_missing_schema() {
+fn source_and_roster_do_not_install_missing_schema() {
     let f = Fixture::new();
     // Leave out an unrelated table that writable Ledger::open_existing
-    // would create. The source query does not need the table.
+    // would create. Neither query needs the table.
     let db = rusqlite::Connection::open(f.dir.path().join("team.sqlite3")).unwrap();
     db.execute_batch("DROP TABLE team_writes").unwrap();
     drop(db);
@@ -287,6 +301,7 @@ fn source_does_not_install_missing_schema() {
     let owner = Fixture::parent("read-only-owner");
     let unavailable = [json!({"status":"unavailable"})];
     assert_eq!(f.source(&owner, 11), unavailable);
+    assert_eq!(f.roster(&owner, 11), unavailable);
     assert_eq!(f.bytes(), before);
     assert_eq!(f.counts(&["team_writes"]), [0]);
 }

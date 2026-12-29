@@ -9,6 +9,10 @@ mod execution;
 mod handoff;
 mod m2_origin;
 mod project_memory;
+mod readback_agents;
+mod readback_projection;
+mod readback_snapshot;
+mod readback_source;
 mod settlement;
 #[cfg(unix)]
 mod skill_transfer;
@@ -31,6 +35,8 @@ pub use execution::*;
 pub use handoff::*;
 pub use m2_origin::*;
 pub use project_memory::*;
+pub use readback_projection::*;
+pub use readback_snapshot::*;
 pub use settlement::*;
 #[cfg(unix)]
 pub use skill_transfer::*;
@@ -209,6 +215,7 @@ impl Ledger {
               CHECK((attempts=0)=(staged IS NULL))
             );",
         )?;
+        readback_source::install(&tx)?;
         if version >= TEAM_SCHEMA_VERSION {
             tx.prepare("SELECT appointment_id, epoch, max_units FROM team_admissions LIMIT 0")?;
             tx.prepare("SELECT approval_id, appointment_id FROM team_plan_observers LIMIT 0")?;

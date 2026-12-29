@@ -26,6 +26,10 @@ pub struct Client {
 }
 impl Client {
     pub fn new() -> Self {
+        Self::on_device("mac-a", "workspace")
+    }
+
+    pub fn on_device(device: &str, physical: &str) -> Self {
         let dir = tempfile::tempdir().unwrap();
         let mut db = Ledger::open(dir.path().join("team.sqlite3")).unwrap();
         fs::write(dir.path().join("schedule.md"), b"Deadline 2026-12-22").unwrap();
@@ -97,8 +101,8 @@ impl Client {
                     id: role.into(),
                     purpose: "plan".into(),
                     target_id: "schedule.md".into(),
-                    device: "mac-a".into(),
-                    physical_id: "workspace".into(),
+                    device: device.into(),
+                    physical_id: physical.into(),
                     budget_id: "period".into(),
                 },
             )
@@ -106,7 +110,7 @@ impl Client {
             let connection = VerifiedConnection::from_trusted_adapter(
                 caller(principal),
                 caller("link"),
-                "mac-a",
+                device,
                 500,
                 caps,
             );
@@ -131,7 +135,7 @@ impl Client {
         Self {
             dir,
             db,
-            session: json!({"protocol":"team.parent.v1","session_id":"session-a","actor_id":"viewer","device_id":"mac-a","role_id":"owner","appointment_id":"assign-executor","machine":"mac-a","physical_id":"workspace","paired":true,"valid_until":250}),
+            session: json!({"protocol":"team.parent.v1","session_id":"session-a","actor_id":"viewer","device_id":device,"role_id":"owner","appointment_id":"assign-executor","machine":device,"physical_id":physical,"paired":true,"valid_until":250}),
         }
     }
     pub fn frame(&self, seq: usize, e: &Value) -> Value {
